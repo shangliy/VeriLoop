@@ -33,6 +33,14 @@ Subcommands:
                                     Run experiments locally or in an isolated GPU Docker container with NaN/OOM watchdog
   ./veriloop research -w <ws> --level 1|2 [--idea "..."] [--papers ID...]
                                     Unified Level-1/Level-2 crash-resumable research pipeline with hard evidence gates
+  ./veriloop write --manifest <verified_manifest.json> [args...]
+                                    Automated top-venue writing & G8-G10 hard-gate self-healing loop (veriloop_write)
+  ./veriloop export-manifest -w <ws> -o <verified_manifest.json> [--gate-report <json>]
+                                    Export SHA-256-locked verified_manifest.json from a VeriLoop G1-G7 workspace
+  ./veriloop audit-figures <figs...> [--profile ml_venue|nature|science|cell|plos|ssci_aer] [--palette ...]
+                                    Figure compliance, WCAG contrast & C2PA/anonymity metadata hygiene gate
+  ./veriloop checklist --tex <manuscript.tex> [--pack ml_venue|empirical_aer|consort|strobe|prisma|consort_ai] [--strict]
+                                    Pluggable domain reporting-guideline coverage audit (non-scoring / optional strict gate)
   ./veriloop studio -w <ws> [--port 8765] [--export-html out.html]
                                     Launch VeriLoop Studio local Web cockpit (Launcher + Live Monitor + Audit Workbench)
   ./veriloop milestone-audit [args...]
@@ -183,6 +191,14 @@ def main():
         passthrough([sys.executable, str(ROOT / "tools/sandbox_runner.py"), *rest])
     elif sub == "research":
         passthrough([sys.executable, str(ROOT / "tools/research_orchestrator.py"), *rest])
+    elif sub == "write":
+        passthrough([sys.executable, str(ROOT / "veriloop_write/run_pipeline.py"), *rest])
+    elif sub == "export-manifest":
+        passthrough([sys.executable, str(ROOT / "veriloop_write/export_manifest.py"), *rest])
+    elif sub == "audit-figures":
+        passthrough([sys.executable, str(ROOT / "veriloop_write/gates/figure_audit.py"), *rest])
+    elif sub == "checklist":
+        passthrough([sys.executable, str(ROOT / "veriloop_write/gates/reporting_checklist.py"), *rest])
     elif sub == "studio":
         passthrough([sys.executable, str(ROOT / "tools/studio_server.py"), *rest])
     elif sub == "compare-bench":

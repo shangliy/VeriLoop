@@ -46,6 +46,7 @@
 <span id="news"></span>
 ## 最新动态（News）
 
+- **`[v5.1]`** 正式发布 **`veriloop_write/`**——接在 VeriLoop G7 之后的全自动顶刊写作与 **G8–G10 硬门禁自愈闭环**（新增 `./veriloop write`、`./veriloop export-manifest`、`./veriloop audit-figures`、`./veriloop checklist` 与 `skills/venue-polish/SKILL.md`）：覆盖 S8 顶刊范文拉取与按会议缓存风格卡、S9 锁真值起草与三合一去 AI 腔润色、**G8** 双向数字/符号翻转/CI/p 值/极性守恒/因果稳健性 Diff 门禁、**G9** 4 层引用核验（arXiv → CrossRef/DataCite DOI → S2 → 摘要相关性）与 `quarantined.bib` 自动隔离、**G10** 中英文去 AIGC + 零宽字符/形近字清洗 + Thomson 长句切分 + LaTeX 编译自愈、**产物幂等双检查点**（`--mode gate-outline` / `gate-draft` + `--resume`）、原生兼容 **AERS/StatsPAI Step 8.5 `result.json`**、纯标准库**出版级图表合规与 WCAG 2.2 对比度审计**（`ml_venue` / `nature` / `science` / `cell` / `plos` / `ssci_aer`）、**6 套可插拔领域报告规范包**（`ml_venue` / `empirical_aer` / `consort` / `consort_ai` / `strobe` / `prisma`），并一键产出 Overleaf 可直接上传的 **`overleaf_bundle.zip`** 与 **`AUDIT_REPORT.md`**（`87` 项可验证单测 + `6` 项技能清单测试全绿）。
 - **`[v5.0]`** 正式发布全栈 v5 引擎（`ingest`、`sandbox` + `docker/Dockerfile.gpu`、`research` Level-1/2 编排器、`studio` SSE 驾驶舱与 `compare-bench` 外部审计器）；在本地 RTX 3060 Ti 扩展至 **CV + GNN + RecSys 三领域 `115` 次实跑（3 篇独立 ICML PDF，`416/416` 溯源）**，完成对 7 篇 `HKUDS/AI-Researcher` 官方示例的头对头法医审计（`25` 处无日志指标，`0/79` AST 误报），并上线全新视觉改版的 [项目主页](https://shangliy.github.io/VeriLoop/)。Ubuntu + macOS 跨平台 CI 通过 **`68/68` 核心套件（`0` 失败）**。
 - **`[v4.0]`** 跑通 **42 次本地 RTX 3060 Ti 真实 GPU 过夜 CV 科研案例**（`92.47 min`、`195/195` PDF 展开数值 100% 溯源、`14/14` 阶段 Wiki 自洽检查、`10/10` 在线文献核验），上线字节确定性 `paper_bind.py`、`review_ui.py` 与 `pdf_audit.py`。
 - **`[v2.0–v3.0]`** 公开提交零事后覆盖冻结基准（`16` 个 SHA-256 工作区、`245` 次配对审稿 + `21` 个严格未见场景），原生集成 [Best-Paper-Writing-Skill](https://github.com/shangliy/Best-Paper-Writing-Skill)（CC BY 4.0）并发布自审通过的配套论文（[arXiv 版](paper/main.pdf) · [ICML 8 页双盲版](paper/main_icml2027.pdf)）。
@@ -57,6 +58,7 @@
 
 - [最新动态（News）](#news)
 - [Level-1 / Level-2 双入口自主科研](#two-level-entry)
+- [VeriLoop-Write：全自动顶刊写作与 G8–G10 硬门禁自愈闭环](#veriloop-write)
 - [VeriLoop Studio 与分栏查账工作台](#veriloop-studio)
 - [与其他开源科研 / 写论文工具对比](#how-veriloop-compares)
 - [冻结基准、115 次三领域 GPU 实证与外部审计](#benchmark-results)
@@ -76,6 +78,39 @@
    仅输入 arXiv 编号，`./veriloop ingest` 自动抓取 arXiv e-print 原始 LaTeX 源码、抽取公式/章节/超参与官方 GitHub 仓库，静态构建「**公式 ↔ 代码 `file:line` 对齐表**」（`wiki/INGEST_MAP.md`），并将未匹配到代码实现的公式自动加入 Layer-2 审计警戒清单。
 
 > **真实在线验证示例（`./veriloop ingest --arxiv 1706.04599 --repo examples/gpu-overnight-research/code`）：** 零 LLM 成本自动下载 Guo et al.（ICML 2017）原始 LaTeX（`13` 条公式、`14` 个章节、官方仓库 `github.com/gpleiss/temperature_scaling`），精准将 `calibration_methods.tex:L142 (scaling)` 与 `L152 (temp)` 对齐至 `fit_temperature_on_val`（`run_overnight_study.py:L241`），将 `definitions.tex:L70 (ece)` 对齐至 `compute_metrics_from_logits`（`L220`）。
+
+---
+
+<span id="veriloop-write"></span>
+## ✍️ VeriLoop-Write：全自动顶刊写作与 G8–G10 硬门禁自愈闭环
+
+接在 VeriLoop **G1–G7** 实验硬门禁下游，**[veriloop_write/](veriloop_write/README.md)** 将带 SHA-256 校验的只读真值快照 `verified_manifest.json`（可从 VeriLoop `paper_bind.py` 或 AERS/StatsPAI Step 8.5 `result.json` 一键导出）转化为可直接投稿的 Overleaf 工程与 PDF，彻底杜绝润色改数字、编造引用、夸大结论和 AI 模板腔：
+
+- **S8 顶刊风格锚定与缓存**：调 OpenAlex / Semantic Scholar / arXiv 自动抓取近 2 年 8–12 篇高相关范文，蒸馏并缓存 `veriloop_write/cache/style_cards/<venue>_<years>.md`（含高频学术动词、hedging 尺度、主动语态与机械连接词统计），同会议免重复抽卡。
+- **S9 锁真值起草 + 三合一精修（`venue-polish`）**：Pass 1 按 `verified_manifest.json` 分节起草；Pass 2 挂风格卡同步执行「学术替换 + 句式节奏 + 去 AI 腔」，并在任意门禁红灯时根据结构化 `violations.json` 自动局部重写（默认最多 3 轮）。
+- **G8–G10 + 图表合规 + 领域报告规范五重硬核把关**：
+  - **G8 事实/极性/稳健性 Diff 锁**：双向校验数字/95% CI/科学计数法 p 值（禁静默四舍五入、符号翻转与偷删区间）、`\cite{}`/`\ref{}`/`\label{}` 守恒、否定词与升降方向守恒、中英文 `claim_ceiling` 与 `forbidden_words` 上限，以及 `robustness_checks` 未通过时强制阻断因果断言。
+  - **G9 4 层引用核验与自动隔离**：arXiv ID → CrossRef/DataCite DOI → Semantic Scholar 标题/作者 → 摘要相关性与极性冲突检测；失败条目自动隔离至 `quarantined.bib` 并触发重写。
+  - **G10 去 AIGC 定量 Lint + 编译自愈**：中英文 AI 套话与连续机械连接词密度、段落句长标准差、Thomson 过长句（>45 词）、破折号过密、残留 bullet、工作流注释泄露、零宽字符/西里尔形近字清洗，以及 `latexmk`/`pdflatex` 零报错、零未定义引用与 `Overfull \hbox (>10pt)` 自愈重试。
+  - **出版级图表与色板审计（`./veriloop audit-figures`）**：纯标准库解析 PNG/JPEG/PDF/SVG，校验 DPI（≥300）、物理列宽（mm）、Alpha 通道、Type-3 字体、WCAG 2.2 sRGB 对比度与 CIE L* 灰度区分度，并拦截 C2PA/AI 生成器痕迹与双盲作者元数据泄露。
+  - **6 套可插拔领域报告规范包（`./veriloop checklist`）**：内置 `ml_venue`（NeurIPS/ICML/SIGIR/ACL）、`empirical_aer`（AER/SSCI/CSSCI）、`consort`、`consort_ai`、`strobe`、`prisma`，输出非打分制行号覆盖矩阵（可选 `--strict` 升级为硬门禁）。
+- **产物幂等双检查点与一键交付**：支持 `--mode full-auto`、`--mode gate-outline` 与 `--mode gate-draft`；人工修改磁盘上任意 `sections_v1/*.tex` 后执行 `--resume`，未改章节 0 轮复用快照，修改章节自动重走 G8–G10；最终一键打包 `overleaf_bundle.zip`、`AUDIT_REPORT.md` 与 `orca_event.json`。
+
+```bash
+# 1. 从 VeriLoop G7（或 AERS/StatsPAI）工作区导出带 SHA-256 的真值清单
+./veriloop export-manifest -w ./my_study -o ./artifacts/verified_manifest.json --require-passed
+
+# 2. 全自动写作 + G8–G10 自愈闭环（支持 sigir_sigconf / acl / neurips / icml / ssci_journal / cssci_zh）
+./veriloop write \
+  --manifest ./artifacts/verified_manifest.json \
+  --venue SIGIR --keywords "query routing, oracle headroom" \
+  --template sigir_sigconf --mode full-auto --max-retries 3
+
+# 3. 独立图表合规/WCAG 色板审计 & 领域报告规范检查
+./veriloop audit-figures figures/fig1.pdf --profile nature --check-anonymity
+./veriloop audit-figures --palette "#0072B2" "#D55E00" "#1F2937" --role graphical
+./veriloop checklist --tex overleaf_bundle/main.tex --pack empirical_aer --strict
+```
 
 ---
 
@@ -199,8 +234,8 @@ cd VeriLoop
 ./veriloop review-ui --report paper/sec/3_experiments.tex --logs paper/out/stats_summary.txt --bib paper/refs.bib --out review_ui.html
 
 # 5. 一键安装技能（本地 CLI 或主流 Coding Agent 跨平台插件）
-./veriloop install --core-only         # 安装核心四件套（research-loop + verifiable-gate + bestpaper-writing + milestone-dual-audit）
-./veriloop install --all               # 安装全部 90+ 科研技能 + 硬门控 + Best-Paper 写作 + 双模型里程碑审计
+./veriloop install --core-only         # 安装核心五件套（research-loop + verifiable-gate + bestpaper-writing + milestone-dual-audit + venue-polish）
+./veriloop install --all               # 安装全部 90+ 科研技能 + 硬门控 + Best-Paper / Venue-Polish 写作 + 双模型里程碑审计
 
 # 或直接按跨平台 Plugin 标准安装（Antigravity / Claude Code / Codex / Cursor / Vercel Skills CLI）
 agy plugin install https://github.com/shangliy/VeriLoop         # Antigravity (AGY)

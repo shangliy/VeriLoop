@@ -28,6 +28,7 @@ VERILOOP_CORE_SKILLS = frozenset({
     "bestpaper-writing",
     "milestone-dual-audit",
     "research-loop",
+    "venue-polish",
     "verifiable-gate",
 })
 

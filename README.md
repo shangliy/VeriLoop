@@ -46,6 +46,7 @@
 <span id="news"></span>
 ## News
 
+- **`[v5.1]`** Shipped **`veriloop_write/`** — the automated top-venue writing & **G8–G10 hard-gate self-healing loop** downstream of G7 (`./veriloop write`, `./veriloop export-manifest`, `./veriloop audit-figures`, `./veriloop checklist`, and `skills/venue-polish/SKILL.md`): S8 exemplar harvest + cached venue Style Cards, S9 manifest-locked drafting & 3-in-1 de-AI polish, **G8** bidirectional fact/sign-flip/CI/polarity/causal-robustness diff gate, **G9** 4-layer citation verification (arXiv → CrossRef/DataCite DOI → S2 → abstract relevance) with auto-`quarantined.bib`, **G10** EN/ZH de-AIGC + invisible/homoglyph hygiene + LaTeX compile self-healing, **artifact-idempotent multi-stage checkpoints** (`--mode gate-outline` / `gate-draft` + `--resume`), native **AERS/StatsPAI Step 8.5 `result.json`** bridge, **stdlib figure compliance & WCAG 2.2 palette auditor** (`ml_venue` / `nature` / `science` / `cell` / `plos` / `ssci_aer`), **6 pluggable reporting-guideline packs** (`ml_venue` / `empirical_aer` / `consort` / `consort_ai` / `strobe` / `prisma`), and turnkey **`overleaf_bundle.zip`** + **`AUDIT_REPORT.md`** delivery (`87` verifiable + `6` catalog tests passing).
 - **`[v5.0]`** Shipped the full-stack v5 engine (**`ingest`**, **`sandbox`** + `docker/Dockerfile.gpu`, **`research`** Level-1/2 orchestrator, **`studio`** SSE web cockpit, and **`compare-bench`** external auditor), expanded our local RTX 3060 Ti portfolio to **`115` runs across 3 compiled ICML PDFs (CV + GNN + RecSys, `416/416` traced)**, audited all 7 official `HKUDS/AI-Researcher` showcases (`25` forensically unlogged metrics flagged, `0/79` AST FPs), and launched the redesigned [Project Homepage](https://shangliy.github.io/VeriLoop/). Cross-platform CI (`ubuntu-latest` + `macos-latest`) passes **`68/68` core suites (`0` failures)**.
 - **`[v4.0]`** Completed the **42-run NVIDIA RTX 3060 Ti real-GPU overnight CV study** (`92.47 min`, `195/195` expanded PDF numbers traced, `14/14` live Wiki stage checks, `10/10` online-verified citations), plus byte-deterministic `paper_bind.py`, `review_ui.py`, and `pdf_audit.py`.
 - **`[v2.0–v3.0]`** Released the publicly committed **zero-override frozen benchmark** (`16` SHA-256 workspaces, `245` paired trials + `21` strictly unseen `SciIntegrity-Bench` scenarios), integrated [Best-Paper-Writing-Skill](https://github.com/shangliy/Best-Paper-Writing-Skill) (CC BY 4.0), and published the self-audited companion paper ([arXiv PDF](paper/main.pdf) · [ICML 8-page PDF](paper/main_icml2027.pdf)).
@@ -57,6 +58,7 @@
 
 - [News](#news)
 - [Two-Level Autonomous Research Entry](#two-level-entry)
+- [VeriLoop-Write: Automated Top-Venue Writing &amp; G8–G10 Self-Healing Loop](#veriloop-write)
 - [VeriLoop Studio &amp; Interactive Audit Workbench](#veriloop-studio)
 - [How VeriLoop Compares](#how-veriloop-compares)
 - [Benchmark Results, 115-Run GPU Portfolio &amp; External Audit](#benchmark-results)
@@ -78,6 +80,49 @@
    Provide reference arXiv IDs without a fixed design. `./veriloop ingest` downloads raw arXiv LaTeX e-print tarballs, extracts equations/sections/hyperparameters/GitHub links, aligns paper equations directly to baseline Python AST `file:line` symbols (`wiki/INGEST_MAP.md`), and flags unmatched equations into a Layer-2 verification watchlist.
 
 > **Live Verified Example (`./veriloop ingest --arxiv 1706.04599 --repo examples/gpu-overnight-research/code`):** Automatically fetches Guo et al. (ICML 2017) raw LaTeX sources (`13` equations, `14` sections, official repo `github.com/gpleiss/temperature_scaling`) and maps `calibration_methods.tex:L142 (scaling)` & `L152 (temp)` → `fit_temperature_on_val` (`run_overnight_study.py:L241`) and `definitions.tex:L70 (ece)` → `compute_metrics_from_logits` (`L220`) at `$0` LLM cost.
+
+---
+
+<span id="veriloop-write"></span>
+## ✍️ VeriLoop-Write: Automated Top-Venue Writing & G8–G10 Self-Healing Loop
+
+Downstream of VeriLoop's **G1–G7** experiment gates, **[`veriloop_write/`](veriloop_write/README.md)** turns a SHA-256-locked `verified_manifest.json` (exported from VeriLoop `paper_bind.py` or an AERS/StatsPAI Step 8.5 `result.json`) into a camera-ready, Overleaf-ready manuscript with zero silent numeric drift, zero hallucinated citations, and zero AI-slop prose:
+
+```text
+G1–G7 Verified Workspace ──▶ ./veriloop export-manifest ──▶ verified_manifest.json (SHA-256)
+                                                                     │
+  Phase 2 (S8)  OpenAlex / S2 / arXiv Exemplar Harvest (8–12 papers) ─▶ cached venue_style_card.md
+  Phase 3 (S9)  Pass 1: Manifest-Locked Section Draft ──▶ Pass 2: 3-in-1 venue-polish Refinement
+  Phase 4       Hard Self-Healing Loop (up to N rounds via violations.json):
+                  ├─ G8  Fact, CI, p-Value, Sign-Flip, Polarity, Cite & Causal-Robustness Diff Gate
+                  ├─ G9  4-Layer Citation Verification (arXiv → CrossRef/DataCite DOI → S2 → Abstract)
+                  │      + Auto-Quarantine of fabricated/mismatched entries into quarantined.bib
+                  ├─ G10 EN/ZH De-AIGC Lint + Invisible/Homoglyph Hygiene + Thomson Run-On + LaTeX Compile Self-Heal
+                  ├─ Figure Compliance Gate (stdlib PNG/JPEG/PDF/SVG DPI, Type-3, WCAG 2.2, C2PA & Anonymity)
+                  └─ Pluggable Reporting Checklists (ML/NeurIPS, AER/SSCI, CONSORT, CONSORT-AI, STROBE, PRISMA)
+                                                                     ▼
+                overleaf_bundle.zip + compiled main.pdf + AUDIT_REPORT.md + orca_event.json
+```
+
+- **Human-in-the-Loop Artifact-Idempotent Checkpoints:** Run unattended (`--mode full-auto`), pause after outline & claims (`--mode gate-outline`), or pause after G8–G10 section clearance before final compilation (`--mode gate-draft`). Edit any `sections_v1/*.tex` on disk and run `--resume` — unchanged verified sections reuse their SHA-256 checkpoint with `0` extra rounds while human-edited sections automatically re-run G8–G10.
+- **Cross-Discipline Templates & Standards:** Supports `sigir_sigconf`, `acl`, `neurips`, `icml`, `ssci_journal`, `cssci_zh`, and `article`, plus `ml_venue`, `nature`, `science`, `cell`, `plos`, and `ssci_aer` figure profiles.
+- **Reusable Agent Skill:** Ships [`skills/venue-polish/SKILL.md`](skills/venue-polish/SKILL.md) (also installed by `./veriloop install --core-only`) for Claude Code, Codex CLI, Cursor, and Antigravity.
+
+```bash
+# 1. Export SHA-256-locked manifest from a VeriLoop G7 (or AERS/StatsPAI) workspace
+./veriloop export-manifest -w ./my_study -o ./artifacts/verified_manifest.json --require-passed
+
+# 2. Full-auto writing + G8-G10 self-healing loop -> Overleaf ZIP + PDF + AUDIT_REPORT.md
+./veriloop write \
+  --manifest ./artifacts/verified_manifest.json \
+  --venue SIGIR --keywords "query routing, oracle headroom" \
+  --template sigir_sigconf --mode full-auto --max-retries 3
+
+# 3. Standalone Figure Compliance / WCAG Palette & Reporting-Guideline Checklist gates
+./veriloop audit-figures figures/fig1.pdf --profile nature --check-anonymity
+./veriloop audit-figures --palette "#0072B2" "#D55E00" "#1F2937" --role graphical
+./veriloop checklist --tex overleaf_bundle/main.tex --pack empirical_aer --strict
+```
 
 ---
 
@@ -249,6 +294,10 @@ npx skills add shangliy/VeriLoop --list                         # Vercel Skills 
 | Command | Purpose |
 |---|---|
 | `./veriloop research -w <ws> --level 1\|2 [args...]` | Unified **Level-1 (Idea+Repo) & Level-2 (Reference Papers → Gap → Innovation)** crash-resumable 7-stage orchestrator wired into `paper-bind` and dual-layer hard blocking |
+| `./veriloop write --manifest <verified_manifest.json> [args...]` | **VeriLoop-Write (S8–S9 + G8–G10)**: venue exemplar harvest, cached Style Card, manifest-locked draft + 3-in-1 `venue-polish`, self-healing G8/G9/G10 + compile loop, `overleaf_bundle.zip` & `AUDIT_REPORT.md` |
+| `./veriloop export-manifest -w <ws> -o <verified_manifest.json>` | Export SHA-256-locked `verified_manifest.json` from a VeriLoop G1–G7 (`paper_bind.py`) or AERS/StatsPAI Step 8.5 (`result.json`) workspace |
+| `./veriloop audit-figures <figs...> [--profile ...] [--palette ...]` | Zero-dep binary **figure compliance, WCAG 2.2 palette contrast, Type-3 font, C2PA & anonymity metadata** auditor (`ml_venue` / `nature` / `science` / `cell` / `plos` / `ssci_aer`) |
+| `./veriloop checklist --tex <file> --pack <pack> [--strict]` | Pluggable non-scoring **domain reporting-guideline coverage audit** (`ml_venue`, `empirical_aer`, `consort`, `consort_ai`, `strobe`, `prisma`; optional `--strict` hard block) |
 | `./veriloop ingest -w <ws> [--arxiv ID...] [--repo URL\|DIR]` | Download **arXiv LaTeX sources** & statically index baseline repos via Python AST → `wiki/INGEST_MAP.md` (**Formula ↔ Code `file:line` alignment + unmatched watchlist**) |
 | `./veriloop sandbox -w <ws> [--mode local\|docker] --cmd "..."` | Run experiments locally (zero-dep) or inside an isolated **Docker GPU container** (`docker/Dockerfile.gpu`, `:ro` data mount, NaN/OOM watchdog, SHA-256 ledger) |
 | `./veriloop studio -w <ws> [--port 8765] [--export-html out.html]` | Launch **VeriLoop Studio** zero-dep local Web cockpit (Level-1/2 Launcher + Live SSE Monitor & Gates + embedded Split-Pane Audit Workbench) |
@@ -273,10 +322,11 @@ npx skills add shangliy/VeriLoop --list                         # Vercel Skills 
 | Path | Contents |
 |---|---|
 | `veriloop` | Unified zero-dependency CLI entry point |
+| `veriloop_write/` | Automated top-venue writing & **G8–G10** hard-gate self-healing package (`stages/s8_*`, `s9_*`, `gates/g8_fact_lock.py`, `g9_citation_verify.py`, `g10_prose_and_tex.py`, `figure_audit.py`, `reporting_checklist.py`, `run_pipeline.py`, `export_manifest.py`) |
 | `tools/` | `paper_ingest.py`, `sandbox_runner.py`, `research_orchestrator.py`, `studio_server.py`, `verifiable_gate.py`, `paper_bind.py`, `review_ui.py`, `pdf_audit.py`, `install_veriloop.sh` |
 | `docker/Dockerfile.gpu` | Optional PyTorch 2.x CUDA container image for `--sandbox docker` isolation |
 | `docs/` | GitHub Pages homepage ([docs/index.html](docs/index.html)), interactive live demos (`docs/demo/`), architecture assets (`docs/assets/`), and upstream ARIS documentation (`docs/ARIS_UPSTREAM_README.md`) |
-| `skills/` (90+ skills) | Core VeriLoop suite (`research-loop`, `verifiable-gate`, `milestone-dual-audit`, `bestpaper-writing`) + full research lifecycle skills incorporating MIT-licensed upstream ARIS workflows |
+| `skills/` (90+ skills) | Core VeriLoop suite (`research-loop`, `verifiable-gate`, `milestone-dual-audit`, `bestpaper-writing`, `venue-polish`) + full research lifecycle skills incorporating MIT-licensed upstream ARIS workflows |
 | `eval/` | Controlled benchmark harness (`run_benchmark.py`, `conditions.py`, `blind_judge.py`, `aggregate_tables.py`) & frozen v2/unseen artifacts |
 | `examples/` | `gpu-overnight-research/` (42-run RTX 3060 Ti study), `gpu-dl-benchmark/` (12-run showcase), `veriloop-walkthrough/`, `mini-ml/`, `live-showcase/` |
 | `paper/` | Self-audited companion paper: [main.pdf](paper/main.pdf) (arXiv), [main_icml2027.pdf](paper/main_icml2027.pdf) (ICML 2027 8-page), `sec/*.tex`, `figures/*.pdf` |

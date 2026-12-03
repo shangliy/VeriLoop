@@ -1,0 +1,69 @@
+# VeriLoop-Write default configuration (Plan A: S8-S9 + G8-G10)
+venue:
+  name: SIGIR
+  years: [2025, 2026]
+  template: sigir_sigconf
+  exemplar_count: 10
+  language: en
+
+pipeline:
+  mode: full-auto          # full-auto | gate-outline | gate-draft
+  max_retries: 3           # max self-healing rewrite rounds per section
+  sections:
+    - abstract
+    - introduction
+    - related_work
+    - method
+    - experiments
+    - conclusion
+
+backend:
+  provider: deterministic  # deterministic | claude-cli | codex-cli | gemini-cli | openai-compat
+  model: default
+  timeout_seconds: 180
+  temperature: 0.2
+
+gates:
+  g8:
+    require_manifest_passed: true
+    verify_manifest_sha256: true
+    strict_cite_conservation: true
+    strict_ref_conservation: true
+    strict_fact_retention: true
+    check_polarity_flip: true
+    check_robustness_gate: true
+    allow_rounding: false
+  g9:
+    online: false          # set true for live arXiv/CrossRef/DataCite/S2 checks
+    min_title_overlap: 0.60
+    min_relevance_overlap: 0.08
+    quarantine_filename: quarantined.bib
+  g10:
+    en_max_cliche_hits: 0
+    en_max_cliche_per_100w: 0.5
+    en_max_connector_start_ratio: 0.20
+    en_max_consecutive_connectors: 1
+    zh_max_cliche_hits: 0
+    zh_max_consecutive_connectors: 1
+    min_sentence_len_std_en: 2.5
+    min_sentence_len_std_zh: 4.0
+    min_sentences_for_variance: 4
+    max_sentence_words_en: 45
+    max_em_dashes: 2
+    forbid_prose_bullets: true
+    forbid_workflow_leaks: true
+    forbid_invisible_or_homoglyphs: true
+    max_overfull_hbox_pt: 10.0
+    latex_engine: auto     # auto (latexmk -> pdflatex fallback) | latexmk | pdflatex | xelatex
+  figure_audit:
+    profile: auto          # auto | ml_venue | nature | science | cell | plos | ssci_aer
+    check_anonymity: true
+  reporting_checklist:
+    pack: auto             # auto | ml_venue | empirical_aer | consort | consort_ai | strobe | prisma | none
+    strict: false          # set true to hard-block on missing reporting checklist topics
+
+notifications:
+  orca_bus: true
+  ntfy_url: ""             # optional, e.g. https://ntfy.sh/my-veriloop-topic
+  telegram_bot_token: ""   # optional, or env TELEGRAM_BOT_TOKEN
+  telegram_chat_id: ""     # optional, or env TELEGRAM_CHAT_ID
