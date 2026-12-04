@@ -18,15 +18,17 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from veriloop_write.core import stamp_manifest
-from veriloop_write.gates.figure_audit import audit_figure_file, audit_palette
+from veriloop_write.gates.figure_audit import audit_figure_file, audit_palette, render_figure_qa_sheet
 from veriloop_write.gates.g8_fact_lock import run_g8_fact_lock
 from veriloop_write.gates.g9_citation_verify import run_g9_citation_verify
 from veriloop_write.gates.g10_prose_and_tex import parse_latex_log, run_g10_prose_and_tex
 from veriloop_write.gates.reporting_checklist import REPORTING_PACKS, audit_reporting_checklist
 from veriloop_write.run_pipeline import run_pipeline
 from veriloop_write.stages.s8_exemplar_harvest import harvest_exemplars
+from veriloop_write.stages.s8_figure_forge import VISUAL_MODES, forge_figure
 from veriloop_write.stages.s8_style_card import distill_style_card
 from veriloop_write.stages.s9_venue_polish import polish_section
+from tools.find_skill import discover_skills, rank_skills
 
 
 def _sample_manifest() -> dict:
@@ -785,16 +787,41 @@ class TestVeriLoopWritePipelineEndToEnd(unittest.TestCase):
             self.assertTrue((out_dir / "audit_report.json").is_file())
 
 
-def _make_png_bytes(width: int, height: int, *, dpi: int = 300, alpha: bool = False, text_chunks: list[bytes] | None = None) -> bytes:
+def _make_png_bytes(
+    width: int,
+    height: int,
+    *,
+    dpi: int = 300,
+    alpha: bool = False,
+    text_chunks: list[bytes] | None = None,
+    border_clipped: bool = False,
+    include_idat: bool = False,
+) -> bytes:
     def _chunk(ctype: bytes, body: bytes) -> bytes:
         crc = zlib.crc32(ctype + body) & 0xFFFFFFFF
         return struct.pack(">I", len(body)) + ctype + body + struct.pack(">I", crc)
 
     color_type = 6 if alpha else 2
+    bpp = 4 if alpha else 3
     ihdr = struct.pack(">IIBBBBB", width, height, 8, color_type, 0, 0, 0)
     ppm = int(round(dpi / 0.0254))
     phys = struct.pack(">IIB", ppm, ppm, 1)
     out = b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr) + _chunk(b"pHYs", phys)
+    if include_idat:
+        white_px = b"\xff\xff\xff\xff" if alpha else b"\xff\xff\xff"
+        dark_px = b"\x10\x20\x30\xff" if alpha else b"\x10\x20\x30"
+        rows = []
+        for y in range(height):
+            if border_clipped:
+                row = dark_px * width
+            else:
+                # White outer margins (10px), dark box in center
+                if 10 <= y < height - 10:
+                    row = (white_px * 10) + (dark_px * max(0, width - 20)) + (white_px * 10)
+                else:
+                    row = white_px * width
+            rows.append(b"\x00" + row[: width * bpp])
+        out += _chunk(b"IDAT", zlib.compress(b"".join(rows)))
     for tc in text_chunks or []:
         out += _chunk(b"tEXt", tc)
     out += _chunk(b"IEND", b"")
@@ -917,6 +944,88 @@ class TestFigureAuditAndReportingChecklist(unittest.TestCase):
             )
             self.assertEqual(p_chk.returncode, 2)
             self.assertIn("REPORTING_CHECKLIST (consort): BLOCKED", p_chk.stdout)
+
+    def test_border_ink_aspect_qa_sheet_and_figure_forge_pipeline(self):
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            clean_png = td_p / "clean_margin.png"
+            clean_png.write_bytes(_make_png_bytes(240, 220, dpi=300, include_idat=True, border_clipped=False))
+            r_clean = audit_figure_file(clean_png, profile="ml_venue")
+            self.assertTrue(r_clean["passed"], msg=r_clean["violations"])
+            self.assertEqual(r_clean["metadata"]["border_ink"]["clipped_sides"], [])
+
+            clipped_png = td_p / "clipped.png"
+            clipped_png.write_bytes(_make_png_bytes(240, 220, dpi=300, include_idat=True, border_clipped=True))
+            r_clip = audit_figure_file(clipped_png, profile="ml_venue")
+            self.assertFalse(r_clip["passed"])
+            self.assertIn("FIGURE_BORDER_CLIPPED", {v["code"] for v in r_clip["violations"]})
+
+            tiny_wide = td_p / "tiny_wide.png"
+            tiny_wide.write_bytes(_make_png_bytes(1000, 120, dpi=300))
+            r_tw = audit_figure_file(tiny_wide, profile="ml_venue")
+            tw_codes = {v["code"] for v in r_tw["violations"]}
+            self.assertIn("FIGURE_BAD_ASPECT_RATIO", tw_codes)
+            self.assertIn("FIGURE_TOO_SMALL", tw_codes)
+
+            # FigureForge two-stage SVG generation across modes passes figure_audit WCAG + dimensions
+            self.assertEqual(len(VISUAL_MODES), 8)
+            svg_out = td_p / "fig1_framework.svg"
+            ff1 = forge_figure(
+                "framework",
+                "VeriLoop Evidence-Locked Research Architecture",
+                svg_out,
+                venue="NeurIPS",
+                manifest=_sample_manifest(),
+                cache_dir=td_p / "fc",
+            )
+            self.assertTrue(ff1["passed"], msg=ff1["audit"]["violations"])
+            self.assertFalse(ff1["style_card_from_cache"])
+            self.assertTrue(svg_out.is_file())
+
+            # Second call hits cached figure style card
+            ff2 = forge_figure(
+                "framework",
+                "VeriLoop Evidence-Locked Research Architecture",
+                td_p / "fig1_framework_2.svg",
+                venue="NeurIPS",
+                manifest=_sample_manifest(),
+                cache_dir=td_p / "fc",
+            )
+            self.assertTrue(ff2["style_card_from_cache"])
+
+            # Render static zero-build QA contact sheet
+            qa_html = render_figure_qa_sheet([r_clean, r_clip, ff1["audit"]], td_p / "figure_qa_sheet.html")
+            qa_txt = qa_html.read_text(encoding="utf-8")
+            self.assertIn("VeriLoop Figure Compliance", qa_txt)
+            self.assertIn("FIGURE_BORDER_CLIPPED", qa_txt)
+            self.assertIn("<svg", qa_txt)
+
+    def test_unified_bilingual_skill_router_and_external_mounts(self):
+        with tempfile.TemporaryDirectory() as td:
+            ext_dir = Path(td) / "aers_mock/skills/staggered-did"
+            ext_dir.mkdir(parents=True)
+            (ext_dir / "SKILL.md").write_text(
+                "---\nname: staggered-did\ndescription: Staggered difference-in-differences event study with Callaway-Sant'Anna estimator.\n---\n# DiD\n",
+                encoding="utf-8",
+            )
+            skills = discover_skills(extra_dirs=[Path(td) / "aers_mock/skills"])
+            zh_hits = rank_skills("降低中文论文 AIGC 顶刊润色", skills, top_k=3)
+            self.assertEqual(zh_hits[0]["qualified_name"], "veriloop::venue-polish")
+
+            did_hits = rank_skills("staggered difference-in-differences event study", skills, top_k=3)
+            self.assertEqual(did_hits[0]["name"], "staggered-did")
+            self.assertEqual(did_hits[0]["tier"], "external")
+
+            # CLI test
+            p_fs = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "veriloop"), "find-skill", "citation verification bibtex", "--json"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(p_fs.returncode, 0, msg=p_fs.stdout + p_fs.stderr)
+            payload = json.loads(p_fs.stdout)
+            self.assertGreater(payload["count"], 0)
+            self.assertTrue(any("citation" in r["name"] for r in payload["results"]))
 
 
 if __name__ == "__main__":

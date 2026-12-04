@@ -25,12 +25,15 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import base64
+import html
 import json
 import math
 import re
 import struct
 import sys
 import xml.etree.ElementTree as ET
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -182,6 +185,101 @@ def audit_palette(
     }
 
 
+def _paeth(a: int, b: int, c: int) -> int:
+    p = a + b - c
+    pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+    if pa <= pb and pa <= pc:
+        return a
+    return b if pb <= pc else c
+
+
+def _compute_png_border_ink(
+    idat_bytes: bytes, width: int, height: int, bit_depth: int, color_type: int
+) -> dict[str, Any] | None:
+    """Pure-stdlib PNG scanline unfilter + 4-border ink ratio detector (inspired by topconf-paper-figure-gallery).
+
+    Detects edge-clipped figures by measuring the fraction of dark/ink pixels touching
+    the outermost top, bottom, left, and right border edges (2px band).
+    """
+    if bit_depth != 8 or color_type not in (0, 2, 4, 6) or width <= 0 or height <= 0:
+        return None
+    if width * height > 25_000_000:  # guard memory on huge images
+        return None
+    bpp = {0: 1, 2: 3, 4: 2, 6: 4}[color_type]
+    stride = width * bpp
+    try:
+        raw = zlib.decompress(idat_bytes)
+    except Exception:
+        return None
+    if len(raw) < height * (stride + 1):
+        return None
+
+    # Reconstruct unfiltered scanlines (only need top/bottom rows + left/right columns!)
+    prev = bytearray(stride)
+    pos = 0
+    band = min(2, max(1, min(width, height) // 50))
+
+    edge_ink = {"top": 0, "bottom": 0, "left": 0, "right": 0}
+    edge_tot = {"top": 0, "bottom": 0, "left": 0, "right": 0}
+
+    def _is_ink(row_buf: bytearray, col: int) -> bool:
+        off = col * bpp
+        if color_type == 0:
+            return row_buf[off] < 235
+        if color_type == 4:
+            return row_buf[off + 1] > 20 and row_buf[off] < 235
+        r, g, b = row_buf[off], row_buf[off + 1], row_buf[off + 2]
+        if color_type == 6 and row_buf[off + 3] <= 20:
+            return False
+        return (r < 235) or (g < 235) or (b < 235)
+
+    for y in range(height):
+        ftype = raw[pos]
+        pos += 1
+        cur = bytearray(raw[pos : pos + stride])
+        pos += stride
+        if ftype == 1:  # Sub
+            for i in range(bpp, stride):
+                cur[i] = (cur[i] + cur[i - bpp]) & 0xFF
+        elif ftype == 2:  # Up
+            for i in range(stride):
+                cur[i] = (cur[i] + prev[i]) & 0xFF
+        elif ftype == 3:  # Average
+            for i in range(stride):
+                left = cur[i - bpp] if i >= bpp else 0
+                cur[i] = (cur[i] + ((left + prev[i]) >> 1)) & 0xFF
+        elif ftype == 4:  # Paeth
+            for i in range(stride):
+                a = cur[i - bpp] if i >= bpp else 0
+                b = prev[i]
+                c = prev[i - bpp] if i >= bpp else 0
+                cur[i] = (cur[i] + _paeth(a, b, c)) & 0xFF
+
+        if y < band:
+            edge_tot["top"] += width
+            for x in range(width):
+                if _is_ink(cur, x):
+                    edge_ink["top"] += 1
+        if y >= height - band:
+            edge_tot["bottom"] += width
+            for x in range(width):
+                if _is_ink(cur, x):
+                    edge_ink["bottom"] += 1
+        for x in range(band):
+            edge_tot["left"] += 1
+            if _is_ink(cur, x):
+                edge_ink["left"] += 1
+        for x in range(width - band, width):
+            edge_tot["right"] += 1
+            if _is_ink(cur, x):
+                edge_ink["right"] += 1
+        prev = cur
+
+    ratios = {side: round(edge_ink[side] / max(1, edge_tot[side]), 4) for side in edge_ink}
+    clipped_sides = [side for side, r in ratios.items() if r > 0.15]
+    return {"ratios": ratios, "clipped_sides": clipped_sides}
+
+
 def _inspect_png(data: bytes) -> dict[str, Any]:
     info: dict[str, Any] = {
         "format": "png",
@@ -190,6 +288,7 @@ def _inspect_png(data: bytes) -> dict[str, Any]:
         "dpi_x": None,
         "dpi_y": None,
         "has_alpha": False,
+        "border_ink": None,
         "ai_metadata_hits": [],
         "author_metadata": [],
     }
@@ -198,13 +297,16 @@ def _inspect_png(data: bytes) -> dict[str, Any]:
         return info
     pos = 8
     n = len(data)
+    bit_depth = 8
+    color_type = 2
+    idat_parts: list[bytes] = []
     while pos + 8 <= n:
         length, ctype = struct.unpack(">I4s", data[pos : pos + 8])
         pos += 8
         chunk = data[pos : pos + length]
         pos += length + 4  # skip CRC
         if ctype == b"IHDR" and len(chunk) >= 13:
-            w, h, _depth, color_type = struct.unpack(">IIBB", chunk[:10])
+            w, h, bit_depth, color_type = struct.unpack(">IIBB", chunk[:10])
             info["width_px"] = w
             info["height_px"] = h
             info["has_alpha"] = color_type in (4, 6)
@@ -213,6 +315,8 @@ def _inspect_png(data: bytes) -> dict[str, Any]:
             if unit == 1:  # pixels per meter
                 info["dpi_x"] = round(ppu_x * 0.0254, 1)
                 info["dpi_y"] = round(ppu_y * 0.0254, 1)
+        elif ctype == b"IDAT":
+            idat_parts.append(chunk)
         elif ctype in (b"tEXt", b"iTXt", b"zTXt"):
             txt = chunk.decode("latin-1", errors="ignore")
             if AI_METADATA_MARKERS.search(txt):
@@ -221,6 +325,10 @@ def _inspect_png(data: bytes) -> dict[str, Any]:
                 info["author_metadata"].append(txt[:80])
         elif ctype == b"IEND":
             break
+    if idat_parts and info["width_px"] and info["height_px"]:
+        info["border_ink"] = _compute_png_border_ink(
+            b"".join(idat_parts), info["width_px"], info["height_px"], bit_depth, color_type
+        )
     return info
 
 
@@ -529,6 +637,51 @@ def audit_figure_file(
                 }
             )
 
+    # 10. Border-ink edge clipping & aspect-ratio / minimum-size checks (inspired by topconf-paper-figure-gallery)
+    b_ink = meta.get("border_ink")
+    if isinstance(b_ink, dict) and b_ink.get("clipped_sides"):
+        violations.append(
+            {
+                "gate": "G10_FIGURE",
+                "code": "FIGURE_BORDER_CLIPPED",
+                "severity": "ERROR",
+                "offending": b_ink,
+                "message": (
+                    f"Figure {fp.name} has heavy ink touching edge(s) {b_ink['clipped_sides']} "
+                    f"(ratios={b_ink['ratios']}), indicating likely border clipping."
+                ),
+                "fix_hint": "Add clean white padding/margins around the figure canvas (`bbox_inches='tight', pad_inches=0.1`).",
+            }
+        )
+
+    w_dim = meta.get("width_px") or meta.get("width_mm")
+    h_dim = meta.get("height_px") or meta.get("height_mm")
+    if w_dim and h_dim and h_dim > 0:
+        aspect = float(w_dim) / float(h_dim)
+        if aspect > 5.0 or aspect < 0.2:
+            violations.append(
+                {
+                    "gate": "G10_FIGURE",
+                    "code": "FIGURE_BAD_ASPECT_RATIO",
+                    "severity": "ERROR",
+                    "offending": round(aspect, 2),
+                    "message": f"Figure {fp.name} has extreme aspect ratio ({aspect:.2f}; expected 0.2..5.0).",
+                    "fix_hint": "Rebalance panel layout to a clean single-column or two-column aspect ratio.",
+                }
+            )
+    if meta.get("width_px") is not None and meta.get("height_px") is not None:
+        if min(meta["width_px"], meta["height_px"]) < 200:
+            violations.append(
+                {
+                    "gate": "G10_FIGURE",
+                    "code": "FIGURE_TOO_SMALL",
+                    "severity": "ERROR",
+                    "offending": {"width_px": meta["width_px"], "height_px": meta["height_px"]},
+                    "message": f"Raster figure {fp.name} ({meta['width_px']}x{meta['height_px']} px) is too small (<200 px).",
+                    "fix_hint": "Export at publication size (>= 300 DPI, >= 1000 px wide for single column).",
+                }
+            )
+
     return {
         "figure": str(fp),
         "profile": profile,
@@ -539,6 +692,80 @@ def audit_figure_file(
     }
 
 
+def render_figure_qa_sheet(fig_reports: list[dict[str, Any]], out_html: str | Path) -> Path:
+    """Render a zero-build static HTML figure QA contact sheet (inspired by topconf-paper-figure-gallery)."""
+    cards: list[str] = []
+    for fr in fig_reports:
+        fp = Path(fr["figure"])
+        meta = fr.get("metadata") or {}
+        fmt = meta.get("format", "")
+        passed = bool(fr.get("passed"))
+        badge_cls = "pass" if passed else "fail"
+        badge_txt = "PASS" if passed else f"BLOCKED ({len(fr.get('violations') or [])})"
+
+        preview = "<div class='no-preview'>Vector / Binary Preview Unavailable</div>"
+        if fp.is_file() and fmt == "svg":
+            preview = f"<div class='svg-wrap'>{fp.read_text(encoding='utf-8', errors='ignore')}</div>"
+        elif fp.is_file() and fmt in ("png", "jpeg"):
+            b64 = base64.b64encode(fp.read_bytes()).decode("ascii")
+            mime = "image/png" if fmt == "png" else "image/jpeg"
+            preview = f"<img src='data:{mime};base64,{b64}' alt='{html.escape(fp.name)}'/>"
+        elif fp.is_file() and fmt == "pdf":
+            preview = f"<div class='no-preview'>PDF Vector Artifact ({meta.get('width_mm')} × {meta.get('height_mm')} mm)</div>"
+
+        dims = (
+            f"{meta.get('width_px')}×{meta.get('height_px')} px (DPI: {meta.get('dpi_x')})"
+            if meta.get("width_px")
+            else f"{meta.get('width_mm')}×{meta.get('height_mm')} mm"
+        )
+        v_list = "".join(
+            f"<li><code>{html.escape(v['code'])}</code>: {html.escape(v['message'])}</li>"
+            for v in (fr.get("violations") or [])
+        )
+        cards.append(
+            f"<article class='card'>"
+            f"<header><strong>{html.escape(fp.name)}</strong><span class='badge {badge_cls}'>{badge_txt}</span></header>"
+            f"<div class='preview'>{preview}</div>"
+            f"<div class='meta'>Profile: <code>{html.escape(str(fr.get('profile')))}</code> · Format: <code>{html.escape(fmt)}</code> · {html.escape(dims)}</div>"
+            f"{('<ul class=\"viols\">' + v_list + '</ul>') if v_list else ''}"
+            f"</article>"
+        )
+
+    doc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>VeriLoop Figure QA Contact Sheet</title>
+<style>
+  body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f6f1; color: #1f2937; margin: 24px; }}
+  h1 {{ font-size: 20px; margin-bottom: 6px; }}
+  p.sub {{ color: #4b5563; margin-top: 0; font-size: 13px; }}
+  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; margin-top: 18px; }}
+  .card {{ background: #fff; border: 1px solid #d6d3cb; border-radius: 8px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }}
+  .card header {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }}
+  .badge {{ font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }}
+  .badge.pass {{ background: #e6f5f0; color: #006b54; }}
+  .badge.fail {{ background: #fdf1e8; color: #d55e00; }}
+  .preview {{ background: #fafafa; border: 1px dashed #d6d3cb; border-radius: 6px; padding: 10px; min-height: 120px; display: flex; align-items: center; justify-content: center; overflow: hidden; }}
+  .preview img, .svg-wrap svg {{ max-width: 100%; height: auto; display: block; }}
+  .no-preview {{ font-size: 12px; color: #6b7280; }}
+  .meta {{ font-size: 12px; color: #4b5563; margin-top: 10px; }}
+  .viols {{ margin: 8px 0 0; padding-left: 18px; font-size: 12px; color: #9a3412; }}
+</style>
+</head>
+<body>
+  <h1>VeriLoop Figure Compliance &amp; QA Contact Sheet</h1>
+  <p class="sub">Static zero-build inspection sheet — verify visual clarity, margins, typography, and WCAG contrast before submission.</p>
+  <section class="grid">{''.join(cards)}</section>
+</body>
+</html>
+"""
+    op = Path(out_html)
+    op.parent.mkdir(parents=True, exist_ok=True)
+    op.write_text(doc, encoding="utf-8")
+    return op
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Figure Compliance, WCAG Palette & Metadata Hygiene Gate")
     ap.add_argument("figures", nargs="*", help="Figure file path(s) (.pdf/.png/.jpg/.svg)")
@@ -547,6 +774,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--palette", nargs="*", default=[], help="Optional hex color list to audit for WCAG contrast")
     ap.add_argument("--background", default="#FFFFFF", help="Background hex color for palette audit")
     ap.add_argument("--role", choices=["graphical", "text"], default="graphical")
+    ap.add_argument("--qa-html", default=None, help="Optional static figure_qa_sheet.html output path")
     ap.add_argument("--out-json", default=None, help="Optional output JSON report path")
     args = ap.parse_args(argv)
 
@@ -556,6 +784,9 @@ def main(argv: list[str] | None = None) -> int:
         results["figures"].append(r)
         if not r["passed"]:
             results["passed"] = False
+
+    if args.qa_html and results["figures"]:
+        render_figure_qa_sheet(results["figures"], args.qa_html)
 
     if args.palette:
         pr = audit_palette(args.palette, background=args.background, role=args.role)

@@ -13,13 +13,14 @@ veriloop_write/
 ├── stages/
 │   ├── s8_exemplar_harvest.py   # OpenAlex / Semantic Scholar / arXiv 8-12 exemplar harvester (+ offline/fixture cache)
 │   ├── s8_style_card.py         # Venue Style Card distillation & per-venue cache (`cache/style_cards/<venue>_<years>.md`)
+│   ├── s8_figure_forge.py       # Two-stage FigureForge (8 visual modes -> figure_style_card.md -> editable WCAG SVG)
 │   ├── s9_locked_draft.py       # Pass 1: Manifest-locked outline & section drafting
 │   └── s9_venue_polish.py       # Pass 2: 3-in-1 `venue-polish` refinement + violations.json self-healing repair
 ├── gates/
 │   ├── g8_fact_lock.py          # [G8] Bidirectional numeric/CI/p-value/sign-flip/polarity/cite/causal-robustness diff gate
 │   ├── g9_citation_verify.py    # [G9] 4-layer citation verify (arXiv -> CrossRef/DataCite DOI -> S2 -> abstract) + quarantined.bib
 │   ├── g10_prose_and_tex.py     # [G10] EN/ZH de-AIGC, invisible/homoglyph hygiene, Thomson >45w run-on, latexmk/pdflatex check
-│   ├── figure_audit.py          # [Figure Gate] Stdlib PNG/JPEG/PDF/SVG DPI, width, Type-3, WCAG 2.2 contrast, C2PA & anonymity
+│   ├── figure_audit.py          # [Figure Gate] Stdlib PNG/JPEG/PDF/SVG DPI, border_ink clipping, aspect, Type-3, WCAG 2.2, C2PA & QA HTML
 │   └── reporting_checklist.py   # [Checklist] 6 pluggable non-scoring packs (ml_venue, empirical_aer, consort, consort_ai, strobe, prisma)
 ├── skills/venue-polish/SKILL.md # Portable 2-stage writing skill for Claude Code / Codex / Cursor / Antigravity
 └── cache/style_cards/           # Cached per-venue style cards (e.g., `sigir_2025_2026.md`)

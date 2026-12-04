@@ -92,9 +92,19 @@
   - **G8 事实/极性/稳健性 Diff 锁**：双向校验数字/95% CI/科学计数法 p 值（禁静默四舍五入、符号翻转与偷删区间）、`\cite{}`/`\ref{}`/`\label{}` 守恒、否定词与升降方向守恒、中英文 `claim_ceiling` 与 `forbidden_words` 上限，以及 `robustness_checks` 未通过时强制阻断因果断言。
   - **G9 4 层引用核验与自动隔离**：arXiv ID → CrossRef/DataCite DOI → Semantic Scholar 标题/作者 → 摘要相关性与极性冲突检测；失败条目自动隔离至 `quarantined.bib` 并触发重写。
   - **G10 去 AIGC 定量 Lint + 编译自愈**：中英文 AI 套话与连续机械连接词密度、段落句长标准差、Thomson 过长句（>45 词）、破折号过密、残留 bullet、工作流注释泄露、零宽字符/西里尔形近字清洗，以及 `latexmk`/`pdflatex` 零报错、零未定义引用与 `Overfull \hbox (>10pt)` 自愈重试。
-  - **出版级图表与色板审计（`./veriloop audit-figures`）**：纯标准库解析 PNG/JPEG/PDF/SVG，校验 DPI（≥300）、物理列宽（mm）、Alpha 通道、Type-3 字体、WCAG 2.2 sRGB 对比度与 CIE L* 灰度区分度，并拦截 C2PA/AI 生成器痕迹与双盲作者元数据泄露。
+  - **出版级图表与色板审计（`./veriloop audit-figures`）**：纯标准库解析 PNG/JPEG/PDF/SVG，校验 DPI（≥300）、物理列宽（mm）、Alpha 通道、Type-3 字体、WCAG 2.2 sRGB 对比度与 CIE L* 灰度区分度、**PNG 四边 `border_ink` 边缘截断与异常长宽比**，拦截 C2PA/AI 生成器痕迹与双盲作者元数据泄露，并自动生成零构建 **`figure_qa_sheet.html`** 图表联系表。
+  - **两阶段主图生成（`./veriloop figure-forge`）**：借鉴 `topconf-paper-figure-gallery` FigureForge 8 类视觉模式（`framework` / `pipeline` / `architecture` / `conceptual` / `teaser` / `taxonomy` / `results` / `comparison`），先蒸馏并缓存视觉布局卡再生成可编辑高对比度矢量 SVG。
   - **6 套可插拔领域报告规范包（`./veriloop checklist`）**：内置 `ml_venue`（NeurIPS/ICML/SIGIR/ACL）、`empirical_aer`（AER/SSCI/CSSCI）、`consort`、`consort_ai`、`strobe`、`prisma`，输出非打分制行号覆盖矩阵（可选 `--strict` 升级为硬门禁）。
-- **产物幂等双检查点与一键交付**：支持 `--mode full-auto`、`--mode gate-outline` 与 `--mode gate-draft`；人工修改磁盘上任意 `sections_v1/*.tex` 后执行 `--resume`，未改章节 0 轮复用快照，修改章节自动重走 G8–G10；最终一键打包 `overleaf_bundle.zip`、`AUDIT_REPORT.md` 与 `orca_event.json`。
+  - **跨生态分级 Skill 路由器（`./veriloop find-skill`）**：借鉴 AERS 渐进披露路由机制，基于 `catalog/skills.json` 支持中英文任务检索 VeriLoop 90+ 技能，并可通过 `--extra-skills-dir` 动态挂接本地 **AERS** / **K-Dense** 技能库而不撑爆上下文。
+- **产物幂等双检查点与一键交付**：支持 `--mode full-auto`、`--mode gate-outline` 与 `--mode gate-draft`；人工修改磁盘上任意 `sections_v1/*.tex` 后执行 `--resume`，未改章节 0 轮复用快照，修改章节自动重走 G8–G10；最终一键打包 `overleaf_bundle.zip`、`AUDIT_REPORT.md`、`figure_qa_sheet.html` 与 `orca_event.json`。
+
+### 跨生态协同定位（任意科研 Skill 生态的确定性验证内核）
+
+| 生态 / 参考项目 | 核心专长 | VeriLoop 如何与之原生打通并加固 |
+|---|---|---|
+| **[Auto-Empirical-Research-Skills (AERS)](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills)** | 1,151 个社科/因果推断与 StatsPAI 技能 | `./veriloop find-skill --extra-skills-dir` 外挂检索；`export-manifest` 原生桥接 Step 8.5 `result.json`；G8 极性/稳健性锁 + G10 去 AIGC + `--mode gate-draft --resume` |
+| **[K-Dense `scientific-agent-skills`](https://github.com/K-Dense-AI/scientific-agent-skills)** | 170+ 生信/化学/医学/STEM 技能与报告规范 | `./veriloop find-skill --extra-skills-dir` 外挂检索；纯标准库 `audit-figures`（Nature/Science/Cell/PLOS + WCAG 2.2）与 `checklist`（CONSORT/STROBE/PRISMA/CONSORT-AI） |
+| **[Top-Conf Paper Figure Gallery / FigureForge](https://github.com/qwdwqfwq/topconf-paper-figure-gallery)** | 3,452 张顶会 Figure 1 灵感画廊与 8 类视觉模式 | `./veriloop figure-forge` 两阶段视觉布局卡 → 可编辑矢量 SVG；`audit-figures` 纯标准库四边 `border_ink` 截断检测 + 静态 `figure_qa_sheet.html` 联系表 |
 
 ```bash
 # 1. 从 VeriLoop G7（或 AERS/StatsPAI）工作区导出带 SHA-256 的真值清单
@@ -106,10 +116,11 @@
   --venue SIGIR --keywords "query routing, oracle headroom" \
   --template sigir_sigconf --mode full-auto --max-retries 3
 
-# 3. 独立图表合规/WCAG 色板审计 & 领域报告规范检查
-./veriloop audit-figures figures/fig1.pdf --profile nature --check-anonymity
-./veriloop audit-figures --palette "#0072B2" "#D55E00" "#1F2937" --role graphical
+# 3. 两阶段 FigureForge 主图、图表合规/边缘截断/联系表、报告规范与中英文技能路由
+./veriloop figure-forge --mode framework --title "VeriLoop Architecture" --manifest ./artifacts/verified_manifest.json --out figures/fig1.svg
+./veriloop audit-figures figures/fig1.svg --profile ml_venue --qa-html figure_qa_sheet.html
 ./veriloop checklist --tex overleaf_bundle/main.tex --pack empirical_aer --strict
+./veriloop find-skill "降低中文论文 AIGC 顶刊润色" -k 5
 ```
 
 ---

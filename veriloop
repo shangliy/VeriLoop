@@ -38,9 +38,13 @@ Subcommands:
   ./veriloop export-manifest -w <ws> -o <verified_manifest.json> [--gate-report <json>]
                                     Export SHA-256-locked verified_manifest.json from a VeriLoop G1-G7 workspace
   ./veriloop audit-figures <figs...> [--profile ml_venue|nature|science|cell|plos|ssci_aer] [--palette ...]
-                                    Figure compliance, WCAG contrast & C2PA/anonymity metadata hygiene gate
+                                    Figure compliance, border-ink clipping, WCAG contrast, C2PA/anonymity & QA contact sheet
+  ./veriloop figure-forge --mode framework|pipeline|architecture|conceptual|teaser|taxonomy|results|comparison --title "..." --out fig1.svg
+                                    Two-stage FigureForge (Style Card -> editable WCAG-checked vector SVG Figure 1)
   ./veriloop checklist --tex <manuscript.tex> [--pack ml_venue|empirical_aer|consort|strobe|prisma|consort_ai] [--strict]
                                     Pluggable domain reporting-guideline coverage audit (non-scoring / optional strict gate)
+  ./veriloop find-skill "<EN/ZH query>" [-k 5] [--extra-skills-dir <AERS|K-Dense path>] [--build-catalog]
+                                    Tiered bilingual skill router across VeriLoop 90+ skills + optional external collections
   ./veriloop studio -w <ws> [--port 8765] [--export-html out.html]
                                     Launch VeriLoop Studio local Web cockpit (Launcher + Live Monitor + Audit Workbench)
   ./veriloop milestone-audit [args...]
@@ -197,8 +201,12 @@ def main():
         passthrough([sys.executable, str(ROOT / "veriloop_write/export_manifest.py"), *rest])
     elif sub == "audit-figures":
         passthrough([sys.executable, str(ROOT / "veriloop_write/gates/figure_audit.py"), *rest])
+    elif sub == "figure-forge":
+        passthrough([sys.executable, str(ROOT / "veriloop_write/stages/s8_figure_forge.py"), *rest])
     elif sub == "checklist":
         passthrough([sys.executable, str(ROOT / "veriloop_write/gates/reporting_checklist.py"), *rest])
+    elif sub == "find-skill":
+        passthrough([sys.executable, str(ROOT / "tools/find_skill.py"), *rest])
     elif sub == "studio":
         passthrough([sys.executable, str(ROOT / "tools/studio_server.py"), *rest])
     elif sub == "compare-bench":

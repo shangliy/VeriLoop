@@ -41,7 +41,7 @@ from veriloop_write.core import (
     utc_now,
     verify_manifest_integrity,
 )
-from veriloop_write.gates.figure_audit import audit_figure_file
+from veriloop_write.gates.figure_audit import audit_figure_file, render_figure_qa_sheet
 from veriloop_write.gates.g8_fact_lock import run_g8_fact_lock
 from veriloop_write.gates.g9_citation_verify import run_g9_citation_verify
 from veriloop_write.gates.g10_prose_and_tex import run_g10_prose_and_tex
@@ -773,7 +773,15 @@ def run_pipeline(
                 fig_passed = False
     if not fig_passed:
         all_passed = False
-    figure_audit_summary = {"profile": prof_sel, "passed": fig_passed, "figures": fig_reports}
+    qa_sheet_path = None
+    if fig_reports:
+        qa_sheet_path = str(render_figure_qa_sheet(fig_reports, out / "figure_qa_sheet.html"))
+    figure_audit_summary = {
+        "profile": prof_sel,
+        "passed": fig_passed,
+        "qa_sheet_html": qa_sheet_path,
+        "figures": fig_reports,
+    }
 
     # Pluggable domain reporting-guideline coverage audit (non-scoring by default; hard-blocks if strict=True)
     rc_cfg = cfg.get("gates", {}).get("reporting_checklist", {})

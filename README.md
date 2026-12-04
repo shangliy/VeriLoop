@@ -106,22 +106,32 @@ G1–G7 Verified Workspace ──▶ ./veriloop export-manifest ──▶ verifi
 
 - **Human-in-the-Loop Artifact-Idempotent Checkpoints:** Run unattended (`--mode full-auto`), pause after outline & claims (`--mode gate-outline`), or pause after G8–G10 section clearance before final compilation (`--mode gate-draft`). Edit any `sections_v1/*.tex` on disk and run `--resume` — unchanged verified sections reuse their SHA-256 checkpoint with `0` extra rounds while human-edited sections automatically re-run G8–G10.
 - **Cross-Discipline Templates & Standards:** Supports `sigir_sigconf`, `acl`, `neurips`, `icml`, `ssci_journal`, `cssci_zh`, and `article`, plus `ml_venue`, `nature`, `science`, `cell`, `plos`, and `ssci_aer` figure profiles.
-- **Reusable Agent Skill:** Ships [`skills/venue-polish/SKILL.md`](skills/venue-polish/SKILL.md) (also installed by `./veriloop install --core-only`) for Claude Code, Codex CLI, Cursor, and Antigravity.
+- **Reusable Agent Skill & Tiered Bilingual Skill Router:** Ships [`skills/venue-polish/SKILL.md`](skills/venue-polish/SKILL.md) plus `./veriloop find-skill` (`catalog/skills.json`), routing English/Chinese research queries across VeriLoop's 90+ skills and optional mounted external collections (**AERS**, **K-Dense**) without bloating agent context windows.
+- **Two-Stage FigureForge & Visual QA Sheet:** `./veriloop figure-forge` distills a venue visual Style Card across 8 canonical Figure 1 modes (`framework` / `pipeline` / `architecture` / `conceptual` / `teaser` / `taxonomy` / `results` / `comparison`) → generates editable WCAG-checked vector SVGs, while `./veriloop audit-figures` enforces stdlib PNG `border_ink` edge-clipping detection, aspect-ratio checks, Type-3 font/C2PA/anonymity hygiene, and renders a zero-build `figure_qa_sheet.html` contact sheet.
+
+### Cross-Ecosystem Interoperability (Verification Kernel for Any Research Skill Stack)
+
+| Ecosystem / Reference | Primary Specialty | How VeriLoop Interoperates & Hardens It |
+|---|---|---|
+| **[Auto-Empirical-Research-Skills (AERS)](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills)** | 1,151 social-science / causal inference & StatsPAI skills | Mount locally via `./veriloop find-skill --extra-skills-dir`, bridge Step 8.5 `result.json` via `./veriloop export-manifest`, enforce G8 polarity/robustness lock & G10 de-AIGC + `--mode gate-draft --resume` |
+| **[K-Dense `scientific-agent-skills`](https://github.com/K-Dense-AI/scientific-agent-skills)** | 170+ STEM / bio / chem / clinical skills & reporting checklists | Mount via `./veriloop find-skill --extra-skills-dir`, enforce stdlib `./veriloop audit-figures` (Nature/Science/Cell/PLOS + WCAG 2.2) & `./veriloop checklist` (CONSORT / STROBE / PRISMA / CONSORT-AI) |
+| **[Top-Conf Paper Figure Gallery / FigureForge](https://github.com/qwdwqfwq/topconf-paper-figure-gallery)** | 3,452 curated top-venue Figure 1 exemplars & 8 visual modes | Two-stage `./veriloop figure-forge` (visual Style Card → editable SVG), stdlib `border_ink` edge-clipping & aspect-ratio checks, and zero-build `figure_qa_sheet.html` contact sheets |
 
 ```bash
 # 1. Export SHA-256-locked manifest from a VeriLoop G7 (or AERS/StatsPAI) workspace
 ./veriloop export-manifest -w ./my_study -o ./artifacts/verified_manifest.json --require-passed
 
-# 2. Full-auto writing + G8-G10 self-healing loop -> Overleaf ZIP + PDF + AUDIT_REPORT.md
+# 2. Full-auto writing + G8-G10 self-healing loop -> Overleaf ZIP + PDF + AUDIT_REPORT.md + figure_qa_sheet.html
 ./veriloop write \
   --manifest ./artifacts/verified_manifest.json \
   --venue SIGIR --keywords "query routing, oracle headroom" \
   --template sigir_sigconf --mode full-auto --max-retries 3
 
-# 3. Standalone Figure Compliance / WCAG Palette & Reporting-Guideline Checklist gates
-./veriloop audit-figures figures/fig1.pdf --profile nature --check-anonymity
-./veriloop audit-figures --palette "#0072B2" "#D55E00" "#1F2937" --role graphical
+# 3. Two-stage FigureForge, Figure Compliance / Border-Ink / WCAG Audit, Checklists & Bilingual Skill Router
+./veriloop figure-forge --mode framework --title "VeriLoop Architecture" --manifest ./artifacts/verified_manifest.json --out figures/fig1.svg
+./veriloop audit-figures figures/fig1.svg --profile ml_venue --qa-html figure_qa_sheet.html
 ./veriloop checklist --tex overleaf_bundle/main.tex --pack empirical_aer --strict
+./veriloop find-skill "staggered DiD causal inference" --extra-skills-dir /path/to/AERS/skills
 ```
 
 ---
@@ -296,8 +306,10 @@ npx skills add shangliy/VeriLoop --list                         # Vercel Skills 
 | `./veriloop research -w <ws> --level 1\|2 [args...]` | Unified **Level-1 (Idea+Repo) & Level-2 (Reference Papers → Gap → Innovation)** crash-resumable 7-stage orchestrator wired into `paper-bind` and dual-layer hard blocking |
 | `./veriloop write --manifest <verified_manifest.json> [args...]` | **VeriLoop-Write (S8–S9 + G8–G10)**: venue exemplar harvest, cached Style Card, manifest-locked draft + 3-in-1 `venue-polish`, self-healing G8/G9/G10 + compile loop, `overleaf_bundle.zip` & `AUDIT_REPORT.md` |
 | `./veriloop export-manifest -w <ws> -o <verified_manifest.json>` | Export SHA-256-locked `verified_manifest.json` from a VeriLoop G1–G7 (`paper_bind.py`) or AERS/StatsPAI Step 8.5 (`result.json`) workspace |
-| `./veriloop audit-figures <figs...> [--profile ...] [--palette ...]` | Zero-dep binary **figure compliance, WCAG 2.2 palette contrast, Type-3 font, C2PA & anonymity metadata** auditor (`ml_venue` / `nature` / `science` / `cell` / `plos` / `ssci_aer`) |
+| `./veriloop audit-figures <figs...> [--profile ...] [--qa-html out.html]` | Zero-dep binary **figure compliance, `border_ink` edge-clipping, aspect-ratio, WCAG 2.2 contrast, Type-3 font, C2PA & anonymity** auditor + static `figure_qa_sheet.html` |
+| `./veriloop figure-forge --mode <8 modes> --title "..." --out fig1.svg` | Two-stage **FigureForge**: distill venue visual Style Card (`framework`/`pipeline`/`architecture`/`conceptual`/`teaser`/`taxonomy`/`results`/`comparison`) → editable WCAG-checked vector SVG |
 | `./veriloop checklist --tex <file> --pack <pack> [--strict]` | Pluggable non-scoring **domain reporting-guideline coverage audit** (`ml_venue`, `empirical_aer`, `consort`, `consort_ai`, `strobe`, `prisma`; optional `--strict` hard block) |
+| `./veriloop find-skill "<EN/ZH query>" [-k 5] [--extra-skills-dir <dir>]` | Tiered bilingual **Skill Router** over `catalog/skills.json` (VeriLoop 90+ skills + optional mounted **AERS / K-Dense** skill trees without context bloat) |
 | `./veriloop ingest -w <ws> [--arxiv ID...] [--repo URL\|DIR]` | Download **arXiv LaTeX sources** & statically index baseline repos via Python AST → `wiki/INGEST_MAP.md` (**Formula ↔ Code `file:line` alignment + unmatched watchlist**) |
 | `./veriloop sandbox -w <ws> [--mode local\|docker] --cmd "..."` | Run experiments locally (zero-dep) or inside an isolated **Docker GPU container** (`docker/Dockerfile.gpu`, `:ro` data mount, NaN/OOM watchdog, SHA-256 ledger) |
 | `./veriloop studio -w <ws> [--port 8765] [--export-html out.html]` | Launch **VeriLoop Studio** zero-dep local Web cockpit (Level-1/2 Launcher + Live SSE Monitor & Gates + embedded Split-Pane Audit Workbench) |

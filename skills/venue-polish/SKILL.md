@@ -56,6 +56,8 @@ After polishing each section, verify with deterministic hard gates (exit code `2
 python3 veriloop_write/gates/g8_fact_lock.py --manifest verified_manifest.json --v0 section_v0.tex --v1 section_v1.tex
 python3 veriloop_write/gates/g9_citation_verify.py --tex section_v1.tex --bib refs.bib --online --quarantine-bib quarantined.bib
 python3 veriloop_write/gates/g10_prose_and_tex.py --tex section_v1.tex --compile main.tex
-./veriloop audit-figures figures/fig1.pdf --profile ml_venue --check-anonymity
+./veriloop audit-figures figures/fig1.pdf --profile ml_venue --check-anonymity --qa-html figure_qa_sheet.html
+./veriloop figure-forge --mode framework --title "Method Overview" --manifest ./artifacts/verified_manifest.json --out figures/fig1.svg
 ./veriloop checklist --tex overleaf_bundle/main.tex --pack ml_venue
+./veriloop find-skill "降低中文论文 AIGC 顶刊润色" -k 5
 ```
