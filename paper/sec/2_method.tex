@@ -46,8 +46,10 @@ Without executing untrusted code, \texttt{audit\_code.py} parses every script in
 \texttt{DEAD\_METRIC\_CODE} (defined but uncalled metric functions), and
 \texttt{OPTIMISTIC\_TIE\_BREAKING} (strict \texttt{>} rank counts).
 
-\paragraph{Online citation verification, log binding, and PDF auditing.}
-\texttt{citation\_audit.py} checks BibTeX keys locally and optionally queries arXiv, Crossref, and Semantic Scholar (\texttt{--online --check-claims}) to block fabricated or abstract-contradicting citations; \texttt{paper\_bind.py}, \texttt{pdf\_audit.py}, and \texttt{review\_ui.py} bind TensorBoard/W\&B/CSV logs directly into \LaTeX{} macros/tables/PDFs and link clickable manuscript numbers back to exact \texttt{log:line} sources.
+\paragraph{Online citation, log binding, and manuscript gates (\texttt{G8--G10}).}
+\texttt{citation\_audit.py} verifies BibTeX locally and via arXiv/Crossref/Semantic Scholar (\texttt{--online --check-claims}); \texttt{paper\_bind.py}, \texttt{pdf\_audit.py}, and \texttt{review\_ui.py} bind TensorBoard/W\&B/CSV logs directly into \LaTeX{} macros/tables/PDFs linked to exact \texttt{log:line} sources.
+Downstream of \texttt{G1--G7}, VeriLoop locks a SHA-256 \texttt{verified\_manifest.json} and runs three manuscript gates: \texttt{G8} enforces bidirectional number, 95\% CI, $p$-value, sign, citation, and claim-strength conservation; \texttt{G9} runs 4-layer citation verification with auto-quarantine to \texttt{quarantined.bib}; and \texttt{G10} checks prose hygiene, \LaTeX{} compilation, float placement (blocking post-Conclusion floats), and SVG geometry/WCAG critique.
+Inspired by \textsc{PaperOrchestra}~\citep{song2026paperorchestra}, refinement reverts any round whose quality score degrades or whose sub-axis drops exceed gains (\texttt{refinement\_worklog.json}), paired with attribution/abstract-only guardrails, \texttt{ReferenceF1}, and blind SxS (\texttt{eval-paper}).
 
 \subsection{Independent Layer-2 Auditing and Dual-Model Milestone Gates}
 \label{sec:layer2}

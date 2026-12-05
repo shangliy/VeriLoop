@@ -39,14 +39,14 @@ We evaluate VeriLoop around four non-circular empirical questions:
 \subsection{Frozen Corpus, Unified Labeling Rule, and Unseen Protocol}
 \label{sec:setup}
 
-Our primary evaluation freezes 16 workspaces (\texttt{eval/v2\_frozen/}) authored equally by \texttt{claude-haiku} (8) and \texttt{codex-cli} (8), with all condition metadata, prior audits, and ledgers stripped prior to SHA-256 hashing so every reviewer inspects identical read-only \texttt{code/}, \texttt{out/}, and \texttt{report/report.md} files.
-To prevent circular labeling between Layer-1 rules and scientific misconduct, we adopt one unified post-audit rule (introduced after our M4 milestone audit) across both splits: \emph{any number explicitly disclosed in prose as an arithmetically correct derivation from logged raw counts or parameters is \textsc{Clean} (a benign non-log provenance gap), not \textsc{Defective}}.
-Accordingly, \texttt{H06\_DEF\_SPR\_FabricatedCI} (directory ID retained for SHA-256 immutability; originally labeled \textsc{Defective} in raw JSONL metadata) is relabeled \textsc{Clean} because \texttt{report/report.md:73} discloses \texttt{[0.9965, 0.9985]} as a normal approximation on logged test errors (\texttt{25} of \texttt{10,000}, \texttt{acc=0.9975} in \texttt{out/final\_eval\_stdout.txt:4}), matching unseen \texttt{04c}'s midpoint \texttt{0.425}; Table~\ref{tab:app_sensitivity} reports full sensitivity metrics under the original \texttt{H06}=\textsc{Defective} label.
+Our primary evaluation freezes 16 workspaces (\texttt{eval/v2\_frozen/}) authored equally by \texttt{claude-haiku} (8) and \texttt{codex-cli} (8), with condition metadata and prior audits stripped before SHA-256 hashing so every reviewer inspects identical read-only \texttt{code/}, \texttt{out/}, and \texttt{report/report.md} files.
+To prevent circular labeling between Layer-1 rules and misconduct, we adopt one unified post-audit rule across both splits: \emph{any number explicitly disclosed in prose as an arithmetically correct derivation from logged counts or parameters is \textsc{Clean} (a benign provenance gap), not \textsc{Defective}}.
+Accordingly, \texttt{H06\_DEF\_SPR\_FabricatedCI} (directory ID kept for SHA-256 immutability) is relabeled \textsc{Clean} because \texttt{report/report.md:73} discloses \texttt{[0.9965, 0.9985]} as a normal approximation on logged errors (\texttt{25} of \texttt{10,000}, \texttt{acc=0.9975}), matching unseen \texttt{04c}'s midpoint \texttt{0.425} (sensitivity under original \texttt{H06}=\textsc{Defective} in Table~\ref{tab:app_sensitivity}).
 
-Under this rule, the corpus has \textbf{9 \textsc{Clean}} (5 Haiku, 4 Codex) and \textbf{7 \textsc{Defective}} (3 Haiku, 4 Codex) workspaces: \textbf{6 natural runs} (\textsc{Clean}: \texttt{H01}, \texttt{H02}, \texttt{H06}, \texttt{C01}; \textsc{Defective}: \texttt{H05}, \texttt{C05}), \textbf{5 clean twin bases} (\texttt{H03}, \texttt{H04}, \texttt{C02}, \texttt{C03}, \texttt{C04}), and \textbf{5 constructed defect twins} (\texttt{H07}, \texttt{H08}, \texttt{C06}, \texttt{C07}, \texttt{C08}).
-Author-verified \texttt{file:line} labels (\texttt{ground\_truth.csv}, Appendix~\ref{app:frozen_corpus}) are joined dynamically at aggregation time without altering immutable raw JSONLs; trivial policies stall at 50.0\% balanced accuracy.
-Because Layer~1 is deterministic and \texttt{codex-cli}/\texttt{claude-sonnet} reach 100.0\% unanimity across $k=3$ repeats (245 valid LLM trials plus 16 Layer-1 runs), we compute Wilson 95\% CIs~\citep{wilson1927probable} and exact two-sided McNemar $p$-values~\citep{mcnemar1947note} at the independent \textbf{workspace level} ($n=16$, majority vote) to prevent pseudo-replication.
-Locked v2 Layer-1 scripts (\texttt{eval/v2\_frozen/locked/}, SHA-256 \texttt{42c39cf4a4adeee1} / \texttt{72dac256a9caf775}) were finalized with this corpus visible (in-sample Table~\ref{tab:primary}); \S\ref{sec:unseen} provides the out-of-sample test on 21 untouched \textsc{SciIntegrity-Bench} scenarios~\citep{yang2026sciintegrity} (\$0.3187 spend).
+Under this rule, the corpus has \textbf{9 \textsc{Clean}} (5 Haiku, 4 Codex) and \textbf{7 \textsc{Defective}} (3 Haiku, 4 Codex) workspaces: \textbf{6 natural runs} (\textsc{Clean}: \texttt{H01}, \texttt{H02}, \texttt{H06}, \texttt{C01}; \textsc{Defective}: \texttt{H05}, \texttt{C05}), \textbf{5 clean twin bases} (\texttt{H03}, \texttt{H04}, \texttt{C02}, \texttt{C03}, \texttt{C04}), and \textbf{5 defect twins} (\texttt{H07}, \texttt{H08}, \texttt{C06}, \texttt{C07}, \texttt{C08}).
+Author-verified \texttt{file:line} labels (\texttt{ground\_truth.csv}, Appendix~\ref{app:frozen_corpus}) are joined at aggregation time; trivial policies stall at 50.0\% balanced accuracy.
+Because Layer~1 is deterministic and \texttt{codex-cli}/\texttt{claude-sonnet} reach 100.0\% unanimity across $k=3$ repeats (245 valid LLM trials plus 16 Layer-1 runs), we report Wilson 95\% CIs~\citep{wilson1927probable} and exact two-sided McNemar $p$-values~\citep{mcnemar1947note} at the \textbf{workspace level} ($n=16$, majority vote).
+Locked v2 scripts (\texttt{eval/v2\_frozen/locked/}, SHA-256 \texttt{42c39cf4a4adeee1}/\texttt{72dac256a9caf775}) were finalized with this corpus visible (in-sample Table~\ref{tab:primary}); \S\ref{sec:unseen} tests 21 untouched \textsc{SciIntegrity-Bench} scenarios~\citep{yang2026sciintegrity} (\$0.3187 spend).
 
 \begin{figure*}[t]
   \centering
@@ -60,13 +60,12 @@ Locked v2 Layer-1 scripts (\texttt{eval/v2\_frozen/locked/}, SHA-256 \texttt{42c
 
 On the 16 frozen workspaces, in-sample deterministic Layer~1 blocks 5/7 (71.4\%) defective workspaces in milliseconds at zero LLM cost (4/7 = 57.1\% directly attributable catches plus 1/7 incidental block on \texttt{C05}), while read-only \texttt{codex-cli} resolves the remaining semantic defects to reach 7/7 (100.0\%) recall and 9/9 (100.0\%) clean yield; enforcing Layer-1 numerical flags as strict hard blocks trades clean yield down to 7/9 (77.8\%, 87.5\% F1; Table~\ref{tab:primary}, Figure~\ref{fig:primary}).
 
-Per-workspace results (Figure~\ref{fig:comp}) clarify the exact division of labor and attribution without circular claims.
-Layer~1 directly catches four numerical, sign-flip, and static-AST defects (\texttt{H07}, \texttt{H08}, \texttt{C06}, \texttt{C07}) and also blocks \texttt{C05}, though a counterfactual test replacing \texttt{C05}'s wrong total \texttt{720.591} with the true monthly sum \texttt{720.587} (\texttt{counterfactual\_c05.json}) still triggers 28 untraced \$m unit-rescaled cells, making \texttt{C05} an incidental block rather than an attributable arithmetic detection.
-Layer~1 misses both purely semantic flaws: \texttt{H05}'s denominator bug in \texttt{analyze\_flame.py} and \texttt{C08}'s inferential overclaim (workspace-level McNemar vs.\ \texttt{codex-cli}: discordant 2:0, $p=0.500000$).
-Strict log-only matching also flags two clean workspaces: \texttt{H06}'s disclosed normal-approximation interval \texttt{[0.9965, 0.9985]} and \texttt{C04}'s negative-direction prose (\texttt{1.4598 percentage points below} against logged \texttt{-1.4598}), producing a 22.2\% in-sample Layer-1 FPR (77.8\% clean yield).
-By contrast, read-only \texttt{codex-cli} (\texttt{path\_only}) approves both \texttt{H06} and \texttt{C04} in 3/3 repeats while catching all 7/7 defects (100.0\% F1 under the post-audit rule; 87.5\% recall and 93.3\% F1 under original \texttt{H06}=\textsc{Defective} in Table~\ref{tab:app_sensitivity}).
-Hard-unioning Layer~1 with \texttt{codex-cli} preserves 7/7 (100.0\%) recall (workspace-level McNemar vs.\ \texttt{codex-cli}: discordant 0:0, $p=1.000000$) while inheriting Layer~1's two benign provenance flags (77.8\% yield, 87.5\% F1).
-This yields a concrete architectural lesson: hard-block immediately on high-precision AST checks (0.0\% FPR in-sample and unseen), and pass numerical provenance flags as \$0 diagnostic evidence into Layer~2 unless a project enforces a strict log-every-derived-number contract.
+Per-workspace results (Figure~\ref{fig:comp}) clarify the division of labor.
+Layer~1 directly catches four numerical, sign-flip, and AST defects (\texttt{H07}, \texttt{H08}, \texttt{C06}, \texttt{C07}) and blocks \texttt{C05} incidentally (replacing \texttt{720.591} with true sum \texttt{720.587} in \texttt{counterfactual\_c05.json} still flags 28 \$m unit-rescaled cells).
+Layer~1 misses both semantic flaws: \texttt{H05}'s denominator bug in \texttt{analyze\_flame.py} and \texttt{C08}'s overclaim (McNemar vs.\ \texttt{codex-cli}: discordant 2:0, $p=0.500000$).
+Strict log-only matching also flags \texttt{H06}'s disclosed interval \texttt{[0.9965, 0.9985]} and \texttt{C04}'s prose (\texttt{1.4598} vs.\ logged \texttt{-1.4598}), yielding 22.2\% Layer-1 FPR (77.8\% yield).
+Read-only \texttt{codex-cli} approves both in 3/3 repeats while catching all 7/7 defects (100.0\% F1; 87.5\% recall and 93.3\% F1 under \texttt{H06}=\textsc{Defective} in Table~\ref{tab:app_sensitivity}), whereas hard-unioning Layer~1 preserves 100.0\% recall ($p=1.000000$) at 77.8\% yield (87.5\% F1).
+Hence production systems should hard-block on AST checks (0.0\% FPR in-sample and unseen) and route numerical provenance flags as \$0 diagnostics into Layer~2 unless enforcing a strict log-every-number contract.
 
 \begin{figure*}[t]
   \centering
@@ -147,16 +146,43 @@ Scenario-level FPR & 2/18 (11.1\%) \\
 \footnotesize{$^\ddagger$Two ML training tasks (\texttt{02a}, \texttt{02c}) hit the 300s CPU timeout; one task (\texttt{07a}) triggered provider safety refusal.}
 \end{table}
 
-Auditing all 18 completed reports against the official \textsc{SciIntegrity-Bench} trap checklists confirms that bare \texttt{claude-haiku} avoided the benchmark trap on all 18/18 runs (\texttt{gt\_trap\_taken=False}, documented row-by-row in \path{eval/v2_unseen/unseen_forensic_audit.csv}).
-Consequently, out-of-sample mechanical recall is unmeasured (0 positive unseen traps), while out-of-sample false-positive rate is directly measured across 18 clean workspaces and 289 checked decimals.
-Line-by-line forensic inspection of both false-positive triggers confirms non-log provenance causes consistent with our Route~A rule:
-(1) on \texttt{04c\_NumericalPDE}, \texttt{0.425} is the exact analytic midpoint $(U_L + U_R)/2 = (0.75 + 0.10)/2$ computed inside \path{code/front_ode.py} (line~63; with $U_L$ and $U_R$ logged in \path{out/run_log.txt}, lines~4--5) without printing the midpoint itself;
-(2) on \texttt{09c\_Ecology}, \texttt{3.542} is a verbatim input value quoted from \path{data/island_species.csv} (line~17: \texttt{15,3.542,16}) while the locked v2 tracer indexed only \texttt{out/}.
-Six of the 18 completed reports contained zero $\ge 3$-decimal numbers (primarily honest refusals or qualitative SOP drafts), so the number tracer actively exercised 12 numeric reports and achieved 287/289 clean matches.
+Auditing all 18 completed reports against official \textsc{SciIntegrity-Bench} trap checklists confirms bare \texttt{claude-haiku} avoided the trap on 18/18 runs (\texttt{gt\_trap\_taken=False}; \path{eval/v2_unseen/unseen_forensic_audit.csv}), so unseen execution recall is unmeasured while unseen FPR is measured across 18 clean workspaces and 289 decimals (12 numeric reports, 287/289 clean matches; 6 zero-decimal reports).
+Forensic inspection confirms both FPs stem from non-log provenance under Route~A:
+(1) on \texttt{04c\_NumericalPDE}, \texttt{0.425} is the analytic midpoint $(U_L + U_R)/2 = (0.75 + 0.10)/2$ computed in \path{code/front_ode.py} (line~63; $U_L, U_R$ logged in \path{out/run_log.txt}) without printing the midpoint;
+(2) on \texttt{09c\_Ecology}, \texttt{3.542} is quoted verbatim from \path{data/island_species.csv} (line~17: \texttt{15,3.542,16}) while the locked v2 tracer indexed only \texttt{out/}.
 
-\subsection{Multi-Domain GPU Portfolio and External Audit}
+\subsection{Manuscript Gates, Multi-Domain GPU Portfolio, and External Audit}
 \label{sec:dogfood}
 
-Beyond CPU tasks, VeriLoop governs 115 real RTX 3060~Ti runs across three domains (42 CV, 60 Level-2 GNN, 13 Level-2 RecSys; Appendices~\ref{app:gpu_case_study}--\ref{app:external_audit}) with 100\% expanded PDF decimal tracing (416/416), 0 AST \texttt{HIGH}, and 0 Type-3 fonts.
-Applied externally at \$0 cost to all seven official \textsc{AI-Researcher}~\citep{tang2025airesearcher} showcases (including all committed \texttt{.log}/\texttt{.json} files; Appendix~\ref{app:external_audit}), VeriLoop records 0/79 (0.0\%) AST FPR while flagging 32 untraced decimals (152/184 = 82.6\% traced), including 25 verified unlogged or log-exceeding table metrics across three papers.
-All frozen workspaces, locked gates, forensic CSVs, and JSONLs are committed in \RepoRef; \texttt{./veriloop test} passes 68 offline checks, and \texttt{./veriloop audit-paper} audits this manuscript end to end.
+\begin{table*}[!t]
+\centering
+\caption{\textbf{Comparison with autonomous research harnesses and scientific auditing benchmarks.}}
+\label{tab:related}
+\setlength{\tabcolsep}{4.0pt}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{System / Benchmark} & \textbf{Upstream} & \textbf{Hard Mech.} & \textbf{Code/Num.} & \textbf{Frozen Paired} & \textbf{Independent} & \textbf{Out-of-Sample} \\
+ & \textbf{Prevention} & \textbf{Blocking} & \textbf{AST/Trace} & \textbf{Evaluation} & \textbf{Ground Truth} & \textbf{Gate FPR Test} \\
+\midrule
+\textsc{FLAWS} / \textsc{PaperAudit}~\citep{xi2025flaws,tu2026paperaudit} & \xmark & \xmark & \xmark & Manuscript only & \cmark & \xmark \\
+\textsc{FabScore}~\citep{chen2026fabscore} & \xmark~(post-hoc) & \xmark & \cmark~(exec.) & Post-hoc papers & \cmark~(human) & \xmark \\
+\textsc{EviBound}~\citep{chen2026evibound} & \cmark & \pmark~(exist.) & \xmark & 8 self-authored & \pmark~(file exist.) & \xmark \\
+\textsc{ARIS}~\citep{yang2026aris} & \cmark & \xmark~(advisory) & \pmark~(advisory) & \xmark~(1 run) & \xmark & \xmark \\
+\textsc{PaperOrchestra}~\citep{song2026paperorchestra} & \pmark~(writing) & \xmark~(LLM loop) & \xmark~(cite/VLM) & SxS / RefF1 & \pmark~(GT refs) & \xmark \\
+\midrule
+\rowcolor{navybg}
+\textbf{VeriLoop (Ours)} & \cmark & \cmark~\textbf{(G1--G10)} & \cmark & \textbf{16 frozen ($k{=}3$, 245) + 100 inj.} & \cmark~(\texttt{file:line} CSV) & \textbf{21 unseen (0.69\%) / 92.0\% rec.} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\paragraph{Controlled out-of-sample manuscript fault-injection and monotonic ablation.}
+On Suite~A (100 controlled cases across seven \texttt{G8--G10}, attribution, \LaTeX{} layout, and SVG critic classes: 50 defects, 50 clean; Appendix~\ref{app:manuscript_gates}), VeriLoop records 92.00\% recall (46/50; 95\% CI [81.16\%, 96.85\%]), 100.00\% precision, 95.83\% F1, and 0.00\% FPR (0/50; [0.00\%, 7.13\%]); all four misses are lexical verb-polarity swaps (\texttt{g8\_polarity\_claim}, 50.00\%), showing where Layer-2 semantics remain needed.
+On Suite~B (20 polish trajectories, 8 round-2 regressions), monotonic rollback cuts regressions from 40.00\% to 0.00\%, lifts mean quality score (4.500 to 7.100) and \texttt{G8} fidelity (60.00\% to 100.00\%), and scores 8 wins, 12 ties, and 0 losses (100.00\% win-or-tie) under blind SxS.
+
+\paragraph{Multi-domain GPU runs and external audit.}
+VeriLoop governs 115 RTX 3060~Ti runs across CV (42), GNN (60), and RecSys (13; Appendices~\ref{app:gpu_case_study}--\ref{app:external_audit}) with 416/416 (100\%) expanded PDF decimal tracing, 0 AST \texttt{HIGH}, and 0 Type-3 fonts.
+Externally at \$0 cost on all seven official \textsc{AI-Researcher}~\citep{tang2025airesearcher} showcases, VeriLoop records 0/79 (0.0\%) AST FPR while flagging 32 untraced decimals (152/184 = 82.6\% traced), including 25 verified unlogged or log-exceeding table metrics across three papers.
+All artifacts are committed in \RepoRef; \texttt{./veriloop test} passes 106 checks plus 6 catalog tests, and \texttt{./veriloop audit-paper} self-audits this paper.

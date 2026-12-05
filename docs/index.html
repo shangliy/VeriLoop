@@ -1036,7 +1036,7 @@
           <path d="M 11.5 18.5 L 16 23 L 24.5 13.5" fill="none" stroke="#3B6E4B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         VeriLoop
-        <span class="brand-stamp">v5.0</span>
+        <span class="brand-stamp">v5.4</span>
       </a>
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="#xray">Audit X-Ray</a>
@@ -1070,7 +1070,7 @@
           <a class="btn btn-paper" href="https://github.com/shangliy/VeriLoop/blob/main/README_CN.md" target="_blank" rel="noopener">中文文档</a>
         </div>
         <p class="hero-colophon">
-          Python 3.10+ stdlib · 90+ Skills · MIT License · Linux + macOS 68/68 CI ·
+          Python 3.10+ stdlib · 96 Skills · G1–G10 Hard Gates · MIT License · 106+6 CI Tests ·
           By <a href="#cite">Shanglin Yang, Zhan Shi, Yi Fang &amp; Yuhong Liu</a>
         </p>
       </div>
@@ -1567,7 +1567,7 @@
             <pre class="code"><code>git clone https://github.com/shangliy/VeriLoop.git
 cd VeriLoop
 
-# Run all 63 core verification &amp; integration tests ($0)
+# Run all 106+ core verification &amp; skill-catalog tests ($0)
 ./veriloop test
 
 # 10-second closed-loop walkthrough (Round 1 block -&gt; Round 2 repair -&gt; board)
@@ -1589,7 +1589,12 @@ cd VeriLoop
 ./veriloop research -w ./my_study --level 2 --papers 1706.04599 --sandbox local --dry-run
 
 # 3. Launch VeriLoop Studio local web cockpit (http://127.0.0.1:8765)
-./veriloop studio -w examples/gpu-overnight-research --port 8765</code></pre>
+./veriloop studio -w examples/gpu-overnight-research --port 8765
+
+# 4. Manifest-locked top-venue writing (G8-G10 + monotonic rollback) &amp; paper evaluation
+./veriloop write --manifest ./artifacts/verified_manifest.json --venue SIGIR --mode full-auto
+./veriloop lit-search search --blocks "graph neural;GNN" --blocks "quantization;pruning" --cutoff 2024-11
+./veriloop eval-paper citation-f1 --pred-bib out/refs.bib --pred-tex out/main.tex --gt-bib gt/refs.bib</code></pre>
           </div>
         </div>
 
@@ -1630,6 +1635,12 @@ npx skills add shangliy/VeriLoop --list                   # Vercel Skills CLI
           <p class="sec-kicker" style="color:var(--muted);">08 · Release Notes</p>
           <h2 style="font-family:var(--font-hand);font-size:24px;margin:0 0 16px;">Changelog</h2>
           <dl class="release-log">
+            <dt>v5.4</dt>
+            <dd><strong>Full-Lifecycle Writing Gates, Literature Precision &amp; Autoraters.</strong> Added <code>./veriloop lit-search</code> (title/acronym lock, <code>--blocks</code>/<code>--cutoff</code>, L0 <code>baseline-hunt</code>, L1–L3/abstract-only attribution guardrail), <code>./veriloop eval-paper</code> (<code>ReferenceF1</code> + position-debiased blind SxS), monotonic non-degradation rollback in <code>veriloop_write</code>, TeX/PDF float-placement + 2×2 visual grid audits, PaperBanana intent-retrieval + 3-round SVG visual critic in <code>figure-forge</code>, and upstream ARIS <code>cursor-exec</code> MCP sync.</dd>
+            <dt>v5.3</dt>
+            <dd><strong>Scale AI RSI Bench Harbor v3.1.</strong> Upgraded <code>./veriloop rsi-agent</code> with evolutionary top-K diverse beam archive, cross-round failure memory, and Gemini CLI + Modal submission kit; achieved <code>0.3755</code> blind hidden score across pure-CPU RSI Bench tasks (<code>0</code> invalid trials).</dd>
+            <dt>v5.1 – v5.2</dt>
+            <dd><strong>VeriLoop-Write (G8–G10) &amp; Cross-Ecosystem Kernel.</strong> Shipped manifest-locked top-venue drafting &amp; 3-in-1 polish, G8 fact/CI/polarity lock, G9 4-layer citation quarantine, G10 EN/ZH de-AIGC + compile self-healing, FigureForge, WCAG 2.2 figure compliance, 6 reporting checklists, and bilingual skill routing for AERS/K-Dense.</dd>
             <dt>v5.0</dt>
             <dd><strong>Full-Stack Platform &amp; External Audit.</strong> Shipped <code>ingest</code>, <code>sandbox</code> (Docker GPU), <code>research</code> (Level-1/2), <code>studio</code>, and <code>compare-bench</code>; expanded RTX 3060 Ti proof to 115 runs across 3 compiled PDFs and audited 7 official AI-Researcher showcases.</dd>
             <dt>v4.0</dt>
@@ -1671,7 +1682,7 @@ npx skills add shangliy/VeriLoop --list                   # Vercel Skills CLI
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <strong>VeriLoop v5.0</strong> · MIT License · Shanglin Yang, Zhan Shi, Yi Fang &amp; Yuhong Liu ·
+        <strong>VeriLoop v5.4</strong> · MIT License · Shanglin Yang, Zhan Shi, Yi Fang &amp; Yuhong Liu ·
         Paper-and-ink aesthetic &amp; Kevin Sans typeface (MIT) inspired by <a href="https://github.com/kevintngo/looseleaf" target="_blank" rel="noopener">Looseleaf</a>
       </div>
       <div class="footer-links">

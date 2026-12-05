@@ -46,7 +46,9 @@
 <span id="news"></span>
 ## 最新动态（News）
 
-- **`[v5.1]`** 正式发布 **`veriloop_write/`**——接在 VeriLoop G7 之后的全自动顶刊写作与 **G8–G10 硬门禁自愈闭环**（新增 `./veriloop write`、`./veriloop export-manifest`、`./veriloop audit-figures`、`./veriloop checklist` 与 `skills/venue-polish/SKILL.md`）：覆盖 S8 顶刊范文拉取与按会议缓存风格卡、S9 锁真值起草与三合一去 AI 腔润色、**G8** 双向数字/符号翻转/CI/p 值/极性守恒/因果稳健性 Diff 门禁、**G9** 4 层引用核验（arXiv → CrossRef/DataCite DOI → S2 → 摘要相关性）与 `quarantined.bib` 自动隔离、**G10** 中英文去 AIGC + 零宽字符/形近字清洗 + Thomson 长句切分 + LaTeX 编译自愈、**产物幂等双检查点**（`--mode gate-outline` / `gate-draft` + `--resume`）、原生兼容 **AERS/StatsPAI Step 8.5 `result.json`**、纯标准库**出版级图表合规与 WCAG 2.2 对比度审计**（`ml_venue` / `nature` / `science` / `cell` / `plos` / `ssci_aer`）、**6 套可插拔领域报告规范包**（`ml_venue` / `empirical_aer` / `consort` / `consort_ai` / `strobe` / `prisma`），并一键产出 Overleaf 可直接上传的 **`overleaf_bundle.zip`** 与 **`AUDIT_REPORT.md`**（`87` 项可验证单测 + `6` 项技能清单测试全绿）。
+- **`[v5.4]`** 跨生态全面集成升级：同步上游 **ARIS** 工程加固与 `mcp-servers/cursor-exec` 审稿桥接；吸收 **`research-lets-go`** 与 **Google Research `PaperOrchestra`** 新增 **`./veriloop lit-search`**（`locate` 标题+缩写锁、`--blocks`/`--exclude`/`--cutoff` 防未来泄漏检索、`baseline-hunt` L0 范式溯源、`audit-attribution` 归因与仅摘要硬护栏）、**`./veriloop eval-paper`**（`ReferenceF1` 引用精确/召回率 + 去位置偏置盲评 SxS）、`veriloop_write` **单调不退化精修回滚**（`refinement_worklog.json`）、`audit-pdf` **LaTeX 浮动体排版审计 + 2×2 视觉网格与 VLM 审校包**，以及 **`PaperBanana` 意图检索 + 3 轮 SVG 视觉 Critic** 增强版 `figure-forge`（全量测试扩充至 **`106` 项可验证单测 + `6` 项技能目录检查全部通过**）。
+- **`[v5.3]`** 升级 **`./veriloop rsi-agent`**（[tools/rsi_harbor_agent.py](tools/rsi_harbor_agent.py)）至 **Harbor v3.1**（Top-K 多样性 Beam 档案 + 跨轮失败根因记忆 + 原生 **Gemini CLI + Modal** 一键提交套件 [tools/run_rsi_harbor_gemini.sh](tools/run_rsi_harbor_gemini.sh)）；在 3 题纯 CPU 零下载 **Scale AI RSI Bench** 严格零泄漏盲测中取得 **`overall_normalized_best = 0.3755`**（2 轮均值 `0.3731`，`0` invalid：`online-feature-scheduling` **`78.13`** `+49.35%` vs Ref、`projected-graph-navigation` **`55.58`** `+5.58` 超 PVLDB RoarGraph Ref、`anytime-valid-improvement-auditor` **`3992.63`** `+2.93%`；详见 [RSI Bench 报告](docs/RSI_BENCH_REPORT.md)）。
+- **`[v5.1–v5.2]`** 正式发布 **`veriloop_write/`**——接在 VeriLoop G7 之后的全自动顶刊写作与 **G8–G10 硬门禁自愈闭环**（新增 `./veriloop write`、`./veriloop export-manifest`、`./veriloop audit-figures`、`./veriloop figure-forge`、`./veriloop checklist`、`./veriloop find-skill` 与 `skills/venue-polish/SKILL.md`），原生兼容 **AERS / K-Dense / FigureForge** 生态，一键产出 **`overleaf_bundle.zip`**、**`AUDIT_REPORT.md`** 与 **`figure_qa_sheet.html`**。
 - **`[v5.0]`** 正式发布全栈 v5 引擎（`ingest`、`sandbox` + `docker/Dockerfile.gpu`、`research` Level-1/2 编排器、`studio` SSE 驾驶舱与 `compare-bench` 外部审计器）；在本地 RTX 3060 Ti 扩展至 **CV + GNN + RecSys 三领域 `115` 次实跑（3 篇独立 ICML PDF，`416/416` 溯源）**，完成对 7 篇 `HKUDS/AI-Researcher` 官方示例的头对头法医审计（`25` 处无日志指标，`0/79` AST 误报），并上线全新视觉改版的 [项目主页](https://shangliy.github.io/VeriLoop/)。Ubuntu + macOS 跨平台 CI 通过 **`68/68` 核心套件（`0` 失败）**。
 - **`[v4.0]`** 跑通 **42 次本地 RTX 3060 Ti 真实 GPU 过夜 CV 科研案例**（`92.47 min`、`195/195` PDF 展开数值 100% 溯源、`14/14` 阶段 Wiki 自洽检查、`10/10` 在线文献核验），上线字节确定性 `paper_bind.py`、`review_ui.py` 与 `pdf_audit.py`。
 - **`[v2.0–v3.0]`** 公开提交零事后覆盖冻结基准（`16` 个 SHA-256 工作区、`245` 次配对审稿 + `21` 个严格未见场景），原生集成 [Best-Paper-Writing-Skill](https://github.com/shangliy/Best-Paper-Writing-Skill)（CC BY 4.0）并发布自审通过的配套论文（[arXiv 版](paper/main.pdf) · [ICML 8 页双盲版](paper/main_icml2027.pdf)）。
@@ -104,7 +106,10 @@
 |---|---|---|
 | **[Auto-Empirical-Research-Skills (AERS)](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills)** | 1,151 个社科/因果推断与 StatsPAI 技能 | `./veriloop find-skill --extra-skills-dir` 外挂检索；`export-manifest` 原生桥接 Step 8.5 `result.json`；G8 极性/稳健性锁 + G10 去 AIGC + `--mode gate-draft --resume` |
 | **[K-Dense `scientific-agent-skills`](https://github.com/K-Dense-AI/scientific-agent-skills)** | 170+ 生信/化学/医学/STEM 技能与报告规范 | `./veriloop find-skill --extra-skills-dir` 外挂检索；纯标准库 `audit-figures`（Nature/Science/Cell/PLOS + WCAG 2.2）与 `checklist`（CONSORT/STROBE/PRISMA/CONSORT-AI） |
-| **[Top-Conf Paper Figure Gallery / FigureForge](https://github.com/qwdwqfwq/topconf-paper-figure-gallery)** | 3,452 张顶会 Figure 1 灵感画廊与 8 类视觉模式 | `./veriloop figure-forge` 两阶段视觉布局卡 → 可编辑矢量 SVG；`audit-figures` 纯标准库四边 `border_ink` 截断检测 + 静态 `figure_qa_sheet.html` 联系表 |
+| **[Top-Conf Paper Figure Gallery / FigureForge](https://github.com/qwdwqfwq/topconf-paper-figure-gallery)** | 3,452 张顶会 Figure 1 灵感画廊与 8 类视觉模式 | `./veriloop figure-forge` 两阶段视觉布局卡 → 可编辑矢量 SVG + 3 轮视觉 Critic；`audit-figures` 纯标准库四边 `border_ink` 截断检测 + 静态 `figure_qa_sheet.html` 联系表 |
+| **[Research, Let's Go! (`research-lets-go`)](https://github.com/Xinhui-Luo/research-lets-go)** | 高精准四源文献检索、L0 基础基线降维与归因审计纪律 | 纯标准库 `./veriloop lit-search`（`locate` 标题/缩写锁、`--blocks`/`--exclude`/`--cutoff`、`baseline-hunt` Type-A/B/C 范式诊断、`audit-attribution` L1–L3 / 仅摘要硬护栏与人工笔记区保护） |
+| **[Google Research `PaperOrchestra`](https://github.com/google-research/paper-orchestra)** | 多智能体端到端写论文、视觉排版精修、ReferenceF1 与 SxS 盲评 | `./veriloop write` 单调不退化回滚（`refinement_worklog.json`）；`./veriloop audit-pdf` LaTeX 浮动体排版与 2×2 视觉网格包；`./veriloop eval-paper`（`citation-f1` + 去位置偏置盲评 SxS）；`figure-forge` PaperBanana 意图检索与多轮视觉 Critic |
+| **[ARIS (`Auto-claude-code-research-in-sleep`)](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)** | 过夜自主科研技能库与跨模型 MCP 审稿桥接 | 同步上游 `mcp-servers/cursor-exec` 桥接、6 个 MCP 服务排队取消竞态修复、精确 `PID.name` screen 防误杀、`openalex_fetch.py` 密钥脱敏与超时重试 |
 
 ```bash
 # 1. 从 VeriLoop G7（或 AERS/StatsPAI）工作区导出带 SHA-256 的真值清单
@@ -121,6 +126,12 @@
 ./veriloop audit-figures figures/fig1.svg --profile ml_venue --qa-html figure_qa_sheet.html
 ./veriloop checklist --tex overleaf_bundle/main.tex --pack empirical_aer --strict
 ./veriloop find-skill "降低中文论文 AIGC 顶刊润色" -k 5
+
+# 4. 精准文献检索/归因门控、ReferenceF1 与去位置偏置盲评 SxS
+./veriloop lit-search search --blocks "graph neural;GNN" --blocks "quantization;pruning" --cutoff 2024-11
+./veriloop lit-search audit-attribution notes/paper.md --strict-attribution
+./veriloop eval-paper citation-f1 --pred-bib out/refs.bib --pred-tex out/main.tex --gt-bib gt/refs.bib
+./veriloop eval-paper sxs-prepare --paper-a v1.pdf --paper-b v2.pdf --out-dir sxs_out --deterministic
 ```
 
 ---

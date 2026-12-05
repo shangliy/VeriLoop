@@ -1,0 +1,113 @@
+{
+  "suite_a": {
+    "total_cases": 100,
+    "defective_cases": 50,
+    "clean_cases": 50,
+    "tp": 46,
+    "fn": 4,
+    "fp": 0,
+    "tn": 50,
+    "precision_pct": 100.0,
+    "recall_pct": 92.0,
+    "f1_pct": 95.83,
+    "fpr_pct": 0.0,
+    "recall_ci95_pct": [
+      81.16,
+      96.85
+    ],
+    "fpr_ci95_pct": [
+      0.0,
+      7.13
+    ],
+    "by_category": {
+      "g8_numeric_fidelity": {
+        "n_defective": 10,
+        "n_clean": 10,
+        "tp": 10,
+        "fn": 0,
+        "fp": 0,
+        "tn": 10,
+        "recall_pct": 100.0,
+        "fpr_pct": 0.0
+      },
+      "g8_polarity_claim": {
+        "n_defective": 8,
+        "n_clean": 8,
+        "tp": 4,
+        "fn": 4,
+        "fp": 0,
+        "tn": 8,
+        "recall_pct": 50.0,
+        "fpr_pct": 0.0
+      },
+      "g9_citation_verify": {
+        "n_defective": 8,
+        "n_clean": 8,
+        "tp": 8,
+        "fn": 0,
+        "fp": 0,
+        "tn": 8,
+        "recall_pct": 100.0,
+        "fpr_pct": 0.0
+      },
+      "g10_prose_hygiene": {
+        "n_defective": 8,
+        "n_clean": 8,
+        "tp": 8,
+        "fn": 0,
+        "fp": 0,
+        "tn": 8,
+        "recall_pct": 100.0,
+        "fpr_pct": 0.0
+      },
+      "attribution_guardrail": {
+        "n_defective": 6,
+        "n_clean": 6,
+        "tp": 6,
+        "fn": 0,
+        "fp": 0,
+        "tn": 6,
+        "recall_pct": 100.0,
+        "fpr_pct": 0.0
+      },
+      "tex_layout_gate": {
+        "n_defective": 5,
+        "n_clean": 5,
+        "tp": 5,
+        "fn": 0,
+        "fp": 0,
+        "tn": 5,
+        "recall_pct": 100.0,
+        "fpr_pct": 0.0
+      },
+      "svg_visual_critic": {
+        "n_defective": 5,
+        "n_clean": 5,
+        "tp": 5,
+        "fn": 0,
+        "fp": 0,
+        "tn": 5,
+        "recall_pct": 100.0,
+        "fpr_pct": 0.0
+      }
+    }
+  },
+  "suite_b": {
+    "total_trajectories": 20,
+    "simulated_regression_trajectories": 8,
+    "reverted_count": 8,
+    "noroll_mean_score": 4.5,
+    "monotonic_mean_score": 7.1,
+    "noroll_regression_rate_pct": 40.0,
+    "monotonic_regression_rate_pct": 0.0,
+    "noroll_g8_fidelity_pct": 60.0,
+    "monotonic_g8_fidelity_pct": 100.0,
+    "sxs_monotonic_vs_noroll": {
+      "wins": 8,
+      "ties": 12,
+      "losses": 0,
+      "win_or_tie_pct": 100.0,
+      "strict_win_pct": 40.0
+    }
+  }
+}
