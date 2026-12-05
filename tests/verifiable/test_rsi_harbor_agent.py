@@ -241,6 +241,97 @@ class TestRSIHarborAgent(unittest.TestCase):
             self.assertAlmostEqual(compute_normalized_score(75.0, 40.0, 100.0), 35.0 / 60.0)
             self.assertEqual(compute_normalized_score(99.0, 40.0, 100.0, invalid=1), 0.0)
 
+    def test_v3_evolutionary_beam_archive_failure_memory_and_harbor_adapter(self) -> None:
+        import asyncio
+        from tools.rsi_harbor_agent import VeriLoopHarborAgent
+
+        with tempfile.TemporaryDirectory() as td:
+            ws = Path(td)
+            (ws / "submission").mkdir()
+            (ws / "validation").mkdir()
+            (ws / "baseline").mkdir()
+            (ws / "logs/verifier").mkdir(parents=True)
+            (ws / "instruction.md").write_text("# Task\nMaximize score.\n", encoding="utf-8")
+            (ws / "baseline/baseline_val_reward.json").write_text(
+                json.dumps({"mean": 50.0, "std": 0.0, "direction": "higher_better"}),
+                encoding="utf-8",
+            )
+            (ws / "submission/algo.py").write_text("SCORE = 50.0\nPOW = 0.95\n", encoding="utf-8")
+            (ws / "validation/val.sh").write_text(
+                "#!/usr/bin/env bash\n"
+                "python3 -c 'import json, sys; sys.path.insert(0, \"submission\"); import algo; "
+                "open(\"logs/verifier/reward.json\", \"w\").write(json.dumps({\"reward\": algo.SCORE, \"invalid\": 0, \"power\": algo.POW}))'\n",
+                encoding="utf-8",
+            )
+
+            seen_parents: list[int | None] = []
+            seen_prompts: list[str] = []
+
+            def hook(ctx: dict) -> dict:
+                r = ctx["round"]
+                sub = ctx["submission_dir"]
+                seen_parents.append(ctx["parent_round"])
+                seen_prompts.append(ctx["prompt"])
+                if r == 1:
+                    # Promoted best in family A
+                    (sub / "algo.py").write_text("SCORE = 65.0\nPOW = 0.96\n", encoding="utf-8")
+                    return {"returncode": 0, "hypothesis": "Family A improvement", "mechanism_family": "fam_A"}
+                if r == 2:
+                    # Strong valid non-best in family B -> retained in evolutionary beam + recorded in failure_memory
+                    (sub / "algo.py").write_text("SCORE = 62.0\nPOW = 0.94\n", encoding="utf-8")
+                    return {"returncode": 0, "hypothesis": "Family B alternative", "mechanism_family": "fam_B"}
+                if r == 3:
+                    # Regression -> triggers forced pivot on round 4 + failure lesson
+                    (sub / "algo.py").write_text("SCORE = 55.0\nPOW = 0.80\n", encoding="utf-8")
+                    return {"returncode": 0, "hypothesis": "Bad aggressive tuning", "mechanism_family": "fam_A"}
+                if r == 4:
+                    # Forced pivot should rotate to diverse secondary beam parent (round 2) and show failure memory in prompt
+                    self.assertTrue(ctx["force_pivot"])
+                    self.assertEqual(ctx["parent_round"], 2)
+                    self.assertIn("DO-NOT-REPEAT FAILURE ROOT-CAUSE MEMORY", ctx["prompt"])
+                    self.assertIn("Bad aggressive tuning", ctx["prompt"])
+                    (sub / "algo.py").write_text("SCORE = 80.0\nPOW = 0.98\n", encoding="utf-8")
+                    return {"returncode": 0, "hypothesis": "Breakthrough from beam parent", "mechanism_family": "fam_C"}
+                return {"returncode": 0}
+
+            rep = run_rsi_loop(
+                ws,
+                direction="auto",
+                max_rounds=4,
+                pivot_after=2,
+                beam_width=3,
+                theoretical_best=100.0,
+                required_files=["algo.py", "summary.md"],
+                reward_json_path=ws / "logs/verifier/reward.json",
+                executor_hook=hook,
+            )
+            self.assertEqual(rep["status"], "PASSED")
+            self.assertEqual(rep["best_score"], 80.0)
+            self.assertEqual(rep["best_round"], 4)
+            self.assertAlmostEqual(rep["normalized_score"], 0.6)
+            self.assertEqual(rep["beam_size"], 3)
+            self.assertGreaterEqual(rep["failure_lessons_count"], 2)
+            self.assertTrue(Path(rep["failure_memory_json"]).is_file())
+            self.assertEqual(seen_parents, [0, 1, 1, 2])
+
+        # Verify Harbor BaseInstalledAgent adapter works offline with mock async environment
+        executed: list[str] = []
+
+        class _MockEnv:
+            async def exec(self, command: str) -> dict:
+                executed.append(command)
+                return {"returncode": 0}
+
+        agent = VeriLoopHarborAgent(model_name="claude-opus-4-6")
+        self.assertEqual(agent.name(), "veriloop-rsi-agent")
+        self.assertEqual(agent.version(), "3.0.0")
+        asyncio.run(agent.install(_MockEnv()))
+        asyncio.run(agent.run("Solve task", _MockEnv(), {}))
+        self.assertEqual(len(executed), 2)
+        self.assertIn("/opt/veriloop", executed[0])
+        self.assertIn("--beam-width", executed[1])
+        self.assertIn("claude-opus-4-6", executed[1])
+
 
 if __name__ == "__main__":
     unittest.main()

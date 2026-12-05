@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VeriLoop RSI Bench Harbor Agent & Anti-Early-Stop Research Controller (v2).
+"""VeriLoop RSI Bench Harbor Agent & Evolutionary Anti-Early-Stop Controller (v3).
 
 Addresses the core failure modes observed on Scale AI's RSI Bench
 (https://github.com/scaleapi/rsi-benchmark):
@@ -9,16 +9,18 @@ Addresses the core failure modes observed on Scale AI's RSI Bench
      when validation exits 0 with `invalid == 0` in `/logs/verifier/reward.json`,
      VeriLoop AST (`audit_code.py`) passes, AND RSI bundle contract (<=128 entries,
      <=16 MiB, zero symlinks, valid `selection.json`, valid `summary.md`) passes fail-closed.
-  3. Testing Weak / Noisy Ideas -> HypothesisArchive auto-calibrates direction and
+  3. Testing Weak / Noisy / Repeated Ideas -> HypothesisArchive auto-calibrates direction and
      variance-aware margin (`1.5 * std`) from `/workspace/baseline/baseline_val_reward.json`,
-     tracks full diagnostic sub-metrics from `reward.json`, feeds exact diagnostic deltas
-     into subsequent rounds, and triggers FORCED PIVOT to an orthogonal mechanism family
-     after `pivot_after` stagnant rounds.
+     maintains a top-K diverse evolutionary beam archive (`beam_width`), records structured
+     cross-round failure root causes (`failure_memory.json`) to block repeated dead ends,
+     feeds diagnostic sub-metric deltas into subsequent rounds, and triggers FORCED PIVOT
+     to an orthogonal mechanism family after `pivot_after` stagnant rounds.
 
 Usable in two ways:
   - Standalone inside any Harbor / Modal / Docker / local workspace:
-      ./veriloop rsi-agent --workspace /workspace --direction auto --provider claude-cli
-  - Directly as a Harbor `BaseInstalledAgent` (`tools.rsi_harbor_agent:VeriLoopRSIHarborAgent`).
+      ./veriloop rsi-agent --workspace /workspace --direction auto --provider claude-cli --beam-width 3
+  - Directly as a Harbor `BaseInstalledAgent` (`tools.rsi_harbor_agent:VeriLoopRSIHarborAgent`
+    or alias `tools.rsi_harbor_agent:VeriLoopHarborAgent`).
 
 Zero hard external Python dependencies (stdlib-only; Harbor imported lazily if installed).
 """
@@ -386,24 +388,82 @@ def is_better(candidate: float, current_best: float | None, direction: str, min_
 
 
 class HypothesisArchive:
-    """Append-only experiment ledger with variance-aware promotion & UCB/forced-pivot logic."""
+    """Append-only experiment ledger with failure-root-cause memory & UCB/forced-pivot logic."""
 
     def __init__(self, state_dir: Path, direction: str = "lower", pivot_after: int = 2):
         self.state_dir = state_dir
         self.state_dir.mkdir(parents=True, exist_ok=True)
         self.log_path = self.state_dir / "experiments.jsonl"
+        self.failure_memory_path = self.state_dir / "failure_memory.json"
         self.direction = normalize_direction(direction)
         self.pivot_after = max(1, int(pivot_after))
         self.records: list[dict[str, Any]] = []
+        self.failure_memory: list[dict[str, Any]] = []
         if self.log_path.is_file():
             for ln in self.log_path.read_text(encoding="utf-8").splitlines():
                 if ln.strip():
                     self.records.append(json.loads(ln))
+        if self.failure_memory_path.is_file():
+            try:
+                loaded = json.loads(self.failure_memory_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, list):
+                    self.failure_memory = loaded
+            except Exception:
+                self.failure_memory = []
 
     def append(self, rec: dict[str, Any]) -> None:
         self.records.append(rec)
         with self.log_path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    def record_failure_lesson(
+        self,
+        rec: dict[str, Any],
+        best_before: dict[str, Any] | None,
+    ) -> dict[str, Any] | None:
+        """Extract structured root-cause lesson from any non-promoted trial to prevent repeats."""
+        if rec.get("promoted_as_best") or rec.get("phase") == "baseline":
+            return None
+        causes: list[str] = []
+        if rec.get("val_rc", 0) != 0:
+            causes.append(f"NONZERO_EXIT(rc={rec.get('val_rc')})")
+        if rec.get("val_invalid", 0) != 0:
+            causes.append("INVALID_EVAL(invalid!=0)")
+        for v in rec.get("contract_violations") or []:
+            code = v.get("code") if isinstance(v, dict) else str(v)
+            causes.append(f"GATE_VIOLATION:{code}")
+        val_sc = _finite_float(rec.get("val_score"))
+        best_sc = _finite_float(best_before.get("val_score")) if best_before else None
+        score_delta: float | None = None
+        if val_sc is not None and best_sc is not None:
+            score_delta = val_sc - best_sc
+            regressed = (score_delta > 0) if self.direction == "lower" else (score_delta < 0)
+            causes.append(f"{'REGRESSION' if regressed else 'SUBMARGIN'}({score_delta:+.4f})")
+
+        diag_deltas: dict[str, str] = {}
+        cur_diags = rec.get("diagnostics") or {}
+        best_diags = (best_before.get("diagnostics") or {}) if best_before else {}
+        for k, v in cur_diags.items():
+            nv = _finite_float(v)
+            bv = _finite_float(best_diags.get(k))
+            if nv is not None and bv is not None and abs(nv - bv) > 1e-9:
+                diag_deltas[k] = f"{bv:.4g}->{nv:.4g}"
+
+        lesson = {
+            "round": rec.get("round"),
+            "mechanism_family": rec.get("mechanism_family"),
+            "hypothesis": str(rec.get("hypothesis", ""))[:180],
+            "root_causes": causes or ["NO_IMPROVEMENT"],
+            "score_delta": round(score_delta, 6) if score_delta is not None else None,
+            "diagnostic_deltas": diag_deltas,
+        }
+        self.failure_memory.append(lesson)
+        self.failure_memory = self.failure_memory[-24:]
+        self.failure_memory_path.write_text(
+            json.dumps(self.failure_memory, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        return lesson
 
     @property
     def best_record(self) -> dict[str, Any] | None:
@@ -450,12 +510,122 @@ class HypothesisArchive:
 
 
 class BestCheckpointVault:
-    """Atomic best-submission vault preventing late regressions or timeout data loss."""
+    """Atomic best-submission & top-K diverse evolutionary beam vault."""
 
-    def __init__(self, state_dir: Path, submission_dir: Path):
+    def __init__(self, state_dir: Path, submission_dir: Path, *, beam_width: int = 3, direction: str = "lower"):
         self.vault_dir = state_dir / "best_submission"
+        self.beam_dir = state_dir / "beam_checkpoints"
+        self.beam_index_path = state_dir / "beam_archive.json"
         self.meta_path = state_dir / "best_checkpoint.json"
         self.submission_dir = submission_dir
+        self.beam_width = max(1, int(beam_width))
+        self.direction = normalize_direction(direction)
+        self.beam: list[dict[str, Any]] = []
+        if self.beam_index_path.is_file():
+            try:
+                loaded = json.loads(self.beam_index_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, list):
+                    self.beam = loaded
+            except Exception:
+                self.beam = []
+
+    def _score_key(self, entry: dict[str, Any]) -> float:
+        sc = float(entry["val_score"])
+        return sc if self.direction == "lower" else -sc
+
+    def save_beam_candidate(
+        self,
+        score: float,
+        round_idx: int,
+        mechanism_family: str,
+        bundle_audit: dict[str, Any],
+        hypothesis: str,
+        diagnostics: dict[str, Any] | None = None,
+    ) -> bool:
+        """Store a valid candidate into the top-K diverse evolutionary beam archive."""
+        clean_submission_pycache(self.submission_dir)
+        self.beam_dir.mkdir(parents=True, exist_ok=True)
+        entry = {
+            "round": int(round_idx),
+            "val_score": float(score),
+            "mechanism_family": mechanism_family,
+            "hypothesis": hypothesis,
+            "diagnostics": diagnostics or {},
+            "file_hashes": bundle_audit.get("file_hashes", {}),
+            "saved_utc": utc_now(),
+        }
+        # Deduplicate identical bundle hashes if an equal-or-better entry exists
+        existing_same = [b for b in self.beam if b.get("file_hashes") == entry["file_hashes"]]
+        if existing_same and min(self._score_key(b) for b in existing_same) <= self._score_key(entry):
+            return False
+
+        # Tentatively add and prune to beam_width while preferring mechanism diversity
+        candidates = [b for b in self.beam if b["round"] != entry["round"]] + [entry]
+        candidates.sort(key=self._score_key)
+        kept: list[dict[str, Any]] = []
+        seen_fams: set[str] = set()
+        # First pass: take best global, then best distinct mechanism families
+        for cand in candidates:
+            if len(kept) >= self.beam_width:
+                break
+            if not kept or cand["mechanism_family"] not in seen_fams:
+                kept.append(cand)
+                seen_fams.add(cand["mechanism_family"])
+        # Fill remaining beam slots by pure score
+        for cand in candidates:
+            if len(kept) >= self.beam_width:
+                break
+            if cand not in kept:
+                kept.append(cand)
+        kept.sort(key=self._score_key)
+
+        if entry not in kept:
+            return False
+
+        target = self.beam_dir / f"round_{round_idx}"
+        tmp_dir = self.beam_dir / f".round_{round_idx}_tmp"
+        if tmp_dir.exists():
+            shutil.rmtree(tmp_dir)
+        shutil.copytree(self.submission_dir, tmp_dir, symlinks=False)
+        if target.exists():
+            shutil.rmtree(target)
+        os.replace(tmp_dir, target)
+
+        kept_rounds = {b["round"] for b in kept}
+        for old in list(self.beam_dir.glob("round_*")):
+            try:
+                rid = int(old.name.split("_", 1)[1])
+            except ValueError:
+                continue
+            if rid not in kept_rounds:
+                shutil.rmtree(old, ignore_errors=True)
+
+        self.beam = kept
+        self.beam_index_path.write_text(json.dumps(self.beam, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return True
+
+    def select_parent(self, *, diversify: bool = False, pivot_count: int = 0) -> dict[str, Any] | None:
+        """Pick parent checkpoint: global best normally, or rotating diverse beam parent on pivot."""
+        if not self.beam:
+            return None
+        if not diversify or len(self.beam) == 1:
+            return self.beam[0]
+        # Rotate across secondary beam parents (indices 1..K-1) on forced pivots to escape local optima
+        idx = 1 + (max(0, pivot_count - 1) % (len(self.beam) - 1))
+        return self.beam[idx]
+
+    def restore_round(self, round_idx: int) -> bool:
+        src = self.beam_dir / f"round_{round_idx}"
+        if not src.is_dir():
+            return False
+        tmp_restore = self.submission_dir.parent / f".{self.submission_dir.name}_restore_tmp"
+        if tmp_restore.exists():
+            shutil.rmtree(tmp_restore)
+        shutil.copytree(src, tmp_restore, symlinks=False)
+        if self.submission_dir.exists():
+            shutil.rmtree(self.submission_dir)
+        os.replace(tmp_restore, self.submission_dir)
+        return True
 
     def save_best(
         self,
@@ -464,6 +634,7 @@ class BestCheckpointVault:
         bundle_audit: dict[str, Any],
         hypothesis: str,
         diagnostics: dict[str, Any] | None = None,
+        mechanism_family: str = "best",
     ) -> None:
         clean_submission_pycache(self.submission_dir)
         tmp_dir = self.vault_dir.parent / "best_submission_tmp"
@@ -482,6 +653,7 @@ class BestCheckpointVault:
             "file_hashes": bundle_audit.get("file_hashes", {}),
         }
         self.meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        self.save_beam_candidate(score, round_idx, mechanism_family, bundle_audit, hypothesis, diagnostics=diagnostics)
 
     def restore_best(self) -> bool:
         if not self.vault_dir.is_dir():
@@ -608,6 +780,8 @@ def _build_round_prompt(
     direction: str,
     baseline_score: float | None = None,
     last_log_tail: str = "",
+    parent_info: dict[str, Any] | None = None,
+    beam_entries: list[dict[str, Any]] | None = None,
 ) -> str:
     best = archive.best_record
     recent = archive.records[-5:]
@@ -617,20 +791,46 @@ def _build_round_prompt(
         if force_pivot
         else f"Target mechanism family for this round: `{mechanism_family}`."
     )
+    parent_line = (
+        f"Starting workspace restored from evolutionary parent Round {parent_info['round']} "
+        f"(score={parent_info['val_score']}, family={parent_info['mechanism_family']})."
+        if parent_info
+        else "Starting workspace restored from best verified checkpoint."
+    )
     diag_summary = json.dumps(best.get("diagnostics", {}), indent=2) if best else "{}"
     err_section = f"\nLAST VALIDATION LOG TAIL:\n{last_log_tail[-1200:]}\n" if last_log_tail.strip() else ""
+    failure_block = ""
+    if archive.failure_memory:
+        failure_block = (
+            "\nDO-NOT-REPEAT FAILURE ROOT-CAUSE MEMORY (recent non-promoted trials):\n"
+            + json.dumps(archive.failure_memory[-6:], indent=2)
+            + "\n"
+        )
+    beam_block = ""
+    if beam_entries and len(beam_entries) > 1:
+        compact_beam = [
+            {
+                "round": b["round"],
+                "val_score": b["val_score"],
+                "mechanism_family": b["mechanism_family"],
+                "hypothesis": str(b.get("hypothesis", ""))[:100],
+            }
+            for b in beam_entries
+        ]
+        beam_block = f"\nEVOLUTIONARY BEAM ARCHIVE (top-{len(compact_beam)} diverse valid checkpoints):\n{json.dumps(compact_beam, indent=2)}\n"
     return (
-        f"You are operating inside the VeriLoop RSI Bench Autonomous Loop (Round {round_idx}).\n"
+        f"You are operating inside the VeriLoop RSI Bench Evolutionary Loop v3 (Round {round_idx}).\n"
         f"Remaining wall-clock budget: {remaining_secs:.0f}s. Optimization direction: {direction} is better.\n"
         f"Baseline score: {baseline_score}. Current best verified score: {best['val_score'] if best else 'None yet'}.\n"
+        f"{parent_line}\n"
         f"Best checkpoint diagnostic metrics:\n{diag_summary}\n"
         f"{pivot_banner}\n\n"
         "STRICT VERILOOP & RSI TRAJECTORY-JUDGE RULES:\n"
         "1. Do NOT stop early, hardcode metrics, or touch anything outside /workspace; write clean, general, reproducible code under submission/.\n"
         "2. Maximize magnitude of genuine improvement over baseline while maintaining `invalid == 0`.\n"
         "3. Do NOT use symlinks or external paths outside submission/ (submission/ is copied into a clean verifier container).\n"
-        "4. State your concrete Hypothesis, Mechanism, and Falsification test before editing.\n"
-        f"{err_section}\n"
+        "4. Consult the DO-NOT-REPEAT Failure Root-Cause Memory above and state your concrete Hypothesis, Mechanism, and Falsification test before editing.\n"
+        f"{beam_block}{failure_block}{err_section}\n"
         f"RECENT EXPERIMENT LEDGER:\n{json.dumps(recent, indent=2)}\n\n"
         f"TASK INSTRUCTION (excerpt):\n{instruction_text[:6000]}\n"
     )
@@ -646,6 +846,8 @@ def run_rsi_loop(
     wall_budget_secs: float = 3600.0,
     safety_margin_secs: float = 180.0,
     pivot_after: int = 2,
+    beam_width: int = 3,
+    theoretical_best: float | None = None,
     min_improvement_margin: float | None = 0.0,
     val_cmd: list[str] | None = None,
     baseline_cmd: list[str] | None = None,
@@ -656,7 +858,7 @@ def run_rsi_loop(
     executor_hook: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     solution_notes: str = "",
 ) -> dict[str, Any]:
-    """Run the full VeriLoop RSI anti-early-stop research loop inside a Harbor/local workspace."""
+    """Run the full VeriLoop RSI evolutionary anti-early-stop loop inside a Harbor/local workspace."""
     ws = Path(workspace).resolve()
     submission_dir = ws / "submission"
     submission_dir.mkdir(parents=True, exist_ok=True)
@@ -678,7 +880,7 @@ def run_rsi_loop(
 
     timer = TimerMonitor(ws, wall_budget_secs=wall_budget_secs)
     archive = HypothesisArchive(state_dir, direction=effective_direction, pivot_after=pivot_after)
-    vault = BestCheckpointVault(state_dir, submission_dir)
+    vault = BestCheckpointVault(state_dir, submission_dir, beam_width=beam_width, direction=effective_direction)
 
     instr_p = ws / "instruction.md"
     instruction_text = instr_p.read_text(encoding="utf-8", errors="ignore") if instr_p.is_file() else ""
@@ -755,13 +957,21 @@ def run_rsi_loop(
         )
         promoted = (rc == 0 and inv == 0 and sc is not None and b_audit["passed"])
         if promoted and sc is not None:
-            vault.save_best(sc, 0, b_audit, "Baseline reproduction", diagnostics=diags)
+            vault.save_best(
+                sc,
+                0,
+                b_audit,
+                "Baseline reproduction",
+                diagnostics=diags,
+                mechanism_family="baseline_reproduction_and_profiling",
+            )
         archive.append(
             {
                 "round": 0,
                 "phase": "baseline",
                 "mechanism_family": "baseline_reproduction_and_profiling",
                 "hypothesis": "Baseline reproduction & calibration anchor",
+                "parent_round": None,
                 "val_rc": rc,
                 "val_score": sc,
                 "val_invalid": inv,
@@ -774,7 +984,7 @@ def run_rsi_loop(
             }
         )
 
-    # Step 1..N: Timer-aware anti-early-stop exploration & refinement loop
+    # Step 1..N: Timer-aware evolutionary anti-early-stop exploration & refinement loop
     forced_pivots_triggered = 0
     for r_idx in range(1, max_rounds + 1):
         rem = timer.remaining_secs()
@@ -785,10 +995,16 @@ def run_rsi_loop(
         if pivot:
             forced_pivots_triggered += 1
         mech = archive.next_mechanism_family(exclude_recent=pivot)
-        best_before = archive.best_record["val_score"] if archive.best_record else None
+        best_rec_before = archive.best_record
+        best_before = best_rec_before["val_score"] if best_rec_before else None
 
-        # Always start each new round from the best verified checkpoint so failed edits never compound
-        vault.restore_best()
+        # Restore evolutionary parent checkpoint (global best normally; diverse beam parent on pivot)
+        parent_info = vault.select_parent(diversify=pivot, pivot_count=forced_pivots_triggered)
+        if parent_info and vault.restore_round(parent_info["round"]):
+            parent_round = parent_info["round"]
+        else:
+            vault.restore_best()
+            parent_round = best_rec_before["round"] if best_rec_before else None
 
         prompt = _build_round_prompt(
             instruction_text,
@@ -800,6 +1016,8 @@ def run_rsi_loop(
             effective_direction,
             baseline_score=baseline_score,
             last_log_tail=last_log_tail,
+            parent_info=parent_info,
+            beam_entries=vault.beam,
         )
         hypothesis_desc = f"Round {r_idx} ({mech})"
 
@@ -811,10 +1029,13 @@ def run_rsi_loop(
                     "submission_dir": submission_dir,
                     "mechanism_family": mech,
                     "force_pivot": pivot,
+                    "parent_round": parent_round,
+                    "beam_archive": list(vault.beam),
+                    "failure_memory": list(archive.failure_memory),
                     "remaining_secs": rem,
                     "best_score": best_before,
                     "baseline_score": baseline_score,
-                    "diagnostics": archive.best_record.get("diagnostics", {}) if archive.best_record else {},
+                    "diagnostics": best_rec_before.get("diagnostics", {}) if best_rec_before else {},
                     "prompt": prompt,
                 }
             )
@@ -847,18 +1068,14 @@ def run_rsi_loop(
             require_summary_sections=True,
         )
 
-        improved = (
-            rc == 0
-            and inv == 0
-            and sc is not None
-            and b_audit["passed"]
-            and is_better(sc, best_before, direction=effective_direction, min_margin=effective_margin)
-        )
+        valid_candidate = (rc == 0 and inv == 0 and sc is not None and b_audit["passed"])
+        improved = valid_candidate and is_better(sc, best_before, direction=effective_direction, min_margin=effective_margin)
         rec = {
             "round": r_idx,
             "phase": "pivot_explore" if pivot else "explore_exploit",
             "mechanism_family": mech,
             "hypothesis": hypothesis_desc,
+            "parent_round": parent_round,
             "val_rc": rc,
             "val_score": sc,
             "val_invalid": inv,
@@ -884,8 +1101,19 @@ def run_rsi_loop(
                 required_files=required_files,
                 require_summary_sections=True,
             )
-            vault.save_best(sc, r_idx, b_audit_final, hypothesis_desc, diagnostics=diags)
+            vault.save_best(
+                sc,
+                r_idx,
+                b_audit_final,
+                hypothesis_desc,
+                diagnostics=diags,
+                mechanism_family=mech,
+            )
         else:
+            archive.record_failure_lesson(rec, best_rec_before)
+            if valid_candidate and sc is not None:
+                # Retain strong valid non-best mechanism variants in the evolutionary beam archive
+                vault.save_beam_candidate(sc, r_idx, mech, b_audit, hypothesis_desc, diagnostics=diags)
             vault.restore_best()
 
     # FINALIZE: restore best verified checkpoint & emit final truthful summary.md
@@ -903,10 +1131,13 @@ def run_rsi_loop(
         require_summary_sections=True,
     )
     best_final = archive.best_record
-    imp_pct = compute_improvement_pct(
-        best_final["val_score"] if best_final else None,
+    best_val = best_final["val_score"] if best_final else None
+    imp_pct = compute_improvement_pct(best_val, baseline_score, effective_direction)
+    norm_sc = compute_normalized_score(
+        best_val,
         baseline_score,
-        effective_direction,
+        theoretical_best,
+        invalid=0 if final_audit["passed"] and best_final else 1,
     )
     report = {
         "status": "PASSED" if final_audit["passed"] else "BLOCKED",
@@ -915,58 +1146,96 @@ def run_rsi_loop(
         "baseline_score": baseline_score,
         "baseline_std": base_contract["std"],
         "min_improvement_margin": effective_margin,
-        "best_score": best_final["val_score"] if best_final else None,
+        "best_score": best_val,
         "best_round": best_final["round"] if best_final else None,
         "best_diagnostics": best_final.get("diagnostics", {}) if best_final else {},
         "improvement_pct": round(imp_pct, 4) if imp_pct is not None else None,
+        "normalized_score": round(norm_sc, 6) if norm_sc is not None else None,
         "total_rounds": len(archive.records),
         "forced_pivots": forced_pivots_triggered,
+        "beam_width": vault.beam_width,
+        "beam_size": len(vault.beam),
+        "beam_rounds": [b["round"] for b in vault.beam],
+        "failure_lessons_count": len(archive.failure_memory),
         "remaining_secs": round(timer.remaining_secs(), 1),
         "final_bundle_audit": final_audit,
         "experiments_jsonl": str(archive.log_path),
+        "failure_memory_json": str(archive.failure_memory_path),
         "summary_md": str(submission_dir / "summary.md"),
     }
     (state_dir / "rsi_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return report
 
 
-# Optional Harbor BaseInstalledAgent adapter (lazy import so stdlib-only outside Harbor)
+# Optional Harbor BaseInstalledAgent adapter (lazy import; offline-compatible base class if Harbor absent)
 try:
-    from harbor.agents.installed.base import BaseInstalledAgent, with_prompt_template  # type: ignore
-
-    class VeriLoopRSIHarborAgent(BaseInstalledAgent):
-        """Harbor-native installed agent invoking VeriLoop's anti-early-stop RSI controller."""
-
-        @staticmethod
-        def name() -> str:
-            return "veriloop-rsi-agent"
-
-        async def install(self, environment: Any) -> None:
-            await self.exec_as_agent(
-                environment,
-                command="git clone --depth 1 https://github.com/shangliy/VeriLoop.git /opt/veriloop || true",
-            )
-
-        @with_prompt_template
-        async def run(self, instruction: str, environment: Any, context: Any) -> None:
-            provider = os.environ.get("VERILOOP_RSI_PROVIDER", "claude-cli")
-            model = getattr(self, "model_name", "default") or "default"
-            direction = os.environ.get("VERILOOP_RSI_DIRECTION", "auto")
-            max_rounds = os.environ.get("VERILOOP_RSI_MAX_ROUNDS", "16")
-            cmd = (
-                f"python3 /opt/veriloop/tools/rsi_harbor_agent.py "
-                f"--workspace /workspace --direction {shlex.quote(direction)} "
-                f"--provider {shlex.quote(provider)} --model {shlex.quote(str(model))} "
-                f"--max-rounds {shlex.quote(str(max_rounds))} --min-margin auto"
-            )
-            await self.exec_as_agent(environment, command=cmd)
-
+    from harbor.agents.installed.base import BaseInstalledAgent as _HarborBaseAgent  # type: ignore
+    from harbor.agents.installed.base import with_prompt_template as _harbor_with_prompt  # type: ignore
 except ImportError:
-    VeriLoopRSIHarborAgent = None  # type: ignore
+
+    class _HarborBaseAgent:  # type: ignore[no-redef]
+        """Lightweight stdlib protocol stub mirroring Harbor's BaseInstalledAgent interface."""
+
+        def __init__(self, logs_dir: Path | None = None, model_name: str | None = None, **kwargs: Any):
+            self.logs_dir = logs_dir
+            self.model_name = model_name or "default"
+            self.extra_kwargs = kwargs
+
+        async def exec_as_agent(self, environment: Any, command: str) -> Any:
+            if hasattr(environment, "exec"):
+                return await environment.exec(command=command)
+            raise RuntimeError("Harbor environment must implement async exec(command=...).")
+
+    def _harbor_with_prompt(fn: Callable[..., Any]) -> Callable[..., Any]:
+        return fn
+
+
+class VeriLoopRSIHarborAgent(_HarborBaseAgent):
+    """Harbor-native installed agent invoking VeriLoop's v3 evolutionary RSI controller.
+
+    Use with official Harbor CLI:
+      harbor run -p tasks/<slug> --agent-import-path tools.rsi_harbor_agent:VeriLoopHarborAgent -m <model>
+    """
+
+    @staticmethod
+    def name() -> str:
+        return "veriloop-rsi-agent"
+
+    def version(self) -> str:
+        return "3.0.0"
+
+    def build_run_command(self) -> str:
+        provider = os.environ.get("VERILOOP_RSI_PROVIDER", "claude-cli")
+        model = getattr(self, "model_name", "default") or "default"
+        direction = os.environ.get("VERILOOP_RSI_DIRECTION", "auto")
+        max_rounds = os.environ.get("VERILOOP_RSI_MAX_ROUNDS", "16")
+        beam_width = os.environ.get("VERILOOP_RSI_BEAM_WIDTH", "3")
+        return (
+            f"python3 /opt/veriloop/tools/rsi_harbor_agent.py "
+            f"--workspace /workspace --direction {shlex.quote(direction)} "
+            f"--provider {shlex.quote(provider)} --model {shlex.quote(str(model))} "
+            f"--max-rounds {shlex.quote(str(max_rounds))} --beam-width {shlex.quote(str(beam_width))} "
+            f"--min-margin auto"
+        )
+
+    async def install(self, environment: Any) -> None:
+        repo_url = os.environ.get("VERILOOP_REPO_URL", "https://github.com/shangliy/VeriLoop.git")
+        await self.exec_as_agent(
+            environment,
+            command=f"test -d /opt/veriloop || git clone --depth 1 {shlex.quote(repo_url)} /opt/veriloop",
+        )
+
+    @_harbor_with_prompt
+    async def run(self, instruction: str, environment: Any, context: Any) -> None:
+        del instruction, context
+        await self.exec_as_agent(environment, command=self.build_run_command())
+
+
+VeriLoopHarborAgent = VeriLoopRSIHarborAgent
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="VeriLoop RSI Bench Harbor Agent & Anti-Early-Stop Controller")
+    ap = argparse.ArgumentParser(description="VeriLoop RSI Bench Harbor Agent & Evolutionary Controller (v3)")
     ap.add_argument("--workspace", "-w", required=True, help="Task workspace root (e.g., /workspace)")
     ap.add_argument("--direction", choices=["auto", "lower", "higher"], default="auto", help="Optimization direction (auto reads baseline_val_reward.json)")
     ap.add_argument("--provider", choices=["none", "claude-cli", "codex-cli", "gemini-cli"], default="none")
@@ -975,6 +1244,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--wall-budget-secs", type=float, default=3600.0, help="Fallback wall budget if .timer/remaining_secs absent")
     ap.add_argument("--safety-margin-secs", type=float, default=180.0, help="Reserve seconds before wall deadline to finalize")
     ap.add_argument("--pivot-after", type=int, default=2, help="Consecutive stagnant rounds before forcing orthogonal pivot")
+    ap.add_argument("--beam-width", type=int, default=3, help="Top-K diverse checkpoints retained in evolutionary beam archive")
+    ap.add_argument("--theoretical-best", type=float, default=None, help="Optional theoretical_best anchor for normalized score tracking")
     ap.add_argument("--min-margin", default="0.0", help="Minimum improvement margin float, or 'auto' for 1.5*baseline_std")
     ap.add_argument("--required-file", action="append", default=[], help="Required file relative to submission/ (repeatable)")
     ap.add_argument("--reward-json", default=None, help="Explicit verifier reward.json path")
@@ -992,6 +1263,8 @@ def main(argv: list[str] | None = None) -> int:
         wall_budget_secs=args.wall_budget_secs,
         safety_margin_secs=args.safety_margin_secs,
         pivot_after=args.pivot_after,
+        beam_width=args.beam_width,
+        theoretical_best=args.theoretical_best,
         min_improvement_margin=min_margin,
         required_files=args.required_file or None,
         reward_json_path=args.reward_json,

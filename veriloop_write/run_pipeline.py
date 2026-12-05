@@ -145,19 +145,28 @@ def _assemble_overleaf_bundle(
         "\\usepackage{booktabs}",
         "\\usepackage{graphicx}",
         "\\usepackage{microtype}",
-        "\\usepackage[hidelinks]{hyperref}",
+        "\\makeatletter\\@ifpackageloaded{hyperref}{\\hypersetup{hidelinks}}{\\usepackage[hidelinks]{hyperref}}\\makeatother",
         "",
         f"\\title{{{_tex_escape(title)}}}",
         "\\author{Anonymous Authors}",
         "\\date{}",
         "",
         "\\begin{document}",
-        "\\maketitle",
-        "",
     ]
-
-    for sec in sections:
-        lines.append(f"\\input{{sections/{sec}}}")
+    if "abstract" in sections:
+        lines.extend(
+            [
+                "\\makeatletter\\@ifclassloaded{acmart}{\\input{sections/abstract}\\maketitle}{\\maketitle\\input{sections/abstract}}\\makeatother",
+                "",
+            ]
+        )
+        for sec in sections:
+            if sec != "abstract":
+                lines.append(f"\\input{{sections/{sec}}}")
+    else:
+        lines.extend(["\\maketitle", ""])
+        for sec in sections:
+            lines.append(f"\\input{{sections/{sec}}}")
 
     # Ensure manifest-declared figures & tables have matching labels for zero undefined refs
     figures = manifest.get("figures") or []
