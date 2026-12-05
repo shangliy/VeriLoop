@@ -50,6 +50,7 @@ from veriloop_write.stages.s8_exemplar_harvest import harvest_exemplars, venue_s
 from veriloop_write.stages.s8_style_card import distill_style_card
 from veriloop_write.stages.s9_locked_draft import build_outline, draft_section
 from veriloop_write.stages.s9_venue_polish import _remove_quarantined_citations, polish_section
+from tools.lit_search import audit_attribution_text
 
 TEMPLATE_HEADERS: dict[str, str] = {
     "sigir_sigconf": (
@@ -103,6 +104,53 @@ TEMPLATE_HEADERS: dict[str, str] = {
 
 def _sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def score_section_quality(
+    g8_res: dict[str, Any],
+    g9_res: dict[str, Any],
+    g10_res: dict[str, Any],
+    attr_res: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Compute a PaperOrchestra-style composite + multi-axis quality score (0-10, higher is better)."""
+    g8_v = len(g8_res.get("violations") or [])
+    g9_v = len(g9_res.get("violations") or [])
+    g10_v = len(g10_res.get("violations") or [])
+    attr_v = len((attr_res or {}).get("violations") or [])
+    attr_w = len((attr_res or {}).get("warnings") or [])
+
+    axes = {
+        "g8_fact_lock": round(max(0.0, 10.0 - 3.0 * g8_v), 3),
+        "g9_citation": round(max(0.0, 10.0 - 2.5 * g9_v), 3),
+        "g10_prose_tex": round(max(0.0, 10.0 - 1.5 * g10_v), 3),
+        "attribution": round(max(0.0, 10.0 - 2.5 * attr_v - 0.5 * attr_w), 3),
+    }
+    penalty = 3.0 * g8_v + 2.5 * g9_v + 1.0 * g10_v + 2.5 * attr_v + 0.25 * attr_w
+    overall = round(max(0.0, 10.0 - penalty), 3)
+    return {"overall": overall, "axes": axes}
+
+
+def evaluate_monotonic_step(prev_score: dict[str, Any] | None, cand_score: dict[str, Any]) -> dict[str, Any]:
+    """Enforce monotonic non-degradation (inspired by PaperOrchestra ContentRefinementAgent).
+
+    Returns decision dict with `accept: bool`, `outcome: str`, `gains: int`, `drops: int`.
+    """
+    if prev_score is None:
+        return {"accept": True, "outcome": "ACCEPTED_INITIAL", "gains": 0, "drops": 0}
+    prev_ov = float(prev_score.get("overall", 0.0))
+    cand_ov = float(cand_score.get("overall", 0.0))
+    prev_axes = prev_score.get("axes") or {}
+    cand_axes = cand_score.get("axes") or {}
+    gains = sum(1 for k in cand_axes if float(cand_axes[k]) > float(prev_axes.get(k, 0.0)))
+    drops = sum(1 for k in cand_axes if float(cand_axes[k]) < float(prev_axes.get(k, 0.0)))
+
+    if cand_ov > prev_ov:
+        return {"accept": True, "outcome": "ACCEPTED_IMPROVEMENT", "gains": gains, "drops": drops}
+    if cand_ov < prev_ov:
+        return {"accept": False, "outcome": "REJECTED_DEGRADATION", "gains": gains, "drops": drops}
+    if drops > gains:
+        return {"accept": False, "outcome": "REJECTED_SUBAXIS_DEGRADATION", "gains": gains, "drops": drops}
+    return {"accept": True, "outcome": "ACCEPTED_NEUTRAL_IMPROVEMENT", "gains": gains, "drops": drops}
 
 
 def _tex_escape(s: str) -> str:
@@ -386,6 +434,7 @@ def run_pipeline(
     strict_checklist: bool | None = None,
     skip_compile: bool = False,
     notify_dry_run: bool = False,
+    monotonic_rollback: bool = True,
     polish_hook: Callable[..., tuple[str, str]] | None = None,
     citation_resolver: Callable[[dict[str, Any]], tuple[dict[str, Any], str]] | None = None,
 ) -> dict[str, Any]:
@@ -513,6 +562,8 @@ def run_pipeline(
 
     polished_sections: dict[str, str] = {}
     section_audits: dict[str, Any] = {}
+    refinement_worklog: dict[str, list[dict[str, Any]]] = {}
+    attribution_summary: dict[str, Any] = {"passed": True, "sections": {}}
     all_passed = True
     polisher = polish_hook or polish_section
 
@@ -560,6 +611,10 @@ def run_pipeline(
         current_candidate: str | None = human_edited_v1
         last_violations: list[dict[str, Any]] = []
         round_history: list[dict[str, Any]] = []
+        sec_worklog: list[dict[str, Any]] = []
+        best_tex: str | None = None
+        best_score: dict[str, Any] | None = None
+        best_attr: dict[str, Any] | None = None
         sec_passed = False
 
         for attempt in range(1, retries + 1):
@@ -577,7 +632,7 @@ def run_pipeline(
                     model=mdl,
                 )
 
-            # Run G8 -> G9 -> G10 on candidate_tex
+            # Run G8 -> G9 -> G10 + Attribution guardrail on candidate_tex
             g8_res = run_g8_fact_lock(
                 manifest,
                 candidate_tex,
@@ -602,18 +657,44 @@ def run_pipeline(
                 resolver=citation_resolver,
             )
             g10_res = run_g10_prose_and_tex(candidate_tex, compile_tex_path=None, config=g10_cfg)
+            attr_res = audit_attribution_text(candidate_tex, input_scope="full-text", strict_attribution=False)
 
-            combined_violations = g8_res["violations"] + g9_res["violations"] + g10_res["violations"]
+            cand_score = score_section_quality(g8_res, g9_res, g10_res, attr_res)
+            mono = evaluate_monotonic_step(best_score, cand_score)
+
+            combined_violations = g8_res["violations"] + g9_res["violations"] + g10_res["violations"] + attr_res["violations"]
             round_record = {
                 "round": attempt,
                 "polish_diff": polish_diff,
                 "g8_passed": g8_res["passed"],
                 "g9_passed": g9_res["passed"],
                 "g10_passed": g10_res["passed"],
+                "attribution_passed": attr_res["passed"],
+                "quality_score": cand_score,
+                "monotonic_outcome": mono["outcome"],
                 "violation_count": len(combined_violations),
                 "violations": combined_violations,
             }
             round_history.append(round_record)
+            sec_worklog.append({
+                "round": attempt,
+                "outcome": mono["outcome"],
+                "overall": cand_score["overall"],
+                "axes": cand_score["axes"],
+                "gains": mono["gains"],
+                "drops": mono["drops"],
+                "violation_count": len(combined_violations),
+                "reverted": bool(monotonic_rollback and not mono["accept"] and best_tex is not None),
+            })
+
+            if monotonic_rollback and not mono["accept"] and best_tex is not None:
+                # Revert to best snapshot on degradation (PaperOrchestra ContentRefinementAgent pattern)
+                current_candidate = best_tex
+                break
+
+            best_tex = candidate_tex
+            best_score = cand_score
+            best_attr = attr_res
 
             if not combined_violations:
                 sec_passed = True
@@ -650,13 +731,24 @@ def run_pipeline(
             current_candidate = candidate_tex
             last_violations = combined_violations
 
-        final_tex = current_candidate or effective_v0
+        final_tex = best_tex if (monotonic_rollback and best_tex is not None) else (current_candidate or effective_v0)
         (v1_dir / f"{sec}.tex").write_text(final_tex, encoding="utf-8")
         polished_sections[sec] = final_tex
+        refinement_worklog[sec] = sec_worklog
+        if best_attr is not None:
+            attribution_summary["sections"][sec] = {
+                "passed": best_attr["passed"],
+                "violation_count": best_attr["violation_count"],
+                "warning_count": best_attr["warning_count"],
+            }
+            if not best_attr["passed"]:
+                attribution_summary["passed"] = False
         section_audits[sec] = {
             "passed": sec_passed,
             "rounds_used": len(round_history),
             "resumed_from_checkpoint": False,
+            "final_quality_score": best_score,
+            "reverted_on_degradation": any(e.get("reverted") for e in sec_worklog),
             "history": round_history,
         }
         state["sections_completed"][sec] = {
@@ -817,6 +909,9 @@ def run_pipeline(
         dry_run=notify_dry_run,
     )
 
+    worklog_path = out / "refinement_worklog.json"
+    worklog_path.write_text(json.dumps(refinement_worklog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     audit_report = {
         "status": status,
         "generated_utc": utc_now(),
@@ -824,6 +919,7 @@ def run_pipeline(
         "template": tpl,
         "mode": run_mode,
         "max_retries": retries,
+        "monotonic_rollback": monotonic_rollback,
         "manifest_path": str(mpath),
         "manifest_sha256": manifest.get("manifest_sha256"),
         "style_card_path": str(style_card_path),
@@ -833,6 +929,8 @@ def run_pipeline(
         "overleaf_zip": str(overleaf_zip),
         "pdf_path": pdf_path,
         "quarantined_bib": str(quarantine_bib_path) if quarantine_bib_path.is_file() else None,
+        "refinement_worklog_path": str(worklog_path),
+        "attribution_audit": attribution_summary,
         "section_audits": section_audits,
         "compile_gate": compile_gate,
         "figure_audit": figure_audit_summary,
@@ -887,6 +985,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--checklist", default=None, help="Reporting checklist pack (auto|ml_venue|empirical_aer|consort|consort_ai|strobe|prisma|none)")
     ap.add_argument("--strict-checklist", action="store_true", help="Hard-block if required reporting checklist topics are missing")
     ap.add_argument("--skip-compile", action="store_true", help="Skip latexmk/pdflatex compilation step")
+    ap.add_argument("--no-monotonic-rollback", action="store_true", help="Disable automatic revert when a polish round degrades section quality")
     ap.add_argument("--notify-dry-run", action="store_true", help="Record notifications without sending HTTP requests")
     args = ap.parse_args(argv)
 
@@ -920,6 +1019,7 @@ def main(argv: list[str] | None = None) -> int:
         strict_checklist=True if args.strict_checklist else None,
         skip_compile=args.skip_compile,
         notify_dry_run=args.notify_dry_run,
+        monotonic_rollback=not args.no_monotonic_rollback,
     )
     print(f"VERILOOP_WRITE: {report['status']} | out={report.get('out_dir')}")
     if report.get("overleaf_main_tex"):

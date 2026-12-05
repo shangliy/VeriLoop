@@ -34,6 +34,157 @@ BACKMATTER_RE = re.compile(
 )
 UNRESOLVED_RE = re.compile(r"(?:\[\?\]|\(\?\)|(?<![\w?])\?\?(?![\w?]))")
 OVERFULL_RE = re.compile(r"Overfull \\hbox \(([0-9.]+)pt too wide\)")
+CONCLUSION_RE = re.compile(r"^\s*(?:\d+\.?\s+)?Conclusions?(?:\s+and\s+Future\s+Work)?\s*$", re.M | re.I)
+PDF_FLOAT_CAPTION_RE = re.compile(r"^\s*(?:Figure|Fig\.|Table)\s+\d+\s*[:.]", re.M)
+
+
+def audit_tex_layout(tex_path: Path) -> dict:
+    """Deterministic LaTeX formatting audit (inspired by PaperOrchestra format_agent).
+
+    Checks:
+      1. Figures/tables placed after \\section{Conclusion} (before \\appendix / \\bibliography).
+      2. \\label{fig:...} / \\label{tab:...} never referenced via \\ref / \\cref / \\autoref.
+      3. \\includegraphics setting both width= and height= simultaneously (aspect-ratio distortion).
+    """
+    issues: list[dict] = []
+    warnings: list[dict] = []
+    if not tex_path.is_file():
+        return {"tex": str(tex_path), "issues": issues, "warnings": warnings}
+    raw = tex_path.read_text(encoding="utf-8", errors="replace")
+    # Inline \input{...} relative sections for complete cross-reference checking
+    base_dir = tex_path.parent
+
+    def _expand_inputs(src: str, depth: int = 0) -> str:
+        if depth > 3:
+            return src
+        def _repl(m: re.Match) -> str:
+            rel = m.group(1).strip()
+            cand = base_dir / (rel if rel.endswith(".tex") else f"{rel}.tex")
+            if cand.is_file():
+                return "\n" + _expand_inputs(cand.read_text(encoding="utf-8", errors="replace"), depth + 1) + "\n"
+            return m.group(0)
+        return re.sub(r"\\input\{([^}]+)\}", _repl, src)
+
+    full = _expand_inputs(raw)
+    # Strip LaTeX comments
+    no_comments = re.sub(r"(?<!\\)%.*$", "", full, flags=re.M)
+
+    # 1. Float placed after Conclusion (and before Appendix/Bibliography)
+    concl = re.search(r"\\section\*?\{[^}]*conclusion[^}]*\}", no_comments, re.I)
+    if concl:
+        after_concl = no_comments[concl.end():]
+        back = re.search(r"(?:\\appendix\b|\\bibliography\b|\\begin\{thebibliography\}|\\printbibliography\b)", after_concl, re.I)
+        tail_main = after_concl[:back.start()] if back else after_concl
+        for m in re.finditer(r"\\begin\{(figure\*?|table\*?)\}", tail_main):
+            issues.append({
+                "severity": "HIGH",
+                "code": "FLOAT_AFTER_CONCLUSION",
+                "detail": f"LaTeX `{m.group(1)}` environment appears after Conclusion section (move before Conclusion or into Appendix).",
+            })
+
+    # 2. Unreferenced figure/table labels
+    labels = re.findall(r"\\label\{((?:fig|tab):[^}]+)\}", no_comments)
+    refs = set(re.findall(r"\\(?:[cC]?ref|autoref|eqref|pageref)\{([^}]+)\}", no_comments))
+    expanded_refs: set[str] = set()
+    for r in refs:
+        for part in r.split(","):
+            expanded_refs.add(part.strip())
+    for lbl in labels:
+        if lbl not in expanded_refs:
+            warnings.append({
+                "severity": "MEDIUM",
+                "code": "UNREFERENCED_FLOAT",
+                "detail": f"Float label `\\label{{{lbl}}}` is never referenced in the manuscript.",
+            })
+
+    # 3. Fixed height AND width on \includegraphics (breaks aspect ratio)
+    for m in re.finditer(r"\\includegraphics\[([^\]]+)\]", no_comments):
+        opts = m.group(1)
+        if re.search(r"\bwidth\s*=", opts) and re.search(r"\bheight\s*=", opts) and "keepaspectratio" not in opts:
+            warnings.append({
+                "severity": "MEDIUM",
+                "code": "FIXED_ASPECT_IMAGE",
+                "detail": f"`\\includegraphics[{opts[:60]}]` sets both width and height without keepaspectratio.",
+            })
+
+    return {"tex": str(tex_path), "issues": issues, "warnings": warnings}
+
+
+def build_visual_layout_pack(
+    pdf_path: Path,
+    png_paths: list[Path],
+    grid_dir: Path,
+    guidelines_path: Path | None = None,
+    citation_map_path: Path | None = None,
+    cols: int = 2,
+    rows: int = 2,
+) -> dict:
+    """Create 2x2 page grid images (when Pillow is available), an HTML contact sheet, and a VLM review prompt pack."""
+    grid_dir.mkdir(parents=True, exist_ok=True)
+    grid_pngs: list[str] = []
+    per_grid = max(1, cols * rows)
+
+    try:
+        from PIL import Image  # optional
+
+        for gi in range(0, len(png_paths), per_grid):
+            batch = png_paths[gi : gi + per_grid]
+            imgs = [Image.open(p).convert("RGB") for p in batch]
+            max_w = max(im.width for im in imgs)
+            max_h = max(im.height for im in imgs)
+            canvas = Image.new("RGB", (max_w * cols, max_h * rows), (255, 255, 255))
+            for idx, im in enumerate(imgs):
+                r, c = divmod(idx, cols)
+                canvas.paste(im, (c * max_w, r * max_h))
+            out_png = grid_dir / f"{pdf_path.stem}_grid_{(gi // per_grid) + 1}.png"
+            canvas.save(out_png)
+            grid_pngs.append(str(out_png))
+    except ImportError:
+        pass
+
+    # Pure-stdlib HTML visual contact sheet fallback (always works without Pillow)
+    cards = "\n".join(
+        f'<figure style="border:1px solid #d4d4d8;padding:8px;margin:0;background:#fff">'
+        f'<figcaption style="font:600 13px sans-serif;margin-bottom:6px">{p.name}</figcaption>'
+        f'<img src="{p.name}" style="width:100%;height:auto;display:block"/></figure>'
+        for p in png_paths
+    )
+    html_path = grid_dir / f"{pdf_path.stem}_layout_sheet.html"
+    html_path.write_text(
+        f"<!doctype html><html><head><meta charset='utf-8'><title>VeriLoop PDF Layout Sheet - {pdf_path.name}</title></head>"
+        f"<body style='background:#f4f4f5;padding:16px;font-family:system-ui,sans-serif'>"
+        f"<h2>VeriLoop PDF Visual Layout Audit: {pdf_path.name} ({len(png_paths)} pages)</h2>"
+        f"<div style='display:grid;grid-template-columns:repeat({cols},1fr);gap:14px'>{cards}</div></body></html>\n",
+        encoding="utf-8",
+    )
+
+    guidelines_txt = (
+        guidelines_path.read_text(encoding="utf-8", errors="replace")[:4000]
+        if guidelines_path and guidelines_path.is_file()
+        else "Enforce strict conference page limits, clean margins, no overflowing tables, no floats after Conclusion."
+    )
+    prompt_pack = {
+        "pdf": str(pdf_path),
+        "page_images": [str(p) for p in png_paths],
+        "grid_images": grid_pngs,
+        "layout_sheet_html": str(html_path),
+        "citation_map_path": str(citation_map_path) if citation_map_path else None,
+        "vlm_system_prompt": (
+            "You are a senior conference formatting gatekeeper. Inspect the rendered PDF pages against guidelines. "
+            "Check: (1) Figure/Table placement near first reference and NEVER after Conclusion; "
+            "(2) Table overflow/overlap/margin clipping; (3) Strict main-body page limit; "
+            "(4) Orphan headings and typography; (5) Citations strictly within citation_map.json. "
+            "Return JSON with critical_errors, minor_issues, and targeted LaTeX actions."
+        ),
+        "guidelines_excerpt": guidelines_txt,
+    }
+    prompt_path = grid_dir / "vlm_format_review_prompt.json"
+    prompt_path.write_text(json.dumps(prompt_pack, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {
+        "grid_images": grid_pngs,
+        "layout_sheet_html": str(html_path),
+        "vlm_prompt_json": str(prompt_path),
+    }
 
 
 def _run(cmd: list[str]) -> tuple[int, str, str]:
@@ -49,6 +200,10 @@ def audit_pdf(
     render_dir: Path | None = None,
     dpi: int = 120,
     edge_margin_px: int = 10,
+    tex_path: Path | None = None,
+    grid_dir: Path | None = None,
+    guidelines_path: Path | None = None,
+    citation_map_path: Path | None = None,
 ) -> dict:
     issues = []
     warnings = []
@@ -109,6 +264,32 @@ def audit_pdf(
                 "detail": f"Main body reaches page {info['main_body_end_page']} (limit: {max_main_pages})",
             })
 
+        # 3b. Check for Figure/Table captions appearing after Conclusion (before Backmatter)
+        concl_seen_page = None
+        for pg, ptxt in pages_text:
+            if pg > info["main_body_end_page"]:
+                break
+            if concl_seen_page is None:
+                cm = CONCLUSION_RE.search(ptxt)
+                if cm:
+                    concl_seen_page = pg
+                    tail = ptxt[cm.end():]
+                    bm = BACKMATTER_RE.search(tail)
+                    tail = tail[:bm.start()] if bm else tail
+                    if PDF_FLOAT_CAPTION_RE.search(tail):
+                        warnings.append({
+                            "severity": "MEDIUM", "code": "PDF_FLOAT_AFTER_CONCLUSION", "page": pg,
+                            "detail": f"Figure/Table caption detected after Conclusion on page {pg}",
+                        })
+            elif pg <= info["main_body_end_page"]:
+                bm = BACKMATTER_RE.search(ptxt)
+                body = ptxt[:bm.start()] if bm else ptxt
+                if PDF_FLOAT_CAPTION_RE.search(body):
+                    warnings.append({
+                        "severity": "MEDIUM", "code": "PDF_FLOAT_AFTER_CONCLUSION", "page": pg,
+                        "detail": f"Figure/Table caption detected after Conclusion on page {pg}",
+                    })
+
         # 4. Double-blind anonymity check
         if forbidden_terms:
             full_txt = "\n".join(t for _, t in pages_text)
@@ -135,13 +316,26 @@ def audit_pdf(
                 "detail": f"{len(overfulls)} Overfull \\hbox >= 10pt (max={max(overfulls):.1f}pt) in {tex_log.name}",
             })
 
+    # 5b. Optional sibling or explicit .tex layout audit (float placement, unreferenced labels, fixed aspect)
+    candidate_tex = tex_path or (pdf_path.with_suffix(".tex") if pdf_path.with_suffix(".tex").is_file() else None)
+    if candidate_tex and candidate_tex.is_file():
+        tex_layout = audit_tex_layout(candidate_tex)
+        info["tex_layout_audit"] = tex_layout
+        issues.extend(tex_layout["issues"])
+        warnings.extend(tex_layout["warnings"])
+
     # 6. Per-page PNG rendering & optional visual margin-ink overflow check
-    if render_dir is not None and shutil.which("pdftoppm"):
-        render_dir.mkdir(parents=True, exist_ok=True)
-        prefix = render_dir / pdf_path.stem
+    effective_render_dir = render_dir or grid_dir
+    if effective_render_dir is not None and shutil.which("pdftoppm"):
+        effective_render_dir.mkdir(parents=True, exist_ok=True)
+        prefix = effective_render_dir / pdf_path.stem
         _run(["pdftoppm", "-png", "-r", str(dpi), str(pdf_path), str(prefix)])
-        pngs = sorted(render_dir.glob(f"{pdf_path.stem}-*.png"))
+        pngs = sorted(effective_render_dir.glob(f"{pdf_path.stem}-*.png"))
         info["rendered_pages"] = [str(p) for p in pngs]
+        if grid_dir is not None and pngs:
+            info["visual_layout_pack"] = build_visual_layout_pack(
+                pdf_path, pngs, grid_dir, guidelines_path=guidelines_path, citation_map_path=citation_map_path
+            )
         try:
             from PIL import Image  # optional visual margin check
 
@@ -208,6 +402,10 @@ def main():
     ap.add_argument("--forbidden-terms", nargs="*", default=[], help="Terms that must NOT appear (double-blind anonymity check)")
     ap.add_argument("--logs", nargs="*", default=[], help="Optional raw log file(s)/dir(s) for expanded-macro PDF number tracing")
     ap.add_argument("--render-dir", default=None, help="Optional directory to render per-page PNG screenshots for visual inspection")
+    ap.add_argument("--grid-out", default=None, help="Optional directory to build 2x2 page grids, HTML layout sheet, and VLM format-review prompt JSON")
+    ap.add_argument("--tex", default=None, help="Optional main .tex file for float-placement & aspect-ratio layout audit")
+    ap.add_argument("--guidelines", default=None, help="Optional conference guidelines .md for VLM format-review prompt pack")
+    ap.add_argument("--citation-map", default=None, help="Optional citation_map.json path for closed-set VLM format-review prompt pack")
     ap.add_argument("--dpi", type=int, default=120, help="PNG render DPI (default: 120)")
     ap.add_argument("--strict-warnings", action="store_true", help="Exit 1 on MEDIUM warnings too")
     ap.add_argument("--json", action="store_true")
@@ -220,6 +418,10 @@ def main():
         log_paths=[Path(p).resolve() for p in a.logs] if a.logs else None,
         render_dir=Path(a.render_dir).resolve() if a.render_dir else None,
         dpi=a.dpi,
+        tex_path=Path(a.tex).resolve() if a.tex else None,
+        grid_dir=Path(a.grid_out).resolve() if a.grid_out else None,
+        guidelines_path=Path(a.guidelines).resolve() if a.guidelines else None,
+        citation_map_path=Path(a.citation_map).resolve() if a.citation_map else None,
     )
     if a.json:
         print(json.dumps(res, indent=2, ensure_ascii=False))

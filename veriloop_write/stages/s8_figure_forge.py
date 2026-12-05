@@ -24,8 +24,9 @@ import html
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -91,6 +92,199 @@ PALETTE = {
 }
 
 FIGURE_CARDS_DIR = CACHE_DIR / "figure_cards"
+
+# Built-in domain x visual-intent reference catalog (inspired by PaperBanana Top-K Retriever)
+EXEMPLAR_GALLERY: list[dict[str, Any]] = [
+    {"id": "ref_agent_fw", "domain": "agent_reasoning", "mode": "framework", "venue": "NeurIPS", "year": 2025,
+     "title": "Multi-Agent Verification & Tool-Use Orchestration Framework",
+     "keywords": ["agent", "tool", "reasoning", "verification", "loop", "orchestrator", "planning"]},
+    {"id": "ref_agent_pipe", "domain": "agent_reasoning", "mode": "pipeline", "venue": "ICML", "year": 2025,
+     "title": "End-to-End Autonomous Research & Self-Healing Gate Pipeline",
+     "keywords": ["pipeline", "stage", "gate", "audit", "autonomous", "research", "self-healing"]},
+    {"id": "ref_vision_arch", "domain": "vision_perception", "mode": "architecture", "venue": "CVPR", "year": 2025,
+     "title": "Hierarchical Cross-Attention Encoder-Decoder Vision Architecture",
+     "keywords": ["vision", "image", "encoder", "decoder", "attention", "transformer", "tensor", "segmentation"]},
+    {"id": "ref_gen_concept", "domain": "generative_learning", "mode": "conceptual", "venue": "ICLR", "year": 2025,
+     "title": "Naive Unconstrained Generation vs. Manifest-Locked Grounded Generation",
+     "keywords": ["diffusion", "llm", "hallucination", "contrast", "grounding", "before", "after"]},
+    {"id": "ref_sci_teaser", "domain": "science_systems", "mode": "teaser", "venue": "Nature", "year": 2025,
+     "title": "Hero Quantitative Overview with Locked Confidence Interval Badges",
+     "keywords": ["science", "systems", "benchmark", "speedup", "accuracy", "hero", "teaser"]},
+    {"id": "ref_bench_tax", "domain": "agent_reasoning", "mode": "taxonomy", "venue": "ACL", "year": 2025,
+     "title": "Structured Failure-Mode & Evaluation Gate Taxonomy",
+     "keywords": ["taxonomy", "benchmark", "category", "evaluation", "classification", "survey"]},
+    {"id": "ref_emp_res", "domain": "science_systems", "mode": "results", "venue": "SIGIR", "year": 2025,
+     "title": "Multi-Metric Controlled Evaluation Results with 95% CI Bars",
+     "keywords": ["results", "metric", "ablation", "retrieval", "ranking", "bar", "evaluation"]},
+    {"id": "ref_sys_cmp", "domain": "science_systems", "mode": "comparison", "venue": "ICML", "year": 2025,
+     "title": "Capability & Verification Matrix Comparing Autonomous Research Frameworks",
+     "keywords": ["comparison", "matrix", "baseline", "systems", "framework", "table"]},
+]
+
+
+def _tokenize_intent(text: str) -> set[str]:
+    return {t for t in re.findall(r"[a-z0-9]+", (text or "").lower()) if len(t) > 2}
+
+
+def retrieve_figure_exemplars(
+    mode: str,
+    title: str,
+    *,
+    methodology: str = "",
+    domain: str | None = None,
+    candidate_pool: list[dict[str, Any]] | None = None,
+    top_k: int = 5,
+) -> list[dict[str, Any]]:
+    """PaperBanana-style Top-K reference diagram retriever prioritizing Visual Intent + Domain."""
+    target_mode = mode.strip().lower()
+    target_domain = (domain or "").strip().lower()
+    q_tokens = _tokenize_intent(f"{title} {methodology} {target_domain}")
+    pool = list(candidate_pool or []) + list(EXEMPLAR_GALLERY)
+
+    ranked: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for idx, ex in enumerate(pool):
+        ex_id = str(ex.get("id") or f"cand_{idx}")
+        if ex_id in seen_ids:
+            continue
+        seen_ids.add(ex_id)
+        ex_mode = str(ex.get("mode") or "").strip().lower()
+        ex_dom = str(ex.get("domain") or "").strip().lower()
+        ex_tokens = _tokenize_intent(
+            f"{ex.get('title', '')} {' '.join(ex.get('keywords') or [])} {ex_dom}"
+        )
+        overlap = (len(q_tokens & ex_tokens) / len(q_tokens | ex_tokens)) if (q_tokens and ex_tokens) else 0.0
+        same_intent = ex_mode == target_mode
+        same_domain = bool(target_domain and ex_dom and target_domain == ex_dom)
+        # PaperBanana ranking priority: visual structure > topic overlap > avoid mismatched visual intent
+        score = (5.0 if same_intent else -2.0) + (3.0 if same_domain else 0.0) + round(overlap * 4.0, 4)
+        reason = (
+            "same_intent+same_domain" if (same_intent and same_domain)
+            else ("same_intent" if same_intent else ("same_domain_only" if same_domain else "fallback"))
+        )
+        item = dict(ex)
+        item["retrieval_score"] = round(score, 4)
+        item["match_reason"] = reason
+        ranked.append(item)
+
+    ranked.sort(key=lambda r: r["retrieval_score"], reverse=True)
+    return ranked[: max(1, top_k)]
+
+
+def _parse_float(val: str | None) -> float | None:
+    if not val:
+        return None
+    m = re.match(r"^\s*([-+]?\d+(?:\.\d+)?)", str(val))
+    return float(m.group(1)) if m else None
+
+
+def critique_svg_figure(
+    svg_text: str,
+    *,
+    min_font_px: float = 8.0,
+    min_margin_px: float = 12.0,
+    audit_res: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Deterministic SVG Visual Critic checking typography, margins, overlap, and WCAG compliance."""
+    issues: list[dict[str, Any]] = []
+    try:
+        root = ET.fromstring(svg_text)
+    except ET.ParseError as exc:
+        return {
+            "passed": False,
+            "score": 0.0,
+            "issues": [{"code": "SVG_PARSE_ERROR", "severity": "HIGH", "detail": str(exc)}],
+        }
+
+    vb = (root.attrib.get("viewBox") or "").replace(",", " ").split()
+    vb_w = float(vb[2]) if len(vb) == 4 else 700.0
+    vb_h = float(vb[3]) if len(vb) == 4 else 320.0
+
+    # Check typography floor & edge clipping
+    card_boxes: list[tuple[str, float, float, float, float]] = []
+    for elem in root.iter():
+        tag = elem.tag.split("}")[-1].lower()
+        if tag == "text":
+            fs = _parse_float(elem.attrib.get("font-size"))
+            if fs is not None and fs < min_font_px:
+                issues.append({
+                    "code": "SVG_FONT_TOO_SMALL",
+                    "severity": "HIGH",
+                    "detail": f"Text font-size={fs} < {min_font_px}px ('{(elem.text or '')[:30]}')",
+                })
+            tx = _parse_float(elem.attrib.get("x"))
+            ty = _parse_float(elem.attrib.get("y"))
+            if tx is not None and (tx < min_margin_px or tx > vb_w - min_margin_px):
+                issues.append({
+                    "code": "SVG_MARGIN_CLIPPING",
+                    "severity": "HIGH",
+                    "detail": f"Text x={tx} violates safe horizontal margin {min_margin_px}px (width={vb_w})",
+                })
+            if ty is not None and (ty < min_margin_px or ty > vb_h - 4.0):
+                issues.append({
+                    "code": "SVG_MARGIN_CLIPPING",
+                    "severity": "HIGH",
+                    "detail": f"Text y={ty} violates safe vertical margin (height={vb_h})",
+                })
+            txt = (elem.text or "").strip()
+            if tx is not None and fs is not None and txt:
+                est_end_x = tx + len(txt) * fs * 0.52
+                if est_end_x > vb_w - min_margin_px / 2.0:
+                    issues.append({
+                        "code": "SVG_TEXT_OVERFLOW",
+                        "severity": "MEDIUM",
+                        "detail": f"Estimated text right edge {est_end_x:.1f} exceeds viewBox width {vb_w} ('{txt[:30]}')",
+                    })
+        elif tag == "g":
+            gid = elem.attrib.get("id") or ""
+            if gid.startswith("node-"):
+                rects = [c for c in elem if c.tag.split("}")[-1].lower() == "rect"]
+                if rects:
+                    r0 = rects[0]
+                    rx = _parse_float(r0.attrib.get("x")) or 0.0
+                    ry = _parse_float(r0.attrib.get("y")) or 0.0
+                    rw = _parse_float(r0.attrib.get("width")) or 0.0
+                    rh = _parse_float(r0.attrib.get("height")) or 0.0
+                    if rx < min_margin_px or ry < min_margin_px or (rx + rw) > (vb_w - min_margin_px) or (ry + rh) > (vb_h - min_margin_px):
+                        issues.append({
+                            "code": "SVG_MARGIN_CLIPPING",
+                            "severity": "HIGH",
+                            "detail": f"Card `{gid}` box ({rx},{ry},{rw}x{rh}) encroaches on {min_margin_px}px safe border.",
+                        })
+                    card_boxes.append((gid, rx, ry, rx + rw, ry + rh))
+
+    # Pairwise card overlap check
+    for i in range(len(card_boxes)):
+        id1, x1a, y1a, x1b, y1b = card_boxes[i]
+        for j in range(i + 1, len(card_boxes)):
+            id2, x2a, y2a, x2b, y2b = card_boxes[j]
+            if x1a < x2b and x1b > x2a and y1a < y2b and y1b > y2a:
+                issues.append({
+                    "code": "SVG_RECT_OVERLAP",
+                    "severity": "HIGH",
+                    "detail": f"Module boxes `{id1}` and `{id2}` overlap geometrically.",
+                })
+
+    if audit_res and not audit_res.get("passed", True):
+        for v in audit_res.get("violations") or []:
+            issues.append({
+                "code": str(v.get("code", "FIGURE_AUDIT_VIOLATION")),
+                "severity": "HIGH",
+                "detail": str(v.get("detail", "Figure audit violation")),
+            })
+
+    highs = sum(1 for i in issues if i["severity"] == "HIGH")
+    meds = sum(1 for i in issues if i["severity"] != "HIGH")
+    score = round(max(0.0, 10.0 - 2.5 * highs - 1.0 * meds), 3)
+    return {"passed": highs == 0 and score >= 8.0, "score": score, "issues": issues}
+
+
+def _auto_repair_svg_deterministic(svg_text: str, min_font_px: float = 9.0) -> str:
+    """Apply safe deterministic repairs (lift tiny font sizes) before escalating to fallback."""
+    def _lift_font(m: re.Match) -> str:
+        val = float(m.group(1))
+        return f'font-size="{max(val, min_font_px):g}"'
+    return re.sub(r'font-size="([0-9.]+)"', _lift_font, svg_text)
 
 
 def _xml_esc(text: str, max_len: int = 44) -> str:
@@ -299,17 +493,29 @@ def forge_figure(
     manifest: dict[str, Any] | None = None,
     nodes: list[str] | None = None,
     exemplars: list[dict[str, Any]] | None = None,
+    methodology: str = "",
+    domain: str | None = None,
     cache_dir: str | Path | None = None,
     profile: str = "ml_venue",
     provider: str = "deterministic",
     model: str = "default",
+    max_critic_rounds: int = 3,
+    critic_hook: Callable[[str, dict[str, Any], int], str] | None = None,
 ) -> dict[str, Any]:
-    """Run full 2-stage FigureForge (Style Card -> Editable SVG -> `figure_audit.py` gate)."""
+    """Run PaperBanana-augmented FigureForge (Intent Retrieval -> Style Card -> SVG -> Multi-Round Critic)."""
+    retrieved_exemplars = retrieve_figure_exemplars(
+        mode,
+        title,
+        methodology=methodology,
+        domain=domain,
+        candidate_pool=exemplars,
+        top_k=5,
+    )
     card_path, card_md, from_cache = distill_figure_style_card(
         mode,
         venue=venue,
         paper_title=title,
-        exemplars=exemplars,
+        exemplars=retrieved_exemplars,
         cache_dir=cache_dir,
         provider=provider,
         model=model,
@@ -320,7 +526,7 @@ def forge_figure(
         prompt = (
             f"You are Stage 2 of FigureForge. Generate ONLY a clean, self-contained editable <svg> "
             f"(width='175mm' height='80mm' viewBox='0 0 700 320') matching this visual style card.\n"
-            "All strokes and text must have WCAG >= 3.0:1 contrast on #FFFFFF, with >= 16px clean white borders.\n\n"
+            "All strokes and text must have WCAG >= 3.0:1 contrast on #FFFFFF, font-size >= 9, with >= 16px clean white borders.\n\n"
             f"STYLE CARD:\n{card_md}\n\nTITLE: {title}\n"
         )
         llm_svg = call_llm_backend(prompt, provider=provider, model=model)
@@ -334,17 +540,65 @@ def forge_figure(
 
     out_p = Path(out_svg)
     out_p.parent.mkdir(parents=True, exist_ok=True)
-    out_p.write_text(svg_text, encoding="utf-8")
 
-    audit_res = audit_figure_file(out_p, profile=profile, check_anonymity=True, check_svg_palette=True)
+    # Multi-round Visual Critic & monotonic refinement loop (PaperOrchestra PlottingAgent pattern)
+    rounds_budget = max(1, int(max_critic_rounds))
+    critic_history: list[dict[str, Any]] = []
+    best_svg = svg_text
+    best_score = -1.0
+    best_audit: dict[str, Any] = {}
+    best_critique: dict[str, Any] = {}
+
+    cur_svg = svg_text
+    for r_idx in range(1, rounds_budget + 1):
+        out_p.write_text(cur_svg, encoding="utf-8")
+        audit_res = audit_figure_file(out_p, profile=profile, check_anonymity=True, check_svg_palette=True)
+        critique = critique_svg_figure(cur_svg, audit_res=audit_res)
+        critic_history.append({
+            "round": r_idx,
+            "score": critique["score"],
+            "passed": critique["passed"] and audit_res["passed"],
+            "issue_codes": [i["code"] for i in critique["issues"]],
+        })
+        if critique["score"] > best_score:
+            best_score = critique["score"]
+            best_svg = cur_svg
+            best_audit = audit_res
+            best_critique = critique
+
+        if critique["passed"] and audit_res["passed"]:
+            break
+
+        if r_idx < rounds_budget:
+            if critic_hook is not None:
+                cur_svg = critic_hook(cur_svg, critique, r_idx)
+            elif provider not in ("none", "deterministic", "offline"):
+                fix_prompt = (
+                    "Repair the following SVG to resolve EVERY critic issue below. Return ONLY valid <svg>...</svg>.\n"
+                    f"ISSUES: {json.dumps(critique['issues'], ensure_ascii=False)}\n\nCURRENT SVG:\n{cur_svg}"
+                )
+                repaired = call_llm_backend(fix_prompt, provider=provider, model=model)
+                m_rep = re.search(r"<svg[\s\S]*?</svg>", repaired or "")
+                cur_svg = (m_rep.group(0) + "\n") if m_rep else _auto_repair_svg_deterministic(cur_svg)
+            else:
+                repaired = _auto_repair_svg_deterministic(cur_svg)
+                cur_svg = repaired if repaired != cur_svg else _render_svg_deterministic(mode, title, manifest=manifest, nodes=nodes)
+
+    # Restore highest-scoring SVG monotonically
+    out_p.write_text(best_svg, encoding="utf-8")
+    final_passed = bool(best_audit.get("passed")) and bool(best_critique.get("passed"))
     return {
         "mode": mode,
         "venue": venue,
         "style_card_path": str(card_path),
         "style_card_from_cache": from_cache,
+        "retrieved_exemplars": retrieved_exemplars,
         "svg_path": str(out_p),
-        "audit": audit_res,
-        "passed": audit_res["passed"],
+        "audit": best_audit,
+        "critic": best_critique,
+        "critic_rounds_used": len(critic_history),
+        "critic_history": critic_history,
+        "passed": final_passed,
     }
 
 
@@ -355,6 +609,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--venue", default="NeurIPS", help="Target venue name")
     ap.add_argument("--manifest", default=None, help="Optional verified_manifest.json to lock metrics/claims")
     ap.add_argument("--nodes", nargs="*", default=[], help="Optional 3 custom module titles")
+    ap.add_argument("--domain", default=None, help="Optional research domain hint (agent_reasoning|vision_perception|generative_learning|science_systems)")
+    ap.add_argument("--methodology", default="", help="Optional methodology/caption summary for PaperBanana-style exemplar retrieval")
+    ap.add_argument("--max-critic-rounds", type=int, default=3, help="Max visual critic refinement rounds (default: 3)")
     ap.add_argument("--profile", default="ml_venue", help="Figure audit profile")
     ap.add_argument("--provider", default="deterministic", help="LLM backend provider")
     ap.add_argument("--model", default="default", help="LLM model")
@@ -370,6 +627,9 @@ def main(argv: list[str] | None = None) -> int:
         venue=args.venue,
         manifest=manifest,
         nodes=args.nodes or None,
+        domain=args.domain,
+        methodology=args.methodology,
+        max_critic_rounds=args.max_critic_rounds,
         profile=args.profile,
         provider=args.provider,
         model=args.model,
