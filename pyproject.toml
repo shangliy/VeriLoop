@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veriloop"
+version = "5.3.0"
+description = "VeriLoop: Zero-Dependency Autonomous Scientific Research OS, Deterministic Verification Kernel, and RSI Bench Harbor Agent"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["autonomous-research", "verification", "harbor", "rsi-bench", "scientific-computing"]
+dependencies = []
+
+[project.optional-dependencies]
+# Official Scale AI RSI Bench / Harbor Modal runner extras (requires Python >= 3.12):
+#   pip install -e ".[harbor]"
+harbor = [
+  "harbor[modal]>=0.23.0,<0.24.0",
+  "modal>=1.4.1",
+  "pyyaml>=6.0",
+  "requests>=2.31",
+]
+
+[project.scripts]
+veriloop-rsi-agent = "tools.rsi_harbor_agent:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tools*", "veriloop_write*"]
+exclude = ["tests*", "examples*", "eval*", "paper*", "pilots*"]

@@ -78,20 +78,18 @@ This report documents the **VeriLoop RSI Bench / Harbor v3 Agent Runner** (`tool
 
 The official Scale AI RSI Bench leaderboard ([rsi-benchmark.com/leaderboard](https://rsi-benchmark.com/leaderboard)) evaluates **fully autonomous Harbor agents** across the full **45-task suite** (38 GPU tasks + 7 CPU tasks, multiple independent trials per task on isolated Modal sandboxes). Local 3-task CPU results are a verified subset benchmark rather than a full-leaderboard entry.
 
-To run and submit `VeriLoopHarborAgent` for official full-benchmark evaluation:
+To run and submit `VeriLoopHarborAgent` (Gemini backend) for official full-benchmark evaluation:
 
 ```bash
-# 1. Install official rsi-benchmark runner + Modal credentials
-git clone https://github.com/scaleapi/rsi-benchmark.git && cd rsi-benchmark
-pip install -e ".[runner]"
+# 1. Install VeriLoop as a pip-editable Harbor plugin (Python 3.12+) & set up Modal
+pip install -e ".[harbor]"
 modal setup
+export GEMINI_API_KEY=...
 
-# 2. Run VeriLoopHarborAgent unattended via Harbor across RSI Bench tasks
-PYTHONPATH=/path/to/VeriLoop harbor run \
-  -p tasks/<task-slug> \
-  --agent-import-path tools.rsi_harbor_agent:VeriLoopHarborAgent \
-  -m <provider/model> \
-  -e modal -y
+# 2. Preview exact commands with $0 dry-run, then run smoke / full 45-task suite
+bash tools/run_rsi_harbor_gemini.sh --rsi-repo /path/to/rsi-benchmark --smoke --dry-run
+bash tools/run_rsi_harbor_gemini.sh --rsi-repo /path/to/rsi-benchmark --smoke
+bash tools/run_rsi_harbor_gemini.sh --rsi-repo /path/to/rsi-benchmark --all --model google/gemini-2.5-pro --attempts 3
 ```
 
-3. Submit reproducible Harbor agent details and trial logs to **`rsi-bench@scale.com`** for official verification and leaderboard inclusion.
+3. Use the ready-to-send submission checklist and email template in [`docs/RSI_SUBMISSION_EMAIL_TEMPLATE.md`](RSI_SUBMISSION_EMAIL_TEMPLATE.md) to submit your reproducible Harbor agent details and `rewards.jsonl` / `trials.jsonl` / `aggregate_metric.json` to **`rsi-bench@scale.com`**.

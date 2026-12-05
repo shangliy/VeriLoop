@@ -741,33 +741,60 @@ Every candidate iteration was evaluated through `{repro_cmd}`, checked for `inva
     return sp
 
 
+def _strip_model_prefix(model: str) -> str:
+    """Strip Harbor provider prefixes (e.g., 'google/gemini-2.5-pro' -> 'gemini-2.5-pro')."""
+    m = (model or "").strip()
+    if "/" in m:
+        prefix, rest = m.split("/", 1)
+        if prefix.lower() in ("google", "gemini", "anthropic", "openai", "vertex", "google-ai"):
+            return rest.strip()
+    return m
+
+
+def _infer_provider_from_model(model: str | None) -> str:
+    """Infer CLI provider from Harbor model name when VERILOOP_RSI_PROVIDER is unset."""
+    m = (model or "").strip().lower()
+    if any(tok in m for tok in ("gemini", "google/")):
+        return "gemini-cli"
+    if any(tok in m for tok in ("gpt-", "o1", "o3", "o4", "openai/", "codex")):
+        return "codex-cli"
+    return "claude-cli"
+
+
+def _build_cli_command(provider: str, model: str, prompt: str) -> list[str] | None:
+    """Build non-interactive headless CLI command for Claude, Codex, or Gemini CLI."""
+    prov = (provider or "none").strip().lower()
+    bare_model = _strip_model_prefix(model)
+    if prov == "claude-cli":
+        cmd = ["claude", "-p", prompt, "--output-format", "text"]
+        if bare_model and bare_model != "default":
+            cmd.extend(["--model", bare_model])
+        return cmd
+    if prov == "codex-cli":
+        cmd = ["codex", "exec", prompt]
+        if bare_model and bare_model != "default":
+            cmd.extend(["-m", bare_model])
+        return cmd
+    if prov == "gemini-cli":
+        cmd = ["gemini", "-p", prompt, "--yolo"]
+        if bare_model and bare_model != "default":
+            cmd.extend(["-m", bare_model])
+        return cmd
+    return None
+
+
 def _invoke_cli_executor(
     provider: str,
     model: str,
     prompt: str,
     workspace: Path,
-    timeout: int = 300,
+    timeout: int = 900,
 ) -> tuple[int, str]:
-    prov = (provider or "none").strip().lower()
-    if prov == "claude-cli" and shutil.which("claude"):
-        cmd = ["claude", "-p", prompt, "--output-format", "text"]
-        if model and model != "default":
-            cmd.extend(["--model", model])
-        p = subprocess.run(cmd, cwd=str(workspace), capture_output=True, text=True, timeout=timeout)
-        return p.returncode, (p.stdout + "\n" + p.stderr).strip()
-    if prov == "codex-cli" and shutil.which("codex"):
-        cmd = ["codex", "exec", prompt]
-        if model and model != "default":
-            cmd.extend(["-m", model])
-        p = subprocess.run(cmd, cwd=str(workspace), capture_output=True, text=True, timeout=timeout)
-        return p.returncode, (p.stdout + "\n" + p.stderr).strip()
-    if prov == "gemini-cli" and shutil.which("gemini"):
-        cmd = ["gemini", "-p", prompt]
-        if model and model != "default":
-            cmd.extend(["-m", model])
-        p = subprocess.run(cmd, cwd=str(workspace), capture_output=True, text=True, timeout=timeout)
-        return p.returncode, (p.stdout + "\n" + p.stderr).strip()
-    return 1, f"Provider {provider!r} unavailable on PATH."
+    cmd = _build_cli_command(provider, model, prompt)
+    if cmd is None or not shutil.which(cmd[0]):
+        return 1, f"Provider {provider!r} unavailable on PATH."
+    p = subprocess.run(cmd, cwd=str(workspace), capture_output=True, text=True, timeout=timeout)
+    return p.returncode, (p.stdout + "\n" + p.stderr).strip()
 
 
 def _build_round_prompt(
@@ -1046,7 +1073,8 @@ def run_rsi_loop(
             if hook_out.get("solution_notes"):
                 solution_notes = str(hook_out["solution_notes"])
         elif provider not in ("none", "offline"):
-            exec_rc, _ = _invoke_cli_executor(provider, model, prompt, ws)
+            round_timeout = max(60, min(900, int(rem - safety_margin_secs)))
+            exec_rc, _ = _invoke_cli_executor(provider, model, prompt, ws, timeout=round_timeout)
         else:
             break
 
@@ -1181,8 +1209,13 @@ except ImportError:
             self.model_name = model_name or "default"
             self.extra_kwargs = kwargs
 
-        async def exec_as_agent(self, environment: Any, command: str) -> Any:
+        async def exec_as_agent(self, environment: Any, command: str, env: dict[str, str] | None = None) -> Any:
             if hasattr(environment, "exec"):
+                if env is not None:
+                    try:
+                        return await environment.exec(command=command, env=env)
+                    except TypeError:
+                        pass
                 return await environment.exec(command=command)
             raise RuntimeError("Harbor environment must implement async exec(command=...).")
 
@@ -1194,7 +1227,9 @@ class VeriLoopRSIHarborAgent(_HarborBaseAgent):
     """Harbor-native installed agent invoking VeriLoop's v3 evolutionary RSI controller.
 
     Use with official Harbor CLI:
-      harbor run -p tasks/<slug> --agent-import-path tools.rsi_harbor_agent:VeriLoopHarborAgent -m <model>
+      harbor run -p tasks/<slug> \\
+        --agent-import-path tools.rsi_harbor_agent:VeriLoopHarborAgent \\
+        -m google/gemini-2.5-pro -e modal -y
     """
 
     @staticmethod
@@ -1202,33 +1237,93 @@ class VeriLoopRSIHarborAgent(_HarborBaseAgent):
         return "veriloop-rsi-agent"
 
     def version(self) -> str:
-        return "3.0.0"
+        return "3.1.0"
+
+    def resolve_provider(self) -> str:
+        explicit = os.environ.get("VERILOOP_RSI_PROVIDER", "").strip()
+        if explicit:
+            return explicit
+        return _infer_provider_from_model(getattr(self, "model_name", None))
+
+    def build_env(self) -> dict[str, str]:
+        """Collect provider API keys & base URLs to forward into the Harbor sandbox."""
+        passthrough_keys = (
+            "GEMINI_API_KEY",
+            "GOOGLE_API_KEY",
+            "GOOGLE_GEMINI_BASE_URL",
+            "ANTHROPIC_API_KEY",
+            "ANTHROPIC_BASE_URL",
+            "OPENAI_API_KEY",
+            "OPENAI_BASE_URL",
+            "VERILOOP_RSI_PROVIDER",
+            "VERILOOP_RSI_DIRECTION",
+            "VERILOOP_RSI_MAX_ROUNDS",
+            "VERILOOP_RSI_BEAM_WIDTH",
+        )
+        env: dict[str, str] = {}
+        for k in passthrough_keys:
+            v = os.environ.get(k)
+            if v:
+                env[k] = v
+        # Ensure GEMINI_API_KEY is populated if user only set GOOGLE_API_KEY
+        if "GEMINI_API_KEY" not in env and "GOOGLE_API_KEY" in env:
+            env["GEMINI_API_KEY"] = env["GOOGLE_API_KEY"]
+        return env
 
     def build_run_command(self) -> str:
-        provider = os.environ.get("VERILOOP_RSI_PROVIDER", "claude-cli")
-        model = getattr(self, "model_name", "default") or "default"
+        provider = self.resolve_provider()
+        model = _strip_model_prefix(str(getattr(self, "model_name", "default") or "default"))
         direction = os.environ.get("VERILOOP_RSI_DIRECTION", "auto")
         max_rounds = os.environ.get("VERILOOP_RSI_MAX_ROUNDS", "16")
         beam_width = os.environ.get("VERILOOP_RSI_BEAM_WIDTH", "3")
         return (
             f"python3 /opt/veriloop/tools/rsi_harbor_agent.py "
             f"--workspace /workspace --direction {shlex.quote(direction)} "
-            f"--provider {shlex.quote(provider)} --model {shlex.quote(str(model))} "
+            f"--provider {shlex.quote(provider)} --model {shlex.quote(model)} "
             f"--max-rounds {shlex.quote(str(max_rounds))} --beam-width {shlex.quote(str(beam_width))} "
             f"--min-margin auto"
         )
 
-    async def install(self, environment: Any) -> None:
+    def build_install_command(self) -> str:
         repo_url = os.environ.get("VERILOOP_REPO_URL", "https://github.com/shangliy/VeriLoop.git")
-        await self.exec_as_agent(
-            environment,
-            command=f"test -d /opt/veriloop || git clone --depth 1 {shlex.quote(repo_url)} /opt/veriloop",
-        )
+        provider = self.resolve_provider()
+        parts = [f"test -d /opt/veriloop || git clone --depth 1 {shlex.quote(repo_url)} /opt/veriloop"]
+        if provider == "gemini-cli":
+            parts.append(
+                "command -v gemini >/dev/null 2>&1 || "
+                "(command -v npm >/dev/null 2>&1 && npm install -g @google/gemini-cli)"
+            )
+        elif provider == "claude-cli":
+            parts.append(
+                "command -v claude >/dev/null 2>&1 || "
+                "(command -v npm >/dev/null 2>&1 && npm install -g @anthropic-ai/claude-code)"
+            )
+        elif provider == "codex-cli":
+            parts.append(
+                "command -v codex >/dev/null 2>&1 || "
+                "(command -v npm >/dev/null 2>&1 && npm install -g @openai/codex)"
+            )
+        return " && ".join(parts)
+
+    async def _exec_with_env(self, environment: Any, command: str, env: dict[str, str] | None = None) -> Any:
+        if env:
+            try:
+                return await self.exec_as_agent(environment, command=command, env=env)  # type: ignore[call-arg]
+            except TypeError:
+                pass
+        return await self.exec_as_agent(environment, command=command)
+
+    async def install(self, environment: Any) -> None:
+        await self._exec_with_env(environment, command=self.build_install_command())
 
     @_harbor_with_prompt
     async def run(self, instruction: str, environment: Any, context: Any) -> None:
         del instruction, context
-        await self.exec_as_agent(environment, command=self.build_run_command())
+        await self._exec_with_env(environment, command=self.build_run_command(), env=self.build_env())
+
+    def populate_context_post_run(self, context: Any) -> None:
+        """Harbor post-run hook (no-op when metrics are written under /workspace/.veriloop_rsi)."""
+        del context
 
 
 VeriLoopHarborAgent = VeriLoopRSIHarborAgent

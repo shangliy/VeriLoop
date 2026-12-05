@@ -324,13 +324,85 @@ class TestRSIHarborAgent(unittest.TestCase):
 
         agent = VeriLoopHarborAgent(model_name="claude-opus-4-6")
         self.assertEqual(agent.name(), "veriloop-rsi-agent")
-        self.assertEqual(agent.version(), "3.0.0")
+        self.assertEqual(agent.version(), "3.1.0")
         asyncio.run(agent.install(_MockEnv()))
         asyncio.run(agent.run("Solve task", _MockEnv(), {}))
         self.assertEqual(len(executed), 2)
         self.assertIn("/opt/veriloop", executed[0])
         self.assertIn("--beam-width", executed[1])
         self.assertIn("claude-opus-4-6", executed[1])
+
+    def test_v31_gemini_harbor_adapter_cli_command_and_launcher_dry_run(self):
+        import asyncio
+        import os
+        import subprocess
+        from unittest import mock
+        from tools.rsi_harbor_agent import (
+            VeriLoopHarborAgent,
+            _build_cli_command,
+            _infer_provider_from_model,
+            _strip_model_prefix,
+        )
+
+        self.assertEqual(_infer_provider_from_model("google/gemini-2.5-pro"), "gemini-cli")
+        self.assertEqual(_infer_provider_from_model("gpt-5"), "codex-cli")
+        self.assertEqual(_infer_provider_from_model("claude-opus-4-6"), "claude-cli")
+        self.assertEqual(_strip_model_prefix("google/gemini-2.5-pro"), "gemini-2.5-pro")
+
+        cmd = _build_cli_command("gemini-cli", "google/gemini-2.5-pro", "test prompt")
+        self.assertEqual(cmd, ["gemini", "-p", "test prompt", "--yolo", "-m", "gemini-2.5-pro"])
+
+        calls: list[tuple[str, dict | None]] = []
+
+        class _EnvWithDict:
+            async def exec(self, command: str, env: dict | None = None) -> dict:
+                calls.append((command, env))
+                return {"returncode": 0}
+
+        with mock.patch.dict(os.environ, {"GOOGLE_API_KEY": "fake-gem-key"}, clear=False):
+            os.environ.pop("VERILOOP_RSI_PROVIDER", None)
+            os.environ.pop("GEMINI_API_KEY", None)
+            agent = VeriLoopHarborAgent(model_name="google/gemini-2.5-pro")
+            self.assertEqual(agent.resolve_provider(), "gemini-cli")
+            self.assertIn("@google/gemini-cli", agent.build_install_command())
+            run_cmd = agent.build_run_command()
+            self.assertIn("--provider gemini-cli", run_cmd)
+            self.assertIn("--model gemini-2.5-pro", run_cmd)
+            env_map = agent.build_env()
+            self.assertEqual(env_map.get("GEMINI_API_KEY"), "fake-gem-key")
+            asyncio.run(agent.run("Solve task", _EnvWithDict(), {}))
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(calls[0][1]["GEMINI_API_KEY"], "fake-gem-key")
+
+        # Verify pyproject.toml & Gemini Harbor launcher script --dry-run
+        repo_root = Path(__file__).resolve().parents[2]
+        pyproject_txt = (repo_root / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn('veriloop-rsi-agent = "tools.rsi_harbor_agent:main"', pyproject_txt)
+        self.assertIn("harbor[modal]", pyproject_txt)
+
+        with tempfile.TemporaryDirectory() as td:
+            fake_rsi = Path(td) / "rsi-benchmark"
+            (fake_rsi / "tasks/online-feature-scheduling").mkdir(parents=True)
+            (fake_rsi / "tasks/online-feature-scheduling/task.toml").write_text("[metadata]\n", encoding="utf-8")
+            p = subprocess.run(
+                [
+                    "bash",
+                    str(repo_root / "tools/run_rsi_harbor_gemini.sh"),
+                    "--rsi-repo",
+                    str(fake_rsi),
+                    "--smoke",
+                    "--model",
+                    "google/gemini-2.5-pro",
+                    "--dry-run",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(p.returncode, 0, msg=p.stderr)
+            self.assertIn("[DRY-RUN] harbor run", p.stdout)
+            self.assertIn("tools.rsi_harbor_agent:VeriLoopHarborAgent", p.stdout)
+            self.assertIn("google/gemini-2.5-pro", p.stdout)
 
 
 if __name__ == "__main__":
