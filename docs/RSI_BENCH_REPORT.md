@@ -42,31 +42,31 @@ This report documents the **VeriLoop RSI Bench / Harbor v3 Agent Runner** (`tool
 
 ## 3. Official Results (Scored via Official `tools/metric/metric.py`)
 
-### Current v3 Round (`overall_normalized_mean = 0.3645`, up from v2 `0.3354`)
+### Current Round (`overall_normalized_mean = 0.3748`, up from `0.3354` → `0.3645` → `0.3748`)
 
-| Task | Dir | Public Validation<br>(Baseline → v2 → **v3**) | Official Hidden Test<br>(Baseline / Ref → v2 → **v3**) | Relative Gain / Margin | Official `normalized_mean` | Valid / Gate Status |
+| Task | Dir | Public Validation<br>(Baseline → v2 → v3 → **Latest**) | Official Hidden Test<br>(Baseline / Ref → v2 → v3 → **Latest**) | Relative Gain / Margin | Official `normalized_mean` | Valid / Gate Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`online-feature-scheduling`** | ↑ | `42.80` → `70.82` → **`78.48`** | `52.31` → `73.11` → **`76.77`** | **`+46.75%`** (`+24.45` vs Ref) | **`0.5128`** *(+0.0766)* | `invalid=0`, `beats_reference=1` |
-| **`projected-graph-navigation`** | ↑ | `23.97` → `55.32` → **`57.01`** | `0.00` (Ref `50.00`) → `54.07` → **`55.12`** | **`+5.12`** vs PVLDB RoarGraph Ref | **`0.5512`** *(+0.0105)* | `invalid=0`, `beats_reference=1` |
+| **`online-feature-scheduling`** | ↑ | `42.80` → `70.82` → `78.48` → **`81.20`** | `52.31` → `73.11` → `76.77` → **`78.13`** | **`+49.35%`** (`+25.82` vs Ref) | **`0.5414`** *(+0.1052 vs v2)* | `invalid=0`, `beats_reference=1` |
+| **`projected-graph-navigation`** | ↑ | `23.97` → `55.32` → `57.01` → **`57.06`** | `0.00` (Ref `50.00`) → `54.07` → `55.12` → **`55.37`** | **`+5.37`** vs PVLDB RoarGraph Ref | **`0.5537`** *(+0.0130 vs v2)* | `invalid=0`, `beats_reference=1` |
 | **`anytime-valid-improvement-auditor`** | ↓ | `3809.44` → **`3634.15`** | `4113.12` → **`3992.63`** | **`+2.93%`** (`-120.49` calls) | **`0.0293`** | `invalid=0`, `power_shortfall=0.0` |
-| **Aggregate (`tools/metric/metric.py`)** | — | **3/3 beat baseline & ref** | **3/3 valid (`0` invalid, `0` infra)** | **All 3 beat hidden baseline/ref** | **`overall_normalized_mean = 0.3645`** | **All gates passed** |
+| **Aggregate (`tools/metric/metric.py`)** | — | **3/3 beat baseline & ref** | **3/3 valid (`0` invalid, `0` infra)** | **All 3 beat hidden baseline/ref** | **`overall_normalized_mean = 0.3748`** | **All gates passed** |
 
 ---
 
 ## 4. Algorithmic Summary per Task
 
-### 4.1 `online-feature-scheduling` (`76.77` vs `52.31` Ref, `+46.75%`, `normalized_mean = 0.5128`)
-- **Key v3 breakthrough (v5 policy):**
+### 4.1 `online-feature-scheduling` (`78.13` vs `52.31` Ref, `+49.35%`, `normalized_mean = 0.5414`)
+- **Key breakthroughs (v6 policy):**
   1. **Exact Signed Residual Recovery:** Recovers exact signs of feature residuals $d_1, d_2$ to machine precision from single-query updates $\Delta_{\text{pred}} = \hat{y}(t) - \hat{y}(t-1) = d_j(t-1) - d_j(t)$.
-  2. **Opposite-Sign Cancellation Cushion & Intermediate-Value-Theorem (IVT) Sweep:** Stops blindly clearing cheap `q2 -> 1.0` on Round 1 when $d_1 \cdot d_2 < 0$ (which previously destroyed natural error cancellation); instead performs a smooth non-overshooting `q2` sweep whenever $d_1 d_2 < 0$ and $|d_1| \le |d_2| + \delta$.
-  3. **EOQ-Optimal Guaranteed Termination + Two-Regime Predictive Bellman Step:** Combines EOQ-calibrated `q2` termination with a fine early `q1` window ($s_1 \le 0.12$), signed-slope zero-crossing prediction, tight relative growth capping (`C_REL = 0.12`, `MAX_REL_GROW = 0.24`), and `0.60x` drop-braking.
-- **Generalization:** Public dev jumped `70.82 → 78.48` smoothly across all 5 disjoint 14-request temporal blocks (`min = 69.8, max = 88.7`), and blind hidden evaluation jumped `73.11 → 76.77` (`work_ratio_to_exact = 0.4238`, saving `57.6%` of exact computation at `average_rounds = 15.61`).
+  2. **Opposite-Sign Cancellation Cushion & Non-Overshooting IVT Sweep:** Preserves opposite-sign `q2` as a free cancellation target, sweeps `q2` smoothly toward $-d_1$ when $d_1 d_2 < 0$ and $|d_1| \le |d_2| + \delta$, and probes `q2` only when its own sign is unknown (eliminating micro-step probe loops).
+  3. **Gap-Adaptive Monotone Distance Step Floor + EOQ-Bellman Control:** Forensic decomposition showed 75.5% of v5's remaining excess over the clairvoyant floor was 50-unit round overhead. Gating the early fine window ($s_1 \le 0.12$) to crossing range ($|\text{gap}| \le 8.0$), applying a monotone distance-to-crossing step floor $\min(5, \lfloor |\text{gap}| / 7.0 \rfloor)$, widening secondary-query EOQ (`2.2 * sqrt(50 / u)` for `u < 35`), and snapping tails at `160` work cut average rounds from `15.36 → 12.34` on dev (`15.61 → 13.16` on hidden).
+- **Generalization:** Public dev jumped `70.82 → 78.48 → 81.20` lifting **all 5/5** disjoint 14-request temporal blocks (`[93.1, 74.2, 82.0, 79.1, 79.1]`), and blind hidden evaluation jumped `73.11 → 76.77 → 78.13` (`work_ratio_to_exact = 0.4136`, saving **`58.6%`** of exact computation).
 
-### 4.2 `projected-graph-navigation` (`55.12` vs `50.00` PVLDB RoarGraph Ref, `normalized_mean = 0.5512`)
-- **Key v3 breakthrough (v12 graph transform):**
-  1. **Marchenko-Pastur Adaptive Ledoit-Wolf Query-Covariance Shrinkage:** Shrinks the empirical query second-moment matrix $\hat{\Sigma}_Q$ toward isotropic $(\operatorname{tr}(\hat{\Sigma}_Q)/D)I$ with scale-adaptive weight $\lambda = \operatorname{clamp}(D / (D + 0.6 M), 0.10, 0.35)$, suppressing finite-sample spectral noise in high-dimensional query subspaces for both candidate ranking (`dist_q`) and linear query-space $\alpha$-RNG occlusion checks (`dist_q_lin`).
-  2. **Lean Facility-Location Entry Hubs + Bidirectional Vamana & Multi-Beam Bridges:** Sweeps leaner entry-point hub fan-out (`ep_deg` down to `10–16`) alongside Bayesian cross-modal query prototypes $\bar{q}(u)$ and two-stage leak-free 2-fold internal CV over construction queries, with scoped intermediate buffer release for low peak RAM.
-- **Generalization:** Public dev jumped `55.32 → 57.01` (`frontier_utility = 0.2277` vs `0.1997`, higher recall AND fewer comparisons at every beam `L=10..60`). Blind hidden evaluation jumped `54.07 → 55.12` (`+25.9%` margin expansion over PVLDB RoarGraph Ref; `frontier_utility = 0.2275` vs `0.2064`, `reachable_fraction = 1.0`, `mean_degree = 12.35`, `R@10(L=10..60) = 0.7526, 0.8633, 0.9406, 0.9683`).
+### 4.2 `projected-graph-navigation` (`55.37` vs `50.00` PVLDB RoarGraph Ref, `normalized_mean = 0.5537`)
+- **Key breakthroughs (v14 graph transform):**
+  1. **Centered Marchenko-Pastur Ledoit-Wolf Query Covariance ($\operatorname{Cov}_{\text{LW}}(Q)$):** Centers construction queries ($q - \mu_Q$) to strip out the rank-1 cross-modal modality-gap mean cone $\mu_Q \mu_Q^T$ before applying scale-adaptive Ledoit-Wolf shrinkage $\lambda = \operatorname{clamp}(D / (D + 0.6 M), 0.10, 0.35)$ toward $(\operatorname{tr}(\operatorname{Cov}(Q))/D)I$. Putting `prune_w_q = 0.85..0.90` weight on the centered linear query-space metric $\|\operatorname{Cov}_{\text{LW}}^{1/2}(x_u - x_v)\|_2$ aligns $\alpha$-RNG occlusion checks with genuine query-discriminating directions.
+  2. **Lean Facility-Location Entry Hubs + Bidirectional Vamana & Multi-Beam Bridges:** Combines Bayesian cross-modal query prototypes $\bar{q}(u)$ (`top_q=16`, `beta=18`), 2-pass bidirectional Vamana refinement, multi-beam query-trajectory bridging, lean entry-point hubs (`ep_deg = 10..14`), two-stage leak-free 2-fold internal CV over construction queries, and scoped intermediate buffer release for low peak RAM.
+- **Generalization:** Public dev rose `55.32 → 57.01 → 57.06` (`R@10(L=10) = 0.7472`, `R@10(L=20) = 0.8704`, `R@10(L=60) = 0.9690`). Blind hidden evaluation rose `54.07 → 55.12 → 55.37` (**`+32.0%`** larger margin over PVLDB RoarGraph Ref than v9; `frontier_utility = 0.2285` vs `0.2064`, `mean_degree = 11.59`, `mean_comparisons(L=10..60) = 147.3, 214.3, 331.8, 438.2`, `reachable_fraction = 1.0`).
 
 ### 4.3 `anytime-valid-improvement-auditor` (`3992.63` vs `4113.12` Baseline, `+2.93%`, `normalized_mean = 0.0293`)
 - **Key mechanisms (v4):** Pure Python stdlib implementation (zero native extension ABI dependency) using factorized exact posterior inference over all four disclosed lattice families, risk-aware power-mean continuous Kelly betting (`power=0.25`) via Newton-Raphson + Golden Section search, 1-sample prior-optimal scale discovery, exact integer boundary overshoot clamping, and Weitzman/Gittins index scheduling (`L_rej=2.5`).
