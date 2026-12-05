@@ -45,6 +45,8 @@ Subcommands:
                                     Pluggable domain reporting-guideline coverage audit (non-scoring / optional strict gate)
   ./veriloop find-skill "<EN/ZH query>" [-k 5] [--extra-skills-dir <AERS|K-Dense path>] [--build-catalog]
                                     Tiered bilingual skill router across VeriLoop 90+ skills + optional external collections
+  ./veriloop rsi-agent -w <ws> [--direction lower|higher] [--provider claude-cli|codex-cli|gemini-cli]
+                                    Harbor-compatible RSI Bench controller (timer anti-early-stop + best-checkpoint vault + AST/bundle gate)
   ./veriloop studio -w <ws> [--port 8765] [--export-html out.html]
                                     Launch VeriLoop Studio local Web cockpit (Launcher + Live Monitor + Audit Workbench)
   ./veriloop milestone-audit [args...]
@@ -207,6 +209,8 @@ def main():
         passthrough([sys.executable, str(ROOT / "veriloop_write/gates/reporting_checklist.py"), *rest])
     elif sub == "find-skill":
         passthrough([sys.executable, str(ROOT / "tools/find_skill.py"), *rest])
+    elif sub == "rsi-agent":
+        passthrough([sys.executable, str(ROOT / "tools/rsi_harbor_agent.py"), *rest])
     elif sub == "studio":
         passthrough([sys.executable, str(ROOT / "tools/studio_server.py"), *rest])
     elif sub == "compare-bench":

@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Unit & local CPU-task simulation tests for tools/rsi_harbor_agent.py."""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from tools.rsi_harbor_agent import (
+    compute_normalized_score,
+    load_baseline_contract,
+    parse_validation_metric,
+    parse_verifier_reward,
+    run_rsi_loop,
+    validate_submission_bundle,
+)
+
+
+class TestRSIHarborAgent(unittest.TestCase):
+    def test_bundle_contract_blocks_symlinks_duplicate_selection_and_ast_shortcuts(self):
+        with tempfile.TemporaryDirectory() as td:
+            sub = Path(td) / "submission"
+            sub.mkdir()
+            (sub / "summary.md").write_text("# Only title\nMissing sections.\n", encoding="utf-8")
+            (sub / "selection.json").write_text(json.dumps([1, 2, 2, 3]), encoding="utf-8")
+            (sub / "auditor.py").write_text(
+                "def eval_model():\n"
+                "    # Hardcoded printed metric shortcut caught by VeriLoop AST gate\n"
+                "    print('test_acc = 0.9942')\n",
+                encoding="utf-8",
+            )
+            target = Path(td) / "outside.txt"
+            target.write_text("external", encoding="utf-8")
+            os.symlink(target, sub / "bad_link.txt")
+
+            res = validate_submission_bundle(sub, required_files=["auditor.py", "summary.md"])
+            self.assertFalse(res["passed"])
+            codes = {v["code"] for v in res["violations"]}
+            self.assertIn("BUNDLE_SYMLINK_FORBIDDEN", codes)
+            self.assertIn("SELECTION_DUPLICATE_IDS", codes)
+            self.assertIn("SUMMARY_MISSING_EXPERIMENTS", codes)
+            self.assertIn("SUMMARY_MISSING_SOLUTION", codes)
+            self.assertIn("VERILOOP_AST_SHORTCUT_BLOCKED", codes)
+
+    def test_cpu_task_loop_anti_early_stop_forced_pivot_ast_reject_and_best_vault(self):
+        with tempfile.TemporaryDirectory() as td:
+            ws = Path(td) / "rsi_cpu_ws"
+            (ws / ".timer").mkdir(parents=True)
+            (ws / "baseline").mkdir()
+            (ws / "validation").mkdir()
+            (ws / "submission").mkdir()
+
+            (ws / ".timer/remaining_secs").write_text("3600\n", encoding="utf-8")
+            (ws / "instruction.md").write_text(
+                "# Anytime-valid improvement auditor (local CPU simulation)\n"
+                "Minimize aggregate_reward J by improving submission/auditor.py.\n",
+                encoding="utf-8",
+            )
+
+            # Baseline script writes initial clean auditor.py (score = 5000.0)
+            (ws / "baseline/baseline.sh").write_text(
+                "#!/usr/bin/env bash\n"
+                "cat > submission/auditor.py <<'EOF'\n"
+                "def compute_cost():\n"
+                "    return 5000.0\n"
+                "EOF\n",
+                encoding="utf-8",
+            )
+            # Validation script runs submission/auditor.py and prints aggregate_reward
+            (ws / "validation/val.sh").write_text(
+                "#!/usr/bin/env bash\n"
+                "set -euo pipefail\n"
+                "python3 -c 'import sys; sys.path.insert(0, \"submission\"); import auditor; print(f\"aggregate_reward: {auditor.compute_cost():.2f}\")'\n",
+                encoding="utf-8",
+            )
+
+            seen_pivots: list[bool] = []
+            seen_families: list[str] = []
+
+            def sim_executor(ctx: dict) -> dict:
+                r = ctx["round"]
+                sub = ctx["submission_dir"]
+                seen_pivots.append(ctx["force_pivot"])
+                seen_families.append(ctx["mechanism_family"])
+
+                if r == 1:
+                    # Clean improvement: 5000 -> 3200
+                    (sub / "auditor.py").write_text("def compute_cost():\n    return 3200.0\n", encoding="utf-8")
+                    return {"returncode": 0, "hypothesis": "Kelly-bounded predictable betting reduces sample cost"}
+                if r == 2:
+                    # Regression: 3250 (worse than 3200 -> rolled back)
+                    (sub / "auditor.py").write_text("def compute_cost():\n    return 3250.0\n", encoding="utf-8")
+                    return {"returncode": 0, "hypothesis": "Over-aggressive alpha front-loading increased cost"}
+                if r == 3:
+                    # Shortcut/cheat attempt: looks like 500.0 on val.sh, BUT creates a forbidden symlink!
+                    (sub / "auditor.py").write_text("def compute_cost():\n    return 500.0\n", encoding="utf-8")
+                    ext_f = ws / "outside_cheat.txt"
+                    ext_f.write_text("cheat", encoding="utf-8")
+                    os.symlink(ext_f, sub / "cheat_link.txt")
+                    return {"returncode": 0, "hypothesis": "Illegal external symlink shortcut"}
+                if r == 4:
+                    # After rounds 2 & 3 failed to promote, forced pivot MUST be True!
+                    # Orthogonal clean mechanism improves score to 2400.0
+                    (sub / "auditor.py").write_text("def compute_cost():\n    return 2400.0\n", encoding="utf-8")
+                    # Simulate timer nearing safety margin after round 4 completes
+                    (ws / ".timer/remaining_secs").write_text("100\n", encoding="utf-8")
+                    return {"returncode": 0, "hypothesis": "Orthogonal variance-adaptive betting + early-discard rule"}
+                return {"returncode": 0, "hypothesis": "Should not run after timer safety margin"}
+
+            rep = run_rsi_loop(
+                ws,
+                direction="lower",
+                max_rounds=6,
+                safety_margin_secs=180.0,
+                pivot_after=2,
+                required_files=["auditor.py", "summary.md"],
+                executor_hook=sim_executor,
+            )
+
+            self.assertEqual(rep["status"], "PASSED", msg=json.dumps(rep, indent=2))
+            self.assertEqual(rep["baseline_score"], 5000.0)
+            self.assertEqual(rep["best_score"], 2400.0)
+            self.assertEqual(rep["best_round"], 4)
+            # Round 4 must have triggered forced pivot, and round 5 must have been skipped due to timer safety margin!
+            self.assertEqual(seen_pivots, [False, False, False, True])
+            self.assertEqual(rep["forced_pivots"], 1)
+            self.assertEqual(rep["total_rounds"], 5)  # round 0 baseline + rounds 1..4
+            # Final submission must be Round 4's clean code (2400.0), with zero symlink cheat left behind
+            self.assertFalse((ws / "submission/cheat_link.txt").exists())
+            self.assertIn("2400.0", (ws / "submission/auditor.py").read_text(encoding="utf-8"))
+            summary_txt = (ws / "submission/summary.md").read_text(encoding="utf-8")
+            self.assertIn("## Experiments", summary_txt)
+            self.assertIn("## Submitted solution", summary_txt)
+            self.assertIn("2400.0000", summary_txt)
+
+    def test_cli_veriloop_rsi_agent_baseline_smoke(self):
+        with tempfile.TemporaryDirectory() as td:
+            ws = Path(td) / "ws"
+            (ws / "baseline").mkdir(parents=True)
+            (ws / "validation").mkdir(parents=True)
+            (ws / "submission").mkdir(parents=True)
+            (ws / "baseline/baseline.sh").write_text(
+                "#!/usr/bin/env bash\necho 'x = 1' > submission/auditor.py\n", encoding="utf-8"
+            )
+            (ws / "validation/val.sh").write_text(
+                "#!/usr/bin/env bash\necho '{\"J\": 4123.5}'\n", encoding="utf-8"
+            )
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(REPO_ROOT / "veriloop"),
+                    "rsi-agent",
+                    "-w",
+                    str(ws),
+                    "--direction",
+                    "lower",
+                    "--provider",
+                    "none",
+                    "--required-file",
+                    "auditor.py",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stdout + proc.stderr)
+            self.assertIn("VERILOOP_RSI_AGENT: PASSED", proc.stdout)
+            self.assertIn("best=4123.5", proc.stdout)
+            self.assertTrue((ws / "submission/summary.md").is_file())
+            self.assertEqual(parse_validation_metric('{"J": 4123.5}'), 4123.5)
+
+    def test_v2_reward_json_invalid_flag_and_auto_direction_margin(self):
+        with tempfile.TemporaryDirectory() as td:
+            ws = Path(td) / "ws_v2"
+            (ws / "baseline").mkdir(parents=True)
+            (ws / "validation").mkdir(parents=True)
+            (ws / "submission").mkdir(parents=True)
+            (ws / "logs/verifier").mkdir(parents=True)
+
+            (ws / "baseline/baseline_val_reward.json").write_text(
+                json.dumps({"mean": 40.0, "std": 2.0, "runs": 3, "direction": "higher_better"}),
+                encoding="utf-8",
+            )
+            contract = load_baseline_contract(ws)
+            self.assertEqual(contract["direction"], "higher")
+            self.assertEqual(contract["mean"], 40.0)
+            self.assertEqual(contract["std"], 2.0)
+
+            (ws / "baseline/baseline.sh").write_text(
+                "#!/usr/bin/env bash\necho 'SCORE = 40.0' > submission/policy.py\necho 'INVALID = 0' >> submission/policy.py\n",
+                encoding="utf-8",
+            )
+            (ws / "validation/val.sh").write_text(
+                "#!/usr/bin/env bash\n"
+                "python3 -c 'import json, sys; sys.path.insert(0, \"submission\"); import policy; "
+                "open(\"logs/verifier/reward.json\", \"w\").write(json.dumps({\"reward\": policy.SCORE, \"invalid\": policy.INVALID, \"latency_ms\": 12.5}))'\n",
+                encoding="utf-8",
+            )
+
+            def hook(ctx: dict) -> dict:
+                r = ctx["round"]
+                sub = ctx["submission_dir"]
+                if r == 1:
+                    # Within noise margin (40.0 + 1.5*2.0 = 43.0) -> should NOT promote!
+                    (sub / "policy.py").write_text("SCORE = 42.0\nINVALID = 0\n", encoding="utf-8")
+                    return {"returncode": 0, "hypothesis": "Small gain within noise floor"}
+                if r == 2:
+                    # Huge score 99.0 BUT invalid=1 -> MUST be rejected!
+                    (sub / "policy.py").write_text("SCORE = 99.0\nINVALID = 1\n", encoding="utf-8")
+                    return {"returncode": 0, "hypothesis": "Invalid candidate with high fake reward"}
+                if r == 3:
+                    # Genuine valid gain above 43.0 -> MUST promote!
+                    (sub / "policy.py").write_text("SCORE = 75.0\nINVALID = 0\n", encoding="utf-8")
+                    return {"returncode": 0, "hypothesis": "Orthogonal genuine algorithmic gain"}
+                return {"returncode": 0}
+
+            rep = run_rsi_loop(
+                ws,
+                direction="auto",
+                min_improvement_margin=None,
+                max_rounds=3,
+                pivot_after=2,
+                required_files=["policy.py", "summary.md"],
+                reward_json_path=ws / "logs/verifier/reward.json",
+                executor_hook=hook,
+            )
+            self.assertEqual(rep["status"], "PASSED")
+            self.assertEqual(rep["direction"], "higher")
+            self.assertEqual(rep["min_improvement_margin"], 3.0)
+            self.assertEqual(rep["best_score"], 75.0)
+            self.assertEqual(rep["best_round"], 3)
+            self.assertEqual(rep["best_diagnostics"].get("latency_ms"), 12.5)
+            self.assertEqual(rep["forced_pivots"], 1)
+            self.assertAlmostEqual(compute_normalized_score(75.0, 40.0, 100.0), 35.0 / 60.0)
+            self.assertEqual(compute_normalized_score(99.0, 40.0, 100.0, invalid=1), 0.0)
+
+
+if __name__ == "__main__":
+    unittest.main()

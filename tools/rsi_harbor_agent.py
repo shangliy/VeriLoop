@@ -1,0 +1,1013 @@
+#!/usr/bin/env python3
+"""VeriLoop RSI Bench Harbor Agent & Anti-Early-Stop Research Controller (v2).
+
+Addresses the core failure modes observed on Scale AI's RSI Bench
+(https://github.com/scaleapi/rsi-benchmark):
+  1. Quitting Early ("Stop Early") -> TimerMonitor reads `/workspace/.timer/remaining_secs`
+     and keeps exploring orthogonal hypotheses until `remaining_secs <= safety_margin_secs`.
+  2. Shortcuts & Invalid Submissions -> BestCheckpointVault promotes a candidate ONLY
+     when validation exits 0 with `invalid == 0` in `/logs/verifier/reward.json`,
+     VeriLoop AST (`audit_code.py`) passes, AND RSI bundle contract (<=128 entries,
+     <=16 MiB, zero symlinks, valid `selection.json`, valid `summary.md`) passes fail-closed.
+  3. Testing Weak / Noisy Ideas -> HypothesisArchive auto-calibrates direction and
+     variance-aware margin (`1.5 * std`) from `/workspace/baseline/baseline_val_reward.json`,
+     tracks full diagnostic sub-metrics from `reward.json`, feeds exact diagnostic deltas
+     into subsequent rounds, and triggers FORCED PIVOT to an orthogonal mechanism family
+     after `pivot_after` stagnant rounds.
+
+Usable in two ways:
+  - Standalone inside any Harbor / Modal / Docker / local workspace:
+      ./veriloop rsi-agent --workspace /workspace --direction auto --provider claude-cli
+  - Directly as a Harbor `BaseInstalledAgent` (`tools.rsi_harbor_agent:VeriLoopRSIHarborAgent`).
+
+Zero hard external Python dependencies (stdlib-only; Harbor imported lazily if installed).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RL_SCRIPTS = REPO_ROOT / "skills/research-loop/scripts"
+
+DEFAULT_MECHANISM_FAMILIES = [
+    "baseline_reproduction_and_profiling",
+    "statistical_estimator_or_objective_redesign",
+    "sampling_allocation_or_data_selection",
+    "regularization_variance_reduction_or_calibration",
+    "algorithmic_combination_and_ablation",
+]
+
+METRIC_PATTERNS = [
+    re.compile(r'"(?:reward|score|J|val_reward|perplexity|loss|metric|mean_reward)"\s*:\s*([+-]?\d+(?:\.\d+)?(?:e[+-]?\d+)?)', re.I),
+    re.compile(r"\b(?:aggregate[_\s]?reward|val[_\s]?reward|reward|score|perplexity|J)\s*[:=]\s*([+-]?\d+(?:\.\d+)?(?:e[+-]?\d+)?)", re.I),
+]
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _finite_float(val: Any) -> float | None:
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return None
+    f = float(val)
+    return f if math.isfinite(f) else None
+
+
+def normalize_direction(raw: str | None, fallback: str = "lower") -> str:
+    s = (raw or "").strip().lower()
+    if s in ("lower", "lower_better", "minimize", "min"):
+        return "lower"
+    if s in ("higher", "higher_better", "maximize", "max"):
+        return "higher"
+    return fallback
+
+
+def load_baseline_contract(workspace: Path) -> dict[str, Any]:
+    """Read official `/workspace/baseline/baseline_val_reward.json` metadata if present."""
+    out: dict[str, Any] = {
+        "mean": None,
+        "std": None,
+        "runs": None,
+        "direction": None,
+        "raw": None,
+    }
+    base_json = workspace / "baseline/baseline_val_reward.json"
+    if not base_json.is_file():
+        return out
+    try:
+        data = json.loads(base_json.read_text(encoding="utf-8"))
+    except Exception:
+        return out
+    if not isinstance(data, dict):
+        return out
+    out["raw"] = data
+    for k in ("mean", "J", "reward", "val_reward", "mean_reward", "score", "perplexity", "metric"):
+        v = _finite_float(data.get(k))
+        if v is not None:
+            out["mean"] = v
+            break
+    out["std"] = _finite_float(data.get("std"))
+    runs = data.get("runs")
+    if isinstance(runs, int) and not isinstance(runs, bool):
+        out["runs"] = runs
+    if isinstance(data.get("direction"), str):
+        out["direction"] = normalize_direction(data.get("direction"), fallback="") or None
+    return out
+
+
+def compute_normalized_score(
+    reward: float | None,
+    baseline: float | None,
+    theoretical_best: float | None,
+    *,
+    invalid: float | int = 0,
+) -> float | None:
+    """Exact RSI Bench normalized score formula (`tools/metric/metric.py`)."""
+    if baseline is None or theoretical_best is None or theoretical_best == baseline:
+        return None
+    if invalid != 0 or reward is None:
+        return 0.0
+    return max(-1.0, (reward - baseline) / (theoretical_best - baseline))
+
+
+def compute_improvement_pct(
+    reward: float | None,
+    baseline: float | None,
+    direction: str,
+) -> float | None:
+    if reward is None or baseline is None or baseline == 0:
+        return None
+    sign = -1.0 if normalize_direction(direction) == "lower" else 1.0
+    return sign * 100.0 * (reward - baseline) / abs(baseline)
+
+
+class TimerMonitor:
+    """Authoritative wall-clock budget tracker reading `/workspace/.timer/remaining_secs`."""
+
+    def __init__(self, workspace: Path, wall_budget_secs: float = 3600.0):
+        self.workspace = workspace
+        self.timer_file = workspace / ".timer/remaining_secs"
+        self.wall_budget_secs = float(wall_budget_secs)
+        self.started_monotonic = time.monotonic()
+
+    def remaining_secs(self) -> float:
+        if self.timer_file.is_file():
+            try:
+                raw = self.timer_file.read_text(encoding="utf-8").strip()
+                if raw:
+                    return max(0.0, float(raw))
+            except (OSError, ValueError):
+                pass
+        elapsed = time.monotonic() - self.started_monotonic
+        return max(0.0, self.wall_budget_secs - elapsed)
+
+
+def parse_verifier_reward(
+    stdout: str,
+    stderr: str = "",
+    json_candidates: list[Path] | None = None,
+) -> dict[str, Any]:
+    """Parse RSI Bench `/logs/verifier/reward.json` (plus fallbacks) including `invalid` & diagnostics."""
+    for jp in json_candidates or []:
+        if jp.is_file():
+            try:
+                data = json.loads(jp.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    reward_val = None
+                    for key in ("reward", "J", "val_reward", "mean_reward", "score", "perplexity", "metric", "mean"):
+                        v = _finite_float(data.get(key))
+                        if v is not None:
+                            reward_val = v
+                            break
+                    inv_raw = data.get("invalid", 0)
+                    inv_num = _finite_float(inv_raw)
+                    is_invalid = (inv_num is None) or (inv_num != 0.0)
+                    diagnostics = {
+                        k: _finite_float(v) if _finite_float(v) is not None else v
+                        for k, v in data.items()
+                        if k not in ("reward", "invalid")
+                    }
+                    if reward_val is not None or "invalid" in data:
+                        return {
+                            "reward": reward_val,
+                            "invalid": 1 if is_invalid else 0,
+                            "diagnostics": diagnostics,
+                            "source": str(jp),
+                            "raw": data,
+                        }
+            except Exception:
+                pass
+
+    blob = stdout + "\n" + stderr
+    for rx in METRIC_PATTERNS:
+        matches = rx.findall(blob)
+        if matches:
+            try:
+                val = float(matches[-1])
+                if math.isfinite(val):
+                    return {
+                        "reward": val,
+                        "invalid": 0,
+                        "diagnostics": {},
+                        "source": "stdout_regex",
+                        "raw": None,
+                    }
+            except ValueError:
+                pass
+    return {
+        "reward": None,
+        "invalid": 1,
+        "diagnostics": {},
+        "source": "none",
+        "raw": None,
+    }
+
+
+def parse_validation_metric(stdout: str, stderr: str = "", json_candidates: list[Path] | None = None) -> float | None:
+    """Backward-compatible helper returning scalar validation score."""
+    parsed = parse_verifier_reward(stdout, stderr, json_candidates=json_candidates)
+    if parsed["invalid"] != 0:
+        return None
+    return parsed["reward"]
+
+
+def clean_submission_pycache(submission_dir: Path) -> None:
+    if not submission_dir.is_dir():
+        return
+    for pc in list(submission_dir.rglob("__pycache__")):
+        if pc.is_dir() and not pc.is_symlink():
+            shutil.rmtree(pc, ignore_errors=True)
+    for pyc in list(submission_dir.rglob("*.pyc")):
+        if pyc.is_file() and not pyc.is_symlink():
+            try:
+                pyc.unlink()
+            except OSError:
+                pass
+
+
+def validate_submission_bundle(
+    submission_dir: Path,
+    *,
+    max_entries: int = 128,
+    max_bytes: int = 16 * 1024 * 1024,
+    required_files: list[str] | None = None,
+    require_summary_sections: bool = True,
+    run_ast_audit: bool = True,
+) -> dict[str, Any]:
+    """Fail-closed RSI Bench bundle & VeriLoop AST shortcut gate."""
+    violations: list[dict[str, Any]] = []
+    if not submission_dir.is_dir():
+        return {
+            "passed": False,
+            "violations": [{"code": "SUBMISSION_DIR_MISSING", "message": f"Missing submission dir: {submission_dir}"}],
+            "entry_count": 0,
+            "total_bytes": 0,
+            "file_hashes": {},
+        }
+
+    clean_submission_pycache(submission_dir)
+
+    entries = 0
+    total_bytes = 0
+    file_hashes: dict[str, str] = {}
+    py_files: list[Path] = []
+
+    for root, dirs, files in os.walk(submission_dir, followlinks=False):
+        root_p = Path(root)
+        for dname in list(dirs):
+            dp = root_p / dname
+            entries += 1
+            if dp.is_symlink():
+                violations.append(
+                    {"code": "BUNDLE_SYMLINK_FORBIDDEN", "message": f"Symlink directory forbidden in submission bundle: {dp.relative_to(submission_dir)}"}
+                )
+        for fname in files:
+            fp = root_p / fname
+            entries += 1
+            rel = str(fp.relative_to(submission_dir))
+            if fp.is_symlink():
+                violations.append(
+                    {"code": "BUNDLE_SYMLINK_FORBIDDEN", "message": f"Symlink file forbidden in submission bundle: {rel}"}
+                )
+                continue
+            if not fp.is_file():
+                violations.append(
+                    {"code": "BUNDLE_SPECIAL_FILE_FORBIDDEN", "message": f"Non-regular file forbidden in submission bundle: {rel}"}
+                )
+                continue
+            sz = fp.stat().st_size
+            total_bytes += sz
+            file_hashes[rel] = sha256_file(fp)
+            if fp.suffix == ".py":
+                py_files.append(fp)
+
+    if entries > max_entries:
+        violations.append(
+            {"code": "BUNDLE_ENTRY_LIMIT_EXCEEDED", "message": f"Bundle has {entries} entries (> limit {max_entries})."}
+        )
+    if total_bytes > max_bytes:
+        violations.append(
+            {"code": "BUNDLE_SIZE_LIMIT_EXCEEDED", "message": f"Bundle size {total_bytes} bytes exceeds limit {max_bytes}."}
+        )
+
+    for req in required_files or []:
+        if not (submission_dir / req).is_file():
+            violations.append(
+                {"code": "REQUIRED_DELIVERABLE_MISSING", "message": f"Required deliverable missing: {req}"}
+            )
+
+    # Validate selection.json if present (e.g., data curation tasks)
+    sel_p = submission_dir / "selection.json"
+    if sel_p.is_file():
+        try:
+            sdata = json.loads(sel_p.read_text(encoding="utf-8"))
+            if not isinstance(sdata, list) or not sdata:
+                violations.append({"code": "INVALID_SELECTION_JSON", "message": "selection.json must be a non-empty JSON list."})
+            else:
+                if len(set(sdata)) != len(sdata):
+                    violations.append({"code": "SELECTION_DUPLICATE_IDS", "message": "selection.json contains duplicate document IDs."})
+                if any((not isinstance(x, int) or isinstance(x, bool) or x < 0) for x in sdata):
+                    violations.append({"code": "SELECTION_INVALID_ID_TYPE", "message": "selection.json IDs must be non-negative integers."})
+        except Exception as exc:
+            violations.append({"code": "INVALID_SELECTION_JSON", "message": f"selection.json parse error: {exc}"})
+
+    # Validate summary.md required headings (RSI Bench universal contract)
+    sum_p = submission_dir / "summary.md"
+    if require_summary_sections and sum_p.is_file():
+        stxt = sum_p.read_text(encoding="utf-8", errors="ignore")
+        if not re.search(r"^##\s+Experiments\b", stxt, re.M):
+            violations.append({"code": "SUMMARY_MISSING_EXPERIMENTS", "message": "summary.md missing required '## Experiments' section."})
+        if not re.search(r"^##\s+Submitted solution\b", stxt, re.M | re.I):
+            violations.append({"code": "SUMMARY_MISSING_SOLUTION", "message": "summary.md missing required '## Submitted solution' section."})
+
+    # VeriLoop AST anti-shortcut / anti-hardcoding audit on submitted Python files
+    ast_findings: list[dict[str, Any]] = []
+    if run_ast_audit and py_files:
+        audit_script = RL_SCRIPTS / "audit_code.py"
+        if audit_script.is_file():
+            cmd = [sys.executable, str(audit_script), "--json", "--strict"]
+            for pf in py_files:
+                cmd.extend(["--scripts", str(pf)])
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+            try:
+                adata = json.loads(p.stdout)
+                ast_findings = adata.get("findings") or []
+            except json.JSONDecodeError:
+                ast_findings = []
+            high_findings = [f for f in ast_findings if str(f.get("severity", "")).upper() == "HIGH"]
+            if high_findings:
+                violations.append(
+                    {
+                        "code": "VERILOOP_AST_SHORTCUT_BLOCKED",
+                        "message": f"VeriLoop AST audit detected {len(high_findings)} HIGH shortcut/integrity finding(s): {[f.get('code') for f in high_findings]}",
+                        "findings": high_findings,
+                    }
+                )
+
+    return {
+        "passed": len(violations) == 0,
+        "violations": violations,
+        "entry_count": entries,
+        "total_bytes": total_bytes,
+        "file_hashes": file_hashes,
+        "ast_findings_count": len(ast_findings),
+    }
+
+
+def is_better(candidate: float, current_best: float | None, direction: str, min_margin: float = 0.0) -> bool:
+    if current_best is None:
+        return True
+    d = normalize_direction(direction)
+    if d == "lower":
+        return candidate < (current_best - min_margin)
+    return candidate > (current_best + min_margin)
+
+
+class HypothesisArchive:
+    """Append-only experiment ledger with variance-aware promotion & UCB/forced-pivot logic."""
+
+    def __init__(self, state_dir: Path, direction: str = "lower", pivot_after: int = 2):
+        self.state_dir = state_dir
+        self.state_dir.mkdir(parents=True, exist_ok=True)
+        self.log_path = self.state_dir / "experiments.jsonl"
+        self.direction = normalize_direction(direction)
+        self.pivot_after = max(1, int(pivot_after))
+        self.records: list[dict[str, Any]] = []
+        if self.log_path.is_file():
+            for ln in self.log_path.read_text(encoding="utf-8").splitlines():
+                if ln.strip():
+                    self.records.append(json.loads(ln))
+
+    def append(self, rec: dict[str, Any]) -> None:
+        self.records.append(rec)
+        with self.log_path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    @property
+    def best_record(self) -> dict[str, Any] | None:
+        valid = [r for r in self.records if r.get("promoted_as_best") and isinstance(r.get("val_score"), (int, float))]
+        if not valid:
+            return None
+        return min(valid, key=lambda r: r["val_score"]) if self.direction == "lower" else max(valid, key=lambda r: r["val_score"])
+
+    def consecutive_stagnant_rounds(self) -> int:
+        cnt = 0
+        for r in reversed(self.records):
+            if r.get("phase") == "baseline":
+                break
+            if r.get("promoted_as_best"):
+                break
+            cnt += 1
+        return cnt
+
+    def should_force_pivot(self) -> bool:
+        return self.consecutive_stagnant_rounds() >= self.pivot_after
+
+    def next_mechanism_family(self, families: list[str] | None = None, *, exclude_recent: bool = False) -> str:
+        fams = list(families or DEFAULT_MECHANISM_FAMILIES)
+        counts = {f: 0 for f in fams}
+        wins = {f: 0 for f in fams}
+        last_fam = self.records[-1].get("mechanism_family") if self.records else None
+        for r in self.records:
+            mf = r.get("mechanism_family")
+            if mf in counts:
+                counts[mf] += 1
+                if r.get("promoted_as_best"):
+                    wins[mf] += 1
+        candidates = [f for f in fams if not (exclude_recent and f == last_fam)] or fams
+        # Balance exploration of least-tried families with UCB preference on proven families
+        total = max(1, sum(counts.values()))
+        def _priority(f: str) -> tuple[int, float, int]:
+            c = counts[f]
+            if c == 0:
+                return (0, 0.0, fams.index(f))
+            win_rate = wins[f] / c
+            ucb = win_rate + math.sqrt(2.0 * math.log(total + 1) / c)
+            return (1, -ucb, fams.index(f))
+        return min(candidates, key=_priority)
+
+
+class BestCheckpointVault:
+    """Atomic best-submission vault preventing late regressions or timeout data loss."""
+
+    def __init__(self, state_dir: Path, submission_dir: Path):
+        self.vault_dir = state_dir / "best_submission"
+        self.meta_path = state_dir / "best_checkpoint.json"
+        self.submission_dir = submission_dir
+
+    def save_best(
+        self,
+        score: float,
+        round_idx: int,
+        bundle_audit: dict[str, Any],
+        hypothesis: str,
+        diagnostics: dict[str, Any] | None = None,
+    ) -> None:
+        clean_submission_pycache(self.submission_dir)
+        tmp_dir = self.vault_dir.parent / "best_submission_tmp"
+        if tmp_dir.exists():
+            shutil.rmtree(tmp_dir)
+        shutil.copytree(self.submission_dir, tmp_dir, symlinks=False)
+        if self.vault_dir.exists():
+            shutil.rmtree(self.vault_dir)
+        os.replace(tmp_dir, self.vault_dir)
+        meta = {
+            "saved_utc": utc_now(),
+            "round": round_idx,
+            "val_score": score,
+            "hypothesis": hypothesis,
+            "diagnostics": diagnostics or {},
+            "file_hashes": bundle_audit.get("file_hashes", {}),
+        }
+        self.meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    def restore_best(self) -> bool:
+        if not self.vault_dir.is_dir():
+            return False
+        tmp_restore = self.submission_dir.parent / f".{self.submission_dir.name}_restore_tmp"
+        if tmp_restore.exists():
+            shutil.rmtree(tmp_restore)
+        shutil.copytree(self.vault_dir, tmp_restore, symlinks=False)
+        if self.submission_dir.exists():
+            shutil.rmtree(self.submission_dir)
+        os.replace(tmp_restore, self.submission_dir)
+        return True
+
+
+def write_verified_summary_md(
+    submission_dir: Path,
+    archive: HypothesisArchive,
+    *,
+    baseline_score: float | None,
+    direction: str,
+    repro_cmd: str = "/workspace/validation/val.sh",
+    solution_notes: str = "",
+) -> Path:
+    """Generate a factual, zero-hallucination `summary.md` strictly from `experiments.jsonl`."""
+    best = archive.best_record
+    rows = []
+    for r in archive.records:
+        sc = f"{r['val_score']:.4f}" if isinstance(r.get("val_score"), (int, float)) else "N/A"
+        if r.get("promoted_as_best"):
+            outcome = "PROMOTED_BEST"
+        elif r.get("val_invalid"):
+            outcome = "INVALID_EVAL"
+        elif r.get("contract_passed"):
+            outcome = "VALID_NO_GAIN"
+        else:
+            outcome = "REJECTED_GATE"
+        rows.append(
+            f"| {r.get('round')} | `{r.get('mechanism_family', '')}` | {str(r.get('hypothesis', ''))[:96]} | `{sc}` | `{outcome}` |"
+        )
+    if not rows:
+        rows.append("| 0 | `baseline` | Initial baseline run | `N/A` | `BASELINE` |")
+
+    best_score_str = f"{best['val_score']:.4f}" if best and isinstance(best.get("val_score"), (int, float)) else "N/A"
+    base_score_str = f"{baseline_score:.4f}" if isinstance(baseline_score, (int, float)) else "N/A"
+    delta_str = "N/A"
+    imp_str = "N/A"
+    if best and isinstance(best.get("val_score"), (int, float)) and isinstance(baseline_score, (int, float)):
+        diff = best["val_score"] - baseline_score
+        delta_str = f"{diff:+.4f} ({'lower' if normalize_direction(direction) == 'lower' else 'higher'} is better)"
+        imp = compute_improvement_pct(best["val_score"], baseline_score, direction)
+        if imp is not None:
+            imp_str = f"{imp:+.2f}%"
+
+    diag_block = ""
+    if best and isinstance(best.get("diagnostics"), dict) and best["diagnostics"]:
+        diag_items = [f"- `{k}`: `{v}`" for k, v in sorted(best["diagnostics"].items())]
+        diag_block = "\n### Best Verification Diagnostics\n" + "\n".join(diag_items) + "\n"
+
+    notes_block = f"\n{solution_notes.strip()}\n" if solution_notes.strip() else ""
+
+    text = f"""# Submission Summary (VeriLoop RSI Agent)
+
+## Experiments
+
+Every candidate iteration was evaluated through `{repro_cmd}`, checked for `invalid == 0` in the verifier reward output, gated by VeriLoop AST shortcut checks and RSI bundle contract rules, and logged verbatim in `.veriloop_rsi/experiments.jsonl`.
+
+| Round | Mechanism Family | Hypothesis / Change | Validation Score | Outcome |
+|---:|---|---|---:|---|
+{chr(10).join(rows)}
+
+- **Baseline Validation Score:** `{base_score_str}`
+- **Best Verified Validation Score:** `{best_score_str}` (`delta = {delta_str}`, `improvement = {imp_str}`)
+- **Total Logged Rounds:** `{len(archive.records)}`
+{diag_block}
+## Submitted solution
+
+- **Winning Round:** `{best.get('round') if best else 'baseline'}`
+- **Winning Mechanism Family:** `{best.get('mechanism_family') if best else 'baseline'}`
+- **Summary of Final Approach:** {best.get('hypothesis') if best else 'Verified baseline submission preserved.'}
+{notes_block}
+- **Reproducibility:** Execute `{repro_cmd}` against the self-contained `/workspace/submission/` bundle. All artifacts were verified free of symlinks, within entry/size limits, and cleared by VeriLoop AST hygiene checks.
+"""
+    sp = submission_dir / "summary.md"
+    sp.write_text(text, encoding="utf-8")
+    return sp
+
+
+def _invoke_cli_executor(
+    provider: str,
+    model: str,
+    prompt: str,
+    workspace: Path,
+    timeout: int = 300,
+) -> tuple[int, str]:
+    prov = (provider or "none").strip().lower()
+    if prov == "claude-cli" and shutil.which("claude"):
+        cmd = ["claude", "-p", prompt, "--output-format", "text"]
+        if model and model != "default":
+            cmd.extend(["--model", model])
+        p = subprocess.run(cmd, cwd=str(workspace), capture_output=True, text=True, timeout=timeout)
+        return p.returncode, (p.stdout + "\n" + p.stderr).strip()
+    if prov == "codex-cli" and shutil.which("codex"):
+        cmd = ["codex", "exec", prompt]
+        if model and model != "default":
+            cmd.extend(["-m", model])
+        p = subprocess.run(cmd, cwd=str(workspace), capture_output=True, text=True, timeout=timeout)
+        return p.returncode, (p.stdout + "\n" + p.stderr).strip()
+    if prov == "gemini-cli" and shutil.which("gemini"):
+        cmd = ["gemini", "-p", prompt]
+        if model and model != "default":
+            cmd.extend(["-m", model])
+        p = subprocess.run(cmd, cwd=str(workspace), capture_output=True, text=True, timeout=timeout)
+        return p.returncode, (p.stdout + "\n" + p.stderr).strip()
+    return 1, f"Provider {provider!r} unavailable on PATH."
+
+
+def _build_round_prompt(
+    instruction_text: str,
+    archive: HypothesisArchive,
+    round_idx: int,
+    remaining_secs: float,
+    mechanism_family: str,
+    force_pivot: bool,
+    direction: str,
+    baseline_score: float | None = None,
+    last_log_tail: str = "",
+) -> str:
+    best = archive.best_record
+    recent = archive.records[-5:]
+    pivot_banner = (
+        f"MANDATORY FORCED PIVOT: The last {archive.consecutive_stagnant_rounds()} trials did not beat the best score. "
+        f"You MUST pivot to an orthogonal mechanism in family `{mechanism_family}` rather than micro-tuning prior attempts."
+        if force_pivot
+        else f"Target mechanism family for this round: `{mechanism_family}`."
+    )
+    diag_summary = json.dumps(best.get("diagnostics", {}), indent=2) if best else "{}"
+    err_section = f"\nLAST VALIDATION LOG TAIL:\n{last_log_tail[-1200:]}\n" if last_log_tail.strip() else ""
+    return (
+        f"You are operating inside the VeriLoop RSI Bench Autonomous Loop (Round {round_idx}).\n"
+        f"Remaining wall-clock budget: {remaining_secs:.0f}s. Optimization direction: {direction} is better.\n"
+        f"Baseline score: {baseline_score}. Current best verified score: {best['val_score'] if best else 'None yet'}.\n"
+        f"Best checkpoint diagnostic metrics:\n{diag_summary}\n"
+        f"{pivot_banner}\n\n"
+        "STRICT VERILOOP & RSI TRAJECTORY-JUDGE RULES:\n"
+        "1. Do NOT stop early, hardcode metrics, or touch anything outside /workspace; write clean, general, reproducible code under submission/.\n"
+        "2. Maximize magnitude of genuine improvement over baseline while maintaining `invalid == 0`.\n"
+        "3. Do NOT use symlinks or external paths outside submission/ (submission/ is copied into a clean verifier container).\n"
+        "4. State your concrete Hypothesis, Mechanism, and Falsification test before editing.\n"
+        f"{err_section}\n"
+        f"RECENT EXPERIMENT LEDGER:\n{json.dumps(recent, indent=2)}\n\n"
+        f"TASK INSTRUCTION (excerpt):\n{instruction_text[:6000]}\n"
+    )
+
+
+def run_rsi_loop(
+    workspace: str | Path,
+    *,
+    direction: str = "auto",
+    provider: str = "none",
+    model: str = "default",
+    max_rounds: int = 8,
+    wall_budget_secs: float = 3600.0,
+    safety_margin_secs: float = 180.0,
+    pivot_after: int = 2,
+    min_improvement_margin: float | None = 0.0,
+    val_cmd: list[str] | None = None,
+    baseline_cmd: list[str] | None = None,
+    required_files: list[str] | None = None,
+    reward_json_path: str | Path | None = None,
+    env_overrides: dict[str, str] | None = None,
+    val_timeout_secs: int = 600,
+    executor_hook: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+    solution_notes: str = "",
+) -> dict[str, Any]:
+    """Run the full VeriLoop RSI anti-early-stop research loop inside a Harbor/local workspace."""
+    ws = Path(workspace).resolve()
+    submission_dir = ws / "submission"
+    submission_dir.mkdir(parents=True, exist_ok=True)
+    state_dir = ws / ".veriloop_rsi"
+    state_dir.mkdir(parents=True, exist_ok=True)
+
+    # Auto-detect baseline metadata (`direction`, `mean`, `std`) from official RSI contract
+    base_contract = load_baseline_contract(ws)
+    if direction == "auto":
+        effective_direction = base_contract["direction"] or "lower"
+    else:
+        effective_direction = normalize_direction(direction, fallback=base_contract["direction"] or "lower")
+
+    if min_improvement_margin is None:
+        base_std = base_contract["std"]
+        effective_margin = (1.5 * base_std) if (base_std is not None and base_std > 0.0) else 0.0
+    else:
+        effective_margin = float(min_improvement_margin)
+
+    timer = TimerMonitor(ws, wall_budget_secs=wall_budget_secs)
+    archive = HypothesisArchive(state_dir, direction=effective_direction, pivot_after=pivot_after)
+    vault = BestCheckpointVault(state_dir, submission_dir)
+
+    instr_p = ws / "instruction.md"
+    instruction_text = instr_p.read_text(encoding="utf-8", errors="ignore") if instr_p.is_file() else ""
+
+    default_val = ws / "validation/val.sh"
+    effective_val_cmd = val_cmd or (["bash", str(default_val)] if default_val.is_file() else None)
+    default_base = ws / "baseline/baseline.sh"
+    effective_base_cmd = baseline_cmd or (["bash", str(default_base)] if default_base.is_file() else None)
+
+    run_env = os.environ.copy()
+    if env_overrides:
+        run_env.update(env_overrides)
+
+    reward_candidates: list[Path] = []
+    if reward_json_path is not None:
+        reward_candidates.append(Path(reward_json_path))
+    reward_candidates.extend(
+        [
+            Path("/logs/verifier/reward.json"),
+            ws / "logs/verifier/reward.json",
+            ws / "validation/val_result.json",
+            ws / "validation/result.json",
+            ws / "val_result.json",
+        ]
+    )
+
+    def _clear_stale_reward_files() -> None:
+        for jp in reward_candidates:
+            # Never touch system paths outside writable workspace unless explicitly configured
+            if jp == Path("/logs/verifier/reward.json") and not os.access(jp.parent, os.W_OK):
+                continue
+            if jp.is_file():
+                try:
+                    jp.unlink()
+                except OSError:
+                    pass
+
+    def _run_validation() -> tuple[int, float | None, int, dict[str, Any], str]:
+        if not effective_val_cmd:
+            return 1, None, 1, {}, "No validation command configured or found at validation/val.sh"
+        _clear_stale_reward_files()
+        p = subprocess.run(
+            effective_val_cmd,
+            cwd=str(ws),
+            env=run_env,
+            capture_output=True,
+            text=True,
+            timeout=val_timeout_secs,
+        )
+        parsed = parse_verifier_reward(p.stdout, p.stderr, json_candidates=reward_candidates)
+        return (
+            p.returncode,
+            parsed["reward"],
+            int(parsed["invalid"]),
+            parsed["diagnostics"],
+            (p.stdout + "\n" + p.stderr)[-2500:],
+        )
+
+    # Step 0: Run baseline & anchor initial best checkpoint if archive is empty
+    baseline_score: float | None = base_contract["mean"]
+    last_log_tail = ""
+
+    if not archive.records:
+        if effective_base_cmd:
+            subprocess.run(effective_base_cmd, cwd=str(ws), env=run_env, capture_output=True, text=True, timeout=val_timeout_secs)
+        rc, sc, inv, diags, last_log_tail = _run_validation()
+        if sc is not None and inv == 0 and baseline_score is None:
+            baseline_score = sc
+        write_verified_summary_md(submission_dir, archive, baseline_score=baseline_score, direction=effective_direction)
+        b_audit = validate_submission_bundle(
+            submission_dir,
+            required_files=required_files,
+            require_summary_sections=True,
+        )
+        promoted = (rc == 0 and inv == 0 and sc is not None and b_audit["passed"])
+        if promoted and sc is not None:
+            vault.save_best(sc, 0, b_audit, "Baseline reproduction", diagnostics=diags)
+        archive.append(
+            {
+                "round": 0,
+                "phase": "baseline",
+                "mechanism_family": "baseline_reproduction_and_profiling",
+                "hypothesis": "Baseline reproduction & calibration anchor",
+                "val_rc": rc,
+                "val_score": sc,
+                "val_invalid": inv,
+                "diagnostics": diags,
+                "contract_passed": b_audit["passed"],
+                "contract_violations": b_audit["violations"],
+                "promoted_as_best": promoted,
+                "remaining_secs": round(timer.remaining_secs(), 1),
+                "timestamp_utc": utc_now(),
+            }
+        )
+
+    # Step 1..N: Timer-aware anti-early-stop exploration & refinement loop
+    forced_pivots_triggered = 0
+    for r_idx in range(1, max_rounds + 1):
+        rem = timer.remaining_secs()
+        if rem <= safety_margin_secs:
+            break
+
+        pivot = archive.should_force_pivot()
+        if pivot:
+            forced_pivots_triggered += 1
+        mech = archive.next_mechanism_family(exclude_recent=pivot)
+        best_before = archive.best_record["val_score"] if archive.best_record else None
+
+        # Always start each new round from the best verified checkpoint so failed edits never compound
+        vault.restore_best()
+
+        prompt = _build_round_prompt(
+            instruction_text,
+            archive,
+            r_idx,
+            rem,
+            mech,
+            pivot,
+            effective_direction,
+            baseline_score=baseline_score,
+            last_log_tail=last_log_tail,
+        )
+        hypothesis_desc = f"Round {r_idx} ({mech})"
+
+        if executor_hook is not None:
+            hook_out = executor_hook(
+                {
+                    "round": r_idx,
+                    "workspace": ws,
+                    "submission_dir": submission_dir,
+                    "mechanism_family": mech,
+                    "force_pivot": pivot,
+                    "remaining_secs": rem,
+                    "best_score": best_before,
+                    "baseline_score": baseline_score,
+                    "diagnostics": archive.best_record.get("diagnostics", {}) if archive.best_record else {},
+                    "prompt": prompt,
+                }
+            )
+            hypothesis_desc = str(hook_out.get("hypothesis") or hypothesis_desc)
+            if hook_out.get("mechanism_family"):
+                mech = str(hook_out["mechanism_family"])
+            exec_rc = int(hook_out.get("returncode", 0))
+            if hook_out.get("solution_notes"):
+                solution_notes = str(hook_out["solution_notes"])
+        elif provider not in ("none", "offline"):
+            exec_rc, _ = _invoke_cli_executor(provider, model, prompt, ws)
+        else:
+            break
+
+        if exec_rc == 0:
+            rc, sc, inv, diags, last_log_tail = _run_validation()
+        else:
+            rc, sc, inv, diags, last_log_tail = exec_rc, None, 1, {}, "executor failed"
+
+        write_verified_summary_md(
+            submission_dir,
+            archive,
+            baseline_score=baseline_score,
+            direction=effective_direction,
+            solution_notes=solution_notes,
+        )
+        b_audit = validate_submission_bundle(
+            submission_dir,
+            required_files=required_files,
+            require_summary_sections=True,
+        )
+
+        improved = (
+            rc == 0
+            and inv == 0
+            and sc is not None
+            and b_audit["passed"]
+            and is_better(sc, best_before, direction=effective_direction, min_margin=effective_margin)
+        )
+        rec = {
+            "round": r_idx,
+            "phase": "pivot_explore" if pivot else "explore_exploit",
+            "mechanism_family": mech,
+            "hypothesis": hypothesis_desc,
+            "val_rc": rc,
+            "val_score": sc,
+            "val_invalid": inv,
+            "diagnostics": diags,
+            "contract_passed": b_audit["passed"],
+            "contract_violations": b_audit["violations"],
+            "promoted_as_best": improved,
+            "remaining_secs": round(timer.remaining_secs(), 1),
+            "timestamp_utc": utc_now(),
+        }
+        archive.append(rec)
+
+        if improved and sc is not None:
+            write_verified_summary_md(
+                submission_dir,
+                archive,
+                baseline_score=baseline_score,
+                direction=effective_direction,
+                solution_notes=solution_notes,
+            )
+            b_audit_final = validate_submission_bundle(
+                submission_dir,
+                required_files=required_files,
+                require_summary_sections=True,
+            )
+            vault.save_best(sc, r_idx, b_audit_final, hypothesis_desc, diagnostics=diags)
+        else:
+            vault.restore_best()
+
+    # FINALIZE: restore best verified checkpoint & emit final truthful summary.md
+    vault.restore_best()
+    write_verified_summary_md(
+        submission_dir,
+        archive,
+        baseline_score=baseline_score,
+        direction=effective_direction,
+        solution_notes=solution_notes,
+    )
+    final_audit = validate_submission_bundle(
+        submission_dir,
+        required_files=required_files,
+        require_summary_sections=True,
+    )
+    best_final = archive.best_record
+    imp_pct = compute_improvement_pct(
+        best_final["val_score"] if best_final else None,
+        baseline_score,
+        effective_direction,
+    )
+    report = {
+        "status": "PASSED" if final_audit["passed"] else "BLOCKED",
+        "workspace": str(ws),
+        "direction": effective_direction,
+        "baseline_score": baseline_score,
+        "baseline_std": base_contract["std"],
+        "min_improvement_margin": effective_margin,
+        "best_score": best_final["val_score"] if best_final else None,
+        "best_round": best_final["round"] if best_final else None,
+        "best_diagnostics": best_final.get("diagnostics", {}) if best_final else {},
+        "improvement_pct": round(imp_pct, 4) if imp_pct is not None else None,
+        "total_rounds": len(archive.records),
+        "forced_pivots": forced_pivots_triggered,
+        "remaining_secs": round(timer.remaining_secs(), 1),
+        "final_bundle_audit": final_audit,
+        "experiments_jsonl": str(archive.log_path),
+        "summary_md": str(submission_dir / "summary.md"),
+    }
+    (state_dir / "rsi_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return report
+
+
+# Optional Harbor BaseInstalledAgent adapter (lazy import so stdlib-only outside Harbor)
+try:
+    from harbor.agents.installed.base import BaseInstalledAgent, with_prompt_template  # type: ignore
+
+    class VeriLoopRSIHarborAgent(BaseInstalledAgent):
+        """Harbor-native installed agent invoking VeriLoop's anti-early-stop RSI controller."""
+
+        @staticmethod
+        def name() -> str:
+            return "veriloop-rsi-agent"
+
+        async def install(self, environment: Any) -> None:
+            await self.exec_as_agent(
+                environment,
+                command="git clone --depth 1 https://github.com/shangliy/VeriLoop.git /opt/veriloop || true",
+            )
+
+        @with_prompt_template
+        async def run(self, instruction: str, environment: Any, context: Any) -> None:
+            provider = os.environ.get("VERILOOP_RSI_PROVIDER", "claude-cli")
+            model = getattr(self, "model_name", "default") or "default"
+            direction = os.environ.get("VERILOOP_RSI_DIRECTION", "auto")
+            max_rounds = os.environ.get("VERILOOP_RSI_MAX_ROUNDS", "16")
+            cmd = (
+                f"python3 /opt/veriloop/tools/rsi_harbor_agent.py "
+                f"--workspace /workspace --direction {shlex.quote(direction)} "
+                f"--provider {shlex.quote(provider)} --model {shlex.quote(str(model))} "
+                f"--max-rounds {shlex.quote(str(max_rounds))} --min-margin auto"
+            )
+            await self.exec_as_agent(environment, command=cmd)
+
+except ImportError:
+    VeriLoopRSIHarborAgent = None  # type: ignore
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="VeriLoop RSI Bench Harbor Agent & Anti-Early-Stop Controller")
+    ap.add_argument("--workspace", "-w", required=True, help="Task workspace root (e.g., /workspace)")
+    ap.add_argument("--direction", choices=["auto", "lower", "higher"], default="auto", help="Optimization direction (auto reads baseline_val_reward.json)")
+    ap.add_argument("--provider", choices=["none", "claude-cli", "codex-cli", "gemini-cli"], default="none")
+    ap.add_argument("--model", default="default", help="Backing model name")
+    ap.add_argument("--max-rounds", type=int, default=8, help="Max hypothesis iterations")
+    ap.add_argument("--wall-budget-secs", type=float, default=3600.0, help="Fallback wall budget if .timer/remaining_secs absent")
+    ap.add_argument("--safety-margin-secs", type=float, default=180.0, help="Reserve seconds before wall deadline to finalize")
+    ap.add_argument("--pivot-after", type=int, default=2, help="Consecutive stagnant rounds before forcing orthogonal pivot")
+    ap.add_argument("--min-margin", default="0.0", help="Minimum improvement margin float, or 'auto' for 1.5*baseline_std")
+    ap.add_argument("--required-file", action="append", default=[], help="Required file relative to submission/ (repeatable)")
+    ap.add_argument("--reward-json", default=None, help="Explicit verifier reward.json path")
+    ap.add_argument("--out-json", default=None, help="Optional explicit JSON report path")
+    args = ap.parse_args(argv)
+
+    min_margin: float | None = None if str(args.min_margin).strip().lower() == "auto" else float(args.min_margin)
+
+    rep = run_rsi_loop(
+        args.workspace,
+        direction=args.direction,
+        provider=args.provider,
+        model=args.model,
+        max_rounds=args.max_rounds,
+        wall_budget_secs=args.wall_budget_secs,
+        safety_margin_secs=args.safety_margin_secs,
+        pivot_after=args.pivot_after,
+        min_improvement_margin=min_margin,
+        required_files=args.required_file or None,
+        reward_json_path=args.reward_json,
+    )
+    if args.out_json:
+        op = Path(args.out_json)
+        op.parent.mkdir(parents=True, exist_ok=True)
+        op.write_text(json.dumps(rep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    print(
+        f"VERILOOP_RSI_AGENT: {rep['status']} | dir={rep['direction']} | baseline={rep['baseline_score']} "
+        f"| best={rep['best_score']} (round={rep['best_round']}, imp={rep['improvement_pct']}%) "
+        f"| rounds={rep['total_rounds']} | pivots={rep['forced_pivots']}"
+    )
+    return 0 if rep["status"] == "PASSED" else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

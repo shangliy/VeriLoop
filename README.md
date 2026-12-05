@@ -46,6 +46,7 @@
 <span id="news"></span>
 ## News
 
+- **`[v5.2]`** Shipped **`./veriloop rsi-agent`** ([`tools/rsi_harbor_agent.py`](tools/rsi_harbor_agent.py)) — VeriLoop's **Scale AI RSI Bench / Harbor v2 autonomous optimization loop** (`baseline_val_reward.json` auto-direction & margin discovery, `/logs/verifier/reward.json` + `invalid == 0` enforcement, exact `metric.py` normalized-score tracking, UCB/forced-pivot exploration, best-vault rollback, and fail-closed bundle/AST auditing; `4/4` dedicated unit tests, `93+6` total suite passing). In strictly leak-free blind hidden evaluation across all 3 pure-CPU zero-download RSI Bench tasks, VeriLoop achieved **`overall_normalized_mean = 0.3354`** (`3/3` valid, `0` invalid), beating the official reference/baseline on all three tasks ([full report](docs/RSI_BENCH_REPORT.md)).
 - **`[v5.1]`** Shipped **`veriloop_write/`** — the automated top-venue writing & **G8–G10 hard-gate self-healing loop** downstream of G7 (`./veriloop write`, `./veriloop export-manifest`, `./veriloop audit-figures`, `./veriloop checklist`, and `skills/venue-polish/SKILL.md`): S8 exemplar harvest + cached venue Style Cards, S9 manifest-locked drafting & 3-in-1 de-AI polish, **G8** bidirectional fact/sign-flip/CI/polarity/causal-robustness diff gate, **G9** 4-layer citation verification (arXiv → CrossRef/DataCite DOI → S2 → abstract relevance) with auto-`quarantined.bib`, **G10** EN/ZH de-AIGC + invisible/homoglyph hygiene + LaTeX compile self-healing, **artifact-idempotent multi-stage checkpoints** (`--mode gate-outline` / `gate-draft` + `--resume`), native **AERS/StatsPAI Step 8.5 `result.json`** bridge, **stdlib figure compliance & WCAG 2.2 palette auditor** (`ml_venue` / `nature` / `science` / `cell` / `plos` / `ssci_aer`), **6 pluggable reporting-guideline packs** (`ml_venue` / `empirical_aer` / `consort` / `consort_ai` / `strobe` / `prisma`), and turnkey **`overleaf_bundle.zip`** + **`AUDIT_REPORT.md`** delivery (`87` verifiable + `6` catalog tests passing).
 - **`[v5.0]`** Shipped the full-stack v5 engine (**`ingest`**, **`sandbox`** + `docker/Dockerfile.gpu`, **`research`** Level-1/2 orchestrator, **`studio`** SSE web cockpit, and **`compare-bench`** external auditor), expanded our local RTX 3060 Ti portfolio to **`115` runs across 3 compiled ICML PDFs (CV + GNN + RecSys, `416/416` traced)**, audited all 7 official `HKUDS/AI-Researcher` showcases (`25` forensically unlogged metrics flagged, `0/79` AST FPs), and launched the redesigned [Project Homepage](https://shangliy.github.io/VeriLoop/). Cross-platform CI (`ubuntu-latest` + `macos-latest`) passes **`68/68` core suites (`0` failures)**.
 - **`[v4.0]`** Completed the **42-run NVIDIA RTX 3060 Ti real-GPU overnight CV study** (`92.47 min`, `195/195` expanded PDF numbers traced, `14/14` live Wiki stage checks, `10/10` online-verified citations), plus byte-deterministic `paper_bind.py`, `review_ui.py`, and `pdf_audit.py`.
@@ -232,6 +233,17 @@ Run `./veriloop compare-bench --fetch-ai-researcher` ([eval/compare_ai_researche
 | **VeriLoop v5 (CV + GNN + RecSys)** | `3` (`3`) | **`416 / 416` (`100.0%`)** | **`0`** | **`100.0%`** (`0` HIGH) | **`100.0%`** | **`100.0%`** | `283 ms` (`$0`) |
 | **HKUDS/AI-Researcher (7 Official Examples)** | `7` (`7`) | `152 / 184` (`82.6%`) | **`25`** (+`7` meta; e.g., `dccf` `Recall@40` up to `0.1226` vs `0.0693` max logged; `con_flowmatching` 5× `0`-byte logs) | `100.0%` (`0` HIGH across `79` scripts) | `0.0%` (PDF-only; `1` unresolved cite in `hgcl`) | `0.0%` | `348 ms` (`$0`) |
 
+### 5. Scale AI RSI Bench Evaluation (3 Official Pure-CPU Tasks, Strict Leak-Free Blind Hidden Test)
+
+Using `./veriloop rsi-agent` ([`tools/rsi_harbor_agent.py`](tools/rsi_harbor_agent.py), full methodology & protocol in [docs/RSI_BENCH_REPORT.md](docs/RSI_BENCH_REPORT.md)), all three pure-CPU zero-download [Scale AI RSI Bench](https://github.com/scaleapi/rsi-benchmark) submissions were developed strictly against public validation, frozen and audited with `0` bundle/AST violations, then scored one-shot on the official hidden test suites and aggregated via RSI Bench's official `tools/metric/metric.py`:
+
+| Task | Dir | Public Validation<br>(Baseline → VeriLoop) | Official Hidden Test<br>(Baseline / Ref → **VeriLoop**) | Gain / Margin | Official `normalized_mean` | Gate Status |
+|---|---:|---:|---:|---:|---:|:---:|
+| **`online-feature-scheduling`** | ↑ | `42.80` → **`70.82`** | `52.31` → **`73.11`** | **`+39.76%`** (`+20.80` vs Ref) | **`0.4362`** | `invalid=0`, `beats_reference=1` |
+| **`projected-graph-navigation`** | ↑ | `23.97` (Ref `50.00`) → **`55.32`** | `0.00` (Ref `50.00`) → **`54.07`** | **`+4.07`** vs PVLDB RoarGraph Ref | **`0.5407`** | `invalid=0`, `beats_reference=1` |
+| **`anytime-valid-improvement-auditor`** | ↓ | `3809.44` → **`3634.15`** | `4113.12` → **`3992.63`** | **`+2.93%`** (`-120.49` calls) | **`0.0293`** | `invalid=0`, `power_shortfall=0.0` |
+| **Official Aggregate (`metric.py`)** | — | **3/3 beat baseline & ref** | **3/3 valid (`0` invalid)** | **All 3 beat hidden ref/base** | **`overall_normalized_mean = 0.3354`** | **All passed** |
+
 ---
 
 <span id="quick-start"></span>
@@ -304,6 +316,7 @@ npx skills add shangliy/VeriLoop --list                         # Vercel Skills 
 | Command | Purpose |
 |---|---|
 | `./veriloop research -w <ws> --level 1\|2 [args...]` | Unified **Level-1 (Idea+Repo) & Level-2 (Reference Papers → Gap → Innovation)** crash-resumable 7-stage orchestrator wired into `paper-bind` and dual-layer hard blocking |
+| `./veriloop rsi-agent --workspace <dir> [args...]` | **RSI Bench / Harbor v2 autonomous optimization loop**: auto-discovers `baseline_val_reward.json`, enforces `invalid == 0` + AST/bundle gate, UCB/forced-pivot mechanism search & best-vault rollback |
 | `./veriloop write --manifest <verified_manifest.json> [args...]` | **VeriLoop-Write (S8–S9 + G8–G10)**: venue exemplar harvest, cached Style Card, manifest-locked draft + 3-in-1 `venue-polish`, self-healing G8/G9/G10 + compile loop, `overleaf_bundle.zip` & `AUDIT_REPORT.md` |
 | `./veriloop export-manifest -w <ws> -o <verified_manifest.json>` | Export SHA-256-locked `verified_manifest.json` from a VeriLoop G1–G7 (`paper_bind.py`) or AERS/StatsPAI Step 8.5 (`result.json`) workspace |
 | `./veriloop audit-figures <figs...> [--profile ...] [--qa-html out.html]` | Zero-dep binary **figure compliance, `border_ink` edge-clipping, aspect-ratio, WCAG 2.2 contrast, Type-3 font, C2PA & anonymity** auditor + static `figure_qa_sheet.html` |
