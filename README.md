@@ -36,6 +36,12 @@
 ---
 
 <p align="center">
+  <img src="docs/assets/hero_demo.gif" alt="VeriLoop Fail-Closed G1-G10 Verification Loop Demo" width="92%" />
+  <br />
+  <em>End-to-end fail-closed loop: catches fabricated numbers, dropped CIs, hallucinated citations, and embedded prompt injections (<code>exit code 2</code>) → auto-binds logs &amp; monotonically self-heals → delivers verified Overleaf ZIP &amp; Audit UI.</em>
+</p>
+
+<p align="center">
   <img src="docs/assets/veriloop_overview.png" alt="VeriLoop v5 Hand-Drawn Architecture Sheet" width="100%" />
   <br />
   <em>VeriLoop v5 full-stack architecture — Level-1/2 entry, arXiv↔AST ingest, isolated GPU sandbox, byte-stable log binding, dual-layer hard gate with <code>rc=2</code> repair loop, and live Studio / Audit UI release.</em>
@@ -43,8 +49,20 @@
 
 ---
 
+### Honest Scope
+
+| VeriLoop **does** | VeriLoop **does not** |
+|---|---|
+| Enforce deterministic, fail-closed checks (`exit code 2`) across execution (`G1–G7`), writing/citations/layout (`G8–G10`), non-experimental evidence ledgers (`./veriloop evidence`), and indirect prompt injections | Guarantee scientific truth, novel hypotheses, or peer-review acceptance on its own |
+| Keep failed checks, reverted regressions (`refinement_worklog.json`), and `unresolved` claims visibly on the record | Hide negative results or claim unmeasured productivity multipliers |
+| Run its entire verification, binding, literature-search, and evaluation kernel on pure Python 3.10+ stdlib (`0` required pip deps) | Replace independent human or cross-model judgment on subtle semantic/causal flaws |
+
+---
+
 <span id="news"></span>
 ## News
+
+- **`[v5.4]`** Full-lifecycle cross-ecosystem upgrade & companion paper refresh: synced upstream **ARIS** fixes + `mcp-servers/cursor-exec`; shipped **`./veriloop lit-search`** (`locate`, `--blocks`/`--exclude`/`--cutoff`, L0 `baseline-hunt`, `audit-attribution`), **`./veriloop eval-paper`** (`ReferenceF1` + position-debiased blind SxS), **`./veriloop evidence`** (strict `supported`/`contested`/`refuted`/`unresolved` evidence-synthesis ledger + indirect prompt-injection guard), monotonic non-degradation rollback in `veriloop_write`, TeX/PDF float-placement + 2×2 visual grid audits, and PaperBanana-augmented `figure-forge`. Added controlled **`N=100` out-of-sample manuscript fault-injection benchmark (`92.00%` recall, `100.00%` precision, `0.00%` FPR)** and **`N=20` rollback ablation (`40% → 0%` regressions)** into the self-audited 8-page ICML paper ([`paper/main_icml2027.pdf`](paper/main_icml2027.pdf)).
 
 - **`[v5.3]`** Upgraded **`./veriloop rsi-agent`** ([`tools/rsi_harbor_agent.py`](tools/rsi_harbor_agent.py)) to **Harbor v3** — adding an **Evolutionary Top-K Diverse Beam Archive** (`--beam-width`, `beam_archive.json`, rotating secondary parents on forced pivots), **Cross-Round Failure-Root-Cause Memory** (`failure_memory.json` injected as `DO-NOT-REPEAT` lessons), leaderboard `normalized_score` tracking (`--theoretical-best`), and a native/offline-testable Harbor `BaseInstalledAgent` adapter (`VeriLoopHarborAgent`; `5/5` unit tests). In strictly leak-free blind hidden evaluation across all 3 pure-CPU zero-download Scale AI RSI Bench tasks, VeriLoop raised **`overall_normalized_best` to `0.3755`** (2-round `overall_normalized_mean = 0.3731`, single-round peak `0.3748`, up from `0.3354`; `online-feature-scheduling` **`78.13`** `+49.35%` vs Ref, `projected-graph-navigation` **`55.58`** `+5.58` vs PVLDB RoarGraph Ref, `anytime-valid-improvement-auditor` **`3992.63`** `+2.93%`; all evaluated trials valid, `0` invalid — [full report](docs/RSI_BENCH_REPORT.md)).
 - **`[v5.1]`** Shipped **`veriloop_write/`** — the automated top-venue writing & **G8–G10 hard-gate self-healing loop** downstream of G7 (`./veriloop write`, `./veriloop export-manifest`, `./veriloop audit-figures`, `./veriloop checklist`, and `skills/venue-polish/SKILL.md`): S8 exemplar harvest + cached venue Style Cards, S9 manifest-locked drafting & 3-in-1 de-AI polish, **G8** bidirectional fact/sign-flip/CI/polarity/causal-robustness diff gate, **G9** 4-layer citation verification (arXiv → CrossRef/DataCite DOI → S2 → abstract relevance) with auto-`quarantined.bib`, **G10** EN/ZH de-AIGC + invisible/homoglyph hygiene + LaTeX compile self-healing, **artifact-idempotent multi-stage checkpoints** (`--mode gate-outline` / `gate-draft` + `--resume`), native **AERS/StatsPAI Step 8.5 `result.json`** bridge, **stdlib figure compliance & WCAG 2.2 palette auditor** (`ml_venue` / `nature` / `science` / `cell` / `plos` / `ssci_aer`), **6 pluggable reporting-guideline packs** (`ml_venue` / `empirical_aer` / `consort` / `consort_ai` / `strobe` / `prisma`), and turnkey **`overleaf_bundle.zip`** + **`AUDIT_REPORT.md`** delivery (`87` verifiable + `6` catalog tests passing).
@@ -120,6 +138,7 @@ G1–G7 Verified Workspace ──▶ ./veriloop export-manifest ──▶ verifi
 | **[Research, Let's Go! (`research-lets-go`)](https://github.com/Xinhui-Luo/research-lets-go)** | Precision 4-source literature search, L0 baseline de-escalation & attribution discipline | Stdlib `./veriloop lit-search` (`locate` title/acronym lock, `--blocks`/`--exclude`/`--cutoff`, `baseline-hunt` Type-A/B/C L0 specs, `audit-attribution` L1–L3 / Abstract-Only / User-Notes guardrail) |
 | **[Google Research `PaperOrchestra`](https://github.com/google-research/paper-orchestra)** | Multi-agent paper writing, visual formatting refinement, ReferenceF1 & SxS autoraters | Monotonic non-degradation rollback (`refinement_worklog.json`) in `./veriloop write`, TeX/PDF float-placement & 2×2 visual grid pack in `./veriloop audit-pdf`, `./veriloop eval-paper` (`citation-f1` + position-debiased blind `sxs-prepare`/`sxs-unblind`), and PaperBanana intent-retrieval + multi-round SVG visual critic in `./veriloop figure-forge` |
 | **[ARIS (`Auto-claude-code-research-in-sleep`)](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)** | Autonomous overnight research skills & cross-model MCP review bridges | Synced upstream `mcp-servers/cursor-exec`, MCP `notifications/cancelled` queue-race fixes, exact `PID.name` screen isolation, API-key redaction in `openalex_fetch.py`, and read-timeout retries |
+| **[Research Loop Skills (`research-loop-skills`)](https://github.com/wrencanfly/research-loop-skills)** | Lightweight 7-skill evidence-synthesis method, `run.json` claim semantics & indirect prompt-injection discipline | Stdlib `./veriloop evidence` (`init`/`check`/`scan-injection`) enforcing `supported`/`contested`/`refuted`/`unresolved` claim rules, mandatory `limits`, path-escape guards, source-dependence warnings & prompt-injection isolation |
 
 ```bash
 # 1. Export SHA-256-locked manifest from a VeriLoop G7 (or AERS/StatsPAI) workspace
@@ -326,6 +345,7 @@ npx skills add shangliy/VeriLoop --list                         # Vercel Skills 
 | `./veriloop figure-forge --mode <8 modes> --title "..." --out fig1.svg` | PaperBanana-augmented **FigureForge**: intent+domain exemplar retrieval → venue visual Style Card → editable WCAG-checked SVG + multi-round SVG visual critic |
 | `./veriloop lit-search <locate\|search\|baseline-hunt\|audit-attribution>` | Precision 4-source literature locator (`locate`), concept-block + `--exclude` + `--cutoff` anti-leakage search, L0 `Type-A/B/C` baseline hunt & fail-closed attribution / Abstract-Only guardrail |
 | `./veriloop eval-paper <citation-f1\|sxs-prepare\|sxs-unblind>` | PaperOrchestra-inspired automated paper evaluation: canonical `ReferenceF1` citation precision/recall/F1 + position-debiased blind Side-by-Side (SxS) A/B PDF/manuscript judging |
+| `./veriloop evidence <init\|check\|scan-injection>` | Non-experimental evidence-synthesis ledger (`supported`/`contested`/`refuted`/`unresolved`, mandatory `limits`, duplicate-key/NaN/path-escape guards) & indirect prompt-injection scanner |
 | `./veriloop checklist --tex <file> --pack <pack> [--strict]` | Pluggable non-scoring **domain reporting-guideline coverage audit** (`ml_venue`, `empirical_aer`, `consort`, `consort_ai`, `strobe`, `prisma`; optional `--strict` hard block) |
 | `./veriloop find-skill "<EN/ZH query>" [-k 5] [--extra-skills-dir <dir>]` | Tiered bilingual **Skill Router** over `catalog/skills.json` (VeriLoop 90+ skills + optional mounted **AERS / K-Dense** skill trees without context bloat) |
 | `./veriloop ingest -w <ws> [--arxiv ID...] [--repo URL\|DIR]` | Download **arXiv LaTeX sources** & statically index baseline repos via Python AST → `wiki/INGEST_MAP.md` (**Formula ↔ Code `file:line` alignment + unmatched watchlist**) |

@@ -1,0 +1,41 @@
+name: Agent or Gate Failure Report
+description: Report a real research task where an agent fabricated results, slipped past a VeriLoop gate, or triggered a false positive.
+title: "[Failure]: "
+labels: ["failure-report", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The most valuable contribution to VeriLoop is a **real failure**: a case where an autonomous agent slipped past a gate (`FN`) or a clean workspace triggered a false block (`FP`), along with the minimal reproducer.
+  - type: dropdown
+    id: failure_type
+    attributes:
+      label: Failure type
+      options:
+        - False Negative (agent defect slipped past a VeriLoop gate)
+        - False Positive (clean research artifact was wrongly blocked)
+        - Indirect Prompt Injection (untrusted external material altered agent behavior)
+        - Skill / Workflow Failure (a skill instruction led the agent astray)
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Gate, CLI subcommand, or Skill involved
+      placeholder: "e.g. ./veriloop gate (G8), ./veriloop evidence check, ./veriloop lit-search, skills/venue-polish"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproducible snippet or workspace artifact
+      description: Paste the minimal log/TeX/JSON/code snippet (never paste API keys or private credentials).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Observed behavior
+      description: What did VeriLoop output (exit code + violation code), and what should the smallest fix do?
+    validations:
+      required: true

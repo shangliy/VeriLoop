@@ -87,7 +87,29 @@
 
 ---
 
-## 4. X / Twitter 5-Tweet Thread（English）
+## 4. X / Twitter 精简单条爆款短推（280 字符精准卡位）+ 5 条 Thread
+
+> **配图建议**：直接附 [`docs/assets/hero_demo.gif`](assets/hero_demo.gif)（1200×675 动态演示，153 KB）或 [`docs/assets/social_preview.png`](assets/social_preview.png)（1280×640 静态卡片，同时建议上传至 GitHub 仓库 Settings → Social preview）。
+
+### 单条直发版 — English（254 / 280）
+```text
+We built VeriLoop: a zero-dependency fail-closed verification kernel (G1–G10) for AI research agents.
+
+Every number traces to a raw log. Fake citations get quarantined. Regressive edits revert. "Unresolved" is a valid landing.
+
+https://github.com/shangliy/VeriLoop
+```
+
+### 单条直发版 — 中文（208 / 280）
+```text
+开源了 VeriLoop v5.4：零依赖、Fail-Closed 的 AI 科研与论文硬验证内核（G1–G10）。
+
+每个数字直连原始日志，假引用自动隔离，改稿退化自动回滚，「无定论」也是合法结案。10 秒本地试跑：./veriloop demo
+
+https://github.com/shangliy/VeriLoop
+```
+
+### 完整 5-Tweet Thread（English）
 
 **Tweet 1 (Hook)**
 Autonomous AI research agents can now write code, run GPUs, and compile LaTeX PDFs end to end.

@@ -36,10 +36,26 @@
 ---
 
 <p align="center">
+  <img src="docs/assets/hero_demo.gif" alt="VeriLoop G1-G10 硬门禁闭环演示" width="92%" />
+  <br />
+  <em>端到端 Fail-Closed 验证闭环演示：拦截篡改数字、丢失置信区间、虚假引用与外部材料提示注入（<code>exit code 2</code>）→ 自动绑定原始日志与单调防退化自愈 → 交付 Overleaf 工程与查账台。</em>
+</p>
+
+<p align="center">
   <img src="docs/assets/veriloop_overview.png" alt="VeriLoop v5 手绘风格全栈自主科研与确定性验证架构图" width="100%" />
   <br />
   <em>VeriLoop v5 全栈闭环架构 — Level-1/2 双入口、arXiv↔AST 对齐、GPU 隔离沙箱、零手抄日志绑定、双层硬门控与 <code>rc=2</code> 修复回流、Studio / Review UI 交付。</em>
 </p>
+
+---
+
+### 诚实边界（Honest Scope）
+
+| VeriLoop **做什么** | VeriLoop **不做什么** |
+|---|---|
+| 对代码执行（`G1–G7`）、论文写作/引用/排版（`G8–G10`）、非实验证据综合账本（`./veriloop evidence`）与外部提示注入执行确定性硬拦截（`exit code 2`） | 单独代替科学家担保科学真理、创新性或顶会录用 |
+| 将失败检验、单调回滚记录（`refinement_worklog.json`）与 `unresolved`（无定论）诚实留档 | 掩盖负结果，或宣称未经对照测量的“提速倍率” |
+| 全部验证、日志绑定、文献检索与自动评测核心保持纯 Python 3.10+ 标准库零必装依赖 | 替代独立人类审稿或跨模型语义复核 |
 
 ---
 
@@ -110,6 +126,7 @@
 | **[Research, Let's Go! (`research-lets-go`)](https://github.com/Xinhui-Luo/research-lets-go)** | 高精准四源文献检索、L0 基础基线降维与归因审计纪律 | 纯标准库 `./veriloop lit-search`（`locate` 标题/缩写锁、`--blocks`/`--exclude`/`--cutoff`、`baseline-hunt` Type-A/B/C 范式诊断、`audit-attribution` L1–L3 / 仅摘要硬护栏与人工笔记区保护） |
 | **[Google Research `PaperOrchestra`](https://github.com/google-research/paper-orchestra)** | 多智能体端到端写论文、视觉排版精修、ReferenceF1 与 SxS 盲评 | `./veriloop write` 单调不退化回滚（`refinement_worklog.json`）；`./veriloop audit-pdf` LaTeX 浮动体排版与 2×2 视觉网格包；`./veriloop eval-paper`（`citation-f1` + 去位置偏置盲评 SxS）；`figure-forge` PaperBanana 意图检索与多轮视觉 Critic |
 | **[ARIS (`Auto-claude-code-research-in-sleep`)](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)** | 过夜自主科研技能库与跨模型 MCP 审稿桥接 | 同步上游 `mcp-servers/cursor-exec` 桥接、6 个 MCP 服务排队取消竞态修复、精确 `PID.name` screen 防误杀、`openalex_fetch.py` 密钥脱敏与超时重试 |
+| **[Research Loop Skills (`research-loop-skills`)](https://github.com/wrencanfly/research-loop-skills)** | 轻量 7-Skill 证据综合方法论、`run.json` 声明状态机与间接提示注入纪律 | 纯标准库 `./veriloop evidence`（`init`/`check`/`scan-injection`）强制执行 `supported`/`contested`/`refuted`/`unresolved` 规则、非空 `limits`、防路径穿越、同源依赖告警与提示注入隔离 |
 
 ```bash
 # 1. 从 VeriLoop G7（或 AERS/StatsPAI）工作区导出带 SHA-256 的真值清单

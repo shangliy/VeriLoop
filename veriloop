@@ -45,6 +45,8 @@ Subcommands:
                                     Precision literature locator, concept-block + cutoff search, L0 baseline hunt & attribution guardrail
   ./veriloop eval-paper <citation-f1|sxs-prepare|sxs-unblind> [args...]
                                     ReferenceF1 citation recall/precision + position-debiased blind Side-by-Side (SxS) paper evaluation
+  ./veriloop evidence <init|check|scan-injection> [args...]
+                                    Non-experimental evidence-synthesis ledger (contested/unresolved/limits) & indirect prompt-injection guard
   ./veriloop checklist --tex <manuscript.tex> [--pack ml_venue|empirical_aer|consort|strobe|prisma|consort_ai] [--strict]
                                     Pluggable domain reporting-guideline coverage audit (non-scoring / optional strict gate)
   ./veriloop find-skill "<EN/ZH query>" [-k 5] [--extra-skills-dir <AERS|K-Dense path>] [--build-catalog]
@@ -213,6 +215,8 @@ def main():
         passthrough([sys.executable, str(ROOT / "tools/lit_search.py"), *rest])
     elif sub == "eval-paper":
         passthrough([sys.executable, str(ROOT / "tools/eval_paper.py"), *rest])
+    elif sub == "evidence":
+        passthrough([sys.executable, str(ROOT / "tools/evidence_ledger.py"), *rest])
     elif sub == "checklist":
         passthrough([sys.executable, str(ROOT / "veriloop_write/gates/reporting_checklist.py"), *rest])
     elif sub == "find-skill":
