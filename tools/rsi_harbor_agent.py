@@ -1289,30 +1289,24 @@ class VeriLoopRSIHarborAgent(_HarborBaseAgent):
     def build_install_command(self) -> str:
         repo_url = os.environ.get("VERILOOP_REPO_URL", "https://github.com/shangliy/VeriLoop.git")
         provider = self.resolve_provider()
-        parts = [f"test -d /opt/veriloop || git clone --depth 1 {shlex.quote(repo_url)} /opt/veriloop"]
-        nvm_ensure = (
-            '(command -v npm >/dev/null 2>&1 || '
-            '([ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh") || '
-            '(curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash '
-            '&& export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && nvm install 22))'
-        )
-        if provider == "gemini-cli":
+        parts = [f"{{ test -d /opt/veriloop || git clone --depth 1 {shlex.quote(repo_url)} /opt/veriloop; }}"]
+        pkg_map = {
+            "gemini-cli": ("gemini", "@google/gemini-cli@latest"),
+            "claude-cli": ("claude", "@anthropic-ai/claude-code@latest"),
+            "codex-cli": ("codex", "@openai/codex@latest"),
+        }
+        if provider in pkg_map:
+            bin_name, npm_pkg = pkg_map[provider]
             parts.append(
-                f'command -v gemini >/dev/null 2>&1 || '
-                f'({nvm_ensure} && ([ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" || true) '
-                f'&& npm install -g @google/gemini-cli@latest)'
-            )
-        elif provider == "claude-cli":
-            parts.append(
-                f'command -v claude >/dev/null 2>&1 || '
-                f'({nvm_ensure} && ([ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" || true) '
-                f'&& npm install -g @anthropic-ai/claude-code@latest)'
-            )
-        elif provider == "codex-cli":
-            parts.append(
-                f'command -v codex >/dev/null 2>&1 || '
-                f'({nvm_ensure} && ([ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" || true) '
-                f'&& npm install -g @openai/codex@latest)'
+                'export NVM_DIR="$HOME/.nvm"; '
+                'if [ -s "$NVM_DIR/nvm.sh" ]; then . "$NVM_DIR/nvm.sh"; fi; '
+                f'if ! command -v {bin_name} >/dev/null 2>&1; then '
+                'if ! command -v npm >/dev/null 2>&1; then '
+                'curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash && '
+                '. "$NVM_DIR/nvm.sh" && nvm install 22; '
+                'fi && '
+                f'npm install -g {npm_pkg}; '
+                'fi'
             )
         return " && ".join(parts)
 
