@@ -966,7 +966,7 @@ def run_rsi_loop(
     required_files: list[str] | None = None,
     reward_json_path: str | Path | None = None,
     env_overrides: dict[str, str] | None = None,
-    val_timeout_secs: int = 600,
+    val_timeout_secs: int = 1800,
     executor_hook: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     solution_notes: str = "",
 ) -> dict[str, Any]:
@@ -1064,14 +1064,19 @@ def run_rsi_loop(
         if not effective_val_cmd:
             return 1, None, 1, {}, "No validation command configured or found at validation/val.sh"
         _clear_stale_reward_files()
-        p = subprocess.run(
-            effective_val_cmd,
-            cwd=str(ws),
-            env=run_env,
-            capture_output=True,
-            text=True,
-            timeout=val_timeout_secs,
-        )
+        try:
+            p = subprocess.run(
+                effective_val_cmd,
+                cwd=str(ws),
+                env=run_env,
+                capture_output=True,
+                text=True,
+                timeout=val_timeout_secs,
+            )
+        except subprocess.TimeoutExpired as exc:
+            out_s = (exc.stdout or "") if isinstance(exc.stdout, str) else ""
+            err_s = (exc.stderr or "") if isinstance(exc.stderr, str) else ""
+            return 124, None, 1, {}, f"Validation command timed out after {val_timeout_secs}s.\n{(out_s + chr(10) + err_s)[-2000:]}"
         parsed = parse_verifier_reward(p.stdout, p.stderr, json_candidates=reward_candidates)
         return (
             p.returncode,
@@ -1087,7 +1092,17 @@ def run_rsi_loop(
 
     if not archive.records:
         if effective_base_cmd:
-            subprocess.run(effective_base_cmd, cwd=str(ws), env=run_env, capture_output=True, text=True, timeout=val_timeout_secs)
+            try:
+                subprocess.run(
+                    effective_base_cmd,
+                    cwd=str(ws),
+                    env=run_env,
+                    capture_output=True,
+                    text=True,
+                    timeout=val_timeout_secs,
+                )
+            except subprocess.TimeoutExpired:
+                pass
         rc, sc, inv, diags, last_log_tail = _run_validation()
         if sc is not None and inv == 0 and baseline_score is None:
             baseline_score = sc
@@ -1417,7 +1432,15 @@ class VeriLoopRSIHarborAgent(_HarborBaseAgent):
     def build_install_command(self) -> str:
         repo_url = os.environ.get("VERILOOP_REPO_URL", "https://github.com/shangliy/VeriLoop.git")
         provider = self.resolve_provider()
-        parts = [f"{{ test -d /opt/veriloop || git clone --depth 1 {shlex.quote(repo_url)} /opt/veriloop; }}"]
+        parts = [
+            (
+                "if ! command -v curl >/dev/null 2>&1 || ! command -v git >/dev/null 2>&1; then "
+                "DEBIAN_FRONTEND=noninteractive apt-get update && "
+                "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends curl git ca-certificates; "
+                "fi"
+            ),
+            f"{{ test -d /opt/veriloop || git clone --depth 1 {shlex.quote(repo_url)} /opt/veriloop; }}",
+        ]
         pkg_map = {
             "gemini-cli": ("gemini", "@google/gemini-cli@latest"),
             "claude-cli": ("claude", "@anthropic-ai/claude-code@latest"),

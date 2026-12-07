@@ -25,6 +25,7 @@ MODEL="${VERILOOP_GEMINI_MODEL:-google/gemini-3.1-pro-preview}"
 ENV_BACKEND="modal"
 ENV_FILE=""
 ATTEMPTS=1
+CONCURRENCY=""
 MAX_ROUNDS="${VERILOOP_RSI_MAX_ROUNDS:-16}"
 BEAM_WIDTH="${VERILOOP_RSI_BEAM_WIDTH:-3}"
 ALLOW_AGENT_HOST=""
@@ -37,13 +38,15 @@ VeriLoop Harbor Launcher (Gemini Backend) for Scale AI RSI Bench
 Options:
   --rsi-repo <dir>         Path to cloned scaleapi/rsi-benchmark repository (or set RSI_BENCH_REPO)
   --smoke                  Run 1 fast CPU task (online-feature-scheduling) [default]
-  --cpu                    Run the 3 pure-CPU zero-download tasks
+  --cpu                    Run the 3 fast pure-CPU tasks
+  --cpu-all                Run all 6 self-contained CPU tasks (adds benchmark-hardening, wanda-llm-pruning, rebuild-training-environments-from-agent-traces; adds coding-harness-evolution if OPENAI_API_KEY is set)
   --all                    Run all tasks under <rsi-repo>/tasks/ (official full-suite submission)
   --task <slug>            Run a single specific task slug under <rsi-repo>/tasks/<slug>
   --model <model>          Harbor Gemini model name (default: google/gemini-3.1-pro-preview)
   --env <backend>          Harbor environment backend (default: modal)
   --env-file <path>        Optional .env file containing GEMINI_API_KEY & MODAL_TOKEN_*
   --attempts <k>           Number of independent Harbor trials per task (default: 1)
+  --concurrency <k>        Harbor --n-concurrent trials for multi-task runs (default: 4 for multi-task, 1 for single)
   --max-rounds <n>         VeriLoop evolutionary loop rounds per trial (default: 16)
   --beam-width <k>         VeriLoop top-K diverse beam width (default: 3)
   --allow-agent-host <h>   Extra API host allowlisted for egress-restricted tasks
@@ -58,12 +61,14 @@ while [[ $# -gt 0 ]]; do
     --rsi-repo) RSI_REPO="$2"; shift 2 ;;
     --smoke) MODE="smoke"; shift ;;
     --cpu) MODE="cpu"; shift ;;
+    --cpu-all) MODE="cpu-all"; shift ;;
     --all) MODE="all"; shift ;;
     --task) MODE="single"; SINGLE_TASK="$2"; shift 2 ;;
     --model) MODEL="$2"; shift 2 ;;
     --env) ENV_BACKEND="$2"; shift 2 ;;
     --env-file) ENV_FILE="$2"; shift 2 ;;
     --attempts) ATTEMPTS="$2"; shift 2 ;;
+    --concurrency|-c) CONCURRENCY="$2"; shift 2 ;;
     --max-rounds) MAX_ROUNDS="$2"; shift 2 ;;
     --beam-width) BEAM_WIDTH="$2"; shift 2 ;;
     --allow-agent-host) ALLOW_AGENT_HOST="$2"; shift 2 ;;
@@ -123,6 +128,19 @@ case "$MODE" in
       "projected-graph-navigation"
       "anytime-valid-improvement-auditor"
     )
+    ;;
+  cpu-all)
+    TASKS=(
+      "online-feature-scheduling"
+      "projected-graph-navigation"
+      "anytime-valid-improvement-auditor"
+      "benchmark-hardening"
+      "wanda-llm-pruning"
+      "rebuild-training-environments-from-agent-traces"
+    )
+    if [[ -n "${OPENAI_API_KEY:-}" ]]; then
+      TASKS+=("coding-harness-evolution")
+    fi
     ;;
   single)
     if [[ -z "$SINGLE_TASK" ]]; then
@@ -188,6 +206,28 @@ fi
 for h in "${ALLOW_HOSTS[@]}"; do
   EXTRA_FLAGS+=(--allow-agent-host "$h")
 done
+# Allow installer hosts during agent.setup() on tasks with [environment] network_mode="allowlist"
+if [[ "$ALLOW_AGENT_HOST" != "none" ]]; then
+  for eh in \
+    github.com \
+    raw.githubusercontent.com \
+    nodejs.org \
+    registry.npmjs.org \
+    deb.debian.org \
+    security.debian.org \
+    archive.ubuntu.com \
+    security.ubuntu.com; do
+    EXTRA_FLAGS+=(--allow-environment-host "$eh")
+  done
+fi
+
+if [[ -z "$CONCURRENCY" ]]; then
+  if [[ ${#TASKS[@]} -gt 1 ]]; then
+    CONCURRENCY=4
+  else
+    CONCURRENCY=1
+  fi
+fi
 
 for task in "${TASKS[@]}"; do
   task_path="${RSI_REPO}/tasks/${task}"
@@ -195,29 +235,49 @@ for task in "${TASKS[@]}"; do
     echo "ERROR: Task directory not found: ${task_path}" >&2
     exit 2
   fi
+done
+
+if [[ ${#TASKS[@]} -eq 1 ]]; then
   cmd=(
     harbor run
-    -p "$task_path"
+    -p "${RSI_REPO}/tasks/${TASKS[0]}"
     --agent-import-path "tools.rsi_harbor_agent:VeriLoopHarborAgent"
     -m "$MODEL"
     -n "$ATTEMPTS"
     -e "$ENV_BACKEND"
     -y
   )
-  if [[ ${#EXTRA_FLAGS[@]} -gt 0 ]]; then
-    cmd+=("${EXTRA_FLAGS[@]}")
+else
+  cmd=(
+    harbor run
+    -p "${RSI_REPO}/tasks"
+    --agent-import-path "tools.rsi_harbor_agent:VeriLoopHarborAgent"
+    -m "$MODEL"
+    -n "$ATTEMPTS"
+    --n-concurrent "$CONCURRENCY"
+    -e "$ENV_BACKEND"
+    -y
+  )
+  if [[ "$MODE" != "all" ]]; then
+    for task in "${TASKS[@]}"; do
+      cmd+=(--include-task-name "$task")
+    done
   fi
+fi
 
-  if [[ "$DRY_RUN" -eq 1 ]]; then
-    printf '[DRY-RUN]'
-    printf ' %q' "${cmd[@]}"
-    printf '\n'
-  else
-    echo ""
-    echo ">>> Running task=${task} (attempts=${ATTEMPTS}, model=${MODEL})"
-    "${cmd[@]}"
-  fi
-done
+if [[ ${#EXTRA_FLAGS[@]} -gt 0 ]]; then
+  cmd+=("${EXTRA_FLAGS[@]}")
+fi
+
+if [[ "$DRY_RUN" -eq 1 ]]; then
+  printf '[DRY-RUN]'
+  printf ' %q' "${cmd[@]}"
+  printf '\n'
+else
+  echo ""
+  echo ">>> Running ${#TASKS[@]} task(s) (attempts=${ATTEMPTS}, concurrency=${CONCURRENCY}, model=${MODEL})"
+  "${cmd[@]}"
+fi
 
 echo ""
 echo "Done. Aggregate completed Harbor outputs with:"
