@@ -122,6 +122,9 @@ EN_DEFENSIVE_PHRASES = [
     "should be interpreted cautiously",
     "admittedly",
     "merely achieves",
+    "although our method is simple",
+    "falls short of",
+    "we apologize",
 ]
 ZH_DEFENSIVE_PHRASES = [
     "遗憾的是",
@@ -133,6 +136,8 @@ ZH_DEFENSIVE_PHRASES = [
     "必须承认",
     "应谨慎解读",
     "仅仅达到了",
+    "尽管我们的方法较为简单",
+    "诚然存在不足",
 ]
 DEFENSIVE_WRITING_RE = re.compile(
     r"(?:(?<!\w)(?:"
@@ -140,6 +145,19 @@ DEFENSIVE_WRITING_RE = re.compile(
     + r")(?!\w)|(?:"
     + "|".join(re.escape(w) for w in sorted(ZH_DEFENSIVE_PHRASES, key=len, reverse=True))
     + r"))",
+    re.I,
+)
+TRAILING_PARTICIPIAL_RE = re.compile(
+    r",\s+(?:making|enabling|allowing|leading\s+to|resulting\s+in|demonstrating|"
+    r"highlighting|ensuring|facilitating|providing|yielding|achieving|offering|"
+    r"paving\s+the\s+way|bridging|underscoring|showcasing)\b[^.!?]{3,160}[.!?]\s*$",
+    re.I,
+)
+GENERIC_OPENING_RE = re.compile(
+    r"(?:^\s*in recent years\b|\bhas\s+attracted\s+(?:increasing|growing|widespread)\s+attention\b|"
+    r"\bhave\s+achieved\s+(?:remarkable|tremendous|unprecedented)\s+success\b|"
+    r"\bplays?\s+(?:a\s+vital|an\s+important|a\s+crucial|a\s+key)\s+role\s+in\b|"
+    r"^\s*(?:近年来|随着.{0,16}(?:快速发展|迅速发展|广泛应用)))",
     re.I,
 )
 
@@ -245,6 +263,7 @@ def lint_prose(
     forbid_workflow_leaks: bool = True,
     forbid_invisible_or_homoglyphs: bool = True,
     strict_anti_defensive: bool = False,
+    strict_structure: bool = False,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Run quantitative de-AI prose lint and return (violations, metrics)."""
     violations: list[dict[str, Any]] = []
@@ -468,6 +487,42 @@ def lint_prose(
             }
         )
 
+    trailing_participial_hits = (
+        sum(1 for s in all_sentences if TRAILING_PARTICIPIAL_RE.search(s)) if not is_zh else 0
+    )
+    trailing_participial_ratio = trailing_participial_hits / max(1, len(all_sentences))
+    generic_opening_hits = (
+        sum(1 for p in paragraphs[:2] if GENERIC_OPENING_RE.search(p)) if paragraphs else 0
+    )
+    if strict_structure:
+        if generic_opening_hits > 0:
+            violations.append(
+                {
+                    "gate": "G10",
+                    "code": "GENERIC_OPENING_CLICHE",
+                    "severity": "ERROR",
+                    "line": None,
+                    "offending": generic_opening_hits,
+                    "message": f"Detected {generic_opening_hits} generic throat-clearing opening sentence(s) in leading paragraphs.",
+                    "fix_hint": "Delete generic openings ('In recent years...', 'has attracted increasing attention', '近年来') and lead with the concrete problem or contribution.",
+                }
+            )
+        if trailing_participial_hits >= 3 and trailing_participial_ratio > 0.18:
+            violations.append(
+                {
+                    "gate": "G10",
+                    "code": "TRAILING_PARTICIPIAL_EXCESS",
+                    "severity": "ERROR",
+                    "line": None,
+                    "offending": round(trailing_participial_ratio, 3),
+                    "message": (
+                        f"Trailing participial clause ratio {trailing_participial_ratio:.1%} "
+                        f"({trailing_participial_hits}/{len(all_sentences)}) exceeds 18% (award-paper norm ~8%)."
+                    ),
+                    "fix_hint": "Replace trailing ', making/enabling/leading to...' clauses with direct causal or finite clauses.",
+                }
+            )
+
     metrics = {
         "language": "zh" if is_zh else "en",
         "word_count": len(en_words),
@@ -478,6 +533,9 @@ def lint_prose(
         "zh_cliche_hits": len(zh_cliche_hits),
         "defensive_writing_hits": len(defensive_hits),
         "defensive_writing_phrases": sorted(set(h.lower() for h in defensive_hits)),
+        "trailing_participial_hits": trailing_participial_hits,
+        "trailing_participial_ratio": round(trailing_participial_ratio, 4),
+        "generic_opening_hits": generic_opening_hits,
         "em_dash_count": em_dash_count,
         "mechanical_opener_ratio": round(opener_ratio, 3),
         "max_consecutive_openers": max_consec_openers,

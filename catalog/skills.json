@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 92,
+  "count": 93,
   "skills": [
     {
       "name": "ablation-planner",
@@ -323,7 +323,7 @@
       "group": "lit-search",
       "description": "Search research papers via Gemini for broad literature discovery. Use when user says \"gemini search\", \"gemini papers\", \"search with gemini\", or wants AI-powered literature discovery beyond arXiv/Semantic Scholar indexes.",
       "short_zh": "Gemini 驱动的文献发现",
-      "line_count": 231,
+      "line_count": 29,
       "path": "skills/gemini-search/SKILL.md"
     },
     {
@@ -699,6 +699,18 @@
       "path": "skills/paper-writing/SKILL.md"
     },
     {
+      "name": "paper-writing-fusion",
+      "dir_name": "paper-writing-fusion",
+      "qualified_name": "veriloop::paper-writing-fusion",
+      "source": "veriloop",
+      "tier": "lifecycle",
+      "group": "paper-core",
+      "description": "Unified academic paper writing router fusing VeriLoop's existing writing skills (/paper-writing, /bestpaper-writing, /venue-polish, /paper-claim-audit, /rebuttal) with distilled top-ecosystem patterns (Peng Sida Reverse Outlining, PaperSpine Rationale Matrix, Nature precision prose, Personal Voice Calibration, Evidence-Locked separation, and Anti-Defensive framing) under deterministic hard gates. Use when user asks to write, restructure, reverse-outline, calibrate voice, de-AI-ify, or polish an academic manuscript (ML/CV/NLP/Systems/Nature/SSCI, EN & ZH).",
+      "short_zh": "融合本地+全网顶级写作技能(彭思达逆向大纲/PaperSpine/Nature润色/个人文风校准/反防御写作+G8-G10硬门禁)",
+      "line_count": 73,
+      "path": "skills/paper-writing-fusion/SKILL.md"
+    },
+    {
       "name": "patent-novelty-check",
       "dir_name": "patent-novelty-check",
       "qualified_name": "veriloop::patent-novelty-check",
@@ -851,7 +863,7 @@
       "group": "lit-search",
       "description": "Search and analyze research papers, find related work, summarize key ideas. Use when user says \"find papers\", \"related work\", \"literature review\", \"what does this paper say\", or needs to understand academic papers.",
       "short_zh": "文献综述与相关工作分析",
-      "line_count": 784,
+      "line_count": 751,
       "path": "skills/research-lit/SKILL.md"
     },
     {
@@ -1055,7 +1067,7 @@
       "group": "paper-core",
       "description": "Two-stage top-venue academic writing & locked-facts polishing (Style Card extraction + 3-in-1 de-AI polish under VeriLoop G8-G10 gates).",
       "short_zh": "两阶段顶刊风格卡蒸馏与锁事实三合一去AI腔润色(G8-G10硬门禁闭环)",
-      "line_count": 63,
+      "line_count": 64,
       "path": "skills/venue-polish/SKILL.md"
     },
     {

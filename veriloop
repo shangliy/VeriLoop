@@ -12,6 +12,8 @@ Subcommands:
   ./veriloop lint-paper [args...]   Run Best-Paper-Writing-Skill prose & figure checks
                                     (supports --draft <files...>, --tex <main.tex>,
                                      --layout one|two, --metrics <files...>, --exemplars [args...])
+  ./veriloop reverse-outline <files...> [--calibrate-voice <prior...>] [--out-md <md>] [--strict]
+                                    Reverse Outline, PaperSpine Rationale Matrix, structural lint & voice calibration
   ./veriloop audit-paper [--no-lint]
                                     4-in-1 self-audit of paper/ (trace_numbers + citation_audit
                                     + bestpaper check_draft + check_figures)
@@ -183,6 +185,8 @@ def main():
         sys.exit(0 if (r1.returncode == 0 and r2.returncode == 0) else 1)
     elif sub == "lint-paper":
         sys.exit(run_lint_paper(rest))
+    elif sub == "reverse-outline":
+        passthrough([sys.executable, str(ROOT / "tools/reverse_outline.py"), *rest])
     elif sub == "milestone-audit":
         passthrough([sys.executable, str(MDA_SCRIPT), *rest])
     elif sub == "verify-cites":
