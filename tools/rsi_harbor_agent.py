@@ -1090,6 +1090,23 @@ def run_rsi_loop(
     baseline_score: float | None = base_contract["mean"]
     last_log_tail = ""
 
+    def _baseline_bundle_limits(sub_dir: Path) -> tuple[int, int]:
+        """Auto-calibrate bundle entry/byte limits from baseline submission so large tasks are not falsely rejected."""
+        entries = 0
+        total_b = 0
+        if sub_dir.is_dir():
+            for p in sub_dir.rglob("*"):
+                if p.is_file() and not p.is_symlink():
+                    entries += 1
+                    try:
+                        total_b += p.stat().st_size
+                    except OSError:
+                        pass
+        return max(128, entries * 2 + 32), max(16 * 1024 * 1024, total_b * 2 + 4 * 1024 * 1024)
+
+    bundle_max_entries = 128
+    bundle_max_bytes = 16 * 1024 * 1024
+
     if not archive.records:
         if effective_base_cmd:
             try:
@@ -1103,6 +1120,7 @@ def run_rsi_loop(
                 )
             except subprocess.TimeoutExpired:
                 pass
+        bundle_max_entries, bundle_max_bytes = _baseline_bundle_limits(submission_dir)
         rc, sc, inv, diags, last_log_tail = _run_validation()
         if sc is not None and inv == 0 and baseline_score is None:
             baseline_score = sc
@@ -1110,6 +1128,8 @@ def run_rsi_loop(
         b_audit = validate_submission_bundle(
             submission_dir,
             required_files=required_files,
+            max_entries=bundle_max_entries,
+            max_bytes=bundle_max_bytes,
             require_summary_sections=True,
         )
         promoted = (rc == 0 and inv == 0 and sc is not None and b_audit["passed"])
@@ -1207,6 +1227,20 @@ def run_rsi_loop(
         elif provider not in ("none", "offline"):
             round_timeout = max(60, min(900, int(rem - safety_margin_secs)))
             exec_rc, exec_output = _invoke_cli_executor(provider, model, prompt, ws, timeout=round_timeout)
+            # Handle per-minute (RPM) 429 backoff gracefully; break early on exhausted daily quota
+            if exec_rc != 0 and ("429" in exec_output or "Quota exceeded" in exec_output):
+                if "per_day" in exec_output or "daily quota" in exec_output.lower():
+                    try:
+                        (state_dir / f"round_{r_idx}_exec.log").write_text(exec_output + "\n", encoding="utf-8")
+                    except OSError:
+                        pass
+                    break
+                retry_m = re.search(r"retry in\s+(\d+(?:\.\d+)?)s", exec_output, re.I)
+                wait_s = min(90.0, max(15.0, float(retry_m.group(1)) + 5.0)) if retry_m else 45.0
+                if timer.remaining_secs() - wait_s > safety_margin_secs:
+                    time.sleep(wait_s)
+                    round_timeout = max(60, min(900, int(timer.remaining_secs() - safety_margin_secs)))
+                    exec_rc, exec_output = _invoke_cli_executor(provider, model, prompt, ws, timeout=round_timeout)
             try:
                 (state_dir / f"round_{r_idx}_exec.log").write_text(exec_output + "\n", encoding="utf-8")
             except OSError:
@@ -1230,6 +1264,8 @@ def run_rsi_loop(
         b_audit = validate_submission_bundle(
             submission_dir,
             required_files=required_files,
+            max_entries=bundle_max_entries,
+            max_bytes=bundle_max_bytes,
             require_summary_sections=True,
         )
 
@@ -1266,6 +1302,8 @@ def run_rsi_loop(
             b_audit_final = validate_submission_bundle(
                 submission_dir,
                 required_files=required_files,
+                max_entries=bundle_max_entries,
+                max_bytes=bundle_max_bytes,
                 require_summary_sections=True,
             )
             vault.save_best(
@@ -1296,6 +1334,8 @@ def run_rsi_loop(
     final_audit = validate_submission_bundle(
         submission_dir,
         required_files=required_files,
+        max_entries=bundle_max_entries,
+        max_bytes=bundle_max_bytes,
         require_summary_sections=True,
     )
     best_final = archive.best_record
@@ -1434,7 +1474,8 @@ class VeriLoopRSIHarborAgent(_HarborBaseAgent):
         provider = self.resolve_provider()
         parts = [
             (
-                "if ! command -v curl >/dev/null 2>&1 || ! command -v git >/dev/null 2>&1; then "
+                "if ! command -v curl >/dev/null 2>&1 || ! command -v git >/dev/null 2>&1 "
+                "|| [ ! -s /etc/ssl/certs/ca-certificates.crt ]; then "
                 "DEBIAN_FRONTEND=noninteractive apt-get update && "
                 "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends curl git ca-certificates; "
                 "fi"
