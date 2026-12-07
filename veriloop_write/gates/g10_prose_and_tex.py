@@ -110,6 +110,39 @@ ZH_OPENER_RE = re.compile(
     r"^\s*(" + "|".join(re.escape(w) for w in sorted(ZH_MECHANICAL_OPENERS, key=len, reverse=True)) + r")[\s，,、:：]?"
 )
 
+# Anti-defensive writing patterns (inspired by anti-defensive-writing-Skill:
+# flag self-undermining phrasing while preserving honest, neutral scope statements)
+EN_DEFENSIVE_PHRASES = [
+    "unfortunately",
+    "still lags behind",
+    "only achieves",
+    "limited improvement",
+    "modest improvement",
+    "we must acknowledge that",
+    "should be interpreted cautiously",
+    "admittedly",
+    "merely achieves",
+]
+ZH_DEFENSIVE_PHRASES = [
+    "遗憾的是",
+    "不幸的是",
+    "仍然落后于",
+    "仍落后于",
+    "提升非常有限",
+    "改进十分有限",
+    "必须承认",
+    "应谨慎解读",
+    "仅仅达到了",
+]
+DEFENSIVE_WRITING_RE = re.compile(
+    r"(?:(?<!\w)(?:"
+    + "|".join(re.escape(w) for w in sorted(EN_DEFENSIVE_PHRASES, key=len, reverse=True))
+    + r")(?!\w)|(?:"
+    + "|".join(re.escape(w) for w in sorted(ZH_DEFENSIVE_PHRASES, key=len, reverse=True))
+    + r"))",
+    re.I,
+)
+
 OVERFULL_HBOX_RE = re.compile(r"Overfull \\hbox \((\d+(?:\.\d+)?)pt too wide\)")
 UNDEF_REF_RE = re.compile(
     r"(?:LaTeX Warning: Reference [`'][^'`]+['`] on page \d+ undefined|"
@@ -211,6 +244,7 @@ def lint_prose(
     forbid_prose_bullets: bool = True,
     forbid_workflow_leaks: bool = True,
     forbid_invisible_or_homoglyphs: bool = True,
+    strict_anti_defensive: bool = False,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Run quantitative de-AI prose lint and return (violations, metrics)."""
     violations: list[dict[str, Any]] = []
@@ -417,6 +451,23 @@ def lint_prose(
             }
         )
 
+    defensive_hits = [m.group(0) for m in DEFENSIVE_WRITING_RE.finditer(prose)]
+    if strict_anti_defensive and defensive_hits:
+        violations.append(
+            {
+                "gate": "G10",
+                "code": "DEFENSIVE_SELF_UNDERMINING",
+                "severity": "ERROR",
+                "line": None,
+                "offending": sorted(set(h.lower() for h in defensive_hits)),
+                "message": (
+                    f"Detected {len(defensive_hits)} defensive/self-undermining academic phrase(s): "
+                    f"{sorted(set(h.lower() for h in defensive_hits))}."
+                ),
+                "fix_hint": "State scope boundaries neutrally and factually without self-undermining qualifiers ('unfortunately', 'still lags behind', '遗憾的是').",
+            }
+        )
+
     metrics = {
         "language": "zh" if is_zh else "en",
         "word_count": len(en_words),
@@ -425,6 +476,8 @@ def lint_prose(
         "en_cliche_hits": len(en_cliche_hits),
         "en_cliche_per_100w": round(en_cliche_per_100w, 3),
         "zh_cliche_hits": len(zh_cliche_hits),
+        "defensive_writing_hits": len(defensive_hits),
+        "defensive_writing_phrases": sorted(set(h.lower() for h in defensive_hits)),
         "em_dash_count": em_dash_count,
         "mechanical_opener_ratio": round(opener_ratio, 3),
         "max_consecutive_openers": max_consec_openers,
@@ -629,6 +682,7 @@ def run_g10_prose_and_tex(
         forbid_prose_bullets=bool(cfg.get("forbid_prose_bullets", True)),
         forbid_workflow_leaks=bool(cfg.get("forbid_workflow_leaks", True)),
         forbid_invisible_or_homoglyphs=bool(cfg.get("forbid_invisible_or_homoglyphs", True)),
+        strict_anti_defensive=bool(cfg.get("strict_anti_defensive", False)),
     )
     violations = list(prose_violations)
     compile_info: dict[str, Any] | None = None

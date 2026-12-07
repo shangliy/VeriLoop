@@ -24,7 +24,23 @@
 
 <br />
 
-**VeriLoop** 是一套面向实战的、零外部依赖的**全栈自主科研基础设施**——既能端到端跑通论文解析、GPU 沙箱训练与顶会稿件生成，又能把论文中的每一组数字、代码路径与引用文献精确校验到磁盘字节。核心引擎 100% 基于 Python 3.10+ 标准库（`0` 第三方依赖冲突，Ubuntu + macOS `68/68` CI 绿灯），原生兼容 **Claude Code / Codex CLI / Gemini CLI / OpenCode 与任意 LLM 后端**：
+> **30 秒极速安装**（核心零 `pip install` — 原生支持 Claude Code / Codex / Antigravity / Cursor / Gemini CLI / Vercel Skills）：
+> ```bash
+> # Claude Code:  /plugin marketplace add shangliy/VeriLoop  &&  /plugin install veriloop@veriloop
+> # Codex CLI:    codex plugin marketplace add shangliy/VeriLoop  &&  codex plugin add veriloop@veriloop
+> # Antigravity:  agy plugin install https://github.com/shangliy/VeriLoop
+> # 任意 Agent:   npx skills add shangliy/VeriLoop --list
+> # 或 10 秒零 API 体验闭环：git clone https://github.com/shangliy/VeriLoop && cd VeriLoop && ./veriloop demo
+> ```
+
+**VeriLoop** 是一套面向实战的、零外部依赖的**全栈自主科研平台与 Fail-Closed 硬验证内核（`G1–G10`）**——既能端到端跑通论文解析、GPU 沙箱训练与顶会稿件生成，又能把论文中的每一组数字、代码路径与引用文献精确校验到磁盘字节。核心引擎 100% 基于 Python 3.10+ 标准库（`0` 第三方必装依赖，`111+6` 项测试全绿），原生兼容 **Claude Code / Codex CLI / Gemini CLI / Cursor / Antigravity 与任意 LLM 后端**：
+
+| 没有 VeriLoop 时的常见翻车 | VeriLoop 硬验证拦截（漂移即退出码 `2`） |
+|---|---|
+| 润色时把 `82.66%` 偷偷改成 `88.42%`、删掉 95% CI 或把 `-1.25%` 翻成 `+1.25%` | **G8 双向真值锁**对照 SHA-256 `verified_manifest.json` 当场拦截数字篡改、CI 丢失与符号翻转 |
+| LLM 凭空编造看似逼真的 BibTeX 引用或牛头不对马嘴的文献 | **G9 4 层引用门禁**联网核验 arXiv → CrossRef/DataCite DOI → S2 → 摘要相关性，假引用自动隔离至 `quarantined.bib` |
+| 多轮改稿越改越差，或满篇 AI 套话 / 防御性自贬腔（替审稿人写拒稿理由） | **G10 + 单调防退化回滚**遇退化自动回滚最佳快照（退化率 `40% → 0%`），同时诊断 AI 套话与防御性自贬表达 |
+| Agent 试图直接改写冻结的 `out/*.log`，或被外部文献里的提示注入劫持 | **运行时 `PreToolUse` 防篡改钩子** + **`./veriloop evidence scan-injection`** 保护锁定证据并隔离外部恶意指令 |
 
 - **全栈自主科研 OS（`ingest` → `sandbox` → `research` → `bind` → `gate` → `studio`）：** 统一支持 **Level 1（Idea + 基线仓库）** 与 **Level 2（arXiv 论文 → 公式↔AST 静态对齐 → Gap → 创新）** 双入口，内置 `90+` 模块化科研生命周期技能与 `state.json` 断点续跑调度。
 - **单卡消费级 GPU 三领域实跑验证（`115` 次 RTX 3060 Ti 闭环）：** 完整跑通并编译独立 ICML PDF 涵盖 **CV（42 次）**、**GNN（60 次，自动诊断并修复 8 层 GCNII 塌缩 `+54 pp`）** 与 **RecSys（13 次，自动诊断并修复 SimGCL 过正则塌缩超越全部基线）**，全部 **`416/416（100.0%）`** PDF 展开数值精确溯源。

@@ -24,7 +24,23 @@
 
 <br />
 
-**VeriLoop** is an end-to-end, zero-dependency **autonomous scientific research platform** engineered to run real experiments at scale AND verify every number, script, figure, and citation down to the byte before release. Built on pure Python 3.10+ stdlib (`0` external runtime dependencies, `68/68` Linux+macOS CI), it integrates seamlessly with **Claude Code, Codex CLI, Gemini CLI, OpenCode, or any LLM backend**:
+> **30-Second Install** (zero `pip install` for core — works across Claude Code, Codex, Antigravity, Cursor, Gemini CLI & Vercel Skills):
+> ```bash
+> # Claude Code:  /plugin marketplace add shangliy/VeriLoop  &&  /plugin install veriloop@veriloop
+> # Codex CLI:    codex plugin marketplace add shangliy/VeriLoop  &&  codex plugin add veriloop@veriloop
+> # Antigravity:  agy plugin install https://github.com/shangliy/VeriLoop
+> # Any Agent:    npx skills add shangliy/VeriLoop --list
+> # Or 10s local demo ($0 API):  git clone https://github.com/shangliy/VeriLoop && cd VeriLoop && ./veriloop demo
+> ```
+
+**VeriLoop** is an end-to-end, zero-dependency **autonomous scientific research platform & fail-closed verification kernel (`G1–G10`)** engineered to run real experiments AND verify every number, script, figure, citation, and claim down to the byte before release. Built on pure Python 3.10+ stdlib (`0` external runtime dependencies, `111+6` CI tests passing), it protects any LLM backend (**Claude Code, Codex CLI, Gemini CLI, Cursor, Antigravity, OpenCode**):
+
+| What goes wrong without VeriLoop | What VeriLoop enforces (`exit code 2` on drift) |
+|---|---|
+| Agent polishes draft → rounds `82.66%` to `88.42%`, drops 95% CI, or flips `-1.25%` to `+1.25%` | **G8 Manifest Lock** blocks any altered decimal, dropped CI, or sign/polarity flip against SHA-256 `verified_manifest.json` |
+| LLM inserts plausible-looking fake BibTeX keys or off-topic citations | **G9 4-Layer Citation Gate** checks arXiv → CrossRef/DataCite DOI → S2 → abstract relevance & auto-quarantines bad entries to `quarantined.bib` |
+| Multi-round LLM polish degrades quality or injects defensive self-undermining / AI clichés | **G10 + Monotonic Rollback** reverts any regressive pass (`40% → 0%` regression) and flags AI clichés & defensive self-undermining prose |
+| Agent silently edits frozen `out/*.log` or obeys prompt injections inside scraped papers | **Runtime `PreToolUse` Anti-Tamper Hook** + **`./veriloop evidence scan-injection`** protect locked evidence & isolate untrusted data |
 
 - **Full-Stack Autonomous Research OS (`ingest` → `sandbox` → `research` → `bind` → `gate` → `studio`):** Launch from an idea + baseline repo (**Level 1**) or directly from arXiv reference papers via static LaTeX↔AST alignment (**Level 2**), backed by `90+` composable research lifecycle skills and crash-resumable `state.json` orchestration.
 - **Proven Across 3 Domains on Local Hardware (`115` RTX 3060 Ti Runs):** Real end-to-end studies compiled into standalone ICML PDFs across **CV (42 runs)**, **GNN (60 runs, diagnosing & fixing 8-layer GCNII collapse `+54 pp`)**, and **RecSys (13 runs, diagnosing & fixing SimGCL collapse)** — all **`416/416 (100.0%)`** expanded PDF decimals traced.
