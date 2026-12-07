@@ -51,6 +51,20 @@ This report documents the **VeriLoop RSI Bench / Harbor v3 Agent Runner** (`tool
 | **`anytime-valid-improvement-auditor`** | ↓ | `3809.44` → **`3634.15`** *(v4)* | `4113.12` → **`3992.63`** *(v4)* | **`+2.93%`** (`-120.49` calls) | **`0.0293`** | `invalid=0`, `power_shortfall=0.0` |
 | **Aggregate (`tools/metric/metric.py`)** | — | **3/3 beat baseline & ref** | **All evaluated trials valid (`0` invalid, `0` infra)** | **All 3 beat hidden baseline/ref** | **`best = 0.3755`** *(2-round mean `0.3731`)* | **All gates passed** |
 
+### 3.2 Live Autonomous Modal + Harbor + Gemini Runs (Standard Modal gVisor Runtime)
+
+In addition to the local subset evaluation above, we ran **`VeriLoopHarborAgent`** (`tools/rsi_harbor_agent.py` via `tools/run_rsi_harbor_gemini.sh`) fully autonomously inside isolated **Modal** sandboxes driven by **Harbor** and **Gemini CLI** across all three standard-Modal-compatible CPU tasks (zero manual edits, zero overrides, official hidden Harbor verifier):
+
+| Task | Model (Rounds) | Public Validation<br>(Baseline → Best) | Official Hidden Test<br>(Baseline → **VeriLoop**) | Hidden Gain / Margin | Official `normalized_score` | Valid / Gate Status |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`online-feature-scheduling`** | `google/gemini-3.1-pro-preview` (3) | `42.80` → **`64.46`** (`+50.60%`) | `52.31` → **`58.22`** | **`+5.91`** (`+11.30%`) | **`+0.1239`** | `invalid=0`, `beats_reference=1`, `0` AST |
+| **`projected-graph-navigation`** | `google/gemini-3.8-flash` (6, 1 pivot) | `23.97` → **`51.68`** (`+115.64%`) | `0.00` → **`50.49`** | **`+50.49`** (`R@10=0.9741`) | **`+0.5049`** | `invalid=0`, `beats_reference=1`, `0` AST |
+| **`wanda-llm-pruning`** | `google/gemini-3.8-flash` (6) | `8.32` → `8.30` *(vault preserved R0)* | `43.74` → **`43.74`** | `0.00` *(zero regression)* | **`0.0000`** | `invalid=0`, `valid_workloads=3`, `0` AST |
+| **3-Task Modal Aggregate** | Gemini 3.x + Harbor v3.1 | **2/3 large val breakthroughs** | **2/3 beat hidden ref; 3/3 valid** | **0/3 regressions** | **`+0.2096`** (`20.96%`) | **`0/3` invalid, `0/3` exceptions** |
+
+- **Key mechanism proof on live Modal:** On `projected-graph-navigation`, Rounds 1–2 failed validation, triggering VeriLoop's **forced orthogonal pivot** (`forced_pivots=1`), which lifted validation from `23.97 → 50.22 → 51.68` and hidden test from `0.00 → 50.49` while rolling back invalid Rounds 4 & 6 cleanly. On `wanda-llm-pruning`, `BestCheckpointVault` prevented invalid rounds from degrading the submission, preserving `43.74` (`invalid=0`, `valid_workloads=3`).
+- **Infrastructure scope note for remaining 4 CPU tasks:** Three tasks (`anytime-valid-improvement-auditor`, `benchmark-hardening`, `rebuild-training-environments-from-agent-traces`) require Modal's private VM runtime (`modal_vm_runtime=true` for mount namespaces / `bubblewrap` / Docker-in-VM; standard Modal `4.19.0-gvisor` rejects even unmodified baselines), and `coding-harness-evolution` requires Scale's internal `litellm-proxy.ml.scale.com` `OPENAI_API_KEY`. The remaining 40 tasks require 1× or 2× H100 GPUs.
+
 ---
 
 ## 4. Algorithmic Summary per Task
@@ -86,10 +100,10 @@ pip install -e ".[harbor]"
 modal setup
 export GEMINI_API_KEY=...
 
-# 2. Preview exact commands with $0 dry-run, then run smoke / full 45-task suite
+# 2. Preview exact commands with $0 dry-run, then run smoke / CPU-all / full suite
 bash tools/run_rsi_harbor_gemini.sh --rsi-repo /path/to/rsi-benchmark --smoke --dry-run
-bash tools/run_rsi_harbor_gemini.sh --rsi-repo /path/to/rsi-benchmark --smoke
-bash tools/run_rsi_harbor_gemini.sh --rsi-repo /path/to/rsi-benchmark --all --model google/gemini-2.5-pro --attempts 3
+bash tools/run_rsi_harbor_gemini.sh --rsi-repo /path/to/rsi-benchmark --cpu-all --concurrency 4 --max-rounds 6
+bash tools/run_rsi_harbor_gemini.sh --rsi-repo /path/to/rsi-benchmark --all --model google/gemini-3.1-pro-preview --attempts 3
 ```
 
 3. Use the ready-to-send submission checklist and email template in [`docs/RSI_SUBMISSION_EMAIL_TEMPLATE.md`](RSI_SUBMISSION_EMAIL_TEMPLATE.md) to submit your reproducible Harbor agent details and `rewards.jsonl` / `trials.jsonl` / `aggregate_metric.json` to **`rsi-bench@scale.com`**.
