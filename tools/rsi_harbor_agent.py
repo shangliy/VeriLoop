@@ -1276,7 +1276,9 @@ class VeriLoopRSIHarborAgent(_HarborBaseAgent):
         direction = os.environ.get("VERILOOP_RSI_DIRECTION", "auto")
         max_rounds = os.environ.get("VERILOOP_RSI_MAX_ROUNDS", "16")
         beam_width = os.environ.get("VERILOOP_RSI_BEAM_WIDTH", "3")
+        nvm_prefix = 'if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; '
         return (
+            f"{nvm_prefix}"
             f"python3 /opt/veriloop/tools/rsi_harbor_agent.py "
             f"--workspace /workspace --direction {shlex.quote(direction)} "
             f"--provider {shlex.quote(provider)} --model {shlex.quote(model)} "
@@ -1288,20 +1290,29 @@ class VeriLoopRSIHarborAgent(_HarborBaseAgent):
         repo_url = os.environ.get("VERILOOP_REPO_URL", "https://github.com/shangliy/VeriLoop.git")
         provider = self.resolve_provider()
         parts = [f"test -d /opt/veriloop || git clone --depth 1 {shlex.quote(repo_url)} /opt/veriloop"]
+        nvm_ensure = (
+            '(command -v npm >/dev/null 2>&1 || '
+            '([ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh") || '
+            '(curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash '
+            '&& export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && nvm install 22))'
+        )
         if provider == "gemini-cli":
             parts.append(
-                "command -v gemini >/dev/null 2>&1 || "
-                "(command -v npm >/dev/null 2>&1 && npm install -g @google/gemini-cli)"
+                f'command -v gemini >/dev/null 2>&1 || '
+                f'({nvm_ensure} && ([ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" || true) '
+                f'&& npm install -g @google/gemini-cli@latest)'
             )
         elif provider == "claude-cli":
             parts.append(
-                "command -v claude >/dev/null 2>&1 || "
-                "(command -v npm >/dev/null 2>&1 && npm install -g @anthropic-ai/claude-code)"
+                f'command -v claude >/dev/null 2>&1 || '
+                f'({nvm_ensure} && ([ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" || true) '
+                f'&& npm install -g @anthropic-ai/claude-code@latest)'
             )
         elif provider == "codex-cli":
             parts.append(
-                "command -v codex >/dev/null 2>&1 || "
-                "(command -v npm >/dev/null 2>&1 && npm install -g @openai/codex)"
+                f'command -v codex >/dev/null 2>&1 || '
+                f'({nvm_ensure} && ([ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" || true) '
+                f'&& npm install -g @openai/codex@latest)'
             )
         return " && ".join(parts)
 

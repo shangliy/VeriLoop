@@ -21,7 +21,7 @@ VERILOOP_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 RSI_REPO="${RSI_BENCH_REPO:-}"
 MODE="smoke"
 SINGLE_TASK=""
-MODEL="${VERILOOP_GEMINI_MODEL:-google/gemini-2.5-pro}"
+MODEL="${VERILOOP_GEMINI_MODEL:-google/gemini-3.1-pro-preview}"
 ENV_BACKEND="modal"
 ENV_FILE=""
 ATTEMPTS=1
@@ -40,7 +40,7 @@ Options:
   --cpu                    Run the 3 pure-CPU zero-download tasks
   --all                    Run all tasks under <rsi-repo>/tasks/ (official full-suite submission)
   --task <slug>            Run a single specific task slug under <rsi-repo>/tasks/<slug>
-  --model <model>          Harbor Gemini model name (default: google/gemini-2.5-pro)
+  --model <model>          Harbor Gemini model name (default: google/gemini-3.1-pro-preview)
   --env <backend>          Harbor environment backend (default: modal)
   --env-file <path>        Optional .env file containing GEMINI_API_KEY & MODAL_TOKEN_*
   --attempts <k>           Number of independent Harbor trials per task (default: 1)
@@ -72,15 +72,25 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+ENV_FILE_IS_KV=0
 if [[ -n "$ENV_FILE" ]]; then
   if [[ ! -f "$ENV_FILE" ]]; then
     echo "ERROR: --env-file not found: $ENV_FILE" >&2
     exit 2
   fi
-  set -a
-  # shellcheck disable=SC1090
-  source "$ENV_FILE"
-  set +a
+  if grep -qE '^[[:space:]]*(export[[:space:]]+)?[A-Za-z_][A-Za-z0-9_]*=' "$ENV_FILE"; then
+    ENV_FILE_IS_KV=1
+    set -a
+    # shellcheck disable=SC1090
+    source "$ENV_FILE"
+    set +a
+  else
+    # Support single-line bare Gemini API key files (e.g., KEYS/gemini.env)
+    BARE_KEY="$(tr -d '\r\n' < "$ENV_FILE")"
+    if [[ -n "$BARE_KEY" ]]; then
+      export GEMINI_API_KEY="$BARE_KEY"
+    fi
+  fi
 fi
 
 if [[ -z "$RSI_REPO" ]]; then
@@ -158,7 +168,7 @@ if [[ "$DRY_RUN" -eq 0 ]]; then
 fi
 
 EXTRA_FLAGS=()
-if [[ -n "$ENV_FILE" ]]; then
+if [[ -n "$ENV_FILE" && "$ENV_FILE_IS_KV" -eq 1 ]]; then
   EXTRA_FLAGS+=(--env-file "$ENV_FILE")
 fi
 if [[ -n "$ALLOW_AGENT_HOST" ]]; then
