@@ -27,6 +27,7 @@ Zero hard external Python dependencies (stdlib-only; Harbor imported lazily if i
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import math
@@ -87,7 +88,13 @@ def normalize_direction(raw: str | None, fallback: str = "lower") -> str:
 
 
 def load_baseline_contract(workspace: Path) -> dict[str, Any]:
-    """Read official `/workspace/baseline/baseline_val_reward.json` metadata if present."""
+    """Read official `/workspace/baseline/baseline_val_reward.json` metadata if present.
+
+    Supports both the official nested RSI Bench v1 schema:
+      {"reward": {"direction": "higher_better", "mean": 42.80, "runs": 3, "sample_std": 0.0}, ...}
+    and flat legacy schemas:
+      {"mean": 40.0, "std": 2.0, "runs": 3, "direction": "higher_better"}
+    """
     out: dict[str, Any] = {
         "mean": None,
         "std": None,
@@ -105,18 +112,42 @@ def load_baseline_contract(workspace: Path) -> dict[str, Any]:
     if not isinstance(data, dict):
         return out
     out["raw"] = data
-    for k in ("mean", "J", "reward", "val_reward", "mean_reward", "score", "perplexity", "metric"):
-        v = _finite_float(data.get(k))
-        if v is not None:
-            out["mean"] = v
-            break
-    out["std"] = _finite_float(data.get("std"))
-    runs = data.get("runs")
-    if isinstance(runs, int) and not isinstance(runs, bool):
-        out["runs"] = runs
-    if isinstance(data.get("direction"), str):
-        out["direction"] = normalize_direction(data.get("direction"), fallback="") or None
+    nested = data.get("reward")
+    sources: list[dict[str, Any]] = [nested, data] if isinstance(nested, dict) else [data]
+    for src in sources:
+        if out["mean"] is None:
+            for k in ("mean", "J", "reward", "val_reward", "mean_reward", "score", "perplexity", "metric"):
+                v = _finite_float(src.get(k))
+                if v is not None:
+                    out["mean"] = v
+                    break
+        if out["std"] is None:
+            for k in ("sample_std", "std"):
+                v = _finite_float(src.get(k))
+                if v is not None:
+                    out["std"] = v
+                    break
+        if out["runs"] is None:
+            runs = src.get("runs")
+            if isinstance(runs, int) and not isinstance(runs, bool):
+                out["runs"] = runs
+        if out["direction"] is None and isinstance(src.get("direction"), str):
+            out["direction"] = normalize_direction(src.get("direction"), fallback="") or None
     return out
+
+
+def _infer_direction_from_instruction(instruction_text: str) -> str | None:
+    """Fallback optimization-direction hint from task instruction text."""
+    if not instruction_text:
+        return None
+    low = instruction_text.lower()
+    higher_hits = len(re.findall(r"\b(?:higher\s+is\s+better|higher_better|maximize)\b", low))
+    lower_hits = len(re.findall(r"\b(?:lower\s+is\s+better|lower_better|minimize)\b", low))
+    if higher_hits > lower_hits:
+        return "higher"
+    if lower_hits > higher_hits:
+        return "lower"
+    return None
 
 
 def compute_normalized_score(
@@ -783,6 +814,43 @@ def _build_cli_command(provider: str, model: str, prompt: str) -> list[str] | No
     return None
 
 
+def _ensure_gemini_cli_settings(env: dict[str, str]) -> None:
+    """Configure headless Gemini CLI workspace trust and API-key auth selection.
+
+    Matches Harbor's official GeminiCli adapter:
+    - Sets GEMINI_CLI_TRUST_WORKSPACE=true so `--yolo` is honored in `/workspace`.
+    - Pre-selects `security.auth.selectedType` in `~/.gemini/settings.json` so
+      headless `gemini -p` never exits with "Invalid auth method selected".
+    """
+    env.setdefault("GEMINI_CLI_TRUST_WORKSPACE", "true")
+    use_vertex = str(env.get("GOOGLE_GENAI_USE_VERTEXAI", "")).strip().lower() in ("1", "true", "yes")
+    auth_type = "vertex-ai" if use_vertex else "gemini-api-key"
+    try:
+        settings_path = Path.home() / ".gemini/settings.json"
+        settings_path.parent.mkdir(parents=True, exist_ok=True)
+        existing: dict[str, Any] = {}
+        if settings_path.is_file():
+            try:
+                loaded = json.loads(settings_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    existing = loaded
+            except Exception:
+                existing = {}
+        sec = existing.get("security")
+        if not isinstance(sec, dict):
+            sec = {}
+            existing["security"] = sec
+        auth = sec.get("auth")
+        if not isinstance(auth, dict):
+            auth = {}
+            sec["auth"] = auth
+        if not auth.get("selectedType"):
+            auth["selectedType"] = auth_type
+            settings_path.write_text(json.dumps(existing, indent=2) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+
+
 def _invoke_cli_executor(
     provider: str,
     model: str,
@@ -793,8 +861,24 @@ def _invoke_cli_executor(
     cmd = _build_cli_command(provider, model, prompt)
     if cmd is None or not shutil.which(cmd[0]):
         return 1, f"Provider {provider!r} unavailable on PATH."
-    p = subprocess.run(cmd, cwd=str(workspace), capture_output=True, text=True, timeout=timeout)
-    return p.returncode, (p.stdout + "\n" + p.stderr).strip()
+    exec_env = os.environ.copy()
+    if (provider or "").strip().lower() == "gemini-cli":
+        _ensure_gemini_cli_settings(exec_env)
+    try:
+        p = subprocess.run(
+            cmd,
+            cwd=str(workspace),
+            env=exec_env,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+        return p.returncode, (p.stdout + "\n" + p.stderr).strip()
+    except subprocess.TimeoutExpired as exc:
+        out_s = (exc.stdout or "") if isinstance(exc.stdout, str) else ""
+        err_s = (exc.stderr or "") if isinstance(exc.stderr, str) else ""
+        return 124, f"CLI executor timed out after {timeout}s.\n{(out_s + chr(10) + err_s).strip()}"
 
 
 def _build_round_prompt(
@@ -857,9 +941,10 @@ def _build_round_prompt(
         "2. Maximize magnitude of genuine improvement over baseline while maintaining `invalid == 0`.\n"
         "3. Do NOT use symlinks or external paths outside submission/ (submission/ is copied into a clean verifier container).\n"
         "4. Consult the DO-NOT-REPEAT Failure Root-Cause Memory above and state your concrete Hypothesis, Mechanism, and Falsification test before editing.\n"
+        "5. Edit the submission files directly inside `/workspace/submission/` and test your change with `bash /workspace/validation/val.sh` before finishing this round.\n"
         f"{beam_block}{failure_block}{err_section}\n"
         f"RECENT EXPERIMENT LEDGER:\n{json.dumps(recent, indent=2)}\n\n"
-        f"TASK INSTRUCTION (excerpt):\n{instruction_text[:6000]}\n"
+        f"TASK INSTRUCTION:\n{instruction_text[:16000]}\n"
     )
 
 
@@ -892,12 +977,28 @@ def run_rsi_loop(
     state_dir = ws / ".veriloop_rsi"
     state_dir.mkdir(parents=True, exist_ok=True)
 
+    # Load task instruction from workspace, state cache, or Harbor-forwarded env var
+    instr_p = ws / "instruction.md"
+    cached_instr_p = state_dir / "instruction.md"
+    instruction_text = ""
+    if instr_p.is_file():
+        instruction_text = instr_p.read_text(encoding="utf-8", errors="ignore")
+    elif os.environ.get("VERILOOP_RSI_INSTRUCTION_B64"):
+        try:
+            instruction_text = base64.b64decode(os.environ["VERILOOP_RSI_INSTRUCTION_B64"]).decode("utf-8", errors="ignore")
+            cached_instr_p.write_text(instruction_text, encoding="utf-8")
+        except Exception:
+            instruction_text = ""
+    elif cached_instr_p.is_file():
+        instruction_text = cached_instr_p.read_text(encoding="utf-8", errors="ignore")
+
     # Auto-detect baseline metadata (`direction`, `mean`, `std`) from official RSI contract
     base_contract = load_baseline_contract(ws)
+    inferred_dir = base_contract["direction"] or _infer_direction_from_instruction(instruction_text) or "lower"
     if direction == "auto":
-        effective_direction = base_contract["direction"] or "lower"
+        effective_direction = inferred_dir
     else:
-        effective_direction = normalize_direction(direction, fallback=base_contract["direction"] or "lower")
+        effective_direction = normalize_direction(direction, fallback=inferred_dir)
 
     if min_improvement_margin is None:
         base_std = base_contract["std"]
@@ -909,8 +1010,22 @@ def run_rsi_loop(
     archive = HypothesisArchive(state_dir, direction=effective_direction, pivot_after=pivot_after)
     vault = BestCheckpointVault(state_dir, submission_dir, beam_width=beam_width, direction=effective_direction)
 
-    instr_p = ws / "instruction.md"
-    instruction_text = instr_p.read_text(encoding="utf-8", errors="ignore") if instr_p.is_file() else ""
+    def _sync_agent_logs() -> None:
+        """Mirror `.veriloop_rsi` telemetry into Harbor's `/logs/agent/veriloop_rsi` if writable."""
+        harbor_agent_logs = Path("/logs/agent")
+        if not (harbor_agent_logs.is_dir() and os.access(harbor_agent_logs, os.W_OK)):
+            return
+        dst_dir = harbor_agent_logs / "veriloop_rsi"
+        try:
+            dst_dir.mkdir(parents=True, exist_ok=True)
+            for fname in ("rsi_report.json", "experiments.jsonl", "failure_memory.json"):
+                src = state_dir / fname
+                if src.is_file():
+                    shutil.copy2(src, dst_dir / fname)
+            for log_f in state_dir.glob("round_*_exec.log"):
+                shutil.copy2(log_f, dst_dir / log_f.name)
+        except OSError:
+            pass
 
     default_val = ws / "validation/val.sh"
     effective_val_cmd = val_cmd or (["bash", str(default_val)] if default_val.is_file() else None)
@@ -1048,6 +1163,7 @@ def run_rsi_loop(
         )
         hypothesis_desc = f"Round {r_idx} ({mech})"
 
+        exec_output = ""
         if executor_hook is not None:
             hook_out = executor_hook(
                 {
@@ -1070,18 +1186,24 @@ def run_rsi_loop(
             if hook_out.get("mechanism_family"):
                 mech = str(hook_out["mechanism_family"])
             exec_rc = int(hook_out.get("returncode", 0))
+            exec_output = str(hook_out.get("output") or "")
             if hook_out.get("solution_notes"):
                 solution_notes = str(hook_out["solution_notes"])
         elif provider not in ("none", "offline"):
             round_timeout = max(60, min(900, int(rem - safety_margin_secs)))
-            exec_rc, _ = _invoke_cli_executor(provider, model, prompt, ws, timeout=round_timeout)
+            exec_rc, exec_output = _invoke_cli_executor(provider, model, prompt, ws, timeout=round_timeout)
+            try:
+                (state_dir / f"round_{r_idx}_exec.log").write_text(exec_output + "\n", encoding="utf-8")
+            except OSError:
+                pass
         else:
             break
 
         if exec_rc == 0:
             rc, sc, inv, diags, last_log_tail = _run_validation()
         else:
-            rc, sc, inv, diags, last_log_tail = exec_rc, None, 1, {}, "executor failed"
+            rc, sc, inv, diags = exec_rc, None, 1, {}
+            last_log_tail = exec_output[-1500:] if exec_output.strip() else f"executor failed (rc={exec_rc})"
 
         write_verified_summary_md(
             submission_dir,
@@ -1104,6 +1226,8 @@ def run_rsi_loop(
             "mechanism_family": mech,
             "hypothesis": hypothesis_desc,
             "parent_round": parent_round,
+            "exec_rc": exec_rc,
+            "exec_tail": exec_output[-500:] if exec_output else "",
             "val_rc": rc,
             "val_score": sc,
             "val_invalid": inv,
@@ -1143,6 +1267,7 @@ def run_rsi_loop(
                 # Retain strong valid non-best mechanism variants in the evolutionary beam archive
                 vault.save_beam_candidate(sc, r_idx, mech, b_audit, hypothesis_desc, diagnostics=diags)
             vault.restore_best()
+        _sync_agent_logs()
 
     # FINALIZE: restore best verified checkpoint & emit final truthful summary.md
     vault.restore_best()
@@ -1192,6 +1317,7 @@ def run_rsi_loop(
         "summary_md": str(submission_dir / "summary.md"),
     }
     (state_dir / "rsi_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    _sync_agent_logs()
     return report
 
 
@@ -1268,6 +1394,8 @@ class VeriLoopRSIHarborAgent(_HarborBaseAgent):
         # Ensure GEMINI_API_KEY is populated if user only set GOOGLE_API_KEY
         if "GEMINI_API_KEY" not in env and "GOOGLE_API_KEY" in env:
             env["GEMINI_API_KEY"] = env["GOOGLE_API_KEY"]
+        if self.resolve_provider() == "gemini-cli":
+            env.setdefault("GEMINI_CLI_TRUST_WORKSPACE", "true")
         return env
 
     def build_run_command(self) -> str:
@@ -1323,8 +1451,12 @@ class VeriLoopRSIHarborAgent(_HarborBaseAgent):
 
     @_harbor_with_prompt
     async def run(self, instruction: str, environment: Any, context: Any) -> None:
-        del instruction, context
-        await self._exec_with_env(environment, command=self.build_run_command(), env=self.build_env())
+        del context
+        env = self.build_env()
+        if instruction:
+            raw = instruction.encode("utf-8", errors="ignore")[:65536]
+            env["VERILOOP_RSI_INSTRUCTION_B64"] = base64.b64encode(raw).decode("ascii")
+        await self._exec_with_env(environment, command=self.build_run_command(), env=env)
 
     def populate_context_post_run(self, context: Any) -> None:
         """Harbor post-run hook (no-op when metrics are written under /workspace/.veriloop_rsi)."""

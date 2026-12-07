@@ -370,9 +370,36 @@ class TestRSIHarborAgent(unittest.TestCase):
             self.assertIn("--model gemini-2.5-pro", run_cmd)
             env_map = agent.build_env()
             self.assertEqual(env_map.get("GEMINI_API_KEY"), "fake-gem-key")
+            self.assertEqual(env_map.get("GEMINI_CLI_TRUST_WORKSPACE"), "true")
             asyncio.run(agent.run("Solve task", _EnvWithDict(), {}))
             self.assertEqual(len(calls), 1)
             self.assertEqual(calls[0][1]["GEMINI_API_KEY"], "fake-gem-key")
+            self.assertIn("VERILOOP_RSI_INSTRUCTION_B64", calls[0][1])
+
+        # Verify nested official RSI Bench baseline_val_reward.json schema (v1)
+        with tempfile.TemporaryDirectory() as td:
+            ws_nested = Path(td)
+            (ws_nested / "baseline").mkdir()
+            (ws_nested / "baseline/baseline_val_reward.json").write_text(
+                json.dumps(
+                    {
+                        "reward": {
+                            "direction": "higher_better",
+                            "mean": 42.8008705805,
+                            "runs": 3,
+                            "sample_std": 0.125,
+                        },
+                        "split": "validation",
+                        "version": 1,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            nested_contract = load_baseline_contract(ws_nested)
+            self.assertEqual(nested_contract["direction"], "higher")
+            self.assertAlmostEqual(nested_contract["mean"], 42.8008705805)
+            self.assertAlmostEqual(nested_contract["std"], 0.125)
+            self.assertEqual(nested_contract["runs"], 3)
 
         # Verify pyproject.toml & Gemini Harbor launcher script --dry-run
         repo_root = Path(__file__).resolve().parents[2]
@@ -403,6 +430,7 @@ class TestRSIHarborAgent(unittest.TestCase):
             self.assertIn("[DRY-RUN] harbor run", p.stdout)
             self.assertIn("tools.rsi_harbor_agent:VeriLoopHarborAgent", p.stdout)
             self.assertIn("google/gemini-2.5-pro", p.stdout)
+            self.assertIn("--allow-agent-host generativelanguage.googleapis.com", p.stdout)
 
 
 if __name__ == "__main__":

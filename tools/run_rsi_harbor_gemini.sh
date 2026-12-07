@@ -46,7 +46,8 @@ Options:
   --attempts <k>           Number of independent Harbor trials per task (default: 1)
   --max-rounds <n>         VeriLoop evolutionary loop rounds per trial (default: 16)
   --beam-width <k>         VeriLoop top-K diverse beam width (default: 3)
-  --allow-agent-host <h>   Optional custom API gateway host for egress-restricted tasks
+  --allow-agent-host <h>   Extra API host allowlisted for egress-restricted tasks
+                           (default auto-allows generativelanguage.googleapis.com; pass 'none' to disable)
   --dry-run                Print exact commands and check prerequisites without executing
   -h, --help               Show this help message
 EOF
@@ -171,9 +172,22 @@ EXTRA_FLAGS=()
 if [[ -n "$ENV_FILE" && "$ENV_FILE_IS_KV" -eq 1 ]]; then
   EXTRA_FLAGS+=(--env-file "$ENV_FILE")
 fi
-if [[ -n "$ALLOW_AGENT_HOST" ]]; then
-  EXTRA_FLAGS+=(--allow-agent-host "$ALLOW_AGENT_HOST")
+ALLOW_HOSTS=()
+if [[ "$ALLOW_AGENT_HOST" != "none" ]]; then
+  ALLOW_HOSTS+=("generativelanguage.googleapis.com")
+  if [[ -n "${GOOGLE_GEMINI_BASE_URL:-}" ]]; then
+    BASE_HOST="$(printf '%s' "$GOOGLE_GEMINI_BASE_URL" | sed -E 's#^[a-zA-Z]+://([^/:]+).*#\1#')"
+    if [[ -n "$BASE_HOST" && "$BASE_HOST" != "generativelanguage.googleapis.com" ]]; then
+      ALLOW_HOSTS+=("$BASE_HOST")
+    fi
+  fi
+  if [[ -n "$ALLOW_AGENT_HOST" && "$ALLOW_AGENT_HOST" != "generativelanguage.googleapis.com" ]]; then
+    ALLOW_HOSTS+=("$ALLOW_AGENT_HOST")
+  fi
 fi
+for h in "${ALLOW_HOSTS[@]}"; do
+  EXTRA_FLAGS+=(--allow-agent-host "$h")
+done
 
 for task in "${TASKS[@]}"; do
   task_path="${RSI_REPO}/tasks/${task}"
