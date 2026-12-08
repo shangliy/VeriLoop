@@ -6,13 +6,14 @@ both Level-1 (concrete idea + baseline repo) and Level-2 (reference papers -> ga
 hypothesis -> implementation) workflows directly into VeriLoop's deterministic
 verification stack:
 
-  Stage 1: ingest              (arXiv LaTeX + GitHub AST formula<->code map)
-  Stage 2: ideate_and_register (gap/plan synthesis + claims.py registration)
-  Stage 3: execute             (local or Docker GPU sandbox + NaN/OOM watchdog)
-  Stage 4: bind                (TensorBoard/W&B/CSV -> byte-stable LaTeX macros/figs)
-  Stage 5: draft               (macro-bound report/paper generation)
-  Stage 6: gate_and_repair     (dual-layer hard gate rc=2 + 1-round targeted repair)
-  Stage 7: package_and_ui      (audit-pdf + split-pane review_ui.html + summary)
+  Stage 1: ingest                      (arXiv LaTeX + GitHub AST formula<->code map)
+  Stage 2: ideate_and_register         (gap/plan synthesis + claims.py registration)
+  Stage 3: execute                     (local or Docker GPU sandbox + NaN/OOM watchdog)
+  Stage 4: refine_until_beats_baseline (closed-loop L1->L2->L3 diagnosis & theory revision; blocks draft if sub-baseline)
+  Stage 5: bind                        (TensorBoard/W&B/CSV -> byte-stable LaTeX macros/figs)
+  Stage 6: draft                       (macro-bound report/paper generation)
+  Stage 7: gate_and_repair             (dual-layer hard gate rc=2 + 1-round targeted repair)
+  Stage 8: package_and_ui              (audit-pdf + split-pane review_ui.html + summary)
 
 Crash-resumable via `<workspace>/state.json` and streams live events to
 `<workspace>/out/pipeline_events.jsonl` for `./veriloop studio`.
@@ -37,6 +38,7 @@ STAGES = [
     "ingest",
     "ideate_and_register",
     "execute",
+    "refine_until_beats_baseline",
     "bind",
     "draft",
     "gate_and_repair",
@@ -213,11 +215,18 @@ def main():
     ap.add_argument("--repo", default=None, help="Baseline GitHub URL or local Python repo directory")
     ap.add_argument("--auto-clone-github", action="store_true", help="Auto-clone first GitHub repo discovered in ingested papers")
     ap.add_argument("--train-cmd", default="", help="Command executed in sandbox (e.g., 'python3 code/train.py')")
+    ap.add_argument("--baseline-cmd", default="", help="Optional baseline command for Stage 4 L1->L2->L3 refinement loop")
+    ap.add_argument("--baseline-value", type=float, default=None, help="Optional baseline metric value for Stage 4 refinement loop")
+    ap.add_argument("--probe-cmd", default="", help="Optional L2 intermediate mechanism verification probe command")
+    ap.add_argument("--metric-name", default="primary_eval_metric", help="Primary metric name for claims & refinement loop")
+    ap.add_argument("--direction", choices=("higher", "lower"), default="higher", help="Optimization direction for refinement loop")
+    ap.add_argument("--min-gain", type=float, default=0.0, help="Minimum gain over baseline required to pass Stage 4")
+    ap.add_argument("--refine-rounds", type=int, default=6, help="Max L1->L2->L3 optimization/theory-revision rounds when baseline is set")
     ap.add_argument("--sandbox", choices=("auto", "local", "docker"), default="local", help="Execution sandbox mode")
     ap.add_argument("--gpus", default="all", help="GPU spec for Docker sandbox")
     ap.add_argument("--data-dir", default=None, help="Optional host dataset dir mounted read-only in Docker")
     ap.add_argument("--timeout", type=int, default=3600, help="Sandbox command timeout in seconds")
-    ap.add_argument("--provider", choices=("offline", "claude-cli", "codex-cli"), default="offline", help="Executor provider for ideation/repair")
+    ap.add_argument("--provider", choices=("offline", "claude-cli", "codex-cli", "gemini-cli"), default="offline", help="Executor provider for ideation/refinement/repair")
     ap.add_argument("--reviewer-provider", choices=("none", "codex-cli", "claude-cli"), default="none", help="Layer-2 cross-model reviewer")
     ap.add_argument("--online-cites", action="store_true", help="Enable online arXiv/Crossref/S2 citation gate")
     ap.add_argument("--budget-limit", type=float, default=5.0, help="Hard USD budget cap (default: $5.00)")
@@ -320,7 +329,8 @@ def main():
                 sys.executable, str(RL_SCRIPTS / "claims.py"), "-w", str(ws),
                 "add", "C1_Primary",
                 "--text", claim_text,
-                "--metric", "primary_eval_metric",
+                "--metric", a.metric_name,
+                "--direction", a.direction,
                 "--select-on", "valid",
                 "--seeds", "3",
                 "--baselines", "baseline",
@@ -333,19 +343,19 @@ def main():
         emit_event(ws, "ideate_and_register", "completed", "Wrote wiki/RESEARCH_PLAN.md & initialized claims.json")
 
     # ---------- STAGE 3: EXECUTE (SANDBOX) ----------
+    resolved_train_cmd = a.train_cmd.strip()
+    if not resolved_train_cmd:
+        for cand_py in ("code/run.py", "code/train.py", "code/run_experiment.py"):
+            if (ws / cand_py).is_file():
+                resolved_train_cmd = f"{sys.executable} {cand_py}"
+                break
     if not _is_done("execute"):
-        train_cmd = a.train_cmd.strip()
-        if not train_cmd:
-            for cand_py in ("code/run.py", "code/train.py", "code/run_experiment.py"):
-                if (ws / cand_py).is_file():
-                    train_cmd = f"{sys.executable} {cand_py}"
-                    break
-        if train_cmd:
-            emit_event(ws, "execute", "running", f"Running experiment in {a.sandbox} sandbox: {train_cmd}")
+        if resolved_train_cmd:
+            emit_event(ws, "execute", "running", f"Running experiment in {a.sandbox} sandbox: {resolved_train_cmd}")
             sb_cmd = [
                 sys.executable, str(TOOLS / "sandbox_runner.py"),
                 "-w", str(ws), "--mode", a.sandbox, "--gpus", a.gpus,
-                "--timeout", str(a.timeout), "--cmd", train_cmd, "--json",
+                "--timeout", str(a.timeout), "--cmd", resolved_train_cmd, "--json",
             ]
             if a.data_dir:
                 sb_cmd.extend(["--data-dir", a.data_dir])
@@ -362,6 +372,72 @@ def main():
         else:
             _mark("execute", "skipped", {"reason": "no --train-cmd and no default code/train.py"})
             emit_event(ws, "execute", "skipped", "No training command provided; auditing existing artifacts")
+
+    # ---------- STAGE 4: CLOSED-LOOP THEORY <-> EXPERIMENT REFINEMENT ----------
+    if not _is_done("refine_until_beats_baseline"):
+        has_baseline_target = bool(a.baseline_cmd.strip() or a.baseline_value is not None)
+        if has_baseline_target and resolved_train_cmd:
+            emit_event(
+                ws,
+                "refine_until_beats_baseline",
+                "running",
+                f"Checking baseline superiority & running L1->L2->L3 theory-experiment loop (max_rounds={a.refine_rounds})",
+            )
+            ref_cmd = [
+                sys.executable, str(TOOLS / "theory_exp_loop.py"),
+                "-w", str(ws),
+                "--method-cmd", resolved_train_cmd,
+                "--metric-name", a.metric_name,
+                "--direction", a.direction,
+                "--min-gain", str(a.min_gain),
+                "--max-rounds", str(a.refine_rounds),
+                "--provider", a.provider,
+                "--timeout", str(a.timeout),
+                "--json",
+            ]
+            if a.baseline_cmd.strip():
+                ref_cmd.extend(["--baseline-cmd", a.baseline_cmd.strip()])
+            if a.baseline_value is not None:
+                ref_cmd.extend(["--baseline-value", str(a.baseline_value)])
+            if a.probe_cmd.strip():
+                ref_cmd.extend(["--probe-cmd", a.probe_cmd.strip()])
+            r_ref = run_cmd(ref_cmd, cwd=ws, timeout=max(a.timeout, 1800) * max(1, a.refine_rounds + 1))
+            ref_info = json.loads(r_ref.stdout) if r_ref.stdout.strip().startswith("{") else {"returncode": r_ref.returncode}
+            if r_ref.returncode != 0:
+                _mark("refine_until_beats_baseline", "blocked", {
+                    "refine_status": ref_info.get("status", "NEEDS_THEORY_REVISION"),
+                    "baseline_score": ref_info.get("baseline_score"),
+                    "best_method_score": ref_info.get("best_method_score"),
+                    "diagnosis_md": ref_info.get("diagnosis_md"),
+                })
+                emit_event(
+                    ws,
+                    "refine_until_beats_baseline",
+                    "blocked",
+                    f"Method failed to beat baseline ({ref_info.get('status', 'NEEDS_THEORY_REVISION')}); "
+                    f"blocking method-paper drafting — see {ref_info.get('diagnosis_md', 'wiki/THEORY_EXP_DIAGNOSIS.md')}",
+                    {"baseline": ref_info.get("baseline_score"), "best": ref_info.get("best_method_score")},
+                )
+                state["status"] = "needs_theory_revision"
+                save_state(ws, state)
+                if a.json:
+                    print(json.dumps({"status": "needs_theory_revision", "workspace": str(ws), "refinement": ref_info}, indent=2))
+                sys.exit(2)
+            _mark("refine_until_beats_baseline", "completed", {
+                "refine_status": ref_info.get("status"),
+                "baseline_score": ref_info.get("baseline_score"),
+                "best_method_score": ref_info.get("best_method_score"),
+                "diagnosis_md": ref_info.get("diagnosis_md"),
+            })
+            emit_event(
+                ws,
+                "refine_until_beats_baseline",
+                "completed",
+                f"BEAT_BASELINE: method={ref_info.get('best_method_score')} vs baseline={ref_info.get('baseline_score')}",
+            )
+        else:
+            _mark("refine_until_beats_baseline", "skipped", {"reason": "no --baseline-cmd / --baseline-value configured"})
+            emit_event(ws, "refine_until_beats_baseline", "skipped", "No baseline comparison target configured")
 
     # ---------- STAGE 4: AUTO-BIND LOGS -> LATEX ----------
     if not _is_done("bind"):

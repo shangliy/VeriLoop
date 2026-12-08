@@ -34,7 +34,9 @@ Subcommands:
   ./veriloop sandbox -w <ws> [--mode local|docker] --cmd "..."
                                     Run experiments locally or in an isolated GPU Docker container with NaN/OOM watchdog
   ./veriloop research -w <ws> --level 1|2 [--idea "..."] [--papers ID...]
-                                    Unified Level-1/Level-2 crash-resumable research pipeline with hard evidence gates
+                                    Unified Level-1/Level-2 crash-resumable 8-stage research pipeline (incl. Theory<->Exp refinement)
+  ./veriloop refine -w <ws> --method-cmd "..." [--baseline-cmd "..." | --baseline-value X] [--probe-cmd "..."]
+                                    Closed-loop L1->L2->L3 Theory<->Experiment diagnosis, optimization & theory-revision pipeline
   ./veriloop write --manifest <verified_manifest.json> [args...]
                                     Automated top-venue writing & G8-G10 hard-gate self-healing loop (veriloop_write)
   ./veriloop export-manifest -w <ws> -o <verified_manifest.json> [--gate-report <json>]
@@ -207,6 +209,8 @@ def main():
         passthrough([sys.executable, str(ROOT / "tools/sandbox_runner.py"), *rest])
     elif sub == "research":
         passthrough([sys.executable, str(ROOT / "tools/research_orchestrator.py"), *rest])
+    elif sub == "refine":
+        passthrough([sys.executable, str(ROOT / "tools/theory_exp_loop.py"), *rest])
     elif sub == "write":
         passthrough([sys.executable, str(ROOT / "veriloop_write/run_pipeline.py"), *rest])
     elif sub == "export-manifest":

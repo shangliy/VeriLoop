@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 93,
+  "count": 94,
   "skills": [
     {
       "name": "ablation-planner",
@@ -707,7 +707,7 @@
       "group": "paper-core",
       "description": "Unified academic paper writing router fusing VeriLoop's existing writing skills (/paper-writing, /bestpaper-writing, /venue-polish, /paper-claim-audit, /rebuttal) with distilled top-ecosystem patterns (Peng Sida Reverse Outlining, PaperSpine Rationale Matrix, Nature precision prose, Personal Voice Calibration, Evidence-Locked separation, and Anti-Defensive framing) under deterministic hard gates. Use when user asks to write, restructure, reverse-outline, calibrate voice, de-AI-ify, or polish an academic manuscript (ML/CV/NLP/Systems/Nature/SSCI, EN & ZH).",
       "short_zh": "融合本地+全网顶级写作技能(彭思达逆向大纲/PaperSpine/Nature润色/个人文风校准/反防御写作+G8-G10硬门禁)",
-      "line_count": 73,
+      "line_count": 78,
       "path": "skills/paper-writing-fusion/SKILL.md"
     },
     {
@@ -875,7 +875,7 @@
       "group": "review-loop",
       "description": "Evidence-first research loop for empirical ML/IR work, covering the stretch between choosing an idea and writing the paper - pre-register claims, run experiments on a small GPU, write a report whose every number traces to a log, have it audited by an independent reviewer who reads raw logs and code, then decide continue / revise / kill. Use it whenever the user pastes or points at an experiment status report, results table or \"contributions\" list and wants it judged (\"作为reviewer评估\", \"评估这个结果\", \"review these results\", \"audit this report\", \"is this claim supported\", \"这个结论站得住吗\"), whenever an agent is about to report experiment results or claim a method works, and when the user wants an idea taken through experiments end to end (\"run the research loop\", \"把这个想法跑通\", \"自动科研\"). Also use before any result is copied into a paper draft. Not for finding ideas (`research-idea`) or drafting the paper (`paper`); this skill sits between them and hands off to both.",
       "short_zh": "5步可验证科研闭环(G1-G7账本+数字溯源+AST+纯路径XMR+闭环修复)",
-      "line_count": 210,
+      "line_count": 229,
       "path": "skills/research-loop/SKILL.md"
     },
     {
@@ -959,7 +959,7 @@
       "group": "experiments",
       "description": "Use when experiments complete to judge what claims the results support, what they don't, and what evidence is still missing. Codex MCP evaluates results against intended claims and routes to next action (pivot, supplement, or confirm). Use after experiments finish — before writing the paper or running ablations.",
       "short_zh": "结果能支撑什么 claim 的裁决",
-      "line_count": 324,
+      "line_count": 325,
       "path": "skills/result-to-claim/SKILL.md"
     },
     {
@@ -1033,6 +1033,18 @@
       "short_zh": "GPU 环境画像(跨机器复用)",
       "line_count": 103,
       "path": "skills/system-profile/SKILL.md"
+    },
+    {
+      "name": "theory-exp-loop",
+      "dir_name": "theory-exp-loop",
+      "qualified_name": "veriloop::theory-exp-loop",
+      "source": "veriloop",
+      "tier": "lifecycle",
+      "group": "experiments",
+      "description": "Closed-loop Theory <-> Experiment Diagnosis, Optimization, and Theory-Revision workflow (`./veriloop refine`). Use whenever experimental results are poor or fail to beat the baseline — never merely disclose weak results and stop; escalate systematically across L1 (implementation/hyperparameter audit) -> L2 (intermediate mechanism verification probe) -> L3 (theoretical assumption diagnosis & revision) with monotonic code checkpoints and claims.py synchronization until the revised theory beats the baseline or rigorously isolates the broken assumption.",
+      "short_zh": "实验未打过基线时的 L1实现→L2中间机制→L3理论修正 闭环优化工作流(./veriloop refine)",
+      "line_count": 66,
+      "path": "skills/theory-exp-loop/SKILL.md"
     },
     {
       "name": "training-check",
