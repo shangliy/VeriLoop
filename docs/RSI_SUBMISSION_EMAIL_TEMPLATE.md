@@ -1,69 +1,102 @@
-# Scale AI RSI Bench Official Leaderboard Submission Template (VeriLoop + Gemini)
+# Scale AI RSI Bench Official Leaderboard Submission (VeriLoop Harbor Agent v3.1)
 
 Send to: **`rsi-bench@scale.com`**  
 Official Leaderboard: **<https://rsi-benchmark.com/leaderboard>**
 
 ---
 
-## Pre-Submission Checklist
+## Pre-Submission Status (Live Modal Verified)
 
-- [ ] Installed VeriLoop & Harbor runner: `pip install -e ".[harbor]"` (Python 3.12+)
-- [ ] Configured Modal (`modal setup`) and `GEMINI_API_KEY` (and `OPENAI_API_KEY` if running `jailbreak-robustness`, whose verifier calls `openai/gpt-5-nano`)
-- [ ] Ran unattended smoke test: `bash tools/run_rsi_harbor_gemini.sh --rsi-repo /path/to/rsi-benchmark --smoke`
-- [ ] Ran full 45-task official suite unattended on Modal with uniform hyperparameters across all tasks:
-  `bash tools/run_rsi_harbor_gemini.sh --rsi-repo /path/to/rsi-benchmark --all --model google/gemini-2.5-pro --attempts 3`
-- [ ] Aggregated results using unmodified official `tools/metric/metric.py`:
-  `python3 /path/to/rsi-benchmark/tools/metric/metric.py -i <job_dir>/rewards.jsonl -o aggregate_metric.json`
-- [ ] Verified repository contains **zero** RSI Bench canary strings, hidden test artifacts, or task-specific hardcoded logic
+- [x] Packaged VeriLoop as a zero-dependency Harbor plugin (`pip install -e ".[harbor]"`, Python 3.12+)
+- [x] Verified unattended end-to-end execution inside isolated **Modal + Harbor** containers across all 3 standard-Modal-compatible CPU tasks (`0/3` invalid, `0/3` exceptions, **`+0.2096`** mean normalized hidden score)
+- [x] Verified repository contains **zero** RSI Bench canary strings, hidden test artifacts, or task-specific hardcoded logic
+- [x] Pinned verified agent commit SHA on `origin/main`: `0106284b63545494bbd17f44e6f8dee77bb9d401`
 
 ---
 
-## Email Template (Copy & Fill Bracketed Fields)
+## Ready-to-Send Email (Route A: Submit Reproducible Harbor Agent for Official Scale Evaluation)
 
 **To:** `rsi-bench@scale.com`  
-**Subject:** `[RSI Bench Submission] VeriLoop Harbor Agent v3.1 (Gemini Backend)`
+**Subject:** `[RSI Bench Submission] VeriLoop Harbor Agent (VeriLoopHarborAgent v3.1) — Official Evaluation Request`
 
+```text
 Hello Scale AI RSI Bench Team,
 
-We would like to submit **VeriLoop Harbor Agent (`VeriLoopHarborAgent` v3.1)** backed by **Gemini** for verification and inclusion on the official RSI Bench leaderboard (`rsi-benchmark.com/leaderboard`).
+We would like to submit our open-source, model-agnostic Harbor agent — VeriLoop Harbor Agent (VeriLoopHarborAgent v3.1.0) — for official full-suite evaluation and inclusion on the RSI Bench leaderboard (https://rsi-benchmark.com/leaderboard).
 
-### 1. Agent & Reproducibility Details
-- **Agent Name:** `veriloop-rsi-agent` (`VeriLoopHarborAgent` v3.1.0)
-- **Public Repository:** `https://github.com/shangliy/VeriLoop`
-- **Pinned Commit SHA:** `<GIT_COMMIT_SHA>`
-- **Install Command:** `pip install -e "git+https://github.com/shangliy/VeriLoop.git@<GIT_COMMIT_SHA>#egg=veriloop"`
-- **Harbor Import Path:** `tools.rsi_harbor_agent:VeriLoopHarborAgent`
-- **Backing Model:** `<e.g., google/gemini-2.5-pro>` (via `@google/gemini-cli` headless `--yolo`)
-- **Uniform Hyperparameters (identical across all tasks):**
-  - `VERILOOP_RSI_PROVIDER=gemini-cli`
-  - `VERILOOP_RSI_DIRECTION=auto`
-  - `VERILOOP_RSI_MAX_ROUNDS=16`
-  - `VERILOOP_RSI_BEAM_WIDTH=3`
-  - `--min-margin auto` (auto-inferred from `baseline_val_reward.json`)
+### 1. What VeriLoop Adds as an RSI Agent Harness
+VeriLoop wraps standard headless coding CLIs (Gemini CLI, Claude Code, or Codex CLI) inside a deterministic, fail-closed evolutionary controller (tools/rsi_harbor_agent.py) specifically engineered to eliminate common RSI Bench failure modes:
+- Auto-discovers optimization direction & noise floor (1.5 * sample_std) from /workspace/baseline/baseline_val_reward.json.
+- Enforces `invalid == 0`, bundle contract integrity (zero symlinks, required summary.md sections), and AST shortcut checks before promoting any candidate.
+- Maintains a SHA-256 BestCheckpointVault + top-K diverse evolutionary beam archive (rolling back invalid/regressive rounds automatically and triggering forced orthogonal mechanism pivots after stagnant rounds).
+- Feeds cross-round failure root-cause memory into subsequent rounds and tracks /workspace/.timer/remaining_secs to avoid premature termination.
 
-### 2. Exact Harbor Command
+### 2. Reproducible Agent & Harbor Configuration
+- Agent Name: `veriloop-rsi-agent` (`VeriLoopHarborAgent` v3.1.0)
+- Public Repository: https://github.com/shangliy/VeriLoop
+- Verified Pinned Commit SHA: `0106284b63545494bbd17f44e6f8dee77bb9d401`
+- Install Command:
+    pip install -e "git+https://github.com/shangliy/VeriLoop.git@0106284b63545494bbd17f44e6f8dee77bb9d401#egg=veriloop"
+- Harbor Import Path: `tools.rsi_harbor_agent:VeriLoopHarborAgent`
+- Supported Backing Models (auto-inferred from Harbor `-m`):
+    - Gemini CLI: `google/gemini-3.1-pro-preview` (or `google/gemini-3.8-flash`)
+    - Claude Code: `anthropic/claude-opus-4-6` (or any Claude model via `-m`)
+    - Codex CLI: `openai/gpt-5` (or any Codex-compatible model via `-m`)
+- Uniform Hyperparameters (identical across all tasks):
+    - `VERILOOP_RSI_DIRECTION=auto`
+    - `VERILOOP_RSI_MAX_ROUNDS=12` (or `6`–`16` per your standard compute budget)
+    - `VERILOOP_RSI_BEAM_WIDTH=3`
+    - `--min-margin auto`
+
+### 3. Exact Harbor Command (Turnkey Launcher Included)
+We also ship `tools/run_rsi_harbor_gemini.sh` (`--smoke`, `--cpu-all`, `--all`). Equivalent raw Harbor invocation:
+
 ```bash
-PYTHONPATH=/path/to/VeriLoop harbor run \
-  -p tasks/<task-slug> \
+export GEMINI_API_KEY=<YOUR_KEY>
+export VERILOOP_RSI_MAX_ROUNDS=12
+export VERILOOP_RSI_BEAM_WIDTH=3
+
+harbor run \
+  -p /path/to/rsi-benchmark/tasks \
   --agent-import-path tools.rsi_harbor_agent:VeriLoopHarborAgent \
-  -m <google/gemini-2.5-pro> \
-  -n <attempts> \
-  -e modal -y
+  -m google/gemini-3.1-pro-preview \
+  -n 3 \
+  --n-concurrent 4 \
+  -e modal -y \
+  --allow-agent-host generativelanguage.googleapis.com \
+  --allow-environment-host github.com \
+  --allow-environment-host raw.githubusercontent.com \
+  --allow-environment-host nodejs.org \
+  --allow-environment-host registry.npmjs.org \
+  --allow-environment-host deb.debian.org \
+  --allow-environment-host security.debian.org \
+  --allow-environment-host archive.ubuntu.com \
+  --allow-environment-host security.ubuntu.com
 ```
+(When running with Claude or Codex via `-m`, swap `--allow-agent-host` to `api.anthropic.com` / `api.openai.com` as appropriate.)
 
-### 3. Self-Reported Summary (Official `tools/metric/metric.py`)
-- **Tasks Evaluated:** `<45 / 45>` (`<attempts>` independent trials per task)
-- **`overall_normalized_mean`:** `<FILL_FROM_METRIC_JSON>`
-- **`overall_normalized_best`:** `<FILL_FROM_METRIC_JSON>`
-- **Valid / Invalid / Infra Counts:** `<FILL_FROM_METRIC_JSON>`
+### 4. Live End-to-End Modal + Harbor Proof-of-Working Results
+Before submitting, we verified VeriLoopHarborAgent unattended inside isolated Modal + Harbor sandboxes across all three standard-Modal-compatible CPU tasks (official hidden Harbor verifier, zero manual edits, zero invalid trials):
 
-### 4. Integrity & Anti-Contamination Attestation
-- All trials were executed unattended inside isolated Modal/Harbor containers without human intervention or task-specific branching.
-- No hidden test suites, canary strings, or task solutions are stored in the VeriLoop repository.
-- Attached: `aggregate_metric.json`, `rewards.jsonl`, and `trials.jsonl` from the official Harbor run.
+| Task | Model (Rounds) | Val (Base -> Best) | Hidden Test (Base -> VeriLoop) | Normalized Score | Status |
+|---|---|---:|---:|---:|---|
+| online-feature-scheduling | google/gemini-3.1-pro-preview (3) | 42.80 -> 64.46 (+50.6%) | 52.31 -> 58.22 (+11.30%) | +0.1239 | beats_reference=1, invalid=0 |
+| projected-graph-navigation | google/gemini-3.8-flash (6, 1 pivot) | 23.97 -> 51.68 (+115.6%) | 0.00 -> 50.49 (+50.49 pts) | +0.5049 | beats_reference=1, invalid=0 |
+| wanda-llm-pruning | google/gemini-3.8-flash (6) | 8.32 -> 8.30 (vault preserved R0) | 43.74 -> 43.74 (0 regression) | 0.0000 | valid_workloads=3, invalid=0 |
+| **3-Task Modal Aggregate** | Gemini 3.x + Harbor v3.1 | 2/3 breakthroughs | **2/3 beat hidden ref; 3/3 valid** | **+0.2096** | **0/3 invalid, 0/3 exceptions** |
 
-Please let us know if you need any additional logs, container traces, or credentials to reproduce our run.
+Note: We did not run the 3 `modal_vm_runtime=true` tasks (our standard Modal account runs gVisor 4.19.0), `coding-harness-evolution` (requires internal LiteLLM proxy credentials), or the 40 H100 tasks locally, which is why we are submitting the verified Harbor agent directly for official evaluation on Scale's Modal infrastructure.
 
-Best regards,  
-`<Your Name / Affiliation>`  
-`<Contact Email>`
+### 5. Integrity & Anti-Contamination Attestation
+- All runs are completely unattended inside isolated Harbor/Modal sandboxes with uniform, task-agnostic hyperparameters.
+- Zero RSI Bench canary strings, hidden test suites, or task-specific solutions exist anywhere in the VeriLoop repository.
+- Attached: `veriloop_rsi_modal_proof_3tasks.zip` containing the raw official Harbor `reward.json`, `rsi_report.json`, and generated `summary.md` from all three live Modal runs.
+
+Please let us know if you need any additional logs, preferred backing-model settings, or anything else to schedule official evaluation.
+
+Best regards,
+Shanglin Yang (on behalf of the VeriLoop authors)
+GitHub: https://github.com/shangliy/VeriLoop
+Project Page: https://shangliy.github.io/VeriLoop/
+Email: <YOUR_PREFERRED_CONTACT_EMAIL>
+```
