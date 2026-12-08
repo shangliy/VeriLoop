@@ -167,6 +167,41 @@ class TestClaimsLedger(unittest.TestCase):
         r_usr = run_claims(self.ws, "status", "C1", "supported", "--by", "user", "--waive", "approved pilot")
         self.assertEqual(r_usr.returncode, 0)
 
+    def test_g4b_baseline_superiority_and_no_premature_surrender(self):
+        run_claims(
+            self.ws, "add", "C2",
+            "--text", "Proposed method beats baseline on primary metric",
+            "--metric", "acc", "--direction", "higher", "--seeds", "3",
+            "--baselines", "strong_base", "--kill", "fails after L1-L3 revision",
+        )
+        # Baseline=0.82, Method=0.79 -> G4b MUST block 'supported'
+        run_claims(self.ws, "evidence", "C2", "--log", str(self.base_log), "--arm", "strong_base", "--seeds", "3", "--selected-on", "valid", "--metric-value", "0.82")
+        run_claims(self.ws, "evidence", "C2", "--log", str(self.method_log), "--seeds", "3", "--selected-on", "valid", "--metric-value", "0.79", "--has-ci")
+        chk_fail = json.loads(run_claims(self.ws, "check", "--json").stdout)["C2"]
+        self.assertTrue(any(f["gate"].startswith("G4b") for f in chk_fail["failures"]))
+        r_sup_fail = run_claims(self.ws, "status", "C2", "supported", "--by", "reviewer")
+        self.assertNotEqual(r_sup_fail.returncode, 0)
+
+        # Premature surrender with --require-diagnosis MUST be blocked before diagnose
+        r_surrender = run_claims(self.ws, "status", "C2", "unsupported", "--by", "reviewer", "--require-diagnosis")
+        self.assertNotEqual(r_surrender.returncode, 0)
+        self.assertIn("PREMATURE SURRENDER BLOCKED", r_surrender.stderr + r_surrender.stdout)
+
+        # Log L1/L2/L3 root-cause diagnosis, revise, and beat baseline (0.86 > 0.82)
+        r_diag = run_claims(
+            self.ws, "diagnose", "C2",
+            "--level", "theory_flaw",
+            "--finding", "Unnormalized regularizer collapsed gradient norm",
+            "--next-action", "Switch to scale-invariant spectral normalization",
+            "--theory-revised",
+        )
+        self.assertEqual(r_diag.returncode, 0)
+        run_claims(self.ws, "evidence", "C2", "--log", str(self.method_log), "--seeds", "3", "--selected-on", "valid", "--metric-value", "0.86", "--has-ci")
+        chk_pass = json.loads(run_claims(self.ws, "check", "--json").stdout)["C2"]
+        self.assertEqual(chk_pass["failures"], [])
+        r_sup_ok = run_claims(self.ws, "status", "C2", "supported", "--by", "reviewer")
+        self.assertEqual(r_sup_ok.returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

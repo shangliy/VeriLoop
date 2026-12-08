@@ -208,23 +208,24 @@ else:
 
 See `shared-references/experiment-integrity.md` for the full integrity protocol.
 
-### Step 4: Route Based on Verdict
+### Step 4: Route Based on Verdict (No-Premature-Surrender Protocol)
 
-#### `no` — Claim not supported
+> **Core Principle:** If an experiment underperforms or fails to beat the baseline, **do NOT merely disclose the failure and stop**. If the theory is sound, the experiment should work; if it does not work after verifying the code, the theory itself has a flaw or missing assumption that must be diagnosed and revised.
 
-1. Record postmortem in findings.md (Research Findings section):
-   - What was tested, what failed, hypotheses for why
-   - Constraints for future attempts (what NOT to try again)
-2. Update CLAUDE.md Pipeline Status
-3. Decide whether to pivot to next idea from IDEA_CANDIDATES.md or try an alternative approach
+#### `no` — Claim not supported / Method failed to beat baseline
+
+1. **Mandatory 3-Level Failure-to-Theory Escalation (before surrendering or switching ideas):**
+   - **L1 Implementation & Hyperparameter Audit (`impl_bug` / `hyperparam`):** Inspect training/eval code for bugs, loss scaling, gradient flow, numerical instability, or unfair tuning budget vs. the baseline. Fix and re-run if found.
+   - **L2 Intermediate Mechanism Verification (`mechanism_check`):** Directly measure the intermediate quantity predicted by your theory (e.g., variance, alignment, rank, calibration, convergence rate). Confirm whether the theoretical mechanism actually occurs in practice.
+   - **L3 Theory Diagnosis & Revision (`theory_flaw`):** If L1 is verified clean and L2 fails (or holds without lifting the primary metric), **diagnose the broken theoretical assumption explicitly**, revise the formulation/mechanism, and run a targeted verification experiment.
+2. Record every diagnostic cycle in `findings.md` AND `claims.py diagnose <id> --level ... --finding ... --next-action ...` (what failed, why the theory/code diverged, and the concrete next fix).
+3. Update CLAUDE.md Pipeline Status. Only abandon/kill an idea after exhausting L1 → L2 → L3 and documenting the exact broken assumption.
 
 #### `partial` — Claim partially supported
 
-1. Update the working claim to reflect what IS supported
-2. Record the gap in findings.md
-3. Design and run supplementary experiments to fill evidence gaps
-4. Re-run result-to-claim after supplementary experiments complete
-5. **Multiple rounds of `partial` on the same claim** → record analysis in findings.md, consider whether to narrow the claim scope or switch ideas
+1. Do **not** prematurely narrow the claim just to declare victory if the failure cases reveal an unfixed bug or theoretical blind spot.
+2. Run targeted **L1 → L2 → L3** analysis on the failing regimes/datasets first, optimize the method/theory, and re-run supplementary experiments.
+3. Re-run result-to-claim after the improved runs complete; only narrow the claim scope once remaining boundaries are proven to be genuine theoretical limits rather than fixable flaws.
 
 #### `yes` — Claim supported
 

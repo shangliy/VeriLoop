@@ -24,6 +24,11 @@ Unifies VeriLoop's local writing stack (`/paper-writing`, `/bestpaper-writing`, 
 
 ## Five-Phase Fused Workflow
 
+### Gate 0: Pre-Writing Theory-Consistency & Superiority Check (No Premature Surrender)
+**Before drafting a method paper:** verify that your method actually beats its strong baselines (`claims.py check` with `G4b`).
+- If results are poor or fail to beat the baseline, **STOP drafting** — do **not** treat "honest disclosure of weak results" as a shortcut to finish the paper.
+- Bounce back to `/research-loop` and run the **L1 (Implementation/Hyperparam Audit) → L2 (Intermediate Mechanism Verification) → L3 (Theory Revision & Re-Run)** loop (`claims.py diagnose`). If the theory is right, the experiment should work; if it still does not work after L1/L2 verification, the theory itself has a flaw that must be fixed first. Only write a negative-result/falsification paper when you have rigorously isolated and proven the exact broken theoretical assumption.
+
 ### Phase 0: Voice & Venue Calibration (Structural Only — Zero Prose Copying)
 1. **Venue Style Card** (`veriloop_write/stages/s8_style_card.py` or `/paper-writing — style-ref:`): Extract section cadence, theorem density, and lexical register from target-venue exemplars.
 2. **Author Personal Voice Calibration** (from `academic-research-skills`): If the author supplies 1–3 prior papers, compute a **structural cadence fingerprint** (sentence length mean/std, paragraph length, passive ratio, citation density) without copying prose:

@@ -14,7 +14,7 @@ wants the result also grades it. This skill separates the roles and makes the
 cheap checks mechanical, so reviewer attention goes to the questions a script
 cannot answer.
 
-Three rules carry most of the weight:
+Four rules carry most of the weight:
 
 1. **A number without a file is not evidence.** Results live in logs written
    by scripts; the report quotes them. `trace_numbers.py` checks this.
@@ -23,6 +23,25 @@ Three rules carry most of the weight:
    framing, and finally from the user.
 3. **Claims are fixed before evidence and every rewording is recorded.**
    `claims.py` holds the ledger and refuses "supported" until the gates pass.
+4. **No premature surrender — if your theory is right, the experiment should work.**
+   Honesty means never fabricating or hiding a poor result; it NEVER means
+   merely disclosing a sub-baseline result and stopping. When an experiment
+   underperforms or fails to beat a baseline, treat it as a falsification signal
+   and run the mandatory **L1 → L2 → L3 Failure-to-Theory Escalation Loop**
+   (logged via `claims.py diagnose`):
+   - **L1 Implementation & Protocol Audit (`impl_bug` / `hyperparam`):** Verify
+     no bug, loss-scale mismatch, gradient issue, data bug, or under-tuned LR/schedule
+     broke the implementation of the theory.
+   - **L2 Intermediate Mechanism Probe (`mechanism_check`):** Directly measure
+     the intermediate quantity the theory predicts (e.g., variance reduction,
+     gradient alignment, spectrum/rank, convergence rate). If it does not move
+     as predicted, diagnose why before touching hyperparameters blindly.
+   - **L3 Theory Revision & Structural Pivot (`theory_flaw`):** If L1 is clean
+     and L2 fails—or L2 moves without improving the target metric—**the theory
+     itself has a flaw or missing assumption**. Explicitly revise the mathematical
+     formulation/mechanism and re-run until the revised theory genuinely beats
+     the baseline (verified by `G4b`), or until you rigorously prove the exact
+     broken theoretical assumption across orthogonal repairs.
 
 `SKILL_DIR` = the directory of this file. Scripts are stdlib-only Python.
 

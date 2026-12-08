@@ -215,6 +215,28 @@ def gates(c, ws):
     need = [b for b in c.get("baselines", []) if b not in arms]
     out.append(("G4 baselines run", not need, "no evidence for: " + ", ".join(need) if need else ""))
 
+    # G4b (optional when direction + metric_value are recorded): method must actually beat baselines
+    direction = c.get("direction")
+    m_vals = [float(e["metric_value"]) for e in method_ev if e.get("metric_value") is not None]
+    b_vals_by_arm: dict[str, list[float]] = {}
+    for e in baseline_ev:
+        if e.get("arm") and e.get("metric_value") is not None:
+            b_vals_by_arm.setdefault(e["arm"], []).append(float(e["metric_value"]))
+    if direction in ("higher", "lower") and m_vals and b_vals_by_arm:
+        best_m = max(m_vals) if direction == "higher" else min(m_vals)
+        not_beaten = []
+        for arm, vals in sorted(b_vals_by_arm.items()):
+            best_b = max(vals) if direction == "higher" else min(vals)
+            beats = (best_m > best_b) if direction == "higher" else (best_m < best_b)
+            if not beats:
+                not_beaten.append(f"{arm} ({best_b:g} vs method {best_m:g})")
+        detail = (
+            "method failed to beat baseline(s) [" + ", ".join(not_beaten)
+            + "] — do NOT merely disclose; audit impl/mechanism/theory and iterate (`claims.py diagnose`)"
+            if not_beaten else ""
+        )
+        out.append(("G4b beats pre-registered baselines", not not_beaten, detail))
+
     # G5: ablations — require ablated >= changes - 1 AND actual ablation log on disk when changes > 1
     non_base = [e for e in ev if _entry_role(e) in ("method", "ablation")]
     ch = max([int(e.get("changes", 1)) for e in non_base] or [1])
@@ -286,12 +308,12 @@ def cmd_add(a, db):
     ts = now()
     seq = next_seq(db)
     db["claims"][a.id] = {
-        "text": a.text, "metric": a.metric, "select_on": a.select_on, "seeds_planned": a.seeds,
+        "text": a.text, "metric": a.metric, "direction": a.direction, "select_on": a.select_on, "seeds_planned": a.seeds,
         "require_ci": (not a.no_require_ci) if a.seeds >= 3 else bool(a.require_ci),
         "baselines": [b.strip() for b in (a.baselines or "").split(",") if b.strip()],
         "kill": a.kill, "scope": a.scope, "status": "proposed", "registered": ts,
         "history": [{"seq": seq, "at": ts, "text": a.text, "why": "registered"}],
-        "evidence": [], "status_log": [],
+        "evidence": [], "diagnoses": [], "status_log": [],
     }
     print(f"registered {a.id}")
 
@@ -327,6 +349,7 @@ def cmd_evidence(a, db):
         "n": a.n,
         "changes": a.changes,
         "ablated": a.ablated,
+        "metric_value": a.metric_value,
         "has_ci": True if a.has_ci else None,
         "complete_marker": a.complete_marker,
         "note": a.note,
@@ -348,6 +371,21 @@ def cmd_revise(a, db):
     print(f"{a.id} revised ({len(c['history']) - 1} revisions so far, seq={seq}); status is now {c['status']}")
 
 
+def cmd_diagnose(a, db):
+    """Record structured L1/L2/L3 root-cause diagnosis when results underperform or miss baseline."""
+    c = get(db, a.id)
+    rec = {
+        "seq": next_seq(db),
+        "at": now(),
+        "level": a.level,
+        "finding": a.finding,
+        "next_action": a.next_action,
+        "theory_revised": bool(a.theory_revised),
+    }
+    c.setdefault("diagnoses", []).append(rec)
+    print(f"diagnosis added to {a.id} (#{len(c['diagnoses'])}, level={a.level}, theory_revised={rec['theory_revised']})")
+
+
 def cmd_status(a, db):
     c = get(db, a.id)
     if a.status == "supported":
@@ -359,6 +397,20 @@ def cmd_status(a, db):
                 f"{'pilot' if any(g.startswith('G2') for g, _ in failed) else 'partial'}", 1)
         if failed and a.by != "user":
             die("only the user can waive a gate (--by user --waive 'reason')", 1)
+    if a.status in ("unsupported", "refuted"):
+        diags = c.get("diagnoses", [])
+        if a.require_diagnosis and not diags:
+            die(
+                f"PREMATURE SURRENDER BLOCKED for {a.id}: cannot mark '{a.status}' without recorded "
+                "root-cause diagnosis. If the theory is right, the experiment should work; otherwise "
+                "diagnose impl/hyperparam/mechanism/theory via `claims.py diagnose` and iterate first.",
+                1,
+            )
+        if not diags:
+            print(
+                f"WARN: marking {a.id} as '{a.status}' with 0 root-cause diagnoses recorded; "
+                "prefer `claims.py diagnose` (impl_bug -> mechanism_check -> theory_flaw) before surrendering."
+            )
     c["status_log"].append({k: v for k, v in {"at": now(), "from": c["status"], "to": a.status,
                                               "by": a.by, "waive": a.waive}.items() if v})
     c["status"] = a.status
@@ -412,6 +464,10 @@ def cmd_show(a, db):
         for e in c["evidence"]:
             compact = {k: (v[:12] if k == "sha256" else v) for k, v in e.items()}
             print("     " + "  ".join(f"{k}={v}" for k, v in compact.items()))
+        if c.get("diagnoses"):
+            print("   diagnoses (impl -> mechanism -> theory):")
+            for dg in c["diagnoses"]:
+                print(f"     [seq={dg['seq']}] {dg['at']} ({dg['level']}, theory_revised={dg.get('theory_revised', False)}): {dg['finding']} -> next: {dg['next_action']}")
         for s in c["status_log"]:
             print("   status: " + "  ".join(f"{k}={v}" for k, v in s.items()))
 
@@ -422,7 +478,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("add"); p.add_argument("id"); p.add_argument("--text", required=True)
-    p.add_argument("--metric", required=True); p.add_argument("--select-on", default="valid")
+    p.add_argument("--metric", required=True); p.add_argument("--direction", choices=["higher", "lower"])
+    p.add_argument("--select-on", default="valid")
     p.add_argument("--seeds", type=int, default=3); p.add_argument("--baselines")
     p.add_argument("--kill", required=True, help="observation after which this claim is dropped")
     p.add_argument("--scope", help="scale / datasets the claim is limited to")
@@ -439,15 +496,25 @@ def main():
     p.add_argument("--selected-on", choices=["valid", "test", "none", "unknown"], required=True)
     p.add_argument("--n", type=int); p.add_argument("--changes", type=int, help="number of things changed vs baseline")
     p.add_argument("--ablated", type=int, help="how many changes have their own ablation run")
+    p.add_argument("--metric-value", type=float, help="logged primary metric value for G4b baseline-superiority check")
     p.add_argument("--has-ci", action="store_true", help="assert and verify this log contains CI/±/p-value")
     p.add_argument("--complete-marker", help="required completion string in log (blocks truncated runs)")
     p.add_argument("--note"); p.set_defaults(fn=cmd_evidence)
+
+    p = sub.add_parser("diagnose")
+    p.add_argument("id")
+    p.add_argument("--level", choices=["impl_bug", "hyperparam", "mechanism_check", "theory_flaw"], required=True)
+    p.add_argument("--finding", required=True, help="concrete diagnostic finding explaining why results missed baseline")
+    p.add_argument("--next-action", required=True, help="specific code, mechanism, or theoretical fix to execute next")
+    p.add_argument("--theory-revised", action="store_true", help="flag that the underlying theoretical assumption/formulation was revised")
+    p.set_defaults(fn=cmd_diagnose)
 
     p = sub.add_parser("revise"); p.add_argument("id"); p.add_argument("--text", required=True)
     p.add_argument("--why", required=True); p.set_defaults(fn=cmd_revise)
 
     p = sub.add_parser("status"); p.add_argument("id"); p.add_argument("status", choices=STATUSES)
     p.add_argument("--by", choices=["reviewer", "user", "executor"], required=True); p.add_argument("--waive")
+    p.add_argument("--require-diagnosis", action="store_true", help="block unsupported/refuted surrender unless root-cause diagnoses are logged")
     p.set_defaults(fn=cmd_status)
 
     p = sub.add_parser("check"); p.add_argument("--json", action="store_true"); p.set_defaults(fn=cmd_check)
@@ -456,7 +523,7 @@ def main():
     a = ap.parse_args()
     db = load(a.workspace)
     a.fn(a, db)
-    if a.cmd in ("add", "evidence", "revise", "status"):
+    if a.cmd in ("add", "evidence", "diagnose", "revise", "status"):
         save(a.workspace, db)
 
 
