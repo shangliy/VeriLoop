@@ -1,12 +1,14 @@
-# VeriLoop v5.4 全渠道中英文宣发与媒体投稿包（Launch & Media Kit）
+# VeriLoop v5.5 全渠道中英文宣发与媒体投稿包（Launch & Media Kit）
 
 > **事实核验基准（所有数字均来自仓库已提交原始日志，可直接复现）：**
-> - 核心依赖：**纯 Python 3.10+ 标准库（`dependencies = []`）**，**`106` 项可验证单测 + `6` 项技能目录测试全绿**；
+> - 论文地址：**`https://arxiv.org/abs/2611.38363`**（v2 更新包已打包至 `paper/arxiv_submission.tar.gz`，正文严格 8 页 ICML 格式，`217/217` 数值 100% 溯源）；
+> - 核心依赖：**纯 Python 3.10+ 标准库（`dependencies = []`）**，**`119` 项可验证单测 + `6` 项技能目录测试全绿**；
 > - 冻结基准（`16` 个 SHA-256 工作区、`245` 次配对审稿）：Layer-1 零成本阻断 **`71.4%`** 缺陷工作区，Layer-2 补全至 **`100.0%`** Recall；`21` 个严格未见 `SciIntegrity-Bench` 场景 **`0.0%`** AST 误报、**`0.69%`** 数值级误报；
 > - **受控样本外写作/排版/图表门控基准（`eval/v3_manuscript_gates/v3_gate_summary.txt`，`N = 100`）**：**`92.00%`** 样本外 Recall（95% Wilson CI `[81.16%, 96.85%]`）、**`100.00%`** Precision、**`95.83%`** F1、**`0.00%`** FPR（95% CI `[0.00%, 7.13%]`）；**单调不退化回滚消融（`N = 20`）**将改稿退化率从 **`40.00%`** 降至 **`0.00%`**、G8 事实保真率从 **`60.00%`** 升至 **`100.00%`**、盲评 SxS **`8 胜 12 平 0 负`**；
+> - **全生态论文写作融合（`paper-writing-fusion` + `./veriloop reverse-outline`）**：将彭思达逆向大纲、PaperSpine 论证矩阵、Nature 精炼表达、个人文风校准、实证锚点分离与反防御写作转化为零依赖确定性检查；
 > - 第三方真实外审：零成本法医审计 **`7` 篇 `HKUDS/AI-Researcher` 官方展示论文**，抓出 **`25` 处无日志/超日志表格数字**（`0/79` AST 误报）；本地 RTX 3060 Ti 三领域（CV / GNN / RecSys）**`115` 次实跑**，**`416/416`（100.0%）** PDF 展开数字溯源；
-> - Scale AI **RSI Bench** 纯 CPU 3 题零泄漏盲测：**`overall_normalized_best = 0.3755`**（`0` invalid，`online-feature-scheduling` **`78.13`** `+49.35%` vs Ref，`projected-graph-navigation` **`55.58`** 超 PVLDB RoarGraph Ref `+5.58`，`anytime-valid-improvement-auditor` **`3992.63`** `+2.93%`）。
-> - 项目地址：`https://github.com/shangliy/VeriLoop` · 在线交互主页：`https://shangliy.github.io/VeriLoop/`
+> - Scale AI **RSI Bench**：纯 CPU 3 题零泄漏本地盲测 **`overall_normalized_best = 0.3755`**；**Live Modal + Harbor + Gemini 全自动端到端实测**（3 题标准 Modal CPU 任务，`0/3` invalid、`0/3` 异常，隐藏测试平均归一化 **`+0.2096`**：`online-feature-scheduling` **`52.31 → 58.22`**, `projected-graph-navigation` **`0.00 → 50.49`**，`wanda-llm-pruning` 零退化保底 **`43.74`**）。
+> - 项目地址：`https://github.com/shangliy/VeriLoop` · 论文：`https://arxiv.org/abs/2611.38363` · 在线交互主页：`https://shangliy.github.io/VeriLoop/`
 
 ---
 
@@ -95,9 +97,10 @@
 ```text
 We built VeriLoop: a zero-dependency fail-closed verification kernel (G1–G10) for AI research agents.
 
-Every number traces to a raw log. Fake citations get quarantined. Regressive edits revert. "Unresolved" is a valid landing.
+Every number traces to a raw log. Fake citations get quarantined. Regressive edits revert.
 
-https://github.com/shangliy/VeriLoop
+Paper: https://arxiv.org/abs/2611.38363
+Code: https://github.com/shangliy/VeriLoop
 ```
 
 ### 单条直发版 — 中文（208 / 280）

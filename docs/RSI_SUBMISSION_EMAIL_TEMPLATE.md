@@ -97,6 +97,7 @@ Please let us know if you need any additional logs, preferred backing-model sett
 Best regards,
 Shanglin Yang (on behalf of the VeriLoop authors)
 GitHub: https://github.com/shangliy/VeriLoop
+Paper: https://arxiv.org/abs/2611.38363
 Project Page: https://shangliy.github.io/VeriLoop/
 Email: <YOUR_PREFERRED_CONTACT_EMAIL>
 ```

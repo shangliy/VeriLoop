@@ -2,11 +2,15 @@ cff-version: 1.2.0
 message: "If you use VeriLoop in academic research, auditing, or autonomous research pipelines, please cite it using these metadata."
 type: software
 title: "VeriLoop: Full-Stack Autonomous Research Engine & Deterministic Verification Kernel"
-version: 5.4.0
+version: 5.5.0
 date-released: 2026-12-07
 license: MIT
 repository-code: "https://github.com/shangliy/VeriLoop"
 url: "https://shangliy.github.io/VeriLoop/"
+identifiers:
+  - type: other
+    value: "arXiv:2611.38363"
+    description: "Companion arXiv preprint"
 authors:
   - family-names: Yang
     given-names: Shanglin
@@ -37,4 +41,5 @@ preferred-citation:
     - family-names: Liu
       given-names: Yuhong
   year: 2026
-  url: "https://github.com/shangliy/VeriLoop"
+  journal: "arXiv preprint arXiv:2611.38363"
+  url: "https://arxiv.org/abs/2611.38363"

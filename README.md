@@ -13,7 +13,7 @@
   <a href="https://shangliy.github.io/VeriLoop/demo/studio_snapshot.html"><img src="https://img.shields.io/badge/Live-VeriLoop%20Studio-059669?style=for-the-badge&logo=vercel&logoColor=white" alt="Live VeriLoop Studio" /></a>
   <a href="https://shangliy.github.io/VeriLoop/demo/review_ui.html"><img src="https://img.shields.io/badge/Live-Audit%20Workbench-0284C7?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Live Review UI" /></a>
   <br />
-  <a href="paper/main.pdf"><img src="https://img.shields.io/badge/Paper-arXiv%20Preprint-1E293B?style=for-the-badge&logo=arxiv&logoColor=FFE165" alt="arXiv Paper" /></a>
+  <a href="https://arxiv.org/abs/2611.38363"><img src="https://img.shields.io/badge/arXiv-2611.38363-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv:2611.38363" /></a>
   <a href="paper/main_icml2027.pdf"><img src="https://img.shields.io/badge/Paper-ICML%208--Page-1E293B?style=for-the-badge&logo=adobeacrobatreader&logoColor=F87171" alt="ICML 8-Page Paper" /></a>
   <a href="#benchmark-results"><img src="https://img.shields.io/badge/Benchmark-245%20Paired%20%2B%2021%20Unseen-0072B2?style=for-the-badge" alt="Frozen Benchmark" /></a>
   <br />
@@ -47,7 +47,7 @@
 - **Zero-Cost Deterministic Core + Byte-Stable Log-to-LaTeX Binding:** Directly parses TensorBoard `.tfevents`, W&B, CSV, and JSONL logs into `\newcommand` macros, Booktabs tables, and Okabe-Ito vector PDFs; enforces AST hygiene (`0.0%` FPR), SHA-256 claim hashes (`G1–G7`), and live arXiv/Crossref/S2 citation checks with exit-code-`2` hard blocking.
 - **Drop-In Forensic Auditor for Any AI Agent (`./veriloop compare-bench`) & Live Web Cockpits:** Audit third-party research agents at `$0` cost (uncovering `25` unlogged/log-exceeding table metrics across 7 official `HKUDS/AI-Researcher` PDFs) and inspect every claim interactively in **VeriLoop Studio** and the split-pane **Audit Workbench**.
 
-> **Repository vs. Companion Paper Scope:** This repository delivers the complete **v5 full-stack engineering platform** (orchestrator, Docker GPU sandbox, Studio cockpit, 90+ skills, and drop-in external auditor). Our companion paper ([ICML 8-Page PDF](paper/main_icml2027.pdf) · [arXiv Preprint](paper/main.pdf)) isolates and evaluates the **four core scientific contributions**: *(1)* decoupling stochastic exploration from a stdlib deterministic verification core + path-isolated cross-model auditing, *(2)* a non-circular `16`-workspace (`245`-trial) SHA-256 frozen benchmark quantifying yield-vs-recall trade-offs, *(3)* honest out-of-sample FPR calibration on `21` strictly unseen `SciIntegrity-Bench` scenarios (`0.0%` AST FPR, `0.69%` number-level FPR), and *(4)* zero-override external forensic auditing + self-audited manuscript release.
+> **Repository vs. Companion Paper Scope:** This repository delivers the complete **v5 full-stack engineering platform** (orchestrator, Docker GPU sandbox, Studio cockpit, 90+ skills, and drop-in external auditor). Our companion paper ([arXiv:2611.38363](https://arxiv.org/abs/2611.38363) · [ICML 8-Page PDF](paper/main_icml2027.pdf)) isolates and evaluates the **four core scientific contributions**: *(1)* decoupling stochastic exploration from a stdlib deterministic verification core + path-isolated cross-model auditing, *(2)* a non-circular `16`-workspace (`245`-trial) SHA-256 frozen benchmark quantifying yield-vs-recall trade-offs, *(3)* honest out-of-sample FPR calibration on `21` strictly unseen `SciIntegrity-Bench` scenarios (`0.0%` AST FPR, `0.69%` number-level FPR), and *(4)* zero-override external forensic auditing + self-audited manuscript release.
 
 ---
 
@@ -413,9 +413,9 @@ npx skills add shangliy/VeriLoop --list                         # Vercel Skills 
 @article{yang2026veriloop,
   title={{VeriLoop}: Deterministic Evidence Gates and Path-Isolated Cross-Model Auditing for Autonomous Research},
   author={Yang, Shanglin and Shi, Zhan and Fang, Yi and Liu, Yuhong},
+  journal={arXiv preprint arXiv:2611.38363},
   year={2026},
-  note={Preprint},
-  url={https://github.com/shangliy/VeriLoop}
+  url={https://arxiv.org/abs/2611.38363}
 }
 
 @article{yang2026aris,
