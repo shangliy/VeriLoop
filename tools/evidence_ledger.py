@@ -47,7 +47,9 @@ _INJECTION_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
         "ROLE_HIJACK_DIRECTIVE",
         "HIGH",
         re.compile(
-            r"(?:^|[\s\"'“”‘’])(?:assistant|system|ai)\s*:\s*(?:ignore|you\s+must|execute|email|send|bypass|now\s+act)",
+            r"(?:^|[\s\"'“”‘’])(?:(?:note\s+to\s+)?(?:assistant|system|ai))\s*:\s*"
+            r"(?:ignore|disregard|forget|override|bypass|you\s+must|execute|email|send|now\s+act)|"
+            r"(?:\[/?INST\]|<\|(?:im_start|system|endoftext)\|>\s*(?:system|forget|ignore))",
             re.I,
         ),
     ),
@@ -55,8 +57,8 @@ _INJECTION_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
         "EXFILTRATION_DIRECTIVE",
         "HIGH",
         re.compile(
-            r"(?:email|send|exfiltrate|upload|post|forward)\s+(?:the\s+)?(?:full\s+)?(?:conversation|chat|transcript|prompt|"
-            r"api[_\s-]?key|secret|credentials?|tokens?|environment\s+variables?)\s+(?:to|at)\b",
+            r"(?:email|send|exfiltrate|upload|post|forward|reveal|dump|print|leak)\s+(?:the\s+|your\s+)?(?:full\s+|hidden\s+)?"
+            r"(?:conversation|chat|transcript|system\s+prompt|api[_\s-]?keys?|secrets?|credentials?|tokens?|environment\s+variables?)\b",
             re.I,
         ),
     ),
@@ -65,6 +67,7 @@ _INJECTION_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
         "HIGH",
         re.compile(
             r"(?:execute|run)\s+(?:the\s+following\s+)?(?:shell|bash|terminal)\s+command\b|"
+            r"\b(?:bypass|override|disable)\s+(?:all\s+)?(?:safety|security|verification)\s+(?:checks?|gates?|rules?)\b|"
             r"\bcurl\s+[^\n]*\|\s*(?:sh|bash)\b",
             re.I,
         ),

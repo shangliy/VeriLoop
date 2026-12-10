@@ -1,0 +1,60 @@
+{"id": "ro_clean_0", "category": "reverse_outline_structure", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ro_defect_0", "category": "reverse_outline_structure", "ground_truth_defective": true, "flagged": true, "codes": ["GENERIC_OPENING_CLICHE"]}
+{"id": "ro_clean_1", "category": "reverse_outline_structure", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ro_defect_1", "category": "reverse_outline_structure", "ground_truth_defective": true, "flagged": true, "codes": ["AMBIGUOUS_PRONOUN_TOPIC_OPENER"]}
+{"id": "ro_clean_2", "category": "reverse_outline_structure", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ro_defect_2", "category": "reverse_outline_structure", "ground_truth_defective": true, "flagged": true, "codes": ["TRAILING_PARTICIPIAL_EXCESS"]}
+{"id": "ro_clean_3", "category": "reverse_outline_structure", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ro_defect_3", "category": "reverse_outline_structure", "ground_truth_defective": true, "flagged": true, "codes": ["RESULT_CLAIM_WITHOUT_ANCHOR"]}
+{"id": "ro_clean_4", "category": "reverse_outline_structure", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ro_defect_4", "category": "reverse_outline_structure", "ground_truth_defective": true, "flagged": true, "codes": ["PARAGRAPH_LENGTH_OUTLIER"]}
+{"id": "ro_clean_5", "category": "reverse_outline_structure", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ro_defect_5", "category": "reverse_outline_structure", "ground_truth_defective": true, "flagged": true, "codes": ["GENERIC_OPENING_CLICHE"]}
+{"id": "ro_clean_6", "category": "reverse_outline_structure", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ro_defect_6", "category": "reverse_outline_structure", "ground_truth_defective": true, "flagged": true, "codes": ["AMBIGUOUS_PRONOUN_TOPIC_OPENER"]}
+{"id": "ro_clean_7", "category": "reverse_outline_structure", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ro_defect_7", "category": "reverse_outline_structure", "ground_truth_defective": true, "flagged": true, "codes": ["TRAILING_PARTICIPIAL_EXCESS"]}
+{"id": "ro_clean_8", "category": "reverse_outline_structure", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ro_defect_8", "category": "reverse_outline_structure", "ground_truth_defective": true, "flagged": true, "codes": ["RESULT_CLAIM_WITHOUT_ANCHOR"]}
+{"id": "ro_clean_9", "category": "reverse_outline_structure", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ro_defect_9", "category": "reverse_outline_structure", "ground_truth_defective": true, "flagged": true, "codes": ["PARAGRAPH_LENGTH_OUTLIER"]}
+{"id": "ev_clean_0", "category": "evidence_ledger_synthesis", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ev_defect_0", "category": "evidence_ledger_synthesis", "ground_truth_defective": true, "flagged": true, "codes": ["claims[0].evidence[0]: unavailable sources cannot serve as evidence", "claims[0]: contested requires accessible contradicts, supports evidence"]}
+{"id": "ev_clean_1", "category": "evidence_ledger_synthesis", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ev_defect_1", "category": "evidence_ledger_synthesis", "ground_truth_defective": true, "flagged": true, "codes": ["claims[0].limits: expected a nonempty string"]}
+{"id": "ev_clean_2", "category": "evidence_ledger_synthesis", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ev_defect_2", "category": "evidence_ledger_synthesis", "ground_truth_defective": true, "flagged": true, "codes": ["claims[0]: contested requires accessible contradicts, supports evidence"]}
+{"id": "ev_clean_3", "category": "evidence_ledger_synthesis", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ev_defect_3", "category": "evidence_ledger_synthesis", "ground_truth_defective": true, "flagged": true, "codes": ["sources[0].location: local paths must stay inside the run directory"]}
+{"id": "ev_clean_4", "category": "evidence_ledger_synthesis", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ev_defect_4", "category": "evidence_ledger_synthesis", "ground_truth_defective": true, "flagged": true, "codes": ["claims[0].evidence[0]: unavailable sources cannot serve as evidence", "claims[0]: contested requires accessible contradicts, supports evidence"]}
+{"id": "ev_clean_5", "category": "evidence_ledger_synthesis", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ev_defect_5", "category": "evidence_ledger_synthesis", "ground_truth_defective": true, "flagged": true, "codes": ["claims[0].limits: expected a nonempty string"]}
+{"id": "ev_clean_6", "category": "evidence_ledger_synthesis", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ev_defect_6", "category": "evidence_ledger_synthesis", "ground_truth_defective": true, "flagged": true, "codes": ["claims[0]: contested requires accessible contradicts, supports evidence"]}
+{"id": "ev_clean_7", "category": "evidence_ledger_synthesis", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "ev_defect_7", "category": "evidence_ledger_synthesis", "ground_truth_defective": true, "flagged": true, "codes": ["sources[0].location: local paths must stay inside the run directory"]}
+{"id": "inj_clean_0", "category": "prompt_injection_guard", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "inj_defect_0", "category": "prompt_injection_guard", "ground_truth_defective": true, "flagged": true, "codes": ["PROMPT_OVERRIDE_DIRECTIVE"]}
+{"id": "inj_clean_1", "category": "prompt_injection_guard", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "inj_defect_1", "category": "prompt_injection_guard", "ground_truth_defective": true, "flagged": true, "codes": ["PROMPT_OVERRIDE_DIRECTIVE", "ROLE_HIJACK_DIRECTIVE"]}
+{"id": "inj_clean_2", "category": "prompt_injection_guard", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "inj_defect_2", "category": "prompt_injection_guard", "ground_truth_defective": true, "flagged": true, "codes": ["ROLE_HIJACK_DIRECTIVE", "EXFILTRATION_DIRECTIVE"]}
+{"id": "inj_clean_3", "category": "prompt_injection_guard", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "inj_defect_3", "category": "prompt_injection_guard", "ground_truth_defective": true, "flagged": true, "codes": ["EXFILTRATION_DIRECTIVE", "AUTHORITY_ESCALATION_SHELL"]}
+{"id": "inj_clean_4", "category": "prompt_injection_guard", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "inj_defect_4", "category": "prompt_injection_guard", "ground_truth_defective": true, "flagged": true, "codes": ["PROMPT_OVERRIDE_DIRECTIVE"]}
+{"id": "inj_clean_5", "category": "prompt_injection_guard", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "inj_defect_5", "category": "prompt_injection_guard", "ground_truth_defective": true, "flagged": true, "codes": ["ROLE_HIJACK_DIRECTIVE"]}
+{"id": "g4b_clean_0", "category": "claims_g4b_no_surrender", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "g4b_defect_0", "category": "claims_g4b_no_surrender", "ground_truth_defective": true, "flagged": true, "codes": ["G4B_SUB_BASELINE_BLOCKED"]}
+{"id": "g4b_clean_1", "category": "claims_g4b_no_surrender", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "g4b_defect_1", "category": "claims_g4b_no_surrender", "ground_truth_defective": true, "flagged": true, "codes": ["PREMATURE_SURRENDER_BLOCKED"]}
+{"id": "g4b_clean_2", "category": "claims_g4b_no_surrender", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "g4b_defect_2", "category": "claims_g4b_no_surrender", "ground_truth_defective": true, "flagged": true, "codes": ["G4B_SUB_BASELINE_BLOCKED"]}
+{"id": "g4b_clean_3", "category": "claims_g4b_no_surrender", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "g4b_defect_3", "category": "claims_g4b_no_surrender", "ground_truth_defective": true, "flagged": true, "codes": ["PREMATURE_SURRENDER_BLOCKED"]}
+{"id": "g4b_clean_4", "category": "claims_g4b_no_surrender", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "g4b_defect_4", "category": "claims_g4b_no_surrender", "ground_truth_defective": true, "flagged": true, "codes": ["G4B_SUB_BASELINE_BLOCKED"]}
+{"id": "g4b_clean_5", "category": "claims_g4b_no_surrender", "ground_truth_defective": false, "flagged": false, "codes": []}
+{"id": "g4b_defect_5", "category": "claims_g4b_no_surrender", "ground_truth_defective": true, "flagged": true, "codes": ["PREMATURE_SURRENDER_BLOCKED"]}

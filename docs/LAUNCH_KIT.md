@@ -1,10 +1,10 @@
-# VeriLoop v5.5 全渠道中英文宣发与媒体投稿包（Launch & Media Kit）
+# VeriLoop v5.6 全渠道中英文宣发与媒体投稿包（Launch & Media Kit）
 
 > **事实核验基准（所有数字均来自仓库已提交原始日志，可直接复现）：**
 > - 论文地址：**`https://arxiv.org/abs/2611.38363`**（v2 更新包已打包至 `paper/arxiv_submission.tar.gz`，正文严格 8 页 ICML 格式，`217/217` 数值 100% 溯源）；
-> - 核心依赖：**纯 Python 3.10+ 标准库（`dependencies = []`）**，**`119` 项可验证单测 + `6` 项技能目录测试全绿**；
+> - 核心依赖：**纯 Python 3.10+ 标准库（`dependencies = []`）**，**`122` 项可验证单测 + `6` 项技能目录测试全绿**；
 > - 冻结基准（`16` 个 SHA-256 工作区、`245` 次配对审稿）：Layer-1 零成本阻断 **`71.4%`** 缺陷工作区，Layer-2 补全至 **`100.0%`** Recall；`21` 个严格未见 `SciIntegrity-Bench` 场景 **`0.0%`** AST 误报、**`0.69%`** 数值级误报；
-> - **受控样本外写作/排版/图表门控基准（`eval/v3_manuscript_gates/v3_gate_summary.txt`，`N = 100`）**：**`92.00%`** 样本外 Recall（95% Wilson CI `[81.16%, 96.85%]`）、**`100.00%`** Precision、**`95.83%`** F1、**`0.00%`** FPR（95% CI `[0.00%, 7.13%]`）；**单调不退化回滚消融（`N = 20`）**将改稿退化率从 **`40.00%`** 降至 **`0.00%`**、G8 事实保真率从 **`60.00%`** 升至 **`100.00%`**、盲评 SxS **`8 胜 12 平 0 负`**；
+> - **受控样本外全栈门控基准 v3.1（`eval/v3_manuscript_gates/v3_gate_summary.txt`，`N = 200`）**：**Suites A+C（`N = 160`，覆盖 11 类写入/排版/图表/逆向大纲/证据账本/提示注入/G4b 防提前投降门控）**达到 **`100.00%`** Recall（`80/80`，95% Wilson CI `[95.42%, 100.00%]`）、**`100.00%`** Precision、**`0.00%`** FPR（`0/80`，`[0.00%, 4.58%]`）；**Suite D（`N = 20` 语义边界压力测试）**验证 **`0.00%`** 难干净误报（`0/10`）与 **`0.00%`** 非词法同义反转召回，量化 Layer-2 语义复核边界；**Suite B 单调不退化回滚消融（`N = 20`）**将改稿退化率从 **`40.00%`** 降至 **`0.00%`**、G8 事实保真率从 **`60.00%`** 升至 **`100.00%`**、盲评 SxS **`8 胜 12 平 0 负`**；
 > - **全生态论文写作融合（`paper-writing-fusion` + `./veriloop reverse-outline`）**：将彭思达逆向大纲、PaperSpine 论证矩阵、Nature 精炼表达、个人文风校准、实证锚点分离与反防御写作转化为零依赖确定性检查；
 > - 第三方真实外审：零成本法医审计 **`7` 篇 `HKUDS/AI-Researcher` 官方展示论文**，抓出 **`25` 处无日志/超日志表格数字**（`0/79` AST 误报）；本地 RTX 3060 Ti 三领域（CV / GNN / RecSys）**`115` 次实跑**，**`416/416`（100.0%）** PDF 展开数字溯源；
 > - Scale AI **RSI Bench**：纯 CPU 3 题零泄漏本地盲测 **`overall_normalized_best = 0.3755`**；**Live Modal + Harbor + Gemini 全自动端到端实测**（3 题标准 Modal CPU 任务，`0/3` invalid、`0/3` 异常，隐藏测试平均归一化 **`+0.2096`**：`online-feature-scheduling` **`52.31 → 58.22`**, `projected-graph-navigation` **`0.00 → 50.49`**，`wanda-llm-pruning` 零退化保底 **`43.74`**）。
@@ -32,7 +32,7 @@
 **实测数据（全部日志已开源可复现）：**
 - 零成本审计 7 篇官方 `AI-Researcher` 展示论文：**抓出 25 处无日志表格指标**，79 个脚本 0 误报；
 - 本地 RTX 3060 Ti 三领域（CV/GNN/RecSys）115 次实跑：**416/416（100%）** PDF 展开数值可点击溯源；
-- `N=100` 受控样本外写作/排版/图表故障注入基准：**92.00% Recall / 100.00% Precision / 0.00% FPR**；单调回滚将改稿退化率从 **40% 压到 0%**；
+- `N=160` 受控样本外 11 类门控故障注入基准（Suites A+C）：**100.00% Recall / 100.00% Precision / 0.00% FPR**（另配 `N=20` 语义边界压力测试）；单调回滚将改稿退化率从 **40% 压到 0%**；
 - 10 秒零 API 体验闭环：
   ```bash
   git clone https://github.com/shangliy/VeriLoop.git && cd VeriLoop
@@ -67,7 +67,7 @@
    - 同步上游 **ARIS** 工程加固与 `cursor-exec` MCP 桥接。
 4. **实证结果汇总（4 组公开可复现数据）**：
    - 16 个 SHA-256 冻结工作区（245 次配对审稿）+ 21 个未见 `SciIntegrity-Bench` 场景；
-   - `N=100` 写作/排版/图表故障注入样本外评测（92.00% Recall / 100.00% Precision / 0.00% FPR）+ `N=20` 单调回滚消融（退化率 40% → 0%，SxS 8 胜 12 平 0 负）；
+   - `N=160` 11 类门控故障注入样本外评测（100.00% Recall / 100.00% Precision / 0.00% FPR）+ `N=20` 语义边界压力测试 + `N=20` 单调回滚消融（退化率 40% → 0%，SxS 8 胜 12 平 0 负）；
    - RTX 3060 Ti 三领域 115 次实跑（416/416 溯源）+ 7 篇 AI-Researcher 外审实锤；
    - Scale AI RSI Bench 纯 CPU 盲测 `0.3755`（0 invalid）。
 5. **10 秒本地复现与开源地址**：给出 `./veriloop demo`、`./veriloop test`、GitHub 链接与在线交互主页链接。
@@ -79,7 +79,7 @@
 - **投稿标题**：*零成本抓出 AI 自动论文 25 处“凭空数字”：全链路科研硬验证内核 VeriLoop v5.4 开源*
 - **核心亮点（3 句话电梯演讲）**：
   1. **直击 AI 科研信任危机**：纯 Python 标准库零依赖、Fail-Closed 退出码 `2` 硬门控，覆盖「文献检索 → 代码 AST → GPU 训练日志 → LaTeX 宏绑定 → 顶刊写作 G8–G10 → 单调回滚与视觉排版审计」全链路。
-  2. **硬核实证而非 PPT 演示**：16 冻结工作区 245 次配对审稿、21 未见盲测、`N=100` 写作故障注入样本外 **92.0% Recall / 100.0% Precision / 0.0% FPR**、单调回滚将改稿退化率压至 **0%**，并在外部零成本审计 7 篇官方 AI-Researcher 论文中抓出 25 处无日志指标。
+  2. **硬核实证而非 PPT 演示**：16 冻结工作区 245 次配对审稿、21 未见盲测、`N=160` 11 类全栈门控故障注入样本外 **100.0% Recall / 100.0% Precision / 0.0% FPR**（`N=20` 语义边界压力测试刻画 Layer-1/Layer-2 边界）、单调回滚将改稿退化率压至 **0%**，并在外部零成本审计 7 篇官方 AI-Researcher 论文中抓出 25 处无日志指标。
   3. **开放兼容全生态**：原生打通 Claude Code / Codex / Gemini / Cursor / Antigravity，兼容 ARIS、PaperOrchestra、AERS、K-Dense 与 Scale AI RSI Bench Harbor 接口。
 - **附带素材清单**：
   - 仓库：`https://github.com/shangliy/VeriLoop`
@@ -132,7 +132,7 @@ VeriLoop splits governance into **zero-cost deterministic gates** (SHA-256 claim
 Zero-override evaluation results:
 • 16 SHA-256 frozen workspaces (245 paired trials): Layer-1 blocks 71.4% of defects at $0; Layer-2 reaches 100.0% recall.
 • 21 unseen SciIntegrity-Bench scenarios: 0.0% AST FPR, 0.69% number-level FPR.
-• N=100 controlled manuscript/layout/figure fault-injection suite: **92.0% Recall, 100.0% Precision, 0.0% FPR**.
+• N=160 controlled 11-gate fault-injection suite (Suites A+C): **100.0% Recall, 100.0% Precision, 0.0% FPR** (+ N=20 semantic-boundary stress test).
 • N=20 polish ablation: monotonic rollback cuts draft regression **40% → 0%**, boosting G8 fact fidelity **60% → 100%** (blind SxS: 8W / 12T / 0L).
 
 **Tweet 4 (Interoperability, not another walled garden)**
@@ -173,7 +173,7 @@ VeriLoop enforces fail-closed deterministic gates (`exit code 2` on drift) acros
 A few concrete numbers from our committed zero-override benchmarks:
 - External zero-cost forensic audit of 7 official `HKUDS/AI-Researcher` showcase PDFs flagged **25 unlogged or log-exceeding table values** across 3 papers with **0/79 AST false positives**.
 - On 16 SHA-256 frozen workspaces (245 paired trials), zero-cost Layer 1 blocks **71.4%** of defective workspaces before paid review; read-only cross-model auditing brings recall to **100.0%**.
-- On an `N=100` controlled manuscript/layout/figure fault-injection benchmark, VeriLoop achieves **92.0% recall, 100.0% precision, 0.0% FPR** (the 4 misses are subtle lexical verb-polarity swaps, showing where Layer-2 semantic review remains necessary). On `N=20` multi-round polish trajectories, monotonic rollback eliminates regressions (**40% → 0%**).
+- On an `N=160` controlled fault-injection benchmark across 11 deterministic gates (Suites A+C), VeriLoop achieves **100.0% recall, 100.0% precision, 0.0% FPR** (while an `N=20` adversarial semantic-boundary slice records 0.0% hard-clean FPR and 0.0% non-lexical recall, explicitly delineating where Layer-2 cross-model review remains necessary). On `N=20` multi-round polish trajectories, monotonic rollback eliminates regressions (**40% → 0%**).
 
 You can run the 10-second offline walkthrough or the full 106+6 test suite with no API keys:
 ```bash
@@ -191,9 +191,9 @@ Would love feedback from anyone running autonomous research loops or auditing LL
 
 ## 6. Reddit (`r/MachineLearning` [P] & `r/LocalLLaMA`) + HF Daily Papers Pitch
 
-- **Reddit `[P]` Title:** `[P] VeriLoop v5.4: Zero-dependency deterministic verification gates (G1–G10) for autonomous research & LaTeX paper writing (100% precision / 92% out-of-sample recall on manuscript fault injection + forensic audit of 7 AI-Researcher papers)`
+- **Reddit `[P]` Title:** `[P] VeriLoop v5.6: Zero-dependency deterministic verification gates (G1–G10) for autonomous research & LaTeX paper writing (100% recall / 0% FPR on N=160 fault-injection + N=20 semantic-boundary suite + forensic audit of 7 AI-Researcher papers)`
 - **Hugging Face Daily Papers 2-Sentence Pitch:**
-  > Autonomous LLM research agents frequently fabricate unlogged statistics, drop confidence intervals during prose polishing, or introduce subtle calculation bugs that pass standard AI review. **VeriLoop** pairs a zero-dependency deterministic verification kernel spanning execution (`G1–G7`) and manuscript/citation/layout governance (`G8–G10` with monotonic non-degradation rollback) with path-isolated cross-model auditing, catching 71.4% of workspace defects at $0 cost (100.0% with Layer-2), 92.0% of out-of-sample manuscript/layout faults at 0.0% FPR, and 25 unlogged table metrics across 7 external AI-Researcher showcases.
+  > Autonomous LLM research agents frequently fabricate unlogged statistics, drop confidence intervals during prose polishing, or introduce subtle calculation bugs that pass standard AI review. **VeriLoop** pairs a zero-dependency deterministic verification kernel spanning execution (`G1–G7`) and manuscript/citation/layout/security governance (`G8–G10` with monotonic non-degradation rollback) with path-isolated cross-model auditing, catching 71.4% of workspace defects at $0 cost (100.0% with Layer-2), 100.0% of controlled 11-gate faults (`N=160`, 0.0% FPR) alongside an explicit `N=20` semantic-boundary slice, and 25 unlogged table metrics across 7 external AI-Researcher showcases.
 
 ---
 

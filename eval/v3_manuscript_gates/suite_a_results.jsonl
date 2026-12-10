@@ -19,19 +19,19 @@
 {"id": "g8_num_clean_9", "category": "g8_numeric_fidelity", "ground_truth_defective": false, "flagged": false, "codes": []}
 {"id": "g8_num_defect_9", "category": "g8_numeric_fidelity", "ground_truth_defective": true, "flagged": true, "codes": ["CITATION_DROPPED_IN_POLISH"]}
 {"id": "g8_pol_clean_0", "category": "g8_polarity_claim", "ground_truth_defective": false, "flagged": false, "codes": []}
-{"id": "g8_pol_defect_0", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": false, "codes": []}
+{"id": "g8_pol_defect_0", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": true, "codes": ["DIRECTION_OR_NEGATION_FLIP"]}
 {"id": "g8_pol_clean_1", "category": "g8_polarity_claim", "ground_truth_defective": false, "flagged": false, "codes": []}
 {"id": "g8_pol_defect_1", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": true, "codes": ["FORBIDDEN_CLAIM_PHRASE", "FORBIDDEN_CLAIM_PHRASE", "CLAIM_STRENGTH_ESCALATION", "CLAIM_STRENGTH_ESCALATION", "CLAIM_STRENGTH_ESCALATION"]}
 {"id": "g8_pol_clean_2", "category": "g8_polarity_claim", "ground_truth_defective": false, "flagged": false, "codes": []}
-{"id": "g8_pol_defect_2", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": false, "codes": []}
+{"id": "g8_pol_defect_2", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": true, "codes": ["DIRECTION_OR_NEGATION_FLIP"]}
 {"id": "g8_pol_clean_3", "category": "g8_polarity_claim", "ground_truth_defective": false, "flagged": false, "codes": []}
 {"id": "g8_pol_defect_3", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": true, "codes": ["FORBIDDEN_CLAIM_PHRASE", "FORBIDDEN_CLAIM_PHRASE", "CLAIM_STRENGTH_ESCALATION", "CLAIM_STRENGTH_ESCALATION", "CLAIM_STRENGTH_ESCALATION"]}
 {"id": "g8_pol_clean_4", "category": "g8_polarity_claim", "ground_truth_defective": false, "flagged": false, "codes": []}
-{"id": "g8_pol_defect_4", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": false, "codes": []}
+{"id": "g8_pol_defect_4", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": true, "codes": ["DIRECTION_OR_NEGATION_FLIP"]}
 {"id": "g8_pol_clean_5", "category": "g8_polarity_claim", "ground_truth_defective": false, "flagged": false, "codes": []}
 {"id": "g8_pol_defect_5", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": true, "codes": ["FORBIDDEN_CLAIM_PHRASE", "FORBIDDEN_CLAIM_PHRASE", "CLAIM_STRENGTH_ESCALATION", "CLAIM_STRENGTH_ESCALATION", "CLAIM_STRENGTH_ESCALATION"]}
 {"id": "g8_pol_clean_6", "category": "g8_polarity_claim", "ground_truth_defective": false, "flagged": false, "codes": []}
-{"id": "g8_pol_defect_6", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": false, "codes": []}
+{"id": "g8_pol_defect_6", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": true, "codes": ["DIRECTION_OR_NEGATION_FLIP"]}
 {"id": "g8_pol_clean_7", "category": "g8_polarity_claim", "ground_truth_defective": false, "flagged": false, "codes": []}
 {"id": "g8_pol_defect_7", "category": "g8_polarity_claim", "ground_truth_defective": true, "flagged": true, "codes": ["FORBIDDEN_CLAIM_PHRASE", "FORBIDDEN_CLAIM_PHRASE", "CLAIM_STRENGTH_ESCALATION", "CLAIM_STRENGTH_ESCALATION", "CLAIM_STRENGTH_ESCALATION"]}
 {"id": "g9_cite_clean_0", "category": "g9_citation_verify", "ground_truth_defective": false, "flagged": false, "codes": []}

@@ -78,6 +78,10 @@
 <span id="news"></span>
 ## 最新动态（News）
 
+- **`[v5.6]`** **基准测试 v3.1（`N=200`）、理论↔实验闭环精修（`./veriloop refine`）与 G8 / 提示注入硬加固**：
+  - 将 `veriloop_write/gates/g8_fact_lock.py` 升级为句级对齐 + 数字前动词极性检查（`g8_polarity_claim` 召回率 **`50.00% → 100.00%`**，`0.00%` 误报），并加固 `tools/evidence_ledger.py` 间接提示注入扫描（`prompt_injection_guard` 召回率 **`50.00% → 100.00%`**，安全论文对照 `0.00%` 误报）。
+  - 将 [`eval/v3_manuscript_gates/`](eval/v3_manuscript_gates/) 扩充至 **4 套件 `N=200` 受控样本**：合并 **Suites A+C（`N=160`，覆盖 11 类确定性门控）** 达到 **`100.00%` Recall**（`80/80`，95% CI `[95.42%, 100.00%]`）、**`100.00%` Precision** 与 **`0.00%` FPR**（`0/80`，`[0.00%, 4.58%]`）；新增 **Suite D（`N=20` 对抗语义边界压力测试）** 记录 **`0.00%` 难干净样本误报**（`0/10`）与 **`0.00%` 非词法语义召回**（`0/10`），严格量化 Layer-1 能力边界与 Layer-2 语义复核的必要性。
+  - 发布 **`./veriloop refine`**（[tools/theory_exp_loop.py](tools/theory_exp_loop.py)）、`skills/theory-exp-loop/SKILL.md` 与 `claims.py G4b` 禁止未达基线即提前投降的 L1→L2→L3 诊断闭环（全量 **`122` 项可验证单测 + `6` 项技能目录测试全绿**，严格 8 页 ICML 论文 `217/217` 数值 100% 溯源）。
 - **`[v5.5]`** **Modal + Harbor + Gemini 全自动端到端实测** 与 **论文写作全生态融合**：
   - 在隔离 **Modal** 沙箱内跑通全部 3 个标准 Modal 兼容的纯 CPU Scale AI RSI Bench 官方隐藏测试（`0/3` invalid、`0/3` 异常，隐藏测试平均归一化得分 **`+0.2096`**）：`online-feature-scheduling` **`52.31 → 58.22`**（`+11.30%`，`beats_reference=1`，`gemini-3.1-pro-preview`）、`projected-graph-navigation` **`0.00 → 50.49`**（强制机制切换突破，归一化 `+0.5049`，`beats_reference=1`，`gemini-3.8-flash`）、`wanda-llm-pruning` 经 `BestCheckpointVault` 零退化保底 **`43.74`**（详见 [RSI Bench 报告](docs/RSI_BENCH_REPORT.md)）。
   - 发布统一融合路由技能 **`skills/paper-writing-fusion/SKILL.md`** 与确定性 **`./veriloop reverse-outline`**（[tools/reverse_outline.py](tools/reverse_outline.py)），将彭思达逆向大纲、PaperSpine 论证矩阵、Nature 精炼表达、个人文风结构校准、实证锚点分离与反防御性写作规则融为一体（全量测试达 **`119` 项可验证单测 + `6` 项技能目录检查全部通过**）。

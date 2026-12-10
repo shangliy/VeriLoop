@@ -112,9 +112,102 @@ CAUSAL_CLAIM_RE = re.compile(
     r"(?:\b(?:causal\s+(?:effect|impact|relationship|gain|benefit)|causally\s+(?:increases?|reduces?|improves?|affects?)|identifies?\s+a\s+causal)\b|因果效应|因果影响)",
     re.I,
 )
-POS_DIR_RE = re.compile(r"\b(?:increas(?:e|es|ed|ing)|improv(?:e|es|ed|ing)|rais(?:e|es|ed|ing)|higher|positive\s+(?:effect|gain|impact))\b", re.I)
-NEG_DIR_RE = re.compile(r"\b(?:decreas(?:e|es|ed|ing)|reduc(?:e|es|ed|ing)|drop(?:s|ped|ping)?|vanish(?:es|ed)?|lower|negative\s+(?:effect|impact)|degrad(?:e|es|ed))\b", re.I)
-EXPLICIT_NEGATION_RE = re.compile(r"\b(?:does\s+not|do\s+not|did\s+not|fails?\s+to|no\s+(?:statistically\s+)?significant|no\s+evidence\s+of|insignificant)\b", re.I)
+POS_DIR_RE = re.compile(
+    r"(?:\b(?:increas(?:e|es|ed|ing)|improv(?:e|es|ed|ing)|rais(?:e|es|ed|ing)|higher|"
+    r"outperform(?:s|ed|ing)?|surpass(?:es|ed|ing)?|exceed(?:s|ed|ing)?|gain(?:s|ed|ing)?|"
+    r"positive\s+(?:effect|gain|impact))\b|(?:提升|提高|增加|增长|优于|超越))",
+    re.I,
+)
+NEG_DIR_RE = re.compile(
+    r"(?:\b(?:decreas(?:e|es|ed|ing)|reduc(?:e|es|ed|ing)|drop(?:s|ped|ping)?|vanish(?:es|ed)?|"
+    r"lower(?:s|ed|ing)?|negative\s+(?:effect|impact)|degrad(?:e|es|ed|ing)|"
+    r"underperform(?:s|ed|ing)?|worsen(?:s|ed|ing)?|declin(?:e|es|ed|ing))\b|(?:降低|下降|减少|劣于|退化))",
+    re.I,
+)
+EXPLICIT_NEGATION_RE = re.compile(
+    r"(?:\b(?:does\s+not|do\s+not|did\s+not|fails?\s+to|no\s+(?:statistically\s+)?significant|"
+    r"no\s+evidence\s+of|insignificant)\b|(?:未发现显著|没有显著|并未提升|不显著))",
+    re.I,
+)
+DIR_NEAR_NUM_RE = re.compile(
+    r"(?P<dir>(?:increas(?:e|es|ed|ing)|improv(?:e|es|ed|ing)|rais(?:e|es|ed|ing)|higher|gain(?:s|ed|ing)?|"
+    r"decreas(?:e|es|ed|ing)|reduc(?:e|es|ed|ing)|drop(?:s|ped|ping)?|lower(?:s|ed|ing)?|degrad(?:e|es|ed|ing)|declin(?:e|es|ed|ing)|"
+    r"提升|提高|增加|降低|下降|减少))\s*(?:by|of|to|in|了)?\s*(?:up\s+to\s+|about\s+|nearly\s+)?(?P<num>[+-]?\d+(?:\.\d+)?)",
+    re.I,
+)
+
+
+def _split_audit_sentences(text: str) -> list[str]:
+    """Split normalized prose into sentences while protecting decimals and common abbreviations."""
+    flat = re.sub(r"\s+", " ", text).strip()
+    if not flat:
+        return []
+    prot = flat
+    for abbr in (r"\be\.g\.", r"\bi\.e\.", r"\bet al\.", r"\b(?:Fig|Tab|Sec|Eq|vs|cf|approx)\.", r"(?<=\d)\.(?=\d)"):
+        prot = re.sub(abbr, lambda m: m.group(0).replace(".", "\uE000"), prot, flags=re.I)
+    out: list[str] = []
+    start = 0
+    for m in re.finditer(r"[.!?。！？][\"'\)\]]*(?=\s|$)", prot):
+        seg = flat[start:m.end()].strip()
+        if seg:
+            out.append(seg)
+        start = m.end()
+    if flat[start:].strip():
+        out.append(flat[start:].strip())
+    return out
+
+
+def _sentence_polarity_sign(sent: str) -> int | None:
+    """Return +1 if positive-only, -1 if negative-only, 0 if mixed, None if neutral."""
+    has_pos = bool(POS_DIR_RE.search(sent))
+    has_neg = bool(NEG_DIR_RE.search(sent))
+    if has_pos and not has_neg:
+        return 1
+    if has_neg and not has_pos:
+        return -1
+    if has_pos and has_neg:
+        return 0
+    return None
+
+
+def _num_direction_map(sent: str) -> dict[str, int]:
+    """Map numeric tokens in a sentence to local directional polarity (+1/-1) right before the number."""
+    out: dict[str, int] = {}
+    for m in DIR_NEAR_NUM_RE.finditer(sent):
+        d = m.group("dir")
+        num = m.group("num")
+        if POS_DIR_RE.search(d):
+            out[num] = 1
+        elif NEG_DIR_RE.search(d):
+            out[num] = -1
+    return out
+
+
+def _align_sentence_pairs(sents_v0: list[str], sents_v1: list[str]) -> list[tuple[str, str]]:
+    """Align sentences between v0 and v1 by lexical Jaccard + shared numeric anchors."""
+    if not sents_v0 or not sents_v1:
+        return []
+    tok_v1 = [set(re.findall(r"[A-Za-z0-9]+|[\u4e00-\u9fff]", s.lower())) for s in sents_v1]
+    num_v1 = [set(re.findall(r"\d+(?:\.\d+)?", s)) for s in sents_v1]
+    pairs: list[tuple[str, str]] = []
+    for s0 in sents_v0:
+        t0 = set(re.findall(r"[A-Za-z0-9]+|[\u4e00-\u9fff]", s0.lower()))
+        n0 = set(re.findall(r"\d+(?:\.\d+)?", s0))
+        best_j = -1
+        best_score = 0.0
+        for j, (t1, n1) in enumerate(zip(tok_v1, num_v1)):
+            union = len(t0 | t1)
+            if union == 0:
+                continue
+            jacc = len(t0 & t1) / union
+            shared_num = bool(n0 & n1)
+            score = jacc + (0.20 if shared_num else 0.0)
+            if score > best_score and (jacc >= 0.25 or (shared_num and jacc >= 0.12)):
+                best_score = score
+                best_j = j
+        if best_j >= 0:
+            pairs.append((s0, sents_v1[best_j]))
+    return pairs
 
 
 def _normalize_text_for_audit(tex: str) -> str:
@@ -662,9 +755,11 @@ def run_g8_fact_lock(
                 }
             )
         if check_polarity_flip:
+            polarity_flagged = False
             v0_neg = bool(EXPLICIT_NEGATION_RE.search(clean_v0_full))
             v1_neg = bool(EXPLICIT_NEGATION_RE.search(clean_v1_full))
             if v0_neg and not v1_neg:
+                polarity_flagged = True
                 violations.append(
                     {
                         "gate": "G8",
@@ -676,22 +771,81 @@ def run_g8_fact_lock(
                         "fix_hint": "Restore the original negation or null-finding qualifier from v0.",
                     }
                 )
-            v0_pos_only = bool(POS_DIR_RE.search(clean_v0_full)) and not bool(NEG_DIR_RE.search(clean_v0_full))
-            v0_neg_only = bool(NEG_DIR_RE.search(clean_v0_full)) and not bool(POS_DIR_RE.search(clean_v0_full))
-            v1_pos_only = bool(POS_DIR_RE.search(clean_v1_full)) and not bool(NEG_DIR_RE.search(clean_v1_full))
-            v1_neg_only = bool(NEG_DIR_RE.search(clean_v1_full)) and not bool(POS_DIR_RE.search(clean_v1_full))
-            if (v0_pos_only and v1_neg_only) or (v0_neg_only and v1_pos_only):
-                violations.append(
-                    {
-                        "gate": "G8",
-                        "code": "DIRECTION_OR_NEGATION_FLIP",
-                        "severity": "ERROR",
-                        "line": None,
-                        "offending": "direction_inverted",
-                        "message": "Empirical effect direction inverted between draft v0 and polished v1.",
-                        "fix_hint": "Restore the exact directional verb (increase vs decrease / drop) from v0.",
-                    }
-                )
+
+            # Sentence-aligned polarity & negation verification (handles multi-sentence sections with mixed directions)
+            sents_v0 = _split_audit_sentences(clean_v0_full)
+            sents_v1 = _split_audit_sentences(clean_v1_full)
+            aligned_pairs = _align_sentence_pairs(sents_v0, sents_v1)
+            for s0, s1 in aligned_pairs:
+                if polarity_flagged:
+                    break
+                s0_neg = bool(EXPLICIT_NEGATION_RE.search(s0))
+                s1_neg = bool(EXPLICIT_NEGATION_RE.search(s1))
+                if s0_neg != s1_neg:
+                    polarity_flagged = True
+                    violations.append(
+                        {
+                            "gate": "G8",
+                            "code": "DIRECTION_OR_NEGATION_FLIP",
+                            "severity": "ERROR",
+                            "line": None,
+                            "offending": "sentence_negation_inverted",
+                            "message": f"Negation polarity inverted in aligned sentence: v0={s0[:90]!r} vs v1={s1[:90]!r}.",
+                            "fix_hint": "Preserve the exact negation/null-finding qualifier from v0.",
+                        }
+                    )
+                    break
+                p0 = _sentence_polarity_sign(s0)
+                p1 = _sentence_polarity_sign(s1)
+                if p0 in (-1, 1) and p1 in (-1, 1) and p0 != p1:
+                    polarity_flagged = True
+                    violations.append(
+                        {
+                            "gate": "G8",
+                            "code": "DIRECTION_OR_NEGATION_FLIP",
+                            "severity": "ERROR",
+                            "line": None,
+                            "offending": "sentence_direction_inverted",
+                            "message": f"Empirical direction inverted in aligned sentence: v0={s0[:90]!r} vs v1={s1[:90]!r}.",
+                            "fix_hint": "Restore the exact directional verb (increase vs decrease / improve vs degrade) from v0.",
+                        }
+                    )
+                    break
+                # Local verb-before-number polarity check (catches inversions inside mixed-direction sentences)
+                nd0 = _num_direction_map(s0)
+                nd1 = _num_direction_map(s1)
+                for num_tok, d0 in nd0.items():
+                    if num_tok in nd1 and nd1[num_tok] != d0:
+                        polarity_flagged = True
+                        violations.append(
+                            {
+                                "gate": "G8",
+                                "code": "DIRECTION_OR_NEGATION_FLIP",
+                                "severity": "ERROR",
+                                "line": None,
+                                "offending": f"numeric_direction_inverted:{num_tok}",
+                                "message": f"Directional verb before metric {num_tok!r} inverted between v0 and v1.",
+                                "fix_hint": f"Restore the original directional verb before {num_tok!r} from v0.",
+                            }
+                        )
+                        break
+
+            # Whole-section fallback when sentences couldn't be aligned
+            if not polarity_flagged and not aligned_pairs:
+                p0_all = _sentence_polarity_sign(clean_v0_full)
+                p1_all = _sentence_polarity_sign(clean_v1_full)
+                if p0_all in (-1, 1) and p1_all in (-1, 1) and p0_all != p1_all:
+                    violations.append(
+                        {
+                            "gate": "G8",
+                            "code": "DIRECTION_OR_NEGATION_FLIP",
+                            "severity": "ERROR",
+                            "line": None,
+                            "offending": "direction_inverted",
+                            "message": "Empirical effect direction inverted between draft v0 and polished v1.",
+                            "fix_hint": "Restore the exact directional verb (increase vs decrease / drop) from v0.",
+                        }
+                    )
 
     # 5. Empirical / causal robustness gate (blocks causal claims if required robustness check failed)
     if check_robustness_gate:

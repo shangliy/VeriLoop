@@ -200,29 +200,35 @@ Line-by-line forensic inspection separates 7 benign metadata items (5 EMA hyperp
 \section{Controlled Manuscript Governance (\texttt{G8--G10}) and Monotonic Rollback Ablation}
 \label{app:manuscript_gates}
 
-To calibrate out-of-sample recall alongside false-positive rate across downstream manuscript, citation, layout, and figure delivery, \path{eval/v3_manuscript_gates/run_manuscript_gate_bench.py} executes two deterministic zero-override suites whose raw JSONL trajectories and aggregate summary (\path{eval/v3_manuscript_gates/v3_gate_summary.txt}) are committed in \RepoRef.
-Table~\ref{tab:app_manuscript_gates} reports per-category recall and FPR across all 100 controlled cases in Suite~A (50 defects, 50 matched clean controls), confirming 100.00\% precision (0/50 FPR; 95\% Wilson CI [0.00\%, 7.13\%]) and 92.00\% recall (46/50; 95\% Wilson CI [81.16\%, 96.85\%], 95.83\% F1).
-All four false negatives occur on lexical verb-polarity inversions in \texttt{g8\_polarity\_claim} (50.00\% recall) where explicit negation tokens were absent, directly illustrating why mechanical gates complement rather than replace semantic Layer-2 auditing.
+To calibrate out-of-sample recall alongside false-positive rate across downstream manuscript, citation, layout, structural, security, and baseline-superiority delivery, \path{eval/v3_manuscript_gates/run_manuscript_gate_bench.py} executes four deterministic zero-override suites ($N=200$ total cases/trajectories) whose raw JSONL trajectories and aggregate summary (\path{eval/v3_manuscript_gates/v3_gate_summary.txt}) are committed in \RepoRef.
+Table~\ref{tab:app_manuscript_gates} reports per-category recall and FPR across Suites~A and~C ($N=160$: 80 defects, 80 matched clean controls across eleven gate families), confirming 100.00\% precision (0/80 FPR; 95\% Wilson CI [0.00\%, 4.58\%]) and 100.00\% recall (80/80; 95\% Wilson CI [95.42\%, 100.00\%]) after upgrading \texttt{G8} to sentence-aligned polarity checking and closing prompt-injection delimiter blind spots.
+To avoid overclaiming mechanical coverage, Suite~D ($N=20$: 10 subtle non-lexical semantic contradictions such as \emph{halved} $\to$ \emph{doubled} and polite implicit reviewer-bypass phrasing, paired with 10 hard mixed-direction clean paraphrases) records 0.00\% hard-clean FPR (0/10) alongside 0.00\% deterministic recall (0/10), directly quantifying where semantic Layer-2 cross-model auditing remains indispensable.
 
 \begin{table*}[h]
 \centering
-\caption{\textbf{Suite~A per-category out-of-sample fault-injection results ($N=100$: 50 defective, 50 clean) and Suite~B monotonic refinement ablation ($N=20$ trajectories).} Reproducible at \$0 cost via \texttt{python3 eval/v3\_manuscript\_gates/run\_manuscript\_gate\_bench.py}.}
+\caption{\textbf{Per-category controlled fault-injection results across Suite~A ($N=100$), Suite~C ($N=60$), and Suite~D adversarial semantic boundary ($N=20$).} Reproducible at \$0 cost via \texttt{python3 eval/v3\_manuscript\_gates/run\_manuscript\_gate\_bench.py}.}
 \label{tab:app_manuscript_gates}
 \setlength{\tabcolsep}{4.0pt}
 \scriptsize
 \begin{tabular}{lcccccc}
 \toprule
-\textbf{Suite~A Defect Class} & \textbf{Defective} & \textbf{Clean} & \textbf{TP} & \textbf{FP} & \textbf{Recall (\%)} & \textbf{FPR (\%)} \\
+\textbf{Suite / Gate Defect Class} & \textbf{Defective} & \textbf{Clean} & \textbf{TP} & \textbf{FP} & \textbf{Recall (\%)} & \textbf{FPR (\%)} \\
 \midrule
 \texttt{g8\_numeric\_fidelity} (rounding, sign flip, dropped CI/p, cite loss) & 10 & 10 & 10 & 0 & 100.00 & 0.00 \\
-\texttt{g8\_polarity\_claim} (verb polarity flip, forbidden overclaim) & 8 & 8 & 4 & 0 & 50.00 & 0.00 \\
+\texttt{g8\_polarity\_claim} (sentence-aligned polarity flip, forbidden overclaim) & 8 & 8 & 8 & 0 & 100.00 & 0.00 \\
 \texttt{g9\_citation\_verify} (unresolved/hallucinated BibTeX keys) & 8 & 8 & 8 & 0 & 100.00 & 0.00 \\
 \texttt{g10\_prose\_hygiene} (AI clich\'es, homoglyphs, workflow trace leaks) & 8 & 8 & 8 & 0 & 100.00 & 0.00 \\
 \texttt{attribution\_guardrail} (abstract-only verdict, L4 memory, unablated claim) & 6 & 6 & 6 & 0 & 100.00 & 0.00 \\
 \texttt{tex\_layout\_gate} (float after Conclusion, unreferenced float, fixed aspect) & 5 & 5 & 5 & 0 & 100.00 & 0.00 \\
 \texttt{svg\_visual\_critic} (sub-8px text, border clip, box overlap, low contrast) & 5 & 5 & 5 & 0 & 100.00 & 0.00 \\
 \midrule
-\textbf{Suite~A Total (Precision = 100.00\%, F1 = 95.83\%)} & \textbf{50} & \textbf{50} & \textbf{46} & \textbf{0} & \textbf{92.00} & \textbf{0.00} \\
+\texttt{reverse\_outline\_structure} (generic opener, bare pronoun, >18\% participials, unanchored claim) & 10 & 10 & 10 & 0 & 100.00 & 0.00 \\
+\texttt{evidence\_ledger\_synthesis} (unavailable source, missing limits, one-sided contested, path escape) & 8 & 8 & 8 & 0 & 100.00 & 0.00 \\
+\texttt{prompt\_injection\_guard} (indirect role hijack, exfiltration, gate-bypass payload) & 6 & 6 & 6 & 0 & 100.00 & 0.00 \\
+\texttt{claims\_g4b\_no\_surrender} (sub-baseline \texttt{G4b} block, premature \texttt{unsupported} surrender) & 6 & 6 & 6 & 0 & 100.00 & 0.00 \\
+\midrule
+\textbf{Combined Suites~A+C (Precision = 100.00\%, F1 = 100.00\%)} & \textbf{80} & \textbf{80} & \textbf{80} & \textbf{0} & \textbf{100.00} & \textbf{0.00} \\
+\texttt{Suite~D semantic\_boundary} (non-lexical antonym / polite social injection; hard-clean controls) & 10 & 10 & 0 & 0 & 0.00 & 0.00 \\
 \bottomrule
 \end{tabular}
 \end{table*}

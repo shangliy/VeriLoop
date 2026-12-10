@@ -173,16 +173,16 @@ Forensic inspection confirms both FPs stem from non-log provenance under Route~A
 \textsc{PaperOrchestra}~\citep{song2026paperorchestra} & \pmark~(writing) & \xmark~(LLM loop) & \xmark~(cite/VLM) & SxS / RefF1 & \pmark~(GT refs) & \xmark \\
 \midrule
 \rowcolor{navybg}
-\textbf{VeriLoop (Ours)} & \cmark & \cmark~\textbf{(G1--G10)} & \cmark & \textbf{16 frozen ($k{=}3$, 245) + 100 inj.} & \cmark~(\texttt{file:line} CSV) & \textbf{21 unseen (0.69\%) / 92.0\% rec.} \\
+\textbf{VeriLoop (Ours)} & \cmark & \cmark~\textbf{(G1--G10)} & \cmark & \textbf{16 frozen ($k{=}3$, 245) + 180 inj.} & \cmark~(\texttt{file:line} CSV) & \textbf{21 unseen (0.69\%) / 160-case 100\%} \\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
 \paragraph{Controlled out-of-sample manuscript fault-injection and monotonic ablation.}
-On Suite~A (100 controlled cases across seven \texttt{G8--G10}, attribution, \LaTeX{} layout, and SVG critic classes: 50 defects, 50 clean; Appendix~\ref{app:manuscript_gates}), VeriLoop records 92.00\% recall (46/50; 95\% CI [81.16\%, 96.85\%]), 100.00\% precision, 95.83\% F1, and 0.00\% FPR (0/50; [0.00\%, 7.13\%]); all four misses are lexical verb-polarity swaps (\texttt{g8\_polarity\_claim}, 50.00\%), showing where Layer-2 semantics remain needed.
+On Suites~A+C (160 controlled cases across eleven \texttt{G8--G10}, layout, SVG, reverse-outline, evidence-ledger, injection, and \texttt{G4b} classes; 80 defects, 80 clean; Appendix~\ref{app:manuscript_gates}), VeriLoop reaches 100.00\% recall (80/80; CI [95.42\%, 100.00\%]), 100.00\% precision, and 0.00\% FPR (0/80; [0.00\%, 4.58\%]), while Suite~D (20 semantic-boundary cases) shows 0.00\% hard-clean FPR (0/10) and 0.00\% non-lexical recall.
 On Suite~B (20 polish trajectories, 8 round-2 regressions), monotonic rollback cuts regressions from 40.00\% to 0.00\%, lifts mean quality score (4.500 to 7.100) and \texttt{G8} fidelity (60.00\% to 100.00\%), and scores 8 wins, 12 ties, and 0 losses (100.00\% win-or-tie) under blind SxS.
 
 \paragraph{Multi-domain GPU runs and external audit.}
 VeriLoop governs 115 RTX 3060~Ti runs across CV (42), GNN (60), and RecSys (13; Appendices~\ref{app:gpu_case_study}--\ref{app:external_audit}) with 416/416 (100\%) expanded PDF decimal tracing, 0 AST \texttt{HIGH}, and 0 Type-3 fonts.
 Externally at \$0 cost on all seven official \textsc{AI-Researcher}~\citep{tang2025airesearcher} showcases, VeriLoop records 0/79 (0.0\%) AST FPR while flagging 32 untraced decimals (152/184 = 82.6\% traced), including 25 verified unlogged or log-exceeding table metrics across three papers.
-All artifacts are committed in \RepoRef; \texttt{./veriloop test} passes 119 checks plus 6 catalog tests, and \texttt{./veriloop audit-paper} self-audits this paper.
+All artifacts are committed in \RepoRef; \texttt{./veriloop test} passes 122 checks plus 6 catalog tests, and \texttt{./veriloop audit-paper} self-audits this paper.

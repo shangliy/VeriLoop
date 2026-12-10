@@ -5,7 +5,7 @@ Running frontier auditors on every iteration is costly, and non-paired evaluatio
 We present \textbf{VeriLoop}, an efficient dual-layer governance harness pairing a stdlib-only deterministic core for execution and manuscript delivery (claim ledger, signed numerical provenance, Python AST checks, manifest-locked writing gates, and monotonic rollback) with read-only cross-model auditing.
 Across paired trials on sixteen frozen workspaces under a unified post-audit rule, zero-cost mechanical gates block 71.4\% of defective workspaces before paid review, while read-only \texttt{codex-cli} reaches 100.0\% recall.
 On twenty-one unseen \textsc{SciIntegrity-Bench} scenarios (all eighteen completed runs verified clean), locked gates record zero AST false positives and a 0.69\% number-level FPR.
-On a controlled hundred-case manuscript, layout, and figure fault-injection suite, writing gates achieve 92.00\% recall with zero false positives while monotonic rollback prevents polish regressions.
+On a controlled hundred-sixty-case fault-injection suite across eleven writing, structural, and security gates, deterministic checks reach 100.00\% recall with zero false positives while monotonic rollback eliminates polish regressions; an adversarial twenty-case slice maps their non-lexical semantic boundary.
 Applied externally at zero cost to seven official \textsc{AI-Researcher} papers, VeriLoop flags twenty-five unlogged table metrics across three papers with zero AST false positives.
 We publicly release all locked verification gates, frozen benchmarks, forensic CSVs, and zero-override aggregators in \RepoRef.
 \end{abstract}

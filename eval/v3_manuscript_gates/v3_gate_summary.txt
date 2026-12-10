@@ -1,17 +1,38 @@
-=== VeriLoop v3 Controlled Out-of-Sample Manuscript Governance Benchmark ===
+=== VeriLoop v3.1 Controlled Out-of-Sample Manuscript & Full-Stack Gate Benchmark ===
 Suite A Total Cases: 100 (50 defective, 50 clean)
-Suite A TP=46 FN=4 FP=0 TN=50
-Suite A Precision=100.00% Recall=92.00% F1=95.83% FPR=0.00%
-Suite A Recall 95% Wilson CI: [81.16%, 96.85%]
+Suite A TP=50 FN=0 FP=0 TN=50
+Suite A Precision=100.00% Recall=100.00% F1=100.00% FPR=0.00%
+Suite A Recall 95% Wilson CI: [92.87%, 100.00%]
 Suite A FPR 95% Wilson CI: [0.00%, 7.13%]
 --- Suite A Per-Category ---
   g8_numeric_fidelity: defective=10 clean=10 tp=10 fp=0 recall=100.00% fpr=0.00%
-  g8_polarity_claim: defective=8 clean=8 tp=4 fp=0 recall=50.00% fpr=0.00%
+  g8_polarity_claim: defective=8 clean=8 tp=8 fp=0 recall=100.00% fpr=0.00%
   g9_citation_verify: defective=8 clean=8 tp=8 fp=0 recall=100.00% fpr=0.00%
   g10_prose_hygiene: defective=8 clean=8 tp=8 fp=0 recall=100.00% fpr=0.00%
   attribution_guardrail: defective=6 clean=6 tp=6 fp=0 recall=100.00% fpr=0.00%
   tex_layout_gate: defective=5 clean=5 tp=5 fp=0 recall=100.00% fpr=0.00%
   svg_visual_critic: defective=5 clean=5 tp=5 fp=0 recall=100.00% fpr=0.00%
+=== Suite C v5.5 Structural, Evidence, Injection & No-Surrender Gates ===
+Suite C Total Cases: 60 (30 defective, 30 clean)
+Suite C TP=30 FN=0 FP=0 TN=30
+Suite C Precision=100.00% Recall=100.00% F1=100.00% FPR=0.00%
+Suite C Recall 95% Wilson CI: [88.65%, 100.00%]
+Suite C FPR 95% Wilson CI: [0.00%, 11.35%]
+--- Suite C Per-Category ---
+  claims_g4b_no_surrender: defective=6 clean=6 tp=6 fp=0 recall=100.00% fpr=0.00%
+  evidence_ledger_synthesis: defective=8 clean=8 tp=8 fp=0 recall=100.00% fpr=0.00%
+  prompt_injection_guard: defective=6 clean=6 tp=6 fp=0 recall=100.00% fpr=0.00%
+  reverse_outline_structure: defective=10 clean=10 tp=10 fp=0 recall=100.00% fpr=0.00%
+=== Combined Suite A + C (11 Gate Families) ===
+Combined Total Cases: 160 (80 defective, 80 clean)
+Combined TP=80 FN=0 FP=0 TN=80
+Combined Precision=100.00% Recall=100.00% F1=100.00% FPR=0.00%
+Combined Recall 95% Wilson CI: [95.42%, 100.00%]
+Combined FPR 95% Wilson CI: [0.00%, 4.58%]
+=== Suite D Adversarial Semantic Boundary Stress Test (Layer-1 Ceiling & Hard-Clean FPR) ===
+Suite D Total Cases: 20 (10 subtle semantic defects, 10 hard clean paraphrases)
+Suite D TP=0 FN=10 FP=0 TN=10
+Suite D Deterministic Recall=0.00% Hard-Clean FPR=0.00% (motivates Layer-2 cross-model semantics)
 === Suite B Monotonic Non-Degradation Refinement Ablation ===
 Suite B Total Trajectories: 20 (simulated regressions=8, reverted=8)
 No-Rollback Mean Quality Score: 4.500 | Regression Rate: 40.00% | G8 Fact Fidelity: 60.00%
