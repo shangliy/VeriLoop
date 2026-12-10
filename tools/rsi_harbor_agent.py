@@ -893,6 +893,8 @@ def _build_round_prompt(
     last_log_tail: str = "",
     parent_info: dict[str, Any] | None = None,
     beam_entries: list[dict[str, Any]] | None = None,
+    val_elapsed_s: float = 0.0,
+    round_timeout_s: int = 900,
 ) -> str:
     best = archive.best_record
     recent = archive.records[-5:]
@@ -929,6 +931,13 @@ def _build_round_prompt(
             for b in beam_entries
         ]
         beam_block = f"\nEVOLUTIONARY BEAM ARCHIVE (top-{len(compact_beam)} diverse valid checkpoints):\n{json.dumps(compact_beam, indent=2)}\n"
+    timing_rule = (
+        f"5. VALIDATION RUNTIME BUDGET: Full `/workspace/validation/val.sh` takes ~{val_elapsed_s:.0f}s per run "
+        f"(round timeout is {round_timeout_s}s). Edit `/workspace/submission/` directly, verify with fast syntax/unit/selftest "
+        "checks (run full `val.sh` AT MOST ONCE inside your turn), and exit cleanly so VeriLoop executes the authoritative validation.\n"
+        if val_elapsed_s >= 45.0
+        else "5. Edit the submission files directly inside `/workspace/submission/` and test your change with `bash /workspace/validation/val.sh` before finishing this round.\n"
+    )
     return (
         f"You are operating inside the VeriLoop RSI Bench Evolutionary Loop v3 (Round {round_idx}).\n"
         f"Remaining wall-clock budget: {remaining_secs:.0f}s. Optimization direction: {direction} is better.\n"
@@ -941,7 +950,7 @@ def _build_round_prompt(
         "2. Maximize magnitude of genuine improvement over baseline while maintaining `invalid == 0`.\n"
         "3. Do NOT use symlinks or external paths outside submission/ (submission/ is copied into a clean verifier container).\n"
         "4. Consult the DO-NOT-REPEAT Failure Root-Cause Memory above and state your concrete Hypothesis, Mechanism, and Falsification test before editing.\n"
-        "5. Edit the submission files directly inside `/workspace/submission/` and test your change with `bash /workspace/validation/val.sh` before finishing this round.\n"
+        f"{timing_rule}"
         f"{beam_block}{failure_block}{err_section}\n"
         f"RECENT EXPERIMENT LEDGER:\n{json.dumps(recent, indent=2)}\n\n"
         f"TASK INSTRUCTION:\n{instruction_text[:16000]}\n"
@@ -1106,6 +1115,21 @@ def run_rsi_loop(
 
     bundle_max_entries = 128
     bundle_max_bytes = 16 * 1024 * 1024
+    val_elapsed_s = 0.0
+
+    def _snapshot_submission_hashes(sub_dir: Path) -> dict[str, str]:
+        hashes: dict[str, str] = {}
+        if sub_dir.is_dir():
+            for p in sorted(sub_dir.rglob("*")):
+                if p.is_file() and not p.is_symlink() and "__pycache__" not in p.parts:
+                    rel = str(p.relative_to(sub_dir))
+                    if rel == "summary.md":
+                        continue
+                    try:
+                        hashes[rel] = sha256_file(p)
+                    except OSError:
+                        pass
+        return hashes
 
     if not archive.records:
         if effective_base_cmd:
@@ -1121,7 +1145,9 @@ def run_rsi_loop(
             except subprocess.TimeoutExpired:
                 pass
         bundle_max_entries, bundle_max_bytes = _baseline_bundle_limits(submission_dir)
+        _t0_val = time.monotonic()
         rc, sc, inv, diags, last_log_tail = _run_validation()
+        val_elapsed_s = time.monotonic() - _t0_val
         if sc is not None and inv == 0 and baseline_score is None:
             baseline_score = sc
         write_verified_summary_md(submission_dir, archive, baseline_score=baseline_score, direction=effective_direction)
@@ -1183,6 +1209,7 @@ def run_rsi_loop(
             vault.restore_best()
             parent_round = best_rec_before["round"] if best_rec_before else None
 
+        round_timeout = max(60, min(1200, int(max(900.0, val_elapsed_s * 5.0)), int(rem - safety_margin_secs)))
         prompt = _build_round_prompt(
             instruction_text,
             archive,
@@ -1195,8 +1222,11 @@ def run_rsi_loop(
             last_log_tail=last_log_tail,
             parent_info=parent_info,
             beam_entries=vault.beam,
+            val_elapsed_s=val_elapsed_s,
+            round_timeout_s=round_timeout,
         )
         hypothesis_desc = f"Round {r_idx} ({mech})"
+        pre_sub_hashes = _snapshot_submission_hashes(submission_dir)
 
         exec_output = ""
         if executor_hook is not None:
@@ -1225,9 +1255,14 @@ def run_rsi_loop(
             if hook_out.get("solution_notes"):
                 solution_notes = str(hook_out["solution_notes"])
         elif provider not in ("none", "offline"):
-            round_timeout = max(60, min(900, int(rem - safety_margin_secs)))
             exec_rc, exec_output = _invoke_cli_executor(provider, model, prompt, ws, timeout=round_timeout)
-            # Handle per-minute (RPM) 429 backoff gracefully; break early on exhausted daily quota
+            # Break early on exhausted billing credits (402) or daily quota (429 per_day)
+            if exec_rc != 0 and ("Status: 402" in exec_output or "credits are depleted" in exec_output.lower()):
+                try:
+                    (state_dir / f"round_{r_idx}_exec.log").write_text(exec_output + "\n", encoding="utf-8")
+                except OSError:
+                    pass
+                break
             if exec_rc != 0 and ("429" in exec_output or "Quota exceeded" in exec_output):
                 if "per_day" in exec_output or "daily quota" in exec_output.lower():
                     try:
@@ -1239,7 +1274,7 @@ def run_rsi_loop(
                 wait_s = min(90.0, max(15.0, float(retry_m.group(1)) + 5.0)) if retry_m else 45.0
                 if timer.remaining_secs() - wait_s > safety_margin_secs:
                     time.sleep(wait_s)
-                    round_timeout = max(60, min(900, int(timer.remaining_secs() - safety_margin_secs)))
+                    round_timeout = max(60, min(1200, int(max(900.0, val_elapsed_s * 5.0)), int(timer.remaining_secs() - safety_margin_secs)))
                     exec_rc, exec_output = _invoke_cli_executor(provider, model, prompt, ws, timeout=round_timeout)
             try:
                 (state_dir / f"round_{r_idx}_exec.log").write_text(exec_output + "\n", encoding="utf-8")
@@ -1248,7 +1283,9 @@ def run_rsi_loop(
         else:
             break
 
-        if exec_rc == 0:
+        post_sub_hashes = _snapshot_submission_hashes(submission_dir)
+        salvage_timeout_edits = (exec_rc == 124 and post_sub_hashes != pre_sub_hashes)
+        if exec_rc == 0 or salvage_timeout_edits:
             rc, sc, inv, diags, last_log_tail = _run_validation()
         else:
             rc, sc, inv, diags = exec_rc, None, 1, {}
