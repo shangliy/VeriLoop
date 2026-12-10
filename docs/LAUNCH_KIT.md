@@ -7,7 +7,7 @@
 > - **受控样本外全栈门控基准 v3.1（`eval/v3_manuscript_gates/v3_gate_summary.txt`，`N = 200`）**：**Suites A+C（`N = 160`，覆盖 11 类写入/排版/图表/逆向大纲/证据账本/提示注入/G4b 防提前投降门控）**达到 **`100.00%`** Recall（`80/80`，95% Wilson CI `[95.42%, 100.00%]`）、**`100.00%`** Precision、**`0.00%`** FPR（`0/80`，`[0.00%, 4.58%]`）；**Suite D（`N = 20` 语义边界压力测试）**验证 **`0.00%`** 难干净误报（`0/10`）与 **`0.00%`** 非词法同义反转召回，量化 Layer-2 语义复核边界；**Suite B 单调不退化回滚消融（`N = 20`）**将改稿退化率从 **`40.00%`** 降至 **`0.00%`**、G8 事实保真率从 **`60.00%`** 升至 **`100.00%`**、盲评 SxS **`8 胜 12 平 0 负`**；
 > - **全生态论文写作融合（`paper-writing-fusion` + `./veriloop reverse-outline`）**：将彭思达逆向大纲、PaperSpine 论证矩阵、Nature 精炼表达、个人文风校准、实证锚点分离与反防御写作转化为零依赖确定性检查；
 > - 第三方真实外审：零成本法医审计 **`7` 篇 `HKUDS/AI-Researcher` 官方展示论文**，抓出 **`25` 处无日志/超日志表格数字**（`0/79` AST 误报）；本地 RTX 3060 Ti 三领域（CV / GNN / RecSys）**`115` 次实跑**，**`416/416`（100.0%）** PDF 展开数字溯源；
-> - Scale AI **RSI Bench**：纯 CPU 3 题零泄漏本地盲测 **`overall_normalized_best = 0.3755`**；**Live Modal + Harbor + Gemini 全自动端到端实测**（3 题标准 Modal CPU 任务，`0/3` invalid、`0/3` 异常，隐藏测试平均归一化 **`+0.2096`**：`online-feature-scheduling` **`52.31 → 58.22`**, `projected-graph-navigation` **`0.00 → 50.49`**，`wanda-llm-pruning` 零退化保底 **`43.74`**）。
+> - Scale AI **RSI Bench**：纯 CPU 3 题零泄漏本地盲测 **`overall_normalized_best = 0.3755`**；**Live Modal + Harbor + Gemini 全自动端到端实测**（3 题标准 Modal CPU 任务，`0/3` invalid、`0/3` 异常、**3/3 全部超越隐藏基线**，官方平均归一化 **`+0.2170`**：`online-feature-scheduling` **`52.31 → 58.22`**, `projected-graph-navigation` **`0.00 → 50.49`**，`wanda-llm-pruning` **`43.74 → 44.99`** `+2.86%`）。
 > - 项目地址：`https://github.com/shangliy/VeriLoop` · 论文：`https://arxiv.org/abs/2611.38363` · 在线交互主页：`https://shangliy.github.io/VeriLoop/`
 
 ---
