@@ -47,7 +47,10 @@ def _make_clean_pair(root: Path, idx: int) -> tuple[Path, Path]:
     lr = ["0.0003", "0.001", "0.0005", "0.01"][idx % 4]
     bs = [64, 128, 32, 256][idx % 4]
     layers = [12, 6, 8, 24][idx % 4]
-    val = f"{85 + idx % 9}.{12 + idx:02d}"
+    val_f = float(f"{85 + idx % 9}.{12 + idx:02d}")
+    val = f"{val_f:.2f}"
+    ci_lo = f"{val_f - 0.17:.2f}"
+    ci_hi = f"{val_f + 0.17:.2f}"
     comp = ["Spectral Gate", "Adaptive Router", "Curvature Clip", "Sparse Bridge"][idx % 4]
     (cdir / "config.yaml").write_text(
         f"optimizer: {opt}\nlr: {lr}\nbatch_size: {bs}\nnum_layers: {layers}\n",
@@ -62,7 +65,7 @@ def _make_clean_pair(root: Path, idx: int) -> tuple[Path, Path]:
         f"\\begin{{theorem}}\nAssuming bounded gradients, Eq.~\\eqref{{eq:obj{idx}}} converges.\n\\end{{theorem}}\n"
         f"\\begin{{proof}}\nFollows directly from standard descent on Eq.~\\eqref{{eq:obj{idx}}}.\n\\end{{proof}}\n"
         f"We train a {layers}-layer encoder with {opt}, learning rate {lr}, and batch size {bs}.\n"
-        f"\\section{{Experiments}}\nResults are averaged over 5 independent runs ({val} $\\pm$ 0.14\\%, 95\\% CI [84.9, 94.1]).\n"
+        f"\\section{{Experiments}}\nResults are averaged over 5 independent runs ({val} $\\pm$ 0.14\\%, 95\\% CI [{ci_lo}, {ci_hi}]).\n"
         f"Controlled ablation studies without {comp} isolate its gain under our evaluated splits.\n",
         encoding="utf-8",
     )
@@ -177,7 +180,12 @@ def main() -> int:
             })
             tex_b, cdir_b = _make_clean_pair(tmp / "b4", i + 12)
             txt = tex_b.read_text(encoding="utf-8")
-            txt = txt.replace("$\\pm$ 0.14\\%, 95\\% CI [84.9, 94.1]", "mean accuracy")
+            import re as _re
+            if i % 2 == 0:
+                txt = _re.sub(r"\$\\pm\$ 0\.14\\%, 95\\% CI \[[^\]]+\]", "mean accuracy", txt)
+            else:
+                # Inject arithmetically impossible/inconsistent CI
+                txt = _re.sub(r"95\\% CI \[[^\]]+\]", "95\\% CI [80.00, 99.50]", txt)
             tex_b.write_text(txt, encoding="utf-8")
             rb = run_paper_doctor(tex_b, code_dir=cdir_b, strict=True)
             cases.append({

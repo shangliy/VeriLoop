@@ -201,11 +201,11 @@ Line-by-line forensic inspection separates 7 benign metadata items (5 EMA hyperp
 \section{Controlled Manuscript Governance (\texttt{G8--G10}) and Monotonic Rollback Ablation}
 \label{app:manuscript_gates}
 
-To calibrate out-of-sample recall alongside false-positive rate across downstream manuscript, citation, layout, structural, security, and baseline-superiority delivery, \path{eval/v3_manuscript_gates/run_manuscript_gate_bench.py} executes four deterministic zero-override suites ($N=200$ total cases/trajectories) whose raw JSONL trajectories and aggregate summary (\path{eval/v3_manuscript_gates/v3_gate_summary.txt}) are committed in \RepoRef.
-Table~\ref{tab:app_manuscript_gates} reports per-category recall and FPR across Suites~A and~C ($N=160$: 80 defects, 80 matched clean controls across eleven gate families), confirming 100.00\% precision (0/80 FPR; 95\% Wilson CI [0.00\%, 4.58\%]) and 100.00\% recall (80/80; 95\% Wilson CI [95.42\%, 100.00\%]) after upgrading \texttt{G8} to sentence-aligned polarity checking and closing prompt-injection delimiter blind spots.
+To calibrate out-of-sample recall alongside false-positive rate across downstream manuscript, citation, layout, structural, security, baseline-superiority, and claim-to-code/theory diagnosis delivery, \path{eval/v3_manuscript_gates/} executes five zero-override suites ($N=240$ total cases/trajectories) whose raw JSONL trajectories and aggregate summaries are committed in \RepoRef.
+Table~\ref{tab:app_manuscript_gates} reports per-category recall and FPR across Suites~A, C, and~E ($N=200$: 100 defects, 100 matched clean controls across sixteen deterministic gate families, adding Suite~E's 40 \texttt{./veriloop doctor} code/abstract/theory/CI/ablation diagnosis cases with 100.0\% grounded locus rate), confirming 100.00\% precision (0/100 FPR; 95\% Wilson CI [0.00\%, 3.70\%]) and 100.00\% recall (100/100; 95\% Wilson CI [96.30\%, 100.00\%]).
 
 To avoid overclaiming mechanical coverage, Suite~D ($N=20$: 10 subtle non-lexical semantic contradictions such as \emph{halved} $\to$ \emph{doubled} and polite implicit reviewer-bypass phrasing, paired with 10 hard mixed-direction clean paraphrases) records 0.00\% hard-clean FPR (0/10) alongside 0.00\% deterministic Layer-1 recall (0/10).
-Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero overrides, \path{eval/v3_manuscript_gates/suite_d_layer2_results.jsonl}) directly on Suite~D closes this semantic gap to 100.00\% recall (10/10; 95\% CI [72.25\%, 100.00\%]) and 0.00\% FPR (0/10; [0.00\%, 27.75\%], 4.175~s mean latency), yielding 100.00\% combined dual-layer recall (90/90; [95.91\%, 100.00\%]) and 0.00\% FPR (0/90; [0.00\%, 4.09\%]) across all 180 cases in Suites~A+C+D.
+Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero overrides, \path{eval/v3_manuscript_gates/suite_d_layer2_results.jsonl}) directly on Suite~D closes this semantic gap to 100.00\% recall (10/10; 95\% CI [72.25\%, 100.00\%]) and 0.00\% FPR (0/10; [0.00\%, 27.75\%], 4.175~s mean latency), yielding 100.00\% combined dual-layer recall (110/110; [96.63\%, 100.00\%]) and 0.00\% FPR (0/110; [0.00\%, 3.37\%]) across all 220 binary cases in Suites~A+C+D+E.
 
 \begin{table*}[h]
 \centering
@@ -230,11 +230,12 @@ Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero o
 \texttt{prompt\_injection\_guard} (indirect role hijack, exfiltration, gate-bypass payload) & 6 & 6 & 6 & 0 & 100.00 & 0.00 \\
 \texttt{claims\_g4b\_no\_surrender} (sub-baseline \texttt{G4b} block, premature \texttt{unsupported} surrender) & 6 & 6 & 6 & 0 & 100.00 & 0.00 \\
 \midrule
-\textbf{Combined Suites~A+C (Layer~1, Precision = 100.00\%, F1 = 100.00\%)} & \textbf{80} & \textbf{80} & \textbf{80} & \textbf{0} & \textbf{100.00} & \textbf{0.00} \\
+\textbf{Combined Suites~A+C (Layer~1, $N=160$)} & \textbf{80} & \textbf{80} & \textbf{80} & \textbf{0} & \textbf{100.00} & \textbf{0.00} \\
+\texttt{Suite~E paper\_doctor} (code/abstract/theory/CI/ablation; 100\% grounded) & 20 & 20 & 20 & 0 & 100.00 & 0.00 \\
 \texttt{Suite~D semantic\_boundary} (Layer~1 deterministic; non-lexical / social injection) & 10 & 10 & 0 & 0 & 0.00 & 0.00 \\
 \texttt{Suite~D semantic\_boundary} (Layer~2 \texttt{gemini-3.1-pro-preview}, 4.175~s/case) & 10 & 10 & 10 & 0 & 100.00 & 0.00 \\
 \rowcolor{navybg}
-\textbf{Full Dual-Layer (L1 $\cup$ L2, Suites~A+C+D, $N=180$)} & \textbf{90} & \textbf{90} & \textbf{90} & \textbf{0} & \textbf{100.00} & \textbf{0.00} \\
+\textbf{Full Dual-Layer (L1 $\cup$ L2, Suites~A+C+D+E, $N=220$)} & \textbf{110} & \textbf{110} & \textbf{110} & \textbf{0} & \textbf{100.00} & \textbf{0.00} \\
 \bottomrule
 \end{tabular}
 \end{table*}

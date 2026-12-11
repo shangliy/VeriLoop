@@ -66,6 +66,11 @@ UNCERTAINTY_RE = re.compile(
     r"(?:\\pm|±|\+/-|\bstd\b|\bstandard\s+deviation\b|\bconfidence\s+interval\b|\b95\\%\s*CI\b|\b95%\s*CI\b|\berror\s+bars?\b|\bIQR\b|\bSEM\b)",
     re.I,
 )
+MEAN_STD_CI_RE = re.compile(
+    r"(-?\d+(?:\.\d+)?)\s*(?:\$?\\pm\$?|±|\+/-)\s*(\d+(?:\.\d+)?)\s*(?:\\?%)?\s*"
+    r"[,;(]?\s*(?:95\\?%?\s*)?CI\s*\[\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\]",
+    re.I,
+)
 OVERCLAIM_RE = re.compile(
     r"\b(outperforms?\s+all\s+(?:prior|existing)\s+(?:methods|baselines)|"
     r"completely\s+eliminates?|guarantees?\s+optimal|first\s+work\s+ever|"
@@ -348,6 +353,21 @@ def _extract_claims(sections: dict[str, list[tuple[str, int, str]]]) -> list[dic
                     f"Results averaged over {sm.group(1)} runs report dispersion (std/CI)",
                     ["experiment"],
                     {"kind": "multi_run_ci", "runs": int(sm.group(1))},
+                )
+            for cim in MEAN_STD_CI_RE.finditer(ln):
+                add_claim(
+                    sec,
+                    f"{fname}:{lno}",
+                    ln,
+                    f"Reported interval {cim.group(1)} +- {cim.group(2)} CI [{cim.group(3)}, {cim.group(4)}] is arithmetically consistent",
+                    ["experiment"],
+                    {
+                        "kind": "ci_arithmetic",
+                        "mean": float(cim.group(1)),
+                        "std": float(cim.group(2)),
+                        "lo": float(cim.group(3)),
+                        "hi": float(cim.group(4)),
+                    },
                 )
 
     # 3. Proposed method components -> check whether ablated in experiments
@@ -677,6 +697,31 @@ def _verify_exp_claims(
                     "mode": "eval",
                     "command": f"./veriloop trace <report> --logs <out_dir>",
                     "goal": {"abstract_value": val},
+                })
+        elif kind == "ci_arithmetic":
+            mu, sd, lo, hi = meta["mean"], meta["std"], meta["lo"], meta["hi"]
+            half_w = (hi - lo) / 2.0
+            mid = (hi + lo) / 2.0
+            if lo >= hi or not (lo - 1e-6 <= mu <= hi + 1e-6):
+                results.append({
+                    **base,
+                    "status": "error",
+                    "reason": f"Impossible CI [{lo}, {hi}] does not bracket reported mean {mu} ({c['where']}).",
+                    "suggest": "Recompute the 95% confidence interval directly from raw per-seed logs via paper_bind.py.",
+                })
+            elif sd > 0 and (half_w > 6.0 * sd or abs(mid - mu) > 3.0 * sd):
+                results.append({
+                    **base,
+                    "status": "error",
+                    "reason": f"CI [{lo}, {hi}] (half-width={half_w:.3g}, midpoint={mid:.3g}) is arithmetically inconsistent with {mu} +- {sd} ({c['where']}).",
+                    "suggest": "Recompute mean +- std and 95% CI from the same underlying runs so both dispersion measures agree.",
+                })
+            else:
+                results.append({
+                    **base,
+                    "status": "pass",
+                    "reason": f"CI [{lo}, {hi}] consistently brackets {mu} +- {sd}.",
+                    "suggest": "",
                 })
         elif kind == "multi_run_ci":
             # Look for uncertainty/CI syntax anywhere in the surrounding experiments section

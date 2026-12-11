@@ -104,6 +104,22 @@ Results are averaged over 5 runs and yield 88.12\% accuracy.
             self.assertEqual(p.returncode, 2, msg=p.stdout + p.stderr)
             self.assertIn("PAPER_DOCTOR: BLOCKED", p.stdout)
 
+    def test_catches_arithmetically_inconsistent_confidence_interval(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "bad_ci.tex"
+            p.write_text(
+                r"""\begin{abstract}
+Our method reaches 85.12\% accuracy.
+\end{abstract}
+\section{Experiments}
+Results are averaged over 5 runs (85.12 $\pm$ 0.14\%, 95\% CI [84.90, 94.10]).
+""",
+                encoding="utf-8",
+            )
+            rev = run_paper_doctor(p, strict=True)
+            self.assertFalse(rev["passed"])
+            self.assertGreaterEqual(rev["summary"]["by_status"]["error"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
