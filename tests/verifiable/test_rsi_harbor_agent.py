@@ -432,6 +432,89 @@ class TestRSIHarborAgent(unittest.TestCase):
             self.assertIn("google/gemini-2.5-pro", p.stdout)
             self.assertIn("--allow-agent-host generativelanguage.googleapis.com", p.stdout)
 
+    def test_diff_aware_failure_memory_hypothesis_extraction_and_alerts(self):
+        from tools.rsi_harbor_agent import (
+            HypothesisArchive,
+            _build_round_prompt,
+            _extract_hypothesis_from_log,
+            _summarize_submission_diff,
+        )
+
+        # 1. Explicit HYPOTHESIS extraction and fallback skipping boilerplate
+        h1 = _extract_hypothesis_from_log(
+            "YOLO mode is enabled.\nHYPOTHESIS: Dampened Wanda activation scaling (damp=0.01*mean)\nDone.",
+            "Round 1 (fallback)",
+        )
+        self.assertIn("Dampened Wanda", h1)
+        h2 = _extract_hypothesis_from_log("YOLO mode is enabled.\nWarning: 256-color\n", "Round 2 (fallback)")
+        self.assertEqual(h2, "Round 2 (fallback)")
+
+        # 2. Concise submission diff summary
+        diff = _summarize_submission_diff(
+            {"algo.py": "x = 1\nreturn x\n"},
+            {"algo.py": "x = 2\nreturn x * 3\n"},
+        )
+        self.assertEqual(diff["changed_files"], ["algo.py"])
+        self.assertEqual(diff["lines_added"], 2)
+        self.assertEqual(diff["lines_removed"], 2)
+        self.assertIn("+x = 2", diff["diff_snippet"])
+
+        # 3. Failure memory preserves changed_files/diff_snippet & prompt surfaces bottleneck alerts
+        with tempfile.TemporaryDirectory() as td:
+            arch = HypothesisArchive(Path(td), direction="higher")
+            arch.append({
+                "round": 0,
+                "phase": "baseline",
+                "mechanism_family": "baseline",
+                "hypothesis": "Baseline",
+                "val_score": 10.0,
+                "promoted_as_best": True,
+                "diagnostics": {"valid_workloads": 3.0, "2of4_ppl": 300.0},
+            })
+            best_after = {
+                "round": 1,
+                "phase": "explore_exploit",
+                "mechanism_family": "reg",
+                "hypothesis": "Fast unstructured only",
+                "val_score": 15.0,
+                "promoted_as_best": True,
+                "diagnostics": {"valid_workloads": 1.0, "2of4_ppl": 1e9},
+            }
+            arch.append(best_after)
+            bad = {
+                "round": 2,
+                "phase": "explore_exploit",
+                "mechanism_family": "alt",
+                "hypothesis": "Bad dampening",
+                "changed_files": ["algo.py"],
+                "diff_snippet": "--- a/algo.py\n+++ b/algo.py\n-x = 1\n+x = 999",
+                "val_rc": 0,
+                "val_score": 5.0,
+                "val_invalid": 0,
+                "promoted_as_best": False,
+                "diagnostics": {"valid_workloads": 1.0},
+            }
+            lesson = arch.record_failure_lesson(bad, best_after)
+            self.assertIsNotNone(lesson)
+            self.assertEqual(lesson["changed_files"], ["algo.py"])
+            self.assertIn("+x = 999", lesson["diff_snippet"])
+
+            prompt = _build_round_prompt(
+                "Optimize pruning",
+                arch,
+                3,
+                1800.0,
+                "pivot_fam",
+                True,
+                "higher",
+                baseline_score=10.0,
+                baseline_diagnostics={"valid_workloads": 3.0, "2of4_ppl": 300.0},
+            )
+            self.assertIn("DIAGNOSTIC BOTTLENECK ALERTS", prompt)
+            self.assertIn("2of4_ppl", prompt)
+            self.assertIn("valid_workloads", prompt)
+            self.assertIn("+x = 999", prompt)
+
 
 if __name__ == "__main__":
     unittest.main()

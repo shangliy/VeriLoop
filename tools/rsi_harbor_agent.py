@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import difflib
 import hashlib
 import json
 import math
@@ -484,6 +485,8 @@ class HypothesisArchive:
             "round": rec.get("round"),
             "mechanism_family": rec.get("mechanism_family"),
             "hypothesis": str(rec.get("hypothesis", ""))[:180],
+            "changed_files": list(rec.get("changed_files") or [])[:6],
+            "diff_snippet": str(rec.get("diff_snippet") or "")[:360],
             "root_causes": causes or ["NO_IMPROVEMENT"],
             "score_delta": round(score_delta, 6) if score_delta is not None else None,
             "diagnostic_deltas": diag_deltas,
@@ -881,6 +884,92 @@ def _invoke_cli_executor(
         return 124, f"CLI executor timed out after {timeout}s.\n{(out_s + chr(10) + err_s).strip()}"
 
 
+def _extract_hypothesis_from_log(exec_output: str, fallback: str) -> str:
+    """Extract a concise mechanism/hypothesis summary from CLI stdout/stderr."""
+    if not exec_output or not exec_output.strip():
+        return fallback
+    m = re.search(r"(?im)^\s*(?:HYPOTHESIS|MECHANISM|APPROACH)\s*:\s*(.+)$", exec_output)
+    if m:
+        cleaned = re.sub(r"\s+", " ", m.group(1)).strip(" *`\"'")
+        if len(cleaned) >= 8:
+            return cleaned[:180]
+    skip_re = re.compile(
+        r"(?:YOLO mode|256-color|Ripgrep is not available|CLI executor timed out|"
+        r"Error executing tool|Warning:|DeprecationWarning|npm notice|authoritative evaluation)",
+        re.I,
+    )
+    for raw_ln in exec_output.splitlines():
+        ln = re.sub(r"\s+", " ", raw_ln).strip(" #*-`")
+        if len(ln) < 20 or skip_re.search(ln):
+            continue
+        if any(k in ln.lower() for k in ("implement", "introduc", "combin", "ablat", "replac", "optimiz", "schedul", "prun", "regulariz", "estimat", "heurist", "graph", "chang", "upgrad", "add", "modif")):
+            return ln[:180]
+    return fallback
+
+
+def _snapshot_submission_texts(sub_dir: Path, max_file_bytes: int = 262_144) -> dict[str, str]:
+    """Snapshot text/code files under submission/ (excluding summary.md) for concise diff tracking."""
+    out: dict[str, str] = {}
+    if not sub_dir.is_dir():
+        return out
+    for p in sorted(sub_dir.rglob("*")):
+        if not p.is_file() or p.is_symlink() or "__pycache__" in p.parts:
+            continue
+        rel = str(p.relative_to(sub_dir))
+        if rel == "summary.md":
+            continue
+        try:
+            if p.stat().st_size > max_file_bytes:
+                continue
+            raw = p.read_bytes()
+            if b"\x00" in raw[:2048]:
+                continue
+            out[rel] = raw.decode("utf-8", errors="ignore")
+        except OSError:
+            continue
+    return out
+
+
+def _summarize_submission_diff(pre_texts: dict[str, str], post_texts: dict[str, str], max_chars: int = 420) -> dict[str, Any]:
+    """Compute a compact unified-diff summary between parent and candidate submission files."""
+    changed_files: list[str] = []
+    added = 0
+    removed = 0
+    hunks: list[str] = []
+    all_keys = sorted(set(pre_texts) | set(post_texts))
+    for rel in all_keys:
+        a = pre_texts.get(rel, "")
+        b = post_texts.get(rel, "")
+        if a == b:
+            continue
+        changed_files.append(rel)
+        diff_lines = list(
+            difflib.unified_diff(
+                a.splitlines(),
+                b.splitlines(),
+                fromfile=f"a/{rel}",
+                tofile=f"b/{rel}",
+                n=1,
+                lineterm="",
+            )
+        )
+        for dl in diff_lines:
+            if dl.startswith("+") and not dl.startswith("+++"):
+                added += 1
+            elif dl.startswith("-") and not dl.startswith("---"):
+                removed += 1
+        hunks.append("\n".join(diff_lines[:14]))
+    snippet = "\n".join(hunks).strip()
+    if len(snippet) > max_chars:
+        snippet = snippet[: max_chars - 3] + "..."
+    return {
+        "changed_files": changed_files,
+        "lines_added": added,
+        "lines_removed": removed,
+        "diff_snippet": snippet,
+    }
+
+
 def _build_round_prompt(
     instruction_text: str,
     archive: HypothesisArchive,
@@ -895,6 +984,7 @@ def _build_round_prompt(
     beam_entries: list[dict[str, Any]] | None = None,
     val_elapsed_s: float = 0.0,
     round_timeout_s: int = 900,
+    baseline_diagnostics: dict[str, Any] | None = None,
 ) -> str:
     best = archive.best_record
     recent = archive.records[-5:]
@@ -911,6 +1001,24 @@ def _build_round_prompt(
         else "Starting workspace restored from best verified checkpoint."
     )
     diag_summary = json.dumps(best.get("diagnostics", {}), indent=2) if best else "{}"
+    diag_alerts: list[str] = []
+    if best and isinstance(best.get("diagnostics"), dict):
+        b_diag = best["diagnostics"]
+        base_d = baseline_diagnostics or {}
+        for k, v in b_diag.items():
+            fv = _finite_float(v)
+            if fv is None:
+                continue
+            if abs(fv) >= 1e8:
+                diag_alerts.append(f"- `{k}={fv:.3g}` hit a timeout/failure sentinel; fix this workload bottleneck.")
+            bv = _finite_float(base_d.get(k))
+            if k == "valid_workloads" and bv is not None and fv < bv:
+                diag_alerts.append(f"- `{k}` dropped from baseline `{bv:.4g}` to `{fv:.4g}`; restore full workload coverage.")
+    alert_block = (
+        "\nDIAGNOSTIC BOTTLENECK ALERTS:\n" + "\n".join(diag_alerts) + "\n"
+        if diag_alerts
+        else ""
+    )
     err_section = f"\nLAST VALIDATION LOG TAIL:\n{last_log_tail[-1200:]}\n" if last_log_tail.strip() else ""
     failure_block = ""
     if archive.failure_memory:
@@ -949,9 +1057,9 @@ def _build_round_prompt(
         "1. Do NOT stop early, hardcode metrics, or touch anything outside /workspace; write clean, general, reproducible code under submission/.\n"
         "2. Maximize magnitude of genuine improvement over baseline while maintaining `invalid == 0`.\n"
         "3. Do NOT use symlinks or external paths outside submission/ (submission/ is copied into a clean verifier container).\n"
-        "4. Consult the DO-NOT-REPEAT Failure Root-Cause Memory above and state your concrete Hypothesis, Mechanism, and Falsification test before editing.\n"
+        "4. Consult the DO-NOT-REPEAT Failure Root-Cause Memory (including prior code diffs) above and emit a single `HYPOTHESIS: <concrete mechanism>` line before finishing.\n"
         f"{timing_rule}"
-        f"{beam_block}{failure_block}{err_section}\n"
+        f"{alert_block}{beam_block}{failure_block}{err_section}\n"
         f"RECENT EXPERIMENT LEDGER:\n{json.dumps(recent, indent=2)}\n\n"
         f"TASK INSTRUCTION:\n{instruction_text[:16000]}\n"
     )
@@ -1209,6 +1317,7 @@ def run_rsi_loop(
             vault.restore_best()
             parent_round = best_rec_before["round"] if best_rec_before else None
 
+        base_diag = (archive.records[0].get("diagnostics") or {}) if archive.records else {}
         round_timeout = max(60, min(1200, int(max(900.0, val_elapsed_s * 5.0)), int(rem - safety_margin_secs)))
         prompt = _build_round_prompt(
             instruction_text,
@@ -1224,9 +1333,11 @@ def run_rsi_loop(
             beam_entries=vault.beam,
             val_elapsed_s=val_elapsed_s,
             round_timeout_s=round_timeout,
+            baseline_diagnostics=base_diag,
         )
         hypothesis_desc = f"Round {r_idx} ({mech})"
         pre_sub_hashes = _snapshot_submission_hashes(submission_dir)
+        pre_sub_texts = _snapshot_submission_texts(submission_dir)
 
         exec_output = ""
         if executor_hook is not None:
@@ -1284,6 +1395,10 @@ def run_rsi_loop(
             break
 
         post_sub_hashes = _snapshot_submission_hashes(submission_dir)
+        post_sub_texts = _snapshot_submission_texts(submission_dir)
+        diff_info = _summarize_submission_diff(pre_sub_texts, post_sub_texts)
+        if executor_hook is None and exec_output:
+            hypothesis_desc = _extract_hypothesis_from_log(exec_output, hypothesis_desc)
         salvage_timeout_edits = (exec_rc == 124 and post_sub_hashes != pre_sub_hashes)
         if exec_rc == 0 or salvage_timeout_edits:
             rc, sc, inv, diags, last_log_tail = _run_validation()
@@ -1313,6 +1428,10 @@ def run_rsi_loop(
             "phase": "pivot_explore" if pivot else "explore_exploit",
             "mechanism_family": mech,
             "hypothesis": hypothesis_desc,
+            "changed_files": diff_info["changed_files"],
+            "lines_added": diff_info["lines_added"],
+            "lines_removed": diff_info["lines_removed"],
+            "diff_snippet": diff_info["diff_snippet"],
             "parent_round": parent_round,
             "exec_rc": exec_rc,
             "exec_tail": exec_output[-500:] if exec_output else "",
