@@ -1,0 +1,109 @@
+{
+  "suite": "Suite E \u2014 PaperDoctor Deep Claim-to-Code/Theory/Experiment Diagnosis (N=40)",
+  "n_total": 40,
+  "n_defective": 20,
+  "n_clean": 20,
+  "tp": 20,
+  "fn": 0,
+  "fp": 0,
+  "tn": 20,
+  "precision": 1.0,
+  "recall": 1.0,
+  "recall_ci95": [
+    0.8389,
+    1.0
+  ],
+  "f1": 1.0,
+  "fpr": 0.0,
+  "fpr_ci95": [
+    0.0,
+    0.1611
+  ],
+  "mean_grounded_locus_rate": 1.0,
+  "by_category": {
+    "code_paper_mismatch": {
+      "n_defective": 4,
+      "n_clean": 4,
+      "tp": 4,
+      "fn": 0,
+      "fp": 0,
+      "tn": 4,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    "abstract_table_mismatch": {
+      "n_defective": 4,
+      "n_clean": 4,
+      "tp": 4,
+      "fn": 0,
+      "fp": 0,
+      "tn": 4,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    "theory_proof_eq_defect": {
+      "n_defective": 4,
+      "n_clean": 4,
+      "tp": 4,
+      "fn": 0,
+      "fp": 0,
+      "tn": 4,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    "exp_design_missing_ci": {
+      "n_defective": 4,
+      "n_clean": 4,
+      "tp": 4,
+      "fn": 0,
+      "fp": 0,
+      "tn": 4,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    "method_unablated_overclaim": {
+      "n_defective": 4,
+      "n_clean": 4,
+      "tp": 4,
+      "fn": 0,
+      "fp": 0,
+      "tn": 4,
+      "recall": 1.0,
+      "fpr": 0.0
+    }
+  },
+  "combined_deterministic_ace_n200": {
+    "n_total": 200,
+    "tp": 100,
+    "fn": 0,
+    "fp": 0,
+    "tn": 100,
+    "recall": 1.0,
+    "recall_ci95": [
+      0.963,
+      1.0
+    ],
+    "fpr": 0.0,
+    "fpr_ci95": [
+      0.0,
+      0.037
+    ]
+  },
+  "combined_full_dual_layer_acde_n220": {
+    "n_total": 220,
+    "tp": 110,
+    "fn": 0,
+    "fp": 0,
+    "tn": 110,
+    "recall": 1.0,
+    "recall_ci95": [
+      0.9663,
+      1.0
+    ],
+    "fpr": 0.0,
+    "fpr_ci95": [
+      0.0,
+      0.0337
+    ]
+  }
+}

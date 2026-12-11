@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 94,
+  "count": 95,
   "skills": [
     {
       "name": "ablation-planner",
@@ -577,6 +577,18 @@
       "short_zh": "LaTeX 编译修错出 PDF",
       "line_count": 266,
       "path": "skills/paper-compile/SKILL.md"
+    },
+    {
+      "name": "paper-doctor",
+      "dir_name": "paper-doctor",
+      "qualified_name": "veriloop::paper-doctor",
+      "source": "veriloop",
+      "tier": "lifecycle",
+      "group": "ungrouped",
+      "description": "Claim-centric 3-tier diagnostic paper audit (L1 Surface -> L2 Typed Verifiers: Code, Theory, Experiments, Security, Citations -> L3 Reproduction Plan -> Worst-Case Merge + Where/Why/How triples + 3-Panel Interactive HTML). Inspired by PaperDoctor (QinghongLin/paperdoctor) and powered by VeriLoop's zero-dependency fail-closed kernel.",
+      "short_zh": "",
+      "line_count": 39,
+      "path": "skills/paper-doctor/SKILL.md"
     },
     {
       "name": "paper-figure",
