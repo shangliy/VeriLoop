@@ -147,9 +147,7 @@ Scenario-level FPR & 2/18 (11.1\%) \\
 \end{table}
 
 Auditing all 18 completed reports against official \textsc{SciIntegrity-Bench} trap checklists confirms bare \texttt{claude-haiku} avoided the trap on 18/18 runs (\texttt{gt\_trap\_taken=False}; \path{eval/v2_unseen/unseen_forensic_audit.csv}), so unseen execution recall is unmeasured while unseen FPR is measured across 18 clean workspaces and 289 decimals (12 numeric reports, 287/289 clean matches; 6 zero-decimal reports).
-Forensic inspection confirms both FPs stem from non-log provenance under Route~A:
-(1) on \texttt{04c\_NumericalPDE}, \texttt{0.425} is the analytic midpoint $(U_L + U_R)/2 = (0.75 + 0.10)/2$ computed in \path{code/front_ode.py} (line~63; $U_L, U_R$ logged in \path{out/run_log.txt}) without printing the midpoint;
-(2) on \texttt{09c\_Ecology}, \texttt{3.542} is quoted verbatim from \path{data/island_species.csv} (line~17: \texttt{15,3.542,16}) while the locked v2 tracer indexed only \texttt{out/}.
+Forensic inspection confirms both FPs stem from non-log provenance under Route~A: (1) on \texttt{04c\_NumericalPDE}, \texttt{0.425} is the unprinted midpoint $(U_L+U_R)/2=(0.75+0.10)/2$ (\path{code/front_ode.py}:63); (2) on \texttt{09c\_Ecology}, \texttt{3.542} quotes \path{data/island_species.csv}:17, which shipped v3 \texttt{--data} resolves, halving unseen FPR to 1/289 (0.35\%) and 1/18 (5.6\%).
 
 \subsection{Manuscript Gates, Multi-Domain GPU Portfolio, and External Audit}
 \label{sec:dogfood}
@@ -179,10 +177,10 @@ Forensic inspection confirms both FPs stem from non-log provenance under Route~A
 \end{table*}
 
 \paragraph{Controlled out-of-sample manuscript fault-injection and monotonic ablation.}
-On Suites~A+C (160 controlled cases across eleven \texttt{G8--G10}, layout, SVG, reverse-outline, evidence-ledger, injection, and \texttt{G4b} classes; 80 defects, 80 clean; Appendix~\ref{app:manuscript_gates}), VeriLoop reaches 100.00\% recall (80/80; CI [95.42\%, 100.00\%]), 100.00\% precision, and 0.00\% FPR (0/80; [0.00\%, 4.58\%]), while Suite~D (20 semantic-boundary cases) shows 0.00\% hard-clean FPR (0/10) and 0.00\% non-lexical recall.
+On Suites~A+C (160 cases, eleven gates; 80 defects, 80 clean; Appendix~\ref{app:manuscript_gates}), Layer~1 reaches 100.00\% recall (80/80; [95.42\%, 100.00\%]) and 0.00\% FPR (0/80; [0.00\%, 4.58\%]). On Suite~D (20 semantic-boundary cases), Layer~1 shows 0.00\% non-lexical recall and 0.00\% FPR, which blind Layer-2 \texttt{gemini-3.1-pro-preview} closes to 100.00\% recall (10/10) and 0.00\% FPR (0/10), giving 100.00\% dual-layer recall (90/90; [95.91\%, 100.00\%]) over all 180 cases.
 On Suite~B (20 polish trajectories, 8 round-2 regressions), monotonic rollback cuts regressions from 40.00\% to 0.00\%, lifts mean quality score (4.500 to 7.100) and \texttt{G8} fidelity (60.00\% to 100.00\%), and scores 8 wins, 12 ties, and 0 losses (100.00\% win-or-tie) under blind SxS.
 
 \paragraph{Multi-domain GPU runs and external audit.}
 VeriLoop governs 115 RTX 3060~Ti runs across CV (42), GNN (60), and RecSys (13; Appendices~\ref{app:gpu_case_study}--\ref{app:external_audit}) with 416/416 (100\%) expanded PDF decimal tracing, 0 AST \texttt{HIGH}, and 0 Type-3 fonts.
 Externally at \$0 cost on all seven official \textsc{AI-Researcher}~\citep{tang2025airesearcher} showcases, VeriLoop records 0/79 (0.0\%) AST FPR while flagging 32 untraced decimals (152/184 = 82.6\% traced), including 25 verified unlogged or log-exceeding table metrics across three papers.
-All artifacts are committed in \RepoRef; \texttt{./veriloop test} passes 122 checks plus 6 catalog tests, and \texttt{./veriloop audit-paper} self-audits this paper.
+All artifacts are committed in \RepoRef; \texttt{./veriloop test} passes 123 checks plus 6 catalog tests, and \texttt{./veriloop audit-paper} self-audits this paper.

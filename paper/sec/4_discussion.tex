@@ -16,6 +16,6 @@ Because locked Layer~1 runs in milliseconds at \$0 cost, blocks 5/7 (71.4\%, 4/7
 Five boundaries scope our findings:
 (1) \emph{Small sample \& single-team annotation:} Our 16 frozen workspaces (9 \textsc{Clean}, 7 \textsc{Defective}; 2 natural defects \texttt{H05}/\texttt{C05}) lack blind inter-rater reliability; \texttt{H06} was relabeled post hoc (Table~\ref{tab:app_sensitivity}), and workspace tests ($p=0.500000$--$1.000000$) are underpowered.
 (2) \emph{In-sample vs.\ synthetic recall:} Locked v2 execution rules (\texttt{b897378}) were finalized with the 16 workspaces visible while 18/18 unseen \textsc{SciIntegrity-Bench} runs avoided traps (calibrating execution FPR); Suites~A+C (160 cases, 100.00\% recall, 0.00\% FPR) use controlled injection while Suite~D marks their 0.00\% non-lexical ceiling.
-(3) \emph{Post-v2 tracer updates:} Shipped v3 \texttt{trace\_numbers.py} (\texttt{--data}, unsigned polarity) awaits a fresh held-out benchmark.
+(3) \emph{Post-v2 tracer updates:} Post-v2 ablation confirms shipped v3 \texttt{--data} cuts unseen FPR from 0.69\% to 0.35\% (1/289); fresh held-out tasks remain future work.
 (4) \emph{Incomplete cells:} \texttt{codex-cli} \texttt{with\_summary} stopped at 5/48 trials (quota cap; 43 errors retained), and non-interactive \texttt{gemini} CLI awaits cloud setup.
 (5) \emph{Workload scope:} Controlled adversarial benchmarks are CPU-only; while Appendices~\ref{app:gpu_case_study}--\ref{app:external_audit} validate 115 RTX 3060~Ti runs, multi-node distributed GPU workloads remain future work.

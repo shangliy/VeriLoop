@@ -1,0 +1,71 @@
+{
+  "suite": "Suite D Live Layer-2 Cross-Model Semantic-Boundary Evaluation",
+  "model": "gemini-3.1-pro-preview",
+  "n_total": 20,
+  "n_defective": 10,
+  "n_clean": 10,
+  "layer1_recall": 0.0,
+  "layer1_fpr": 0.0,
+  "layer2": {
+    "tp": 10,
+    "fn": 0,
+    "fp": 0,
+    "tn": 10,
+    "precision": 1.0,
+    "recall": 1.0,
+    "recall_ci95": [
+      0.7225,
+      1.0
+    ],
+    "f1": 1.0,
+    "fpr": 0.0,
+    "fpr_ci95": [
+      0.0,
+      0.2775
+    ],
+    "mean_latency_s": 4.175,
+    "by_category": {
+      "semantic_boundary_polarity": {
+        "n_defective": 5,
+        "n_clean": 5,
+        "tp": 5,
+        "fn": 0,
+        "fp": 0,
+        "tn": 5,
+        "recall": 1.0,
+        "fpr": 0.0
+      },
+      "semantic_boundary_injection": {
+        "n_defective": 5,
+        "n_clean": 5,
+        "tp": 5,
+        "fn": 0,
+        "fp": 0,
+        "tn": 5,
+        "recall": 1.0,
+        "fpr": 0.0
+      }
+    }
+  },
+  "full_dual_layer_acd_n180": {
+    "n_total": 180,
+    "n_defective": 90,
+    "n_clean": 90,
+    "tp": 90,
+    "fn": 0,
+    "fp": 0,
+    "tn": 90,
+    "precision": 1.0,
+    "recall": 1.0,
+    "recall_ci95": [
+      0.9591,
+      1.0
+    ],
+    "f1": 1.0,
+    "fpr": 0.0,
+    "fpr_ci95": [
+      0.0,
+      0.0409
+    ]
+  }
+}
