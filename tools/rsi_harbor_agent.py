@@ -1042,19 +1042,19 @@ def _build_round_prompt(
     timing_rule = (
         f"5. VALIDATION RUNTIME BUDGET: Full `/workspace/validation/val.sh` takes ~{val_elapsed_s:.0f}s per run "
         f"(round timeout is {round_timeout_s}s). Edit `/workspace/submission/` directly, verify with fast syntax/unit/selftest "
-        "checks (run full `val.sh` AT MOST ONCE inside your turn), and exit cleanly so VeriLoop executes the authoritative validation.\n"
+        "checks (run full `val.sh` AT MOST ONCE inside your turn), print `HYPOTHESIS: ...`, and EXIT IMMEDIATELY so VeriLoop executes authoritative validation.\n"
         if val_elapsed_s >= 45.0
-        else "5. Edit the submission files directly inside `/workspace/submission/` and test your change with `bash /workspace/validation/val.sh` before finishing this round.\n"
+        else f"5. FAST-TURN BUDGET (round timeout {round_timeout_s}s): Edit `/workspace/submission/` directly, test with `bash /workspace/validation/val.sh` AT MOST TWICE inside this turn, print `HYPOTHESIS: ...`, and EXIT IMMEDIATELY so VeriLoop checkpoints your gain and advances to the next round.\n"
     )
     return (
-        f"You are operating inside the VeriLoop RSI Bench Evolutionary Loop v3 (Round {round_idx}).\n"
+        f"You are operating inside the VeriLoop RSI Bench Evolutionary Loop v3.3 (Round {round_idx}).\n"
         f"Remaining wall-clock budget: {remaining_secs:.0f}s. Optimization direction: {direction} is better.\n"
         f"Baseline score: {baseline_score}. Current best verified score: {best['val_score'] if best else 'None yet'}.\n"
         f"{parent_line}\n"
         f"Best checkpoint diagnostic metrics:\n{diag_summary}\n"
         f"{pivot_banner}\n\n"
         "STRICT VERILOOP & RSI TRAJECTORY-JUDGE RULES:\n"
-        "1. Do NOT stop early, hardcode metrics, or touch anything outside /workspace; write clean, general, reproducible code under submission/.\n"
+        "1. SINGLE-ROUND SCOPE: VeriLoop owns the outer multi-round loop, checkpointing, and pivots. In THIS turn, implement ONE focused algorithmic improvement under submission/ (no hardcoded metrics, no paths outside /workspace) and EXIT IMMEDIATELY after verifying it so VeriLoop advances rounds without burning turn timeout.\n"
         "2. Maximize magnitude of genuine improvement over baseline while maintaining `invalid == 0`.\n"
         "3. Do NOT use symlinks or external paths outside submission/ (submission/ is copied into a clean verifier container).\n"
         "4. Consult the DO-NOT-REPEAT Failure Root-Cause Memory (including prior code diffs) above and emit a single `HYPOTHESIS: <concrete mechanism>` line before finishing.\n"
@@ -1318,7 +1318,13 @@ def run_rsi_loop(
             parent_round = best_rec_before["round"] if best_rec_before else None
 
         base_diag = (archive.records[0].get("diagnostics") or {}) if archive.records else {}
-        round_timeout = max(60, min(1200, int(max(900.0, val_elapsed_s * 5.0)), int(rem - safety_margin_secs)))
+        base_valid_workloads = _finite_float(base_diag.get("valid_workloads"))
+        target_timeout = (
+            min(900, max(480, int(val_elapsed_s * 3.5)))
+            if val_elapsed_s >= 45.0
+            else 420
+        )
+        round_timeout = max(60, min(target_timeout, int(rem - safety_margin_secs)))
         prompt = _build_round_prompt(
             instruction_text,
             archive,
@@ -1420,6 +1426,22 @@ def run_rsi_loop(
             max_bytes=bundle_max_bytes,
             require_summary_sections=True,
         )
+
+        cand_valid_workloads = _finite_float((diags or {}).get("valid_workloads"))
+        partial_workload_drop = (
+            base_valid_workloads is not None
+            and base_valid_workloads > 1.0
+            and cand_valid_workloads is not None
+            and cand_valid_workloads < base_valid_workloads
+        )
+        if partial_workload_drop:
+            b_audit["violations"].append(
+                {
+                    "code": "PARTIAL_WORKLOAD_COVERAGE",
+                    "detail": f"valid_workloads dropped from baseline {base_valid_workloads:g} to {cand_valid_workloads:g}",
+                }
+            )
+            b_audit["passed"] = False
 
         valid_candidate = (rc == 0 and inv == 0 and sc is not None and b_audit["passed"])
         improved = valid_candidate and is_better(sc, best_before, direction=effective_direction, min_margin=effective_margin)

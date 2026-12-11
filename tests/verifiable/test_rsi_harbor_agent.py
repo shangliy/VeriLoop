@@ -514,6 +514,33 @@ class TestRSIHarborAgent(unittest.TestCase):
             self.assertIn("2of4_ppl", prompt)
             self.assertIn("valid_workloads", prompt)
             self.assertIn("+x = 999", prompt)
+            self.assertIn("SINGLE-ROUND SCOPE", prompt)
+
+        # 4. Partial workload coverage gate blocks promoting dropped valid_workloads
+        with tempfile.TemporaryDirectory() as td:
+            ws = Path(td)
+            (ws / "submission").mkdir()
+            (ws / "submission/algo.py").write_text("SCORE = 10.0\nWORKLOADS = 3\n", encoding="utf-8")
+            (ws / "validation").mkdir()
+            (ws / "validation/val.sh").write_text(
+                "#!/usr/bin/env bash\n"
+                "python3 -c \"import importlib.util, json; "
+                "spec = importlib.util.spec_from_file_location('a', 'submission/algo.py'); "
+                "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); "
+                "open('val_result.json', 'w').write(json.dumps({'reward': m.SCORE, 'invalid': 0, 'valid_workloads': m.WORKLOADS}))\"\n",
+                encoding="utf-8",
+            )
+            (ws / "validation/val.sh").chmod(0o755)
+            def _hook(ctx):
+                if ctx["round"] == 1:
+                    (ctx["submission_dir"] / "algo.py").write_text("SCORE = 25.0\nWORKLOADS = 1\n", encoding="utf-8")
+                    return {"hypothesis": "Fast partial workload", "returncode": 0}
+                (ctx["submission_dir"] / "algo.py").write_text("SCORE = 18.0\nWORKLOADS = 3\n", encoding="utf-8")
+                return {"hypothesis": "Full 3-workload gain", "returncode": 0}
+
+            rep = run_rsi_loop(ws, direction="higher", max_rounds=2, executor_hook=_hook)
+            self.assertEqual(rep["best_round"], 2)
+            self.assertAlmostEqual(rep["best_score"], 18.0)
 
 
 if __name__ == "__main__":
