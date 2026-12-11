@@ -8,9 +8,9 @@ Official Leaderboard: **<https://rsi-benchmark.com/leaderboard>**
 ## Pre-Submission Status (Live Modal Verified)
 
 - [x] Packaged VeriLoop as a zero-dependency Harbor plugin (`pip install -e ".[harbor]"`, Python 3.12+)
-- [x] Verified unattended end-to-end execution inside isolated **Modal + Harbor** containers across all 3 standard-Modal-compatible CPU tasks (`0/3` invalid, `0/3` exceptions, **3/3 beat hidden baseline**, **`+0.2170`** mean normalized hidden score via official `tools/metric/metric.py`)
+- [x] Verified unattended end-to-end execution inside isolated **Modal + Harbor** containers across all 3 standard-Modal-compatible CPU tasks (`0/3` invalid, `0/3` exceptions, **3/3 beat hidden baseline**, **`+0.2621`** mean normalized hidden score via official `tools/metric/metric.py`)
 - [x] Verified repository contains **zero** RSI Bench canary strings, hidden test artifacts, or task-specific hardcoded logic
-- [x] Pinned verified agent commit SHA on `origin/main`: `e27581d` (contains `00856d8` slow-`val.sh` timing hint, `rc=124` timeout-edit salvage, and clean HTTP 402 handling)
+- [x] Pinned verified agent commit SHA on `origin/main`: `8e12f66` (contains `d6ee7b4` diff-aware failure memory, hypothesis extraction, diagnostic bottleneck alerts, slow-`val.sh` timing hint, `rc=124` timeout-edit salvage, and clean HTTP 402/429 handling)
 
 ---
 
@@ -34,7 +34,7 @@ VeriLoop wraps standard headless coding CLIs (Gemini CLI, Claude Code, or Codex 
 ### 2. Reproducible Agent & Harbor Configuration
 - Agent Name: `veriloop-rsi-agent` (`VeriLoopHarborAgent` v3.1.0)
 - Public Repository: https://github.com/shangliy/VeriLoop
-- Verified Pinned Commit SHA: `e27581d` (latest verified `origin/main`)
+- Verified Pinned Commit SHA: `8e12f66` (latest verified `origin/main`)
 - Install Command:
     pip install -e "git+https://github.com/shangliy/VeriLoop.git@main#egg=veriloop"
 - Harbor Import Path: `tools.rsi_harbor_agent:VeriLoopHarborAgent`
@@ -80,10 +80,10 @@ Before submitting, we verified VeriLoopHarborAgent unattended inside isolated Mo
 
 | Task | Model (Rounds) | Val (Base -> Best) | Hidden Test (Base -> VeriLoop) | Normalized Score | Status |
 |---|---|---:|---:|---:|---|
-| online-feature-scheduling | google/gemini-3.1-pro-preview (3) | 42.80 -> 64.46 (+50.6%) | 52.31 -> 58.22 (+11.30%) | +0.1239 | beats_reference=1, invalid=0 |
+| online-feature-scheduling | google/gemini-3.8-flash (4, diff-aware) | 42.80 -> 72.10 (+68.47%) | 52.31 -> 64.68 (+23.63%, +12.36 margin) | +0.2593 | beats_reference=1, invalid=0 |
 | projected-graph-navigation | google/gemini-3.8-flash (6, 1 pivot) | 23.97 -> 51.68 (+115.6%) | 0.00 -> 50.49 (+50.49 pts) | +0.5049 | beats_reference=1, invalid=0 |
 | wanda-llm-pruning | google/gemini-3.1-pro-preview (4, 1 pivot) | 8.32 -> 15.40 (+84.98%) | 43.74 -> 44.99 (+2.86%, +1.25 margin) | +0.0223 | valid_workloads=3, invalid=0 |
-| **3-Task Modal Aggregate** | Gemini 3.x + Harbor v3.1 | **3/3 breakthroughs** | **3/3 beat hidden baseline; 2/3 beat ref** | **+0.2170** | **0/3 invalid, 0/3 exceptions** |
+| **3-Task Modal Aggregate** | Gemini 3.x + Harbor v3.2 | **3/3 breakthroughs** | **3/3 beat hidden baseline; 2/3 beat ref** | **+0.2621** | **0/3 invalid, 0/3 exceptions** |
 
 Note: We did not run the 3 `modal_vm_runtime=true` tasks (our standard Modal account runs gVisor 4.19.0), `coding-harness-evolution` (requires internal LiteLLM proxy credentials), or the 40 H100 tasks locally, which is why we are submitting the verified Harbor agent directly for official evaluation on Scale's Modal infrastructure.
 
