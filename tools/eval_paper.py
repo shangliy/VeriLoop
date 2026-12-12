@@ -408,6 +408,100 @@ def unblind_sxs_results(
 # CLI
 # ---------------------------------------------------------------------------
 
+def compute_alce_citation_scores(
+    text: str,
+    bib_entries: dict[str, dict[str, Any]],
+    *,
+    min_overlap: float = 0.12,
+) -> dict[str, Any]:
+    """EMNLP ALCE dual-axis citation audit (Paul Klay Rule 16).
+
+    Computes two independent citation-grounding scores:
+      - Citation Recall: fraction of empirical/prior-work claim sentences that carry >=1 citation.
+      - Citation Precision: fraction of attached citations whose BibTeX title/keywords lexically
+        align with the claim sentence (catches decorative/off-topic citations).
+    """
+    stop = {
+        "the", "and", "for", "that", "with", "this", "from", "are", "was", "were", "have",
+        "has", "had", "not", "but", "our", "their", "they", "into", "over", "such", "than",
+        "using", "used", "can", "may", "will", "been", "paper", "study", "work", "method",
+        "approach", "model", "results", "show", "shows", "report", "reports",
+    }
+    def _toks(s: str) -> set[str]:
+        return {w.lower() for w in re.findall(r"[A-Za-z][A-Za-z0-9_-]{2,}", s) if w.lower() not in stop}
+
+    cite_rx = re.compile(r"\\cite[a-zA-Z*]*\{([^}]+)\}")
+    # Sentences that make verifiable external/empirical assertions requiring citation or own-table anchor
+    prior_claim_rx = re.compile(
+        r"\b(prior\s+work|previous\s+studies|existing\s+methods|literature\s+shows|"
+        r"has\s+been\s+shown|studies\s+report|benchmarks?\s+report|et\s+al\.|"
+        r"according\s+to|reported\s+\d+(?:\.\d+)?%|\d+(?:\.\d+)?%\s+(?:fabrication|failure|error)\s+rate)\b",
+        re.I,
+    )
+    own_result_rx = re.compile(r"\b(Table~\ref|Figure~\ref|Appendix|our\s+evaluation|our\s+experiments|we\s+observe|we\s+measure)\b", re.I)
+
+    body = re.sub(r"(?<!\\)%[^\n]*", "", text)
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", body) if len(s.strip()) >= 20]
+
+    claim_sents = 0
+    cited_claim_sents = 0
+    uncited_examples: list[str] = []
+
+    total_attached = 0
+    supported_attached = 0
+    unsupported_citations: list[dict[str, Any]] = []
+
+    for sent in sentences:
+        keys_raw = [k.strip() for grp in cite_rx.findall(sent) for k in grp.split(",") if k.strip()]
+        is_prior_claim = bool(prior_claim_rx.search(sent) and not own_result_rx.search(sent))
+        if is_prior_claim or keys_raw:
+            claim_sents += 1
+            if keys_raw:
+                cited_claim_sents += 1
+            else:
+                uncited_examples.append(sent[:160])
+
+        if keys_raw:
+            sent_clean = cite_rx.sub("", sent)
+            s_toks = _toks(sent_clean)
+            for k in keys_raw:
+                total_attached += 1
+                entry = bib_entries.get(k)
+                if not entry:
+                    unsupported_citations.append({"key": k, "reason": "MISSING_IN_BIB", "sentence": sent[:140]})
+                    continue
+                ref_text = " ".join(str(entry.get(f, "")) for f in ("title", "author", "abstract", "venue", "journal", "booktitle"))
+                r_toks = _toks(ref_text)
+                if not s_toks or not r_toks:
+                    supported_attached += 1
+                    continue
+                overlap = len(s_toks & r_toks) / max(1, min(len(s_toks), len(r_toks)))
+                if overlap >= min_overlap or (k.lower() in sent_clean.lower()):
+                    supported_attached += 1
+                else:
+                    unsupported_citations.append({
+                        "key": k,
+                        "reason": f"LOW_TOPICAL_OVERLAP({overlap:.2f}<{min_overlap})",
+                        "title": str(entry.get("title", ""))[:100],
+                        "sentence": sent[:140],
+                    })
+
+    recall = round(cited_claim_sents / claim_sents, 4) if claim_sents else 1.0
+    precision = round(supported_attached / total_attached, 4) if total_attached else 1.0
+    f1 = round(2 * precision * recall / (precision + recall), 4) if (precision + recall) else 0.0
+    return {
+        "alce_citation_recall": recall,
+        "alce_citation_precision": precision,
+        "alce_f1": f1,
+        "claim_sentences": claim_sents,
+        "cited_claim_sentences": cited_claim_sents,
+        "total_attached_citations": total_attached,
+        "supported_attached_citations": supported_attached,
+        "uncited_claims": uncited_examples[:10],
+        "weak_or_missing_citations": unsupported_citations[:15],
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="veriloop eval-paper",
@@ -434,6 +528,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_unb = sub.add_parser("sxs-unblind", help="Unblind an SxS judge JSON against blinding_key.json.")
     p_unb.add_argument("--judgment", required=True, help="Path to judge output JSON containing `winner`.")
     p_unb.add_argument("--blinding-key", required=True, help="Path to blinding_key.json.")
+
+    p_alce = sub.add_parser("alce", help="EMNLP ALCE dual-axis Citation Recall & Citation Precision audit.")
+    p_alce.add_argument("--tex", required=True, help="Manuscript .tex or .md file.")
+    p_alce.add_argument("--bib", required=True, help="BibTeX .bib file.")
+    p_alce.add_argument("--min-overlap", type=float, default=0.12)
+    p_alce.add_argument("--min-recall", type=float, default=None)
+    p_alce.add_argument("--min-precision", type=float, default=None)
 
     return ap
 
@@ -467,6 +568,18 @@ def main(argv: list[str] | None = None) -> int:
         k = json.loads(Path(args.blinding_key).read_text(encoding="utf-8"))
         res = unblind_sxs_results([j], [k])
         print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.cmd == "alce":
+        txt = _read_manuscript_text(Path(args.tex))
+        bib_list = load_reference_list(Path(args.bib))
+        bib_map = {str(r.get("key", "")): r for r in bib_list if r.get("key")}
+        res = compute_alce_citation_scores(txt, bib_map, min_overlap=args.min_overlap)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        if args.min_recall is not None and res["alce_citation_recall"] < args.min_recall:
+            return 1
+        if args.min_precision is not None and res["alce_citation_precision"] < args.min_precision:
+            return 1
         return 0
 
     return 2

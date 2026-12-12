@@ -932,6 +932,66 @@ def run_baseline_hunt(
 # CLI
 # ---------------------------------------------------------------------------
 
+def run_bidirectional_snowball(
+    seed_doi_or_id: str,
+    *,
+    max_backward: int = 15,
+    max_forward: int = 15,
+    cutoff: str | None = None,
+) -> dict[str, Any]:
+    """Paul Klay Rule 07: Bidirectional citation snowballing (backward refs + forward citing works) via OpenAlex."""
+    seed = seed_doi_or_id.strip()
+    if re.match(r"^\d{4}\.\d{4,5}(?:v\d+)?$", seed):
+        oa_id = f"https://doi.org/10.48550/arXiv.{seed.split('v')[0]}"
+    elif seed.startswith("10."):
+        oa_id = f"https://doi.org/{seed}"
+    else:
+        oa_id = seed
+    work_url = f"https://api.openalex.org/works/{urllib.parse.quote(oa_id, safe=':/')}"
+    seed_work = _http_json(work_url) or {}
+    short_id = str(seed_work.get("id", "")).rsplit("/", 1)[-1]
+    backward_ids = list(seed_work.get("referenced_works") or [])[:max_backward]
+    backward: list[dict[str, Any]] = []
+    if backward_ids:
+        short_refs = "|".join(x.rsplit("/", 1)[-1] for x in backward_ids)
+        bdata = _http_json(f"https://api.openalex.org/works?filter=openalex:{short_refs}&per-page={max_backward}") or {}
+        for w in bdata.get("results") or []:
+            backward.append({
+                "title": w.get("display_name", ""),
+                "year": w.get("publication_year"),
+                "cited_by_count": w.get("cited_by_count", 0),
+                "doi": w.get("doi"),
+                "direction": "backward_reference",
+            })
+    forward: list[dict[str, Any]] = []
+    if short_id:
+        fdata = _http_json(
+            f"https://api.openalex.org/works?filter=cites:{short_id}&sort=cited_by_count:desc&per-page={max_forward}"
+        ) or {}
+        for w in fdata.get("results") or []:
+            yr = w.get("publication_year")
+            if cutoff and yr and str(yr) > str(cutoff)[:4]:
+                continue
+            forward.append({
+                "title": w.get("display_name", ""),
+                "year": yr,
+                "cited_by_count": w.get("cited_by_count", 0),
+                "doi": w.get("doi"),
+                "direction": "forward_citing",
+            })
+    return {
+        "seed": {
+            "query": seed_doi_or_id,
+            "openalex_id": short_id,
+            "title": seed_work.get("display_name", ""),
+            "year": seed_work.get("publication_year"),
+            "cited_by_count": seed_work.get("cited_by_count", 0),
+        },
+        "backward_references": backward,
+        "forward_citing_works": forward,
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="veriloop lit-search",
@@ -966,6 +1026,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_a.add_argument("--input-scope", default=None, choices=("full-text", "abstract-only", "partial", "metadata-only"))
     p_a.add_argument("--strict-attribution", action="store_true", help="Treat unablated performance claims as hard violations.")
     p_a.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_sn = sub.add_parser("snowball", help="Paul Klay Rule 07 bidirectional citation snowballing (backward refs + forward citing).")
+    p_sn.add_argument("seed", help="Seed DOI, arXiv ID (e.g. 2505.18705), or OpenAlex ID.")
+    p_sn.add_argument("--max-backward", type=int, default=15)
+    p_sn.add_argument("--max-forward", type=int, default=15)
+    p_sn.add_argument("--cutoff", default=None, help="Optional publication year cutoff (YYYY).")
 
     return ap
 
@@ -1029,6 +1095,16 @@ def main(argv: list[str] | None = None) -> int:
                 for w in r.get("warnings", []):
                     print(f"  WARN  L{w['line']} [{w['code']}]: {w['detail']}")
         return 0 if all_ok else 1
+
+    if args.cmd == "snowball":
+        res = run_bidirectional_snowball(
+            args.seed,
+            max_backward=args.max_backward,
+            max_forward=args.max_forward,
+            cutoff=args.cutoff,
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
 
     return 2
 

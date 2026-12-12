@@ -78,6 +78,11 @@
 <span id="news"></span>
 ## 最新动态（News）
 
+- **`[v5.7]`** **16 条深度研究黄金法则（`./veriloop rigor`）、PaperJury 正当程序 ESVR（`./veriloop jury`）、EMNLP ALCE、双向引文滚雪球与零依赖 Paper2Poster（`./veriloop poster`）**：
+  - 发布 **`./veriloop rigor`**（[tools/research_rigor.py](tools/research_rigor.py)）与 **`skills/deep-research-16/SKILL.md`**，将 Paul Klay 16 条深度研究黄金法则（决策边界、斯坦福横向阅读、信源独立性 $N_{\text{eff}}$、预注册协议哈希、2×2 幸存者偏差矩阵、主动证伪、临界切换值红线、由旧引新连贯性、结论型标题）与 **AERS** 因果严谨性门控（弱工具变量 $F<10$、交错 TWFE 偏误、处理后坏控制变量）工程化；同步新增 **`./veriloop eval-paper alce`**（EMNLP ALCE 引用召回率/精准度双标尺）与 **`./veriloop lit-search snowball`**（OpenAlex 双向引文追踪）。
+  - 发布 **`./veriloop jury`**（[tools/paper_jury.py](tools/paper_jury.py)）与 **`skills/paper-jury/SKILL.md`**（参考 [PaperJury](https://github.com/Spark-To-Paper-Skills/paperjury)，`arXiv:2606.16322`），实现稳定段落拆解、三路正当程序裁定（`valid-fixable` / `author-required` / `invalid-drop`）与 ESVR 补丁安全护栏（冻结锚点、单段编辑上限、跨节影响审计）。
+  - 发布 **`./veriloop poster`**（[tools/paper_poster.py](tools/paper_poster.py)，参考 NeurIPS 2025 D&B [Paper2Poster](https://github.com/Paper2Poster/Paper2Poster)），零依赖一键生成 48×36 英寸三栏结论型学术海报、自动抽取 **PaperQuiz** 知识留存自检题并硬审计 100% 数值保真。
+  - 将 [`eval/v3_manuscript_gates/`](eval/v3_manuscript_gates/) 扩充至 **6 套件 `N=280` 样本**：**Suite F（`N=40`）** 达 **`100.00%` Recall（`20/20`）/ `0.00%` FPR（`0/20`）**，将确定性 **Suites A+C+E+F（`N=240`，21 类门控）** 推升至 **`100.00%` Recall（`120/120`，`[96.90%, 100.00%]`）/ `0.00%` FPR（`0/120`）**，全双层 **A+C+D+E+F（`N=260`）** 达成 **`100.00%` Recall（`130/130`，`[97.13%, 100.00%]`）/ `0.00%` FPR（`0/130`，`[0.00%, 2.87%]`）**（全量 **`130` 项可验证单测 + `6` 项技能目录测试全绿**，收录 `97` 项技能）。
 - **`[v5.6]`** **PaperDoctor 三层诊断引擎（`./veriloop doctor`）、双层基准 v3.2（`N=240`）、理论↔实验闭环精修（`./veriloop refine`）与 G8 / 注入硬加固**：
   - 吸收 [PaperDoctor](https://github.com/QinghongLin/paperdoctor) 的声明驱动三层专科架构（`Where / Why / How` 三元组、100% 声明覆盖率、最坏严重度合并、三栏交互 HTML 与非破坏性人工批注），推出纯标准库零依赖、免 Mathpix/MinerU 付费 API 的 **`./veriloop doctor`**（[tools/paper_doctor.py](tools/paper_doctor.py)）与 **`skills/paper-doctor/SKILL.md`**。
   - 将 `g8_fact_lock.py`（`g8_polarity_claim` **`50.00% → 100.00%`**）与 `evidence_ledger.py`（`prompt_injection_guard` **`50.00% → 100.00%`**）加固至零误报，并将 [`eval/v3_manuscript_gates/`](eval/v3_manuscript_gates/) 扩充至 **5 套件 `N=240` 受控样本**：

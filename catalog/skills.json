@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 95,
+  "count": 97,
   "skills": [
     {
       "name": "ablation-planner",
@@ -157,6 +157,18 @@
       "short_zh": "通信领域专用文献综述",
       "line_count": 297,
       "path": "skills/comm-lit-review/SKILL.md"
+    },
+    {
+      "name": "deep-research-16",
+      "dir_name": "deep-research-16",
+      "qualified_name": "veriloop::deep-research-16",
+      "source": "veriloop",
+      "tier": "lifecycle",
+      "group": "review-loop",
+      "description": "Paul Klay's 16 Golden Rules of Deep Research + AERS causal rigor + EMNLP ALCE citation recall/precision + OpenAlex bidirectional snowballing, enforced deterministically via `./veriloop rigor`, `./veriloop eval-paper alce`, and `./veriloop lit-search snowball`.",
+      "short_zh": "Paul Klay 16条深度研究黄金法则+AERS因果严谨性+EMNLP ALCE引用召回/精准度+双向引文滚雪球(./veriloop rigor)",
+      "line_count": 16,
+      "path": "skills/deep-research-16/SKILL.md"
     },
     {
       "name": "deepxiv",
@@ -584,9 +596,9 @@
       "qualified_name": "veriloop::paper-doctor",
       "source": "veriloop",
       "tier": "lifecycle",
-      "group": "ungrouped",
+      "group": "paper-core",
       "description": "Claim-centric 3-tier diagnostic paper audit (L1 Surface -> L2 Typed Verifiers: Code, Theory, Experiments, Security, Citations -> L3 Reproduction Plan -> Worst-Case Merge + Where/Why/How triples + 3-Panel Interactive HTML). Inspired by PaperDoctor (QinghongLin/paperdoctor) and powered by VeriLoop's zero-dependency fail-closed kernel.",
-      "short_zh": "",
+      "short_zh": "声明驱动三层诊断式论文审校(./veriloop doctor: 代码/理论/实验/排版/安全专科核验+Where/Why/How三元组+交互HTML)",
       "line_count": 39,
       "path": "skills/paper-doctor/SKILL.md"
     },
@@ -625,6 +637,18 @@
       "short_zh": "AI 插图备选(Codex 原生画图)",
       "line_count": 401,
       "path": "skills/paper-illustration-image2/SKILL.md"
+    },
+    {
+      "name": "paper-jury",
+      "dir_name": "paper-jury",
+      "qualified_name": "veriloop::paper-jury",
+      "source": "veriloop",
+      "tier": "lifecycle",
+      "group": "paper-core",
+      "description": "PaperJury due-process bounded LaTeX revision (`./veriloop jury`): stable paragraph decomposition, 3-way verdict triage (valid-fixable / author-required / invalid-drop), and ESVR edit-safety guardrail chain (frozen anchors, single-paragraph edit cap, cross-section impact audit).",
+      "short_zh": "PaperJury正当程序三路裁定(valid-fixable/author-required/invalid-drop)与ESVR有界补丁安全护栏(./veriloop jury)",
+      "line_count": 16,
+      "path": "skills/paper-jury/SKILL.md"
     },
     {
       "name": "paper-plan",

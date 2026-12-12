@@ -1,0 +1,54 @@
+{
+  "suite": "Suite F \u2014 16-Rule Rigor, AERS Causal, EMNLP ALCE, PaperJury ESVR & Paper2Poster (N=40)",
+  "n_total": 40,
+  "tp": 20,
+  "fn": 0,
+  "fp": 0,
+  "tn": 20,
+  "precision": 1.0,
+  "recall": 1.0,
+  "recall_ci95": [
+    0.8389,
+    1.0
+  ],
+  "f1": 1.0,
+  "fpr": 0.0,
+  "fpr_ci95": [
+    0.0,
+    0.1611
+  ],
+  "combined_deterministic_acef_n240": {
+    "n_total": 240,
+    "tp": 120,
+    "fn": 0,
+    "fp": 0,
+    "tn": 120,
+    "recall": 1.0,
+    "recall_ci95": [
+      0.969,
+      1.0
+    ],
+    "fpr": 0.0,
+    "fpr_ci95": [
+      0.0,
+      0.031
+    ]
+  },
+  "combined_full_dual_layer_acdef_n260": {
+    "n_total": 260,
+    "tp": 130,
+    "fn": 0,
+    "fp": 0,
+    "tn": 130,
+    "recall": 1.0,
+    "recall_ci95": [
+      0.9713,
+      1.0
+    ],
+    "fpr": 0.0,
+    "fpr_ci95": [
+      0.0,
+      0.0287
+    ]
+  }
+}
