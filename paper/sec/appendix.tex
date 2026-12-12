@@ -203,6 +203,7 @@ Line-by-line forensic inspection separates 7 benign metadata items (5 EMA hyperp
 
 To calibrate out-of-sample recall alongside false-positive rate across downstream manuscript, citation, layout, structural, security, baseline-superiority, and claim-to-code/theory diagnosis delivery, \path{eval/v3_manuscript_gates/} executes five zero-override suites ($N=240$ total cases/trajectories) whose raw JSONL trajectories and aggregate summaries are committed in \RepoRef.
 Table~\ref{tab:app_manuscript_gates} reports per-category recall and FPR across Suites~A, C, and~E ($N=200$: 100 defects, 100 matched clean controls across sixteen deterministic gate families, adding Suite~E's 40 \texttt{./veriloop doctor} code/abstract/theory/CI/ablation diagnosis cases with 100.0\% grounded locus rate), confirming 100.00\% precision (0/100 FPR; 95\% Wilson CI [0.00\%, 3.70\%]) and 100.00\% recall (100/100; 95\% Wilson CI [96.30\%, 100.00\%]).
+In a head-to-head comparison on Suite~E (\path{eval/v3_manuscript_gates/suite_e_llm_baseline_results.jsonl}), a vanilla \texttt{claude-haiku} reviewer (\$0.1187 total, 5611.02~ms/paper) reaches 95.00\% recall (19/20) but suffers 40.00\% FPR (8/20), 70.37\% precision, 80.85\% F1, and only 11.11\% exact \texttt{file:line} locus grounding, whereas \texttt{./veriloop doctor} achieves 100.00\% F1, 0.00\% FPR, and 100.00\% grounding in 46.27~ms at \$0 cost.
 
 To avoid overclaiming mechanical coverage, Suite~D ($N=20$: 10 subtle non-lexical semantic contradictions such as \emph{halved} $\to$ \emph{doubled} and polite implicit reviewer-bypass phrasing, paired with 10 hard mixed-direction clean paraphrases) records 0.00\% hard-clean FPR (0/10) alongside 0.00\% deterministic Layer-1 recall (0/10).
 Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero overrides, \path{eval/v3_manuscript_gates/suite_d_layer2_results.jsonl}) directly on Suite~D closes this semantic gap to 100.00\% recall (10/10; 95\% CI [72.25\%, 100.00\%]) and 0.00\% FPR (0/10; [0.00\%, 27.75\%], 4.175~s mean latency), yielding 100.00\% combined dual-layer recall (110/110; [96.63\%, 100.00\%]) and 0.00\% FPR (0/110; [0.00\%, 3.37\%]) across all 220 binary cases in Suites~A+C+D+E.
@@ -231,7 +232,8 @@ Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero o
 \texttt{claims\_g4b\_no\_surrender} (sub-baseline \texttt{G4b} block, premature \texttt{unsupported} surrender) & 6 & 6 & 6 & 0 & 100.00 & 0.00 \\
 \midrule
 \textbf{Combined Suites~A+C (Layer~1, $N=160$)} & \textbf{80} & \textbf{80} & \textbf{80} & \textbf{0} & \textbf{100.00} & \textbf{0.00} \\
-\texttt{Suite~E paper\_doctor} (code/abstract/theory/CI/ablation; 100\% grounded) & 20 & 20 & 20 & 0 & 100.00 & 0.00 \\
+\texttt{Suite~E paper\_doctor} (VeriLoop \$0 stdlib, 46.27~ms, 100\% \texttt{file:line}) & 20 & 20 & 20 & 0 & 100.00 & 0.00 \\
+\texttt{Suite~E vanilla\_llm} (\texttt{claude-haiku}, 5611.02~ms, 11.11\% \texttt{file:line}, 80.85\% F1) & 20 & 20 & 19 & 8 & 95.00 & 40.00 \\
 \texttt{Suite~D semantic\_boundary} (Layer~1 deterministic; non-lexical / social injection) & 10 & 10 & 0 & 0 & 0.00 & 0.00 \\
 \texttt{Suite~D semantic\_boundary} (Layer~2 \texttt{gemini-3.1-pro-preview}, 4.175~s/case) & 10 & 10 & 10 & 0 & 100.00 & 0.00 \\
 \rowcolor{navybg}

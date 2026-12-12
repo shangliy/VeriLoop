@@ -849,7 +849,14 @@ def _ensure_gemini_cli_settings(env: dict[str, str]) -> None:
             sec["auth"] = auth
         if not auth.get("selectedType"):
             auth["selectedType"] = auth_type
-            settings_path.write_text(json.dumps(existing, indent=2) + "\n", encoding="utf-8")
+        # Cap per-round Gemini CLI tool-calling turns so one round never snowballs context & credits
+        max_turns = int(env.get("VERILOOP_GEMINI_MAX_TURNS", "12") or "12")
+        mdl_cfg = existing.get("model")
+        if not isinstance(mdl_cfg, dict):
+            mdl_cfg = {}
+            existing["model"] = mdl_cfg
+        mdl_cfg.setdefault("maxSessionTurns", max(4, max_turns))
+        settings_path.write_text(json.dumps(existing, indent=2) + "\n", encoding="utf-8")
     except OSError:
         pass
 

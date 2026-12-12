@@ -177,7 +177,7 @@ Forensic inspection confirms both FPs stem from non-log provenance under Route~A
 \end{table*}
 
 \paragraph{Controlled out-of-sample manuscript fault-injection and monotonic ablation.}
-On Suites~A+C+E (200 cases across sixteen deterministic gates including \texttt{./veriloop doctor} code/abstract/theory/CI/ablation diagnosis; 100 defects, 100 clean; Appendix~\ref{app:manuscript_gates}), Layer~1 reaches 100.00\% recall (100/100; [96.30\%, 100.00\%]) and 0.00\% FPR (0/100; [0.00\%, 3.70\%]). On Suite~D (20 semantic-boundary cases), Layer~1 shows 0.00\% non-lexical recall and 0.00\% FPR, which blind Layer-2 \texttt{gemini-3.1-pro-preview} closes to 100.00\% recall (10/10, 0.00\% FPR), giving 100.00\% dual-layer recall (110/110; [96.63\%, 100.00\%]) over all 220 cases.
+On Suites~A+C+E (200 cases, sixteen gates incl.\ \texttt{./veriloop doctor}; 100 defects, 100 clean; Appendix~\ref{app:manuscript_gates}), Layer~1 reaches 100.00\% recall ([96.30\%, 100.00\%]) and 0.00\% FPR ([0.00\%, 3.70\%]), outperforming vanilla \texttt{claude-haiku} on Suite~E (80.85\% F1, 40.00\% FPR, 11.11\% \texttt{file:line} grounding). On Suite~D (20 semantic-boundary cases), Layer~1 shows 0.00\% non-lexical recall and 0.00\% FPR, closed by \texttt{gemini-3.1-pro-preview} to 100.00\% recall (0.00\% FPR), giving 100.00\% dual-layer recall (110/110; [96.63\%, 100.00\%]) over 220 cases.
 On Suite~B (20 polish trajectories, 8 round-2 regressions), monotonic rollback cuts regressions from 40.00\% to 0.00\%, lifts mean quality score (4.500 to 7.100) and \texttt{G8} fidelity (60.00\% to 100.00\%), and scores 8 wins, 12 ties, and 0 losses (100.00\% win-or-tie) under blind SxS.
 
 \paragraph{Multi-domain GPU runs and external audit.}
