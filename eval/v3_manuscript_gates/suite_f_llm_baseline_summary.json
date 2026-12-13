@@ -1,0 +1,88 @@
+{
+  "suite": "Suite F Head-to-Head (N=40): Vanilla LLM vs VeriLoop Deterministic Rigor/ALCE/Jury/Poster Kernel",
+  "n_total": 40,
+  "vanilla_llm_model": "claude-cli:haiku",
+  "veriloop_deterministic": {
+    "tp": 20,
+    "fn": 0,
+    "fp": 0,
+    "tn": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "recall_ci95": [
+      0.8389,
+      1.0
+    ],
+    "f1": 1.0,
+    "fpr": 0.0,
+    "fpr_ci95": [
+      0.0,
+      0.1611
+    ],
+    "mean_latency_ms": 0.182,
+    "api_cost_usd": 0.0
+  },
+  "vanilla_llm": {
+    "tp": 19,
+    "fn": 1,
+    "fp": 1,
+    "tn": 19,
+    "precision": 0.95,
+    "recall": 0.95,
+    "recall_ci95": [
+      0.7639,
+      0.9911
+    ],
+    "f1": 0.95,
+    "fpr": 0.05,
+    "fpr_ci95": [
+      0.0089,
+      0.2361
+    ],
+    "mean_latency_ms": 4295.88,
+    "total_api_cost_usd": 0.1204,
+    "speedup_ratio": 23603.7
+  },
+  "per_category": {
+    "aers_causal_rigor": {
+      "veriloop_tp": 4,
+      "veriloop_fp": 0,
+      "llm_tp": 4,
+      "llm_fp": 0,
+      "n_defective": 4,
+      "n_clean": 4
+    },
+    "alce_citation_audit": {
+      "veriloop_tp": 4,
+      "veriloop_fp": 0,
+      "llm_tp": 4,
+      "llm_fp": 0,
+      "n_defective": 4,
+      "n_clean": 4
+    },
+    "paper2poster_fidelity": {
+      "veriloop_tp": 4,
+      "veriloop_fp": 0,
+      "llm_tp": 4,
+      "llm_fp": 1,
+      "n_defective": 4,
+      "n_clean": 4
+    },
+    "paper_jury_esvr": {
+      "veriloop_tp": 4,
+      "veriloop_fp": 0,
+      "llm_tp": 4,
+      "llm_fp": 0,
+      "n_defective": 4,
+      "n_clean": 4
+    },
+    "rigor_16_rules": {
+      "veriloop_tp": 4,
+      "veriloop_fp": 0,
+      "llm_tp": 3,
+      "llm_fp": 0,
+      "n_defective": 4,
+      "n_clean": 4
+    }
+  }
+}

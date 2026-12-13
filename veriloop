@@ -276,6 +276,8 @@ def main():
                 ROOT / "eval/v3_manuscript_gates/suite_d_layer2_summary.json",
                 ROOT / "eval/v3_manuscript_gates/suite_e_paper_doctor_summary.json",
                 ROOT / "eval/v3_manuscript_gates/suite_e_llm_baseline_summary.json",
+                ROOT / "eval/v3_manuscript_gates/suite_f_rigor_jury_poster_summary.json",
+                ROOT / "eval/v3_manuscript_gates/suite_f_llm_baseline_summary.json",
                 ROOT / "eval/v2_unseen/v3_ablation_summary.json",
                 ROOT / "docs/RSI_BENCH_REPORT.md",
             ):

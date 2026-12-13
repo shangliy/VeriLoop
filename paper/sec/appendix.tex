@@ -201,16 +201,17 @@ Line-by-line forensic inspection separates 7 benign metadata items (5 EMA hyperp
 \section{Controlled Manuscript Governance (\texttt{G8--G10}) and Monotonic Rollback Ablation}
 \label{app:manuscript_gates}
 
-To calibrate out-of-sample recall alongside false-positive rate across downstream manuscript, citation, layout, structural, security, baseline-superiority, and claim-to-code/theory diagnosis delivery, \path{eval/v3_manuscript_gates/} executes five zero-override suites ($N=240$ total cases/trajectories) whose raw JSONL trajectories and aggregate summaries are committed in \RepoRef.
-Table~\ref{tab:app_manuscript_gates} reports per-category recall and FPR across Suites~A, C, and~E ($N=200$: 100 defects, 100 matched clean controls across sixteen deterministic gate families, adding Suite~E's 40 \texttt{./veriloop doctor} code/abstract/theory/CI/ablation diagnosis cases with 100.0\% grounded locus rate), confirming 100.00\% precision (0/100 FPR; 95\% Wilson CI [0.00\%, 3.70\%]) and 100.00\% recall (100/100; 95\% Wilson CI [96.30\%, 100.00\%]).
-In a head-to-head comparison on Suite~E (\path{eval/v3_manuscript_gates/suite_e_llm_baseline_results.jsonl}), a vanilla \texttt{claude-haiku} reviewer (\$0.1187 total, 5611.02~ms/paper) reaches 95.00\% recall (19/20) but suffers 40.00\% FPR (8/20), 70.37\% precision, 80.85\% F1, and only 11.11\% exact \texttt{file:line} locus grounding, whereas \texttt{./veriloop doctor} achieves 100.00\% F1, 0.00\% FPR, and 100.00\% grounding in 46.27~ms at \$0 cost.
+To calibrate out-of-sample recall alongside false-positive rate across downstream manuscript, citation, layout, structural, security, baseline-superiority, diagnosis, and research-rigor/poster gates, \path{eval/v3_manuscript_gates/} runs six zero-override suites ($N=280$ cases/trajectories; raw JSONLs in \RepoRef).
+Table~\ref{tab:app_manuscript_gates} reports Suites~A, C, E, and~F ($N=240$: 120 defects, 120 clean across 21 deterministic gate families, adding Suite~E's 40 \texttt{./veriloop doctor} cases with 100.0\% locus grounding and Suite~F's 40 rigor/causal/ALCE/\texttt{jury}/\texttt{poster} cases), achieving 100.00\% precision (0/120 FPR; 95\% CI [0.00\%, 3.10\%]) and 100.00\% recall (120/120; [96.90\%, 100.00\%]).
+Against a blind vanilla \texttt{claude-haiku} reviewer, on Suite~E (\path{suite_e_llm_baseline_results.jsonl}, \$0.1187, 5611.02~ms/paper) \texttt{claude-haiku} reaches 95.00\% recall (19/20) but suffers 40.00\% FPR (8/20), 70.37\% precision, 80.85\% F1, and 11.11\% exact \texttt{file:line} grounding, vs.\ \texttt{./veriloop doctor}'s 100.00\% F1, 0.00\% FPR, and 100.00\% grounding in 46.27~ms at \$0 cost.
+On Suite~F (\path{suite_f_llm_baseline_results.jsonl}, \$0.1204, 4295.88~ms/case), \texttt{claude-haiku} reaches 95.00\% F1 (19/20 recall, missing SHA-256 protocol tampering; 5.00\% FPR, 1/20), vs.\ VeriLoop's 100.00\% F1 and 0.00\% FPR in 0.182~ms/case at \$0 cost.
 
 To avoid overclaiming mechanical coverage, Suite~D ($N=20$: 10 subtle non-lexical semantic contradictions such as \emph{halved} $\to$ \emph{doubled} and polite implicit reviewer-bypass phrasing, paired with 10 hard mixed-direction clean paraphrases) records 0.00\% hard-clean FPR (0/10) alongside 0.00\% deterministic Layer-1 recall (0/10).
-Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero overrides, \path{eval/v3_manuscript_gates/suite_d_layer2_results.jsonl}) directly on Suite~D closes this semantic gap to 100.00\% recall (10/10; 95\% CI [72.25\%, 100.00\%]) and 0.00\% FPR (0/10; [0.00\%, 27.75\%], 4.175~s mean latency), yielding 100.00\% combined dual-layer recall (110/110; [96.63\%, 100.00\%]) and 0.00\% FPR (0/110; [0.00\%, 3.37\%]) across all 220 binary cases in Suites~A+C+D+E.
+Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero overrides, \path{eval/v3_manuscript_gates/suite_d_layer2_results.jsonl}) directly on Suite~D closes this semantic gap to 100.00\% recall (10/10; 95\% CI [72.25\%, 100.00\%]) and 0.00\% FPR (0/10; [0.00\%, 27.75\%], 4.175~s mean latency), yielding 100.00\% combined dual-layer recall (130/130; [97.13\%, 100.00\%]) and 0.00\% FPR (0/130; [0.00\%, 2.87\%]) across all 260 binary cases in Suites~A+C+D+E+F.
 
 \begin{table*}[h]
 \centering
-\caption{\textbf{Per-category controlled fault-injection results across Suite~A ($N=100$), Suite~C ($N=60$), and Suite~D adversarial semantic boundary ($N=20$).} Reproducible at \$0 cost via \texttt{python3 eval/v3\_manuscript\_gates/run\_manuscript\_gate\_bench.py}.}
+\caption{\textbf{Per-category controlled fault-injection results across Suites~A ($N=100$), C ($N=60$), E ($N=40$), F ($N=40$), and~D semantic boundary ($N=20$).} Reproducible at \$0 cost via \texttt{eval/v3\_manuscript\_gates/}.}
 \label{tab:app_manuscript_gates}
 \setlength{\tabcolsep}{4.0pt}
 \scriptsize
@@ -234,10 +235,12 @@ Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero o
 \textbf{Combined Suites~A+C (Layer~1, $N=160$)} & \textbf{80} & \textbf{80} & \textbf{80} & \textbf{0} & \textbf{100.00} & \textbf{0.00} \\
 \texttt{Suite~E paper\_doctor} (VeriLoop \$0 stdlib, 46.27~ms, 100\% \texttt{file:line}) & 20 & 20 & 20 & 0 & 100.00 & 0.00 \\
 \texttt{Suite~E vanilla\_llm} (\texttt{claude-haiku}, 5611.02~ms, 11.11\% \texttt{file:line}, 80.85\% F1) & 20 & 20 & 19 & 8 & 95.00 & 40.00 \\
+\texttt{Suite~F rigor\_jury\_poster} (VeriLoop \$0 stdlib, 0.182~ms/case, 5 families) & 20 & 20 & 20 & 0 & 100.00 & 0.00 \\
+\texttt{Suite~F vanilla\_llm} (\texttt{claude-haiku}, 4295.88~ms, misses SHA-256 tamper, 95.00\% F1) & 20 & 20 & 19 & 1 & 95.00 & 5.00 \\
 \texttt{Suite~D semantic\_boundary} (Layer~1 deterministic; non-lexical / social injection) & 10 & 10 & 0 & 0 & 0.00 & 0.00 \\
 \texttt{Suite~D semantic\_boundary} (Layer~2 \texttt{gemini-3.1-pro-preview}, 4.175~s/case) & 10 & 10 & 10 & 0 & 100.00 & 0.00 \\
 \rowcolor{navybg}
-\textbf{Full Dual-Layer (L1 $\cup$ L2, Suites~A+C+D+E, $N=220$)} & \textbf{110} & \textbf{110} & \textbf{110} & \textbf{0} & \textbf{100.00} & \textbf{0.00} \\
+\textbf{Full Dual-Layer (L1 $\cup$ L2, Suites~A+C+D+E+F, $N=260$)} & \textbf{130} & \textbf{130} & \textbf{130} & \textbf{0} & \textbf{100.00} & \textbf{0.00} \\
 \bottomrule
 \end{tabular}
 \end{table*}
