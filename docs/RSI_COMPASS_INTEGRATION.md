@@ -97,3 +97,32 @@ Using a physically isolated 3-volume Modal L40S pipeline (`veriloop-pg-research`
 > 3. **Kermut-Style Composite GP + Dual-Space Residual Ridge + Bradley-Terry RankMLP + Residual GBDT:** Smoothly transfers assay-specific calibration across analogous structural microenvironments while reverting safely to the evolutionary mean function on out-of-distribution contiguous folds.
 > *(Per our anti-contamination policy, no ProteinGym datasets, hidden labels, or task files are committed to this repository; only general methodology and verified aggregate metrics are recorded.)*
 
+---
+
+## 6. Frontier RSI & Verification Landscape Alignment (`RSI-Exam 1.0`, `RSI-Audit`, `MinRSI`, `Cogentic`, `PreTrainBench`)
+
+VeriLoop's runtime verifier contracts, iterative controller, and review/judging gates directly encode lessons from five contemporary auto-research / RSI benchmarks and audits:
+
+| Frontier Benchmark / Study | Key Failure Mode Identified | VeriLoop Engineered Defense (Zero-Dep Stdlib) |
+|---|---|---|
+| **RSI-Exam 1.0** (`paperswithcode.co/paper/2612.128`) | Single-shot sealed hidden test evaluation requires clean, isolated, network-off, row-order-invariant submission contracts with zero environment leakage. | **`./veriloop rsi-compass emit-verifier-template`** emits a standardized `python3 -I` single-shot sealed hidden verifier with scrubbed env, timeout enforcement, and SHA-256 output receipt. |
+| **RSI-Audit** (`@Zhengyan_Shi`) | Flawed benchmark verifiers (broken starter baseline, row-order sensitivity, read-only write errors, tight timeout margins, non-determinism) cause false rejections before research even starts. | **`./veriloop rsi-compass audit-verifier <checklist.json>`** runs an 8-point fail-closed pre-experiment Verifier Audit (`VERIFIER_READY` vs. `BLOCK_FIX_VERIFIER_FIRST`), including a `<= 50%` timeout utilization safety margin. |
+| **MinRSI** *(Gen-17 Inverted-U Tool-Call Collapse)* | Over long autonomous RSI loops, agents can enter an inverted-U regime around Gen 17 where tool-call churn inflates sharply while blind test scores simultaneously degrade. | **`ToolCallCollapseMonitor`** inside [`tools/rsi_harbor_agent.py`](../tools/rsi_harbor_agent.py) tracks `tool_calls vs. blind_score` every round and triggers `EARLY_STOP_AND_ROLLBACK` (`INVERTED_U_COLLAPSE_DETECTED`) back to the peak verified checkpoint in `BestCheckpointVault`. |
+| **Cogentic** (`arXiv:2609.40324`) & **PreTrainBench** | Multi-step autonomous ML/pretraining research loops require verifiable compute/eval trajectories and cross-seed / cross-task generalization checks rather than single-run lucky seeds. | VeriLoop pairs SHA-256-locked claim ledgers (`G1-G7`), `BestCheckpointVault`, and outer-loop Anti-Negative-Transfer promotion (`guard-evolution`) so gains must transfer without regression. |
+| **Position Bias (`10.5%–41.2%`, `@deliprao`) & Stanford CS329A ACH** | Multi-option LLM judges suffer up to `41.2%` slot-order bias, and self-grading single-hypothesis loops amplify confirmation bias. | **`./veriloop eval-paper cyclic-check`** enforces cyclic-permutation consistency (`POSITION_BIAS_SLOT_LOCKIN` / `LOW_CYCLIC_CONSISTENCY`), and **`./veriloop eval-paper ach-check`** enforces CS329A Analysis of Competing Hypotheses (Popperian minimum-inconsistency selection) plus strict **Orchestrator vs. Read-Only Adversarial Verifier** decoupling. |
+
+### Quick Usage Examples
+
+```bash
+# 1. Pre-experiment Verifier Audit (RSI-Audit) + Single-Shot Sealed Verifier Template (RSI-Exam 1.0)
+./veriloop rsi-compass emit-verifier-template --out /tmp/verify_single_shot.py --task-name proteingym_task_b --timeout-sec 2700
+./veriloop rsi-compass audit-verifier verifier_preflight.json
+
+# 2. Multi-option Cyclic Permutation Position-Bias Check (@deliprao)
+./veriloop eval-paper cyclic-check --options A,B,C,D --shift-picks 1,0,3,2
+
+# 3. CS329A ACH Popperian Falsification & Orchestrator / Adversarial-Verifier Role Decoupling
+./veriloop eval-paper ach-check --spec ach_audit_spec.json
+```
+
+

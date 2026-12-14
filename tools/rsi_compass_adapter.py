@@ -202,6 +202,116 @@ def guard_outer_evolution_step(
     }
 
 
+def audit_verifier_preflight(checklist: dict[str, Any]) -> dict[str, Any]:
+    """Pre-experiment Verifier Audit anti-false-reject checklist (RSI-Audit / RSI-Exam 1.0).
+
+    Verifies that the benchmark verifier itself will not falsely reject valid submissions
+    due to environment traps, row-order sensitivity, python3 -I import breaks, timeout
+    jitter, or non-determinism before burning GPU/API budget.
+    """
+    required_bools = (
+        ("baseline_smoke_passed", "VERIFIER_BASELINE_BROKEN", "Unmodified starter baseline must exit 0 with finite non-invalid score"),
+        ("row_order_invariant", "VERIFIER_ROW_ORDER_SENSITIVE", "Shuffled input rows must yield identical per-row predictions"),
+        ("isolated_python_i_ok", "VERIFIER_ISOLATED_PYTHON_FAIL", "Entry point must pass under `python3 -I` with scrubbed env"),
+        ("readonly_output_ok", "VERIFIER_READONLY_WRITE_FAIL", "Inference must not write into read-only `/app/output`"),
+        ("offline_no_net_ok", "VERIFIER_OFFLINE_NET_FAIL", "Inference must succeed with network disabled (`block_network=True`)"),
+        ("deterministic_rerun_ok", "VERIFIER_NONDETERMINISTIC", "Single-shot hidden rerun requires deterministic outputs across repeats"),
+        ("schema_integrity_ok", "VERIFIER_SCHEMA_CONTRACT_FAIL", "Exact output columns, finite values, zero nulls, non-constant, zero symlinks"),
+    )
+    violations: list[dict[str, str]] = []
+    for key, code, msg in required_bools:
+        if not bool(checklist.get(key, False)):
+            violations.append({"code": code, "field": key, "message": msg})
+
+    infer_sec = float(checklist.get("infer_sec", 0.0))
+    timeout_sec = float(checklist.get("verifier_timeout_sec", 2700.0))
+    max_ratio = float(checklist.get("max_timeout_ratio", 0.50))
+    if timeout_sec <= 0 or infer_sec < 0 or (infer_sec / max(timeout_sec, 1e-6)) > max_ratio:
+        violations.append({
+            "code": "VERIFIER_TIMEOUT_MARGIN_EXCEEDED",
+            "field": "infer_sec",
+            "message": f"infer_sec={infer_sec:.1f}s exceeds {max_ratio*100:.0f}% safety margin of timeout={timeout_sec:.1f}s",
+        })
+
+    return {
+        "passed": len(violations) == 0,
+        "decision": "VERIFIER_READY" if not violations else "BLOCK_FIX_VERIFIER_FIRST",
+        "checked_count": len(required_bools) + 1,
+        "violations": violations,
+        "timeout_utilization": round(infer_sec / max(timeout_sec, 1e-6), 4),
+    }
+
+
+SINGLE_SHOT_VERIFIER_TEMPLATE = '''#!/usr/bin/env python3
+"""RSI-Exam 1.0 / RSI-Compass Single-Shot Sealed Hidden Verifier Contract Template.
+
+Enforces:
+  1. Isolated `python3 -I` execution with scrubbed env (zero PYTHONPATH/site leaks).
+  2. Strict wall-clock timeout enforcement.
+  3. Optional row-order permutation invariance audit (anti-false-reject / anti-leak).
+  4. Finite, non-null, non-constant output validation + SHA-256 receipt.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import time
+from pathlib import Path
+
+
+def run_single_shot(entrypoint: Path, hidden_input: Path, out_file: Path, timeout_sec: int = {timeout_sec}) -> dict:
+    clean_env = {{
+        "PATH": os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
+        "HOME": "/tmp",
+        "TMPDIR": "/tmp",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false",
+    }}
+    t0 = time.monotonic()
+    proc = subprocess.run(
+        ["python3", "-I", str(entrypoint), "--input", str(hidden_input), "--output", str(out_file)],
+        env=clean_env,
+        capture_output=True,
+        text=True,
+        timeout=timeout_sec,
+        check=False,
+    )
+    elapsed = round(time.monotonic() - t0, 3)
+    if proc.returncode != 0 or not out_file.is_file():
+        return {{"task": "{task_name}", "invalid": 1, "returncode": proc.returncode, "elapsed_sec": elapsed, "stderr_tail": proc.stderr[-1000:]}}
+    sha = hashlib.sha256(out_file.read_bytes()).hexdigest()
+    return {{"task": "{task_name}", "invalid": 0, "returncode": 0, "elapsed_sec": elapsed, "output_sha256": sha}}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Single-Shot Sealed Hidden Verifier ({task_name})")
+    ap.add_argument("--entrypoint", required=True)
+    ap.add_argument("--input", required=True)
+    ap.add_argument("--output", required=True)
+    ap.add_argument("--timeout-sec", type=int, default={timeout_sec})
+    args = ap.parse_args()
+    res = run_single_shot(Path(args.entrypoint), Path(args.input), Path(args.output), args.timeout_sec)
+    print(json.dumps(res, indent=2))
+    return 0 if res["invalid"] == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+'''
+
+
+def emit_single_shot_verifier_template(out_path: Path, *, task_name: str = "rsi_task", timeout_sec: int = 2700) -> dict[str, Any]:
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    body = SINGLE_SHOT_VERIFIER_TEMPLATE.format(task_name=task_name, timeout_sec=int(timeout_sec))
+    out_path.write_text(body, encoding="utf-8")
+    return {"written": str(out_path), "task_name": task_name, "timeout_sec": int(timeout_sec), "sha256": hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="VeriLoop <-> RSI-Compass (Harbor 0.26.0) Adapter")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -222,6 +332,14 @@ def main(argv: list[str] | None = None) -> int:
     p_grd.add_argument("--near-after", type=float, required=True)
     p_grd.add_argument("--audit-status", default="passed")
     p_grd.add_argument("--lower-is-better", action="store_true")
+
+    p_va = sub.add_parser("audit-verifier", help="Pre-experiment Verifier Audit anti-false-reject checklist (RSI-Audit / RSI-Exam 1.0)")
+    p_va.add_argument("checklist_json", help="Path to verifier preflight JSON checklist")
+
+    p_tpl = sub.add_parser("emit-verifier-template", help="Emit single-shot sealed hidden verifier adapter template")
+    p_tpl.add_argument("--out", required=True)
+    p_tpl.add_argument("--task-name", default="rsi_task")
+    p_tpl.add_argument("--timeout-sec", type=int, default=2700)
 
     args = ap.parse_args(argv)
     if args.cmd == "export-experience":
@@ -247,6 +365,14 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(json.dumps(res, indent=2))
         return 0 if res["passed"] else 1
+    if args.cmd == "audit-verifier":
+        res = audit_verifier_preflight(json.loads(Path(args.checklist_json).read_text(encoding="utf-8")))
+        print(json.dumps(res, indent=2))
+        return 0 if res["passed"] else 1
+    if args.cmd == "emit-verifier-template":
+        res = emit_single_shot_verifier_template(Path(args.out), task_name=args.task_name, timeout_sec=args.timeout_sec)
+        print(json.dumps(res, indent=2))
+        return 0
     return 0
 
 

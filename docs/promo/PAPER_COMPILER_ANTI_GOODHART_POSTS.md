@@ -99,8 +99,14 @@ python3 examples/truth-locked-paper-compiler/run_demo.py
 
 ---
 
-## Part 3 — 前沿生态对标备忘（来自 Orca `#x-scout` 巡检，待发布/后续迭代参考）
+## Part 3 — 前沿生态对标与横向对比表（来自 Orca `#x-scout` 巡检，已同步落地 VeriLoop）
 
-1. **Robota-RSI (`arXiv:2612.13193`, `@ContextWindow_`)**：冻结 Opus 5.5 权重、通过 Pre-Training / Consolidation / Post-Training 递归重写 Harness（34 配置成功率 `9.1% → 49.4%`）。与 VeriLoop + RSI-Compass 同构；后续可将 **Harness Consolidation（防技能/提示膨胀裁剪）** 纳入 `./veriloop rsi-compass guard-evolution`。
-2. **Shoal AI (`shoal.club`, `@Xudong07452910`)**：把开放科研问题做成带公开验证脚本的 Git 仓让人与 Agent 接力实验，可作为 VeriLoop `verify`/`claims` 的下一个外部生态适配目标。
-3. **横向对比锚点（`@IntimacyLabX`「证据防火墙」& `wrencanfly/research-loop-skills`）**：宣传对比表可突出 VeriLoop 独有的 **26 类零依赖确定性门控（`N=320` 全双层 `100.00%` Recall / `0.00%` FPR）+ `file:line` 精确取证 + 反 Goodhart 自动回滚**。
+| 前沿基准 / 研究 | 核心洞察与痛点 | VeriLoop 对应工程落点 |
+|---|---|---|
+| **RSI-Exam 1.0** (`paperswithcode.co/paper/2612.128`) | 单次密封盲测（single-shot hidden verifier）必须彻底隔离环境与网络，防止泄露与非确定性失真。 | `./veriloop rsi-compass emit-verifier-template` 一键生成 `python3 -I` 单次密封验证器标准模板与 SHA-256 回执。 |
+| **RSI-Audit** (`@Zhengyan_Shi`) | 评测器自身漏洞（基线不通、行序敏感、只读目录报错、超时余量不足）会在开跑前造成批量误杀。 | `./veriloop rsi-compass audit-verifier` 8 项实验前防误杀体检清单（含 `<=50%` 超时安全余量门禁）。 |
+| **MinRSI**（第 17 代倒 U 崩塌） | 递归自我改进长循环到后期常出现“工具调用频次暴涨、盲测分数反跌”的倒 U 崩塌。 | [`tools/rsi_harbor_agent.py`](../../tools/rsi_harbor_agent.py) 内置 `ToolCallCollapseMonitor` 监控「工具调用频次 vs 盲测分数」拐点并自动早停回滚至历史峰值 `BestCheckpointVault`。 |
+| **Cogentic** (`arXiv:2609.40324`) & **PreTrainBench** | 端到端自主算法/预训练科研需要可审计轨迹与跨任务不退化验证，避免单次过拟合。 | G1–G7 SHA-256 声明账本 + `./veriloop rsi-compass guard-evolution` 防负迁移外循环晋升门控。 |
+| **Robota-RSI** (`arXiv:2612.13193`, `@ContextWindow_`) | 冻结主模型权重、通过 Pre-Training / Consolidation / Post-Training 递归重写 Harness（`9.1% → 49.4%`）。 | 与 VeriLoop + RSI-Compass 冻结 `ExperienceSpec` 架构同构；后续可纳入 Harness Consolidation 防膨胀裁剪。 |
+| **`@deliprao` 位置偏差（`10.5%–41.2%`） & 斯坦福 CS329A ACH** | 多方案 LLM 裁判存在高达 `41.2%` 的槽位偏差；单假设自审极易放大确认偏差。 | `./veriloop eval-paper cyclic-check`（选项循环置换一致率与槽位锁死拦截）+ `./veriloop eval-paper ach-check`（波普尔最小不一致证伪矩阵 + 编排器/只读对抗式验证器角色解耦）。 |
+| **Shoal AI** (`shoal.club`) / **证据防火墙** (`@IntimacyLabX`) / **`research-loop-skills`** | 同类开放科研验证与防幻觉 Skill 赛道。 | 宣传对比可突出 VeriLoop 独有的 **26 类纯标准库零依赖确定性门控（`N=320` 全双层 `100.00%` Recall / `0.00%` FPR）+ `file:line` 取证 + 反 Goodhart 自动回滚**。 |

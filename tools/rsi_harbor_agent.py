@@ -1072,6 +1072,111 @@ def _build_round_prompt(
     )
 
 
+_TOOL_CALL_COUNT_RE = re.compile(r'(?i)(?:"tool_calls"|tool_calls|num_tool_calls)\s*[:=]\s*(\d+)')
+_TOOL_USE_MARKER_RE = re.compile(r'(?i)(?:\btool_use\b|\bfunction_call\b|\bCalling tool\b|\[tool:)[^\n]*')
+
+
+def estimate_tool_calls(exec_output: str, changed_files: list[str], lines_added: int, lines_removed: int) -> int:
+    """Estimate round tool-call frequency from explicit CLI counters, tool-use markers, or edit-churn proxy."""
+    m = _TOOL_CALL_COUNT_RE.findall(exec_output or "")
+    if m:
+        return max(1, int(m[-1]))
+    markers = _TOOL_USE_MARKER_RE.findall(exec_output or "")
+    if markers:
+        return len(markers)
+    return max(1, len(changed_files) + (lines_added + lines_removed) // 10)
+
+
+class ToolCallCollapseMonitor:
+    """Monitors 'tool_calls vs. blind_score' for MinRSI Gen-17 Inverted-U over-tooling collapse.
+
+    When tool-call frequency escalates significantly above the peak-performing round
+    (>= inflation_ratio * peak_tool_calls) while blind validation score simultaneously
+    degrades for `patience` consecutive rounds, emits `EARLY_STOP_AND_ROLLBACK` pointing
+    to `peak_round` so the controller restores the peak verified checkpoint immediately.
+    """
+
+    def __init__(
+        self,
+        *,
+        direction: str = "higher",
+        inflation_ratio: float = 1.5,
+        min_call_delta: int = 2,
+        score_tol: float = 1e-6,
+        patience: int = 2,
+    ) -> None:
+        self.direction = normalize_direction(direction, fallback="higher")
+        self.inflation_ratio = float(inflation_ratio)
+        self.min_call_delta = int(min_call_delta)
+        self.score_tol = float(score_tol)
+        self.patience = max(1, int(patience))
+        self.history: list[dict[str, Any]] = []
+        self.peak_round: int | None = None
+        self.peak_score: float | None = None
+        self.peak_tool_calls: int | None = None
+        self.collapse_streak: int = 0
+        self.triggered: bool = False
+        self.last_status: dict[str, Any] = {"action": "CONTINUE", "collapsed": False}
+
+    def _is_better(self, new_score: float, ref_score: float) -> bool:
+        if self.direction == "lower":
+            return new_score < ref_score - self.score_tol
+        return new_score > ref_score + self.score_tol
+
+    def _is_worse(self, new_score: float | None, ref_score: float) -> bool:
+        if new_score is None:
+            return True
+        if self.direction == "lower":
+            return new_score > ref_score + self.score_tol
+        return new_score < ref_score - self.score_tol
+
+    def record(self, round_idx: int, tool_calls: int, blind_score: float | None) -> dict[str, Any]:
+        calls = max(0, int(tool_calls))
+        self.history.append({"round": int(round_idx), "tool_calls": calls, "blind_score": blind_score})
+
+        if blind_score is not None and (self.peak_score is None or self._is_better(blind_score, self.peak_score)):
+            self.peak_round = int(round_idx)
+            self.peak_score = float(blind_score)
+            self.peak_tool_calls = max(1, calls)
+            self.collapse_streak = 0
+        elif self.peak_score is not None and self.peak_tool_calls is not None:
+            call_threshold = max(int(math.ceil(self.peak_tool_calls * self.inflation_ratio)), self.peak_tool_calls + self.min_call_delta)
+            if calls >= call_threshold and self._is_worse(blind_score, self.peak_score):
+                self.collapse_streak += 1
+            else:
+                self.collapse_streak = 0
+
+        if self.collapse_streak >= self.patience and self.peak_round is not None:
+            self.triggered = True
+            self.last_status = {
+                "action": "EARLY_STOP_AND_ROLLBACK",
+                "collapsed": True,
+                "code": "INVERTED_U_COLLAPSE_DETECTED",
+                "rollback_round": self.peak_round,
+                "peak_score": self.peak_score,
+                "peak_tool_calls": self.peak_tool_calls,
+                "current_round": int(round_idx),
+                "current_tool_calls": calls,
+                "current_score": blind_score,
+                "collapse_streak": self.collapse_streak,
+                "reason": (
+                    f"MinRSI inverted-U collapse: tool_calls rose from {self.peak_tool_calls} (round {self.peak_round}) "
+                    f"to {calls} while blind_score degraded from {self.peak_score} to {blind_score} "
+                    f"for {self.collapse_streak} consecutive rounds."
+                ),
+            }
+        else:
+            self.last_status = {
+                "action": "CONTINUE",
+                "collapsed": False,
+                "peak_round": self.peak_round,
+                "peak_score": self.peak_score,
+                "peak_tool_calls": self.peak_tool_calls,
+                "collapse_streak": self.collapse_streak,
+            }
+        return self.last_status
+
+
 def run_rsi_loop(
     workspace: str | Path,
     *,
@@ -1133,6 +1238,7 @@ def run_rsi_loop(
     timer = TimerMonitor(ws, wall_budget_secs=wall_budget_secs)
     archive = HypothesisArchive(state_dir, direction=effective_direction, pivot_after=pivot_after)
     vault = BestCheckpointVault(state_dir, submission_dir, beam_width=beam_width, direction=effective_direction)
+    collapse_monitor = ToolCallCollapseMonitor(direction=effective_direction)
 
     def _sync_agent_logs() -> None:
         """Mirror `.veriloop_rsi` telemetry into Harbor's `/logs/agent/veriloop_rsi` if writable."""
@@ -1452,6 +1558,9 @@ def run_rsi_loop(
 
         valid_candidate = (rc == 0 and inv == 0 and sc is not None and b_audit["passed"])
         improved = valid_candidate and is_better(sc, best_before, direction=effective_direction, min_margin=effective_margin)
+        est_tool_calls = estimate_tool_calls(exec_output, diff_info["changed_files"], diff_info["lines_added"], diff_info["lines_removed"])
+        collapse_status = collapse_monitor.record(r_idx, est_tool_calls, sc if valid_candidate else None)
+
         rec = {
             "round": r_idx,
             "phase": "pivot_explore" if pivot else "explore_exploit",
@@ -1460,6 +1569,8 @@ def run_rsi_loop(
             "changed_files": diff_info["changed_files"],
             "lines_added": diff_info["lines_added"],
             "lines_removed": diff_info["lines_removed"],
+            "tool_calls": est_tool_calls,
+            "collapse_monitor": collapse_status,
             "diff_snippet": diff_info["diff_snippet"],
             "parent_round": parent_round,
             "exec_rc": exec_rc,
@@ -1506,6 +1617,9 @@ def run_rsi_loop(
                 vault.save_beam_candidate(sc, r_idx, mech, b_audit, hypothesis_desc, diagnostics=diags)
             vault.restore_best()
         _sync_agent_logs()
+        if collapse_status.get("action") == "EARLY_STOP_AND_ROLLBACK":
+            vault.restore_best()
+            break
 
     # FINALIZE: restore best verified checkpoint & emit final truthful summary.md
     vault.restore_best()
@@ -1546,6 +1660,7 @@ def run_rsi_loop(
         "normalized_score": round(norm_sc, 6) if norm_sc is not None else None,
         "total_rounds": len(archive.records),
         "forced_pivots": forced_pivots_triggered,
+        "inverted_u_collapse": collapse_monitor.last_status,
         "beam_width": vault.beam_width,
         "beam_size": len(vault.beam),
         "beam_rounds": [b["round"] for b in vault.beam],

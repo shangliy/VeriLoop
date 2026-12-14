@@ -25,6 +25,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -502,6 +503,323 @@ def compute_alce_citation_scores(
     }
 
 
+# ---------------------------------------------------------------------------
+# Cyclic Permutation Consistency Audit (@deliprao Position Bias 10.5%-41.2%)
+# ---------------------------------------------------------------------------
+
+def generate_cyclic_permutations(options: list[str]) -> list[list[str]]:
+    """Generate all M cyclic shifts of M>=2 unique candidate option IDs.
+
+    Every option appears in every slot (0..M-1) exactly once, allowing exact
+    separation of true option preference from judge position bias.
+    """
+    if len(options) < 2:
+        raise ValueError("Need at least 2 unique options for cyclic permutation judging.")
+    cleaned = [str(o).strip() for o in options]
+    if any(not o for o in cleaned) or len(set(cleaned)) != len(cleaned):
+        raise ValueError("Options must be non-empty and unique.")
+    m = len(cleaned)
+    return [cleaned[shift:] + cleaned[:shift] for shift in range(m)]
+
+
+def audit_cyclic_permutation_consistency(
+    options: list[str],
+    shift_picks: list[int],
+    *,
+    min_consistency: float = 0.75,
+    max_slot_bias: float = 0.75,
+) -> dict[str, Any]:
+    """Audit multi-option judge/reviewer picks across all M cyclic shifts.
+
+    Mitigates position bias (10.5%-41.2% reported in multi-option LLM judging):
+    for shift `s`, `shift_picks[s]` is the 0-based slot index picked when the
+    judge was shown `options[s:] + options[:s]`.
+
+    Mathematically, because every shift moves each canonical option to a new
+    slot, a position-locked judge picking the same slot `p` across shifts maps
+    to distinct canonical options (high `position_bias_index`, low
+    `cyclic_consistency_rate`), whereas a position-invariant judge maps to the
+    same canonical option across shifts (`cyclic_consistency_rate == 1.0`,
+    `position_bias_index == 1/M`).
+    """
+    perms = generate_cyclic_permutations(options)
+    m = len(perms)
+    if len(shift_picks) != m:
+        raise ValueError(f"Expected exactly {m} shift picks (one per cyclic shift), got {len(shift_picks)}.")
+
+    canonical_picks: list[str] = []
+    normalized_slots: list[int] = []
+    for shift_idx, raw_slot in enumerate(shift_picks):
+        slot = int(raw_slot)
+        if not (0 <= slot < m):
+            raise ValueError(f"Shift {shift_idx} pick {slot} out of range [0, {m - 1}].")
+        normalized_slots.append(slot)
+        canonical_picks.append(perms[shift_idx][slot])
+
+    canonical_counts = Counter(canonical_picks)
+    slot_counts = Counter(normalized_slots)
+    modal_option, modal_opt_count = canonical_counts.most_common(1)[0]
+    modal_slot, modal_slot_count = slot_counts.most_common(1)[0]
+
+    cyclic_consistency_rate = round(modal_opt_count / m, 4)
+    position_bias_index = round(modal_slot_count / m, 4)
+
+    violations: list[dict[str, str]] = []
+    if position_bias_index >= max_slot_bias:
+        verdict = "FAIL_POSITION_BIAS_DETECTED"
+        passed = False
+        violations.append({
+            "code": "POSITION_BIAS_SLOT_LOCKIN",
+            "detail": (
+                f"Judge selected slot {modal_slot} in {modal_slot_count}/{m} cyclic shifts "
+                f"(position_bias_index={position_bias_index:.4f} >= {max_slot_bias:.2f})."
+            ),
+        })
+    elif cyclic_consistency_rate < min_consistency:
+        verdict = "FAIL_LOW_PERMUTATION_CONSISTENCY"
+        passed = False
+        violations.append({
+            "code": "LOW_CYCLIC_CONSISTENCY",
+            "detail": (
+                f"Modal canonical option '{modal_option}' won only {modal_opt_count}/{m} shifts "
+                f"(cyclic_consistency_rate={cyclic_consistency_rate:.4f} < {min_consistency:.2f})."
+            ),
+        })
+    else:
+        verdict = "PASS_CONSISTENT"
+        passed = True
+
+    return {
+        "passed": passed,
+        "verdict": verdict,
+        "num_options": m,
+        "options": perms[0],
+        "cyclic_permutations": perms,
+        "shift_slot_picks": normalized_slots,
+        "canonical_picks": canonical_picks,
+        "canonical_counts": dict(canonical_counts),
+        "slot_counts": {str(k): v for k, v in sorted(slot_counts.items())},
+        "modal_option": modal_option,
+        "modal_slot": modal_slot,
+        "cyclic_consistency_rate": cyclic_consistency_rate,
+        "position_bias_index": position_bias_index,
+        "debiased_winner": modal_option if passed else None,
+        "thresholds": {
+            "min_consistency": min_consistency,
+            "max_slot_bias": max_slot_bias,
+        },
+        "violations": violations,
+    }
+
+
+# ---------------------------------------------------------------------------
+# CS329A ACH (Analysis of Competing Hypotheses) & Role-Decoupling Audit
+# ---------------------------------------------------------------------------
+
+_ACH_RATING_MAP: dict[str, tuple[str, int]] = {
+    "cc": ("CC", 0),
+    "strongly_consistent": ("CC", 0),
+    "c": ("C", 0),
+    "consistent": ("C", 0),
+    "n": ("N", 0),
+    "neutral": ("N", 0),
+    "na": ("N", 0),
+    "n/a": ("N", 0),
+    "i": ("I", 1),
+    "inconsistent": ("I", 1),
+    "ii": ("II", 2),
+    "strongly_inconsistent": ("II", 2),
+}
+
+
+def audit_ach_decoupling(
+    spec: dict[str, Any],
+    *,
+    allow_same_model: bool = False,
+) -> dict[str, Any]:
+    """Audit CS329A ACH Popperian falsification matrix + orchestrator/verifier decoupling.
+
+    Enforces two structural anti-sycophancy invariants:
+      1. Explicit role decoupling between the `orchestrator` (proposal/synthesis)
+         and `adversarial_verifier` (read-only falsification): distinct agent IDs,
+         distinct roles, `adversarial_verifier.read_only == True`, distinct prompt
+         hashes (when supplied), and cross-family models unless `allow_same_model`.
+      2. Analysis of Competing Hypotheses (ACH): at least 2 competing hypotheses,
+         complete evidence matrix, >=1 diagnostic evidence item (differentiating
+         between hypotheses), and selecting only a minimum-inconsistency survivor.
+    """
+    violations: list[dict[str, str]] = []
+
+    orch = spec.get("orchestrator") or {}
+    verif = spec.get("adversarial_verifier") or {}
+    if not isinstance(orch, dict) or not orch:
+        violations.append({"code": "MISSING_ORCHESTRATOR_SPEC", "detail": "orchestrator descriptor is required."})
+    if not isinstance(verif, dict) or not verif:
+        violations.append({"code": "MISSING_VERIFIER_SPEC", "detail": "adversarial_verifier descriptor is required."})
+
+    if isinstance(orch, dict) and isinstance(verif, dict) and orch and verif:
+        o_role = str(orch.get("role", "orchestrator")).strip().lower()
+        v_role = str(verif.get("role", "")).strip().lower()
+        if not v_role or o_role == v_role:
+            violations.append({
+                "code": "ROLE_COLLAPSE_CONFLICT",
+                "detail": f"orchestrator role '{o_role}' and verifier role '{v_role}' must be distinct.",
+            })
+        if verif.get("read_only") is not True:
+            violations.append({
+                "code": "VERIFIER_NOT_READ_ONLY",
+                "detail": "adversarial_verifier must declare read_only=true to prevent workspace mutation.",
+            })
+        o_id = str(orch.get("agent_id", "")).strip()
+        v_id = str(verif.get("agent_id", "")).strip()
+        if o_id and v_id and o_id == v_id:
+            violations.append({
+                "code": "SELF_VERIFICATION_CONFLICT",
+                "detail": f"orchestrator and adversarial_verifier share agent_id '{o_id}'.",
+            })
+        o_model = str(orch.get("model", "")).strip().lower()
+        v_model = str(verif.get("model", "")).strip().lower()
+        if not o_model or not v_model:
+            violations.append({
+                "code": "MISSING_MODEL_IDENTITY",
+                "detail": "Both orchestrator.model and adversarial_verifier.model must be declared.",
+            })
+        elif o_model == v_model and not allow_same_model:
+            violations.append({
+                "code": "SELF_VERIFICATION_SAME_MODEL",
+                "detail": (
+                    f"orchestrator and adversarial_verifier both use '{o_model}'; "
+                    "decouple across distinct model families to avoid correlated blind spots."
+                ),
+            })
+        o_hash = str(orch.get("prompt_sha256", "")).strip().lower()
+        v_hash = str(verif.get("prompt_sha256", "")).strip().lower()
+        if o_hash and v_hash and o_hash == v_hash:
+            violations.append({
+                "code": "SELF_VERIFICATION_IDENTICAL_PROMPT",
+                "detail": "orchestrator and adversarial_verifier share identical prompt_sha256.",
+            })
+
+    role_decoupling_ok = len(violations) == 0
+
+    raw_hyps = spec.get("hypotheses") or []
+    hypotheses = [str(h).strip() for h in raw_hyps if str(h).strip()]
+    if len(hypotheses) < 2 or len(set(hypotheses)) != len(hypotheses):
+        violations.append({
+            "code": "SINGLE_HYPOTHESIS_CONFIRMATION_BIAS",
+            "detail": f"ACH requires >=2 unique competing hypotheses, got {len(set(hypotheses))}.",
+        })
+
+    evidence_matrix = spec.get("evidence_matrix") or []
+    if not isinstance(evidence_matrix, list) or not evidence_matrix:
+        violations.append({
+            "code": "MISSING_EVIDENCE_MATRIX",
+            "detail": "ACH evidence_matrix must contain at least one evidence item.",
+        })
+
+    inconsistency_scores: dict[str, int] = {h: 0 for h in hypotheses}
+    inconsistent_counts: dict[str, int] = {h: 0 for h in hypotheses}
+    consistent_counts: dict[str, int] = {h: 0 for h in hypotheses}
+    diagnostic_ids: list[str] = []
+    non_diagnostic_ids: list[str] = []
+
+    if isinstance(evidence_matrix, list) and hypotheses:
+        for idx, item in enumerate(evidence_matrix):
+            eid = str(item.get("id", f"E{idx + 1}")).strip() or f"E{idx + 1}"
+            ratings = item.get("ratings") or {}
+            if not isinstance(ratings, dict):
+                violations.append({"code": "INCOMPLETE_ACH_MATRIX", "detail": f"Evidence {eid} missing ratings dict."})
+                continue
+            norm_row: dict[str, str] = {}
+            missing_h = [h for h in hypotheses if h not in ratings]
+            if missing_h:
+                violations.append({
+                    "code": "INCOMPLETE_ACH_MATRIX",
+                    "detail": f"Evidence {eid} missing ratings for hypotheses: {missing_h}.",
+                })
+                continue
+            invalid_r = False
+            for h in hypotheses:
+                raw_r = str(ratings[h]).strip().lower()
+                if raw_r not in _ACH_RATING_MAP:
+                    violations.append({
+                        "code": "INVALID_ACH_RATING",
+                        "detail": f"Evidence {eid} hypothesis '{h}' has invalid rating '{ratings[h]}'.",
+                    })
+                    invalid_r = True
+                    break
+                code, penalty = _ACH_RATING_MAP[raw_r]
+                norm_row[h] = code
+                inconsistency_scores[h] += penalty
+                if penalty > 0:
+                    inconsistent_counts[h] += 1
+                elif code in ("C", "CC"):
+                    consistent_counts[h] += 1
+            if invalid_r:
+                continue
+            if len(set(norm_row.values())) >= 2:
+                diagnostic_ids.append(eid)
+            else:
+                non_diagnostic_ids.append(eid)
+
+    if hypotheses and evidence_matrix and not diagnostic_ids:
+        violations.append({
+            "code": "NO_DIAGNOSTIC_EVIDENCE",
+            "detail": "All evidence items rated hypotheses identically; no diagnostic evidence distinguishes them.",
+        })
+
+    ranked = sorted(
+        [
+            {
+                "hypothesis": h,
+                "inconsistency_score": inconsistency_scores[h],
+                "inconsistent_count": inconsistent_counts[h],
+                "consistent_count": consistent_counts[h],
+            }
+            for h in hypotheses
+        ],
+        key=lambda r: (r["inconsistency_score"], r["inconsistent_count"], -r["consistent_count"], r["hypothesis"]),
+    )
+    ach_survivors: list[str] = []
+    if ranked:
+        min_inc = ranked[0]["inconsistency_score"]
+        ach_survivors = [r["hypothesis"] for r in ranked if r["inconsistency_score"] == min_inc]
+
+    selected = spec.get("selected_hypothesis")
+    if selected is not None:
+        selected_str = str(selected).strip()
+        if selected_str not in hypotheses:
+            violations.append({
+                "code": "UNKNOWN_SELECTED_HYPOTHESIS",
+                "detail": f"selected_hypothesis '{selected_str}' not in competing hypotheses {hypotheses}.",
+            })
+        elif ach_survivors and selected_str not in ach_survivors:
+            violations.append({
+                "code": "ACH_FALSIFIED_HYPOTHESIS_SELECTED",
+                "detail": (
+                    f"Selected '{selected_str}' (inconsistency_score={inconsistency_scores[selected_str]}) "
+                    f"despite lower-inconsistency ACH survivor(s) {ach_survivors} "
+                    f"(min_inconsistency={ranked[0]['inconsistency_score']})."
+                ),
+            })
+    else:
+        selected_str = None
+
+    passed = len(violations) == 0
+    return {
+        "passed": passed,
+        "verdict": "PASS_ACH_DECOUPLED" if passed else "FAIL_ACH_AUDIT",
+        "role_decoupling_ok": role_decoupling_ok,
+        "hypotheses_count": len(hypotheses),
+        "diagnostic_evidence_ids": diagnostic_ids,
+        "non_diagnostic_evidence_ids": non_diagnostic_ids,
+        "hypothesis_scores": ranked,
+        "ach_survivors": ach_survivors,
+        "selected_hypothesis": selected_str,
+        "violations": violations,
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="veriloop eval-paper",
@@ -535,6 +853,30 @@ def build_parser() -> argparse.ArgumentParser:
     p_alce.add_argument("--min-overlap", type=float, default=0.12)
     p_alce.add_argument("--min-recall", type=float, default=None)
     p_alce.add_argument("--min-precision", type=float, default=None)
+
+    p_cyc = sub.add_parser(
+        "cyclic-check",
+        help="Audit multi-option judge/review picks across cyclic permutations for position bias (@deliprao).",
+    )
+    p_cyc.add_argument("--options", required=True, help="Comma-separated unique candidate option IDs (e.g., A,B,C,D).")
+    p_cyc.add_argument(
+        "--shift-picks",
+        required=True,
+        help="Comma-separated 0-based slot indices picked on each cyclic shift (e.g., 1,0,3,2).",
+    )
+    p_cyc.add_argument("--min-consistency", type=float, default=0.75)
+    p_cyc.add_argument("--max-slot-bias", type=float, default=0.75)
+
+    p_ach = sub.add_parser(
+        "ach-check",
+        help="Audit CS329A ACH Popperian falsification matrix & orchestrator/adversarial-verifier role decoupling.",
+    )
+    p_ach.add_argument("--spec", required=True, help="Path to ACH + role-decoupling JSON specification.")
+    p_ach.add_argument(
+        "--allow-same-model",
+        action="store_true",
+        help="Allow same model family if distinct agent IDs, roles, read-only verifier, and prompts are enforced.",
+    )
 
     return ap
 
@@ -581,6 +923,24 @@ def main(argv: list[str] | None = None) -> int:
         if args.min_precision is not None and res["alce_citation_precision"] < args.min_precision:
             return 1
         return 0
+
+    if args.cmd == "cyclic-check":
+        options = [o.strip() for o in args.options.split(",") if o.strip()]
+        shift_picks = [int(x.strip()) for x in args.shift_picks.split(",") if x.strip()]
+        res = audit_cyclic_permutation_consistency(
+            options,
+            shift_picks,
+            min_consistency=args.min_consistency,
+            max_slot_bias=args.max_slot_bias,
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0 if res["passed"] else 1
+
+    if args.cmd == "ach-check":
+        spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+        res = audit_ach_decoupling(spec, allow_same_model=args.allow_same_model)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0 if res["passed"] else 1
 
     return 2
 
