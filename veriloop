@@ -67,6 +67,8 @@ Subcommands:
                                     Tiered bilingual skill router across VeriLoop 90+ skills + optional external collections
   ./veriloop rsi-agent -w <ws> [--direction lower|higher] [--provider claude-cli|codex-cli|gemini-cli]
                                     Harbor-compatible RSI Bench controller (timer anti-early-stop + best-checkpoint vault + AST/bundle gate)
+  ./veriloop rsi-compass <export-experience|verify-experience|guard-evolution> [args...]
+                                    RSI-Compass (Harbor 0.26.0) frozen ExperienceSpec exporter + anti-negative-transfer evolution gate
   ./veriloop studio -w <ws> [--port 8765] [--export-html out.html]
                                     Launch VeriLoop Studio local Web cockpit (Launcher + Live Monitor + Audit Workbench)
   ./veriloop milestone-audit [args...]
@@ -251,6 +253,8 @@ def main():
         passthrough([sys.executable, str(ROOT / "tools/find_skill.py"), *rest])
     elif sub == "rsi-agent":
         passthrough([sys.executable, str(ROOT / "tools/rsi_harbor_agent.py"), *rest])
+    elif sub == "rsi-compass":
+        passthrough([sys.executable, str(ROOT / "tools/rsi_compass_adapter.py"), *rest])
     elif sub == "studio":
         passthrough([sys.executable, str(ROOT / "tools/studio_server.py"), *rest])
     elif sub == "compare-bench":
