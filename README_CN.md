@@ -78,7 +78,9 @@
 <span id="news"></span>
 ## 最新动态（News）
 
-- **`[v5.8]`** **Truth-Locked 盲审对标录用率校准与防刷分论文编译器（`./veriloop accept-cal`，Suite G `N=40`）**：
+- **`[v5.8]`** **登顶 RSI-Compass ProteinGym Task B 全场第 1（`0.676254`）、Truth-Locked 盲审对标论文编译器（`./veriloop accept-cal`、`./veriloop rsi-compass`，Suite G `N=40`）**：
+  - **登顶 [RSI-Compass](https://github.com/hypervolve-ai/rsi-compass) ProteinGym Task B（`v0.3.0`，14 assays / 15,798 隐藏变异，Modal L40S 物理三卷隔离 + `block_network=True` + `python3 -I` 官方离线验证）：** VeriLoop v4（跨 14 蛋白通用多任务模型 + 精确条件突变背景掩码上位性 + Kermut 复合高斯过程 + 双空间残差集成）实测 **`0.676254` `mean_spearman`**（`mean_auc = 0.8705`、`mean_ndcg_10 = 0.8382`、推理仅 `183.95s`、100% 行序无关），超越全部已公布系统（**DeepSeek V4.1 `0.671330`**、**Kimi K3.1 Pro `0.640111`**、**GLM-5.3-Flash `0.622033`**、**官方基线 `0.411209`**；详单见 [docs/RSI_COMPASS_INTEGRATION.md](docs/RSI_COMPASS_INTEGRATION.md)）。
+  - 发布 **`./veriloop rsi-compass`**（[tools/rsi_compass_adapter.py](tools/rsi_compass_adapter.py)），一键导出逐字节 SHA-256 对齐 Harbor `0.26.0` 的冻结 `ExperienceSpec` 技能包与外循环防负迁移门控。
   - 发布纯标准库零依赖 **`./veriloop accept-cal`**（[tools/accept_cal.py](tools/accept_cal.py)）与 **`skills/p-accept-loop/SKILL.md`**（吸收 [P-Accept v3.0](https://github.com/mikutyan4/P-Accept) 核心方法论并补齐防刷分闭环）：内置 19 个顶会贝叶斯先验与 Arbuzov 审稿噪声 Oracle 校准、零泄露盲化清洗与取证审计、起飞前弱模型阻断（`mini`/`nano`/`flash`/`haiku`/`<30B`）、运行时 **Somers' $D$** 同行层级一致性检验、防篡改 SHA-256 协议回执，以及 VeriLoop 独有的 **反 Goodhart 论文编译器步进锁（`guard-step`）**——每轮迭代刷高 $P(\text{Accept})$ 必须硬过 G8 冻结数值、BibTeX 引文完整性、夸大声明拦截与单调回滚门禁，彻底杜绝“靠编数据/加假引用把录用率从 3.9% 刷到 96%”。
   - 新增 **Suite G（`N=40`）**（`100.00%` Recall `20/20`、`0.00%` FPR `0/20`），将确定性 **Suites A+C+E+F+G（`N=280`，26 类门控）** 推升至 **`100.00%` Recall（`140/140`，`[97.33%, 100.00%]`）/ `0.00%` FPR（`0/140`，`[0.00%, 2.67%]`）**，全双层 **A+C+D+E+F+G（`N=300` 二分类 + `20` 回滚 = `320` 样本）** 达成 **`100.00%` Recall（`150/150`，`[97.50%, 100.00%]`）/ `0.00%` FPR（`0/150`，`[0.00%, 2.50%]`）**（全量 **`135` 项可验证单测 + `6` 项技能目录测试全绿**，收录 `98` 项技能）。
 - **`[v5.7]`** **16 条深度研究黄金法则（`./veriloop rigor`）、PaperJury 正当程序 ESVR（`./veriloop jury`）、EMNLP ALCE、双向引文滚雪球与零依赖 Paper2Poster（`./veriloop poster`）**：

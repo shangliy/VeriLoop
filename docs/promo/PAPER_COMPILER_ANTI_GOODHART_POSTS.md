@@ -34,7 +34,7 @@ On the exact same 5 rounds: **VeriLoop blocks 3/3 Goodhart hacks in <1 ms at $0*
 
 **Tweet 4/5 (320-Case Benchmark + RSI-Compass Harbor Bridge):**
 - Across **7 controlled suites (`N=320` cases/trajectories; 26 deterministic gate families + Layer-2 semantic boundary)**, VeriLoop reaches **100.00% recall (`150/150`) & 0.00% FPR (`0/150`)**.
-- We also shipped **`./veriloop rsi-compass`** to export frozen SHA-256 `ExperienceSpec` packages directly into the new Harbor 0.26.0 **RSI-Compass** benchmark (`arXiv:2612.18769`) with an outer-loop Anti-Negative-Transfer gate.
+- We also shipped **`./veriloop rsi-compass`** and tested VeriLoop on the brand-new Harbor 0.26.0 **RSI-Compass** ProteinGym Task B (`v0.3.0`, 15,798 hidden variants, Modal L40S offline `python3 -I` verifier): VeriLoop v4 reached **`0.676254` `mean_spearman`** (`AUC 0.8705`, `184s`, 100% row-order invariant) — **#1 overall**, beating DeepSeek V4.1 (`0.671330`), Kimi K3.1 Pro (`0.640111`), and GLM-5.3-Flash (`0.622033`)!
 
 **Tweet 5/5 (Reproduce in 1 Command):**
 Try the 1-second Anti-Goodhart Paper Compiler demo yourself (zero pip installs, pure Python 3.10+):
@@ -96,3 +96,11 @@ python3 examples/truth-locked-paper-compiler/run_demo.py
 - **GitHub 开源仓库：** `https://github.com/shangliy/VeriLoop`
 - **伴随论文（arXiv）：** `https://arxiv.org/abs/2611.38363`
 - **Hugging Face 完整基准（`N=320`）：** `https://huggingface.co/datasets/Shawnlight/VeriLoop-Benchmark`
+
+---
+
+## Part 3 — 前沿生态对标备忘（来自 Orca `#x-scout` 巡检，待发布/后续迭代参考）
+
+1. **Robota-RSI (`arXiv:2612.13193`, `@ContextWindow_`)**：冻结 Opus 5.5 权重、通过 Pre-Training / Consolidation / Post-Training 递归重写 Harness（34 配置成功率 `9.1% → 49.4%`）。与 VeriLoop + RSI-Compass 同构；后续可将 **Harness Consolidation（防技能/提示膨胀裁剪）** 纳入 `./veriloop rsi-compass guard-evolution`。
+2. **Shoal AI (`shoal.club`, `@Xudong07452910`)**：把开放科研问题做成带公开验证脚本的 Git 仓让人与 Agent 接力实验，可作为 VeriLoop `verify`/`claims` 的下一个外部生态适配目标。
+3. **横向对比锚点（`@IntimacyLabX`「证据防火墙」& `wrencanfly/research-loop-skills`）**：宣传对比表可突出 VeriLoop 独有的 **26 类零依赖确定性门控（`N=320` 全双层 `100.00%` Recall / `0.00%` FPR）+ `file:line` 精确取证 + 反 Goodhart 自动回滚**。
