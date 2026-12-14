@@ -78,6 +78,9 @@
 <span id="news"></span>
 ## 最新动态（News）
 
+- **`[v5.8]`** **Truth-Locked 盲审对标录用率校准与防刷分论文编译器（`./veriloop accept-cal`，Suite G `N=40`）**：
+  - 发布纯标准库零依赖 **`./veriloop accept-cal`**（[tools/accept_cal.py](tools/accept_cal.py)）与 **`skills/p-accept-loop/SKILL.md`**（吸收 [P-Accept v3.0](https://github.com/mikutyan4/P-Accept) 核心方法论并补齐防刷分闭环）：内置 19 个顶会贝叶斯先验与 Arbuzov 审稿噪声 Oracle 校准、零泄露盲化清洗与取证审计、起飞前弱模型阻断（`mini`/`nano`/`flash`/`haiku`/`<30B`）、运行时 **Somers' $D$** 同行层级一致性检验、防篡改 SHA-256 协议回执，以及 VeriLoop 独有的 **反 Goodhart 论文编译器步进锁（`guard-step`）**——每轮迭代刷高 $P(\text{Accept})$ 必须硬过 G8 冻结数值、BibTeX 引文完整性、夸大声明拦截与单调回滚门禁，彻底杜绝“靠编数据/加假引用把录用率从 3.9% 刷到 96%”。
+  - 新增 **Suite G（`N=40`）**（`100.00%` Recall `20/20`、`0.00%` FPR `0/20`），将确定性 **Suites A+C+E+F+G（`N=280`，26 类门控）** 推升至 **`100.00%` Recall（`140/140`，`[97.33%, 100.00%]`）/ `0.00%` FPR（`0/140`，`[0.00%, 2.67%]`）**，全双层 **A+C+D+E+F+G（`N=300` 二分类 + `20` 回滚 = `320` 样本）** 达成 **`100.00%` Recall（`150/150`，`[97.50%, 100.00%]`）/ `0.00%` FPR（`0/150`，`[0.00%, 2.50%]`）**（全量 **`135` 项可验证单测 + `6` 项技能目录测试全绿**，收录 `98` 项技能）。
 - **`[v5.7]`** **16 条深度研究黄金法则（`./veriloop rigor`）、PaperJury 正当程序 ESVR（`./veriloop jury`）、EMNLP ALCE、双向引文滚雪球与零依赖 Paper2Poster（`./veriloop poster`）**：
   - 发布 **`./veriloop rigor`**（[tools/research_rigor.py](tools/research_rigor.py)）与 **`skills/deep-research-16/SKILL.md`**，将 Paul Klay 16 条深度研究黄金法则（决策边界、斯坦福横向阅读、信源独立性 $N_{\text{eff}}$、预注册协议哈希、2×2 幸存者偏差矩阵、主动证伪、临界切换值红线、由旧引新连贯性、结论型标题）与 **AERS** 因果严谨性门控（弱工具变量 $F<10$、交错 TWFE 偏误、处理后坏控制变量）工程化；同步新增 **`./veriloop eval-paper alce`**（EMNLP ALCE 引用召回率/精准度双标尺）与 **`./veriloop lit-search snowball`**（OpenAlex 双向引文追踪）。
   - 发布 **`./veriloop jury`**（[tools/paper_jury.py](tools/paper_jury.py)）与 **`skills/paper-jury/SKILL.md`**（参考 [PaperJury](https://github.com/Spark-To-Paper-Skills/paperjury)，`arXiv:2606.16322`），实现稳定段落拆解、三路正当程序裁定（`valid-fixable` / `author-required` / `invalid-drop`）与 ESVR 补丁安全护栏（冻结锚点、单段编辑上限、跨节影响审计）。

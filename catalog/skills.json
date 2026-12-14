@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 97,
+  "count": 98,
   "skills": [
     {
       "name": "ablation-planner",
@@ -565,6 +565,18 @@
       "short_zh": "本地↔Overleaf 双向同步",
       "line_count": 220,
       "path": "skills/overleaf-sync/SKILL.md"
+    },
+    {
+      "name": "p-accept-loop",
+      "dir_name": "p-accept-loop",
+      "qualified_name": "veriloop::p-accept-loop",
+      "source": "veriloop",
+      "tier": "lifecycle",
+      "group": "paper-core",
+      "description": "Truth-Locked Peer-Anchored P(Accept) Calibrator & Anti-Goodhart Paper Compiler (./veriloop accept-cal). Fuses P-Accept v3.0 blind peer-anchored calibration, zero-leak sanitization, Somers' D evaluator sanity gating, and Arbuzov venue noise scaling with VeriLoop G8 numeric fact-lock, citation quarantine, PaperJury ESVR guardrails, and monotonic rollback so iterative P(Accept) climbing can never reward-hack or fabricate results.",
+      "short_zh": "Truth-Locked 盲审对标录用率校准与防刷分论文编译器(P-Accept贝叶斯校准+零泄露盲化+Somers' D审稿人校验+G8/ESVR反Goodhart回滚, ./veriloop accept-cal)",
+      "line_count": 36,
+      "path": "skills/p-accept-loop/SKILL.md"
     },
     {
       "name": "paper-claim-audit",

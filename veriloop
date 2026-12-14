@@ -59,6 +59,8 @@ Subcommands:
                                     PaperJury due-process 3-way triage (valid-fixable/author-required/invalid-drop) & ESVR edit-safety guardrail
   ./veriloop poster <paper.tex|md> --out-dir DIR [--json]
                                     Zero-dep Paper2Poster 3-column Assertion-Evidence poster generator, PaperQuiz & 100% fidelity auditor
+  ./veriloop accept-cal <blind|sanity|calibrate|guard-step> [args...]
+                                    Truth-Locked Peer-Anchored P(Accept) calibrator & Anti-Goodhart Paper Compiler (P-Accept + G8/ESVR)
   ./veriloop checklist --tex <manuscript.tex> [--pack ml_venue|empirical_aer|consort|strobe|prisma|consort_ai] [--strict]
                                     Pluggable domain reporting-guideline coverage audit (non-scoring / optional strict gate)
   ./veriloop find-skill "<EN/ZH query>" [-k 5] [--extra-skills-dir <AERS|K-Dense path>] [--build-catalog]
@@ -241,6 +243,8 @@ def main():
         passthrough([sys.executable, str(ROOT / "tools/paper_jury.py"), *rest])
     elif sub == "poster":
         passthrough([sys.executable, str(ROOT / "tools/paper_poster.py"), *rest])
+    elif sub == "accept-cal":
+        passthrough([sys.executable, str(ROOT / "tools/accept_cal.py"), *rest])
     elif sub == "checklist":
         passthrough([sys.executable, str(ROOT / "veriloop_write/gates/reporting_checklist.py"), *rest])
     elif sub == "find-skill":
