@@ -32,6 +32,9 @@ class TestArenaAgent(unittest.TestCase):
         fenced = 'Sure:\n```json\n{"thought": "done", "action": "finish", "args": {}}\n```'
         obj2 = arena_agent.parse_action(fenced)
         self.assertEqual(obj2["action"], "finish")
+        # Truncated <content> without closing tag must fail closed instead of writing 0 bytes
+        with self.assertRaises(ValueError):
+            arena_agent.parse_action("<action>write_file</action><path>a.py</path><content>import os")
 
     def test_safe_write_blocks_escape_and_score_json(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

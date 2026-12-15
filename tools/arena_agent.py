@@ -179,6 +179,15 @@ def parse_action(text: str) -> dict[str, Any]:
         m_content = re.search(r"<content>\r?\n?(.*?)\r?\n?</content>", s, flags=re.DOTALL | re.IGNORECASE)
         if m_content is not None:
             args["content"] = m_content.group(1)
+        elif re.search(r"<content>", s, flags=re.IGNORECASE):
+            raise ValueError(
+                "Truncated <content> block (missing closing </content>). "
+                "Keep the file concise or split into smaller modules and try again."
+            )
+        elif action == "write_file":
+            raise ValueError(
+                "write_file requires a <content>...</content> block with the file body."
+            )
         return {"thought": thought, "action": action, "args": args}
 
     return parse_json_action(s)
@@ -238,7 +247,7 @@ def call_openai_chat(
     messages: list[dict[str, Any]],
     *,
     temperature: float = 0.2,
-    max_tokens: int = 8192,
+    max_tokens: int = 16384,
     timeout: int = 240,
 ) -> dict[str, Any]:
     endpoint = base_url.rstrip("/") + "/chat/completions"
@@ -248,7 +257,7 @@ def call_openai_chat(
     }
     cur_max_tokens = max_tokens
     last_err: Exception | None = None
-    for attempt in range(3):
+    for attempt in range(4):
         body: dict[str, Any] = {
             "model": model,
             "messages": messages,
@@ -268,7 +277,7 @@ def call_openai_chat(
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8", errors="replace")[:400]
             if e.code == 400 and cur_max_tokens > 4096 and "max_tokens" in err_body.lower():
-                cur_max_tokens = 4096
+                cur_max_tokens = 8192 if cur_max_tokens > 8192 else 4096
                 continue
             last_err = RuntimeError(f"HTTP {e.code} from LLM endpoint: {err_body}")
             if e.code in (400, 401, 402, 403, 404):
@@ -276,7 +285,7 @@ def call_openai_chat(
         except Exception as e:
             last_err = e
         time.sleep(2 * (attempt + 1))
-    raise RuntimeError(f"LLM API failed after 3 attempts: {last_err}")
+    raise RuntimeError(f"LLM API failed after 4 attempts: {last_err}")
 
 
 def verify_workspace_contract(
