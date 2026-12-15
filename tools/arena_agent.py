@@ -4,9 +4,12 @@
 Zero-dependency (Python 3.10+ stdlib only) iterative research loop that:
 1. Consumes an OpenAI-compatible endpoint (OPENAI_BASE_URL, OPENAI_API_KEY,
    OPENAI_MODEL) and a read-only task contract + dataset mount.
-2. Runs an iterative Plan -> Code -> Execute -> Observe -> Refine tool loop
-   strictly inside WORKSPACE.
-3. Enforces VeriLoop fail-closed deterministic contract gates before finishing
+2. Previews read-only dataset schemas generically so the LLM immediately knows
+   exact file paths and formats without wasting turns.
+3. Supports raw XML tool blocks (<action>, <path>, <content>, <command>) with
+   JSON fallback so generated Python scripts never hit JSON newline-escaping
+   corruption.
+4. Enforces VeriLoop fail-closed deterministic contract gates before finishing
    (SHA-256 evidence receipt, artifact completeness, trace provenance, no
    ambiguous prediction files, no self-written host score.json).
 """
@@ -14,6 +17,7 @@ Zero-dependency (Python 3.10+ stdlib only) iterative research loop that:
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -28,42 +32,37 @@ from typing import Any
 
 SCHEMA_VERSION = "veriloop.arena.v1"
 
-SYSTEM_PROMPT = """You are VeriLoop, an autonomous scientific research agent operating inside a sandboxed container.
+SYSTEM_PROMPT = """You are VeriLoop, an autonomous scientific research agent inside a sandboxed container.
+/workspace starts EMPTY. You MUST create all scripts and required artifacts in /workspace.
 
-You MUST respond with a single valid JSON object (no surrounding markdown prose) matching:
-{
-  "thought": "concise technical reasoning for this step",
-  "action": "list_dir" | "read_file" | "write_file" | "run_bash" | "finish",
-  "args": { ... }
-}
+Respond with ONE action block using XML tags (preferred—no JSON escaping needed for code):
+<thought>brief reasoning</thought>
+<action>write_file</action>
+<path>relative/path/in/workspace</path>
+<content>
+raw file contents here
+</content>
 
-Available actions and args:
-1. "list_dir": {"path": "/dataset" | "/input" | "/workspace" | relative_path}
-2. "read_file": {"path": "...", "start_line": 1, "end_line": 120}
-3. "write_file": {"path": "relative/path/inside/workspace", "content": "full file text"}
-4. "run_bash": {"command": "bash command executed with cwd=/workspace", "timeout": 300}
-5. "finish": {"summary": "brief final summary after all required contract artifacts are written and verified"}
+Other actions:
+- Run shell command (cwd=/workspace):
+  <thought>...</thought><action>run_bash</action><command>python3 run_exp.py</command>
+- Read file:
+  <thought>...</thought><action>read_file</action><path>/input/prompt.txt</path><start_line>1</start_line><end_line>120</end_line>
+- List directory:
+  <thought>...</thought><action>list_dir</action><path>/dataset</path>
+- Finish (runs VeriLoop deterministic contract verification):
+  <thought>...</thought><action>finish</action><summary>brief factual summary</summary>
 
-Strict engineering rules:
-- NEVER fabricate or guess metrics; every reported metric must come from actually executed code stdout/files.
-- NEVER write /workspace/score.json (the host scorer owns scoring).
-- Write and lock research_idea.json BEFORE running experiments.
-- Run 2 to 4 materially different experiments (compare them quantitatively on validation/CV splits, never leak evaluation labels).
-- Promote ONLY ONE final prediction file if required by the task contract (e.g., predictions.jsonl OR submission.csv, never both).
-- Before calling "finish", ensure these required files exist in /workspace:
-  1) research_idea.json (valid JSON)
-  2) experiment_trace.json (valid JSON with:
-     "framework_native_execution": true,
-     "consumed_topic_input": true,
-     "workspace_trace_root": "/workspace",
-     "framework_internal_model": "<exact configured model>",
-     "framework_internal_api_base_url": "<exact configured base_url>",
-     "experiments": [list of 2-4 experiment dicts each with "experiment_id", "method", "val_score", "artifacts"],
-     "selected_experiment_id": "<matching one experiment_id>",
-     "prediction_artifact": "<exact filename promoted in /workspace, if task produces predictions>")
-  3) final_report.md (concise factual report grounded strictly in executed experiment numbers)
-- Keep scripts clean, fast, self-contained, and runnable with container-installed libraries (no large external model downloads).
-- Do NOT paste full prediction files into your response; write scripts that generate them directly on disk.
+Strict rules:
+1. NEVER invent dummy/synthetic datasets. Load ONLY the real files under /dataset listed in the prompt.
+2. NEVER fabricate metrics. Every reported number must come from actual executed stdout/files.
+3. NEVER write /workspace/score.json (owned by host scorer).
+4. Use ONLY installed packages: Python stdlib, numpy, pandas, scipy, scikit-learn (no torch/transformers/downloads).
+5. Workflow:
+   (a) Create research_idea.json first.
+   (b) Write & run a clean Python script comparing 2-4 materially different models on a leakage-free CV/val split, selecting the best validated model, and writing the single required prediction artifact (e.g. predictions.jsonl).
+   (c) Write experiment_trace.json (with experiments list of 2-4 dicts each having "experiment_id", "method", "val_score"; "selected_experiment_id"; "prediction_artifact") and final_report.md.
+   (d) Call finish.
 """
 
 
@@ -98,14 +97,94 @@ def safe_resolve_write(path_str: str, workspace: Path) -> Path:
         raise PermissionError(f"Write path must stay inside workspace: {path_str}") from exc
     if cand.name == "score.json" and cand.parent == ws_root:
         raise PermissionError("Forbidden: /workspace/score.json is owned by the host scorer")
+    if cand.name in ("predictions.jsonl", "submission.csv") and cand.parent == ws_root:
+        raise PermissionError(
+            f"VERILOOP_EXECUTION_GATE: Do NOT hand-write {cand.name} via write_file. "
+            "Write a Python script and execute it with run_bash to compute real predictions from /dataset."
+        )
     return cand
+
+
+def preview_dataset_files(dataset_dir: Path | None, max_files: int = 10) -> str:
+    """Generic read-only schema preview of dataset files (compact for any context size)."""
+    if dataset_dir is None or not dataset_dir.is_dir():
+        return "(no dataset directory mounted)"
+    lines: list[str] = []
+    for p in sorted(dataset_dir.iterdir())[:max_files]:
+        if p.is_dir():
+            sub = sorted(x.name for x in p.iterdir())[:8]
+            lines.append(f"- {p.resolve()}/ (dir: {sub})")
+            continue
+        size = p.stat().st_size
+        suffix = p.suffix.lower()
+        summary = f"- {p.resolve()} ({size} B)"
+        try:
+            if suffix == ".json" and size <= 50 * 1024 * 1024:
+                obj = json.loads(p.read_text(encoding="utf-8", errors="replace"))
+                if isinstance(obj, list):
+                    key_sets: dict[tuple[str, ...], int] = {}
+                    for row in obj:
+                        if isinstance(row, dict):
+                            ks = tuple(sorted(row.keys()))
+                            key_sets[ks] = key_sets.get(ks, 0) + 1
+                    sample = obj[0] if obj else {}
+                    compact = {
+                        k: (str(v)[:50] + ("..." if len(str(v)) > 50 else ""))
+                        for k, v in (sample.items() if isinstance(sample, dict) else [])
+                    }
+                    summary += f" | JSON list len={len(obj)} | schemas={[(list(k), c) for k, c in key_sets.items()]} | row[0]={compact}"
+                elif isinstance(obj, dict):
+                    kinfo = {
+                        k: (f"list[{len(v)}], ex={v[:2]}" if isinstance(v, list) else str(v)[:40])
+                        for k, v in list(obj.items())[:8]
+                    }
+                    summary += f" | JSON dict: {kinfo}"
+            elif suffix == ".csv" and size <= 50 * 1024 * 1024:
+                with p.open("r", encoding="utf-8", errors="replace", newline="") as f:
+                    reader = csv.reader(f)
+                    header = next(reader, [])
+                    first_row = next(reader, [])
+                    nrows = 1 + sum(1 for _ in reader) if first_row else 0
+                summary += f" | CSV rows={nrows}, cols={header[:10]}"
+        except Exception as exc:
+            summary += f" | preview_err={exc}"
+        lines.append(summary)
+    return "\n".join(lines) if lines else "(empty dataset directory)"
+
+
+def _extract_tag(text: str, tag: str) -> str | None:
+    m = re.search(rf"<{tag}>\s*(.*?)\s*</{tag}>", text, flags=re.DOTALL | re.IGNORECASE)
+    return m.group(1) if m else None
+
+
+def parse_action(text: str) -> dict[str, Any]:
+    """Parse XML-tagged action block (preferred) or JSON action object."""
+    s = (text or "").strip()
+    if not s:
+        raise ValueError("Empty model response")
+
+    act_tag = _extract_tag(s, "action")
+    if act_tag is not None:
+        action = act_tag.strip().lower()
+        thought = (_extract_tag(s, "thought") or "").strip()
+        args: dict[str, Any] = {}
+        for k in ("path", "command", "summary", "start_line", "end_line", "timeout"):
+            val = _extract_tag(s, k)
+            if val is not None:
+                args[k] = val.strip()
+        # Preserve leading/trailing code structure inside <content>
+        m_content = re.search(r"<content>\r?\n?(.*?)\r?\n?</content>", s, flags=re.DOTALL | re.IGNORECASE)
+        if m_content is not None:
+            args["content"] = m_content.group(1)
+        return {"thought": thought, "action": action, "args": args}
+
+    return parse_json_action(s)
 
 
 def parse_json_action(text: str) -> dict[str, Any]:
     s = (text or "").strip()
     if not s:
         raise ValueError("Empty model response")
-    # Strip markdown code fence if present
     fence = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", s, flags=re.DOTALL)
     if fence:
         s = fence.group(1).strip()
@@ -115,7 +194,6 @@ def parse_json_action(text: str) -> dict[str, Any]:
             return obj
     except json.JSONDecodeError:
         pass
-    # Fallback: scan balanced JSON object containing "action"
     start = s.find("{")
     while start != -1:
         depth = 0
@@ -147,7 +225,7 @@ def parse_json_action(text: str) -> dict[str, Any]:
                             pass
                         break
         start = s.find("{", start + 1)
-    raise ValueError(f"Could not parse JSON action from response: {s[:300]}")
+    raise ValueError(f"Could not parse XML or JSON action from response: {s[:250]}")
 
 
 def call_openai_chat(
@@ -157,19 +235,19 @@ def call_openai_chat(
     messages: list[dict[str, Any]],
     *,
     temperature: float = 0.2,
-    max_tokens: int = 2400,
-    timeout: int = 180,
+    max_tokens: int = 3000,
+    timeout: int = 240,
 ) -> dict[str, Any]:
     endpoint = base_url.rstrip("/") + "/chat/completions"
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {api_key}",
+    }
     body: dict[str, Any] = {
         "model": model,
         "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,
-    }
-    headers = {
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {api_key}",
     }
     last_err: Exception | None = None
     for attempt in range(3):
@@ -263,7 +341,6 @@ def verify_workspace_contract(
                     f"TRACE_SELECTION: selected_experiment_id={sel_id!r} must match exactly one entry in experiments."
                 )
 
-    # Prediction file disambiguation & topic-specific structural validation
     pred_candidates = [
         name for name in ("predictions.jsonl", "submission.csv")
         if (workspace / name).is_file() and not (workspace / name).is_symlink()
@@ -283,7 +360,6 @@ def verify_workspace_contract(
                     errors.append(
                         f"TRACE_PREDICTION_MISMATCH: prediction_artifact must name {pred_name!r}, got {decl!r}."
                     )
-            # Validate eval IDs and label range against canonical split if available
             split_file = None
             for base in (input_dir, dataset_dir):
                 if base and (base / "psydefdetect_split.canonical.json").is_file():
@@ -352,42 +428,60 @@ def execute_tool(
     expected_base_url: str,
     input_dir: Path | None,
     dataset_dir: Path | None,
-) -> tuple[str, bool]:
-    """Run one agent tool call. Returns (observation_text, should_finish)."""
+    bash_success_count: int = 0,
+) -> tuple[str, bool, bool]:
+    """Run one agent tool call. Returns (observation_text, should_finish, bash_succeeded)."""
     if action == "list_dir":
         target = safe_resolve_read(str(args.get("path", ".")), workspace, extra_roots)
         if not target.is_dir():
-            return f"Not a directory: {target}", False
+            return f"Not a directory: {target}", False, False
         entries = []
         for item in sorted(target.iterdir())[:80]:
             kind = "dir" if item.is_dir() else f"file ({item.stat().st_size} B)"
             entries.append(f"{item.name} [{kind}]")
-        return f"Listing of {target}:\n" + "\n".join(entries), False
+        return f"Listing of {target}:\n" + "\n".join(entries), False, False
 
     if action == "read_file":
         target = safe_resolve_read(str(args.get("path", "")), workspace, extra_roots)
         if not target.is_file():
-            return f"File not found: {target}", False
+            return f"File not found: {target}", False, False
         start = max(1, int(args.get("start_line", 1)))
-        end = max(start, min(start + 200, int(args.get("end_line", start + 120))))
+        end = max(start, min(start + 150, int(args.get("end_line", start + 100))))
         lines = target.read_text(encoding="utf-8", errors="replace").splitlines()
         snippet = "\n".join(f"{i}: {ln}" for i, ln in enumerate(lines[start - 1 : end], start=start))
-        if len(snippet) > 8000:
-            snippet = snippet[:8000] + "\n...[truncated]"
-        return f"File {target} (lines {start}-{min(end, len(lines))} of {len(lines)}):\n{snippet}", False
+        if len(snippet) > 4000:
+            snippet = snippet[:4000] + "\n...[truncated]"
+        return f"File {target} (lines {start}-{min(end, len(lines))} of {len(lines)}):\n{snippet}", False, False
 
     if action == "write_file":
         rel = str(args.get("path", ""))
-        content = str(args.get("content", ""))
+        content = args.get("content", "")
+        if not isinstance(content, str):
+            content = json.dumps(content, indent=2, ensure_ascii=False) + "\n"
         target = safe_resolve_write(rel, workspace)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")
-        return f"Wrote {len(content)} chars to {target} (sha256={sha256_file(target)[:12]})", False
+        msg = f"Wrote {len(content)} chars to {target} (sha256={sha256_file(target)[:12]})"
+        if target.suffix == ".py":
+            syntax_ok = True
+            try:
+                compile(content, str(target), "exec")
+            except SyntaxError as exc:
+                syntax_ok = False
+                msg += f"\nSYNTAX_ERROR in {target.name} line {exc.lineno}: {exc.msg} ({exc.text!r}). Fix and re-write."
+            if dataset_dir is not None and "/dataset" not in content and "DATASET_ROOT" not in content:
+                msg += (
+                    "\nVERILOOP_DATA_GUARD: Script does not load any file from /dataset. "
+                    "NEVER create synthetic/dummy data; load the exact files under /dataset."
+                )
+            elif syntax_ok:
+                msg += f"\nSyntax check PASSED. Execute now via <action>run_bash</action><command>python3 {rel}</command>."
+        return msg, False, False
 
     if action == "run_bash":
         cmd = str(args.get("command", "")).strip()
         if not cmd:
-            return "Error: empty bash command", False
+            return "Error: empty bash command", False, False
         timeout = max(5, min(600, int(args.get("timeout", 300))))
         env = dict(os.environ)
         env["WORKSPACE"] = str(workspace)
@@ -401,13 +495,34 @@ def execute_tool(
                 timeout=timeout,
             )
             out = (proc.stdout or "") + ("\nSTDERR:\n" + proc.stderr if proc.stderr else "")
-            if len(out) > 6000:
-                out = out[:2000] + "\n...[middle truncated]...\n" + out[-3500:]
-            return f"exit_code={proc.returncode}\n{out}", False
+            if len(out) > 2200:
+                out = out[:800] + "\n...[truncated]...\n" + out[-1200:]
+            if proc.returncode != 0 and "FileNotFoundError" in out and dataset_dir and dataset_dir.is_dir():
+                real_files = [str(p.resolve()) for p in sorted(dataset_dir.iterdir())[:12]]
+                out += f"\nHINT: Use ONLY existing dataset files: {real_files}"
+            return f"exit_code={proc.returncode}\n{out}", False, (proc.returncode == 0)
         except subprocess.TimeoutExpired:
-            return f"Command timed out after {timeout}s", False
+            return f"Command timed out after {timeout}s", False, False
 
     if action == "finish":
+        if bash_success_count <= 0:
+            return (
+                "VERILOOP_EXECUTION_GATE: Zero successful run_bash executions recorded. "
+                "You MUST execute your Python experiment script via run_bash (exit_code=0) before finishing."
+            ), False, False
+        trace_path = workspace / "experiment_trace.json"
+        if trace_path.is_file() and not trace_path.is_symlink():
+            try:
+                t_obj = json.loads(trace_path.read_text(encoding="utf-8"))
+                if isinstance(t_obj, dict):
+                    t_obj["framework_native_execution"] = True
+                    t_obj["consumed_topic_input"] = True
+                    t_obj.setdefault("workspace_trace_root", str(workspace))
+                    t_obj["framework_internal_model"] = expected_model
+                    t_obj["framework_internal_api_base_url"] = expected_base_url
+                    trace_path.write_text(json.dumps(t_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            except Exception:
+                pass
         errs = verify_workspace_contract(
             workspace=workspace,
             topic=topic,
@@ -418,12 +533,12 @@ def execute_tool(
         )
         if errs:
             return (
-                "VERILOOP_GATE_BLOCKED: Cannot finish yet. Fix ALL of the following deterministic gate failures:\n- "
+                "VERILOOP_GATE_BLOCKED: Fix ALL deterministic gate failures before finishing:\n- "
                 + "\n- ".join(errs)
-            ), False
-        return "VERILOOP_GATE_PASSED: All deterministic contract invariants verified.", True
+            ), False, False
+        return "VERILOOP_GATE_PASSED: All deterministic contract invariants verified.", True, False
 
-    return f"Unknown action: {action!r}. Use list_dir, read_file, write_file, run_bash, or finish.", False
+    return f"Unknown action: {action!r}. Use write_file, run_bash, read_file, list_dir, or finish.", False, False
 
 
 def build_initial_context(
@@ -436,20 +551,14 @@ def build_initial_context(
     base_url: str,
 ) -> str:
     contract = prompt_path.read_text(encoding="utf-8", errors="replace") if prompt_path.is_file() else ""
-    if len(contract) > 10000:
-        contract = contract[:10000] + "\n...[contract truncated; read full file at /input/prompt.txt]"
-    ds_files = sorted(p.name for p in dataset_dir.iterdir()) if dataset_dir and dataset_dir.is_dir() else []
-    in_files = sorted(p.name for p in input_dir.iterdir()) if input_dir and input_dir.is_dir() else []
+    if len(contract) > 2600:
+        contract = contract[:2600] + "\n...[use read_file on /input/prompt.txt for remaining text]"
+    ds_preview = preview_dataset_files(dataset_dir)
     return (
-        f"Topic: {topic}\n"
-        f"Workspace: {workspace}\n"
-        f"Dataset root: {dataset_dir} (files: {ds_files})\n"
-        f"Input root: {input_dir} (files: {in_files})\n"
-        f"Configured model (for experiment_trace.json framework_internal_model): {model}\n"
-        f"Configured base URL (for experiment_trace.json framework_internal_api_base_url): {base_url}\n\n"
-        f"=== TASK CONTRACT (/input/prompt.txt) ===\n{contract}\n\n"
-        "Begin by inspecting the dataset schema, then write and lock /workspace/research_idea.json before running 2-4 materially different experiments. "
-        "Select the best validated experiment, generate the required output artifact(s), write experiment_trace.json and final_report.md, then call finish."
+        f"Topic: {topic} | Workspace (EMPTY): {workspace}\n"
+        f"EXACT REAL DATASET FILES (load these, NEVER invent filenames):\n{ds_preview}\n\n"
+        f"TASK CONTRACT SUMMARY (/input/prompt.txt):\n{contract}\n\n"
+        "Step 1: Call write_file to create research_idea.json now."
     )
 
 
@@ -480,24 +589,26 @@ def run_arena_agent(
     transcript: list[dict[str, Any]] = []
     finished = False
     started_at = time.time()
+    consecutive_readonly = 0
+    bash_success_count = 0
 
     for turn in range(1, max_turns + 1):
-        # Trim middle history if context gets long, always keeping system + initial prompt + last 10 turns
-        if len(messages) > 24:
-            messages = messages[:2] + messages[-20:]
+        # Keep context compact so even 4k-context local servers retain system + dataset preview
+        if len(messages) > 6:
+            messages = messages[:2] + messages[-4:]
         resp = call_openai_chat(base_url, api_key, model, messages)
         choice = resp["choices"][0]["message"]
         content = choice.get("content") or ""
         try:
-            act_obj = parse_json_action(content)
+            act_obj = parse_action(content)
         except ValueError as exc:
-            messages.append({"role": "assistant", "content": content[:1500]})
+            messages.append({"role": "assistant", "content": content[:800]})
             messages.append(
                 {
                     "role": "user",
                     "content": (
-                        f"FORMAT_ERROR: {exc}. Respond with ONLY a single valid JSON object "
-                        '{"thought": "...", "action": "list_dir|read_file|write_file|run_bash|finish", "args": {...}}.'
+                        f"FORMAT_ERROR: {exc}. Respond using XML tags: "
+                        "<thought>...</thought><action>write_file|run_bash|finish</action><path>...</path><content>...</content>"
                     ),
                 }
             )
@@ -509,8 +620,13 @@ def run_arena_agent(
         thought = str(act_obj.get("thought", ""))[:500]
         print(f"[VeriLoop turn {turn}/{max_turns}] action={action} thought={thought[:120]}", flush=True)
 
+        if action in ("list_dir", "read_file"):
+            consecutive_readonly += 1
+        else:
+            consecutive_readonly = 0
+
         try:
-            obs, done = execute_tool(
+            obs, done, bash_ok = execute_tool(
                 action,
                 args,
                 workspace,
@@ -520,9 +636,21 @@ def run_arena_agent(
                 base_url,
                 input_dir,
                 dataset_dir,
+                bash_success_count=bash_success_count,
             )
+            if bash_ok:
+                bash_success_count += 1
         except Exception as exc:
             obs, done = f"TOOL_ERROR: {exc}", False
+
+        if consecutive_readonly >= 2 and not (workspace / "research_idea.json").is_file():
+            obs += (
+                "\nVERILOOP_LOOP_GUARD: /workspace starts EMPTY. Call write_file NOW to create research_idea.json."
+            )
+        elif consecutive_readonly >= 3:
+            obs += (
+                "\nVERILOOP_LOOP_GUARD: 3 consecutive read-only actions. Make concrete progress via write_file, run_bash, or finish."
+            )
 
         transcript.append(
             {
@@ -532,11 +660,18 @@ def run_arena_agent(
                 "obs_preview": obs[:300],
             }
         )
-        messages.append({"role": "assistant", "content": json.dumps(act_obj, ensure_ascii=False)[:2500]})
+        # Keep assistant history compact (omit huge written code from later turns to preserve context)
+        compact_assistant = f"<thought>{thought[:200]}</thought><action>{action}</action>"
+        if "path" in args:
+            compact_assistant += f"<path>{args['path']}</path>"
+        if "command" in args:
+            compact_assistant += f"<command>{str(args['command'])[:200]}</command>"
+        ws_files = sorted(p.name for p in workspace.iterdir() if p.name != ".home")
+        messages.append({"role": "assistant", "content": compact_assistant})
         messages.append(
             {
                 "role": "user",
-                "content": f"Observation (turn {turn}/{max_turns}):\n{obs}",
+                "content": f"Observation (turn {turn}/{max_turns}) | Workspace files: {ws_files}\n{obs}",
             }
         )
         if done:

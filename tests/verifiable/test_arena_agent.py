@@ -15,12 +15,22 @@ import arena_agent  # noqa: E402
 
 
 class TestArenaAgent(unittest.TestCase):
-    def test_parse_json_action_clean_and_fenced(self) -> None:
+    def test_parse_action_xml_and_json(self) -> None:
+        xml_raw = (
+            "<thought>write script</thought>\n"
+            "<action>write_file</action>\n"
+            "<path>run.py</path>\n"
+            "<content>\nprint('hello\\nworld')\n</content>"
+        )
+        obj_xml = arena_agent.parse_action(xml_raw)
+        self.assertEqual(obj_xml["action"], "write_file")
+        self.assertEqual(obj_xml["args"]["path"], "run.py")
+        self.assertIn("print('hello\\nworld')", obj_xml["args"]["content"])
         raw = '{"thought": "inspect data", "action": "list_dir", "args": {"path": "/dataset"}}'
-        obj = arena_agent.parse_json_action(raw)
+        obj = arena_agent.parse_action(raw)
         self.assertEqual(obj["action"], "list_dir")
         fenced = 'Sure:\n```json\n{"thought": "done", "action": "finish", "args": {}}\n```'
-        obj2 = arena_agent.parse_json_action(fenced)
+        obj2 = arena_agent.parse_action(fenced)
         self.assertEqual(obj2["action"], "finish")
 
     def test_safe_write_blocks_escape_and_score_json(self) -> None:
@@ -30,6 +40,8 @@ class TestArenaAgent(unittest.TestCase):
                 arena_agent.safe_resolve_write("../escape.txt", ws)
             with self.assertRaises(PermissionError):
                 arena_agent.safe_resolve_write("score.json", ws)
+            with self.assertRaises(PermissionError):
+                arena_agent.safe_resolve_write("predictions.jsonl", ws)
             ok = arena_agent.safe_resolve_write("sub/run.py", ws)
             self.assertEqual(ok, (ws / "sub/run.py").resolve())
 
