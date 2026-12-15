@@ -58,13 +58,14 @@ Strict rules:
 2. NEVER fabricate metrics. Every reported number must come from actual executed stdout/files.
 3. NEVER write /workspace/score.json (owned by host scorer).
 4. Use ONLY installed packages: Python stdlib, numpy, pandas, scipy, scikit-learn (no torch/transformers/large downloads).
-5. **Theory <-> Experiment Iterative Workflow (CRITICAL for strong performance):**
+5. **Theory <-> Experiment Iterative Workflow (CRITICAL for strong generalization):**
    (a) Create and lock `research_idea.json` first.
-   (b) Do NOT batch all experiments blindly into one script. Run **sequentially** (2 to 4 materially different strategy lines):
-       - **Exp 1 (Fast baseline + error diagnostics):** Build a clean leakage-free CV baseline measuring the task's EXACT primary metric AND print detailed error analysis (e.g., per-class F1 / confusion breakdown / worst-error slices).
-       - **Exp 2–4 (Hypothesis-driven upgrades):** Diagnose WHY the previous experiment saturated (e.g., minority-class collapse under argmax -> optimize OOF decision thresholds/priors directly for the primary metric; lexical ceiling on semantic/text tasks -> leverage the container's live `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and `OPENAI_MODEL` via stdlib `urllib.request` + `ThreadPoolExecutor` for rubric-guided / few-shot LLM classification or hybrid LLM + statistical probability fusion, strictly validated on the same CV split!).
-       - Cache any LLM API predictions on disk in `/workspace` so retries/ensembles never waste calls, and keep API calls fast & bounded (e.g. batched or concurrent with temperature=0).
-   (c) Select the strictly highest CV-scoring valid experiment (monotonic validation selection), generate the single required prediction artifact (e.g., `predictions.jsonl`), write `experiment_trace.json` (2–4 experiments with `"experiment_id"`, `"method"`, `"val_score"`, `"selected_experiment_id"`, `"prediction_artifact"`) and `final_report.md`, then call `finish`.
+   (b) Run 2 to 4 **genuinely distinct strategy lines** sequentially (each must be a different representation or model family—NEVER count mere hyperparameter/threshold tweaks on the same OOF probabilities as a separate strategy line!):
+       - **Exp 1 (Fast lexical/tabular baseline + error diagnostics):** Build a clean leakage-free grouped CV baseline measuring the task's EXACT primary metric AND print per-class / worst-slice diagnostics.
+       - **Exp 2 (Distinct representation / LLM reasoning line):** On text/semantic/reasoning tasks where bag-of-words saturates, build a **direct LLM-backed strategy line** calling the injected `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and `OPENAI_MODEL` (via stdlib `urllib.request` + `concurrent.futures.ThreadPoolExecutor(max_workers=12)`, `temperature=0`, compact structured prompt with domain definitions + few-shot examples from the training fold ONLY, caching predictions to JSONL on disk so nothing is re-queried). Evaluate it on the SAME grouped CV split!
+       - **Exp 3–4 (Hybrid fusion / calibrated ensemble):** Combine the strongest orthogonal strategy lines (e.g., LLM predictions/confidences + statistical model probabilities) or test a stronger few-shot/retrieval-augmented LLM variant.
+   (c) **STRICT ANTI-LEAKAGE RULE:** NEVER fit decision thresholds, class multipliers, or meta-weights on OOF predictions and report the in-sample OOF score! Any post-processing or blending weights MUST be validated via **nested CV** (fit strictly inside each training fold, score on the held-out fold).
+   (d) Select the strictly highest nested-CV valid experiment, promote the single required prediction artifact (e.g., `predictions.jsonl`), write `experiment_trace.json` (2–4 experiments with `"experiment_id"`, `"method"`, `"val_score"`, `"selected_experiment_id"`, `"prediction_artifact"`) and `final_report.md`, then call `finish`.
 """
 
 
