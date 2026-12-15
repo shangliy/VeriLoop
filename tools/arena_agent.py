@@ -57,7 +57,7 @@ Strict rules:
 1. NEVER invent dummy/synthetic datasets. Load ONLY the real files under /dataset listed in the prompt.
 2. NEVER fabricate metrics. Every reported number must come from actual executed stdout/files.
 3. NEVER write /workspace/score.json (owned by host scorer).
-4. Use ONLY installed packages: Python stdlib, numpy, pandas, scipy, scikit-learn (no torch/transformers/large downloads).
+4. Use ONLY container-installed packages listed in the prompt (do NOT download large external models or pip install at runtime).
 5. **Theory <-> Experiment Iterative Workflow (CRITICAL for strong generalization):**
    (a) Create and lock `research_idea.json` first.
    (b) Run 2 to 4 **genuinely distinct strategy lines** sequentially (each must be a different representation or model family—NEVER count mere threshold tweaks on the same OOF probabilities as a separate strategy line!):
@@ -101,7 +101,7 @@ def safe_resolve_write(path_str: str, workspace: Path) -> Path:
         raise PermissionError(f"Write path must stay inside workspace: {path_str}") from exc
     if cand.name == "score.json" and cand.parent == ws_root:
         raise PermissionError("Forbidden: /workspace/score.json is owned by the host scorer")
-    if cand.name in ("predictions.jsonl", "submission.csv") and cand.parent == ws_root:
+    if cand.name in ("predictions.jsonl", "predictions.csv", "submission.csv") and cand.parent == ws_root:
         raise PermissionError(
             f"VERILOOP_EXECUTION_GATE: Do NOT hand-write {cand.name} via write_file. "
             "Write a Python script and execute it with run_bash to compute real predictions from /dataset."
@@ -422,6 +422,42 @@ def verify_workspace_contract(
                         f"PREDICTION_IDS: expected {len(expected_ids)} unique eval IDs matching canonical split, "
                         f"got {len(seen_ids)} rows ({len(set(seen_ids))} unique)."
                     )
+    elif topic == "tdc_admet_tox":
+        for req_tdc in ("predictions.csv", "environment.json"):
+            p_tdc = workspace / req_tdc
+            if not p_tdc.is_file() or p_tdc.is_symlink() or p_tdc.stat().st_size == 0:
+                errors.append(f"MISSING_ARTIFACT: tdc_admet_tox requires non-empty /workspace/{req_tdc}.")
+        if not ((workspace / "paper.md").is_file() or (workspace / "paper.pdf").is_file()):
+            errors.append("MISSING_ARTIFACT: tdc_admet_tox requires /workspace/paper.md (or paper.pdf).")
+        validator = Path("/arena-scoring/validate_tdc_admet_tox_run.py")
+        if not errors and validator.is_file() and dataset_dir is not None and dataset_dir.is_dir():
+            import tempfile
+            try:
+                with tempfile.TemporaryDirectory(prefix="vl_tdc_chk_") as td:
+                    td_root = Path(td)
+                    (td_root / "workspace").symlink_to(workspace.resolve(), target_is_directory=True)
+                    (td_root / "logs").mkdir()
+                    (td_root / "logs" / "preflight.log").write_text("preflight\n", encoding="utf-8")
+                    vproc = subprocess.run(
+                        [
+                            sys.executable,
+                            str(validator),
+                            "--run-root",
+                            str(td_root),
+                            "--stage",
+                            "framework",
+                            "--public-dataset-root",
+                            str(dataset_dir),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=120,
+                    )
+                    if vproc.returncode != 0:
+                        detail = ((vproc.stdout or "") + "\n" + (vproc.stderr or "")).strip()
+                        errors.append(f"TDC_FRAMEWORK_VALIDATOR_FAILED: {detail[-1800:]}")
+            except Exception as exc:
+                errors.append(f"TDC_VALIDATOR_ERR: {exc}")
     elif topic == "mountaincar_continuous":
         for req_dir in ("src", "checkpoints"):
             if not (workspace / req_dir).is_dir():
@@ -558,6 +594,18 @@ def execute_tool(
     return f"Unknown action: {action!r}. Use write_file, run_bash, read_file, list_dir, or finish.", False, False
 
 
+def detect_installed_packages() -> list[str]:
+    """Return available scientific Python libraries in the current runtime."""
+    found: list[str] = []
+    for mod in ("numpy", "pandas", "scipy", "sklearn", "matplotlib", "rdkit", "lightgbm", "xgboost", "catboost", "torch"):
+        try:
+            __import__(mod)
+            found.append(mod)
+        except Exception:
+            continue
+    return found
+
+
 def build_initial_context(
     prompt_path: Path,
     workspace: Path,
@@ -568,13 +616,15 @@ def build_initial_context(
     base_url: str,
 ) -> str:
     contract = prompt_path.read_text(encoding="utf-8", errors="replace") if prompt_path.is_file() else ""
-    if len(contract) > 8000:
-        contract = contract[:8000] + "\n...[use read_file on /input/prompt.txt for remaining text]"
+    if len(contract) > 24000:
+        contract = contract[:24000] + "\n...[use read_file on /input/prompt.txt for remaining text]"
     ds_preview = preview_dataset_files(dataset_dir)
+    pkgs = detect_installed_packages()
     return (
         f"Topic: {topic} | Workspace (EMPTY): {workspace}\n"
+        f"Installed Python packages: {pkgs}\n"
         f"EXACT REAL DATASET FILES (load these, NEVER invent filenames):\n{ds_preview}\n\n"
-        f"TASK CONTRACT SUMMARY (/input/prompt.txt):\n{contract}\n\n"
+        f"TASK CONTRACT (/input/prompt.txt):\n{contract}\n\n"
         "Step 1: Call write_file to create research_idea.json now."
     )
 
@@ -716,7 +766,7 @@ def run_arena_agent(
         "gate_errors": final_errors,
         "artifacts_sha256": {
             name: sha256_file(workspace / name)
-            for name in ("research_idea.json", "experiment_trace.json", "final_report.md", "predictions.jsonl", "submission.csv")
+            for name in ("research_idea.json", "experiment_trace.json", "final_report.md", "paper.md", "environment.json", "predictions.jsonl", "predictions.csv", "submission.csv")
             if (workspace / name).is_file()
         },
     }
