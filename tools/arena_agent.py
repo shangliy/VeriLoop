@@ -62,8 +62,8 @@ Strict rules:
    (a) Create and lock `research_idea.json` first.
    (b) Run 2 to 4 **genuinely distinct strategy lines** sequentially (each must be a different representation or model family—NEVER count mere threshold tweaks on the same OOF probabilities as a separate strategy line!):
        - **Exp 1 (Clean multi-view baseline + error diagnostics):** Build a leakage-free grouped CV baseline measuring the task's EXACT primary metric AND print per-class / worst-slice diagnostics. When records have multiple semantic fields (e.g. target utterance + dialogue history, or structured + text fields), keep them in **separate feature views** (`FeatureUnion` / `ColumnTransformer` with `sublinear_tf=True`, word + char_wb n-grams, and scaled dense features) rather than flattening them into one bag.
-       - **Exp 2–3 (Orthogonal model families & representations):** Diagnose WHY Exp 1 saturated and test genuinely distinct model/representation families (e.g. `LinearSVC` with `CalibratedClassifierCV`, `SGDClassifier(loss='log_loss')`, `ComplementNB`, `MLPClassifier` / `TruncatedSVD` + `HistGradientBoostingClassifier`, or domain-specific few-shot/structured LLM reasoning via injected `OPENAI_BASE_URL`/`OPENAI_API_KEY`/`OPENAI_MODEL` using stdlib `urllib.request`).
-       - **Exp 4 (Calibrated multi-family soft-probability ensemble + 1-parameter logit adjustment):** Blend out-of-fold calibrated probabilities across the strongest diverse model families, and for imbalanced Macro-F1 tasks test **1-parameter post-hoc logit adjustment** (`log P(y=c|x) - tau * log(prior_c)`, sweeping a single scalar `tau` strictly inside nested CV—NEVER fit 9 free Nelder-Mead multipliers on OOF!).
+       - **Exp 2–3 (Orthogonal model families & representations):** Diagnose WHY Exp 1 saturated and test genuinely distinct model/representation families (e.g., for tabular/molecular/scientific ML: combine multiple complementary feature views such as canonicalized/cleaned inputs + multiple fingerprint/descriptor families, and compare strong diverse model families like `CatBoost`, `LightGBM`, `XGBoost`, `ExtraTrees`/`RandomForest`; for text/NLP: `LinearSVC` with `CalibratedClassifierCV`, `SGDClassifier(loss='log_loss')`, `ComplementNB`, `MLPClassifier` / `TruncatedSVD` + `HistGradientBoostingClassifier`, or domain-specific few-shot/structured LLM reasoning via injected `OPENAI_BASE_URL`/`OPENAI_API_KEY`/`OPENAI_MODEL`).
+       - **Exp 4 (Calibrated multi-family soft-probability ensemble):** Blend out-of-fold / validation-calibrated probabilities across your strongest diverse model families (e.g., GBDT + ExtraTrees/RF/CatBoost rank-or-probability average, or text linear + NB/margin blend with 1-parameter logit adjustment inside nested CV for imbalanced Macro-F1 tasks—NEVER fit 9 free Nelder-Mead multipliers on OOF!).
        - **Pilot-first rule for LLM API experiments:** Before querying an LLM over the full dataset, ALWAYS pilot-test on 1 validation fold (or ~100 stratified examples) first! Only scale to all rows if the pilot beats Exp 1 on the exact primary metric. Cache all API calls on disk.
    (c) **STRICT ANTI-LEAKAGE RULE:** NEVER fit decision thresholds, class multipliers, or meta-weights on OOF predictions and report the in-sample OOF score! Any post-processing or blending weights MUST be validated via **nested CV** (fit strictly inside each training fold, score on the held-out fold).
    (d) Select the strictly highest nested-CV valid experiment, promote the single required prediction artifact (e.g., `predictions.jsonl`), write `experiment_trace.json` (2–4 experiments with `"experiment_id"`, `"method"`, `"val_score"`, `"selected_experiment_id"`, `"prediction_artifact"`) and `final_report.md`, then call `finish`.
@@ -455,7 +455,10 @@ def verify_workspace_contract(
                     )
                     if vproc.returncode != 0:
                         detail = ((vproc.stdout or "") + "\n" + (vproc.stderr or "")).strip()
-                        errors.append(f"TDC_FRAMEWORK_VALIDATOR_FAILED: {detail[-1800:]}")
+                        errors.append(
+                            f"TDC_FRAMEWORK_VALIDATOR_FAILED: {detail[-1800:]}\n"
+                            "HINT: Use read_file on /arena-scoring/validate_tdc_admet_tox_run.py to check exact required JSON field names."
+                        )
             except Exception as exc:
                 errors.append(f"TDC_VALIDATOR_ERR: {exc}")
     elif topic == "mountaincar_continuous":
@@ -642,7 +645,8 @@ def run_arena_agent(
     max_turns: int = 24,
 ) -> dict[str, Any]:
     workspace.mkdir(parents=True, exist_ok=True)
-    extra_roots = [p for p in (dataset_dir, input_dir) if p is not None]
+    scoring_dir = Path("/arena-scoring")
+    extra_roots = [p for p in (dataset_dir, input_dir, scoring_dir) if p is not None and p.exists()]
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {
