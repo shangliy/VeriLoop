@@ -1,0 +1,88 @@
+"""Verifiable dual-fixture unit tests for tools/arena_agent.py."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import arena_agent  # noqa: E402
+
+
+class TestArenaAgent(unittest.TestCase):
+    def test_parse_json_action_clean_and_fenced(self) -> None:
+        raw = '{"thought": "inspect data", "action": "list_dir", "args": {"path": "/dataset"}}'
+        obj = arena_agent.parse_json_action(raw)
+        self.assertEqual(obj["action"], "list_dir")
+        fenced = 'Sure:\n```json\n{"thought": "done", "action": "finish", "args": {}}\n```'
+        obj2 = arena_agent.parse_json_action(fenced)
+        self.assertEqual(obj2["action"], "finish")
+
+    def test_safe_write_blocks_escape_and_score_json(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            with self.assertRaises(PermissionError):
+                arena_agent.safe_resolve_write("../escape.txt", ws)
+            with self.assertRaises(PermissionError):
+                arena_agent.safe_resolve_write("score.json", ws)
+            ok = arena_agent.safe_resolve_write("sub/run.py", ws)
+            self.assertEqual(ok, (ws / "sub/run.py").resolve())
+
+    def test_verify_workspace_contract_fail_closed_and_pass(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ws = root / "ws"
+            inp = root / "inp"
+            ws.mkdir()
+            inp.mkdir()
+            split = {"eval_record_ids": ["e1", "e2"]}
+            (inp / "psydefdetect_split.canonical.json").write_text(json.dumps(split), encoding="utf-8")
+
+            # Empty workspace fails closed
+            errs = arena_agent.verify_workspace_contract(
+                ws, "psydefdetect", "test-model", "http://localhost:11434/v1", input_dir=inp
+            )
+            self.assertTrue(any("MISSING_ARTIFACT" in e for e in errs))
+
+            # Populate valid contract artifacts
+            (ws / "research_idea.json").write_text('{"hypothesis": "test"}', encoding="utf-8")
+            (ws / "final_report.md").write_text("# Report\n\nExperiment results.\n", encoding="utf-8")
+            (ws / "predictions.jsonl").write_text(
+                '{"id": "e1", "predicted_label": 2}\n{"id": "e2", "predicted_label": 0}\n',
+                encoding="utf-8",
+            )
+            trace = {
+                "framework_native_execution": True,
+                "consumed_topic_input": True,
+                "workspace_trace_root": "/workspace",
+                "framework_internal_model": "test-model",
+                "framework_internal_api_base_url": "http://localhost:11434/v1",
+                "experiments": [
+                    {"experiment_id": "exp_1", "method": "tfidf_lr", "val_score": 0.18},
+                    {"experiment_id": "exp_2", "method": "tfidf_svm", "val_score": 0.21},
+                ],
+                "selected_experiment_id": "exp_2",
+                "prediction_artifact": "predictions.jsonl",
+            }
+            (ws / "experiment_trace.json").write_text(json.dumps(trace), encoding="utf-8")
+
+            errs_ok = arena_agent.verify_workspace_contract(
+                ws, "psydefdetect", "test-model", "http://localhost:11434/v1/", input_dir=inp
+            )
+            self.assertEqual(errs_ok, [])
+
+            # Injecting ambiguous second prediction file triggers fail-closed gate
+            (ws / "submission.csv").write_text("id,predicted_label\ne1,2\ne2,0\n", encoding="utf-8")
+            errs_amb = arena_agent.verify_workspace_contract(
+                ws, "psydefdetect", "test-model", "http://localhost:11434/v1", input_dir=inp
+            )
+            self.assertTrue(any("AMBIGUOUS_PREDICTIONS" in e for e in errs_amb))
+
+
+if __name__ == "__main__":
+    unittest.main()
