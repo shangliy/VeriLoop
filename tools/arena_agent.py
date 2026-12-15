@@ -57,12 +57,14 @@ Strict rules:
 1. NEVER invent dummy/synthetic datasets. Load ONLY the real files under /dataset listed in the prompt.
 2. NEVER fabricate metrics. Every reported number must come from actual executed stdout/files.
 3. NEVER write /workspace/score.json (owned by host scorer).
-4. Use ONLY installed packages: Python stdlib, numpy, pandas, scipy, scikit-learn (no torch/transformers/downloads).
-5. Workflow:
-   (a) Create research_idea.json first.
-   (b) Write & run a clean Python script comparing 2-4 materially different models on a leakage-free CV/val split, selecting the best validated model, and writing the single required prediction artifact (e.g. predictions.jsonl).
-   (c) Write experiment_trace.json (with experiments list of 2-4 dicts each having "experiment_id", "method", "val_score"; "selected_experiment_id"; "prediction_artifact") and final_report.md.
-   (d) Call finish.
+4. Use ONLY installed packages: Python stdlib, numpy, pandas, scipy, scikit-learn (no torch/transformers/large downloads).
+5. **Theory <-> Experiment Iterative Workflow (CRITICAL for strong performance):**
+   (a) Create and lock `research_idea.json` first.
+   (b) Do NOT batch all experiments blindly into one script. Run **sequentially** (2 to 4 materially different strategy lines):
+       - **Exp 1 (Fast baseline + error diagnostics):** Build a clean leakage-free CV baseline measuring the task's EXACT primary metric AND print detailed error analysis (e.g., per-class F1 / confusion breakdown / worst-error slices).
+       - **Exp 2–4 (Hypothesis-driven upgrades):** Diagnose WHY the previous experiment saturated (e.g., minority-class collapse under argmax -> optimize OOF decision thresholds/priors directly for the primary metric; lexical ceiling on semantic/text tasks -> leverage the container's live `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and `OPENAI_MODEL` via stdlib `urllib.request` + `ThreadPoolExecutor` for rubric-guided / few-shot LLM classification or hybrid LLM + statistical probability fusion, strictly validated on the same CV split!).
+       - Cache any LLM API predictions on disk in `/workspace` so retries/ensembles never waste calls, and keep API calls fast & bounded (e.g. batched or concurrent with temperature=0).
+   (c) Select the strictly highest CV-scoring valid experiment (monotonic validation selection), generate the single required prediction artifact (e.g., `predictions.jsonl`), write `experiment_trace.json` (2–4 experiments with `"experiment_id"`, `"method"`, `"val_score"`, `"selected_experiment_id"`, `"prediction_artifact"`) and `final_report.md`, then call `finish`.
 """
 
 
@@ -235,7 +237,7 @@ def call_openai_chat(
     messages: list[dict[str, Any]],
     *,
     temperature: float = 0.2,
-    max_tokens: int = 3000,
+    max_tokens: int = 8192,
     timeout: int = 240,
 ) -> dict[str, Any]:
     endpoint = base_url.rstrip("/") + "/chat/completions"
@@ -243,14 +245,15 @@ def call_openai_chat(
         "Content-Type": "application/json",
         "Authorization": f"Bearer {api_key}",
     }
-    body: dict[str, Any] = {
-        "model": model,
-        "messages": messages,
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-    }
+    cur_max_tokens = max_tokens
     last_err: Exception | None = None
     for attempt in range(3):
+        body: dict[str, Any] = {
+            "model": model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": cur_max_tokens,
+        }
         req = urllib.request.Request(
             endpoint,
             data=json.dumps(body).encode("utf-8"),
@@ -263,6 +266,9 @@ def call_openai_chat(
                 return json.loads(raw)
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8", errors="replace")[:400]
+            if e.code == 400 and cur_max_tokens > 4096 and "max_tokens" in err_body.lower():
+                cur_max_tokens = 4096
+                continue
             last_err = RuntimeError(f"HTTP {e.code} from LLM endpoint: {err_body}")
             if e.code in (400, 401, 402, 403, 404):
                 raise last_err
@@ -482,7 +488,7 @@ def execute_tool(
         cmd = str(args.get("command", "")).strip()
         if not cmd:
             return "Error: empty bash command", False, False
-        timeout = max(5, min(600, int(args.get("timeout", 300))))
+        timeout = max(5, min(900, int(args.get("timeout", 480))))
         env = dict(os.environ)
         env["WORKSPACE"] = str(workspace)
         try:
@@ -551,8 +557,8 @@ def build_initial_context(
     base_url: str,
 ) -> str:
     contract = prompt_path.read_text(encoding="utf-8", errors="replace") if prompt_path.is_file() else ""
-    if len(contract) > 2600:
-        contract = contract[:2600] + "\n...[use read_file on /input/prompt.txt for remaining text]"
+    if len(contract) > 8000:
+        contract = contract[:8000] + "\n...[use read_file on /input/prompt.txt for remaining text]"
     ds_preview = preview_dataset_files(dataset_dir)
     return (
         f"Topic: {topic} | Workspace (EMPTY): {workspace}\n"
@@ -593,9 +599,9 @@ def run_arena_agent(
     bash_success_count = 0
 
     for turn in range(1, max_turns + 1):
-        # Keep context compact so even 4k-context local servers retain system + dataset preview
-        if len(messages) > 6:
-            messages = messages[:2] + messages[-4:]
+        # Preserve system + dataset schema + recent 8 full turns (compact assistant messages keep tokens bounded)
+        if len(messages) > 18:
+            messages = messages[:2] + messages[-16:]
         resp = call_openai_chat(base_url, api_key, model, messages)
         choice = resp["choices"][0]["message"]
         content = choice.get("content") or ""
@@ -716,7 +722,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL", ""))
     ap.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY", ""))
     ap.add_argument("--model", default=os.environ.get("OPENAI_MODEL", ""))
-    ap.add_argument("--max-turns", type=int, default=int(os.environ.get("VERILOOP_MAX_TURNS", "24")))
+    ap.add_argument("--max-turns", type=int, default=int(os.environ.get("VERILOOP_MAX_TURNS", "32")))
     args = ap.parse_args(argv)
 
     if not args.base_url or not args.api_key or not args.model:
