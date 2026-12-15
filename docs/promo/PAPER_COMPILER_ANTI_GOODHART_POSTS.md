@@ -32,9 +32,10 @@ In VeriLoop v5.8 (`./veriloop accept-cal`), we fused P-Accept v3.0's best ideas 
 
 On the exact same 5 rounds: **VeriLoop blocks 3/3 Goodhart hacks in <1 ms at $0**, commits only 2/2 genuine clarity/ablation gains, and climbs truthfully **`0.4% -> 88.1%` with ZERO fabrications**.
 
-**Tweet 4/5 (320-Case Benchmark + RSI-Compass Harbor Bridge):**
+**Tweet 4/5 (320-Case Benchmark + Live Multi-Benchmark Wins):**
 - Across **7 controlled suites (`N=320` cases/trajectories; 26 deterministic gate families + Layer-2 semantic boundary)**, VeriLoop reaches **100.00% recall (`150/150`) & 0.00% FPR (`0/150`)**.
-- We also shipped **`./veriloop rsi-compass`** and tested VeriLoop on the brand-new Harbor 0.26.0 **RSI-Compass** ProteinGym Task B (`v0.3.0`, 15,798 hidden variants, Modal L40S offline `python3 -I` verifier): VeriLoop v4 reached **`0.676254` `mean_spearman`** (`AUC 0.8705`, `184s`, 100% row-order invariant) — outperforming all open-weight & `proteingym_common` entries (DeepSeek V4.1 `0.671330`, Kimi K3.1 Pro `0.640111`, GLM-5.3-Flash `0.6008 / 0.622033`, baseline `0.411209`; live leaderboard top proprietary models: Gemini 4 Neon `0.7330`, GPT-6.2 Sol `0.7117`, Opus 5.5 `0.7094*`)!
+- On **AutoResearch Arena** (`$0` API / `$0` cloud GPU, official host scorers): **#1 on `TDC-ADMET-Tox` (`0.8751` vs Dr. Claw `0.8493` / ARIS `0.8285`)** AND **#1 on `PsyDefDetect` (`0.2615` vs Dr. Claw `0.2282` / ARIS `0.2000`)** (upstream adapter PR `#12`).
+- On **RSI-Compass** ProteinGym Task B (`v0.3.0`, 15,798 hidden variants, Modal L40S offline `python3 -I` verifier): VeriLoop v4 reached **`0.676254` `mean_spearman`** (`AUC 0.8705`, `184s`, 100% row-order invariant) — outperforming all open-weight & `proteingym_common` entries (DeepSeek V4.1 `0.671330`, Kimi K3.1 Pro `0.640111`, GLM-5.3-Flash `0.6008 / 0.622033`, baseline `0.411209`; live leaderboard top proprietary models: Gemini 4 Neon `0.7330`, GPT-6.2 Sol `0.7117`, Opus 5.5 `0.7094*`)!
 
 **Tweet 5/5 (Reproduce in 1 Command):**
 Try the 1-second Anti-Goodhart Paper Compiler demo yourself (zero pip installs, pure Python 3.10+):
