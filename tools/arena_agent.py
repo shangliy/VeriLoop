@@ -437,11 +437,16 @@ def verify_workspace_contract(
             errors.append("MISSING_ARTIFACT: tdc_admet_tox requires /workspace/paper.md (or paper.pdf).")
         validator = Path("/arena-scoring/validate_tdc_admet_tox_run.py")
         if not errors and validator.is_file() and dataset_dir is not None and dataset_dir.is_dir():
+            import shutil
             import tempfile
             try:
                 with tempfile.TemporaryDirectory(prefix="vl_tdc_chk_") as td:
                     td_root = Path(td)
-                    (td_root / "workspace").symlink_to(workspace.resolve(), target_is_directory=True)
+                    shutil.copytree(
+                        workspace,
+                        td_root / "workspace",
+                        ignore=shutil.ignore_patterns(".home", "catboost_info", "veriloop_checkpoint.json", "*.tmp"),
+                    )
                     (td_root / "logs").mkdir()
                     (td_root / "logs" / "preflight.log").write_text("preflight\n", encoding="utf-8")
                     vproc = subprocess.run(
