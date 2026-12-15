@@ -1,7 +1,7 @@
 # Scale AI RSI Bench Official Leaderboard Submission (VeriLoop Harbor Agent v3.2)
 
-Send to: **`rsi-bench@scale.com`**  
-Official Leaderboard: **<https://rsi-benchmark.com/leaderboard>**
+Send to: **`leaderboards@scale.com`** (Cc: **`seal@scale.com`**; note: `rsi-bench@scale.com` currently bounces as Address not found)  
+Official Leaderboard: **<https://rsi-benchmark.com/leaderboard>** / **<https://labs.scale.com/leaderboard/rsi-bench>**
 
 ---
 
@@ -16,7 +16,8 @@ Official Leaderboard: **<https://rsi-benchmark.com/leaderboard>**
 
 ## Ready-to-Send Email (Route A: Submit Reproducible Harbor Agent for Official Scale Evaluation)
 
-**To:** `rsi-bench@scale.com`  
+**To:** `leaderboards@scale.com`  
+**Cc:** `seal@scale.com`  
 **Subject:** `[RSI Bench Submission] VeriLoop Harbor Agent (VeriLoopHarborAgent v3.2) — Official Evaluation Request`
 
 ```text
