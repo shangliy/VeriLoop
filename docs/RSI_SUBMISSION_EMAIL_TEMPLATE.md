@@ -1,4 +1,4 @@
-# Scale AI RSI Bench Official Leaderboard Submission (VeriLoop Harbor Agent v3.1)
+# Scale AI RSI Bench Official Leaderboard Submission (VeriLoop Harbor Agent v3.2)
 
 Send to: **`rsi-bench@scale.com`**  
 Official Leaderboard: **<https://rsi-benchmark.com/leaderboard>**
@@ -10,31 +10,31 @@ Official Leaderboard: **<https://rsi-benchmark.com/leaderboard>**
 - [x] Packaged VeriLoop as a zero-dependency Harbor plugin (`pip install -e ".[harbor]"`, Python 3.12+)
 - [x] Verified unattended end-to-end execution inside isolated **Modal + Harbor** containers across all 3 standard-Modal-compatible CPU tasks (`0/3` invalid, `0/3` exceptions, **3/3 beat hidden baseline**, **`+0.2621`** mean normalized hidden score via official `tools/metric/metric.py`)
 - [x] Verified repository contains **zero** RSI Bench canary strings, hidden test artifacts, or task-specific hardcoded logic
-- [x] Pinned verified agent commit SHA on `origin/main`: `8e12f66` (contains `d6ee7b4` diff-aware failure memory, hypothesis extraction, diagnostic bottleneck alerts, slow-`val.sh` timing hint, `rc=124` timeout-edit salvage, and clean HTTP 402/429 handling)
+- [x] Pinned verified agent commit SHA on `origin/main`: `0a5132c` (includes `d6ee7b4` diff-aware failure memory, hypothesis extraction, diagnostic bottleneck alerts, slow-`val.sh` timing hint, `rc=124` timeout-edit salvage, clean HTTP 402/429 handling, plus `0a5132c` MinRSI Gen-17 `ToolCallCollapseMonitor` inverted-U auto-early-stop & rollback; `157` verifiable + `6` catalog unit tests passing, `CANARY_CLEAN`)
 
 ---
 
 ## Ready-to-Send Email (Route A: Submit Reproducible Harbor Agent for Official Scale Evaluation)
 
 **To:** `rsi-bench@scale.com`  
-**Subject:** `[RSI Bench Submission] VeriLoop Harbor Agent (VeriLoopHarborAgent v3.1) — Official Evaluation Request`
+**Subject:** `[RSI Bench Submission] VeriLoop Harbor Agent (VeriLoopHarborAgent v3.2) — Official Evaluation Request`
 
 ```text
 Hello Scale AI RSI Bench Team,
 
-We would like to submit our open-source, model-agnostic Harbor agent — VeriLoop Harbor Agent (VeriLoopHarborAgent v3.1.0) — for official full-suite evaluation and inclusion on the RSI Bench leaderboard (https://rsi-benchmark.com/leaderboard).
+We would like to submit our open-source, model-agnostic Harbor agent — VeriLoop Harbor Agent (VeriLoopHarborAgent v3.2.0) — for official full-suite evaluation and inclusion on the RSI Bench leaderboard (https://rsi-benchmark.com/leaderboard).
 
 ### 1. What VeriLoop Adds as an RSI Agent Harness
 VeriLoop wraps standard headless coding CLIs (Gemini CLI, Claude Code, or Codex CLI) inside a deterministic, fail-closed evolutionary controller (tools/rsi_harbor_agent.py) specifically engineered to eliminate common RSI Bench failure modes:
 - Auto-discovers optimization direction & noise floor (1.5 * sample_std) from /workspace/baseline/baseline_val_reward.json.
 - Enforces `invalid == 0`, bundle contract integrity (zero symlinks, required summary.md sections), and AST shortcut checks before promoting any candidate.
 - Maintains a SHA-256 BestCheckpointVault + top-K diverse evolutionary beam archive (rolling back invalid/regressive rounds automatically and triggering forced orthogonal mechanism pivots after stagnant rounds).
-- Feeds cross-round failure root-cause memory into subsequent rounds and tracks /workspace/.timer/remaining_secs to avoid premature termination.
+- Feeds cross-round failure root-cause memory into subsequent rounds, tracks `/workspace/.timer/remaining_secs` to avoid premature termination, and monitors `tool_calls vs. blind_score` (`ToolCallCollapseMonitor`) to auto-rollback on inverted-U over-tooling collapse.
 
 ### 2. Reproducible Agent & Harbor Configuration
-- Agent Name: `veriloop-rsi-agent` (`VeriLoopHarborAgent` v3.1.0)
+- Agent Name: `veriloop-rsi-agent` (`VeriLoopHarborAgent` v3.2.0)
 - Public Repository: https://github.com/shangliy/VeriLoop
-- Verified Pinned Commit SHA: `8e12f66` (latest verified `origin/main`)
+- Verified Pinned Commit SHA: `0a5132c` (latest verified `origin/main`)
 - Install Command:
     pip install -e "git+https://github.com/shangliy/VeriLoop.git@main#egg=veriloop"
 - Harbor Import Path: `tools.rsi_harbor_agent:VeriLoopHarborAgent`

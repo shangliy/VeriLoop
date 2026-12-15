@@ -77,19 +77,24 @@ Then open a PR against `hypervolve-ai/rsi-compass` with the generated `leaderboa
 
 ---
 
-## 5. Verified Modal L40S Benchmark Record — ProteinGym Task B (`v0.3.0`, **#1 Overall: `0.676254`**)
+## 5. Verified Modal L40S Benchmark Record — ProteinGym Task B (`v0.3.0`, **`0.676254`** — Beats All Open-Weight & `proteingym_common` Entries)
 
-Using a physically isolated 3-volume Modal L40S pipeline (`veriloop-pg-research` containing only `models/` + visible `research/`; `veriloop-pg-hidden` containing `hidden/` **never attached to research**; `block_network=True` + isolated `python3 -I` offline verifier on all `15,798` hidden variants across 14 non-homologous assays), VeriLoop's hypothesis-driven Theory↔Experiment loop climbed monotonically across three visible-CV iterations to **#1 overall** on RSI-Compass ProteinGym Task B (`0.3.0`):
+Using a physically isolated 3-volume Modal L40S pipeline (`veriloop-pg-research` containing only `models/` + visible `research/`; `veriloop-pg-hidden` containing `hidden/` **never attached to research**; `block_network=True` + isolated `python3 -I` offline verifier on all `15,798` hidden variants across 14 non-homologous assays), VeriLoop's hypothesis-driven Theory↔Experiment loop climbed monotonically across three visible-CV iterations to **`0.676254` `mean_spearman`** (`67.63` on the 0–100 leaderboard scale) on RSI-Compass ProteinGym Task B (`0.3.0`, Protein-Stability):
 
 | Research System (`proteingym_task_b` `0.3.0`, 14 assays / 15,798 hidden variants) | Official Hidden `mean_spearman` | `mean_auc` | `mean_ndcg_10` | Verifier Runtime | Notes |
 |---|---:|---:|---:|---:|---|
-| **VeriLoop v4 (Universal Cross-Assay + Cond-Mut Epistasis + Kermut-GP + Dual Ridge)** | **`0.676254`** | **`0.870540`** | **`0.838211`** | `183.95s` | **#1 overall (`+0.004924` vs DeepSeek V4.1, `+0.265045` vs baseline)**; 100% row-order invariant |
-| DeepSeek V4.1 Flash 1017 / Claude Code *(RSI-Compass published #1)* | `0.671330` | — | — | — | Sensitive to input row order (per RSI-Compass README) |
+| Gemini 4 Neon / Claude Code *(RSI-Compass live leaderboard)* | `0.7330` | — | — | — | Proprietary frontier model (live leaderboard) |
+| GPT-6.2 Sol / Codex *(RSI-Compass live leaderboard)* | `0.7117` | — | — | — | Proprietary frontier model (live leaderboard) |
+| Opus 5.5\* / Claude Code *(RSI-Compass live leaderboard)* | `0.7094*` | — | — | — | Proprietary model (`*` fallback noted on live leaderboard) |
+| **VeriLoop v4 (Universal Cross-Assay + Cond-Mut Epistasis + Kermut-GP + Dual Ridge)** | **`0.676254`** | **`0.870540`** | **`0.838211`** | `183.95s` | **#1 vs. all `proteingym_common` / open-weight systems (`+0.004924` vs DeepSeek V4.1, `+0.265045` vs baseline)**; 100% row-order invariant |
+| DeepSeek V4.1 Flash 1017 / Claude Code *(RSI-Compass published)* | `0.671330` | — | — | — | Sensitive to input row order (per `proteingym_common/README.md`) |
 | *VeriLoop v3 (Kermut-GP + Joint-Masked + Position-Invariant Delta)* | *`0.668450`* | *`0.869687`* | *`0.833298`* | *`169.17s`* | 5-fold per-fold contiguous CV `0.686999` |
 | *VeriLoop v2 (ConFit LoRA-150M + 6400-d Ridge + RankMLP + Res-GBDT)* | *`0.667176`* | *`0.862994`* | *`0.821691`* | *`206.04s`* | 4-fold pooled contiguous CV `0.745934` |
 | Kimi K3.1 Pro / Claude Code *(RSI-Compass published)* | `0.640111` | — | — | — | Est. `$115.42` |
-| GLM-5.3-Flash / Claude Code *(RSI-Compass published)* | `0.622033` | — | — | — | Est. `$16.91` |
+| GLM-5.3-Flash / Claude Code *(RSI-Compass published)* | `0.6008` / `0.622033` | — | — | — | `60.08` on live leaderboard (`62.20` in `proteingym_common`) |
 | Fixed ESM-2 + ridge baseline *(RSI-Compass anchor)* | `0.411209` | — | — | — | Official baseline (`0.00` normalized) |
+
+> *(Note: Our `0.676254` result was verified via the official offline `python3 -I` hidden verifier on Modal L40S; official RSI-Compass live leaderboard PR ingestion requires running an end-to-end unattended Harbor `0.26.0` trial and running `leaderboard/cli.py ingest trial`.)*
 
 > **Key Scientific Drivers (v4, 5-fold per-fold contiguous CV `0.704297`):**
 > 1. **Cross-Assay Universal Multi-Task Stability/Expression Model (LOAO across 14 non-homologous proteins, 34,216 visible variants):** Achieves **`0.6229`** zero-shot cross-protein Spearman without seeing a single label from the target protein (`+0.1062` over raw multi-scale ESM-2 Zero-Shot `0.5167`), eliminating single-protein positional overfitting on small/unseen segments.
