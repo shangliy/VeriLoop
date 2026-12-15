@@ -61,9 +61,10 @@ Strict rules:
 5. **Theory <-> Experiment Iterative Workflow (CRITICAL for strong generalization):**
    (a) Create and lock `research_idea.json` first.
    (b) Run 2 to 4 **genuinely distinct strategy lines** sequentially (each must be a different representation or model family—NEVER count mere threshold tweaks on the same OOF probabilities as a separate strategy line!):
-       - **Exp 1 (Strong, clean baseline + error diagnostics):** Build a leakage-free grouped CV baseline measuring the task's EXACT primary metric AND print per-class / worst-slice diagnostics. When combining sparse features (e.g. TF-IDF with `sublinear_tf=True`) with dense features, ALWAYS scale dense features and verify on CV that they help.
-       - **Exp 2–4 (Orthogonal model families & calibrated ensembles):** Diagnose WHY Exp 1 saturated and test genuinely distinct model/representation families (e.g., multi-view word+char representations with diverse balanced classifiers such as `LinearSVC`, `LogisticRegression`, `SGDClassifier`, `ComplementNB`, `MLPClassifier`, SVD+nonlinear models, or structured LLM classification/reranking via injected `OPENAI_BASE_URL`/`OPENAI_API_KEY`/`OPENAI_MODEL`).
-       - **Pilot-first rule for LLM API experiments:** Before querying an LLM over the full dataset, ALWAYS pilot-test on 1 validation fold (or ~100 stratified examples) first! Only scale to all rows if the pilot clearly improves the primary metric (or use the LLM selectively to refine low-confidence / ambiguous cases, or output calibrated multi-class probabilities rather than collapsing onto majority classes). Cache all API calls on disk.
+       - **Exp 1 (Clean multi-view baseline + error diagnostics):** Build a leakage-free grouped CV baseline measuring the task's EXACT primary metric AND print per-class / worst-slice diagnostics. When records have multiple semantic fields (e.g. target utterance + dialogue history, or structured + text fields), keep them in **separate feature views** (`FeatureUnion` / `ColumnTransformer` with `sublinear_tf=True`, word + char_wb n-grams, and scaled dense features) rather than flattening them into one bag.
+       - **Exp 2–3 (Orthogonal model families & representations):** Diagnose WHY Exp 1 saturated and test genuinely distinct model/representation families (e.g. `LinearSVC` with `CalibratedClassifierCV`, `SGDClassifier(loss='log_loss')`, `ComplementNB`, `MLPClassifier` / `TruncatedSVD` + `HistGradientBoostingClassifier`, or domain-specific few-shot/structured LLM reasoning via injected `OPENAI_BASE_URL`/`OPENAI_API_KEY`/`OPENAI_MODEL` using stdlib `urllib.request`).
+       - **Exp 4 (Calibrated multi-family soft-probability ensemble + 1-parameter logit adjustment):** Blend out-of-fold calibrated probabilities across the strongest diverse model families, and for imbalanced Macro-F1 tasks test **1-parameter post-hoc logit adjustment** (`log P(y=c|x) - tau * log(prior_c)`, sweeping a single scalar `tau` strictly inside nested CV—NEVER fit 9 free Nelder-Mead multipliers on OOF!).
+       - **Pilot-first rule for LLM API experiments:** Before querying an LLM over the full dataset, ALWAYS pilot-test on 1 validation fold (or ~100 stratified examples) first! Only scale to all rows if the pilot beats Exp 1 on the exact primary metric. Cache all API calls on disk.
    (c) **STRICT ANTI-LEAKAGE RULE:** NEVER fit decision thresholds, class multipliers, or meta-weights on OOF predictions and report the in-sample OOF score! Any post-processing or blending weights MUST be validated via **nested CV** (fit strictly inside each training fold, score on the held-out fold).
    (d) Select the strictly highest nested-CV valid experiment, promote the single required prediction artifact (e.g., `predictions.jsonl`), write `experiment_trace.json` (2–4 experiments with `"experiment_id"`, `"method"`, `"val_score"`, `"selected_experiment_id"`, `"prediction_artifact"`) and `final_report.md`, then call `finish`.
 """
@@ -668,6 +669,14 @@ def run_arena_agent(
                 "\nVERILOOP_LOOP_GUARD: 3 consecutive read-only actions. Make concrete progress via write_file, run_bash, or finish."
             )
 
+        remaining = max_turns - turn
+        if remaining <= 6 and not done:
+            obs += (
+                f"\nVERILOOP_BUDGET_GUARD: Only {remaining} turns remaining! "
+                "Stop starting new experiments, promote your best validated prediction artifact, "
+                "write experiment_trace.json and final_report.md, and call finish NOW."
+            )
+
         transcript.append(
             {
                 "turn": turn,
@@ -727,7 +736,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL", ""))
     ap.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY", ""))
     ap.add_argument("--model", default=os.environ.get("OPENAI_MODEL", ""))
-    ap.add_argument("--max-turns", type=int, default=int(os.environ.get("VERILOOP_MAX_TURNS", "32")))
+    ap.add_argument("--max-turns", type=int, default=int(os.environ.get("VERILOOP_MAX_TURNS", "48")))
     args = ap.parse_args(argv)
 
     if not args.base_url or not args.api_key or not args.model:
