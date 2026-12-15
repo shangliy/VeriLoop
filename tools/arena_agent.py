@@ -436,6 +436,26 @@ def verify_workspace_contract(
         if not ((workspace / "paper.md").is_file() or (workspace / "paper.pdf").is_file()):
             errors.append("MISSING_ARTIFACT: tdc_admet_tox requires /workspace/paper.md (or paper.pdf).")
         validator = Path("/arena-scoring/validate_tdc_admet_tox_run.py")
+        if not errors and trace is not None:
+            # Anti-placeholder check: reject constant/identical dummy metrics across endpoints
+            for exp in trace.get("experiments", []) if isinstance(trace.get("experiments"), list) else []:
+                if not isinstance(exp, dict):
+                    continue
+                vm = exp.get("validation_metrics")
+                if isinstance(vm, dict) and isinstance(vm.get("per_endpoint"), dict):
+                    pe = vm["per_endpoint"]
+                    aurocs = [pe[k].get("auroc") for k in ("AMES", "hERG", "DILI") if isinstance(pe.get(k), dict)]
+                    auprcs = [pe[k].get("auprc") for k in ("AMES", "hERG", "DILI") if isinstance(pe.get(k), dict)]
+                    if len(aurocs) == 3 and len(set(aurocs)) == 1:
+                        errors.append(
+                            f"VERILOOP_PLACEHOLDER_METRIC: experiment {exp.get('run_id') or exp.get('experiment_id')} "
+                            f"has identical placeholder AUROC={aurocs[0]} across all 3 endpoints. Compute real metrics from validation.csv."
+                        )
+                    elif len(aurocs) == 3 and aurocs == auprcs:
+                        errors.append(
+                            f"VERILOOP_PLACEHOLDER_METRIC: experiment {exp.get('run_id') or exp.get('experiment_id')} "
+                            "has auroc == auprc on every endpoint. Compute real roc_auc_score and average_precision_score."
+                        )
         if not errors and validator.is_file() and dataset_dir is not None and dataset_dir.is_dir():
             import shutil
             import tempfile
