@@ -250,15 +250,19 @@ def call_openai_chat(
     temperature: float = 0.2,
     max_tokens: int = 16384,
     timeout: int = 240,
+    max_attempts: int = 6,
 ) -> dict[str, Any]:
     endpoint = base_url.rstrip("/") + "/chat/completions"
-    headers = {
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {api_key}",
-    }
     cur_max_tokens = max_tokens
     last_err: Exception | None = None
-    for attempt in range(4):
+    for attempt in range(max_attempts):
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        }
+        # Force fresh TCP/TLS connection on retry to avoid stale keep-alive EOFs
+        if attempt > 0:
+            headers["Connection"] = "close"
         body: dict[str, Any] = {
             "model": model,
             "messages": messages,
@@ -285,8 +289,10 @@ def call_openai_chat(
                 raise last_err
         except Exception as e:
             last_err = e
-        time.sleep(2 * (attempt + 1))
-    raise RuntimeError(f"LLM API failed after 4 attempts: {last_err}")
+        backoff = min(30, 2 ** (attempt + 1))
+        print(f"[VeriLoop retry {attempt + 1}/{max_attempts}] transient error ({last_err}); sleeping {backoff}s", file=sys.stderr, flush=True)
+        time.sleep(backoff)
+    raise RuntimeError(f"LLM API failed after {max_attempts} attempts: {last_err}")
 
 
 def verify_workspace_contract(
@@ -632,6 +638,57 @@ def build_initial_context(
     )
 
 
+CHECKPOINT_FILENAME = "veriloop_checkpoint.json"
+
+
+def save_checkpoint(
+    workspace: Path,
+    *,
+    topic: str,
+    model: str,
+    base_url: str,
+    turn: int,
+    messages: list[dict[str, Any]],
+    transcript: list[dict[str, Any]],
+    bash_success_count: int,
+    consecutive_readonly: int,
+) -> Path:
+    """Atomically persist turn state (never storing API credentials) for crash/EOF resume."""
+    payload = {
+        "schema_version": SCHEMA_VERSION,
+        "topic": topic,
+        "model": model,
+        "base_url": base_url.rstrip("/"),
+        "last_completed_turn": turn,
+        "bash_success_count": bash_success_count,
+        "consecutive_readonly": consecutive_readonly,
+        "messages": messages,
+        "transcript": transcript,
+    }
+    ckpt = workspace / CHECKPOINT_FILENAME
+    tmp = workspace / f".{CHECKPOINT_FILENAME}.tmp"
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(ckpt)
+    return ckpt
+
+
+def load_checkpoint(workspace: Path, *, topic: str, model: str) -> dict[str, Any] | None:
+    ckpt = workspace / CHECKPOINT_FILENAME
+    if not ckpt.is_file() or ckpt.is_symlink():
+        return None
+    try:
+        data = json.loads(ckpt.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return None
+        if data.get("topic") != topic or data.get("model") != model:
+            return None
+        if not isinstance(data.get("messages"), list) or len(data["messages"]) < 2:
+            return None
+        return data
+    except Exception:
+        return None
+
+
 def run_arena_agent(
     *,
     workspace: Path,
@@ -642,28 +699,50 @@ def run_arena_agent(
     base_url: str,
     api_key: str,
     model: str,
-    max_turns: int = 24,
+    max_turns: int = 48,
+    resume: bool = True,
 ) -> dict[str, Any]:
     workspace.mkdir(parents=True, exist_ok=True)
     scoring_dir = Path("/arena-scoring")
     extra_roots = [p for p in (dataset_dir, input_dir, scoring_dir) if p is not None and p.exists()]
-    messages: list[dict[str, Any]] = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {
-            "role": "user",
-            "content": build_initial_context(
-                prompt_path, workspace, dataset_dir, input_dir, topic, model, base_url
-            ),
-        },
-    ]
 
-    transcript: list[dict[str, Any]] = []
+    ckpt = load_checkpoint(workspace, topic=topic, model=model) if resume else None
+    if ckpt is not None:
+        messages = list(ckpt["messages"])
+        transcript = list(ckpt.get("transcript", []))
+        start_turn = int(ckpt.get("last_completed_turn", 0)) + 1
+        consecutive_readonly = int(ckpt.get("consecutive_readonly", 0))
+        bash_success_count = int(ckpt.get("bash_success_count", 0))
+        ws_now = sorted(p.name for p in workspace.iterdir() if p.name not in (".home", CHECKPOINT_FILENAME))
+        messages.append(
+            {
+                "role": "user",
+                "content": (
+                    f"VERILOOP_RESUMED: Connection/process resumed at turn {start_turn}/{max_turns}. "
+                    f"All completed files on disk are preserved: {ws_now}. Continue from where you left off without redoing completed experiments."
+                ),
+            }
+        )
+        print(f"[VeriLoop resume] restored checkpoint at turn {start_turn - 1}, files={ws_now}", flush=True)
+    else:
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {
+                "role": "user",
+                "content": build_initial_context(
+                    prompt_path, workspace, dataset_dir, input_dir, topic, model, base_url
+                ),
+            },
+        ]
+        transcript = []
+        start_turn = 1
+        consecutive_readonly = 0
+        bash_success_count = 0
+
     finished = False
     started_at = time.time()
-    consecutive_readonly = 0
-    bash_success_count = 0
 
-    for turn in range(1, max_turns + 1):
+    for turn in range(start_turn, max_turns + 1):
         # Preserve system + dataset schema + recent 8 full turns (compact assistant messages keep tokens bounded)
         if len(messages) > 18:
             messages = messages[:2] + messages[-16:]
@@ -748,6 +827,17 @@ def run_arena_agent(
                 "content": f"Observation (turn {turn}/{max_turns}) | Workspace files: {ws_files}\n{obs}",
             }
         )
+        save_checkpoint(
+            workspace,
+            topic=topic,
+            model=model,
+            base_url=base_url,
+            turn=turn,
+            messages=messages,
+            transcript=transcript,
+            bash_success_count=bash_success_count,
+            consecutive_readonly=consecutive_readonly,
+        )
         if done:
             finished = True
             break
@@ -791,6 +881,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY", ""))
     ap.add_argument("--model", default=os.environ.get("OPENAI_MODEL", ""))
     ap.add_argument("--max-turns", type=int, default=int(os.environ.get("VERILOOP_MAX_TURNS", "48")))
+    ap.add_argument(
+        "--no-resume",
+        action="store_true",
+        default=os.environ.get("VERILOOP_RESUME", "1").strip().lower() in ("0", "false", "no"),
+        help="Disable automatic resume from veriloop_checkpoint.json",
+    )
     args = ap.parse_args(argv)
 
     if not args.base_url or not args.api_key or not args.model:
@@ -813,6 +909,7 @@ def main(argv: list[str] | None = None) -> int:
         api_key=args.api_key,
         model=args.model,
         max_turns=args.max_turns,
+        resume=not args.no_resume,
     )
     return 0 if receipt["finished_cleanly"] else 2
 

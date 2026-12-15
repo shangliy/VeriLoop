@@ -98,6 +98,33 @@ class TestArenaAgent(unittest.TestCase):
             )
             self.assertTrue(any("AMBIGUOUS_PREDICTIONS" in e for e in errs_amb))
 
+    def test_checkpoint_save_and_resume_roundtrip(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            msgs = [{"role": "system", "content": "sys"}, {"role": "user", "content": "init"}]
+            ckpt_path = arena_agent.save_checkpoint(
+                ws,
+                topic="psydefdetect",
+                model="deepseek-v4-flash",
+                base_url="https://api.example.com/v1/",
+                turn=12,
+                messages=msgs,
+                transcript=[{"turn": 12, "action": "run_bash"}],
+                bash_success_count=3,
+                consecutive_readonly=0,
+            )
+            self.assertTrue(ckpt_path.is_file())
+            raw_txt = ckpt_path.read_text(encoding="utf-8")
+            self.assertNotIn("api_key", raw_txt.lower())
+            # Matching topic + model loads cleanly
+            loaded = arena_agent.load_checkpoint(ws, topic="psydefdetect", model="deepseek-v4-flash")
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded["last_completed_turn"], 12)
+            self.assertEqual(loaded["bash_success_count"], 3)
+            # Different topic or model returns None (fail closed)
+            self.assertIsNone(arena_agent.load_checkpoint(ws, topic="tdc_admet_tox", model="deepseek-v4-flash"))
+            self.assertIsNone(arena_agent.load_checkpoint(ws, topic="psydefdetect", model="other-model"))
+
 
 if __name__ == "__main__":
     unittest.main()
