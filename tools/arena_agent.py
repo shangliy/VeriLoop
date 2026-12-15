@@ -676,18 +676,9 @@ def run_arena_agent(
                 "obs_preview": obs[:300],
             }
         )
-        # Keep assistant history valid-schema (never omit <content> on write_file, or models imitate the omission!)
-        compact_assistant = f"<thought>{thought[:250]}</thought>\n<action>{action}</action>"
-        if "path" in args:
-            compact_assistant += f"\n<path>{args['path']}</path>"
-        if "content" in args:
-            raw_c = str(args["content"])
-            preview_c = raw_c if len(raw_c) <= 1200 else (raw_c[:600] + f"\n# ... ({len(raw_c)} chars written) ...\n" + raw_c[-300:])
-            compact_assistant += f"\n<content>\n{preview_c}\n</content>"
-        if "command" in args:
-            compact_assistant += f"\n<command>{str(args['command'])[:400]}</command>"
+        # Preserve verbatim assistant response (never mutate/truncate into placeholders the model mistakes for its own bug!)
         ws_files = sorted(p.name for p in workspace.iterdir() if p.name != ".home")
-        messages.append({"role": "assistant", "content": compact_assistant})
+        messages.append({"role": "assistant", "content": content})
         messages.append(
             {
                 "role": "user",
