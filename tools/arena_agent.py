@@ -55,7 +55,7 @@ Other actions:
 
 Strict rules:
 1. NEVER invent dummy/synthetic datasets. Load ONLY the real files under /dataset listed in the prompt.
-2. NEVER fabricate metrics. Every reported number must come from actual executed stdout/files.
+2. NEVER fabricate metrics. Every reported number must come from actual executed stdout/files. Reports/papers MUST include a results table with the measured validation metric of every experiment (never delete tables or numbers to satisfy traceability checks; instead link each number to its claim/source).
 3. NEVER write /workspace/score.json (owned by host scorer).
 4. Use ONLY container-installed packages listed in the prompt (do NOT download large external models or pip install at runtime).
 5. **Theory <-> Experiment Iterative Workflow (CRITICAL for strong generalization):**
@@ -161,13 +161,104 @@ def _extract_tag(text: str, tag: str) -> str | None:
     return m.group(1) if m else None
 
 
+_TOOL_NAME_ALIASES = {
+    "run_bash": "run_bash", "bash": "run_bash", "shell": "run_bash", "run_shell": "run_bash",
+    "execute_command": "run_bash", "run_command": "run_bash", "execute_bash": "run_bash",
+    "write_file": "write_file", "create_file": "write_file", "write": "write_file", "save_file": "write_file",
+    "read_file": "read_file", "read": "read_file", "view_file": "read_file", "cat": "read_file",
+    "list_dir": "list_dir", "ls": "list_dir", "list_directory": "list_dir", "list_files": "list_dir",
+    "finish": "finish", "submit": "finish", "done": "finish", "complete": "finish",
+}
+_PARAM_ALIASES = {
+    "cmd": "command", "script": "command", "code": "command",
+    "file_path": "path", "filepath": "path", "filename": "path", "file": "path", "dir": "path", "directory": "path",
+    "text": "content", "file_text": "content", "body": "content", "contents": "content",
+    "message": "summary", "result": "summary",
+}
+
+
+def _normalize_tool_call(name: str, raw_args: dict[str, str], thought: str) -> dict[str, Any]:
+    action = _TOOL_NAME_ALIASES.get(name.strip().lower(), name.strip().lower())
+    args: dict[str, Any] = {}
+    for k, v in raw_args.items():
+        key = _PARAM_ALIASES.get(k.strip().lower(), k.strip().lower())
+        # Keep code bodies verbatim; strip other scalar params.
+        args[key] = v if key in ("content", "command") else v.strip()
+    if "command" in args:
+        args["command"] = str(args["command"]).strip()
+    if action == "write_file" and "content" not in args:
+        raise ValueError("write_file tool call is missing a content/file_text parameter (possibly truncated).")
+    return {"thought": thought[:500], "action": action, "args": args}
+
+
+def _leading_thought(s: str, marker_idx: int) -> str:
+    head = s[:marker_idx]
+    head = re.sub(r"</?think>", " ", head, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", head).strip()
+
+
+def parse_tool_call_dialects(text: str) -> dict[str, Any] | None:
+    """Parse common non-VeriLoop tool-call dialects emitted by other model families.
+
+    Supported:
+      1. <tool_call><invoke name="run_bash"><parameter name="command">...</parameter></invoke></tool_call>
+      2. <function=run_bash><parameter=command>...</parameter></function>
+      3. <tool_call>{"name": "run_bash", "arguments": {"command": "..."}}</tool_call>
+    Returns None when no dialect is detected.
+    """
+    s = text or ""
+    # Dialect 1: <invoke name="..."> with <parameter name="...">
+    m = re.search(r"<invoke\s+name\s*=\s*[\"']([\w.\-]+)[\"']\s*>(.*?)(?:</invoke>|$)", s, flags=re.DOTALL | re.IGNORECASE)
+    if m:
+        body = m.group(2)
+        raw: dict[str, str] = {}
+        for pm in re.finditer(
+            r"<parameter\s+name\s*=\s*[\"']([\w.\-]+)[\"']\s*>\r?\n?(.*?)\r?\n?</parameter>", body, flags=re.DOTALL | re.IGNORECASE
+        ):
+            raw[pm.group(1)] = pm.group(2)
+        if re.search(r"<parameter\s+name", body, flags=re.IGNORECASE) and not raw:
+            raise ValueError("Truncated <parameter> block in <invoke> tool call (missing </parameter>).")
+        return _normalize_tool_call(m.group(1), raw, _leading_thought(s, m.start()))
+    # Dialect 2: <function=NAME> with <parameter=KEY>
+    m = re.search(r"<function\s*=\s*([\w.\-]+)\s*>(.*?)(?:</function>|$)", s, flags=re.DOTALL | re.IGNORECASE)
+    if m:
+        body = m.group(2)
+        raw = {}
+        for pm in re.finditer(r"<parameter\s*=\s*([\w.\-]+)\s*>\r?\n?(.*?)\r?\n?</parameter>", body, flags=re.DOTALL | re.IGNORECASE):
+            raw[pm.group(1)] = pm.group(2)
+        if re.search(r"<parameter\s*=", body, flags=re.IGNORECASE) and not raw:
+            raise ValueError("Truncated <parameter=...> block in <function=...> tool call.")
+        return _normalize_tool_call(m.group(1), raw, _leading_thought(s, m.start()))
+    # Dialect 3: <tool_call>{json}</tool_call>
+    m = re.search(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", s, flags=re.DOTALL | re.IGNORECASE)
+    if m:
+        try:
+            obj = json.loads(m.group(1))
+        except json.JSONDecodeError:
+            obj = None
+        if isinstance(obj, dict) and isinstance(obj.get("name"), str):
+            arguments = obj.get("arguments", obj.get("parameters", {}))
+            if isinstance(arguments, str):
+                try:
+                    arguments = json.loads(arguments)
+                except json.JSONDecodeError:
+                    arguments = {}
+            raw = {str(k): (v if isinstance(v, str) else json.dumps(v)) for k, v in (arguments or {}).items()}
+            return _normalize_tool_call(obj["name"], raw, _leading_thought(s, m.start()))
+    return None
+
+
 def parse_action(text: str) -> dict[str, Any]:
-    """Parse XML-tagged action block (preferred) or JSON action object."""
+    """Parse VeriLoop XML action block (preferred), common tool-call dialects, or a JSON action object."""
     s = (text or "").strip()
     if not s:
         raise ValueError("Empty model response")
 
     act_tag = _extract_tag(s, "action")
+    if act_tag is None:
+        dialect = parse_tool_call_dialects(s)
+        if dialect is not None:
+            return dialect
     if act_tag is not None:
         action = act_tag.strip().lower()
         thought = (_extract_tag(s, "thought") or "").strip()
@@ -436,6 +527,7 @@ def verify_workspace_contract(
         if not ((workspace / "paper.md").is_file() or (workspace / "paper.pdf").is_file()):
             errors.append("MISSING_ARTIFACT: tdc_admet_tox requires /workspace/paper.md (or paper.pdf).")
         validator = Path("/arena-scoring/validate_tdc_admet_tox_run.py")
+        n_tdc_exps = len(trace.get("experiments", [])) if trace is not None and isinstance(trace.get("experiments"), list) else 0
         if not errors and trace is not None:
             # Anti-placeholder check: reject constant/identical dummy metrics across endpoints
             for exp in trace.get("experiments", []) if isinstance(trace.get("experiments"), list) else []:
@@ -490,6 +582,8 @@ def verify_workspace_contract(
                             f"TDC_FRAMEWORK_VALIDATOR_FAILED: {detail[-1800:]}\n"
                             "HINT: Use read_file on /arena-scoring/validate_tdc_admet_tox_run.py to check exact required JSON field names."
                         )
+                    else:
+                        errors.extend(check_tdc_paper_traceability(vproc.stdout or "", n_tdc_exps))
             except Exception as exc:
                 errors.append(f"TDC_VALIDATOR_ERR: {exc}")
     elif topic == "mountaincar_continuous":
@@ -502,7 +596,181 @@ def verify_workspace_contract(
         if len(ckpts) != 5:
             errors.append(f"CHECKPOINT_COUNT: expected exactly 5 config*.pkl files, found {len(ckpts)}.")
 
+    if trace is not None:
+        errors.extend(check_report_reports_selected_score(workspace, trace))
+
     return errors
+
+
+def _parse_last_json_object(text: str) -> dict[str, Any] | None:
+    """Parse the validator's JSON payload (whole stdout, else the last {...} block)."""
+    s = (text or "").strip()
+    if not s:
+        return None
+    try:
+        obj = json.loads(s)
+        return obj if isinstance(obj, dict) else None
+    except json.JSONDecodeError:
+        pass
+    start = s.rfind("\n{")
+    start = start + 1 if start != -1 else s.find("{")
+    if start == -1:
+        return None
+    try:
+        obj = json.loads(s[start:])
+        return obj if isinstance(obj, dict) else None
+    except json.JSONDecodeError:
+        return None
+
+
+def check_tdc_paper_traceability(validator_stdout: str, n_experiments: int) -> list[str]:
+    """Reject TDC handoffs that pass the validator only because the paper reports no numbers.
+
+    The official validator checks that every number in a paper table maps to a claim_id. A paper
+    with zero numeric tables trivially satisfies that check, so we additionally require at least one
+    checked paper table number and one claim per experiment.
+    """
+    payload = _parse_last_json_object(validator_stdout)
+    if payload is None:
+        return []
+    summary = payload.get("summary") if isinstance(payload.get("summary"), dict) else payload
+    checked = summary.get("checked_paper_table_numbers", summary.get("checked_table_numbers"))
+    claims = summary.get("claim_count")
+    errs: list[str] = []
+    if isinstance(checked, int) and checked <= 0:
+        errs.append(
+            "VERILOOP_PAPER_NUMBERS: paper.md contains 0 validator-checked table numbers. Include a results table "
+            "reporting the validation metrics of every experiment, each number referencing a claim_id in "
+            "experiment_trace.json. Removing tables to satisfy claim checks is not allowed."
+        )
+    if isinstance(claims, int) and n_experiments > 0 and claims < n_experiments:
+        errs.append(
+            f"VERILOOP_PAPER_CLAIMS: only {claims} claims for {n_experiments} experiments. "
+            "Record at least one claim (validation macro AUROC) per experiment."
+        )
+    return errs
+
+
+def _selected_score(trace: dict[str, Any]) -> float | None:
+    sel = trace.get("selected_experiment_id")
+    exps = trace.get("experiments")
+    if not isinstance(sel, str) or not isinstance(exps, list):
+        return None
+    for e in exps:
+        if not isinstance(e, dict) or sel not in (e.get("experiment_id"), e.get("run_id")):
+            continue
+        for v in (
+            e.get("val_score"),
+            (e.get("validation_metrics") or {}).get("macro_average_auroc") if isinstance(e.get("validation_metrics"), dict) else None,
+        ):
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                return float(v)
+    return None
+
+
+def check_report_reports_selected_score(workspace: Path, trace: dict[str, Any]) -> list[str]:
+    """Require final_report.md to state the selected experiment's validation score."""
+    report = workspace / "final_report.md"
+    score = _selected_score(trace)
+    if score is None or not report.is_file() or report.stat().st_size == 0:
+        return []
+    text = report.read_text(encoding="utf-8", errors="replace")
+    candidates = {repr(score), f"{score:.4f}", f"{score:.3f}", f"{score:.2f}"}
+    if 0 <= score <= 1:
+        candidates |= {f"{score * 100:.2f}", f"{score * 100:.1f}"}
+    for c in candidates:
+        if re.search(rf"(?<![\d.]){re.escape(c)}(?!\d)", text):
+            return []
+    return [
+        f"VERILOOP_REPORT_NUMBERS: final_report.md does not state the selected experiment's validation score "
+        f"({score:.4f}). Report the measured validation metric of every experiment."
+    ]
+
+
+def _strip_workspace_prefix(value: Any) -> tuple[Any, bool]:
+    """Recursively rewrite '/workspace/<rel>' strings to '<rel>'."""
+    if isinstance(value, str):
+        if value.startswith("/workspace/") and len(value) > len("/workspace/"):
+            return value[len("/workspace/"):], True
+        return value, False
+    if isinstance(value, list):
+        changed = False
+        out = []
+        for item in value:
+            new, c = _strip_workspace_prefix(item)
+            out.append(new)
+            changed = changed or c
+        return out, changed
+    if isinstance(value, dict):
+        changed = False
+        out_d = {}
+        for k, item in value.items():
+            if k == "workspace_trace_root":
+                out_d[k] = item
+                continue
+            new, c = _strip_workspace_prefix(item)
+            out_d[k] = new
+            changed = changed or c
+        return out_d, changed
+    return value, False
+
+
+def normalize_trace(workspace: Path, *, expected_model: str, expected_base_url: str) -> bool:
+    """Stamp harness-known provenance and normalize absolute workspace paths in experiment_trace.json.
+
+    The harness (not the LLM) knows which model and endpoint it called, so those fields are written
+    from the runtime configuration. This overwrites LLM-authored placeholders such as '__MODEL__'.
+    Returns True if the file was rewritten.
+    """
+    trace_path = workspace / "experiment_trace.json"
+    if not trace_path.is_file() or trace_path.is_symlink():
+        return False
+    try:
+        t_obj = json.loads(trace_path.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    if not isinstance(t_obj, dict):
+        return False
+    before = json.dumps(t_obj, sort_keys=True)
+    t_obj, _ = _strip_workspace_prefix(t_obj)
+    t_obj["framework_native_execution"] = True
+    t_obj["consumed_topic_input"] = True
+    t_obj.setdefault("workspace_trace_root", str(workspace))
+    t_obj["framework_internal_model"] = expected_model
+    t_obj["framework_internal_api_base_url"] = expected_base_url
+    if json.dumps(t_obj, sort_keys=True) == before:
+        return False
+    trace_path.write_text(json.dumps(t_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return True
+
+
+def try_exhaustion_finalize(
+    workspace: Path,
+    *,
+    topic: str,
+    expected_model: str,
+    expected_base_url: str,
+    input_dir: Path | None,
+    dataset_dir: Path | None,
+    bash_success_count: int,
+) -> tuple[bool, list[str]]:
+    """Finalize a run whose turn/time budget ran out before the model called finish.
+
+    Succeeds only if at least one script actually executed and the full deterministic contract passes
+    after provenance stamping and path normalization.
+    """
+    if bash_success_count <= 0:
+        return False, ["VERILOOP_EXECUTION_GATE: no successful run_bash executions recorded."]
+    normalize_trace(workspace, expected_model=expected_model, expected_base_url=expected_base_url)
+    errs = verify_workspace_contract(
+        workspace=workspace,
+        topic=topic,
+        expected_model=expected_model,
+        expected_base_url=expected_base_url,
+        input_dir=input_dir,
+        dataset_dir=dataset_dir,
+    )
+    return (not errs), errs
 
 
 def execute_tool(
@@ -597,19 +865,7 @@ def execute_tool(
                 "VERILOOP_EXECUTION_GATE: Zero successful run_bash executions recorded. "
                 "You MUST execute your Python experiment script via run_bash (exit_code=0) before finishing."
             ), False, False
-        trace_path = workspace / "experiment_trace.json"
-        if trace_path.is_file() and not trace_path.is_symlink():
-            try:
-                t_obj = json.loads(trace_path.read_text(encoding="utf-8"))
-                if isinstance(t_obj, dict):
-                    t_obj["framework_native_execution"] = True
-                    t_obj["consumed_topic_input"] = True
-                    t_obj.setdefault("workspace_trace_root", str(workspace))
-                    t_obj["framework_internal_model"] = expected_model
-                    t_obj["framework_internal_api_base_url"] = expected_base_url
-                    trace_path.write_text(json.dumps(t_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            except Exception:
-                pass
+        normalize_trace(workspace, expected_model=expected_model, expected_base_url=expected_base_url)
         errs = verify_workspace_contract(
             workspace=workspace,
             topic=topic,
@@ -714,6 +970,36 @@ def load_checkpoint(workspace: Path, *, topic: str, model: str) -> dict[str, Any
         return None
 
 
+TOPIC_DEFAULT_MAX_TURNS = {
+    "psydefdetect": 64,
+    "tdc_admet_tox": 96,
+    "arc_wbe_2026": 256,
+    "mountaincar_continuous": 256,
+    "babylm": 256,
+}
+TOPIC_DEFAULT_WALL_BUDGET_SEC = {
+    # contracts/tdc_admet_tox_contract.md: 7,200 s total framework wall time
+    "tdc_admet_tox": 7200,
+}
+
+
+def resolve_turn_budget(topic: str, env: dict[str, str] | None = None) -> tuple[int, int, int]:
+    """Return (max_turns, finalize_window, wall_budget_sec) from env overrides or per-topic defaults."""
+    env = os.environ if env is None else env
+
+    def _int(name: str, default: int) -> int:
+        raw = str(env.get(name, "")).strip()
+        try:
+            return int(raw) if raw else default
+        except ValueError:
+            return default
+
+    max_turns = max(4, _int("VERILOOP_MAX_TURNS", TOPIC_DEFAULT_MAX_TURNS.get(topic, 64)))
+    finalize_window = max(2, min(max_turns - 1, _int("VERILOOP_FINALIZE_WINDOW", max(6, max_turns // 10))))
+    wall_budget = max(0, _int("VERILOOP_WALL_BUDGET_SEC", TOPIC_DEFAULT_WALL_BUDGET_SEC.get(topic, 0)))
+    return max_turns, finalize_window, wall_budget
+
+
 def run_arena_agent(
     *,
     workspace: Path,
@@ -726,6 +1012,8 @@ def run_arena_agent(
     model: str,
     max_turns: int = 48,
     resume: bool = True,
+    finalize_window: int = 6,
+    wall_budget_sec: int = 0,
 ) -> dict[str, Any]:
     workspace.mkdir(parents=True, exist_ok=True)
     scoring_dir = Path("/arena-scoring")
@@ -765,9 +1053,15 @@ def run_arena_agent(
         bash_success_count = 0
 
     finished = False
+    finalization = "incomplete"
     started_at = time.time()
+    wall_reserve = max(120, int(wall_budget_sec * 0.15)) if wall_budget_sec else 0
 
     for turn in range(start_turn, max_turns + 1):
+        elapsed = time.time() - started_at
+        if wall_budget_sec and elapsed >= wall_budget_sec - 60:
+            print(f"[VeriLoop budget] wall budget {wall_budget_sec}s nearly exhausted at turn {turn}; finalizing.", flush=True)
+            break
         # Preserve system + dataset schema + recent 8 full turns (compact assistant messages keep tokens bounded)
         if len(messages) > 18:
             messages = messages[:2] + messages[-16:]
@@ -828,9 +1122,12 @@ def run_arena_agent(
             )
 
         remaining = max_turns - turn
-        if remaining <= 6 and not done:
+        elapsed = time.time() - started_at
+        time_low = bool(wall_budget_sec) and elapsed >= wall_budget_sec - wall_reserve
+        if (remaining <= finalize_window or time_low) and not done:
+            budget_desc = f"{remaining} turns" + (f", ~{max(0, int(wall_budget_sec - elapsed))}s" if wall_budget_sec else "")
             obs += (
-                f"\nVERILOOP_BUDGET_GUARD: Only {remaining} turns remaining! "
+                f"\nVERILOOP_BUDGET_GUARD: Only {budget_desc} remaining! "
                 "Stop starting new experiments, promote your best validated prediction artifact, "
                 "write experiment_trace.json and final_report.md, and call finish NOW."
             )
@@ -865,7 +1162,23 @@ def run_arena_agent(
         )
         if done:
             finished = True
+            finalization = "agent_finish"
             break
+
+    if not finished:
+        ok, exhaustion_errs = try_exhaustion_finalize(
+            workspace,
+            topic=topic,
+            expected_model=model,
+            expected_base_url=base_url,
+            input_dir=input_dir,
+            dataset_dir=dataset_dir,
+            bash_success_count=bash_success_count,
+        )
+        if ok:
+            finished = True
+            finalization = "exhaustion_contract_passed"
+            print("[VeriLoop budget] budget exhausted but full deterministic contract passed; finalized cleanly.", flush=True)
 
     final_errors = verify_workspace_contract(
         workspace=workspace,
@@ -882,6 +1195,8 @@ def run_arena_agent(
         "turns_used": len(transcript),
         "elapsed_sec": round(time.time() - started_at, 2),
         "finished_cleanly": finished and not final_errors,
+        "finalization": finalization if not final_errors else "incomplete",
+        "budget": {"max_turns": max_turns, "finalize_window": finalize_window, "wall_budget_sec": wall_budget_sec},
         "gate_errors": final_errors,
         "artifacts_sha256": {
             name: sha256_file(workspace / name)
@@ -905,7 +1220,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL", ""))
     ap.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY", ""))
     ap.add_argument("--model", default=os.environ.get("OPENAI_MODEL", ""))
-    ap.add_argument("--max-turns", type=int, default=int(os.environ.get("VERILOOP_MAX_TURNS", "48")))
+    ap.add_argument("--max-turns", type=int, default=None, help="Override VERILOOP_MAX_TURNS / per-topic default")
     ap.add_argument(
         "--no-resume",
         action="store_true",
@@ -924,6 +1239,10 @@ def main(argv: list[str] | None = None) -> int:
     prompt_path = Path(args.prompt)
     dataset_dir = Path(args.dataset) if args.dataset and Path(args.dataset).exists() else None
     input_dir = prompt_path.parent if prompt_path.parent.exists() else None
+    max_turns, finalize_window, wall_budget = resolve_turn_budget(args.topic)
+    if args.max_turns is not None:
+        max_turns = max(4, args.max_turns)
+        finalize_window = max(2, min(max_turns - 1, finalize_window))
     receipt = run_arena_agent(
         workspace=Path(args.workspace),
         prompt_path=prompt_path,
@@ -933,8 +1252,10 @@ def main(argv: list[str] | None = None) -> int:
         base_url=args.base_url,
         api_key=args.api_key,
         model=args.model,
-        max_turns=args.max_turns,
+        max_turns=max_turns,
         resume=not args.no_resume,
+        finalize_window=finalize_window,
+        wall_budget_sec=wall_budget,
     )
     return 0 if receipt["finished_cleanly"] else 2
 

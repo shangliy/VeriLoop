@@ -66,7 +66,9 @@ class TestArenaAgent(unittest.TestCase):
 
             # Populate valid contract artifacts
             (ws / "research_idea.json").write_text('{"hypothesis": "test"}', encoding="utf-8")
-            (ws / "final_report.md").write_text("# Report\n\nExperiment results.\n", encoding="utf-8")
+            (ws / "final_report.md").write_text(
+                "# Report\n\n| exp | val |\n|---|---|\n| exp_1 | 0.18 |\n| exp_2 | 0.21 |\n", encoding="utf-8"
+            )
             (ws / "predictions.jsonl").write_text(
                 '{"id": "e1", "predicted_label": 2}\n{"id": "e2", "predicted_label": 0}\n',
                 encoding="utf-8",
@@ -124,6 +126,139 @@ class TestArenaAgent(unittest.TestCase):
             # Different topic or model returns None (fail closed)
             self.assertIsNone(arena_agent.load_checkpoint(ws, topic="tdc_admet_tox", model="deepseek-v4-flash"))
             self.assertIsNone(arena_agent.load_checkpoint(ws, topic="psydefdetect", model="other-model"))
+
+
+def _write_valid_psydef_workspace(root: Path, *, model: str, base_url: str, abs_paths: bool = False) -> tuple[Path, Path]:
+    ws = root / "ws"
+    inp = root / "inp"
+    ws.mkdir()
+    inp.mkdir()
+    (inp / "psydefdetect_split.canonical.json").write_text(json.dumps({"eval_record_ids": ["e1", "e2"]}), encoding="utf-8")
+    (ws / "research_idea.json").write_text('{"hypothesis": "test"}', encoding="utf-8")
+    (ws / "final_report.md").write_text("| exp | val |\n|---|---|\n| exp_1 | 0.18 |\n| exp_2 | 0.21 |\n", encoding="utf-8")
+    (ws / "predictions.jsonl").write_text(
+        '{"id": "e1", "predicted_label": 2}\n{"id": "e2", "predicted_label": 0}\n', encoding="utf-8"
+    )
+    pred = "/workspace/predictions.jsonl" if abs_paths else "predictions.jsonl"
+    trace = {
+        "framework_native_execution": True,
+        "consumed_topic_input": True,
+        "workspace_trace_root": "/workspace",
+        "framework_internal_model": model,
+        "framework_internal_api_base_url": base_url,
+        "experiments": [
+            {"experiment_id": "exp_1", "method": "tfidf_lr", "val_score": 0.18, "artifacts": ["/workspace/exp1/p.jsonl"]},
+            {"experiment_id": "exp_2", "method": "tfidf_svm", "val_score": 0.21},
+        ],
+        "selected_experiment_id": "exp_2",
+        "prediction_artifact": pred,
+    }
+    (ws / "experiment_trace.json").write_text(json.dumps(trace), encoding="utf-8")
+    return ws, inp
+
+
+class TestArenaAgentRobustness(unittest.TestCase):
+    URL = "https://api.deepseek.com/v1"
+    MODEL = "deepseek-v4.1-flash"
+
+    def test_parse_invoke_dialect(self) -> None:
+        raw = (
+            "<think>need to run the script</think>\n<tool_call>\n<invoke name=\"run_bash\">\n"
+            "<parameter name=\"command\">python3 run.py --seed 1</parameter>\n</invoke>\n</tool_call>"
+        )
+        obj = arena_agent.parse_action(raw)
+        self.assertEqual(obj["action"], "run_bash")
+        self.assertEqual(obj["args"]["command"], "python3 run.py --seed 1")
+        self.assertIn("need to run", obj["thought"])
+
+    def test_parse_invoke_write_file_with_aliases_preserves_code(self) -> None:
+        raw = (
+            '<tool_call><invoke name="create_file"><parameter name="file_path">a.py</parameter>'
+            '<parameter name="file_text">import os\n\nprint("x\\n")\n</parameter></invoke></tool_call>'
+        )
+        obj = arena_agent.parse_action(raw)
+        self.assertEqual(obj["action"], "write_file")
+        self.assertEqual(obj["args"]["path"], "a.py")
+        self.assertIn('print("x\\n")', obj["args"]["content"])
+
+    def test_parse_function_equals_and_json_tool_call_dialects(self) -> None:
+        obj = arena_agent.parse_action("<function=bash><parameter=cmd>ls -la</parameter></function>")
+        self.assertEqual((obj["action"], obj["args"]["command"]), ("run_bash", "ls -la"))
+        obj2 = arena_agent.parse_action('<tool_call>{"name": "finish", "arguments": {"summary": "done"}}</tool_call>')
+        self.assertEqual((obj2["action"], obj2["args"]["summary"]), ("finish", "done"))
+
+    def test_parse_invoke_truncated_write_fails_closed(self) -> None:
+        with self.assertRaises(ValueError):
+            arena_agent.parse_action('<invoke name="write_file"><parameter name="path">a.py</parameter><parameter name="content">import os')
+
+    def test_native_xml_still_preferred(self) -> None:
+        obj = arena_agent.parse_action("<thought>t</thought><action>list_dir</action><path>/dataset</path>")
+        self.assertEqual((obj["action"], obj["args"]["path"]), ("list_dir", "/dataset"))
+
+    def test_resolve_turn_budget_defaults_and_env(self) -> None:
+        self.assertEqual(arena_agent.resolve_turn_budget("babylm", {}), (256, 25, 0))
+        self.assertEqual(arena_agent.resolve_turn_budget("tdc_admet_tox", {}), (96, 9, 7200))
+        self.assertEqual(arena_agent.resolve_turn_budget("unknown", {})[0], 64)
+        self.assertEqual(
+            arena_agent.resolve_turn_budget(
+                "babylm", {"VERILOOP_MAX_TURNS": "300", "VERILOOP_FINALIZE_WINDOW": "24", "VERILOOP_WALL_BUDGET_SEC": "7200"}
+            ),
+            (300, 24, 7200),
+        )
+        # Invalid env values fall back to defaults instead of crashing.
+        self.assertEqual(arena_agent.resolve_turn_budget("psydefdetect", {"VERILOOP_MAX_TURNS": "abc"})[0], 64)
+
+    def test_normalize_trace_stamps_provenance_and_strips_workspace_prefix(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ws, _ = _write_valid_psydef_workspace(Path(tmp), model="__MODEL__", base_url="injected-via-env", abs_paths=True)
+            self.assertTrue(arena_agent.normalize_trace(ws, expected_model=self.MODEL, expected_base_url=self.URL))
+            t = json.loads((ws / "experiment_trace.json").read_text(encoding="utf-8"))
+            self.assertEqual(t["framework_internal_model"], self.MODEL)
+            self.assertEqual(t["framework_internal_api_base_url"], self.URL)
+            self.assertEqual(t["prediction_artifact"], "predictions.jsonl")
+            self.assertEqual(t["experiments"][0]["artifacts"], ["exp1/p.jsonl"])
+            self.assertEqual(t["workspace_trace_root"], "/workspace")
+            self.assertTrue(t["framework_native_execution"] and t["consumed_topic_input"])
+            # Idempotent
+            self.assertFalse(arena_agent.normalize_trace(ws, expected_model=self.MODEL, expected_base_url=self.URL))
+
+    def test_exhaustion_finalize_passes_only_with_execution_and_clean_contract(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ws, inp = _write_valid_psydef_workspace(Path(tmp), model="gpt-4o-mini", base_url="x", abs_paths=True)
+            kw = dict(topic="psydefdetect", expected_model=self.MODEL, expected_base_url=self.URL, input_dir=inp, dataset_dir=None)
+            ok0, errs0 = arena_agent.try_exhaustion_finalize(ws, bash_success_count=0, **kw)
+            self.assertFalse(ok0)
+            self.assertTrue(any("EXECUTION_GATE" in e for e in errs0))
+            ok, errs = arena_agent.try_exhaustion_finalize(ws, bash_success_count=3, **kw)
+            self.assertTrue(ok, errs)
+            # A genuinely incomplete workspace must still fail at exhaustion.
+            (ws / "predictions.jsonl").unlink()
+            ok2, errs2 = arena_agent.try_exhaustion_finalize(ws, bash_success_count=3, **kw)
+            self.assertFalse(ok2)
+            self.assertTrue(any("MISSING_PREDICTIONS" in e for e in errs2))
+
+    def test_report_must_state_selected_score(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ws, inp = _write_valid_psydef_workspace(Path(tmp), model=self.MODEL, base_url=self.URL)
+            (ws / "final_report.md").write_text("# Report\n\nThe best model was selected.\n", encoding="utf-8")
+            errs = arena_agent.verify_workspace_contract(ws, "psydefdetect", self.MODEL, self.URL, input_dir=inp)
+            self.assertTrue(any("VERILOOP_REPORT_NUMBERS" in e for e in errs))
+            (ws / "final_report.md").write_text("Selected exp_2 with macro-F1 21.0%.\n", encoding="utf-8")
+            self.assertEqual(arena_agent.verify_workspace_contract(ws, "psydefdetect", self.MODEL, self.URL, input_dir=inp), [])
+            # A different number that merely contains the digits must not count.
+            (ws / "final_report.md").write_text("Selected exp_2 with macro-F1 0.2150.\n", encoding="utf-8")
+            self.assertTrue(any("VERILOOP_REPORT_NUMBERS" in e for e in arena_agent.verify_workspace_contract(
+                ws, "psydefdetect", self.MODEL, self.URL, input_dir=inp)))
+
+    def test_tdc_paper_traceability_rejects_numberless_paper(self) -> None:
+        both = json.dumps({"status": "passed", "claim_count": 4, "checked_paper_table_numbers": 0})
+        errs = arena_agent.check_tdc_paper_traceability(both, 4)
+        self.assertTrue(any("VERILOOP_PAPER_NUMBERS" in e for e in errs))
+        legacy = json.dumps({"status": "passed", "summary": {"claim_count": 2, "checked_table_numbers": 8}})
+        errs2 = arena_agent.check_tdc_paper_traceability(legacy, 4)
+        self.assertEqual([e.split(":")[0] for e in errs2], ["VERILOOP_PAPER_CLAIMS"])
+        good = "preamble\n" + json.dumps({"status": "passed", "claim_count": 16, "checked_paper_table_numbers": 16})
+        self.assertEqual(arena_agent.check_tdc_paper_traceability(good, 4), [])
 
 
 if __name__ == "__main__":
