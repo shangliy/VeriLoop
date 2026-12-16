@@ -46,6 +46,10 @@ raw file contents here
 Other actions:
 - Run shell command (cwd=/workspace):
   <thought>...</thought><action>run_bash</action><command>python3 run_exp.py</command>
+- Append to an existing file (for files that would hit the output-token limit):
+  <thought>...</thought><action>append_file</action><path>scripts/long_module.py</path><content>
+  next chunk of the file
+  </content>
 - Read file:
   <thought>...</thought><action>read_file</action><path>/input/prompt.txt</path><start_line>1</start_line><end_line>120</end_line>
 - List directory:
@@ -186,8 +190,8 @@ def _normalize_tool_call(name: str, raw_args: dict[str, str], thought: str) -> d
         args[key] = v if key in ("content", "command") else v.strip()
     if "command" in args:
         args["command"] = str(args["command"]).strip()
-    if action == "write_file" and "content" not in args:
-        raise ValueError("write_file tool call is missing a content/file_text parameter (possibly truncated).")
+    if action in ("write_file", "append_file") and "content" not in args:
+        raise ValueError(f"{action} tool call is missing a content/file_text parameter (possibly truncated).")
     return {"thought": thought[:500], "action": action, "args": args}
 
 
@@ -276,9 +280,9 @@ def parse_action(text: str) -> dict[str, Any]:
                 "Truncated <content> block (missing closing </content>). "
                 "Keep the file concise or split into smaller modules and try again."
             )
-        elif action == "write_file":
+        elif action in ("write_file", "append_file"):
             raise ValueError(
-                "write_file requires a <content>...</content> block with the file body."
+                f"{action} requires a <content>...</content> block with the file body."
             )
         return {"thought": thought, "action": action, "args": args}
 
@@ -808,19 +812,24 @@ def execute_tool(
             snippet = snippet[:4000] + "\n...[truncated]"
         return f"File {target} (lines {start}-{min(end, len(lines))} of {len(lines)}):\n{snippet}", False, False
 
-    if action == "write_file":
+    if action in ("write_file", "append_file"):
         rel = str(args.get("path", ""))
         content = args.get("content", "")
         if not isinstance(content, str):
             content = json.dumps(content, indent=2, ensure_ascii=False) + "\n"
         target = safe_resolve_write(rel, workspace)
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(content, encoding="utf-8")
-        msg = f"Wrote {len(content)} chars to {target} (sha256={sha256_file(target)[:12]})"
+        if action == "append_file" and target.exists():
+            with target.open("a", encoding="utf-8") as handle:
+                handle.write(content)
+            msg = f"Appended {len(content)} chars to {target} (sha256={sha256_file(target)[:12]})"
+        else:
+            target.write_text(content, encoding="utf-8")
+            msg = f"Wrote {len(content)} chars to {target} (sha256={sha256_file(target)[:12]})"
         if target.suffix == ".py":
             syntax_ok = True
             try:
-                compile(content, str(target), "exec")
+                compile(target.read_text(encoding="utf-8", errors="replace"), str(target), "exec")
             except SyntaxError as exc:
                 syntax_ok = False
                 msg += f"\nSYNTAX_ERROR in {target.name} line {exc.lineno}: {exc.msg} ({exc.text!r}). Fix and re-write."
@@ -881,7 +890,7 @@ def execute_tool(
             ), False, False
         return "VERILOOP_GATE_PASSED: All deterministic contract invariants verified.", True, False
 
-    return f"Unknown action: {action!r}. Use write_file, run_bash, read_file, list_dir, or finish.", False, False
+    return f"Unknown action: {action!r}. Use write_file, append_file, run_bash, read_file, list_dir, or finish.", False, False
 
 
 def detect_installed_packages() -> list[str]:

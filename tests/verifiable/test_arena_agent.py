@@ -261,5 +261,20 @@ class TestArenaAgentRobustness(unittest.TestCase):
         self.assertEqual(arena_agent.check_tdc_paper_traceability(good, 4), [])
 
 
+    def test_append_file_tool(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            _, done, _ = arena_agent.execute_tool(
+                "write_file", {"path": "a.py", "content": "x = 1\n"},
+                ws, [], "tdc_admet_tox", "m", "u", None, None,
+            )
+            self.assertFalse(done)
+            _, done, _ = arena_agent.execute_tool(
+                "append_file", {"path": "a.py", "content": "y = 2\n"},
+                ws, [], "tdc_admet_tox", "m", "u", None, None,
+            )
+            self.assertFalse(done)
+            self.assertEqual((ws / "a.py").read_text(encoding="utf-8"), "x = 1\ny = 2\n")
+
 if __name__ == "__main__":
     unittest.main()
