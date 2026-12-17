@@ -1,0 +1,33 @@
+name: MountainCar checkpoint compatibility
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'shangliy/VeriLoop' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: agentos-openlab/autoresearch-arena
+          ref: 904f58b093a744f79be52980e19ac3c00067d13d
+          path: arena
+          persist-credentials: false
+      - name: Verify official inputs, train two candidates and score the selected five checkpoints
+        run: |
+          python3 arena/scoring/prepare_public_topic_data.py --topic mountaincar_continuous --root data
+          python3 eval/arena_mountaincar/replay.py --arena arena --data data --output trial
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mountaincar
+          path: |
+            trial/*.json
+            trial/*.log
+            trial/*/config.yaml
+          if-no-files-found: error

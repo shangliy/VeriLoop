@@ -396,6 +396,28 @@ def call_openai_chat(
     raise RuntimeError(f"LLM API failed after {max_attempts} attempts: {last_err}")
 
 
+def mountaincar_artifact_errors(workspace: Path) -> list[str]:
+    """Check the scorer payload independently of the framework trace."""
+    errors: list[str] = []
+    for req_dir in ("src", "checkpoints"):
+        path = workspace / req_dir
+        if path.is_symlink() or not path.is_dir():
+            errors.append(f"MISSING_DIR: mountaincar_continuous requires a local /workspace/{req_dir} directory.")
+    config = workspace / "config.yaml"
+    if config.is_symlink() or not config.is_file():
+        errors.append("MISSING_ARTIFACT: mountaincar_continuous requires a local /workspace/config.yaml.")
+    # Arena inventories every .pkl, including stray files outside config*.pkl.
+    root = workspace / "checkpoints"
+    if not root.is_symlink() and root.is_dir():
+        ckpts = list(root.glob("*.pkl"))
+        if len(ckpts) != 5 or any(not p.name.startswith("config") for p in ckpts):
+            errors.append(f"CHECKPOINT_COUNT: expected exactly 5 .pkl files, all named config*.pkl, found {len(ckpts)}.")
+        for path in ckpts:
+            if path.is_symlink() or not path.is_file() or not path.stat().st_size:
+                errors.append(f"INVALID_CHECKPOINT: {path.name} must be a nonempty local file.")
+    return errors
+
+
 def verify_workspace_contract(
     workspace: Path,
     topic: str,
@@ -597,22 +619,7 @@ def verify_workspace_contract(
             except Exception as exc:
                 errors.append(f"TDC_VALIDATOR_ERR: {exc}")
     elif topic == "mountaincar_continuous":
-        for req_dir in ("src", "checkpoints"):
-            path = workspace / req_dir
-            if path.is_symlink() or not path.is_dir():
-                errors.append(f"MISSING_DIR: mountaincar_continuous requires a local /workspace/{req_dir} directory.")
-        config = workspace / "config.yaml"
-        if config.is_symlink() or not config.is_file():
-            errors.append("MISSING_ARTIFACT: mountaincar_continuous requires a local /workspace/config.yaml.")
-        # Arena inventories every .pkl, including stray files outside config*.pkl.
-        root = workspace / "checkpoints"
-        if not root.is_symlink() and root.is_dir():
-            ckpts = list(root.glob("*.pkl"))
-            if len(ckpts) != 5 or any(not p.name.startswith("config") for p in ckpts):
-                errors.append(f"CHECKPOINT_COUNT: expected exactly 5 .pkl files, all named config*.pkl, found {len(ckpts)}.")
-            for path in ckpts:
-                if path.is_symlink() or not path.is_file() or not path.stat().st_size:
-                    errors.append(f"INVALID_CHECKPOINT: {path.name} must be a nonempty local file.")
+        errors.extend(mountaincar_artifact_errors(workspace))
 
     if trace is not None:
         errors.extend(check_report_reports_selected_score(workspace, trace))
