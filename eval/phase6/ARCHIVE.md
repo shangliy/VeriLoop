@@ -13,3 +13,14 @@ python eval/phase6/inventory.py > /tmp/vl6-inventory.json
 cmp /tmp/vl6-inventory.json eval/phase6/inventory.json
 python eval/phase6/archive.py > /tmp/vl6-archive.json
 ```
+
+## 复跑结果
+
+[冻结清单 b28232e](https://github.com/shangliy/VeriLoop/commit/b28232e) · [逐对结果](archive.json)
+
+| 每组 33 份 | 有数字可验 | 已匹配 / 已检查 | 疑似未解析引用 | 水平溢出 |
+|---|---:|---:|---:|---:|
+| AI Scientist v2 | 4 | 6/6 | 21 | 4 |
+| AgentLaboratory | 19 | 153/166 | 26 | 24 |
+
+默认三位小数时两边均覆盖 2/33 对，其中告警报告为 0 和 1。两位小数覆盖 8 对，告警为 0 和 3。一位小数覆盖 15 对，告警为 6 和 13。每组汇总的日志字节数为 2,561,954 和 63,118。数字碰撞和零覆盖都影响解释，不据此给工作流排名。

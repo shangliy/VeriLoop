@@ -1,0 +1,60 @@
+{
+  "plan": {
+    "arena": "904f58b093a744f79be52980e19ac3c00067d13d",
+    "scope": "checkpoint compatibility only",
+    "widths": [
+      32,
+      64
+    ],
+    "hypothesis": "Width affects short-run PPO returns.",
+    "selection": "highest final mean training rollout reward, ties prefer 32",
+    "num_train_steps": 262144,
+    "evaluate_every_epochs": 512,
+    "seed": 42
+  },
+  "training_means": {
+    "32": -55.23734664916992,
+    "64": -58.256072998046875
+  },
+  "selected_width": 32,
+  "image": "rceval/mountaincar-scorer:0229047c137f",
+  "config_sha256": "4173541017818179a547735ffa1a9a39cd1e40d7a69ba895fafd9fc3d7bdcc20",
+  "evaluation": {
+    "task_id": "mountaincar_continuous",
+    "metric": "Reward Mean",
+    "score": -11.178661346435547,
+    "reward_std": 1.3862366676330566,
+    "score_source": "official_evaluate_py",
+    "evaluator_revision": "9d40c1b5035202018cd7091fb4e83a9c68b377c0",
+    "evaluator_sha256": "2ccb5436bd2e8ec9974332accceab05d24846baecf1d389e3d922c998f83c50e",
+    "checkpoint_count": 5,
+    "checkpoint_inventory": [
+      {
+        "name": "config-42-0.pkl",
+        "sha256": "25f91b993445acb8b3176d6f23512bcbdd1ac3006ddfddc5f9b5d5a314d5db1e",
+        "bytes": 28787
+      },
+      {
+        "name": "config-42-1.pkl",
+        "sha256": "7240c43227491b7563b341c8c35d8ea2369f1c656698d0bb93d79c9651272575",
+        "bytes": 28787
+      },
+      {
+        "name": "config-42-2.pkl",
+        "sha256": "aaa2b69c467ba6d0486e3ef6527a9e34051a4f26c4dcf31ac714cc79a6f4d1b9",
+        "bytes": 28787
+      },
+      {
+        "name": "config-42-3.pkl",
+        "sha256": "2274f1bc34ef7fb47f673a3bc1375e56e1ace26a235958982a38729f1c0fef62",
+        "bytes": 28787
+      },
+      {
+        "name": "config-42-4.pkl",
+        "sha256": "1af3d76692d04f7d34f8bf5a4b8e653b8e028a6279c35b2aaf0c7266483e50a4",
+        "bytes": 28787
+      }
+    ],
+    "scope": "local_reproduction"
+  }
+}

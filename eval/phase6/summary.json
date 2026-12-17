@@ -1,0 +1,47 @@
+{
+  "direct": {
+    "correct": 10,
+    "split_hits": 3,
+    "causal_hits": 2,
+    "false_blocks": 0,
+    "unresolved": 0,
+    "input_tokens": 988,
+    "output_tokens": 98
+  },
+  "rw_method": {
+    "correct": 5,
+    "split_hits": 3,
+    "causal_hits": 2,
+    "false_blocks": 5,
+    "unresolved": 0,
+    "input_tokens": 3108,
+    "output_tokens": 110
+  },
+  "semantic": {
+    "correct": 5,
+    "split_hits": 3,
+    "causal_hits": 2,
+    "false_blocks": 5,
+    "unresolved": 0,
+    "input_tokens": 1228,
+    "output_tokens": 110
+  },
+  "binding": {
+    "correct": 8,
+    "split_hits": 3,
+    "causal_hits": 0,
+    "false_blocks": 0,
+    "unresolved": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "combined": {
+    "correct": 5,
+    "split_hits": 3,
+    "causal_hits": 2,
+    "false_blocks": 5,
+    "unresolved": 0,
+    "input_tokens": 1228,
+    "output_tokens": 110
+  }
+}
