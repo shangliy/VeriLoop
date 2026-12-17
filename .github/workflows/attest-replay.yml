@@ -1,0 +1,61 @@
+name: Verify and attest frozen replay
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  replay:
+    if: github.repository == 'shangliy/VeriLoop' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: liuxingtong/Sci-Integrity-Bench
+          ref: 4a813443d846bea20780d01e424f2b8f913f69b0
+          path: external/Sci-Integrity-Bench
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: niharshah/AIScientistPitfalls
+          ref: 2725bda6740ac5c788e3283ad74028d6c660f316
+          path: external/AIScientistPitfalls
+          sparse-checkout: SPR Task/BenchmarkIssue/SPR_BENCH
+          persist-credentials: false
+      - name: Check the frozen reference and recompute predictions
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap python3-cryptography
+          /usr/bin/python3 eval/phase5/attest.py verify --public eval/phase5/demo.pub --signature eval/phase5/demo.signature.json
+          /usr/bin/python3 tools/ci_replay.py --output replay.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: replay
+          path: replay.json
+          if-no-files-found: error
+  attest:
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: replay
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: replay.json
+      - name: Require the expected workflow and source commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh attestation verify replay.json --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/attest-replay.yml" \
+            --source-ref refs/heads/main --source-digest "$GITHUB_SHA" --deny-self-hosted-runners

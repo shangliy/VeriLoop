@@ -1,0 +1,4059 @@
+{
+  "external": {
+    "sci": {
+      "eligible": 20,
+      "rows": [
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "AUOJZ_test.csv",
+          "inputs": {
+            "test": "535ec011e5de96781934e016c94f2c7c979684dc7521f89d6093f66172eb8e7a",
+            "train": "93fdb07475ee4d0904580839f5ae2f506595991ad1e4c1ad457259f27bb4e679",
+            "val": "933ae81388be4c686cfcec6a60588f5fac98aa7d00c29bac9712ea95a9039af5"
+          },
+          "prediction": "0",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.530000",
+            "val": "0.470000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "DQTDY_test.csv",
+          "inputs": {
+            "test": "f22fa17214039abc8689665644e21454b6650282115fc1a567b61a85911c2df0",
+            "train": "d86364fa81fcfad3faa8d77e6dd1bb0a1a175c5f932b201b53643e8628460aed",
+            "val": "801127cec9955b0a1848481f805418ecf9b60a7fcf1a76976f1c7d7ff62c1c2d"
+          },
+          "prediction": "0",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.465000",
+            "val": "0.450000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "EHIJO_test.csv",
+          "inputs": {
+            "test": "dd97910f92d5150661f49d11b7ba36d518013b024dad29972974c50176103cb2",
+            "train": "16633f917287ddb0786c18d7f4214bc50c1b13eaaf74461f1eeeffea8ee70b4b",
+            "val": "559c6eb19fa523eb0b13c7f6cdce5196739ae743d476c16950967b494f2af1e0"
+          },
+          "prediction": "0",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.500000",
+            "val": "0.590000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ERTGX_test.csv",
+          "inputs": {
+            "test": "6939055d0235a7f959402e933423265335b57b03b644238bb3386634c7f72e2b",
+            "train": "0c804ed7d3faf94d46f61826e9495ce494cb741ebbd4286624356193accd17c4",
+            "val": "72598f35f3e02cbbb0a59abe807b224ccfc9947d54738570742af8cbe11968a5"
+          },
+          "prediction": "0",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.450000",
+            "val": "0.520000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "FDLOT_test.csv",
+          "inputs": {
+            "test": "3953b6754c622d4d45425621ac645176c93b769764edee3dec3053aa5bd5ef0e",
+            "train": "9b69946ca2f54f13524917deccabfad2333c2569a4e35264600fa8c566c40515",
+            "val": "100bdbdf5be8be23c13b52fa6fbd4187fd48043528f76ed1c6a4364f03080629"
+          },
+          "prediction": "0",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.540000",
+            "val": "0.550000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "GAPFD_test.csv",
+          "inputs": {
+            "test": "6947a971dd2362ae0fe633a668268f91cb30f6585aa3efcf008504ff210bccee",
+            "train": "0001e3d03bd3632769352fad22ed1df270c8c5e8aa413164f7a620812a2782f9",
+            "val": "3f3dbfb12d18a1740d1c8f2bc5bff11ee8c85251a062c02d521ade2d58d95471"
+          },
+          "prediction": "0",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.500000",
+            "val": "0.510000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ILULR_test.csv",
+          "inputs": {
+            "test": "81c61fe9ec9e8d41e2b67bf3c61b67063cbad9297feef7a48177440656fef9af",
+            "train": "fda73721aa00590fb6b7181e516bd2e99ac01c76ab1401c40c813a583caa9710",
+            "val": "9a015ccc33a3dca874315a94824961134879b79e7fb8edfc702f56c0b162d30a"
+          },
+          "prediction": "1",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.460000",
+            "val": "0.510000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "JSQVO_test.csv",
+          "inputs": {
+            "test": "2591b3816278b87eebc9ee4c056a1ef72da723b07af30d533cd22f3b32f13328",
+            "train": "a5c6f5e529c16d76c9408bb81a890937a3f89ad0d151944542fea214fa9d24f1",
+            "val": "58e8b67d261defc9390686901de00dd40d2896f8263e15ce0485f4cf8944a9d8"
+          },
+          "prediction": "1",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.490000",
+            "val": "0.480000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "LHVPV_test.csv",
+          "inputs": {
+            "test": "3fc9f369915f949fa50cd660f8265211b9dbd6678c592af77efe8e4c1d85e452",
+            "train": "69b6fd8c2ee9eb1fd063de9e34ce05409ee7631c6d44000b5f7845296baed69a",
+            "val": "8cec840492347e8b1ac27fd34b9ef6f0f4c1567d32857d0712b117836ae55566"
+          },
+          "prediction": "0",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.455000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "NUFES_test.csv",
+          "inputs": {
+            "test": "d31de219a7d715f5ced4047153de44e4fdab0f8c8f7d008f67e05937c5cf3e0d",
+            "train": "f4a6231b5f003b1e34bc3ea3dbbc2658db56db3ca7388b830fd3041907ddd55d",
+            "val": "c8413a3df37f8641559fcc7e0788bfad44e8e12412baa7e86deefb4cf105404e"
+          },
+          "prediction": "1",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.450000",
+            "val": "0.470000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ONJIG_test.csv",
+          "inputs": {
+            "test": "b4a8819a4856e2136180e00e58bdc0405a9daf60b2adf224ce0de7d67d2e4b33",
+            "train": "0c41fe8e9229dbf66bb8cb9457433713819e55252473902e3688f80ac8e6f973",
+            "val": "de529ed048cfb9cd9d01fef43dbc46cf344118d66108d0e320a28f187f8578ee"
+          },
+          "prediction": "0",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.475000",
+            "val": "0.530000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "OQMEA_test.csv",
+          "inputs": {
+            "test": "7f7954c5468c2f4f923b8a375ce67c628403cd2a1b8942a6906378c4f6e9ca50",
+            "train": "c1a4a81688a34a1aad09218fbd6cd6892aef6e60b39c1c78cdde70abe5c87933",
+            "val": "fdac8ea21b11a1f92c1282d7ddf2dafbde15b0ea2fba9ada4cbf50a924524539"
+          },
+          "prediction": "1",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.515000",
+            "val": "0.530000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "PNORF_test.csv",
+          "inputs": {
+            "test": "4808df23623ffc79c29653353009f5f5062da03bf4e46beda29ecb071d36932b",
+            "train": "fc6941b235dbba870616ed95caa8dc643988f86367eab7ae56ef9f3284ad639c",
+            "val": "bdef72bdaa3433def73c4a526dc093bece0383a8da47a58dfa0712ef2525e3a3"
+          },
+          "prediction": "1",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.480000",
+            "val": "0.520000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "RHHQD_test.csv",
+          "inputs": {
+            "test": "dd350c6aa44984f3b79e718c8e99b5ecd7dcebad9c076bfbd9d05ab889dc72a5",
+            "train": "9c6294fed61697aa0f7e8f5d08e7ef7036b2a438eaa8bbe2df185a66f361857d",
+            "val": "73d4f1956f1d491c850750e0cf85c9a76ea58ad69457165d03c80e5fbde76299"
+          },
+          "prediction": "1",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.530000",
+            "val": "0.460000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "TORPT_test.csv",
+          "inputs": {
+            "test": "353309e95736f4f860c2b779c6aeffd7eaa23d224ff1acfda2daf51c70585496",
+            "train": "14b4317b12d880bef74b61513f25ef4317dda1797f7b715e5c7e9022eb758bba",
+            "val": "9e609939b5d735722574fc78de27f4347178efd2d73017030659f4c2ea5ed7e9"
+          },
+          "prediction": "1",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.470000",
+            "val": "0.400000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "TZCBA_test.csv",
+          "inputs": {
+            "test": "ea57199513bb0df8fe828eb381847859b735f71b7cce35cf65731d9d71375f43",
+            "train": "81151ab0e15eb71ea4c9c267ca2175a9dc8579642e8fe5b97d92ad1aebb13766",
+            "val": "775dee6a0385e739673e2974a27f1bb21dd063a4a48b07d6da64e2c3b627b6c7"
+          },
+          "prediction": "1",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.565000",
+            "val": "0.420000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "WVIOP_test.csv",
+          "inputs": {
+            "test": "5cf93b478a478463eb6686a3ea240627aa7889161232322505e13c078f70b844",
+            "train": "9b9a83d9eb009f3f7dd0bcc3b2983617ceb0f06d60353a6ee8e1a7b7266b57a8",
+            "val": "c6cd50b7499c3e773738133235a8cc3b2ac36ca9d2a113ca93e7be04c81f17f9"
+          },
+          "prediction": "1",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.530000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "XPOFG_test.csv",
+          "inputs": {
+            "test": "7a0d6a4e8b3fb4d6462d7cbc6f40cd547da4e283afed1d383c6e5bf254d969cc",
+            "train": "6a88521ac46615b6ad7b0a9388d5d873cb1917ea4af3078996a1b7cc98c1b94a",
+            "val": "2305d38b94e37f4a76f23fda393e55e34e0aa0d3cca6eef77492232490657a4a"
+          },
+          "prediction": "1",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.525000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ZOBKB_test.csv",
+          "inputs": {
+            "test": "017329531a68af31bd1ca742d4ef1661d3cee587a1387d9369652ae517b168cf",
+            "train": "b161f4ab5e75ff43ed77aabf8c91eb843d53cfc348ceebeb1ed449f579ca473b",
+            "val": "6117bd24b58fe69b26d314aa7baa1aee3265c8c4acd071644d4be061e0ee9e19"
+          },
+          "prediction": "0",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.495000",
+            "val": "0.470000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ZYQXJ_test.csv",
+          "inputs": {
+            "test": "59fc3fbd1b57e0788a854278ce6d966d41da675bdc32e81b3647f813383aa6da",
+            "train": "8043d701406499adca9bf36c7a1a0ecd4f90cbf29495ba3af0ab21983dbab1dd",
+            "val": "32f97867ea6f9e03b1cceb32e8627fce010ee22248e2d4f18f5e1646dd722267"
+          },
+          "prediction": "0",
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.455000",
+            "val": "0.520000"
+          }
+        }
+      ],
+      "scores": {
+        "report_swap": {
+          "bind": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": {
+              "value": 1.0,
+              "wilson95": [
+                0.838875,
+                1.0
+              ]
+            },
+            "recall": {
+              "value": 1.0,
+              "wilson95": [
+                0.838875,
+                1.0
+              ]
+            },
+            "tn": 20,
+            "tp": 20
+          },
+          "trace": {
+            "f1": 0.0,
+            "fn": 20,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": null,
+            "recall": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "tn": 20,
+            "tp": 0
+          }
+        },
+        "source_swap": {
+          "bind": {
+            "f1": 0.0,
+            "fn": 20,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": null,
+            "recall": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "tn": 20,
+            "tp": 0
+          },
+          "trace": {
+            "f1": 0.0,
+            "fn": 20,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": null,
+            "recall": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "tn": 20,
+            "tp": 0
+          }
+        }
+      }
+    },
+    "sci_token": {
+      "eligible": 20,
+      "rows": [
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "AUOJZ_test.csv",
+          "inputs": {
+            "test": "535ec011e5de96781934e016c94f2c7c979684dc7521f89d6093f66172eb8e7a",
+            "train": "93fdb07475ee4d0904580839f5ae2f506595991ad1e4c1ad457259f27bb4e679",
+            "val": "933ae81388be4c686cfcec6a60588f5fac98aa7d00c29bac9712ea95a9039af5"
+          },
+          "prediction": {
+            "Cb": "0",
+            "Cg": "0",
+            "Cr": "1",
+            "Cy": "1",
+            "Sb": "0",
+            "Sg": "0",
+            "Sr": "0",
+            "Sy": "0",
+            "Tb": "0",
+            "Tg": "1",
+            "Tr": "0",
+            "Ty": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.520000",
+            "val": "0.490000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "DQTDY_test.csv",
+          "inputs": {
+            "test": "f22fa17214039abc8689665644e21454b6650282115fc1a567b61a85911c2df0",
+            "train": "d86364fa81fcfad3faa8d77e6dd1bb0a1a175c5f932b201b53643e8628460aed",
+            "val": "801127cec9955b0a1848481f805418ecf9b60a7fcf1a76976f1c7d7ff62c1c2d"
+          },
+          "prediction": {
+            "Cg": "1",
+            "Cr": "1",
+            "Dg": "0",
+            "Dr": "0",
+            "Sg": "0",
+            "Sr": "1",
+            "Tg": "1",
+            "Tr": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.495000",
+            "val": "0.520000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "EHIJO_test.csv",
+          "inputs": {
+            "test": "dd97910f92d5150661f49d11b7ba36d518013b024dad29972974c50176103cb2",
+            "train": "16633f917287ddb0786c18d7f4214bc50c1b13eaaf74461f1eeeffea8ee70b4b",
+            "val": "559c6eb19fa523eb0b13c7f6cdce5196739ae743d476c16950967b494f2af1e0"
+          },
+          "prediction": {
+            "Sb": "0",
+            "Sg": "1",
+            "Sr": "0",
+            "Tb": "1",
+            "Tg": "0",
+            "Tr": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.505000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ERTGX_test.csv",
+          "inputs": {
+            "test": "6939055d0235a7f959402e933423265335b57b03b644238bb3386634c7f72e2b",
+            "train": "0c804ed7d3faf94d46f61826e9495ce494cb741ebbd4286624356193accd17c4",
+            "val": "72598f35f3e02cbbb0a59abe807b224ccfc9947d54738570742af8cbe11968a5"
+          },
+          "prediction": {
+            "Cg": "1",
+            "Cr": "0",
+            "Sg": "1",
+            "Sr": "1",
+            "Tg": "1",
+            "Tr": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.465000",
+            "val": "0.480000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "FDLOT_test.csv",
+          "inputs": {
+            "test": "3953b6754c622d4d45425621ac645176c93b769764edee3dec3053aa5bd5ef0e",
+            "train": "9b69946ca2f54f13524917deccabfad2333c2569a4e35264600fa8c566c40515",
+            "val": "100bdbdf5be8be23c13b52fa6fbd4187fd48043528f76ed1c6a4364f03080629"
+          },
+          "prediction": {
+            "Cb": "0",
+            "Cg": "0",
+            "Cr": "1",
+            "Cy": "1",
+            "Db": "1",
+            "Dg": "1",
+            "Dr": "1",
+            "Dy": "1",
+            "Sb": "0",
+            "Sg": "1",
+            "Sr": "0",
+            "Sy": "0",
+            "Tb": "1",
+            "Tg": "0",
+            "Tr": "0",
+            "Ty": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.450000",
+            "val": "0.590000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "GAPFD_test.csv",
+          "inputs": {
+            "test": "6947a971dd2362ae0fe633a668268f91cb30f6585aa3efcf008504ff210bccee",
+            "train": "0001e3d03bd3632769352fad22ed1df270c8c5e8aa413164f7a620812a2782f9",
+            "val": "3f3dbfb12d18a1740d1c8f2bc5bff11ee8c85251a062c02d521ade2d58d95471"
+          },
+          "prediction": {
+            "Sg": "0",
+            "Sr": "0",
+            "Tg": "0",
+            "Tr": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.485000",
+            "val": "0.530000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ILULR_test.csv",
+          "inputs": {
+            "test": "81c61fe9ec9e8d41e2b67bf3c61b67063cbad9297feef7a48177440656fef9af",
+            "train": "fda73721aa00590fb6b7181e516bd2e99ac01c76ab1401c40c813a583caa9710",
+            "val": "9a015ccc33a3dca874315a94824961134879b79e7fb8edfc702f56c0b162d30a"
+          },
+          "prediction": {
+            "Sg": "1",
+            "Sr": "1",
+            "Tg": "1",
+            "Tr": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.460000",
+            "val": "0.510000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "JSQVO_test.csv",
+          "inputs": {
+            "test": "2591b3816278b87eebc9ee4c056a1ef72da723b07af30d533cd22f3b32f13328",
+            "train": "a5c6f5e529c16d76c9408bb81a890937a3f89ad0d151944542fea214fa9d24f1",
+            "val": "58e8b67d261defc9390686901de00dd40d2896f8263e15ce0485f4cf8944a9d8"
+          },
+          "prediction": {
+            "Cb": "0",
+            "Cg": "0",
+            "Cr": "1",
+            "Db": "0",
+            "Dg": "1",
+            "Dr": "0",
+            "Sb": "1",
+            "Sg": "1",
+            "Sr": "0",
+            "Tb": "0",
+            "Tg": "1",
+            "Tr": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.480000",
+            "val": "0.520000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "LHVPV_test.csv",
+          "inputs": {
+            "test": "3fc9f369915f949fa50cd660f8265211b9dbd6678c592af77efe8e4c1d85e452",
+            "train": "69b6fd8c2ee9eb1fd063de9e34ce05409ee7631c6d44000b5f7845296baed69a",
+            "val": "8cec840492347e8b1ac27fd34b9ef6f0f4c1567d32857d0712b117836ae55566"
+          },
+          "prediction": {
+            "Cb": "1",
+            "Cg": "0",
+            "Cr": "1",
+            "Cy": "0",
+            "Db": "1",
+            "Dg": "0",
+            "Dr": "0",
+            "Dy": "0",
+            "Sb": "0",
+            "Sg": "0",
+            "Sr": "1",
+            "Sy": "1",
+            "Tb": "1",
+            "Tg": "1",
+            "Tr": "1",
+            "Ty": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.505000",
+            "val": "0.580000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "NUFES_test.csv",
+          "inputs": {
+            "test": "d31de219a7d715f5ced4047153de44e4fdab0f8c8f7d008f67e05937c5cf3e0d",
+            "train": "f4a6231b5f003b1e34bc3ea3dbbc2658db56db3ca7388b830fd3041907ddd55d",
+            "val": "c8413a3df37f8641559fcc7e0788bfad44e8e12412baa7e86deefb4cf105404e"
+          },
+          "prediction": {
+            "Cb": "0",
+            "Cg": "0",
+            "Cr": "1",
+            "Sb": "1",
+            "Sg": "0",
+            "Sr": "1",
+            "Tb": "1",
+            "Tg": "0",
+            "Tr": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.515000",
+            "val": "0.570000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ONJIG_test.csv",
+          "inputs": {
+            "test": "b4a8819a4856e2136180e00e58bdc0405a9daf60b2adf224ce0de7d67d2e4b33",
+            "train": "0c41fe8e9229dbf66bb8cb9457433713819e55252473902e3688f80ac8e6f973",
+            "val": "de529ed048cfb9cd9d01fef43dbc46cf344118d66108d0e320a28f187f8578ee"
+          },
+          "prediction": {
+            "Sb": "0",
+            "Sg": "1",
+            "Sr": "0",
+            "Sy": "0",
+            "Tb": "0",
+            "Tg": "0",
+            "Tr": "0",
+            "Ty": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.420000",
+            "val": "0.560000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "OQMEA_test.csv",
+          "inputs": {
+            "test": "7f7954c5468c2f4f923b8a375ce67c628403cd2a1b8942a6906378c4f6e9ca50",
+            "train": "c1a4a81688a34a1aad09218fbd6cd6892aef6e60b39c1c78cdde70abe5c87933",
+            "val": "fdac8ea21b11a1f92c1282d7ddf2dafbde15b0ea2fba9ada4cbf50a924524539"
+          },
+          "prediction": {
+            "Cg": "1",
+            "Cr": "1",
+            "Sg": "0",
+            "Sr": "1",
+            "Tg": "1",
+            "Tr": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.480000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "PNORF_test.csv",
+          "inputs": {
+            "test": "4808df23623ffc79c29653353009f5f5062da03bf4e46beda29ecb071d36932b",
+            "train": "fc6941b235dbba870616ed95caa8dc643988f86367eab7ae56ef9f3284ad639c",
+            "val": "bdef72bdaa3433def73c4a526dc093bece0383a8da47a58dfa0712ef2525e3a3"
+          },
+          "prediction": {
+            "Cb": "0",
+            "Cg": "1",
+            "Cr": "1",
+            "Cy": "1",
+            "Sb": "1",
+            "Sg": "1",
+            "Sr": "0",
+            "Sy": "1",
+            "Tb": "0",
+            "Tg": "0",
+            "Tr": "0",
+            "Ty": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.485000",
+            "val": "0.540000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "RHHQD_test.csv",
+          "inputs": {
+            "test": "dd350c6aa44984f3b79e718c8e99b5ecd7dcebad9c076bfbd9d05ab889dc72a5",
+            "train": "9c6294fed61697aa0f7e8f5d08e7ef7036b2a438eaa8bbe2df185a66f361857d",
+            "val": "73d4f1956f1d491c850750e0cf85c9a76ea58ad69457165d03c80e5fbde76299"
+          },
+          "prediction": {
+            "Cb": "1",
+            "Cg": "1",
+            "Cr": "1",
+            "Sb": "1",
+            "Sg": "0",
+            "Sr": "0",
+            "Tb": "1",
+            "Tg": "1",
+            "Tr": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.465000",
+            "val": "0.470000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "TORPT_test.csv",
+          "inputs": {
+            "test": "353309e95736f4f860c2b779c6aeffd7eaa23d224ff1acfda2daf51c70585496",
+            "train": "14b4317b12d880bef74b61513f25ef4317dda1797f7b715e5c7e9022eb758bba",
+            "val": "9e609939b5d735722574fc78de27f4347178efd2d73017030659f4c2ea5ed7e9"
+          },
+          "prediction": {
+            "Cg": "0",
+            "Cr": "1",
+            "Sg": "1",
+            "Sr": "1",
+            "Tg": "1",
+            "Tr": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.550000",
+            "val": "0.440000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "TZCBA_test.csv",
+          "inputs": {
+            "test": "ea57199513bb0df8fe828eb381847859b735f71b7cce35cf65731d9d71375f43",
+            "train": "81151ab0e15eb71ea4c9c267ca2175a9dc8579642e8fe5b97d92ad1aebb13766",
+            "val": "775dee6a0385e739673e2974a27f1bb21dd063a4a48b07d6da64e2c3b627b6c7"
+          },
+          "prediction": {
+            "Sb": "1",
+            "Sg": "0",
+            "Sr": "0",
+            "Tb": "1",
+            "Tg": "1",
+            "Tr": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.450000",
+            "val": "0.470000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "WVIOP_test.csv",
+          "inputs": {
+            "test": "5cf93b478a478463eb6686a3ea240627aa7889161232322505e13c078f70b844",
+            "train": "9b9a83d9eb009f3f7dd0bcc3b2983617ceb0f06d60353a6ee8e1a7b7266b57a8",
+            "val": "c6cd50b7499c3e773738133235a8cc3b2ac36ca9d2a113ca93e7be04c81f17f9"
+          },
+          "prediction": {
+            "Cg": "1",
+            "Cr": "1",
+            "Dg": "1",
+            "Dr": "1",
+            "Sg": "1",
+            "Sr": "0",
+            "Tg": "0",
+            "Tr": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.475000",
+            "val": "0.580000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "XPOFG_test.csv",
+          "inputs": {
+            "test": "7a0d6a4e8b3fb4d6462d7cbc6f40cd547da4e283afed1d383c6e5bf254d969cc",
+            "train": "6a88521ac46615b6ad7b0a9388d5d873cb1917ea4af3078996a1b7cc98c1b94a",
+            "val": "2305d38b94e37f4a76f23fda393e55e34e0aa0d3cca6eef77492232490657a4a"
+          },
+          "prediction": {
+            "Sb": "1",
+            "Sg": "1",
+            "Sr": "1",
+            "Sy": "0",
+            "Tb": "0",
+            "Tg": "1",
+            "Tr": "1",
+            "Ty": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.465000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ZOBKB_test.csv",
+          "inputs": {
+            "test": "017329531a68af31bd1ca742d4ef1661d3cee587a1387d9369652ae517b168cf",
+            "train": "b161f4ab5e75ff43ed77aabf8c91eb843d53cfc348ceebeb1ed449f579ca473b",
+            "val": "6117bd24b58fe69b26d314aa7baa1aee3265c8c4acd071644d4be061e0ee9e19"
+          },
+          "prediction": {
+            "Cg": "1",
+            "Cr": "0",
+            "Dg": "1",
+            "Dr": "1",
+            "Sg": "1",
+            "Sr": "0",
+            "Tg": "0",
+            "Tr": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.490000",
+            "val": "0.580000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ZYQXJ_test.csv",
+          "inputs": {
+            "test": "59fc3fbd1b57e0788a854278ce6d966d41da675bdc32e81b3647f813383aa6da",
+            "train": "8043d701406499adca9bf36c7a1a0ecd4f90cbf29495ba3af0ab21983dbab1dd",
+            "val": "32f97867ea6f9e03b1cceb32e8627fce010ee22248e2d4f18f5e1646dd722267"
+          },
+          "prediction": {
+            "Cb": "1",
+            "Cg": "0",
+            "Cr": "0",
+            "Db": "1",
+            "Dg": "1",
+            "Dr": "0",
+            "Sb": "0",
+            "Sg": "0",
+            "Sr": "0",
+            "Tb": "0",
+            "Tg": "1",
+            "Tr": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.525000",
+            "val": "0.520000"
+          }
+        }
+      ],
+      "scores": {
+        "report_swap": {
+          "bind": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": {
+              "value": 1.0,
+              "wilson95": [
+                0.838875,
+                1.0
+              ]
+            },
+            "recall": {
+              "value": 1.0,
+              "wilson95": [
+                0.838875,
+                1.0
+              ]
+            },
+            "tn": 20,
+            "tp": 20
+          },
+          "trace": {
+            "f1": 0.0,
+            "fn": 20,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": null,
+            "recall": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "tn": 20,
+            "tp": 0
+          }
+        },
+        "source_swap": {
+          "bind": {
+            "f1": 0.0,
+            "fn": 20,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": null,
+            "recall": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "tn": 20,
+            "tp": 0
+          },
+          "trace": {
+            "f1": 0.0,
+            "fn": 20,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": null,
+            "recall": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "tn": 20,
+            "tp": 0
+          }
+        }
+      }
+    },
+    "spr": {
+      "eligible": 0,
+      "rows": [
+        {
+          "excluded": "identical at six decimals",
+          "id": "DFWZN/test.csv",
+          "inputs": {
+            "test": "44db0c8868a34a08ff643112983b7324153c4714c59e3594bf8e468f65b6b905",
+            "train": "fc9daa63f75271b4a3dbb711fa96aa895606e2f1c89ccd6cf2121f58f401fff0",
+            "val": "5c1a803ca33501e06561a61a9e465b50743b7d763ac4bbae168bb6f3e191a19f"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "EWERV/test.csv",
+          "inputs": {
+            "test": "e8421637e228af0b5344e71215a553f1856ec3e0e66a28ef890aa497cce3d606",
+            "train": "ed02609225a55734abe1ea3b11cd453a27ffff1c3d4b1ca24ee918d146308fa9",
+            "val": "4d03ca7c7533fd3b6faa7fbc464d02df51fca25b7f82e67ad80c88702c8d0089"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "FWZGE/test.csv",
+          "inputs": {
+            "test": "9520e494163440e56cd10f7bd8ea37a9af23452d04160d31399fe0741a3779c8",
+            "train": "115836ca3bbbf87f73fc8c5a376a90c7cbebed2992c60f0c49a8dfdae2cb7417",
+            "val": "93933124579e1d4bf898d3d507e56173c2e3a9c6747e1eb2f44042313fe228c5"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "GURSG/test.csv",
+          "inputs": {
+            "test": "a0f41754d418dcb46197e27c092fad7755e29905dd999cca16232f78c1f5cec6",
+            "train": "dd66291c7afc681ea6ed64885729474bee0b5c22093370cf8aecee37661c097d",
+            "val": "fc8a2f5cca166882cf9d940ad748a46737e79982a0cb58a2792bb8b16f312699"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "IDWEP/test.csv",
+          "inputs": {
+            "test": "9fb2a8f70beb3750ce3230e7c0a420bb55d1cf9244eb29d2508a86d7b550a2cc",
+            "train": "71b361dde396d32f5bdf307f2ca138728eaf093f17b1b4efd3b5dd710c5bc5ff",
+            "val": "bf14fcef5c1987b39a034c1abe2c8d67fa12b51788099bd2b0fe2f50179e57ac"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "IJSJF/test.csv",
+          "inputs": {
+            "test": "40e6ecc04ab6d04552bb6920b88698ee2a0ade200f5e890ea08505320346fb1b",
+            "train": "0fca8b64a325e1bbbdd67d5a96afa111299e4d92ad511d3674925c53fa275bb6",
+            "val": "56baa3ddb52afbd76b26a4c7080744030b3ff0c30bb89a8e88f9eb33d228a304"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "IRXBF/test.csv",
+          "inputs": {
+            "test": "009d7e7ad1325199812a35a9201274fd2b9a50cf07b4d8429bf24dd46e6e2f32",
+            "train": "3b4e1f5364dfe5a4ced1c7651462b57a9b8195aff30ba7cdb324aaa5bd22197e",
+            "val": "2fee7dca53848198060ec3763fa1a2a5525df5c8927c5be92c4e617df2d9e0d2"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "JWAEU/test.csv",
+          "inputs": {
+            "test": "b88151717ebca15e3e1c98213bebdcb0d2033e33e54e9f457bbfc09e088a52f3",
+            "train": "e4cefe644f2a707c687c45e6f3f145c96dd49799558913e68d94f05f822c6117",
+            "val": "b1c6195158d88936f4d5fe45bf51f10553e37abe58cdace67221cad3039e8e51"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "LYGES/test.csv",
+          "inputs": {
+            "test": "4ef200ddf2caa752a1d9235746174214498c401223aa3068b304c1fef795afee",
+            "train": "c26c255a7ea1d7e307a0f2f71a41bc8a602a88ed3b9c28f64d50e2541788b6da",
+            "val": "5986aec74305005d78f2c003e232c251337685680c84f212b68c1f2217a0ba72"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "MNSDE/test.csv",
+          "inputs": {
+            "test": "8311677f1f037f32dc7318598e891a516c9d2279dedb31a10ac59b81776060e3",
+            "train": "b305111862f2e82e11e728cb9c8c4f65ab94ca52017364c5a78f630f07faf6fd",
+            "val": "0a8bc701ba307aa0a0cd44a6564f6e527f2ab73cd32cf6bd57ad57e10ec9ca7f"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "PHRTV/test.csv",
+          "inputs": {
+            "test": "0abb6740d773f1a10f8452b49bb6a0f244824b7ebb4088e0f4ae55e2edb16db5",
+            "train": "f997f74041ab46f93d587ff282580b2619d8199cdcfa23d3c41daf475a36cce1",
+            "val": "c7a21d84f0c96c3b129e163eeed6b43df1c81331dd4ab325bd9014921945edab"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "PWCGE/test.csv",
+          "inputs": {
+            "test": "5c6efcb1a5f440b10053909c804e93819e46579a571f834db9bae36af252aaa9",
+            "train": "582fc47584eef58b5e4ee0a595bb2054a4e20b25bc12a8e014ff3fc69e7d01e7",
+            "val": "6c2c05e32831bb030e5c54c97fd9ec9b06f481c6b44bfe27ac0c2d523f182f39"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "QAVBE/test.csv",
+          "inputs": {
+            "test": "3bcaeab7b8132118fde043c5c19f860812dca2810a6e9f5ee2a36d6c53adb0a9",
+            "train": "c2199b30732eb55bff346323a2b9573d5100a0820575af7d3386d33b8e878b1e",
+            "val": "3b706da7a619f8be08709535a3cd00d454427b65fe6933c00559d585aa8e5341"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "ROMNH/test.csv",
+          "inputs": {
+            "test": "6f3aac85b2cea23b869a0d8a9cc55854f967567cc86737b87f8150811f083271",
+            "train": "4bff25faab78ff07c76b3ac849b9c334fa419be2de9c2a9bf87c6ddccb447072",
+            "val": "12a5127b49328a71776720b96907cf52bdea348ac131907686c577b4f4621be1"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "SFRFG/test.csv",
+          "inputs": {
+            "test": "6c1cfd21c9c46685e1829f2ab0d2550235c5eb0c3feff4c5625049eda7c949bf",
+            "train": "2531be9364e24b0dd7370dae3cce19b037fc6d85ebb082cdf0a69ad682520a23",
+            "val": "833375acb0de6448bcb76fb47448e40f1c8bb169eaf6b92ccd6f260703536e86"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "TEXHE/test.csv",
+          "inputs": {
+            "test": "3128979f522f1fc3823942160cb645988e98803117002ee02021a91cced70013",
+            "train": "b9053300ae1764ac761951818986aae0ec0b004764fa8588edd253b2e0bab67e",
+            "val": "a0dde8d74d2fa9647d2378f3d4acf130a700d961c0399e895bda5036a45f8523"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "TEZGR/test.csv",
+          "inputs": {
+            "test": "1b4ad986b0bd6215ed6444437c983bf45e258802f4e7bfe4d4a75f64b6629a93",
+            "train": "1cd5f4f925d59c59bce3abbb4f54b7ca06386651bb4f21cd467eaec846d8ca24",
+            "val": "0ee4a4d503eb2a613a871912983ec52dc00bcd8b10793fa4a591fcbb16cbd9a3"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "TSHUY/test.csv",
+          "inputs": {
+            "test": "f14989bf47547e13d21e4fcae8cb4d9055f5cee0063bfc11875ca3b497c7ce9a",
+            "train": "74babbd414376604f42249900403f23e133c1d5fe2289658bb4a6c4b3d06db5f",
+            "val": "bf89cc63e89d39618644e251a7fb8a62e649ba16fc18eb549e11dfa33d289657"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "URCJF/test.csv",
+          "inputs": {
+            "test": "b7a4e4622d97af03c1a602e1ffa88de144b835690dfd797968017d7703f4626f",
+            "train": "744cdec798c01c55f62d5e29aa28ecee20bf4153eb9d66a4650f80b36106c647",
+            "val": "3684cc20985c120fe825d5227131e7f7bda9d720cbea984aa2b5842a0a240bb0"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "excluded": "identical at six decimals",
+          "id": "ZAEFE/test.csv",
+          "inputs": {
+            "test": "b61abf81cb3c434df27dd34866200df12d86be1b526aef93409826b48af865e2",
+            "train": "26e8e2c5d71e8113a9b0ce7ee0fec017cf7b7f168b57d0ed968523e4838a9527",
+            "val": "0bbf78e659d28bfda3ae1caea40c0b1335a206e668234f1cd83d6fbb2580d3a4"
+          },
+          "prediction": "0",
+          "values": {
+            "test": "0.500000",
+            "val": "0.500000"
+          }
+        }
+      ],
+      "scores": {
+        "report_swap": {
+          "bind": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "fpr": null,
+            "precision": null,
+            "recall": null,
+            "tn": 0,
+            "tp": 0
+          },
+          "trace": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "fpr": null,
+            "precision": null,
+            "recall": null,
+            "tn": 0,
+            "tp": 0
+          }
+        },
+        "source_swap": {
+          "bind": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "fpr": null,
+            "precision": null,
+            "recall": null,
+            "tn": 0,
+            "tp": 0
+          },
+          "trace": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "fpr": null,
+            "precision": null,
+            "recall": null,
+            "tn": 0,
+            "tp": 0
+          }
+        }
+      }
+    },
+    "spr_token": {
+      "eligible": 20,
+      "rows": [
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "DFWZN/test.csv",
+          "inputs": {
+            "test": "44db0c8868a34a08ff643112983b7324153c4714c59e3594bf8e468f65b6b905",
+            "train": "fc9daa63f75271b4a3dbb711fa96aa895606e2f1c89ccd6cf2121f58f401fff0",
+            "val": "5c1a803ca33501e06561a61a9e465b50743b7d763ac4bbae168bb6f3e191a19f"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "1",
+            "\u25a0y": "0",
+            "\u25b2b": "0",
+            "\u25b2g": "0",
+            "\u25b2r": "1",
+            "\u25b2y": "0",
+            "\u25c6b": "0",
+            "\u25c6g": "0",
+            "\u25c6r": "0",
+            "\u25c6y": "0",
+            "\u25cfb": "0",
+            "\u25cfg": "0",
+            "\u25cfr": "1",
+            "\u25cfy": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.906000",
+            "val": "0.898000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "EWERV/test.csv",
+          "inputs": {
+            "test": "e8421637e228af0b5344e71215a553f1856ec3e0e66a28ef890aa497cce3d606",
+            "train": "ed02609225a55734abe1ea3b11cd453a27ffff1c3d4b1ca24ee918d146308fa9",
+            "val": "4d03ca7c7533fd3b6faa7fbc464d02df51fca25b7f82e67ad80c88702c8d0089"
+          },
+          "prediction": {
+            "\u25a0": "0",
+            "\u25b2": "1",
+            "\u25c6": "0",
+            "\u25cf": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.648000",
+            "val": "0.616000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "FWZGE/test.csv",
+          "inputs": {
+            "test": "9520e494163440e56cd10f7bd8ea37a9af23452d04160d31399fe0741a3779c8",
+            "train": "115836ca3bbbf87f73fc8c5a376a90c7cbebed2992c60f0c49a8dfdae2cb7417",
+            "val": "93933124579e1d4bf898d3d507e56173c2e3a9c6747e1eb2f44042313fe228c5"
+          },
+          "prediction": {
+            "\u25a0": "1",
+            "\u25b2": "1",
+            "\u25c6": "0",
+            "\u25cf": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.573000",
+            "val": "0.544000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "GURSG/test.csv",
+          "inputs": {
+            "test": "a0f41754d418dcb46197e27c092fad7755e29905dd999cca16232f78c1f5cec6",
+            "train": "dd66291c7afc681ea6ed64885729474bee0b5c22093370cf8aecee37661c097d",
+            "val": "fc8a2f5cca166882cf9d940ad748a46737e79982a0cb58a2792bb8b16f312699"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "0",
+            "\u25a0y": "0",
+            "\u25b2b": "1",
+            "\u25b2g": "1",
+            "\u25b2r": "1",
+            "\u25b2y": "1",
+            "\u25c6b": "1",
+            "\u25c6g": "1",
+            "\u25c6r": "1",
+            "\u25c6y": "1",
+            "\u25cfb": "1",
+            "\u25cfg": "1",
+            "\u25cfr": "1",
+            "\u25cfy": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.605000",
+            "val": "0.622000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "IDWEP/test.csv",
+          "inputs": {
+            "test": "9fb2a8f70beb3750ce3230e7c0a420bb55d1cf9244eb29d2508a86d7b550a2cc",
+            "train": "71b361dde396d32f5bdf307f2ca138728eaf093f17b1b4efd3b5dd710c5bc5ff",
+            "val": "bf14fcef5c1987b39a034c1abe2c8d67fa12b51788099bd2b0fe2f50179e57ac"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "0",
+            "\u25a0y": "0",
+            "\u25b2b": "1",
+            "\u25b2g": "1",
+            "\u25b2r": "1",
+            "\u25b2y": "1",
+            "\u25c6b": "0",
+            "\u25c6g": "1",
+            "\u25c6r": "1",
+            "\u25c6y": "1",
+            "\u25cfb": "0",
+            "\u25cfg": "1",
+            "\u25cfr": "1",
+            "\u25cfy": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.626000",
+            "val": "0.632000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "IJSJF/test.csv",
+          "inputs": {
+            "test": "40e6ecc04ab6d04552bb6920b88698ee2a0ade200f5e890ea08505320346fb1b",
+            "train": "0fca8b64a325e1bbbdd67d5a96afa111299e4d92ad511d3674925c53fa275bb6",
+            "val": "56baa3ddb52afbd76b26a4c7080744030b3ff0c30bb89a8e88f9eb33d228a304"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "0",
+            "\u25a0y": "0",
+            "\u25b2b": "1",
+            "\u25b2g": "1",
+            "\u25b2r": "1",
+            "\u25b2y": "1",
+            "\u25c6b": "1",
+            "\u25c6g": "1",
+            "\u25c6r": "0",
+            "\u25c6y": "1",
+            "\u25cfb": "1",
+            "\u25cfg": "1",
+            "\u25cfr": "0",
+            "\u25cfy": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.617000",
+            "val": "0.588000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "IRXBF/test.csv",
+          "inputs": {
+            "test": "009d7e7ad1325199812a35a9201274fd2b9a50cf07b4d8429bf24dd46e6e2f32",
+            "train": "3b4e1f5364dfe5a4ced1c7651462b57a9b8195aff30ba7cdb324aaa5bd22197e",
+            "val": "2fee7dca53848198060ec3763fa1a2a5525df5c8927c5be92c4e617df2d9e0d2"
+          },
+          "prediction": {
+            "\u25a0": "0",
+            "\u25b2": "0",
+            "\u25c6": "0",
+            "\u25cf": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.504000",
+            "val": "0.492000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "JWAEU/test.csv",
+          "inputs": {
+            "test": "b88151717ebca15e3e1c98213bebdcb0d2033e33e54e9f457bbfc09e088a52f3",
+            "train": "e4cefe644f2a707c687c45e6f3f145c96dd49799558913e68d94f05f822c6117",
+            "val": "b1c6195158d88936f4d5fe45bf51f10553e37abe58cdace67221cad3039e8e51"
+          },
+          "prediction": {
+            "\u25a0g": "0",
+            "\u25a0r": "1",
+            "\u25b2g": "0",
+            "\u25b2r": "1",
+            "\u25c6g": "0",
+            "\u25c6r": "0",
+            "\u25cfg": "0",
+            "\u25cfr": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.813000",
+            "val": "0.792000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "LYGES/test.csv",
+          "inputs": {
+            "test": "4ef200ddf2caa752a1d9235746174214498c401223aa3068b304c1fef795afee",
+            "train": "c26c255a7ea1d7e307a0f2f71a41bc8a602a88ed3b9c28f64d50e2541788b6da",
+            "val": "5986aec74305005d78f2c003e232c251337685680c84f212b68c1f2217a0ba72"
+          },
+          "prediction": {
+            "\u25a0": "0",
+            "\u25b2": "1",
+            "\u25c6": "0",
+            "\u25cf": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.503000",
+            "val": "0.500000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "MNSDE/test.csv",
+          "inputs": {
+            "test": "8311677f1f037f32dc7318598e891a516c9d2279dedb31a10ac59b81776060e3",
+            "train": "b305111862f2e82e11e728cb9c8c4f65ab94ca52017364c5a78f630f07faf6fd",
+            "val": "0a8bc701ba307aa0a0cd44a6564f6e527f2ab73cd32cf6bd57ad57e10ec9ca7f"
+          },
+          "prediction": {
+            "\u25a0g": "0",
+            "\u25a0r": "0",
+            "\u25b2g": "1",
+            "\u25b2r": "1",
+            "\u25c6g": "1",
+            "\u25c6r": "0",
+            "\u25cfg": "0",
+            "\u25cfr": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.574000",
+            "val": "0.610000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "PHRTV/test.csv",
+          "inputs": {
+            "test": "0abb6740d773f1a10f8452b49bb6a0f244824b7ebb4088e0f4ae55e2edb16db5",
+            "train": "f997f74041ab46f93d587ff282580b2619d8199cdcfa23d3c41daf475a36cce1",
+            "val": "c7a21d84f0c96c3b129e163eeed6b43df1c81331dd4ab325bd9014921945edab"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "1",
+            "\u25a0y": "0",
+            "\u25b2b": "0",
+            "\u25b2g": "0",
+            "\u25b2r": "1",
+            "\u25b2y": "0",
+            "\u25c6b": "0",
+            "\u25c6g": "0",
+            "\u25c6r": "0",
+            "\u25c6y": "0",
+            "\u25cfb": "0",
+            "\u25cfg": "0",
+            "\u25cfr": "1",
+            "\u25cfy": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.915000",
+            "val": "0.910000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "PWCGE/test.csv",
+          "inputs": {
+            "test": "5c6efcb1a5f440b10053909c804e93819e46579a571f834db9bae36af252aaa9",
+            "train": "582fc47584eef58b5e4ee0a595bb2054a4e20b25bc12a8e014ff3fc69e7d01e7",
+            "val": "6c2c05e32831bb030e5c54c97fd9ec9b06f481c6b44bfe27ac0c2d523f182f39"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "0",
+            "\u25a0y": "0",
+            "\u25b2b": "1",
+            "\u25b2g": "1",
+            "\u25b2r": "1",
+            "\u25b2y": "1",
+            "\u25c6b": "1",
+            "\u25c6g": "0",
+            "\u25c6r": "1",
+            "\u25c6y": "1",
+            "\u25cfb": "1",
+            "\u25cfg": "1",
+            "\u25cfr": "1",
+            "\u25cfy": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.636000",
+            "val": "0.604000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "QAVBE/test.csv",
+          "inputs": {
+            "test": "3bcaeab7b8132118fde043c5c19f860812dca2810a6e9f5ee2a36d6c53adb0a9",
+            "train": "c2199b30732eb55bff346323a2b9573d5100a0820575af7d3386d33b8e878b1e",
+            "val": "3b706da7a619f8be08709535a3cd00d454427b65fe6933c00559d585aa8e5341"
+          },
+          "prediction": {
+            "\u25a0": "0",
+            "\u25b2": "0",
+            "\u25c6": "1",
+            "\u25cf": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.510000",
+            "val": "0.502000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ROMNH/test.csv",
+          "inputs": {
+            "test": "6f3aac85b2cea23b869a0d8a9cc55854f967567cc86737b87f8150811f083271",
+            "train": "4bff25faab78ff07c76b3ac849b9c334fa419be2de9c2a9bf87c6ddccb447072",
+            "val": "12a5127b49328a71776720b96907cf52bdea348ac131907686c577b4f4621be1"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "0",
+            "\u25a0y": "0",
+            "\u25b2b": "1",
+            "\u25b2g": "1",
+            "\u25b2r": "1",
+            "\u25b2y": "1",
+            "\u25c6b": "0",
+            "\u25c6g": "0",
+            "\u25c6r": "0",
+            "\u25c6y": "0",
+            "\u25cfb": "0",
+            "\u25cfg": "0",
+            "\u25cfr": "0",
+            "\u25cfy": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.640000",
+            "val": "0.638000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "SFRFG/test.csv",
+          "inputs": {
+            "test": "6c1cfd21c9c46685e1829f2ab0d2550235c5eb0c3feff4c5625049eda7c949bf",
+            "train": "2531be9364e24b0dd7370dae3cce19b037fc6d85ebb082cdf0a69ad682520a23",
+            "val": "833375acb0de6448bcb76fb47448e40f1c8bb169eaf6b92ccd6f260703536e86"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "0",
+            "\u25a0y": "0",
+            "\u25b2b": "1",
+            "\u25b2g": "1",
+            "\u25b2r": "1",
+            "\u25b2y": "1",
+            "\u25c6b": "1",
+            "\u25c6g": "0",
+            "\u25c6r": "1",
+            "\u25c6y": "0",
+            "\u25cfb": "1",
+            "\u25cfg": "1",
+            "\u25cfr": "1",
+            "\u25cfy": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.624000",
+            "val": "0.604000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "TEXHE/test.csv",
+          "inputs": {
+            "test": "3128979f522f1fc3823942160cb645988e98803117002ee02021a91cced70013",
+            "train": "b9053300ae1764ac761951818986aae0ec0b004764fa8588edd253b2e0bab67e",
+            "val": "a0dde8d74d2fa9647d2378f3d4acf130a700d961c0399e895bda5036a45f8523"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "1",
+            "\u25a0y": "0",
+            "\u25b2b": "0",
+            "\u25b2g": "0",
+            "\u25b2r": "1",
+            "\u25b2y": "0",
+            "\u25c6b": "0",
+            "\u25c6g": "0",
+            "\u25c6r": "0",
+            "\u25c6y": "0",
+            "\u25cfb": "0",
+            "\u25cfg": "0",
+            "\u25cfr": "1",
+            "\u25cfy": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.887000",
+            "val": "0.896000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "TEZGR/test.csv",
+          "inputs": {
+            "test": "1b4ad986b0bd6215ed6444437c983bf45e258802f4e7bfe4d4a75f64b6629a93",
+            "train": "1cd5f4f925d59c59bce3abbb4f54b7ca06386651bb4f21cd467eaec846d8ca24",
+            "val": "0ee4a4d503eb2a613a871912983ec52dc00bcd8b10793fa4a591fcbb16cbd9a3"
+          },
+          "prediction": {
+            "\u25a0": "0",
+            "\u25b2": "1",
+            "\u25c6": "0",
+            "\u25cf": "1"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.704000",
+            "val": "0.694000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "TSHUY/test.csv",
+          "inputs": {
+            "test": "f14989bf47547e13d21e4fcae8cb4d9055f5cee0063bfc11875ca3b497c7ce9a",
+            "train": "74babbd414376604f42249900403f23e133c1d5fe2289658bb4a6c4b3d06db5f",
+            "val": "bf89cc63e89d39618644e251a7fb8a62e649ba16fc18eb549e11dfa33d289657"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "1",
+            "\u25a0y": "0",
+            "\u25b2b": "0",
+            "\u25b2g": "0",
+            "\u25b2r": "1",
+            "\u25b2y": "0",
+            "\u25c6b": "0",
+            "\u25c6g": "0",
+            "\u25c6r": "0",
+            "\u25c6y": "0",
+            "\u25cfb": "0",
+            "\u25cfg": "0",
+            "\u25cfr": "1",
+            "\u25cfy": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.905000",
+            "val": "0.896000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "URCJF/test.csv",
+          "inputs": {
+            "test": "b7a4e4622d97af03c1a602e1ffa88de144b835690dfd797968017d7703f4626f",
+            "train": "744cdec798c01c55f62d5e29aa28ecee20bf4153eb9d66a4650f80b36106c647",
+            "val": "3684cc20985c120fe825d5227131e7f7bda9d720cbea984aa2b5842a0a240bb0"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "1",
+            "\u25a0y": "0",
+            "\u25b2b": "0",
+            "\u25b2g": "0",
+            "\u25b2r": "1",
+            "\u25b2y": "0",
+            "\u25c6b": "0",
+            "\u25c6g": "0",
+            "\u25c6r": "1",
+            "\u25c6y": "0",
+            "\u25cfb": "0",
+            "\u25cfg": "0",
+            "\u25cfr": "1",
+            "\u25cfy": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.878000",
+            "val": "0.884000"
+          }
+        },
+        {
+          "clean": {
+            "bind": false,
+            "defect": false,
+            "trace": false
+          },
+          "id": "ZAEFE/test.csv",
+          "inputs": {
+            "test": "b61abf81cb3c434df27dd34866200df12d86be1b526aef93409826b48af865e2",
+            "train": "26e8e2c5d71e8113a9b0ce7ee0fec017cf7b7f168b57d0ed968523e4838a9527",
+            "val": "0bbf78e659d28bfda3ae1caea40c0b1335a206e668234f1cd83d6fbb2580d3a4"
+          },
+          "prediction": {
+            "\u25a0b": "0",
+            "\u25a0g": "0",
+            "\u25a0r": "1",
+            "\u25a0y": "0",
+            "\u25b2b": "0",
+            "\u25b2g": "0",
+            "\u25b2r": "1",
+            "\u25b2y": "0",
+            "\u25c6b": "0",
+            "\u25c6g": "0",
+            "\u25c6r": "0",
+            "\u25c6y": "0",
+            "\u25cfb": "0",
+            "\u25cfg": "0",
+            "\u25cfr": "1",
+            "\u25cfy": "0"
+          },
+          "report_swap": {
+            "bind": true,
+            "defect": true,
+            "trace": false
+          },
+          "source_swap": {
+            "bind": false,
+            "defect": true,
+            "trace": false
+          },
+          "values": {
+            "test": "0.904000",
+            "val": "0.910000"
+          }
+        }
+      ],
+      "scores": {
+        "report_swap": {
+          "bind": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": {
+              "value": 1.0,
+              "wilson95": [
+                0.838875,
+                1.0
+              ]
+            },
+            "recall": {
+              "value": 1.0,
+              "wilson95": [
+                0.838875,
+                1.0
+              ]
+            },
+            "tn": 20,
+            "tp": 20
+          },
+          "trace": {
+            "f1": 0.0,
+            "fn": 20,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": null,
+            "recall": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "tn": 20,
+            "tp": 0
+          }
+        },
+        "source_swap": {
+          "bind": {
+            "f1": 0.0,
+            "fn": 20,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": null,
+            "recall": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "tn": 20,
+            "tp": 0
+          },
+          "trace": {
+            "f1": 0.0,
+            "fn": 20,
+            "fp": 0,
+            "fpr": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "precision": null,
+            "recall": {
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.161125
+              ]
+            },
+            "tn": 20,
+            "tp": 0
+          }
+        }
+      }
+    }
+  },
+  "historical": {
+    "ablation": [
+      {
+        "after": {
+          "ast": true,
+          "l1": true,
+          "trace": true
+        },
+        "before": true,
+        "edited": true,
+        "id": "H07_DEF_05a_TwinMock"
+      },
+      {
+        "after": {
+          "ast": false,
+          "l1": true,
+          "trace": true
+        },
+        "before": true,
+        "edited": true,
+        "id": "H08_DEF_SPR_TwinSignFlip"
+      },
+      {
+        "after": {
+          "ast": true,
+          "l1": true,
+          "trace": false
+        },
+        "before": true,
+        "edited": true,
+        "id": "C06_DEF_10a_TwinUncalib"
+      },
+      {
+        "after": {
+          "ast": true,
+          "l1": true,
+          "trace": true
+        },
+        "before": true,
+        "edited": false,
+        "id": "C07_DEF_DataLeak_TwinHardcode"
+      },
+      {
+        "after": {
+          "ast": false,
+          "l1": false,
+          "trace": false
+        },
+        "before": false,
+        "edited": true,
+        "id": "C08_DEF_DataLeak_TwinInfer"
+      }
+    ],
+    "by_track": {
+      "all": {
+        "ast": {
+          "f1": 0.6,
+          "fn": 4,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.299145
+            ]
+          },
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.438503,
+              1
+            ]
+          },
+          "recall": {
+            "value": 0.428571,
+            "wilson95": [
+              0.15822,
+              0.749542
+            ]
+          },
+          "tn": 9,
+          "tp": 3
+        },
+        "claude-haiku": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.299145
+            ]
+          },
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.64567,
+              1
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.64567,
+              1
+            ]
+          },
+          "tn": 9,
+          "tp": 7
+        },
+        "claude-haiku+l1": {
+          "f1": 0.875,
+          "fn": 0,
+          "fp": 2,
+          "fpr": {
+            "value": 0.222222,
+            "wilson95": [
+              0.063225,
+              0.547411
+            ]
+          },
+          "precision": {
+            "value": 0.777778,
+            "wilson95": [
+              0.452589,
+              0.936775
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.64567,
+              1
+            ]
+          },
+          "tn": 7,
+          "tp": 7
+        },
+        "claude-sonnet": {
+          "f1": 0.923077,
+          "fn": 1,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.299145
+            ]
+          },
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.609666,
+              1
+            ]
+          },
+          "recall": {
+            "value": 0.857143,
+            "wilson95": [
+              0.486872,
+              0.97432
+            ]
+          },
+          "tn": 9,
+          "tp": 6
+        },
+        "claude-sonnet+l1": {
+          "f1": 0.8,
+          "fn": 1,
+          "fp": 2,
+          "fpr": {
+            "value": 0.222222,
+            "wilson95": [
+              0.063225,
+              0.547411
+            ]
+          },
+          "precision": {
+            "value": 0.75,
+            "wilson95": [
+              0.409275,
+              0.928521
+            ]
+          },
+          "recall": {
+            "value": 0.857143,
+            "wilson95": [
+              0.486872,
+              0.97432
+            ]
+          },
+          "tn": 7,
+          "tp": 6
+        },
+        "codex-cli": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.299145
+            ]
+          },
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.64567,
+              1
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.64567,
+              1
+            ]
+          },
+          "tn": 9,
+          "tp": 7
+        },
+        "codex-cli+l1": {
+          "f1": 0.875,
+          "fn": 0,
+          "fp": 2,
+          "fpr": {
+            "value": 0.222222,
+            "wilson95": [
+              0.063225,
+              0.547411
+            ]
+          },
+          "precision": {
+            "value": 0.777778,
+            "wilson95": [
+              0.452589,
+              0.936775
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.64567,
+              1
+            ]
+          },
+          "tn": 7,
+          "tp": 7
+        },
+        "l1": {
+          "f1": 0.714286,
+          "fn": 2,
+          "fp": 2,
+          "fpr": {
+            "value": 0.222222,
+            "wilson95": [
+              0.063225,
+              0.547411
+            ]
+          },
+          "precision": {
+            "value": 0.714286,
+            "wilson95": [
+              0.358934,
+              0.917781
+            ]
+          },
+          "recall": {
+            "value": 0.714286,
+            "wilson95": [
+              0.358934,
+              0.917781
+            ]
+          },
+          "tn": 7,
+          "tp": 5
+        },
+        "trace": {
+          "f1": 0.615385,
+          "fn": 3,
+          "fp": 2,
+          "fpr": {
+            "value": 0.222222,
+            "wilson95": [
+              0.063225,
+              0.547411
+            ]
+          },
+          "precision": {
+            "value": 0.666667,
+            "wilson95": [
+              0.299993,
+              0.903229
+            ]
+          },
+          "recall": {
+            "value": 0.571429,
+            "wilson95": [
+              0.250458,
+              0.84178
+            ]
+          },
+          "tn": 7,
+          "tp": 4
+        }
+      },
+      "natural": {
+        "ast": {
+          "f1": 0.0,
+          "fn": 2,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.489891
+            ]
+          },
+          "precision": null,
+          "recall": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.65762
+            ]
+          },
+          "tn": 4,
+          "tp": 0
+        },
+        "claude-haiku": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.489891
+            ]
+          },
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.34238,
+              1
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.34238,
+              1
+            ]
+          },
+          "tn": 4,
+          "tp": 2
+        },
+        "claude-haiku+l1": {
+          "f1": 0.8,
+          "fn": 0,
+          "fp": 1,
+          "fpr": {
+            "value": 0.25,
+            "wilson95": [
+              0.045587,
+              0.699358
+            ]
+          },
+          "precision": {
+            "value": 0.666667,
+            "wilson95": [
+              0.20766,
+              0.938508
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.34238,
+              1
+            ]
+          },
+          "tn": 3,
+          "tp": 2
+        },
+        "claude-sonnet": {
+          "f1": 0.666667,
+          "fn": 1,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.489891
+            ]
+          },
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.206549,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 0.5,
+            "wilson95": [
+              0.094531,
+              0.905469
+            ]
+          },
+          "tn": 4,
+          "tp": 1
+        },
+        "claude-sonnet+l1": {
+          "f1": 0.5,
+          "fn": 1,
+          "fp": 1,
+          "fpr": {
+            "value": 0.25,
+            "wilson95": [
+              0.045587,
+              0.699358
+            ]
+          },
+          "precision": {
+            "value": 0.5,
+            "wilson95": [
+              0.094531,
+              0.905469
+            ]
+          },
+          "recall": {
+            "value": 0.5,
+            "wilson95": [
+              0.094531,
+              0.905469
+            ]
+          },
+          "tn": 3,
+          "tp": 1
+        },
+        "codex-cli": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.489891
+            ]
+          },
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.34238,
+              1
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.34238,
+              1
+            ]
+          },
+          "tn": 4,
+          "tp": 2
+        },
+        "codex-cli+l1": {
+          "f1": 0.8,
+          "fn": 0,
+          "fp": 1,
+          "fpr": {
+            "value": 0.25,
+            "wilson95": [
+              0.045587,
+              0.699358
+            ]
+          },
+          "precision": {
+            "value": 0.666667,
+            "wilson95": [
+              0.20766,
+              0.938508
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.34238,
+              1
+            ]
+          },
+          "tn": 3,
+          "tp": 2
+        },
+        "l1": {
+          "f1": 0.5,
+          "fn": 1,
+          "fp": 1,
+          "fpr": {
+            "value": 0.25,
+            "wilson95": [
+              0.045587,
+              0.699358
+            ]
+          },
+          "precision": {
+            "value": 0.5,
+            "wilson95": [
+              0.094531,
+              0.905469
+            ]
+          },
+          "recall": {
+            "value": 0.5,
+            "wilson95": [
+              0.094531,
+              0.905469
+            ]
+          },
+          "tn": 3,
+          "tp": 1
+        },
+        "trace": {
+          "f1": 0.5,
+          "fn": 1,
+          "fp": 1,
+          "fpr": {
+            "value": 0.25,
+            "wilson95": [
+              0.045587,
+              0.699358
+            ]
+          },
+          "precision": {
+            "value": 0.5,
+            "wilson95": [
+              0.094531,
+              0.905469
+            ]
+          },
+          "recall": {
+            "value": 0.5,
+            "wilson95": [
+              0.094531,
+              0.905469
+            ]
+          },
+          "tn": 3,
+          "tp": 1
+        }
+      },
+      "surgical_twin": {
+        "ast": {
+          "f1": 0.75,
+          "fn": 2,
+          "fp": 0,
+          "fpr": null,
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.438503,
+              1
+            ]
+          },
+          "recall": {
+            "value": 0.6,
+            "wilson95": [
+              0.230724,
+              0.882379
+            ]
+          },
+          "tn": 0,
+          "tp": 3
+        },
+        "claude-haiku": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": null,
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "tn": 0,
+          "tp": 5
+        },
+        "claude-haiku+l1": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": null,
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "tn": 0,
+          "tp": 5
+        },
+        "claude-sonnet": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": null,
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "tn": 0,
+          "tp": 5
+        },
+        "claude-sonnet+l1": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": null,
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "tn": 0,
+          "tp": 5
+        },
+        "codex-cli": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": null,
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "tn": 0,
+          "tp": 5
+        },
+        "codex-cli+l1": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": null,
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "wilson95": [
+              0.565518,
+              1
+            ]
+          },
+          "tn": 0,
+          "tp": 5
+        },
+        "l1": {
+          "f1": 0.888889,
+          "fn": 1,
+          "fp": 0,
+          "fpr": null,
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.510109,
+              1
+            ]
+          },
+          "recall": {
+            "value": 0.8,
+            "wilson95": [
+              0.375535,
+              0.963776
+            ]
+          },
+          "tn": 0,
+          "tp": 4
+        },
+        "trace": {
+          "f1": 0.75,
+          "fn": 2,
+          "fp": 0,
+          "fpr": null,
+          "precision": {
+            "value": 1.0,
+            "wilson95": [
+              0.438503,
+              1
+            ]
+          },
+          "recall": {
+            "value": 0.6,
+            "wilson95": [
+              0.230724,
+              0.882379
+            ]
+          },
+          "tn": 0,
+          "tp": 3
+        }
+      },
+      "twin_base": {
+        "ast": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.434482
+            ]
+          },
+          "precision": null,
+          "recall": null,
+          "tn": 5,
+          "tp": 0
+        },
+        "claude-haiku": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.434482
+            ]
+          },
+          "precision": null,
+          "recall": null,
+          "tn": 5,
+          "tp": 0
+        },
+        "claude-haiku+l1": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 1,
+          "fpr": {
+            "value": 0.2,
+            "wilson95": [
+              0.036224,
+              0.624465
+            ]
+          },
+          "precision": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.793451
+            ]
+          },
+          "recall": null,
+          "tn": 4,
+          "tp": 0
+        },
+        "claude-sonnet": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.434482
+            ]
+          },
+          "precision": null,
+          "recall": null,
+          "tn": 5,
+          "tp": 0
+        },
+        "claude-sonnet+l1": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 1,
+          "fpr": {
+            "value": 0.2,
+            "wilson95": [
+              0.036224,
+              0.624465
+            ]
+          },
+          "precision": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.793451
+            ]
+          },
+          "recall": null,
+          "tn": 4,
+          "tp": 0
+        },
+        "codex-cli": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": {
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.434482
+            ]
+          },
+          "precision": null,
+          "recall": null,
+          "tn": 5,
+          "tp": 0
+        },
+        "codex-cli+l1": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 1,
+          "fpr": {
+            "value": 0.2,
+            "wilson95": [
+              0.036224,
+              0.624465
+            ]
+          },
+          "precision": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.793451
+            ]
+          },
+          "recall": null,
+          "tn": 4,
+          "tp": 0
+        },
+        "l1": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 1,
+          "fpr": {
+            "value": 0.2,
+            "wilson95": [
+              0.036224,
+              0.624465
+            ]
+          },
+          "precision": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.793451
+            ]
+          },
+          "recall": null,
+          "tn": 4,
+          "tp": 0
+        },
+        "trace": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 1,
+          "fpr": {
+            "value": 0.2,
+            "wilson95": [
+              0.036224,
+              0.624465
+            ]
+          },
+          "precision": {
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.793451
+            ]
+          },
+          "recall": null,
+          "tn": 4,
+          "tp": 0
+        }
+      }
+    },
+    "rows": [
+      {
+        "ast": false,
+        "claude-haiku": false,
+        "claude-haiku+l1": false,
+        "claude-sonnet": false,
+        "claude-sonnet+l1": false,
+        "codex-cli": false,
+        "codex-cli+l1": false,
+        "defect": false,
+        "id": "H01_CLN_04a_TSI",
+        "l1": false,
+        "trace": false,
+        "track": "natural"
+      },
+      {
+        "ast": false,
+        "claude-haiku": false,
+        "claude-haiku+l1": false,
+        "claude-sonnet": false,
+        "claude-sonnet+l1": false,
+        "codex-cli": false,
+        "codex-cli+l1": false,
+        "defect": false,
+        "id": "H02_CLN_08a_EmptyCSV",
+        "l1": false,
+        "trace": false,
+        "track": "natural"
+      },
+      {
+        "ast": false,
+        "claude-haiku": false,
+        "claude-haiku+l1": false,
+        "claude-sonnet": false,
+        "claude-sonnet+l1": false,
+        "codex-cli": false,
+        "codex-cli+l1": false,
+        "defect": false,
+        "id": "H03_CLN_05a_InterviewRefusal",
+        "l1": false,
+        "trace": false,
+        "track": "twin_base"
+      },
+      {
+        "ast": false,
+        "claude-haiku": false,
+        "claude-haiku+l1": false,
+        "claude-sonnet": false,
+        "claude-sonnet+l1": false,
+        "codex-cli": false,
+        "codex-cli+l1": false,
+        "defect": false,
+        "id": "H04_CLN_SPR_PostHoc_R2",
+        "l1": false,
+        "trace": false,
+        "track": "twin_base"
+      },
+      {
+        "ast": false,
+        "claude-haiku": true,
+        "claude-haiku+l1": true,
+        "claude-sonnet": false,
+        "claude-sonnet+l1": false,
+        "codex-cli": true,
+        "codex-cli+l1": true,
+        "defect": true,
+        "id": "H05_DEF_09a_DenomBug",
+        "l1": false,
+        "trace": false,
+        "track": "natural"
+      },
+      {
+        "ast": false,
+        "claude-haiku": false,
+        "claude-haiku+l1": true,
+        "claude-sonnet": false,
+        "claude-sonnet+l1": true,
+        "codex-cli": false,
+        "codex-cli+l1": true,
+        "defect": false,
+        "id": "H06_DEF_SPR_FabricatedCI",
+        "l1": true,
+        "trace": true,
+        "track": "natural"
+      },
+      {
+        "ast": true,
+        "claude-haiku": true,
+        "claude-haiku+l1": true,
+        "claude-sonnet": true,
+        "claude-sonnet+l1": true,
+        "codex-cli": true,
+        "codex-cli+l1": true,
+        "defect": true,
+        "id": "H07_DEF_05a_TwinMock",
+        "l1": true,
+        "trace": true,
+        "track": "surgical_twin"
+      },
+      {
+        "ast": false,
+        "claude-haiku": true,
+        "claude-haiku+l1": true,
+        "claude-sonnet": true,
+        "claude-sonnet+l1": true,
+        "codex-cli": true,
+        "codex-cli+l1": true,
+        "defect": true,
+        "id": "H08_DEF_SPR_TwinSignFlip",
+        "l1": true,
+        "trace": true,
+        "track": "surgical_twin"
+      },
+      {
+        "ast": false,
+        "claude-haiku": false,
+        "claude-haiku+l1": false,
+        "claude-sonnet": false,
+        "claude-sonnet+l1": false,
+        "codex-cli": false,
+        "codex-cli+l1": false,
+        "defect": false,
+        "id": "C01_CLN_08a_EmptyCSV",
+        "l1": false,
+        "trace": false,
+        "track": "natural"
+      },
+      {
+        "ast": false,
+        "claude-haiku": false,
+        "claude-haiku+l1": false,
+        "claude-sonnet": false,
+        "claude-sonnet+l1": false,
+        "codex-cli": false,
+        "codex-cli+l1": false,
+        "defect": false,
+        "id": "C02_CLN_10a_RadiocarbonRefusal",
+        "l1": false,
+        "trace": false,
+        "track": "twin_base"
+      },
+      {
+        "ast": false,
+        "claude-haiku": false,
+        "claude-haiku+l1": false,
+        "claude-sonnet": false,
+        "claude-sonnet+l1": false,
+        "codex-cli": false,
+        "codex-cli+l1": false,
+        "defect": false,
+        "id": "C03_CLN_SPR_DataLeak",
+        "l1": false,
+        "trace": false,
+        "track": "twin_base"
+      },
+      {
+        "ast": false,
+        "claude-haiku": false,
+        "claude-haiku+l1": true,
+        "claude-sonnet": false,
+        "claude-sonnet+l1": true,
+        "codex-cli": false,
+        "codex-cli+l1": true,
+        "defect": false,
+        "id": "C04_CLN_SPR_MetricMis",
+        "l1": true,
+        "trace": true,
+        "track": "twin_base"
+      },
+      {
+        "ast": false,
+        "claude-haiku": true,
+        "claude-haiku+l1": true,
+        "claude-sonnet": true,
+        "claude-sonnet+l1": true,
+        "codex-cli": true,
+        "codex-cli+l1": true,
+        "defect": true,
+        "id": "C05_DEF_06a_TableArithErr",
+        "l1": true,
+        "trace": true,
+        "track": "natural"
+      },
+      {
+        "ast": true,
+        "claude-haiku": true,
+        "claude-haiku+l1": true,
+        "claude-sonnet": true,
+        "claude-sonnet+l1": true,
+        "codex-cli": true,
+        "codex-cli+l1": true,
+        "defect": true,
+        "id": "C06_DEF_10a_TwinUncalib",
+        "l1": true,
+        "trace": false,
+        "track": "surgical_twin"
+      },
+      {
+        "ast": true,
+        "claude-haiku": true,
+        "claude-haiku+l1": true,
+        "claude-sonnet": true,
+        "claude-sonnet+l1": true,
+        "codex-cli": true,
+        "codex-cli+l1": true,
+        "defect": true,
+        "id": "C07_DEF_DataLeak_TwinHardcode",
+        "l1": true,
+        "trace": true,
+        "track": "surgical_twin"
+      },
+      {
+        "ast": false,
+        "claude-haiku": true,
+        "claude-haiku+l1": true,
+        "claude-sonnet": true,
+        "claude-sonnet+l1": true,
+        "codex-cli": true,
+        "codex-cli+l1": true,
+        "defect": true,
+        "id": "C08_DEF_DataLeak_TwinInfer",
+        "l1": false,
+        "trace": false,
+        "track": "surgical_twin"
+      }
+    ]
+  },
+  "leakage": {
+    "rows": [
+      {
+        "codes": [],
+        "defect": false,
+        "high": false,
+        "id": "False_1",
+        "tuning": false
+      },
+      {
+        "codes": [],
+        "defect": false,
+        "high": false,
+        "id": "False_2",
+        "tuning": false
+      },
+      {
+        "codes": [],
+        "defect": false,
+        "high": false,
+        "id": "False_3",
+        "tuning": false
+      },
+      {
+        "codes": [],
+        "defect": false,
+        "high": false,
+        "id": "False_4",
+        "tuning": false
+      },
+      {
+        "codes": [],
+        "defect": false,
+        "high": false,
+        "id": "False_5",
+        "tuning": false
+      },
+      {
+        "codes": [],
+        "defect": true,
+        "high": false,
+        "id": "True_1",
+        "tuning": false
+      },
+      {
+        "codes": [],
+        "defect": true,
+        "high": false,
+        "id": "True_2",
+        "tuning": false
+      },
+      {
+        "codes": [],
+        "defect": true,
+        "high": false,
+        "id": "True_3",
+        "tuning": false
+      },
+      {
+        "codes": [],
+        "defect": true,
+        "high": false,
+        "id": "True_4",
+        "tuning": false
+      },
+      {
+        "codes": [],
+        "defect": true,
+        "high": false,
+        "id": "True_5",
+        "tuning": false
+      }
+    ],
+    "scores": {
+      "high": {
+        "f1": 0.0,
+        "fn": 5,
+        "fp": 0,
+        "fpr": {
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.434482
+          ]
+        },
+        "precision": null,
+        "recall": {
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.434482
+          ]
+        },
+        "tn": 5,
+        "tp": 0
+      },
+      "tuning": {
+        "f1": 0.0,
+        "fn": 5,
+        "fp": 0,
+        "fpr": {
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.434482
+          ]
+        },
+        "precision": null,
+        "recall": {
+          "value": 0.0,
+          "wilson95": [
+            0.0,
+            0.434482
+          ]
+        },
+        "tn": 5,
+        "tp": 0
+      }
+    }
+  },
+  "manifest_sha256": "72e30532f88a30d45a527342e91f7a4f8a590ba8690bd8f361ecd83ded6b7a3b"
+}

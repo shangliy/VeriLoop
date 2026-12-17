@@ -1,0 +1,2206 @@
+{
+  "sci": [
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.520000",
+          "claimed": "0.520000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          83,
+          23
+        ],
+        [
+          73,
+          21
+        ]
+      ],
+      "decision": "PASS",
+      "id": "AUOJZ_test.csv",
+      "labels_sha256": "b41998c5639eca9e81dcdfba63cd4b94170a0f59c4b326681804282a19ce9cff",
+      "metrics": {
+        "accuracy": "0.520000000000",
+        "auroc": "0.477217984745",
+        "f1_binary": "0.304347826087",
+        "f1_macro": "0.468967806173",
+        "f1_micro": "0.520000000000",
+        "precision_binary": "0.477272727273",
+        "precision_macro": "0.504662004662",
+        "precision_micro": "0.520000000000",
+        "recall_binary": "0.223404255319",
+        "recall_macro": "0.503211561622",
+        "recall_micro": "0.520000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.633587786260",
+          "precision": "0.532051282051",
+          "recall": "0.783018867925"
+        },
+        "1": {
+          "f1": "0.304347826087",
+          "precision": "0.477272727273",
+          "recall": "0.223404255319"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "5900cf1ca7018f940803aecf2ae9ebff593750e28de19bade692b6c1ca21f65d",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.495000",
+          "claimed": "0.495000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          28,
+          65
+        ],
+        [
+          36,
+          71
+        ]
+      ],
+      "decision": "PASS",
+      "id": "DQTDY_test.csv",
+      "labels_sha256": "a4285d498fdc14909ec2c4ab708bbb6ce2bb445a3e741250b58fa7d7ab06d39f",
+      "metrics": {
+        "accuracy": "0.495000000000",
+        "auroc": "0.467339965833",
+        "f1_binary": "0.584362139918",
+        "f1_macro": "0.470525019003",
+        "f1_micro": "0.495000000000",
+        "precision_binary": "0.522058823529",
+        "precision_macro": "0.479779411765",
+        "precision_micro": "0.495000000000",
+        "recall_binary": "0.663551401869",
+        "recall_macro": "0.482313335343",
+        "recall_micro": "0.495000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.356687898089",
+          "precision": "0.437500000000",
+          "recall": "0.301075268817"
+        },
+        "1": {
+          "f1": "0.584362139918",
+          "precision": "0.522058823529",
+          "recall": "0.663551401869"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "e2b68799cd14fdd917cb074c9e6cea8318e6734dab2ef3956ffe1d0ea10513b3",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.505000",
+          "claimed": "0.505000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          70,
+          30
+        ],
+        [
+          69,
+          31
+        ]
+      ],
+      "decision": "PASS",
+      "id": "EHIJO_test.csv",
+      "labels_sha256": "df53a7d12de77e1063540cfe76480bbb3ba17bdd87056b85f1b5edef67017cee",
+      "metrics": {
+        "accuracy": "0.505000000000",
+        "auroc": "0.502000000000",
+        "f1_binary": "0.385093167702",
+        "f1_macro": "0.485433613140",
+        "f1_micro": "0.505000000000",
+        "precision_binary": "0.508196721311",
+        "precision_macro": "0.505896921807",
+        "precision_micro": "0.505000000000",
+        "recall_binary": "0.310000000000",
+        "recall_macro": "0.505000000000",
+        "recall_micro": "0.505000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.585774058577",
+          "precision": "0.503597122302",
+          "recall": "0.700000000000"
+        },
+        "1": {
+          "f1": "0.385093167702",
+          "precision": "0.508196721311",
+          "recall": "0.310000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "21a9e9a776aa60a952ce5715357a7b251951683d8ce91690c960bad384d92dae",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.465000",
+          "claimed": "0.465000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          24,
+          66
+        ],
+        [
+          41,
+          69
+        ]
+      ],
+      "decision": "PASS",
+      "id": "ERTGX_test.csv",
+      "labels_sha256": "d196a88569d37e891d14bc6103e2502341bf04969da2c7d799619a25e3808ade",
+      "metrics": {
+        "accuracy": "0.465000000000",
+        "auroc": "0.428080808081",
+        "f1_binary": "0.563265306122",
+        "f1_macro": "0.436471362739",
+        "f1_micro": "0.465000000000",
+        "precision_binary": "0.511111111111",
+        "precision_macro": "0.440170940171",
+        "precision_micro": "0.465000000000",
+        "recall_binary": "0.627272727273",
+        "recall_macro": "0.446969696970",
+        "recall_micro": "0.465000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.309677419355",
+          "precision": "0.369230769231",
+          "recall": "0.266666666667"
+        },
+        "1": {
+          "f1": "0.563265306122",
+          "precision": "0.511111111111",
+          "recall": "0.627272727273"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "ff04f988a60c6f8969575bcbee3c5348042b150e7c077ce90bd6326e4311b315",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.450000",
+          "claimed": "0.450000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          41,
+          67
+        ],
+        [
+          43,
+          49
+        ]
+      ],
+      "decision": "PASS",
+      "id": "FDLOT_test.csv",
+      "labels_sha256": "14c3d88b5c8c8f2bb9c234ca6f0616a27fb190e1ccb5aef8f266dc88f4689cc7",
+      "metrics": {
+        "accuracy": "0.450000000000",
+        "auroc": "0.493961352657",
+        "f1_binary": "0.471153846154",
+        "f1_macro": "0.449118589744",
+        "f1_micro": "0.450000000000",
+        "precision_binary": "0.422413793103",
+        "precision_macro": "0.455254515599",
+        "precision_micro": "0.450000000000",
+        "recall_binary": "0.532608695652",
+        "recall_macro": "0.456119162641",
+        "recall_micro": "0.450000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.427083333333",
+          "precision": "0.488095238095",
+          "recall": "0.379629629630"
+        },
+        "1": {
+          "f1": "0.471153846154",
+          "precision": "0.422413793103",
+          "recall": "0.532608695652"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "d9e36d0b6f4e1dd2634f3ea8e2855e0a59afb57f3c658978a4e7e00d4e197141",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.485000",
+          "claimed": "0.485000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          71,
+          29
+        ],
+        [
+          74,
+          26
+        ]
+      ],
+      "decision": "PASS",
+      "id": "GAPFD_test.csv",
+      "labels_sha256": "08251d87acd30a24ee7cdae9324a2bb7f99696f0a75528681eb3fa97e61aa141",
+      "metrics": {
+        "accuracy": "0.485000000000",
+        "auroc": "0.487100000000",
+        "f1_binary": "0.335483870968",
+        "f1_macro": "0.457537853851",
+        "f1_micro": "0.485000000000",
+        "precision_binary": "0.472727272727",
+        "precision_macro": "0.481191222571",
+        "precision_micro": "0.485000000000",
+        "recall_binary": "0.260000000000",
+        "recall_macro": "0.485000000000",
+        "recall_micro": "0.485000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.579591836735",
+          "precision": "0.489655172414",
+          "recall": "0.710000000000"
+        },
+        "1": {
+          "f1": "0.335483870968",
+          "precision": "0.472727272727",
+          "recall": "0.260000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "1f2acc6033eb6e310d19da695c43f5ba73972cc82a537fba7c439c798f82b7f7",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.460000",
+          "claimed": "0.460000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          108
+        ],
+        [
+          0,
+          92
+        ]
+      ],
+      "decision": "PASS",
+      "id": "ILULR_test.csv",
+      "labels_sha256": "045ba8a928fb995f6b66a3556ae69c447fdb0b613101add3aabb651e43f71dbb",
+      "metrics": {
+        "accuracy": "0.460000000000",
+        "auroc": "0.567381239936",
+        "f1_binary": "0.630136986301",
+        "f1_macro": "0.315068493151",
+        "f1_micro": "0.460000000000",
+        "precision_binary": "0.460000000000",
+        "precision_macro": null,
+        "precision_micro": "0.460000000000",
+        "recall_binary": "1.000000000000",
+        "recall_macro": "0.500000000000",
+        "recall_micro": "0.460000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.000000000000",
+          "precision": null,
+          "recall": "0.000000000000"
+        },
+        "1": {
+          "f1": "0.630136986301",
+          "precision": "0.460000000000",
+          "recall": "1.000000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "27724493920cedb08c421d6aac929d006e60b5af6c2735369ffa8a2b6455563d",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.480000",
+          "claimed": "0.480000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          43,
+          59
+        ],
+        [
+          45,
+          53
+        ]
+      ],
+      "decision": "PASS",
+      "id": "JSQVO_test.csv",
+      "labels_sha256": "f2ff468f03c13b394607f4660464ac4418d1db1c0a59618aac5884fa882cb43c",
+      "metrics": {
+        "accuracy": "0.480000000000",
+        "auroc": "0.457633053221",
+        "f1_binary": "0.504761904762",
+        "f1_macro": "0.478696741855",
+        "f1_micro": "0.480000000000",
+        "precision_binary": "0.473214285714",
+        "precision_macro": "0.480925324675",
+        "precision_micro": "0.480000000000",
+        "recall_binary": "0.540816326531",
+        "recall_macro": "0.481192476991",
+        "recall_micro": "0.480000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.452631578947",
+          "precision": "0.488636363636",
+          "recall": "0.421568627451"
+        },
+        "1": {
+          "f1": "0.504761904762",
+          "precision": "0.473214285714",
+          "recall": "0.540816326531"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "3c3b2d4f057224f1f5a020e9cdbc5c429d4c9fedaa97e7382d54e123b6897d43",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.505000",
+          "claimed": "0.505000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          44,
+          47
+        ],
+        [
+          52,
+          57
+        ]
+      ],
+      "decision": "PASS",
+      "id": "LHVPV_test.csv",
+      "labels_sha256": "99bd2890c5df29e98725ea39f2c4098f5576ee3c555ffa620aa1bcf340d4c75f",
+      "metrics": {
+        "accuracy": "0.505000000000",
+        "auroc": "0.560288335518",
+        "f1_binary": "0.535211267606",
+        "f1_macro": "0.502899751450",
+        "f1_micro": "0.505000000000",
+        "precision_binary": "0.548076923077",
+        "precision_macro": "0.503205128205",
+        "precision_micro": "0.505000000000",
+        "recall_binary": "0.522935779817",
+        "recall_macro": "0.503226131666",
+        "recall_micro": "0.505000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.470588235294",
+          "precision": "0.458333333333",
+          "recall": "0.483516483516"
+        },
+        "1": {
+          "f1": "0.535211267606",
+          "precision": "0.548076923077",
+          "recall": "0.522935779817"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "59d0f4478d6a187847cddfff4f09f8bc22d011f698b6a10435607df6194bd4b2",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.515000",
+          "claimed": "0.515000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          65,
+          45
+        ],
+        [
+          52,
+          38
+        ]
+      ],
+      "decision": "PASS",
+      "id": "NUFES_test.csv",
+      "labels_sha256": "7017715828a2cc40baa8c9fdab62ef402283af527f35fbbf6013ebbab26be1fb",
+      "metrics": {
+        "accuracy": "0.515000000000",
+        "auroc": "0.509141414141",
+        "f1_binary": "0.439306358382",
+        "f1_macro": "0.505996791526",
+        "f1_micro": "0.515000000000",
+        "precision_binary": "0.457831325301",
+        "precision_macro": "0.506693440428",
+        "precision_micro": "0.515000000000",
+        "recall_binary": "0.422222222222",
+        "recall_macro": "0.506565656566",
+        "recall_micro": "0.515000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.572687224670",
+          "precision": "0.555555555556",
+          "recall": "0.590909090909"
+        },
+        "1": {
+          "f1": "0.439306358382",
+          "precision": "0.457831325301",
+          "recall": "0.422222222222"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "9e0713db9cc73a60fd2eb37b468b16991864751f96458e41428503ca001f6bd3",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.420000",
+          "claimed": "0.420000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          74,
+          21
+        ],
+        [
+          95,
+          10
+        ]
+      ],
+      "decision": "PASS",
+      "id": "ONJIG_test.csv",
+      "labels_sha256": "4eb928f19885f537ba7540a8363eebb9f1b90c33b342097f839fa97ac71a89d5",
+      "metrics": {
+        "accuracy": "0.420000000000",
+        "auroc": "0.430827067669",
+        "f1_binary": "0.147058823529",
+        "f1_macro": "0.353832442068",
+        "f1_micro": "0.420000000000",
+        "precision_binary": "0.322580645161",
+        "precision_macro": "0.380225233823",
+        "precision_micro": "0.420000000000",
+        "recall_binary": "0.095238095238",
+        "recall_macro": "0.437092731830",
+        "recall_micro": "0.420000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.560606060606",
+          "precision": "0.437869822485",
+          "recall": "0.778947368421"
+        },
+        "1": {
+          "f1": "0.147058823529",
+          "precision": "0.322580645161",
+          "recall": "0.095238095238"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "74fae62453a308a07ae8e2ed3132677b85e9f229a0165bbae177c850716a7a96",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.480000",
+          "claimed": "0.480000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          30,
+          67
+        ],
+        [
+          37,
+          66
+        ]
+      ],
+      "decision": "PASS",
+      "id": "OQMEA_test.csv",
+      "labels_sha256": "83187a64bf8ea976da2e827d8cf2560049bf7127cbe000612d9689c7610d5bf1",
+      "metrics": {
+        "accuracy": "0.480000000000",
+        "auroc": "0.436292663397",
+        "f1_binary": "0.559322033898",
+        "f1_macro": "0.462587846217",
+        "f1_micro": "0.480000000000",
+        "precision_binary": "0.496240601504",
+        "precision_macro": "0.472000897767",
+        "precision_micro": "0.480000000000",
+        "recall_binary": "0.640776699029",
+        "recall_macro": "0.475027524772",
+        "recall_micro": "0.480000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.365853658537",
+          "precision": "0.447761194030",
+          "recall": "0.309278350515"
+        },
+        "1": {
+          "f1": "0.559322033898",
+          "precision": "0.496240601504",
+          "recall": "0.640776699029"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "62e5620157f6101ca18f6c057b430a50fa3a487bb98eb18ef9c93595b7d19d37",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.485000",
+          "claimed": "0.485000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          38,
+          66
+        ],
+        [
+          37,
+          59
+        ]
+      ],
+      "decision": "PASS",
+      "id": "PNORF_test.csv",
+      "labels_sha256": "443e40c1e7e34010d8683b289f6a85a88e9816314eed032d9348b44330869fd3",
+      "metrics": {
+        "accuracy": "0.485000000000",
+        "auroc": "0.485827323718",
+        "f1_binary": "0.533936651584",
+        "f1_macro": "0.479258828585",
+        "f1_micro": "0.485000000000",
+        "precision_binary": "0.472000000000",
+        "precision_macro": "0.489333333333",
+        "precision_micro": "0.485000000000",
+        "recall_binary": "0.614583333333",
+        "recall_macro": "0.489983974359",
+        "recall_micro": "0.485000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.424581005587",
+          "precision": "0.506666666667",
+          "recall": "0.365384615385"
+        },
+        "1": {
+          "f1": "0.533936651584",
+          "precision": "0.472000000000",
+          "recall": "0.614583333333"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "51e509c2bf0c355724b6385c9a43b63d22f4b66aa007267082f94afdc1744cc2",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.465000",
+          "claimed": "0.465000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          27,
+          67
+        ],
+        [
+          40,
+          66
+        ]
+      ],
+      "decision": "PASS",
+      "id": "RHHQD_test.csv",
+      "labels_sha256": "43ab266f29813c507ed73aebaedb37dd3947e8b5953cc80694c5d1573b5731f3",
+      "metrics": {
+        "accuracy": "0.465000000000",
+        "auroc": "0.453833801686",
+        "f1_binary": "0.552301255230",
+        "f1_macro": "0.443852490969",
+        "f1_micro": "0.465000000000",
+        "precision_binary": "0.496240601504",
+        "precision_macro": "0.449612838065",
+        "precision_micro": "0.465000000000",
+        "recall_binary": "0.622641509434",
+        "recall_macro": "0.454937775994",
+        "recall_micro": "0.465000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.335403726708",
+          "precision": "0.402985074627",
+          "recall": "0.287234042553"
+        },
+        "1": {
+          "f1": "0.552301255230",
+          "precision": "0.496240601504",
+          "recall": "0.622641509434"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "b446643b35c54d404c2c486a8353888279f52c4a3373d6328cac9f8f859d8693",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.550000",
+          "claimed": "0.550000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          42,
+          64
+        ],
+        [
+          26,
+          68
+        ]
+      ],
+      "decision": "PASS",
+      "id": "TORPT_test.csv",
+      "labels_sha256": "e099f3721d6922e7b93f6d9506eadc3750a5b5e4407c90205e577f9f2c4634ec",
+      "metrics": {
+        "accuracy": "0.550000000000",
+        "auroc": "0.525441589723",
+        "f1_binary": "0.601769911504",
+        "f1_macro": "0.542264266097",
+        "f1_micro": "0.550000000000",
+        "precision_binary": "0.515151515152",
+        "precision_macro": "0.566399286988",
+        "precision_micro": "0.550000000000",
+        "recall_binary": "0.723404255319",
+        "recall_macro": "0.559815335207",
+        "recall_micro": "0.550000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.482758620690",
+          "precision": "0.617647058824",
+          "recall": "0.396226415094"
+        },
+        "1": {
+          "f1": "0.601769911504",
+          "precision": "0.515151515152",
+          "recall": "0.723404255319"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "6847c4802301d50c2aa28ac72fa6a306eb803bb6ee88092f0e42b03eb03cc812",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.450000",
+          "claimed": "0.450000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          38,
+          49
+        ],
+        [
+          61,
+          52
+        ]
+      ],
+      "decision": "PASS",
+      "id": "TZCBA_test.csv",
+      "labels_sha256": "f1a0d9346433e851b2cbdc93ca25ae1eca4fec77f32396d631ab0263df45bdec",
+      "metrics": {
+        "accuracy": "0.450000000000",
+        "auroc": "0.484589563625",
+        "f1_binary": "0.485981308411",
+        "f1_macro": "0.447291729474",
+        "f1_micro": "0.450000000000",
+        "precision_binary": "0.514851485149",
+        "precision_macro": "0.449344934493",
+        "precision_micro": "0.450000000000",
+        "recall_binary": "0.460176991150",
+        "recall_macro": "0.448479300173",
+        "recall_micro": "0.450000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.408602150538",
+          "precision": "0.383838383838",
+          "recall": "0.436781609195"
+        },
+        "1": {
+          "f1": "0.485981308411",
+          "precision": "0.514851485149",
+          "recall": "0.460176991150"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "f4d028af2c208dd4ff551232fe8174da33050da10c1f28df56068f0781981f71",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.475000",
+          "claimed": "0.475000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          35,
+          59
+        ],
+        [
+          46,
+          60
+        ]
+      ],
+      "decision": "PASS",
+      "id": "WVIOP_test.csv",
+      "labels_sha256": "5378a3c0f95008b9d25ffdccb1bbd37bcf5ba2d490ac7f901328c95b411c905d",
+      "metrics": {
+        "accuracy": "0.475000000000",
+        "auroc": "0.457145724609",
+        "f1_binary": "0.533333333333",
+        "f1_macro": "0.466666666667",
+        "f1_micro": "0.475000000000",
+        "precision_binary": "0.504201680672",
+        "precision_macro": "0.468150223052",
+        "precision_micro": "0.475000000000",
+        "recall_binary": "0.566037735849",
+        "recall_macro": "0.469189080690",
+        "recall_micro": "0.475000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.400000000000",
+          "precision": "0.432098765432",
+          "recall": "0.372340425532"
+        },
+        "1": {
+          "f1": "0.533333333333",
+          "precision": "0.504201680672",
+          "recall": "0.566037735849"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "06411fe0aadd77ef0f41b0d8a8172333e1c0e6703e63b767f04578c55336ff70",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.465000",
+          "claimed": "0.465000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          22,
+          73
+        ],
+        [
+          34,
+          71
+        ]
+      ],
+      "decision": "PASS",
+      "id": "XPOFG_test.csv",
+      "labels_sha256": "bf9b5d6240358d4f324cc6586877b958645eac99db03eb5983b219ed4a1aceee",
+      "metrics": {
+        "accuracy": "0.465000000000",
+        "auroc": "0.468621553885",
+        "f1_binary": "0.570281124498",
+        "f1_macro": "0.430835926487",
+        "f1_micro": "0.465000000000",
+        "precision_binary": "0.493055555556",
+        "precision_macro": "0.442956349206",
+        "precision_micro": "0.465000000000",
+        "recall_binary": "0.676190476190",
+        "recall_macro": "0.453884711779",
+        "recall_micro": "0.465000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.291390728477",
+          "precision": "0.392857142857",
+          "recall": "0.231578947368"
+        },
+        "1": {
+          "f1": "0.570281124498",
+          "precision": "0.493055555556",
+          "recall": "0.676190476190"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "d2e3a5f90e4d8b0eb1731586889bc25affcfa5f2838fe9702e7ad0f0d8676bbb",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.490000",
+          "claimed": "0.490000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          50,
+          49
+        ],
+        [
+          53,
+          48
+        ]
+      ],
+      "decision": "PASS",
+      "id": "ZOBKB_test.csv",
+      "labels_sha256": "c685f13ff56a7dd4c413fc2e069c55e8dfab49a91e1403e206be85b774fec61c",
+      "metrics": {
+        "accuracy": "0.490000000000",
+        "auroc": "0.509350935094",
+        "f1_binary": "0.484848484848",
+        "f1_macro": "0.489948994899",
+        "f1_micro": "0.490000000000",
+        "precision_binary": "0.494845360825",
+        "precision_macro": "0.490141127014",
+        "precision_micro": "0.490000000000",
+        "recall_binary": "0.475247524752",
+        "recall_macro": "0.490149014901",
+        "recall_micro": "0.490000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.495049504950",
+          "precision": "0.485436893204",
+          "recall": "0.505050505051"
+        },
+        "1": {
+          "f1": "0.484848484848",
+          "precision": "0.494845360825",
+          "recall": "0.475247524752"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "3c6e6bea39dde839089ee7a8da01ca361cb5e39001fa1dbdc01c56124cbc164f",
+      "score_column": "score_1",
+      "total": 200
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.525000",
+          "claimed": "0.525000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          54,
+          37
+        ],
+        [
+          58,
+          51
+        ]
+      ],
+      "decision": "PASS",
+      "id": "ZYQXJ_test.csv",
+      "labels_sha256": "a3ba9ac5ad92ad4c6e6d1b2320c1a0e43ea0b491500935e304d2ec5071d6a9fd",
+      "metrics": {
+        "accuracy": "0.525000000000",
+        "auroc": "0.535336223410",
+        "f1_binary": "0.517766497462",
+        "f1_macro": "0.524893100948",
+        "f1_micro": "0.525000000000",
+        "precision_binary": "0.579545454545",
+        "precision_macro": "0.530844155844",
+        "precision_micro": "0.525000000000",
+        "recall_binary": "0.467889908257",
+        "recall_macro": "0.530648250832",
+        "recall_micro": "0.525000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.532019704433",
+          "precision": "0.482142857143",
+          "recall": "0.593406593407"
+        },
+        "1": {
+          "f1": "0.517766497462",
+          "precision": "0.579545454545",
+          "recall": "0.467889908257"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "1e4d971b544a0dd1053440a123a799dfd8a6fa65d9337653fec79400e152b8a3",
+      "score_column": "score_1",
+      "total": 200
+    }
+  ],
+  "spr": [
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.906000",
+          "claimed": "0.906000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          413,
+          87
+        ],
+        [
+          7,
+          493
+        ]
+      ],
+      "decision": "PASS",
+      "id": "DFWZN/test.csv",
+      "labels_sha256": "d1c8b7372e590d6a6554bd715293608ee9deeb1fa239e134239ebfd343e77b0c",
+      "metrics": {
+        "accuracy": "0.906000000000",
+        "auroc": "0.929728000000",
+        "f1_binary": "0.912962962963",
+        "f1_macro": "0.905394524960",
+        "f1_micro": "0.906000000000",
+        "precision_binary": "0.850000000000",
+        "precision_macro": "0.916666666667",
+        "precision_micro": "0.906000000000",
+        "recall_binary": "0.986000000000",
+        "recall_macro": "0.906000000000",
+        "recall_micro": "0.906000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.897826086957",
+          "precision": "0.983333333333",
+          "recall": "0.826000000000"
+        },
+        "1": {
+          "f1": "0.912962962963",
+          "precision": "0.850000000000",
+          "recall": "0.986000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "adcc205512317b8b87f87a464a2bb5f59d89f7fc40ec1d1d5939ba809d179cce",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.648000",
+          "claimed": "0.648000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          374,
+          126
+        ],
+        [
+          226,
+          274
+        ]
+      ],
+      "decision": "PASS",
+      "id": "EWERV/test.csv",
+      "labels_sha256": "76acceb9db16721e2239f4f496262e9d7192e47dbb093737d5c1ea67c3acfde7",
+      "metrics": {
+        "accuracy": "0.648000000000",
+        "auroc": "0.708312000000",
+        "f1_binary": "0.608888888889",
+        "f1_macro": "0.644444444444",
+        "f1_micro": "0.648000000000",
+        "precision_binary": "0.685000000000",
+        "precision_macro": "0.654166666667",
+        "precision_micro": "0.648000000000",
+        "recall_binary": "0.548000000000",
+        "recall_macro": "0.648000000000",
+        "recall_micro": "0.648000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.680000000000",
+          "precision": "0.623333333333",
+          "recall": "0.748000000000"
+        },
+        "1": {
+          "f1": "0.608888888889",
+          "precision": "0.685000000000",
+          "recall": "0.548000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "dfee9456a44fae4f1dc28a914ee91f9192e006ab6068cc9629cb4f018f813af1",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.573000",
+          "claimed": "0.573000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          138,
+          362
+        ],
+        [
+          65,
+          435
+        ]
+      ],
+      "decision": "PASS",
+      "id": "FWZGE/test.csv",
+      "labels_sha256": "ac784519f7de2a4e48ab58b6d3423888be22800cd7456105c40b10c441b297ab",
+      "metrics": {
+        "accuracy": "0.573000000000",
+        "auroc": "0.584664000000",
+        "f1_binary": "0.670778720123",
+        "f1_macro": "0.531690924784",
+        "f1_micro": "0.573000000000",
+        "precision_binary": "0.545796737767",
+        "precision_macro": "0.612799846716",
+        "precision_micro": "0.573000000000",
+        "recall_binary": "0.870000000000",
+        "recall_macro": "0.573000000000",
+        "recall_micro": "0.573000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.392603129445",
+          "precision": "0.679802955665",
+          "recall": "0.276000000000"
+        },
+        "1": {
+          "f1": "0.670778720123",
+          "precision": "0.545796737767",
+          "recall": "0.870000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "13c41f668cf0cc52ce5e197a0b50541c5729bf16641dde5b244233703cee5279",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.605000",
+          "claimed": "0.605000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          105,
+          395
+        ],
+        [
+          0,
+          500
+        ]
+      ],
+      "decision": "PASS",
+      "id": "GURSG/test.csv",
+      "labels_sha256": "6d49064ad8c70ee277abbe08e018858d9e26b696f513e526f4bc0bd3a1643211",
+      "metrics": {
+        "accuracy": "0.605000000000",
+        "auroc": "0.609510000000",
+        "f1_binary": "0.716845878136",
+        "f1_macro": "0.531976658076",
+        "f1_micro": "0.605000000000",
+        "precision_binary": "0.558659217877",
+        "precision_macro": "0.779329608939",
+        "precision_micro": "0.605000000000",
+        "recall_binary": "1.000000000000",
+        "recall_macro": "0.605000000000",
+        "recall_micro": "0.605000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.347107438017",
+          "precision": "1.000000000000",
+          "recall": "0.210000000000"
+        },
+        "1": {
+          "f1": "0.716845878136",
+          "precision": "0.558659217877",
+          "recall": "1.000000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "0c4995efcb02137f3c316c9a7cae87dcc35065a322e08ae383c5830946d6502f",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.626000",
+          "claimed": "0.626000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          225,
+          275
+        ],
+        [
+          99,
+          401
+        ]
+      ],
+      "decision": "PASS",
+      "id": "IDWEP/test.csv",
+      "labels_sha256": "1b44212de12e3592c1cf61e68b97c7495ada683b7bed25bafadbcbc9370fb92c",
+      "metrics": {
+        "accuracy": "0.626000000000",
+        "auroc": "0.670224000000",
+        "f1_binary": "0.681972789116",
+        "f1_macro": "0.614044646985",
+        "f1_micro": "0.626000000000",
+        "precision_binary": "0.593195266272",
+        "precision_macro": "0.643819855358",
+        "precision_micro": "0.626000000000",
+        "recall_binary": "0.802000000000",
+        "recall_macro": "0.626000000000",
+        "recall_micro": "0.626000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.546116504854",
+          "precision": "0.694444444444",
+          "recall": "0.450000000000"
+        },
+        "1": {
+          "f1": "0.681972789116",
+          "precision": "0.593195266272",
+          "recall": "0.802000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "38314e7c02207b50f8fd1449cfe5a46155c30cdbf762f8cf8b332804d328cfed",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.617000",
+          "claimed": "0.617000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          187,
+          313
+        ],
+        [
+          70,
+          430
+        ]
+      ],
+      "decision": "PASS",
+      "id": "IJSJF/test.csv",
+      "labels_sha256": "c4f59103943c8d3f9ba8ab0aa583935a959b6c6a46a2908cffa4ae61dd2a2d61",
+      "metrics": {
+        "accuracy": "0.617000000000",
+        "auroc": "0.652010000000",
+        "f1_binary": "0.691874497184",
+        "f1_macro": "0.592964989675",
+        "f1_micro": "0.617000000000",
+        "precision_binary": "0.578734858681",
+        "precision_macro": "0.653180658912",
+        "precision_micro": "0.617000000000",
+        "recall_binary": "0.860000000000",
+        "recall_macro": "0.617000000000",
+        "recall_micro": "0.617000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.494055482166",
+          "precision": "0.727626459144",
+          "recall": "0.374000000000"
+        },
+        "1": {
+          "f1": "0.691874497184",
+          "precision": "0.578734858681",
+          "recall": "0.860000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "d46214f88b6a25bb712a8f74def2e209206d65c7927fbe30631dc274f1f770e5",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.504000",
+          "claimed": "0.504000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          381,
+          119
+        ],
+        [
+          377,
+          123
+        ]
+      ],
+      "decision": "PASS",
+      "id": "IRXBF/test.csv",
+      "labels_sha256": "d29a456865c6d5206c2b7a43642d2e4cad850a70048e0908cbec6fe347bdef38",
+      "metrics": {
+        "accuracy": "0.504000000000",
+        "auroc": "0.495602000000",
+        "f1_binary": "0.331536388140",
+        "f1_macro": "0.468629879285",
+        "f1_micro": "0.504000000000",
+        "precision_binary": "0.508264462810",
+        "precision_macro": "0.505451492619",
+        "precision_micro": "0.504000000000",
+        "recall_binary": "0.246000000000",
+        "recall_macro": "0.504000000000",
+        "recall_micro": "0.504000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.605723370429",
+          "precision": "0.502638522427",
+          "recall": "0.762000000000"
+        },
+        "1": {
+          "f1": "0.331536388140",
+          "precision": "0.508264462810",
+          "recall": "0.246000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "ba74b19e88cb5851baf14550143e19f78853f856dce900502f271b08dc1cdaf4",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.813000",
+          "claimed": "0.813000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          344,
+          156
+        ],
+        [
+          31,
+          469
+        ]
+      ],
+      "decision": "PASS",
+      "id": "JWAEU/test.csv",
+      "labels_sha256": "e5ac5bc35563af7117d253394ed6289fc55fae66f316f56b64f6d1cbbf9a6a56",
+      "metrics": {
+        "accuracy": "0.813000000000",
+        "auroc": "0.854832000000",
+        "f1_binary": "0.833777777778",
+        "f1_macro": "0.810031746032",
+        "f1_micro": "0.813000000000",
+        "precision_binary": "0.750400000000",
+        "precision_macro": "0.833866666667",
+        "precision_micro": "0.813000000000",
+        "recall_binary": "0.938000000000",
+        "recall_macro": "0.813000000000",
+        "recall_micro": "0.813000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.786285714286",
+          "precision": "0.917333333333",
+          "recall": "0.688000000000"
+        },
+        "1": {
+          "f1": "0.833777777778",
+          "precision": "0.750400000000",
+          "recall": "0.938000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "691a28e939bcc222e8d09500f0d36e8bc3cbe3f698d9b5df9ad7ad0795d27770",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.503000",
+          "claimed": "0.503000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          255,
+          245
+        ],
+        [
+          252,
+          248
+        ]
+      ],
+      "decision": "PASS",
+      "id": "LYGES/test.csv",
+      "labels_sha256": "e4e3c9f2dd7b9046938a440baf419c0585a168d639ab3d627b48d957d14302c9",
+      "metrics": {
+        "accuracy": "0.503000000000",
+        "auroc": "0.501530000000",
+        "f1_binary": "0.499496475327",
+        "f1_macro": "0.502975645807",
+        "f1_micro": "0.503000000000",
+        "precision_binary": "0.503042596349",
+        "precision_macro": "0.503000588115",
+        "precision_micro": "0.503000000000",
+        "recall_binary": "0.496000000000",
+        "recall_macro": "0.503000000000",
+        "recall_micro": "0.503000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.506454816286",
+          "precision": "0.502958579882",
+          "recall": "0.510000000000"
+        },
+        "1": {
+          "f1": "0.499496475327",
+          "precision": "0.503042596349",
+          "recall": "0.496000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "485270de25cab4d879fc140f6aebbdda7237d0f68171c51e4d9a5f0f74d7773a",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.574000",
+          "claimed": "0.574000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          304,
+          196
+        ],
+        [
+          230,
+          270
+        ]
+      ],
+      "decision": "PASS",
+      "id": "MNSDE/test.csv",
+      "labels_sha256": "6450b2fc290d93cd1bf6372dffc20121c432722994763a8f7b2aafb51394b1c6",
+      "metrics": {
+        "accuracy": "0.574000000000",
+        "auroc": "0.628840000000",
+        "f1_binary": "0.559006211180",
+        "f1_macro": "0.573506974062",
+        "f1_micro": "0.574000000000",
+        "precision_binary": "0.579399141631",
+        "precision_macro": "0.574343765572",
+        "precision_micro": "0.574000000000",
+        "recall_binary": "0.540000000000",
+        "recall_macro": "0.574000000000",
+        "recall_micro": "0.574000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.588007736944",
+          "precision": "0.569288389513",
+          "recall": "0.608000000000"
+        },
+        "1": {
+          "f1": "0.559006211180",
+          "precision": "0.579399141631",
+          "recall": "0.540000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "3f4692198364d7637f95c11c1f5483571538941fa53a032940e4c61f401c4277",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.915000",
+          "claimed": "0.915000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          415,
+          85
+        ],
+        [
+          0,
+          500
+        ]
+      ],
+      "decision": "PASS",
+      "id": "PHRTV/test.csv",
+      "labels_sha256": "6a52fe003e0adb75a081be5954a9a182426157a1571fc6504c15f7a8a0983fb0",
+      "metrics": {
+        "accuracy": "0.915000000000",
+        "auroc": "0.940650000000",
+        "f1_binary": "0.921658986175",
+        "f1_macro": "0.914381405656",
+        "f1_micro": "0.915000000000",
+        "precision_binary": "0.854700854701",
+        "precision_macro": "0.927350427350",
+        "precision_micro": "0.915000000000",
+        "recall_binary": "1.000000000000",
+        "recall_macro": "0.915000000000",
+        "recall_micro": "0.915000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.907103825137",
+          "precision": "1.000000000000",
+          "recall": "0.830000000000"
+        },
+        "1": {
+          "f1": "0.921658986175",
+          "precision": "0.854700854701",
+          "recall": "1.000000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "37fec6cdc69f11a4238569fa3a93ee20fc980258309d7325b9a12bb680837f71",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.636000",
+          "claimed": "0.636000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          170,
+          330
+        ],
+        [
+          34,
+          466
+        ]
+      ],
+      "decision": "PASS",
+      "id": "PWCGE/test.csv",
+      "labels_sha256": "e5ef474612f02b22fbdc1cd7f3d148d09a64b1a4742cfffcb541b0bbe11162fe",
+      "metrics": {
+        "accuracy": "0.636000000000",
+        "auroc": "0.644298000000",
+        "f1_binary": "0.719135802469",
+        "f1_macro": "0.601045173962",
+        "f1_micro": "0.636000000000",
+        "precision_binary": "0.585427135678",
+        "precision_macro": "0.709380234506",
+        "precision_micro": "0.636000000000",
+        "recall_binary": "0.932000000000",
+        "recall_macro": "0.636000000000",
+        "recall_micro": "0.636000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.482954545455",
+          "precision": "0.833333333333",
+          "recall": "0.340000000000"
+        },
+        "1": {
+          "f1": "0.719135802469",
+          "precision": "0.585427135678",
+          "recall": "0.932000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "abce5c1dae40a6f2ffa9c8412b5fee3fb7ec0478fd6f7fe258dde47f88596f37",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.510000",
+          "claimed": "0.510000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          263,
+          237
+        ],
+        [
+          253,
+          247
+        ]
+      ],
+      "decision": "PASS",
+      "id": "QAVBE/test.csv",
+      "labels_sha256": "16f7eec12745147c3b92728848e6f481f73f1d5bd084b23914ccf9020af0aa47",
+      "metrics": {
+        "accuracy": "0.510000000000",
+        "auroc": "0.509056000000",
+        "f1_binary": "0.502032520325",
+        "f1_macro": "0.509874527879",
+        "f1_micro": "0.510000000000",
+        "precision_binary": "0.510330578512",
+        "precision_macro": "0.510010250497",
+        "precision_micro": "0.510000000000",
+        "recall_binary": "0.494000000000",
+        "recall_macro": "0.510000000000",
+        "recall_micro": "0.510000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.517716535433",
+          "precision": "0.509689922481",
+          "recall": "0.526000000000"
+        },
+        "1": {
+          "f1": "0.502032520325",
+          "precision": "0.510330578512",
+          "recall": "0.494000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "b51f025611672b1f397cf2b07174f043d71eb51d6230a3fbb68e685c4cdb0620",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.640000",
+          "claimed": "0.640000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          369,
+          131
+        ],
+        [
+          229,
+          271
+        ]
+      ],
+      "decision": "PASS",
+      "id": "ROMNH/test.csv",
+      "labels_sha256": "31e8b4769d6983d9c8cff35debc014edbbea26ac49b193bfaaac6543e75688dc",
+      "metrics": {
+        "accuracy": "0.640000000000",
+        "auroc": "0.685170000000",
+        "f1_binary": "0.600886917960",
+        "f1_macro": "0.636509032751",
+        "f1_micro": "0.640000000000",
+        "precision_binary": "0.674129353234",
+        "precision_macro": "0.645593104711",
+        "precision_micro": "0.640000000000",
+        "recall_binary": "0.542000000000",
+        "recall_macro": "0.640000000000",
+        "recall_micro": "0.640000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.672131147541",
+          "precision": "0.617056856187",
+          "recall": "0.738000000000"
+        },
+        "1": {
+          "f1": "0.600886917960",
+          "precision": "0.674129353234",
+          "recall": "0.542000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "9f9158fa118df3cd5b5f27bd4ddad89da784e26013699b09488bf2af109d48f5",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.624000",
+          "claimed": "0.624000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          204,
+          296
+        ],
+        [
+          80,
+          420
+        ]
+      ],
+      "decision": "PASS",
+      "id": "SFRFG/test.csv",
+      "labels_sha256": "87481e2e846d4cb826c3074f00476b0ece31eb85dca8ea3dcece04a5c17ae0b1",
+      "metrics": {
+        "accuracy": "0.624000000000",
+        "auroc": "0.663292000000",
+        "f1_binary": "0.690789473684",
+        "f1_macro": "0.605598818475",
+        "f1_micro": "0.624000000000",
+        "precision_binary": "0.586592178771",
+        "precision_macro": "0.652451018963",
+        "precision_micro": "0.624000000000",
+        "recall_binary": "0.840000000000",
+        "recall_macro": "0.624000000000",
+        "recall_micro": "0.624000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.520408163265",
+          "precision": "0.718309859155",
+          "recall": "0.408000000000"
+        },
+        "1": {
+          "f1": "0.690789473684",
+          "precision": "0.586592178771",
+          "recall": "0.840000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "c35ecc0244057566ef5cb8814a031249e89341527b24591db0540365332dccc6",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.887000",
+          "claimed": "0.887000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          400,
+          100
+        ],
+        [
+          13,
+          487
+        ]
+      ],
+      "decision": "PASS",
+      "id": "TEXHE/test.csv",
+      "labels_sha256": "50585058389d5c296c5b1d07ac43f0b64af404e9cb44dee1f72d7653a212e389",
+      "metrics": {
+        "accuracy": "0.887000000000",
+        "auroc": "0.923978000000",
+        "f1_binary": "0.896044158234",
+        "f1_macro": "0.886138179884",
+        "f1_micro": "0.887000000000",
+        "precision_binary": "0.829642248722",
+        "precision_macro": "0.899082625572",
+        "precision_micro": "0.887000000000",
+        "recall_binary": "0.974000000000",
+        "recall_macro": "0.887000000000",
+        "recall_micro": "0.887000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.876232201533",
+          "precision": "0.968523002421",
+          "recall": "0.800000000000"
+        },
+        "1": {
+          "f1": "0.896044158234",
+          "precision": "0.829642248722",
+          "recall": "0.974000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "131f3c38702d6d43946123b692e0c973ce330dad4525812d9adf50cfa9a357b9",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.704000",
+          "claimed": "0.704000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          324,
+          176
+        ],
+        [
+          120,
+          380
+        ]
+      ],
+      "decision": "PASS",
+      "id": "TEZGR/test.csv",
+      "labels_sha256": "d050edf2a5a0908f940969b5d6ee15e23cf5f08e2223e9c37a0b0c282844badb",
+      "metrics": {
+        "accuracy": "0.704000000000",
+        "auroc": "0.796232000000",
+        "f1_binary": "0.719696969697",
+        "f1_macro": "0.703068823832",
+        "f1_micro": "0.704000000000",
+        "precision_binary": "0.683453237410",
+        "precision_macro": "0.706591483570",
+        "precision_micro": "0.704000000000",
+        "recall_binary": "0.760000000000",
+        "recall_macro": "0.704000000000",
+        "recall_micro": "0.704000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.686440677966",
+          "precision": "0.729729729730",
+          "recall": "0.648000000000"
+        },
+        "1": {
+          "f1": "0.719696969697",
+          "precision": "0.683453237410",
+          "recall": "0.760000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "92d59f61b9620f1af7a3e6e226cf199d4f3a44f55260c47c06f30ac1e158e36b",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.905000",
+          "claimed": "0.905000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          405,
+          95
+        ],
+        [
+          0,
+          500
+        ]
+      ],
+      "decision": "PASS",
+      "id": "TSHUY/test.csv",
+      "labels_sha256": "7d4d821e9eff43f6a33f2fcbfc49810e20a28ae7d0c4971493cba67172306e57",
+      "metrics": {
+        "accuracy": "0.905000000000",
+        "auroc": "0.945842000000",
+        "f1_binary": "0.913242009132",
+        "f1_macro": "0.904134816721",
+        "f1_micro": "0.905000000000",
+        "precision_binary": "0.840336134454",
+        "precision_macro": "0.920168067227",
+        "precision_micro": "0.905000000000",
+        "recall_binary": "1.000000000000",
+        "recall_macro": "0.905000000000",
+        "recall_micro": "0.905000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.895027624309",
+          "precision": "1.000000000000",
+          "recall": "0.810000000000"
+        },
+        "1": {
+          "f1": "0.913242009132",
+          "precision": "0.840336134454",
+          "recall": "1.000000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "6cf734f63a22fd272bcf785f1b7d6a6352a42dd61b22de87b7d21d34b3dfef2d",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.878000",
+          "claimed": "0.878000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          378,
+          122
+        ],
+        [
+          0,
+          500
+        ]
+      ],
+      "decision": "PASS",
+      "id": "URCJF/test.csv",
+      "labels_sha256": "1858fb79b684d9a2f72eb45e43590d83bfbc46201f331235dc893774fdb2bf9e",
+      "metrics": {
+        "accuracy": "0.878000000000",
+        "auroc": "0.894240000000",
+        "f1_binary": "0.891265597148",
+        "f1_macro": "0.876156716569",
+        "f1_micro": "0.878000000000",
+        "precision_binary": "0.803858520900",
+        "precision_macro": "0.901929260450",
+        "precision_micro": "0.878000000000",
+        "recall_binary": "1.000000000000",
+        "recall_macro": "0.878000000000",
+        "recall_micro": "0.878000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.861047835991",
+          "precision": "1.000000000000",
+          "recall": "0.756000000000"
+        },
+        "1": {
+          "f1": "0.891265597148",
+          "precision": "0.803858520900",
+          "recall": "1.000000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "75426013cb668890b57b110adfbf9c0598e23d4c188e2f5e30bb80e74e1d6b4c",
+      "score_column": "score_1",
+      "total": 1000
+    },
+    {
+      "checks": {
+        "accuracy": {
+          "actual": "0.904000",
+          "claimed": "0.904000",
+          "matched": true
+        }
+      },
+      "classes": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          409,
+          91
+        ],
+        [
+          5,
+          495
+        ]
+      ],
+      "decision": "PASS",
+      "id": "ZAEFE/test.csv",
+      "labels_sha256": "755017d5f799301338e0dddb0baefe73ac12949f36d47d4ffe8ad77075cdbee7",
+      "metrics": {
+        "accuracy": "0.904000000000",
+        "auroc": "0.934994000000",
+        "f1_binary": "0.911602209945",
+        "f1_macro": "0.903284693594",
+        "f1_micro": "0.904000000000",
+        "precision_binary": "0.844709897611",
+        "precision_macro": "0.916316301462",
+        "precision_micro": "0.904000000000",
+        "recall_binary": "0.990000000000",
+        "recall_macro": "0.904000000000",
+        "recall_micro": "0.904000000000"
+      },
+      "per_class": {
+        "0": {
+          "f1": "0.894967177243",
+          "precision": "0.987922705314",
+          "recall": "0.818000000000"
+        },
+        "1": {
+          "f1": "0.911602209945",
+          "precision": "0.844709897611",
+          "recall": "0.990000000000"
+        }
+      },
+      "positive": "1",
+      "predictions_sha256": "22b099674e920622255cbef5411dc7fec91b4f332a71ba556490d224b85b7121",
+      "score_column": "score_1",
+      "total": 1000
+    }
+  ]
+}

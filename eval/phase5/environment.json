@@ -1,0 +1,19 @@
+{
+  "material": {
+    "code": {
+      "files": {
+        "attest.py": "d6c3a1522e0b2762008834712f3e146e84fc8be63ecb99ad3f3bf73ed0112d25",
+        "replay.py": "66b8b2c6e4e8161267496eaaba9b5cc878b646fda689bce202ea6eba005d86ee",
+        "worker.py": "7568bebfff0644a75f490dd6c679f4576e4ab8eba88bb6cae16df4a6414f2dd8"
+      },
+      "sha256": "60467d886f99b5a4952ba135020abe380f4f99f5b08fecc22ffc85afb6681ba8"
+    },
+    "protocol_sha256": "5074fcc96302b37d2ce4cafb49fced720e37907763ff6ecb9a119b13c9b66778",
+    "reference_sha256": "abc4fe0d8c6e66191e3f9d5c60115a25a9ef54571e15221e57548339618a97d6"
+  },
+  "worker_runtime": {
+    "bwrap_sha256": "a6203eb2d9ebc2e0e9549c55cda170df85a4e269d4369db3f58dc6c2413d1ba3",
+    "files": 593,
+    "sha256": "fcae7da86e719d782c4df9a15baaf21bddca51cda597fcfdc0a164ea060cf19f"
+  }
+}
