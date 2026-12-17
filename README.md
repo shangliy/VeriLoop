@@ -24,6 +24,8 @@
 
 <br />
 
+[Research handoff and source review](docs/RESEARCH_HANDOFF.md) · [Paired workflow audit](eval/workflow_comparison/README.md) · [Replay and CI attestation](eval/independent/README.md)
+
 > **30-Second Install** (zero `pip install` for core — works across Claude Code, Codex, Antigravity, Cursor, Gemini CLI & Vercel Skills):
 > ```bash
 > # Claude Code:  /plugin marketplace add shangliy/VeriLoop  &&  /plugin install veriloop@veriloop

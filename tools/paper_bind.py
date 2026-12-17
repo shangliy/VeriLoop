@@ -151,7 +151,11 @@ def write_tfevents_scalars(out_path: Path, records: list[tuple[int, str, float]]
 
 def parse_tfevents_file(fp: Path) -> list[tuple[int, str, float]]:
     """Read (step, tag, value) scalar tuples from a TensorBoard tfevents file (stdlib-only)."""
-    raw = fp.read_bytes()
+    return parse_tfevents_bytes(fp.read_bytes())
+
+
+def parse_tfevents_bytes(raw: bytes) -> list[tuple[int, str, float]]:
+    """Decode the same bytes that the caller hashed."""
     pos = 0
     n = len(raw)
     out = []

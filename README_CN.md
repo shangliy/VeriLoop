@@ -24,6 +24,8 @@
 
 <br />
 
+[研究交接、主张核验和局部修订](docs/RESEARCH_HANDOFF.md) · [两套工作流的配对审计](eval/workflow_comparison/README.md) · [复跑与 CI 签发](eval/independent/README.md)
+
 > **30 秒极速安装**（核心零 `pip install` — 原生支持 Claude Code / Codex / Antigravity / Cursor / Gemini CLI / Vercel Skills）：
 > ```bash
 > # Claude Code:  /plugin marketplace add shangliy/VeriLoop  &&  /plugin install veriloop@veriloop

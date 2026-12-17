@@ -1,0 +1,100 @@
+{
+  "lines": [
+    "Mean test accuracy was {{accuracy}}.",
+    "For the first seed, macro F1 was {{f1_macro}} and AUROC was {{auroc}}."
+  ],
+  "metrics": {
+    "accuracy": {
+      "display_unit": "fraction",
+      "display_value": "0.625",
+      "inputs": [
+        {
+          "record": 1,
+          "seed": "1",
+          "value": "0.75"
+        },
+        {
+          "record": 2,
+          "seed": "2",
+          "value": "0.50"
+        }
+      ],
+      "rendered": "0.625",
+      "rule": {
+        "dataset": "toy",
+        "decimals": 3,
+        "experiment_id": "model",
+        "metric": "accuracy",
+        "op": "mean",
+        "seeds": [
+          1,
+          2
+        ],
+        "source": "results.csv",
+        "split": "test",
+        "unit": "fraction"
+      },
+      "unit": "fraction",
+      "value": "0.625"
+    },
+    "auroc": {
+      "display_unit": "fraction",
+      "display_value": "0.833",
+      "inputs": [
+        {
+          "record": 4,
+          "seed": "1",
+          "value": "0.833333333333"
+        }
+      ],
+      "rendered": "0.833",
+      "rule": {
+        "dataset": "toy",
+        "decimals": 3,
+        "experiment_id": "model",
+        "metric": "auroc",
+        "op": "value",
+        "seeds": [
+          1
+        ],
+        "source": "results.csv",
+        "split": "test",
+        "unit": "fraction"
+      },
+      "unit": "fraction",
+      "value": "0.833333333333"
+    },
+    "f1_macro": {
+      "display_unit": "fraction",
+      "display_value": "0.733",
+      "inputs": [
+        {
+          "record": 3,
+          "seed": "1",
+          "value": "0.733333333333"
+        }
+      ],
+      "rendered": "0.733",
+      "rule": {
+        "dataset": "toy",
+        "decimals": 3,
+        "experiment_id": "model",
+        "metric": "f1_macro",
+        "op": "value",
+        "seeds": [
+          1
+        ],
+        "source": "results.csv",
+        "split": "test",
+        "unit": "fraction"
+      },
+      "unit": "fraction",
+      "value": "0.733333333333"
+    }
+  },
+  "sources": {
+    "results.csv": "2b7ec1e94c1cb83ce10ffd69c4403251bf214b23b73c2114d9b06e2b64084fc0"
+  },
+  "spec_sha256": "c21e055f37dd591cbef314c215bf1694f6b2f09be7639ab962de4d97b578b97a",
+  "version": 1
+}

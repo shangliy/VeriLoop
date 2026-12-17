@@ -1,0 +1,3092 @@
+{
+  "sci": {
+    "decisions": {
+      "PASS": 13,
+      "REVIEW": 7
+    },
+    "rows": [
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "AUOJZ_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6",
+            "token_7",
+            "token_8",
+            "token_9",
+            "token_10"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "535ec011e5de96781934e016c94f2c7c979684dc7521f89d6093f66172eb8e7a",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "93fdb07475ee4d0904580839f5ae2f506595991ad1e4c1ad457259f27bb4e679",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "933ae81388be4c686cfcec6a60588f5fac98aa7d00c29bac9712ea95a9039af5",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "DQTDY_test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  88,
+                  83
+                ]
+              ],
+              "left_rows_matched": 1,
+              "right_rows_matched": 1,
+              "shared_ids": null,
+              "shared_inputs": 1
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "f22fa17214039abc8689665644e21454b6650282115fc1a567b61a85911c2df0",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "d86364fa81fcfad3faa8d77e6dd1bb0a1a175c5f932b201b53643e8628460aed",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "801127cec9955b0a1848481f805418ecf9b60a7fcf1a76976f1c7d7ff62c1c2d",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "EHIJO_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "dd97910f92d5150661f49d11b7ba36d518013b024dad29972974c50176103cb2",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "16633f917287ddb0786c18d7f4214bc50c1b13eaaf74461f1eeeffea8ee70b4b",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "559c6eb19fa523eb0b13c7f6cdce5196739ae743d476c16950967b494f2af1e0",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "ERTGX_test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  16,
+                  56
+                ],
+                [
+                  17,
+                  12
+                ],
+                [
+                  21,
+                  116
+                ]
+              ],
+              "left_rows_matched": 15,
+              "right_rows_matched": 15,
+              "shared_ids": null,
+              "shared_inputs": 15
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  22,
+                  87
+                ],
+                [
+                  128,
+                  34
+                ],
+                [
+                  235,
+                  12
+                ]
+              ],
+              "left_rows_matched": 4,
+              "right_rows_matched": 4,
+              "shared_ids": null,
+              "shared_inputs": 4
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  11,
+                  51
+                ],
+                [
+                  17,
+                  20
+                ],
+                [
+                  25,
+                  149
+                ]
+              ],
+              "left_rows_matched": 5,
+              "right_rows_matched": 5,
+              "shared_ids": null,
+              "shared_inputs": 5
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "6939055d0235a7f959402e933423265335b57b03b644238bb3386634c7f72e2b",
+              "unique_inputs": 197
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "0c804ed7d3faf94d46f61826e9495ce494cb741ebbd4286624356193accd17c4",
+              "unique_inputs": 392
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "72598f35f3e02cbbb0a59abe807b224ccfc9947d54738570742af8cbe11968a5",
+              "unique_inputs": 98
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "FDLOT_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6",
+            "token_7",
+            "token_8",
+            "token_9",
+            "token_10",
+            "token_11"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "3953b6754c622d4d45425621ac645176c93b769764edee3dec3053aa5bd5ef0e",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "9b69946ca2f54f13524917deccabfad2333c2569a4e35264600fa8c566c40515",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "100bdbdf5be8be23c13b52fa6fbd4187fd48043528f76ed1c6a4364f03080629",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "GAPFD_test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  2,
+                  108
+                ],
+                [
+                  4,
+                  86
+                ],
+                [
+                  7,
+                  136
+                ]
+              ],
+              "left_rows_matched": 221,
+              "right_rows_matched": 153,
+              "shared_ids": null,
+              "shared_inputs": 108
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  1,
+                  36
+                ],
+                [
+                  2,
+                  95
+                ],
+                [
+                  9,
+                  2
+                ]
+              ],
+              "left_rows_matched": 107,
+              "right_rows_matched": 74,
+              "shared_ids": null,
+              "shared_inputs": 62
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  1,
+                  133
+                ],
+                [
+                  3,
+                  153
+                ],
+                [
+                  9,
+                  75
+                ]
+              ],
+              "left_rows_matched": 59,
+              "right_rows_matched": 76,
+              "shared_ids": null,
+              "shared_inputs": 49
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "6947a971dd2362ae0fe633a668268f91cb30f6585aa3efcf008504ff210bccee",
+              "unique_inputs": 140
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "0001e3d03bd3632769352fad22ed1df270c8c5e8aa413164f7a620812a2782f9",
+              "unique_inputs": 200
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "3f3dbfb12d18a1740d1c8f2bc5bff11ee8c85251a062c02d521ade2d58d95471",
+              "unique_inputs": 85
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "ILULR_test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  9,
+                  177
+                ],
+                [
+                  10,
+                  26
+                ],
+                [
+                  11,
+                  192
+                ]
+              ],
+              "left_rows_matched": 227,
+              "right_rows_matched": 167,
+              "shared_ids": null,
+              "shared_inputs": 112
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  12
+                ],
+                [
+                  4,
+                  72
+                ]
+              ],
+              "left_rows_matched": 160,
+              "right_rows_matched": 88,
+              "shared_ids": null,
+              "shared_inputs": 75
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  2,
+                  53
+                ],
+                [
+                  3,
+                  139
+                ],
+                [
+                  5,
+                  126
+                ]
+              ],
+              "left_rows_matched": 52,
+              "right_rows_matched": 70,
+              "shared_ids": null,
+              "shared_inputs": 47
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "81c61fe9ec9e8d41e2b67bf3c61b67063cbad9297feef7a48177440656fef9af",
+              "unique_inputs": 137
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "fda73721aa00590fb6b7181e516bd2e99ac01c76ab1401c40c813a583caa9710",
+              "unique_inputs": 196
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "9a015ccc33a3dca874315a94824961134879b79e7fb8edfc702f56c0b162d30a",
+              "unique_inputs": 87
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "JSQVO_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6",
+            "token_7",
+            "token_8"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "2591b3816278b87eebc9ee4c056a1ef72da723b07af30d533cd22f3b32f13328",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "a5c6f5e529c16d76c9408bb81a890937a3f89ad0d151944542fea214fa9d24f1",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "58e8b67d261defc9390686901de00dd40d2896f8263e15ce0485f4cf8944a9d8",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "LHVPV_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6",
+            "token_7",
+            "token_8",
+            "token_9",
+            "token_10",
+            "token_11"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "3fc9f369915f949fa50cd660f8265211b9dbd6678c592af77efe8e4c1d85e452",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "69b6fd8c2ee9eb1fd063de9e34ce05409ee7631c6d44000b5f7845296baed69a",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "8cec840492347e8b1ac27fd34b9ef6f0f4c1567d32857d0712b117836ae55566",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "NUFES_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6",
+            "token_7"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "d31de219a7d715f5ced4047153de44e4fdab0f8c8f7d008f67e05937c5cf3e0d",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "f4a6231b5f003b1e34bc3ea3dbbc2658db56db3ca7388b830fd3041907ddd55d",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "c8413a3df37f8641559fcc7e0788bfad44e8e12412baa7e86deefb4cf105404e",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "ONJIG_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6",
+            "token_7",
+            "token_8",
+            "token_9"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "b4a8819a4856e2136180e00e58bdc0405a9daf60b2adf224ce0de7d67d2e4b33",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "0c41fe8e9229dbf66bb8cb9457433713819e55252473902e3688f80ac8e6f973",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "de529ed048cfb9cd9d01fef43dbc46cf344118d66108d0e320a28f187f8578ee",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "OQMEA_test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  11,
+                  50
+                ],
+                [
+                  35,
+                  1
+                ],
+                [
+                  73,
+                  79
+                ]
+              ],
+              "left_rows_matched": 16,
+              "right_rows_matched": 15,
+              "shared_ids": null,
+              "shared_inputs": 15
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  136,
+                  97
+                ],
+                [
+                  198,
+                  39
+                ],
+                [
+                  365,
+                  84
+                ]
+              ],
+              "left_rows_matched": 3,
+              "right_rows_matched": 3,
+              "shared_ids": null,
+              "shared_inputs": 3
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  62,
+                  140
+                ],
+                [
+                  72,
+                  144
+                ],
+                [
+                  90,
+                  122
+                ]
+              ],
+              "left_rows_matched": 4,
+              "right_rows_matched": 4,
+              "shared_ids": null,
+              "shared_inputs": 4
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "7f7954c5468c2f4f923b8a375ce67c628403cd2a1b8942a6906378c4f6e9ca50",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "c1a4a81688a34a1aad09218fbd6cd6892aef6e60b39c1c78cdde70abe5c87933",
+              "unique_inputs": 389
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "fdac8ea21b11a1f92c1282d7ddf2dafbde15b0ea2fba9ada4cbf50a924524539",
+              "unique_inputs": 99
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "PNORF_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6",
+            "token_7",
+            "token_8",
+            "token_9",
+            "token_10"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "4808df23623ffc79c29653353009f5f5062da03bf4e46beda29ecb071d36932b",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "fc6941b235dbba870616ed95caa8dc643988f86367eab7ae56ef9f3284ad639c",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "bdef72bdaa3433def73c4a526dc093bece0383a8da47a58dfa0712ef2525e3a3",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "RHHQD_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6",
+            "token_7"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "dd350c6aa44984f3b79e718c8e99b5ecd7dcebad9c076bfbd9d05ab889dc72a5",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "9c6294fed61697aa0f7e8f5d08e7ef7036b2a438eaa8bbe2df185a66f361857d",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "73d4f1956f1d491c850750e0cf85c9a76ea58ad69457165d03c80e5fbde76299",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "TORPT_test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  76,
+                  136
+                ],
+                [
+                  133,
+                  119
+                ],
+                [
+                  173,
+                  12
+                ]
+              ],
+              "left_rows_matched": 8,
+              "right_rows_matched": 8,
+              "shared_ids": null,
+              "shared_inputs": 8
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  137,
+                  97
+                ],
+                [
+                  265,
+                  94
+                ],
+                [
+                  305,
+                  48
+                ]
+              ],
+              "left_rows_matched": 3,
+              "right_rows_matched": 3,
+              "shared_ids": null,
+              "shared_inputs": 3
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  15,
+                  98
+                ],
+                [
+                  18,
+                  66
+                ]
+              ],
+              "left_rows_matched": 2,
+              "right_rows_matched": 2,
+              "shared_ids": null,
+              "shared_inputs": 2
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "353309e95736f4f860c2b779c6aeffd7eaa23d224ff1acfda2daf51c70585496",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "14b4317b12d880bef74b61513f25ef4317dda1797f7b715e5c7e9022eb758bba",
+              "unique_inputs": 388
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "9e609939b5d735722574fc78de27f4347178efd2d73017030659f4c2ea5ed7e9",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "TZCBA_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "ea57199513bb0df8fe828eb381847859b735f71b7cce35cf65731d9d71375f43",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "81151ab0e15eb71ea4c9c267ca2175a9dc8579642e8fe5b97d92ad1aebb13766",
+              "unique_inputs": 399
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "775dee6a0385e739673e2974a27f1bb21dd063a4a48b07d6da64e2c3b627b6c7",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "WVIOP_test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  308,
+                  154
+                ],
+                [
+                  329,
+                  61
+                ]
+              ],
+              "left_rows_matched": 2,
+              "right_rows_matched": 2,
+              "shared_ids": null,
+              "shared_inputs": 2
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "5cf93b478a478463eb6686a3ea240627aa7889161232322505e13c078f70b844",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "9b9a83d9eb009f3f7dd0bcc3b2983617ceb0f06d60353a6ee8e1a7b7266b57a8",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "c6cd50b7499c3e773738133235a8cc3b2ac36ca9d2a113ca93e7be04c81f17f9",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "XPOFG_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6",
+            "token_7",
+            "token_8",
+            "token_9"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "7a0d6a4e8b3fb4d6462d7cbc6f40cd547da4e283afed1d383c6e5bf254d969cc",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "6a88521ac46615b6ad7b0a9388d5d873cb1917ea4af3078996a1b7cc98c1b94a",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "2305d38b94e37f4a76f23fda393e55e34e0aa0d3cca6eef77492232490657a4a",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "ZOBKB_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "017329531a68af31bd1ca742d4ef1661d3cee587a1387d9369652ae517b168cf",
+              "unique_inputs": 199
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "b161f4ab5e75ff43ed77aabf8c91eb843d53cfc348ceebeb1ed449f579ca473b",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "6117bd24b58fe69b26d314aa7baa1aee3265c8c4acd071644d4be061e0ee9e19",
+              "unique_inputs": 100
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW"
+        },
+        "id": "ZYQXJ_test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "token_0",
+            "token_1",
+            "token_2",
+            "token_3",
+            "token_4",
+            "token_5",
+            "token_6",
+            "token_7",
+            "token_8"
+          ],
+          "id_scope": "none",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": null,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 200,
+              "sha256": "59fc3fbd1b57e0788a854278ce6d966d41da675bdc32e81b3647f813383aa6da",
+              "unique_inputs": 200
+            },
+            "train": {
+              "rows": 400,
+              "sha256": "8043d701406499adca9bf36c7a1a0ecd4f90cbf29495ba3af0ab21983dbab1dd",
+              "unique_inputs": 400
+            },
+            "val": {
+              "rows": 100,
+              "sha256": "32f97867ea6f9e03b1cceb32e8627fce010ee22248e2d4f18f5e1646dd722267",
+              "unique_inputs": 100
+            }
+          }
+        }
+      }
+    ]
+  },
+  "spr": {
+    "decisions": {
+      "PASS": 14,
+      "REVIEW": 6
+    },
+    "rows": [
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "DFWZN/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "44db0c8868a34a08ff643112983b7324153c4714c59e3594bf8e468f65b6b905",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "fc9daa63f75271b4a3dbb711fa96aa895606e2f1c89ccd6cf2121f58f401fff0",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "5c1a803ca33501e06561a61a9e465b50743b7d763ac4bbae168bb6f3e191a19f",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "EWERV/test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  13,
+                  153
+                ],
+                [
+                  25,
+                  176
+                ],
+                [
+                  52,
+                  655
+                ]
+              ],
+              "left_rows_matched": 124,
+              "right_rows_matched": 114,
+              "shared_ids": 0,
+              "shared_inputs": 112
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  6,
+                  357
+                ],
+                [
+                  16,
+                  8
+                ],
+                [
+                  61,
+                  500
+                ]
+              ],
+              "left_rows_matched": 66,
+              "right_rows_matched": 60,
+              "shared_ids": 0,
+              "shared_inputs": 60
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  10,
+                  347
+                ],
+                [
+                  12,
+                  442
+                ],
+                [
+                  30,
+                  443
+                ]
+              ],
+              "left_rows_matched": 29,
+              "right_rows_matched": 34,
+              "shared_ids": 0,
+              "shared_inputs": 28
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "e8421637e228af0b5344e71215a553f1856ec3e0e66a28ef890aa497cce3d606",
+              "unique_inputs": 969
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "ed02609225a55734abe1ea3b11cd453a27ffff1c3d4b1ca24ee918d146308fa9",
+              "unique_inputs": 1870
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "4d03ca7c7533fd3b6faa7fbc464d02df51fca25b7f82e67ad80c88702c8d0089",
+              "unique_inputs": 493
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "FWZGE/test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  35,
+                  280
+                ],
+                [
+                  49,
+                  332
+                ],
+                [
+                  52,
+                  982
+                ]
+              ],
+              "left_rows_matched": 179,
+              "right_rows_matched": 159,
+              "shared_ids": 0,
+              "shared_inputs": 149
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  8,
+                  5
+                ],
+                [
+                  36,
+                  263
+                ],
+                [
+                  41,
+                  456
+                ]
+              ],
+              "left_rows_matched": 90,
+              "right_rows_matched": 77,
+              "shared_ids": 0,
+              "shared_inputs": 75
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  23,
+                  56
+                ],
+                [
+                  39,
+                  807
+                ],
+                [
+                  43,
+                  771
+                ]
+              ],
+              "left_rows_matched": 45,
+              "right_rows_matched": 49,
+              "shared_ids": 0,
+              "shared_inputs": 45
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "9520e494163440e56cd10f7bd8ea37a9af23452d04160d31399fe0741a3779c8",
+              "unique_inputs": 948
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "115836ca3bbbf87f73fc8c5a376a90c7cbebed2992c60f0c49a8dfdae2cb7417",
+              "unique_inputs": 1821
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "93933124579e1d4bf898d3d507e56173c2e3a9c6747e1eb2f44042313fe228c5",
+              "unique_inputs": 487
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "GURSG/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "a0f41754d418dcb46197e27c092fad7755e29905dd999cca16232f78c1f5cec6",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "dd66291c7afc681ea6ed64885729474bee0b5c22093370cf8aecee37661c097d",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "fc8a2f5cca166882cf9d940ad748a46737e79982a0cb58a2792bb8b16f312699",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "IDWEP/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "9fb2a8f70beb3750ce3230e7c0a420bb55d1cf9244eb29d2508a86d7b550a2cc",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "71b361dde396d32f5bdf307f2ca138728eaf093f17b1b4efd3b5dd710c5bc5ff",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "bf14fcef5c1987b39a034c1abe2c8d67fa12b51788099bd2b0fe2f50179e57ac",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "IJSJF/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "40e6ecc04ab6d04552bb6920b88698ee2a0ade200f5e890ea08505320346fb1b",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "0fca8b64a325e1bbbdd67d5a96afa111299e4d92ad511d3674925c53fa275bb6",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "56baa3ddb52afbd76b26a4c7080744030b3ff0c30bb89a8e88f9eb33d228a304",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "IRXBF/test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  34,
+                  560
+                ],
+                [
+                  55,
+                  332
+                ],
+                [
+                  74,
+                  744
+                ]
+              ],
+              "left_rows_matched": 53,
+              "right_rows_matched": 56,
+              "shared_ids": 0,
+              "shared_inputs": 52
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  93,
+                  120
+                ],
+                [
+                  107,
+                  70
+                ],
+                [
+                  127,
+                  286
+                ]
+              ],
+              "left_rows_matched": 25,
+              "right_rows_matched": 24,
+              "shared_ids": 0,
+              "shared_inputs": 24
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  14,
+                  462
+                ],
+                [
+                  101,
+                  440
+                ],
+                [
+                  177,
+                  842
+                ]
+              ],
+              "left_rows_matched": 15,
+              "right_rows_matched": 16,
+              "shared_ids": 0,
+              "shared_inputs": 15
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "009d7e7ad1325199812a35a9201274fd2b9a50cf07b4d8429bf24dd46e6e2f32",
+              "unique_inputs": 987
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "3b4e1f5364dfe5a4ced1c7651462b57a9b8195aff30ba7cdb324aaa5bd22197e",
+              "unique_inputs": 1939
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "2fee7dca53848198060ec3763fa1a2a5525df5c8927c5be92c4e617df2d9e0d2",
+              "unique_inputs": 498
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "JWAEU/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "b88151717ebca15e3e1c98213bebdcb0d2033e33e54e9f457bbfc09e088a52f3",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "e4cefe644f2a707c687c45e6f3f145c96dd49799558913e68d94f05f822c6117",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "b1c6195158d88936f4d5fe45bf51f10553e37abe58cdace67221cad3039e8e51",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "LYGES/test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  6,
+                  558
+                ],
+                [
+                  13,
+                  170
+                ],
+                [
+                  43,
+                  839
+                ]
+              ],
+              "left_rows_matched": 49,
+              "right_rows_matched": 45,
+              "shared_ids": 0,
+              "shared_inputs": 45
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  102,
+                  158
+                ],
+                [
+                  808,
+                  151
+                ],
+                [
+                  1109,
+                  397
+                ]
+              ],
+              "left_rows_matched": 9,
+              "right_rows_matched": 9,
+              "shared_ids": 0,
+              "shared_inputs": 9
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  6,
+                  580
+                ],
+                [
+                  74,
+                  242
+                ],
+                [
+                  174,
+                  884
+                ]
+              ],
+              "left_rows_matched": 10,
+              "right_rows_matched": 10,
+              "shared_ids": 0,
+              "shared_inputs": 10
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "4ef200ddf2caa752a1d9235746174214498c401223aa3068b304c1fef795afee",
+              "unique_inputs": 995
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "c26c255a7ea1d7e307a0f2f71a41bc8a602a88ed3b9c28f64d50e2541788b6da",
+              "unique_inputs": 1960
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "5986aec74305005d78f2c003e232c251337685680c84f212b68c1f2217a0ba72",
+              "unique_inputs": 497
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "MNSDE/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "8311677f1f037f32dc7318598e891a516c9d2279dedb31a10ac59b81776060e3",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "b305111862f2e82e11e728cb9c8c4f65ab94ca52017364c5a78f630f07faf6fd",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "0a8bc701ba307aa0a0cd44a6564f6e527f2ab73cd32cf6bd57ad57e10ec9ca7f",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "PHRTV/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "0abb6740d773f1a10f8452b49bb6a0f244824b7ebb4088e0f4ae55e2edb16db5",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "f997f74041ab46f93d587ff282580b2619d8199cdcfa23d3c41daf475a36cce1",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "c7a21d84f0c96c3b129e163eeed6b43df1c81331dd4ab325bd9014921945edab",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "PWCGE/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "5c6efcb1a5f440b10053909c804e93819e46579a571f834db9bae36af252aaa9",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "582fc47584eef58b5e4ee0a595bb2054a4e20b25bc12a8e014ff3fc69e7d01e7",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "6c2c05e32831bb030e5c54c97fd9ec9b06f481c6b44bfe27ac0c2d523f182f39",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "QAVBE/test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  11,
+                  495
+                ],
+                [
+                  52,
+                  252
+                ],
+                [
+                  85,
+                  273
+                ]
+              ],
+              "left_rows_matched": 25,
+              "right_rows_matched": 25,
+              "shared_ids": 0,
+              "shared_inputs": 25
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  45,
+                  16
+                ],
+                [
+                  87,
+                  39
+                ],
+                [
+                  94,
+                  2
+                ]
+              ],
+              "left_rows_matched": 23,
+              "right_rows_matched": 23,
+              "shared_ids": 0,
+              "shared_inputs": 23
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  191,
+                  633
+                ],
+                [
+                  235,
+                  447
+                ],
+                [
+                  346,
+                  71
+                ]
+              ],
+              "left_rows_matched": 4,
+              "right_rows_matched": 4,
+              "shared_ids": 0,
+              "shared_inputs": 4
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "3bcaeab7b8132118fde043c5c19f860812dca2810a6e9f5ee2a36d6c53adb0a9",
+              "unique_inputs": 989
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "c2199b30732eb55bff346323a2b9573d5100a0820575af7d3386d33b8e878b1e",
+              "unique_inputs": 1958
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "3b706da7a619f8be08709535a3cd00d454427b65fe6933c00559d585aa8e5341",
+              "unique_inputs": 498
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "ROMNH/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "6f3aac85b2cea23b869a0d8a9cc55854f967567cc86737b87f8150811f083271",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "4bff25faab78ff07c76b3ac849b9c334fa419be2de9c2a9bf87c6ddccb447072",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "12a5127b49328a71776720b96907cf52bdea348ac131907686c577b4f4621be1",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "SFRFG/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "6c1cfd21c9c46685e1829f2ab0d2550235c5eb0c3feff4c5625049eda7c949bf",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "2531be9364e24b0dd7370dae3cce19b037fc6d85ebb082cdf0a69ad682520a23",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "833375acb0de6448bcb76fb47448e40f1c8bb169eaf6b92ccd6f260703536e86",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "TEXHE/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "3128979f522f1fc3823942160cb645988e98803117002ee02021a91cced70013",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "b9053300ae1764ac761951818986aae0ec0b004764fa8588edd253b2e0bab67e",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "a0dde8d74d2fa9647d2378f3d4acf130a700d961c0399e895bda5036a45f8523",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "TEZGR/test.csv",
+        "original": {
+          "decision": "REVIEW",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  59,
+                  468
+                ],
+                [
+                  162,
+                  467
+                ],
+                [
+                  249,
+                  536
+                ]
+              ],
+              "left_rows_matched": 29,
+              "right_rows_matched": 29,
+              "shared_ids": 0,
+              "shared_inputs": 28
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  38,
+                  416
+                ],
+                [
+                  181,
+                  309
+                ],
+                [
+                  242,
+                  282
+                ]
+              ],
+              "left_rows_matched": 16,
+              "right_rows_matched": 15,
+              "shared_ids": 0,
+              "shared_inputs": 15
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [
+                [
+                  17,
+                  416
+                ],
+                [
+                  18,
+                  959
+                ],
+                [
+                  198,
+                  7
+                ]
+              ],
+              "left_rows_matched": 9,
+              "right_rows_matched": 9,
+              "shared_ids": 0,
+              "shared_inputs": 9
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "1b4ad986b0bd6215ed6444437c983bf45e258802f4e7bfe4d4a75f64b6629a93",
+              "unique_inputs": 991
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "1cd5f4f925d59c59bce3abbb4f54b7ca06386651bb4f21cd467eaec846d8ca24",
+              "unique_inputs": 1965
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "0ee4a4d503eb2a613a871912983ec52dc00bcd8b10793fa4a591fcbb16cbd9a3",
+              "unique_inputs": 499
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "TSHUY/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "f14989bf47547e13d21e4fcae8cb4d9055f5cee0063bfc11875ca3b497c7ce9a",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "74babbd414376604f42249900403f23e133c1d5fe2289658bb4a6c4b3d06db5f",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "bf89cc63e89d39618644e251a7fb8a62e649ba16fc18eb549e11dfa33d289657",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "URCJF/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "b7a4e4622d97af03c1a602e1ffa88de144b835690dfd797968017d7703f4626f",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "744cdec798c01c55f62d5e29aa28ecee20bf4153eb9d66a4650f80b36106c647",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "3684cc20985c120fe825d5227131e7f7bda9d720cbea984aa2b5842a0a240bb0",
+              "unique_inputs": 500
+            }
+          }
+        }
+      },
+      {
+        "controls": {
+          "copied_features": "REVIEW",
+          "copied_id": "BLOCK"
+        },
+        "id": "ZAEFE/test.csv",
+        "original": {
+          "decision": "PASS",
+          "features": [
+            "sequence"
+          ],
+          "id_scope": "global",
+          "pairs": {
+            "train_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "train_val": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            },
+            "val_test": {
+              "conflict_examples": [],
+              "conflicting_inputs": 0,
+              "id_examples": [],
+              "input_examples": [],
+              "left_rows_matched": 0,
+              "right_rows_matched": 0,
+              "shared_ids": 0,
+              "shared_inputs": 0
+            }
+          },
+          "splits": {
+            "test": {
+              "rows": 1000,
+              "sha256": "b61abf81cb3c434df27dd34866200df12d86be1b526aef93409826b48af865e2",
+              "unique_inputs": 1000
+            },
+            "train": {
+              "rows": 2000,
+              "sha256": "26e8e2c5d71e8113a9b0ce7ee0fec017cf7b7f168b57d0ed968523e4838a9527",
+              "unique_inputs": 2000
+            },
+            "val": {
+              "rows": 500,
+              "sha256": "0bbf78e659d28bfda3ae1caea40c0b1335a206e668234f1cd83d6fbb2580d3a4",
+              "unique_inputs": 500
+            }
+          }
+        }
+      }
+    ]
+  }
+}

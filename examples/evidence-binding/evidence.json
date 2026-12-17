@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "metrics": {
+    "test": {
+      "source": "results.csv", "experiment_id": "candidate", "dataset": "toy",
+      "split": "test", "metric": "accuracy", "unit": "fraction",
+      "seeds": [1, 2, 3], "op": "mean", "display": "percent", "decimals": 2
+    },
+    "baseline": {
+      "source": "results.csv", "experiment_id": "baseline", "dataset": "toy",
+      "split": "test", "metric": "accuracy", "unit": "fraction",
+      "seeds": [1, 2, 3], "op": "mean", "display": "percent", "decimals": 2
+    },
+    "low": {
+      "source": "results.csv", "experiment_id": "candidate", "dataset": "toy",
+      "split": "test", "metric": "accuracy", "unit": "fraction",
+      "seeds": [1, 2, 3], "op": "ci_low", "display": "percent", "decimals": 2
+    },
+    "high": {
+      "source": "results.csv", "experiment_id": "candidate", "dataset": "toy",
+      "split": "test", "metric": "accuracy", "unit": "fraction",
+      "seeds": [1, 2, 3], "op": "ci_high", "display": "percent", "decimals": 2
+    },
+    "gain": {"op": "percentage_points", "new": "test", "baseline": "baseline", "decimals": 2},
+    "relative": {"op": "relative_change", "new": "test", "baseline": "baseline", "decimals": 2}
+  },
+  "lines": [
+    "Test accuracy was {{test}} (Student t interval {{low}} to {{high}}).",
+    "Against {{baseline}}, the gain was {{gain}} or {{relative}} relative."
+  ]
+}

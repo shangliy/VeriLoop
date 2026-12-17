@@ -143,7 +143,12 @@ class TestClaimsLedger(unittest.TestCase):
         run_claims(self.ws, "revise", "C1", "--text", "Narrowed wording", "--why", "post-hoc")
         chk1 = json.loads(run_claims(self.ws, "check", "--json").stdout)["C1"]
         self.assertTrue(any(f["gate"].startswith("G6") for f in chk1["failures"]))
-        # Now attach NEW confirmatory evidence in same second -> G6 MUST PASS
+        # Reattaching identical bytes after revision does not establish confirmation.
+        run_claims(self.ws, "evidence", "C1", "--log", str(self.method_log), "--seeds", "3", "--selected-on", "valid")
+        replay = json.loads(run_claims(self.ws, "check", "--json").stdout)["C1"]
+        self.assertTrue(any(f["gate"].startswith("G6") for f in replay["failures"]))
+        self.method_log = self.logs / "confirm.txt"
+        self.method_log.write_text("SUMMARY: R@200 0.3234±0.0032\n")
         run_claims(self.ws, "evidence", "C1", "--log", str(self.method_log), "--seeds", "3", "--selected-on", "valid")
         chk2 = json.loads(run_claims(self.ws, "check", "--json").stdout)["C1"]
         self.assertFalse(any(f["gate"].startswith("G6") for f in chk2["failures"]))

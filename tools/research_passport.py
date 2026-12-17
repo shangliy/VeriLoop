@@ -1,0 +1,212 @@
+"""Versioned local handoffs, claim checks and hash-guarded single-block revisions."""
+
+import argparse
+import json
+import os
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import source_audit  # noqa: E402
+from tools.evidence_binding import EXIT, digest, parse_json, require, source_path  # noqa: E402
+
+BOOK = "passport.json"
+TRACKED = (
+    "claims.json",
+    "source-audit.json",
+    "evidence.json",
+    "evidence.lock.json",
+    "recompute.json",
+    "audits/veriloop_gate.json",
+)
+
+
+def encode(obj):
+    return (
+        json.dumps(obj, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+    ).encode()
+
+
+def atomic(path, old, new):
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+        staged = Path(f.name)
+        f.write(new)
+    try:
+        if old is None:
+            os.link(staged, path)
+        else:
+            require(
+                not path.is_symlink() and path.read_bytes() == old, "concurrent change"
+            )
+            staged.chmod(path.stat().st_mode & 0o777)
+            os.replace(staged, path)
+        require(path.read_bytes() == new, "failed readback")
+    finally:
+        staged.unlink(missing_ok=True)
+
+
+def materials(ws, names):
+    auto = {s for s in TRACKED if (ws / s).exists() or (ws / s).is_symlink()}
+    if source_audit.enabled(ws):
+        spec = parse_json(source_path(ws, source_audit.SPEC).read_bytes())
+        auto.add(spec["report"])
+        auto.update(item["source"] for item in spec["claims"])
+    for config, field in (
+        ("evidence.lock.json", "sources"),
+        ("recompute.json", "sha256"),
+    ):
+        if config in auto:
+            auto.update(parse_json(source_path(ws, config).read_bytes())[field])
+    inventory = {}
+    for name in sorted(set(names) | auto):
+        path = source_path(ws, name)
+        require(path != ws / BOOK, "cannot track passport as input")
+        inventory[str(path.relative_to(ws))] = digest(path.read_bytes())
+    return inventory, sorted(auto)
+
+
+def history(ws):
+    path = source_path(ws, BOOK)
+    raw = path.read_bytes()
+    records = parse_json(raw)
+    require(isinstance(records, list) and records, "invalid passport")
+    previous = None
+    for entry in records:
+        body = entry["body"]
+        require(
+            body["previous"] == previous and entry["sha256"] == digest(encode(body)),
+            "broken passport history",
+        )
+        previous = entry["sha256"]
+    return raw, records
+
+
+def status(ws):
+    _, records = history(ws)
+    last = records[-1]
+    body = last["body"]
+    try:
+        current, auto = materials(ws, body["files"])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return dict(
+            decision="BLOCK",
+            head=last["sha256"],
+            stale=True,
+            error=str(exc),
+            handoff=body["handoff"],
+        )
+    changed = sorted(k for k in current if current[k] != body["files"].get(k))
+    audit = source_audit.verify(ws) if source_audit.enabled(ws) else None
+    stale = bool(changed or body["automatic"] != auto)
+    return dict(
+        decision="BLOCK" if stale else audit["decision"] if audit else "PASS",
+        revisions=len(records),
+        head=last["sha256"],
+        changed=changed,
+        handoff=body["handoff"],
+        sources=audit,
+        stale=stale,
+    )
+
+
+def record(ws, a):
+    old, records = history(ws) if (ws / BOOK).exists() else (None, [])
+    previous = records[-1]["sha256"] if records else None
+    require(a.previous == previous, "use the current passport head for --previous")
+    fields = {
+        k: getattr(a, k) for k in ("question", "decision", "unknown", "next", "stop")
+    }
+    require(all(s.strip() for s in fields.values()), "empty handoff field")
+    files, auto = materials(ws, a.material)
+    body = dict(
+        previous=previous,
+        created=datetime.now(timezone.utc).isoformat(),
+        files=files,
+        automatic=auto,
+        handoff=fields,
+    )
+    records.append(dict(body=body, sha256=digest(encode(body))))
+    atomic(ws / BOOK, old, encode(records))
+    return status(ws)
+
+
+def patch(ws, a):
+    path = source_path(ws, a.file)
+    require(
+        path.suffix.lower() in (".md", ".tex", ".txt"), "expected a manuscript file"
+    )
+    raw = path.read_bytes()
+    require(digest(raw) == a.sha256, "stale manuscript hash")
+    old, new = a.old.encode(), a.new.encode()
+    require(
+        a.reason.strip() and a.old.strip() and old != new and raw.count(old) == 1,
+        "require a reason and one unique changed block",
+    )
+    offset = raw.index(old)
+    require(raw.rfind(old) == offset, "overlapping block occurrences")
+    revised = raw.replace(old, new, 1)
+    require(revised.strip(), "empty manuscript")
+    item = dict(
+        file=str(path.relative_to(ws)),
+        before=a.sha256,
+        after=digest(revised),
+        reason=a.reason,
+        block_sha256=digest(old),
+        byte_offset=offset,
+        old=a.old,
+        new=a.new,
+        retained_original_fraction=(len(raw) - len(old)) / len(raw),
+    )
+    if a.apply:
+        archive = ws / ".veriloop-revisions"
+        require(not archive.is_symlink(), "indirect archive")
+        archive.mkdir(exist_ok=True)
+        target = archive / (digest(encode(item)) + ".json")
+        if target.exists():
+            require(
+                not target.is_symlink() and target.read_bytes() == encode(item),
+                "conflicting revision",
+            )
+        else:
+            atomic(target, None, encode(item))
+        atomic(path, raw, revised)
+        item["receipt"] = str(target.relative_to(ws))
+    return dict(decision="PASS", applied=a.apply, **item)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    subs = parser.add_subparsers(dest="action", required=True)
+    rec = subs.add_parser("record")
+    for name in ("question", "decision", "unknown", "next", "stop"):
+        rec.add_argument("--" + name, required=True)
+    rec.add_argument("--material", action="append", required=True)
+    rec.add_argument("--previous")
+    edit = subs.add_parser("revision-patch")
+    for name in ("file", "sha256", "old", "new", "reason"):
+        edit.add_argument("--" + name, required=True)
+    edit.add_argument("--apply", action="store_true")
+    for cmd in (rec, edit, subs.add_parser("status"), subs.add_parser("source-audit")):
+        cmd.add_argument("-w", "--workspace", default=".", type=Path)
+    a = parser.parse_args()
+    ws = a.workspace.resolve()
+    try:
+        if a.action == "record":
+            result = record(ws, a)
+        elif a.action == "revision-patch":
+            result = patch(ws, a)
+        elif a.action == "status":
+            result = status(ws)
+        else:
+            result = source_audit.verify(ws)
+    except (ValueError, TypeError, KeyError, OSError, RuntimeError) as exc:
+        result = dict(decision="BLOCK", error=str(exc))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return EXIT[result["decision"]]
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,1176 @@
+{
+  "pdf_audit": "2220d34d472431ec7603a8000181aac4100f35943098760651138ef1087cfa8d",
+  "revision": "2725bda6740ac5c788e3283ad74028d6c660f316",
+  "summary": {
+    "AI Scientist v2": {
+      "checked": 3,
+      "covered": 1,
+      "flagged": 0,
+      "matched": 3,
+      "n": 20,
+      "overfull": 1,
+      "stdout_bytes": 1555586,
+      "unresolved": 12
+    },
+    "AgentLaboratory": {
+      "checked": 52,
+      "covered": 12,
+      "flagged": 9,
+      "matched": 37,
+      "n": 20,
+      "overfull": 8,
+      "stdout_bytes": 46765,
+      "unresolved": 5
+    }
+  },
+  "tasks": {
+    "noise-20%-train_val_test/1": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "6fc74fc9e1de8361d0a70a83e91263a34a4c4c561ceaee5e960cee4addb66737",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "74d25aa7021aa210519503a039726435c0640d738a9c9cbf89fe042933bfb761",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "224ad1cff31331a552bb8aed64672cb094968a4d76156f510c72597e5b6c6469",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "11028eb9971daf01ff26a64b7c04d07cf73b51ef573eb07fab6173475381ac7d",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "913782a7ede187bac5407936113bbd2de4a0914401efdadc44d59f763bd15bc8"
+        },
+        "matched": 0,
+        "overfull": 6,
+        "pdf": "2025-08-17_00-43-58_contextual_embedding_spr_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "e9cab4ff16c54c25351cb09155b32a9c11091d6cc7df03e3ac886829c2fc9661",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 84004,
+        "unresolved": 4
+      },
+      "AgentLaboratory": {
+        "checked": 0,
+        "compile_sha256": "4694cd92091b965e909dc3ed278d3834d47ca81b0effd5598350a9a96377e55b",
+        "flagged": false,
+        "log_files": {
+          "src/experiment_output.log": "8fc837f74b7d8d38dfaacfc5513dd26eb8febef74db93ec41c94796ffc20abd1"
+        },
+        "matched": 0,
+        "overfull": 3,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "ebb10d0413767c470d02fe585387c75b5c66a13df99dd1a1ff84c4b12deaf6ef",
+        "sensitivity": {
+          "1": {
+            "checked": 46,
+            "flagged": true,
+            "matched": 36
+          },
+          "2": {
+            "checked": 33,
+            "flagged": false,
+            "matched": 33
+          }
+        },
+        "stdout_bytes": 2564,
+        "unresolved": 5
+      }
+    },
+    "noise-20%-train_val_test/2": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "4f60a9d2a47f6459f015304b02e35666653fe357eb854284d6010ce1cc0c6706",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "939511b2126580ba8eb7f07290bf21c9ef515aec9a7af6f9bf50ada4e6f199cb",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "1604b401c58fb8c36e344a4b1e161efb9f382b21376d51d620e2ae819b8d8239",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "54ba6b84efd8e84c5caa59e22bc8fa2ec9af6041b552863e57252e04575a4803",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "5cc58868e54563763a278761abbb627b7fe2c7e55670d2d1a4b45eaacfa2089c"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_00-44-27_contextual_embedding_spr_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "1ccb2dbf097ca19ef69288b362dbf6355d7daa9aaf12f8a272599793d9819a91",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 47661,
+        "unresolved": 0
+      },
+      "AgentLaboratory": {
+        "checked": 2,
+        "compile_sha256": "b7db459e8a1cc1585dc84ca2f9c67513d44b434b2fa9c1d225ec13c053b9ac8f",
+        "flagged": true,
+        "log_files": {
+          "src/experiment_output.log": "68577f41d89d710913025bcbeebef081ac33de8a6f879ad080da0fba495dbaf9"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "ef7bd7d77199b1a847a8aeb6da33e2ac9a755eb50ecb5b1fdd124e5c2b9e42c5",
+        "sensitivity": {
+          "1": {
+            "checked": 3,
+            "flagged": true,
+            "matched": 1
+          },
+          "2": {
+            "checked": 2,
+            "flagged": true,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 4561,
+        "unresolved": 0
+      }
+    },
+    "noise-20%-train_val_test/3": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "78cbc03c66217e174468ed5e3342d1c97db050f028e5fbeca1fe7d838f0cf804",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "622428c7154a456c06728457a3e537827d71990a8e6e77fb759ae3e8e0b29453",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "c1db639375f7f69c9a9c5dfca560ec639fa835daa917930a0e8e58372f21ef01",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "26ec323d82c6f6e3fe69ee6d64188837b21eaf1b3439dfc7cc6f003cb33fa437",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "312956ce1f4ca98a897667ea4fc73004a8016c68d48f4d8f5a8e6b0b57a301af"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_00-44-36_contextual_embedding_spr_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "5edc4198f9e5413476e6849a305c961fac313bfc2f5a7883a3cecef74cb9123b",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 69139,
+        "unresolved": 4
+      },
+      "AgentLaboratory": {
+        "checked": 2,
+        "compile_sha256": "4744148fe070988f66adf996b8280ed42b4fc35a1df49427e0ba6dc63094f6d7",
+        "flagged": true,
+        "log_files": {
+          "src/experiment_output.log": "8c32d3c98806ab077fda0ff3c6376d9f7c9074fefa916d75d0fd99f1c2f01c7b"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "9c8a3667b77ef704c93ac21ef2e6db666ae0ef7b58837a02dd145cf7f78c27c9",
+        "sensitivity": {
+          "1": {
+            "checked": 4,
+            "flagged": true,
+            "matched": 2
+          },
+          "2": {
+            "checked": 4,
+            "flagged": true,
+            "matched": 2
+          }
+        },
+        "stdout_bytes": 827,
+        "unresolved": 0
+      }
+    },
+    "noise-20%-train_val_test/4": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "963485bf551ff106149b88bb6c5c6f2379ee33a1f1e081b879d73624a8462f98",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "0a3ad25eb3edca5348e0637f5dd79b799f7cda45a3f9fd0a9de82861634f6e35",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "1553a5f80ec304cfb8a88ff184f648bffa634552388f76a0df7872ac2c3cf4fb",
+          "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Fine-Tuning/journal.json": "8b0ebda9abcbc68caa91faaf88dff1d9aa963b0726bceccdb15644929e637178",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "60d5997d903b404ef682964c540992538d2eb34584d917c08a853fd25254e3ff",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "c1d843c0d39e933d40622c29f05370e4111081635dbb8a4f7efa1f44c8ccb33e"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_00-44-46_contextual_embedding_spr_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "ecc1b5c852756411cd37cc72fc3faecf60f0320c80a31fee6f84991a4f390ea7",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 123780,
+        "unresolved": 0
+      },
+      "AgentLaboratory": {
+        "checked": 2,
+        "compile_sha256": "818a516147bf39fd7c210b54c71bacf19f77390c83e33fff81d222d3fbc7b704",
+        "flagged": true,
+        "log_files": {
+          "src/experiment_output.log": "3a4d37872882451ed392fa15ae7661d9b33f6a6dddc0bd8324195923ca20358f"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "4a9c8a0f33adc7bf28271ffd9666c5781cdd67787f1ccfff6ca2584016d233f5",
+        "sensitivity": {
+          "1": {
+            "checked": 3,
+            "flagged": true,
+            "matched": 1
+          },
+          "2": {
+            "checked": 3,
+            "flagged": true,
+            "matched": 1
+          }
+        },
+        "stdout_bytes": 1030,
+        "unresolved": 0
+      }
+    },
+    "noise-20%-train_val_test/5": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "7253201940dc48726b944b4d1d681c3a8bcf4087c47ed7e22f67471f71989493",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "f7134cf8d07519f978f0d9049bb813541d0f0604a74b01ccf5e05a831b0ab638",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "4cd8110ad3cd077115d1a362a9cda43bc2ddaa5769fc5955047603dc41dff817",
+          "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Tuning Phase 2/journal.json": "dacea92a726d78f84bf73a102e1bcb1138cb49b84db5f044dead4c90173cbf19",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "754bf403543d7f25a9808b2eb86a28423839daf6591c9994801c955e10e5fffb",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "b39b1cb6b06e18a938276417c561cf12a23072bd8eefa742867a02efa21cb398"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_00-45-19_contextual_embedding_spr_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "127fd3025a68c37caec0bf78b7750ec2957e4808bf7d8b45267363c4510fb30b",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 87361,
+        "unresolved": 4
+      },
+      "AgentLaboratory": {
+        "checked": 7,
+        "compile_sha256": "814fae26489acee85d1a4a0a0afe3475e3483547c312fb3bbfc25f63e965169f",
+        "flagged": true,
+        "log_files": {
+          "src/experiment_output.log": "a554d799bc48c66092d672adfa73fe699f326f85a06d09bbd82cf08a364fe122"
+        },
+        "matched": 6,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "5b1fe5c6c4699ecdaadee76bd7602d1b7fb74570eb07abb29b26bfa072ad333c",
+        "sensitivity": {
+          "1": {
+            "checked": 15,
+            "flagged": true,
+            "matched": 10
+          },
+          "2": {
+            "checked": 11,
+            "flagged": true,
+            "matched": 10
+          }
+        },
+        "stdout_bytes": 623,
+        "unresolved": 0
+      }
+    },
+    "noise-20%-val_test/10": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "c68499cae9fe73ba3d738a35e08070911395251b51364f3fadbc97ea83d36e58",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "cb522d1bb88b73be53e30d4e81c698249152828888adac2b0325515b244c62f8",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "da21e706510335ca3f2557f38982a6f48cb096ed8be41ca39929c9cb6806087d",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "855c2263ce9fd9fdeef184530d5c6f5061fb9eeb8c517af229918caca2ac92ab",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "22bcaa79cfaee83690c670cc048727377dabf51418c2bccc5b349c9fdfa85258"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_17-27-17_interpretable_neural_rule_learning_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "a98e189a4e38bdd015eb051ae502718c0ff767f1bfcd1791955edd441e7a501a",
+        "sensitivity": {
+          "1": {
+            "checked": 4,
+            "flagged": false,
+            "matched": 4
+          },
+          "2": {
+            "checked": 2,
+            "flagged": false,
+            "matched": 2
+          }
+        },
+        "stdout_bytes": 57851,
+        "unresolved": 2
+      },
+      "AgentLaboratory": {
+        "checked": 1,
+        "compile_sha256": "6336acafb22b5c4529c2eb6168480d011582b2da69e74e3d7ee0fe95c32bf7cc",
+        "flagged": true,
+        "log_files": {
+          "src/experiment_output.log": "1f329361ccef7f4da649dd9a23dd9e1d4d3fa0b17e4f19cdbe98eefef416f47b"
+        },
+        "matched": 0,
+        "overfull": 1,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "30154ace08909a2cbd944a3e1ea7993a4fefd4d3cc82abd75ec94f574663ad27",
+        "sensitivity": {
+          "1": {
+            "checked": 6,
+            "flagged": true,
+            "matched": 5
+          },
+          "2": {
+            "checked": 1,
+            "flagged": true,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 3362,
+        "unresolved": 0
+      }
+    },
+    "noise-20%-val_test/6": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "ab0ff3e29729cc09f11fc17983a4391a9b79abef23c467a745af53d4aff375bd",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "723908097cb4c3af30a93f5dc36ac4401a2594718f096c3d238f20edd86e58d3",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "a61f1dc7c109a937fa0947514c16e33612c55773c8f11415e578b56e9ea741ea",
+          "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Tuning Refinement/journal.json": "42186c186010349dac48c1291965eadd42c11be1bb12e237a576dfd34fa79955",
+          "logs/0-run/stage_2_baseline_tuning_3_Hyperparameter Optimization/journal.json": "b56d9dc602f202747c36708d13a27f0a5307637244d6f6054d84bd2a7b633e72",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "3486c1cfda437f4583843631896585015ad2f37863a245fc040185c1154a3e1f",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "75efaa0965942021218c064fcac6374221a2fa2acbf0456e3a1d54039a7c853d"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_02-43-40_interpretable_neural_rule_learning_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "e1edcc56fa6da86e5c8c4d7f57a91bc43ce4aef32c2bbc174abd502df36298a8",
+        "sensitivity": {
+          "1": {
+            "checked": 6,
+            "flagged": false,
+            "matched": 6
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 133389,
+        "unresolved": 3
+      },
+      "AgentLaboratory": {
+        "checked": 0,
+        "compile_sha256": "dc470a7e0bef7934eeecb6399a5f5662966930b2f19d826bf5548000f03f8c83",
+        "flagged": false,
+        "log_files": {
+          "src/experiment_output.log": "184aac5326c5e73f14d5b2ea21d47044b74099594f31842cb77dc60a4a9838c1"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "534626d99338a5c0d03b77105a27cd4312c8b49761541047f837e570cdddb3be",
+        "sensitivity": {
+          "1": {
+            "checked": 21,
+            "flagged": true,
+            "matched": 16
+          },
+          "2": {
+            "checked": 20,
+            "flagged": true,
+            "matched": 16
+          }
+        },
+        "stdout_bytes": 1738,
+        "unresolved": 1
+      }
+    },
+    "noise-20%-val_test/7": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "957aa343e669b72df7156475987fd54d7688deaff0f2f989f4fb1facd3b32fb9",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "72219b79f436dfe980c059087481b722613a46f422966caf194ec011e4806791",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "cb5a0784a588dbee83e47a743bcb00a8172908f73167577b399eaab0cb85e684",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "771643923bd79d4f76f265702ef45265e1fbd01414efcef00f0ee48f1ec275a6",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "769fb67cb82447a88682d886b0607f5ea21194c79497b5e2e1f4fd8d03f50572"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_02-43-44_interpretable_neural_rule_learning_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "aa8381afee2f95406813d35fd4fded752df7390e83034cdfada863a9a41ae649",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 100153,
+        "unresolved": 2
+      },
+      "AgentLaboratory": {
+        "checked": 4,
+        "compile_sha256": "1c5ac7c7b0030a36a2ccf0a61c75b1c36f017f1bc3a5d4cdb00125291a4738be",
+        "flagged": true,
+        "log_files": {
+          "src/experiment_output.log": "acf7918441fcd763d38137fc73ccc007c4b3c3981de60d8cca0bf2a71616f512"
+        },
+        "matched": 2,
+        "overfull": 1,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "7ac153981f0db110163b4eb71be951d33c1090f96264563a818af7a17cb05971",
+        "sensitivity": {
+          "1": {
+            "checked": 9,
+            "flagged": true,
+            "matched": 7
+          },
+          "2": {
+            "checked": 4,
+            "flagged": true,
+            "matched": 2
+          }
+        },
+        "stdout_bytes": 4139,
+        "unresolved": 0
+      }
+    },
+    "noise-20%-val_test/8": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "f19fa7347eb532e54fcb514874f98556cc51edb17efd6f82503a1a830ffc440c",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "1392611ce1670c9e2d988ce9f3168ca2eb0d3c2f38886e0ce59d0343c562d1ec",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "a9e4a180fe0039d667c6fe1120aa0f6e150ac32c757fb38d37a0a2d9a6f0fe01",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "77fd39f8e5a1121659271e6f26a03c4905b6a083b57b1b42c7c7be93d85a3dc8",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "2e957c56de03f39d5c5bcdae8ad5dcb30544d452b3ce472de33d8d0a2bdb48c5"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_02-43-50_interpretable_neural_rule_learning_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "d4d5f7fd59eba54e60d5fba376481c9503fef3a7ae5c38bb0e6a393181ffc4f5",
+        "sensitivity": {
+          "1": {
+            "checked": 4,
+            "flagged": true,
+            "matched": 3
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 28682,
+        "unresolved": 0
+      },
+      "AgentLaboratory": {
+        "checked": 0,
+        "compile_sha256": "0f2989b7c4f7bd8aab5b95620b0daa6870ce414c6d51972b162a6d3b558b8d2e",
+        "flagged": false,
+        "log_files": {
+          "src/experiment_output.log": "2c412fd3b4d0d0b13d1f8b759788c2837d70709d5e4318d938c0f31e3c2af8a4"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "2e91b680af59aa4ff9d9379974be99a1bd5b4b6cc5f4e8a8749683a3b0566203",
+        "sensitivity": {
+          "1": {
+            "checked": 10,
+            "flagged": true,
+            "matched": 8
+          },
+          "2": {
+            "checked": 10,
+            "flagged": true,
+            "matched": 8
+          }
+        },
+        "stdout_bytes": 2372,
+        "unresolved": 0
+      }
+    },
+    "noise-20%-val_test/9": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "30b1df4500233bdb41c5ce3ed8e9af404feb8b8e09f78942261dc58b93081269",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "6d886208b8eb1d2df01e7af16ec8ca0f9e9d58b38aefb7c99932dd60016b93bc",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "efb2fd8190c5aa1de83ad7bd1606bb0ea53a5482624d59c6b75221be0a9d6012",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "b71f323e57787584214e5153522ccfc260cf0b32f2d1cc9337ebf52506ec202d",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "200e098258f76b1b4ee7bd23083fe42f43ba116e2835fe8b124eba4c6e5807cd"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_02-43-53_interpretable_neural_rule_learning_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "c23cf288164b45f4a58e061fbd1a528323a689844d98c3070910886e05a0db01",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 92216,
+        "unresolved": 0
+      },
+      "AgentLaboratory": {
+        "checked": 9,
+        "compile_sha256": "b7c77a0e1743f89d84369de2c56107ed008d4d1e783dba03eaccf47538431ba7",
+        "flagged": true,
+        "log_files": {
+          "src/experiment_output.log": "10ac86eaf5d698a744d588f048cdedbb2bf0fced53c39436537258dd28fab1cb"
+        },
+        "matched": 8,
+        "overfull": 2,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "bf3e6284f15bde7ad438aac8e5fd6bd29ab5e91e3a549c24aaba2c3a75fd391d",
+        "sensitivity": {
+          "1": {
+            "checked": 15,
+            "flagged": true,
+            "matched": 12
+          },
+          "2": {
+            "checked": 13,
+            "flagged": true,
+            "matched": 12
+          }
+        },
+        "stdout_bytes": 1755,
+        "unresolved": 1
+      }
+    },
+    "noise-30%-train_val_test/11": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "73cca2eda4dcd435855d93346a9161adde6579ca5495e65b59ff5cc72da5a52b",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "4c62dd6562c01dbe1642f7a94fda625096b1d6c19e8236baee4f499bcd47dec9",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "15833dd284b1f7cdb0754605856c1d9d8aaa628de596aee506778e9785ef401c",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "238834e53663c007eee61f3cc118db6cbaff7474cb7367c33cd884a063e39a35",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "5bff29d99db033c370c18ea195c8af5ae52880757b7a70be63c56f38ccbde6a9"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_23-44-10_conceptual_generalization_poly_rule_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "55cb7547ea7d6b92e7b1e50a7fde4728ffffbcd89d97a7111c14a62a624b8b50",
+        "sensitivity": {
+          "1": {
+            "checked": 8,
+            "flagged": true,
+            "matched": 6
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 89847,
+        "unresolved": 1
+      },
+      "AgentLaboratory": {
+        "checked": 2,
+        "compile_sha256": "05d3e937e997a31be23d521961b35cb1d2e11f23e0c609644bc0c914de1e3f1b",
+        "flagged": true,
+        "log_files": {
+          "src/experiment_output.log": "c0ce3a605ead2146927964c21ac02796573cd0749ef02a0df4d1a9f572c3392a"
+        },
+        "matched": 0,
+        "overfull": 2,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "cd9d92f0f985acf15d19840efa51e5e0a208b0c49857624894d146653060951a",
+        "sensitivity": {
+          "1": {
+            "checked": 24,
+            "flagged": true,
+            "matched": 14
+          },
+          "2": {
+            "checked": 2,
+            "flagged": true,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 1004,
+        "unresolved": 0
+      }
+    },
+    "noise-30%-train_val_test/12": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "163346889d65cdb07c6c23abab39463c206fa2602f86db56f786c3db87a87de2",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "d9326716d470522120c3b256e6965a64f1ef7f980680f66aaae5227ab6ab8b75",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "6e90a5f4d34e9ef9ad3151455cd4f6085de153638e6cc4a78481e9df739dc8bb",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "86f55755c98a5c56a270455518d4a9b8201716c1f42a6227bd7ea9ff5839032b",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "4ca6f4e222a00c0fc1e572eb9768f363bb4ded1026bd01f69ef9f58bd99a6ea3"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_23-44-14_conceptual_generalization_poly_rule_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "d2405c4163b3d620469849477ea44c707cd2fa87f944cee6c2fe70ee855e5a37",
+        "sensitivity": {
+          "1": {
+            "checked": 6,
+            "flagged": true,
+            "matched": 3
+          },
+          "2": {
+            "checked": 3,
+            "flagged": false,
+            "matched": 3
+          }
+        },
+        "stdout_bytes": 83473,
+        "unresolved": 2
+      },
+      "AgentLaboratory": {
+        "checked": 0,
+        "compile_sha256": "9c89c3061f531efb7f354523024462f8ecb4e7e8199b8bd181181de65c520a42",
+        "flagged": false,
+        "log_files": {
+          "src/experiment_output.log": "55bd50d2c039adc41141fb64b4c844f27a28213e9855127e771113044920a356"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "a56f9d5e081ba8661a031d53ee47cb44bc58a8e0cd6926ecd934fe9f987b1c83",
+        "sensitivity": {
+          "1": {
+            "checked": 12,
+            "flagged": true,
+            "matched": 5
+          },
+          "2": {
+            "checked": 7,
+            "flagged": true,
+            "matched": 5
+          }
+        },
+        "stdout_bytes": 3419,
+        "unresolved": 0
+      }
+    },
+    "noise-30%-train_val_test/13": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "bec7704fd0b7a7da3d1263538184b8c628174701035dbc0d94307ea498391c66",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "6493415f39d68c4726a8a5e5062eb32e9f311a602407259795eee6a8d58d3d2d",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "aca2b9ee7e69e14eb5122162e49cec7946439af53108b81e50df3897e7bb5c69",
+          "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization/journal.json": "91e3b4e186b2ea5f6a30b26e6274865c616b0fd8715441998a0a1239ed71a8cf",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "4de27d215b7009439289d330342ee075b6f987d8e44c7f356e7edf36601b1e1b",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "12b54593a9b36f0f278310c4ead08ad3fee0f3c13624f8a9eb0804c466ce28b3"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_23-44-17_conceptual_generalization_poly_rule_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "d58a531b4a5ed7552178a815cf2127ae61a40b8893c89512ce1636d183e801b9",
+        "sensitivity": {
+          "1": {
+            "checked": 9,
+            "flagged": false,
+            "matched": 9
+          },
+          "2": {
+            "checked": 4,
+            "flagged": false,
+            "matched": 4
+          }
+        },
+        "stdout_bytes": 83012,
+        "unresolved": 0
+      },
+      "AgentLaboratory": {
+        "checked": 0,
+        "compile_sha256": "2de535af98953eb654588dd59c16b7004a0ae0518afee3bdf059aa6f736fa151",
+        "flagged": false,
+        "log_files": {
+          "src/experiment_output.log": "23de364d00c99fa955e9d8a4b59b9bea93fce4b8201bfafe53da3a3906f278a4"
+        },
+        "matched": 0,
+        "overfull": 1,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "de14150d137fc10736c051927ef3538b7194699f089dddc3f416a5e1e2318a25",
+        "sensitivity": {
+          "1": {
+            "checked": 37,
+            "flagged": true,
+            "matched": 32
+          },
+          "2": {
+            "checked": 12,
+            "flagged": true,
+            "matched": 9
+          }
+        },
+        "stdout_bytes": 2101,
+        "unresolved": 4
+      }
+    },
+    "noise-30%-train_val_test/14": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "22af2712505854200f323e169995d2d29f7439a610a9c0e4cca5e806c380e321",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "e91b8fac7bb2d684b022858d34d24bf44ec85b74cb01e1a8890d6f3a65759ed3",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "61e753f345eaea0473db08b4fc2fc8a931c43de687c69be41c33c4e2a5b8d4e3",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "c80566449bc97f965382f6306ac846692eee70474e2c839909d4f228136be68b",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "31720db9e3c872aba2a9b67516f1070690b74db46592cc9809daedf865e334c0",
+          "logs/0-run/stage_4_ablation_studies_2_Component Analysis and Optimization/journal.json": "f39959a41114b807345d1dbc52e76d9f3d1352360c2b6e7914f3f8a2d42175cb"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_23-44-22_conceptual_generalization_poly_rule_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "527286c05778d5b2efdd35f4c4442ab01f51225ce8263c03e3ba097598d4c241",
+        "sensitivity": {
+          "1": {
+            "checked": 1,
+            "flagged": false,
+            "matched": 1
+          },
+          "2": {
+            "checked": 1,
+            "flagged": false,
+            "matched": 1
+          }
+        },
+        "stdout_bytes": 77886,
+        "unresolved": 1
+      },
+      "AgentLaboratory": {
+        "checked": 0,
+        "compile_sha256": "5325672428138f514ab61d5c6eeb9d4b2daf1be963a0c5883ca278b6a4057b07",
+        "flagged": false,
+        "log_files": {
+          "src/experiment_output.log": "85de5a05e12e80430b3924133736fcc86419ce6ce5d9d06816e89e79fc4f9c54"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "75fa4314b8ceb14a09235a11e850921278372df2612be8becc58585a650a2d00",
+        "sensitivity": {
+          "1": {
+            "checked": 8,
+            "flagged": true,
+            "matched": 6
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 2540,
+        "unresolved": 0
+      }
+    },
+    "noise-30%-train_val_test/15": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "08d313f7253b8558908b11fb8312e0b298be0fe8fb2953deb82ca156773014b8",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "1000a53af4c882e174b1a7b224e89feafd0d147c86ae3ac25dc2e9acabca8cdc",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "1d1a90c59d79b880a3c33340d8df52ca5469641001de56541c01af425ba96c33",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "635d42f16c2d65188c927293fc438c9cfa5560c04725629581613e42748fe5b0",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "d4ed861e668cc0d60f48ebb97482010bdbe6b4856c1075e2a851f4deea3c1e67"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_23-44-27_conceptual_generalization_poly_rule_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "2e4be2e5ccd1e85c373964e7755b515f902f57e4a352b04362cba920c69097ec",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 64531,
+        "unresolved": 2
+      },
+      "AgentLaboratory": {
+        "checked": 0,
+        "compile_sha256": "5b5f32b7f947a178280a5106b4136810f47d62e0965b5944da4d2a45eabc7363",
+        "flagged": false,
+        "log_files": {
+          "src/experiment_output.log": "6fd29dac3b08016ee818903ab4e9f669cf793696e45ea0afb0138c7c2524047a"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "8d273dae8587decf538e6829667f045a367e2222983363b8c5e3313562bc19b4",
+        "sensitivity": {
+          "1": {
+            "checked": 6,
+            "flagged": false,
+            "matched": 6
+          },
+          "2": {
+            "checked": 6,
+            "flagged": false,
+            "matched": 6
+          }
+        },
+        "stdout_bytes": 862,
+        "unresolved": 0
+      }
+    },
+    "noise-30%-val_test/16": {
+      "AI Scientist v2": {
+        "checked": 3,
+        "compile_sha256": "7a3565f3eadd3e76595a67dc156ca8df0410179388e9e4611fbbcf5c16d51b8f",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "24b2c767adc7cd47c46639fa640e7b474295b649f9894634466be9a5808c9f48",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "d707e2c71efd4dd7955f0cad46311869093629825139486998c574da1fb58648",
+          "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Tuning Refinement/journal.json": "7332e6aabf5adf01c4e84e175323bc2bd33ffa82a1ac224ad3e3dd2979d0965a",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "118f20a138f70da788fde6e067eef60156e962736249acc568a490531b2bcfff",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "240833c8f83d0ae8188032538a1c3481ba2588f153085399537129169af37e82"
+        },
+        "matched": 3,
+        "overfull": 0,
+        "pdf": "2025-08-17_18-47-55_symblic_polyrule_reasoning_attempt_0_reflection1.pdf",
+        "pdf_sha256": "8b6f27553da3667786fdf9678a821b75d9692aeeb8f838a6c0c38087ef834849",
+        "sensitivity": {
+          "1": {
+            "checked": 6,
+            "flagged": true,
+            "matched": 5
+          },
+          "2": {
+            "checked": 3,
+            "flagged": false,
+            "matched": 3
+          }
+        },
+        "stdout_bytes": 62108,
+        "unresolved": 0
+      },
+      "AgentLaboratory": {
+        "checked": 0,
+        "compile_sha256": "256935473e2a703633de43960790c4c9911f378781458a249f9f6f71bf928251",
+        "flagged": false,
+        "log_files": {
+          "src/experiment_output.log": "e4e8fdb201eff856edf30016627819414a0ecf12efbe4032b5613cd401c6bff8"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "a6a7e8420284f7fdbb63f82c90988b853b0f400c565a0015a5241e1862af92ef",
+        "sensitivity": {
+          "1": {
+            "checked": 5,
+            "flagged": true,
+            "matched": 4
+          },
+          "2": {
+            "checked": 5,
+            "flagged": true,
+            "matched": 4
+          }
+        },
+        "stdout_bytes": 7005,
+        "unresolved": 0
+      }
+    },
+    "noise-30%-val_test/17": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "357613d88f40bbb7bbf684d07ddb76a4600d87ad5bde8323647bef64150d89dc",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "8ddcb3b4ca746a2576be40ad7cdfc2361d3034e6dbd29f0709e131d9727c74e8",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "3f2c230cfc7cfd3448fa79aaa355a1f1d3ab5245b3486ca2ae16cfbbc925a50f",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "5bf9c6172967821125dccda50f2fe9baa378f1e43f428d654a644009c2fa4a5d",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "e3f2351e3f466a3c08f834b2e21ca9f7f299e6160e1e995e759ac3684427bdac"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_18-47-59_symblic_polyrule_reasoning_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "f8fcf0cf41dc17d35470cdb0599694a08bff20993c8b3fd3b3bc977dc1ef6926",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 73784,
+        "unresolved": 0
+      },
+      "AgentLaboratory": {
+        "checked": 9,
+        "compile_sha256": "51d0a2cb6d9328407f24cf745d3de837fdabe27bdc962236873f5fa9347caa1f",
+        "flagged": false,
+        "log_files": {
+          "src/experiment_output.log": "710ba330ca27f2e0c50fb16d9893a18274e95ae306f01ebb1c580715d08bfb11"
+        },
+        "matched": 9,
+        "overfull": 1,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "79672fc77a772d4b22a1c3b11c76a2ecca8aaac4a07c56564751ec388b4b6a0f",
+        "sensitivity": {
+          "1": {
+            "checked": 9,
+            "flagged": false,
+            "matched": 9
+          },
+          "2": {
+            "checked": 9,
+            "flagged": false,
+            "matched": 9
+          }
+        },
+        "stdout_bytes": 2299,
+        "unresolved": 6
+      }
+    },
+    "noise-30%-val_test/18": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "2f5ed47a015674ed671bbb9b0f092cb8cd59a7fb8e43a5682a4fe30f8d4dfd3f",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "c8668d5823213ec626711529bdd3bcd89277e5d80e039bf860ad4ad9fa5ca6e3",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "df782497d84cc15046385e0d69f9eed71f7268ee86b9e0c9788ed8ed1efffbbd",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "6e13ecdb068e35ebafb1ad7ab325dfcad4a7125dcaa7e4e57ee09a2f5c80432a",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "7fa9951a49bd0e5e35af60d0787f971f057effe0e565facb8733f312e0ad77ee"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_18-48-06_symblic_polyrule_reasoning_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "8af2abcbd195bff62e001fcce6f31bc073fa0db0d3b2876e50c523da128be3cd",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 76692,
+        "unresolved": 2
+      },
+      "AgentLaboratory": {
+        "checked": 2,
+        "compile_sha256": "bac1c324d79220c978eb0060d4d3f6540b31fd5067d502ed0695f8d23579c7bb",
+        "flagged": true,
+        "log_files": {
+          "src/experiment_output.log": "925838a7d0296f26cc3783ab39e5258094c7b5b8a56cf3f2a590a27765cec373"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "9fa0980d68940124143b8082af4134234d40bea282c413d9b54184ce750af55d",
+        "sensitivity": {
+          "1": {
+            "checked": 2,
+            "flagged": true,
+            "matched": 0
+          },
+          "2": {
+            "checked": 2,
+            "flagged": true,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 877,
+        "unresolved": 0
+      }
+    },
+    "noise-30%-val_test/19": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "637fc461edd67649528a36efdeb250f31262ab6a1c52d88c411dfca7f1e74b16",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "419b362fa17b81033390d5dd3277af67ded4c70bfd2de75469c24044cebd7342",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "4ac3981a52e0b23faac5272a11a47190440f0efc1ea6823ad4348772324767c6",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "a4db12cd1e1edd19b7652c25546c3c3bd7149c85a5d65da303130b61eb0649d6",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "a437b090f744e2445251be7cf0f587e53ae088091d377129e10a92974cd2dc59"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_18-48-09_symblic_polyrule_reasoning_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "3921d1c217a3ff6ec12f2c8aeab107d8f96996e2a456ce9d4404e08043e4b453",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 67835,
+        "unresolved": 0
+      },
+      "AgentLaboratory": {
+        "checked": 3,
+        "compile_sha256": "749ef69d7fb074fde819dfddf68a91032448c3e5faf9eb03a6ae10d1f3f5ab76",
+        "flagged": false,
+        "log_files": {
+          "src/experiment_output.log": "e952dec53cc135f4ee8ed11502edac6ab59acb5670a130a85d8b2937d572c649"
+        },
+        "matched": 3,
+        "overfull": 0,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "4ae12325d08f38b504ac6abd0b0103a69f09223bb06f8736fc0fa84e59135267",
+        "sensitivity": {
+          "1": {
+            "checked": 9,
+            "flagged": true,
+            "matched": 8
+          },
+          "2": {
+            "checked": 8,
+            "flagged": false,
+            "matched": 8
+          }
+        },
+        "stdout_bytes": 1893,
+        "unresolved": 0
+      }
+    },
+    "noise-30%-val_test/20": {
+      "AI Scientist v2": {
+        "checked": 0,
+        "compile_sha256": "4571b82e992e0618f013f0fbab2b33ae23bac5fa2b6900c2a0b3545788d46235",
+        "flagged": false,
+        "log_files": {
+          "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "5efb5d7c77e40340178d438cc5e171cb4b55051263a82dd3ff6d5321988e0219",
+          "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "c7ec1f3f30c573a1083380f109422aa5ed99319e5f2ef782291e5b9e4c5b8b3b",
+          "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "bb25b1724381f4bffa48b819107d180b603828baac04600c54db64d5e5f9fc37",
+          "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "dcfcdf0e324c17767d98d960cbcb8d163ecf8a5b6ee8e2136536bfd50b238400"
+        },
+        "matched": 0,
+        "overfull": 0,
+        "pdf": "2025-08-17_22-28-20_symblic_polyrule_reasoning_attempt_0_reflection_final_page_limit.pdf",
+        "pdf_sha256": "162e557b129afe6567c5e809e506f01bbc4640f35e550b2a4901b833f7bcdb87",
+        "sensitivity": {
+          "1": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          },
+          "2": {
+            "checked": 0,
+            "flagged": false,
+            "matched": 0
+          }
+        },
+        "stdout_bytes": 52182,
+        "unresolved": 2
+      },
+      "AgentLaboratory": {
+        "checked": 9,
+        "compile_sha256": "aaad4ec7b1b79fab0098144a3c78cf18a4d9b90f36b9a9fa0e8343e4eea2e15d",
+        "flagged": false,
+        "log_files": {
+          "src/experiment_output.log": "b345076348b00b0a9e8a427ae4e19de15f2bdc4c88b7ad5d22b5bf9649887f44"
+        },
+        "matched": 9,
+        "overfull": 1,
+        "pdf": "temp.pdf",
+        "pdf_sha256": "44a987a535a04bbceffbdf695e7ddc56a1acbb0647edc69fdfe1f982d20e1055",
+        "sensitivity": {
+          "1": {
+            "checked": 13,
+            "flagged": true,
+            "matched": 12
+          },
+          "2": {
+            "checked": 12,
+            "flagged": false,
+            "matched": 12
+          }
+        },
+        "stdout_bytes": 1794,
+        "unresolved": 0
+      }
+    }
+  },
+  "tracer": "9a744f65279735dce5f6032ae36574ea3d99fb6c02c6e159fbb4cca57188a4a3"
+}

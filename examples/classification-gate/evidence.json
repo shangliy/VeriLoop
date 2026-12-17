@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "metrics": {
+    "accuracy": {
+      "source": "results.csv",
+      "experiment_id": "model",
+      "dataset": "toy",
+      "split": "test",
+      "metric": "accuracy",
+      "unit": "fraction",
+      "seeds": [
+        1,
+        2
+      ],
+      "op": "mean",
+      "decimals": 3
+    },
+    "f1_macro": {
+      "source": "results.csv",
+      "experiment_id": "model",
+      "dataset": "toy",
+      "split": "test",
+      "metric": "f1_macro",
+      "unit": "fraction",
+      "seeds": [
+        1
+      ],
+      "op": "value",
+      "decimals": 3
+    },
+    "auroc": {
+      "source": "results.csv",
+      "experiment_id": "model",
+      "dataset": "toy",
+      "split": "test",
+      "metric": "auroc",
+      "unit": "fraction",
+      "seeds": [
+        1
+      ],
+      "op": "value",
+      "decimals": 3
+    }
+  },
+  "lines": [
+    "Mean test accuracy was {{accuracy}}.",
+    "For the first seed, macro F1 was {{f1_macro}} and AUROC was {{auroc}}."
+  ]
+}

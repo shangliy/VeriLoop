@@ -1,0 +1,1666 @@
+{
+  "sci": {
+    "global": {
+      "all_tasks_macro_accuracy": 0.494,
+      "all_tasks_macro_unseen": 0.48490952654782443,
+      "paired_all_minus_unseen_pp": 3.03015781739186,
+      "paired_macro": {
+        "all": 0.4875,
+        "seen": 0.5407143229880109,
+        "unseen": 0.4571984218260814
+      },
+      "paired_median_all_minus_unseen_pp": 0.8765094882116158,
+      "paired_tasks": 6,
+      "rows": [
+        {
+          "all": {
+            "accuracy": 0.53,
+            "correct": 106,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "AUOJZ_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.53,
+            "correct": 106,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.465,
+            "correct": 93,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "DQTDY_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.465,
+            "correct": 93,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 100,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "EHIJO_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 100,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.45,
+            "correct": 90,
+            "total": 200
+          },
+          "all_minus_unseen_pp": -0.40540540540540543,
+          "id": "ERTGX_test.csv",
+          "seen": {
+            "accuracy": 0.4,
+            "correct": 6,
+            "total": 15
+          },
+          "seen_minus_unseen_pp": -5.405405405405405,
+          "unseen": {
+            "accuracy": 0.4540540540540541,
+            "correct": 84,
+            "total": 185
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.54,
+            "correct": 108,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "FDLOT_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.54,
+            "correct": 108,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 100,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 1.0638297872340425,
+          "id": "GAPFD_test.csv",
+          "seen": {
+            "accuracy": 0.5032679738562091,
+            "correct": 77,
+            "total": 153
+          },
+          "seen_minus_unseen_pp": 1.3906271728549575,
+          "unseen": {
+            "accuracy": 0.48936170212765956,
+            "correct": 23,
+            "total": 47
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.46,
+            "correct": 92,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 15.696969696969697,
+          "id": "ILULR_test.csv",
+          "seen": {
+            "accuracy": 0.49101796407185627,
+            "correct": 82,
+            "total": 167
+          },
+          "seen_minus_unseen_pp": 18.798766104155327,
+          "unseen": {
+            "accuracy": 0.30303030303030304,
+            "correct": 10,
+            "total": 33
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.49,
+            "correct": 98,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "JSQVO_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.49,
+            "correct": 98,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.455,
+            "correct": 91,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "LHVPV_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.455,
+            "correct": 91,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.45,
+            "correct": 90,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "NUFES_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.45,
+            "correct": 90,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.475,
+            "correct": 95,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "ONJIG_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.475,
+            "correct": 95,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.515,
+            "correct": 103,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.6891891891891891,
+          "id": "OQMEA_test.csv",
+          "seen": {
+            "accuracy": 0.6,
+            "correct": 9,
+            "total": 15
+          },
+          "seen_minus_unseen_pp": 9.18918918918919,
+          "unseen": {
+            "accuracy": 0.5081081081081081,
+            "correct": 94,
+            "total": 185
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.48,
+            "correct": 96,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "PNORF_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.48,
+            "correct": 96,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.53,
+            "correct": 106,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "RHHQD_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.53,
+            "correct": 106,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.47,
+            "correct": 94,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 1.1666666666666667,
+          "id": "TORPT_test.csv",
+          "seen": {
+            "accuracy": 0.75,
+            "correct": 6,
+            "total": 8
+          },
+          "seen_minus_unseen_pp": 29.166666666666668,
+          "unseen": {
+            "accuracy": 0.4583333333333333,
+            "correct": 88,
+            "total": 192
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.565,
+            "correct": 113,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "TZCBA_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.565,
+            "correct": 113,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.53,
+            "correct": 106,
+            "total": 200
+          },
+          "all_minus_unseen_pp": -0.030303030303030304,
+          "id": "WVIOP_test.csv",
+          "seen": {
+            "accuracy": 0.5,
+            "correct": 1,
+            "total": 2
+          },
+          "seen_minus_unseen_pp": -3.0303030303030303,
+          "unseen": {
+            "accuracy": 0.5303030303030303,
+            "correct": 105,
+            "total": 198
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.525,
+            "correct": 105,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "XPOFG_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.525,
+            "correct": 105,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.495,
+            "correct": 99,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "ZOBKB_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.495,
+            "correct": 99,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.455,
+            "correct": 91,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "ZYQXJ_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.455,
+            "correct": 91,
+            "total": 200
+          }
+        }
+      ],
+      "tasks": 20
+    },
+    "token": {
+      "all_tasks_macro_accuracy": 0.48425,
+      "all_tasks_macro_unseen": 0.46558994687385646,
+      "paired_all_minus_unseen_pp": 6.220017708714518,
+      "paired_macro": {
+        "all": 0.48583333333333334,
+        "seen": 0.6430836040337625,
+        "unseen": 0.4236331562461882
+      },
+      "paired_median_all_minus_unseen_pp": 1.2921785421785421,
+      "paired_tasks": 6,
+      "rows": [
+        {
+          "all": {
+            "accuracy": 0.52,
+            "correct": 104,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "AUOJZ_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.52,
+            "correct": 104,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.495,
+            "correct": 99,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "DQTDY_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.495,
+            "correct": 99,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.505,
+            "correct": 101,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "EHIJO_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.505,
+            "correct": 101,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.465,
+            "correct": 93,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.013513513513513514,
+          "id": "ERTGX_test.csv",
+          "seen": {
+            "accuracy": 0.4666666666666667,
+            "correct": 7,
+            "total": 15
+          },
+          "seen_minus_unseen_pp": 0.18018018018018017,
+          "unseen": {
+            "accuracy": 0.4648648648648649,
+            "correct": 86,
+            "total": 185
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.45,
+            "correct": 90,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "FDLOT_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.45,
+            "correct": 90,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.485,
+            "correct": 97,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 18.71276595744681,
+          "id": "GAPFD_test.csv",
+          "seen": {
+            "accuracy": 0.5424836601307189,
+            "correct": 83,
+            "total": 153
+          },
+          "seen_minus_unseen_pp": 24.461131970518704,
+          "unseen": {
+            "accuracy": 0.2978723404255319,
+            "correct": 14,
+            "total": 47
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.46,
+            "correct": 92,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 15.696969696969697,
+          "id": "ILULR_test.csv",
+          "seen": {
+            "accuracy": 0.49101796407185627,
+            "correct": 82,
+            "total": 167
+          },
+          "seen_minus_unseen_pp": 18.798766104155327,
+          "unseen": {
+            "accuracy": 0.30303030303030304,
+            "correct": 10,
+            "total": 33
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.48,
+            "correct": 96,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "JSQVO_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.48,
+            "correct": 96,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.505,
+            "correct": 101,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "LHVPV_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.505,
+            "correct": 101,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.515,
+            "correct": 103,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "NUFES_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.515,
+            "correct": 103,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.42,
+            "correct": 84,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "ONJIG_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.42,
+            "correct": 84,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.48,
+            "correct": 96,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 2.054054054054054,
+          "id": "OQMEA_test.csv",
+          "seen": {
+            "accuracy": 0.7333333333333333,
+            "correct": 11,
+            "total": 15
+          },
+          "seen_minus_unseen_pp": 27.38738738738739,
+          "unseen": {
+            "accuracy": 0.4594594594594595,
+            "correct": 85,
+            "total": 185
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.485,
+            "correct": 97,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "PNORF_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.485,
+            "correct": 97,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.465,
+            "correct": 93,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "RHHQD_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.465,
+            "correct": 93,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.55,
+            "correct": 110,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.3125,
+          "id": "TORPT_test.csv",
+          "seen": {
+            "accuracy": 0.625,
+            "correct": 5,
+            "total": 8
+          },
+          "seen_minus_unseen_pp": 7.8125,
+          "unseen": {
+            "accuracy": 0.546875,
+            "correct": 105,
+            "total": 192
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.45,
+            "correct": 90,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "TZCBA_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.45,
+            "correct": 90,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.475,
+            "correct": 95,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.5303030303030303,
+          "id": "WVIOP_test.csv",
+          "seen": {
+            "accuracy": 1.0,
+            "correct": 2,
+            "total": 2
+          },
+          "seen_minus_unseen_pp": 53.03030303030303,
+          "unseen": {
+            "accuracy": 0.4696969696969697,
+            "correct": 93,
+            "total": 198
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.465,
+            "correct": 93,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "XPOFG_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.465,
+            "correct": 93,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.49,
+            "correct": 98,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "ZOBKB_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.49,
+            "correct": 98,
+            "total": 200
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.525,
+            "correct": 105,
+            "total": 200
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "ZYQXJ_test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.525,
+            "correct": 105,
+            "total": 200
+          }
+        }
+      ],
+      "tasks": 20
+    }
+  },
+  "spr": {
+    "global": {
+      "all_tasks_macro_accuracy": 0.5,
+      "all_tasks_macro_unseen": 0.5086494267509508,
+      "paired_all_minus_unseen_pp": -2.883142250316926,
+      "paired_macro": {
+        "all": 0.5,
+        "seen": 0.263080183832675,
+        "unseen": 0.5288314225031693
+      },
+      "paired_median_all_minus_unseen_pp": -1.293703966634129,
+      "paired_tasks": 6,
+      "rows": [
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "DFWZN/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": -5.8690744920993225,
+          "id": "EWERV/test.csv",
+          "seen": {
+            "accuracy": 0.043859649122807015,
+            "correct": 5,
+            "total": 114
+          },
+          "seen_minus_unseen_pp": -51.483109579818624,
+          "unseen": {
+            "accuracy": 0.5586907449209932,
+            "correct": 495,
+            "total": 886
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": -8.739595719381688,
+          "id": "FWZGE/test.csv",
+          "seen": {
+            "accuracy": 0.03773584905660377,
+            "correct": 6,
+            "total": 159
+          },
+          "seen_minus_unseen_pp": -54.96601081372131,
+          "unseen": {
+            "accuracy": 0.5873959571938169,
+            "correct": 494,
+            "total": 841
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "GURSG/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "IDWEP/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "IJSJF/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": -1.9067796610169492,
+          "id": "IRXBF/test.csv",
+          "seen": {
+            "accuracy": 0.17857142857142858,
+            "correct": 10,
+            "total": 56
+          },
+          "seen_minus_unseen_pp": -34.049636803874094,
+          "unseen": {
+            "accuracy": 0.5190677966101694,
+            "correct": 490,
+            "total": 944
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "JWAEU/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": -0.680628272251309,
+          "id": "LYGES/test.csv",
+          "seen": {
+            "accuracy": 0.35555555555555557,
+            "correct": 16,
+            "total": 45
+          },
+          "seen_minus_unseen_pp": -15.125072716695753,
+          "unseen": {
+            "accuracy": 0.506806282722513,
+            "correct": 484,
+            "total": 955
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "MNSDE/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "PHRTV/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "PWCGE/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": -0.05128205128205128,
+          "id": "QAVBE/test.csv",
+          "seen": {
+            "accuracy": 0.48,
+            "correct": 12,
+            "total": 25
+          },
+          "seen_minus_unseen_pp": -2.051282051282051,
+          "unseen": {
+            "accuracy": 0.5005128205128205,
+            "correct": 488,
+            "total": 975
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "ROMNH/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "SFRFG/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "TEXHE/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": -0.05149330587023687,
+          "id": "TEZGR/test.csv",
+          "seen": {
+            "accuracy": 0.4827586206896552,
+            "correct": 14,
+            "total": 29
+          },
+          "seen_minus_unseen_pp": -1.7756312369047196,
+          "unseen": {
+            "accuracy": 0.5005149330587023,
+            "correct": 486,
+            "total": 971
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "TSHUY/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "URCJF/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "ZAEFE/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.5,
+            "correct": 500,
+            "total": 1000
+          }
+        }
+      ],
+      "tasks": 20
+    },
+    "token": {
+      "all_tasks_macro_accuracy": 0.6986,
+      "all_tasks_macro_unseen": 0.6966252539753541,
+      "paired_all_minus_unseen_pp": 0.6582486748819526,
+      "paired_macro": {
+        "all": 0.5736666666666667,
+        "seen": 0.6021557961266211,
+        "unseen": 0.5670841799178472
+      },
+      "paired_median_all_minus_unseen_pp": -0.004036697742382495,
+      "paired_tasks": 6,
+      "rows": [
+        {
+          "all": {
+            "accuracy": 0.906,
+            "correct": 906,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "DFWZN/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.906,
+            "correct": 906,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.648,
+            "correct": 648,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": -0.7756207674943567,
+          "id": "EWERV/test.csv",
+          "seen": {
+            "accuracy": 0.5877192982456141,
+            "correct": 67,
+            "total": 114
+          },
+          "seen_minus_unseen_pp": -6.8036909429329535,
+          "unseen": {
+            "accuracy": 0.6557562076749436,
+            "correct": 581,
+            "total": 886
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.573,
+            "correct": 573,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 5.694768133174792,
+          "id": "FWZGE/test.csv",
+          "seen": {
+            "accuracy": 0.8742138364779874,
+            "correct": 139,
+            "total": 159
+          },
+          "seen_minus_unseen_pp": 35.816151780973534,
+          "unseen": {
+            "accuracy": 0.5160523186682521,
+            "correct": 434,
+            "total": 841
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.605,
+            "correct": 605,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "GURSG/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.605,
+            "correct": 605,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.626,
+            "correct": 626,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "IDWEP/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.626,
+            "correct": 626,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.617,
+            "correct": 617,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "IJSJF/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.617,
+            "correct": 617,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.504,
+            "correct": 504,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": -1.2949152542372881,
+          "id": "IRXBF/test.csv",
+          "seen": {
+            "accuracy": 0.2857142857142857,
+            "correct": 16,
+            "total": 56
+          },
+          "seen_minus_unseen_pp": -23.123486682808718,
+          "unseen": {
+            "accuracy": 0.5169491525423728,
+            "correct": 488,
+            "total": 944
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.813,
+            "correct": 813,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "JWAEU/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.813,
+            "correct": 813,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.503,
+            "correct": 503,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": -0.1712041884816754,
+          "id": "LYGES/test.csv",
+          "seen": {
+            "accuracy": 0.4666666666666667,
+            "correct": 21,
+            "total": 45
+          },
+          "seen_minus_unseen_pp": -3.804537521815009,
+          "unseen": {
+            "accuracy": 0.5047120418848168,
+            "correct": 482,
+            "total": 955
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.574,
+            "correct": 574,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "MNSDE/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.574,
+            "correct": 574,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.915,
+            "correct": 915,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "PHRTV/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.915,
+            "correct": 915,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.636,
+            "correct": 636,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "PWCGE/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.636,
+            "correct": 636,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.51,
+            "correct": 510,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.3333333333333333,
+          "id": "QAVBE/test.csv",
+          "seen": {
+            "accuracy": 0.64,
+            "correct": 16,
+            "total": 25
+          },
+          "seen_minus_unseen_pp": 13.333333333333334,
+          "unseen": {
+            "accuracy": 0.5066666666666667,
+            "correct": 494,
+            "total": 975
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.64,
+            "correct": 640,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "ROMNH/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.64,
+            "correct": 640,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.624,
+            "correct": 624,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "SFRFG/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.624,
+            "correct": 624,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.887,
+            "correct": 887,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "TEXHE/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.887,
+            "correct": 887,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.704,
+            "correct": 704,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.1631307929969104,
+          "id": "TEZGR/test.csv",
+          "seen": {
+            "accuracy": 0.7586206896551724,
+            "correct": 22,
+            "total": 29
+          },
+          "seen_minus_unseen_pp": 5.625199758514152,
+          "unseen": {
+            "accuracy": 0.7023686920700309,
+            "correct": 682,
+            "total": 971
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.905,
+            "correct": 905,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "TSHUY/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.905,
+            "correct": 905,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.878,
+            "correct": 878,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "URCJF/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.878,
+            "correct": 878,
+            "total": 1000
+          }
+        },
+        {
+          "all": {
+            "accuracy": 0.904,
+            "correct": 904,
+            "total": 1000
+          },
+          "all_minus_unseen_pp": 0.0,
+          "id": "ZAEFE/test.csv",
+          "seen": {
+            "accuracy": null,
+            "correct": 0,
+            "total": 0
+          },
+          "seen_minus_unseen_pp": null,
+          "unseen": {
+            "accuracy": 0.904,
+            "correct": 904,
+            "total": 1000
+          }
+        }
+      ],
+      "tasks": 20
+    }
+  }
+}

@@ -201,6 +201,28 @@ print("TRAINING COMPLETE")
             )
             self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
 
+            # Adding a binding invalidates the cached successful gate.
+            import shutil
+            shutil.copytree(ROOT / "examples/evidence-binding", ws, dirs_exist_ok=True)
+            report = ws / "report.md"
+            resume = [*r2.args, "--report", str(report)]
+            for expected, status in [(0, "completed"), (1, "review"), (2, "blocked")]:
+                if expected == 1:
+                    report.write_text(report.read_text() + "Additional score 0.8300.\n")
+                elif expected == 2:
+                    (ws / "evidence.json").unlink()
+                    (ws / "evidence.lock.json").unlink()
+                proc = subprocess.run(resume, capture_output=True, text=True)
+                self.assertEqual(proc.returncode, expected, proc.stdout + proc.stderr)
+                self.assertEqual(json.loads(proc.stdout)["gate_status"], status)
+
+            shutil.copytree(ROOT / "examples/classification-gate", ws, dirs_exist_ok=True)
+            proc = subprocess.run(resume, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            (ws / "recompute.json").unlink()
+            proc = subprocess.run(resume, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+
     def test_level1_hard_blocks_on_fabricated_report(self):
         with tempfile.TemporaryDirectory() as td:
             ws = Path(td) / "ws_bad"

@@ -1,0 +1,49 @@
+# Research handoff, source review and manuscript patches
+
+The three commands use local files. They do not call a model, upload documents or install external skills. [Example study](../examples/research-handoff) contains a synthetic observation.
+
+## Reproduce the handoff
+
+```sh
+ws=$(mktemp -d)
+cp examples/research-handoff/* "$ws/"
+./veriloop source-audit -w "$ws"
+./veriloop passport record -w "$ws" --material report.md \
+  --question "Did the median change?" --decision "Report the two observed medians." \
+  --unknown "Causal mechanism" --next "Check the study design." \
+  --stop "Stop if the underlying observations are unavailable."
+./veriloop passport status -w "$ws"
+```
+
+The passport stores the question, decision, unknowns, next action, stopping condition, timestamp, parent digest and material digests. Repeat --material for every item in the new snapshot. Include --previous with the current head for later records. Preserve earlier snapshots. Each record inventories the visible claims ledger, gate report at audits/veriloop_gate.json, bindings, recomputation inputs and source audit with its referenced evidence. Changing or removing a registered file makes the last snapshot stale. A status PASS confirms handoff integrity and the configured source check. Run the release gate separately. The local history is unsigned. A trusted external copy of the head is needed to identify rollback.
+
+## Verify claims
+
+Start with [source-audit.json](../examples/research-handoff/source-audit.json). Use UTF-8 text, workspace-relative files, SHA-256 over raw bytes and one-based physical line numbers. A claim and excerpt must each match one whole trimmed line. The main manuscript and source must be distinct files. Hash the original source, not an extract that someone could silently change. Check the wider passage and study limitations separately.
+
+| Relation | Required evidence and decision |
+|---|---|
+| verbatim | Exact text match. PASS checks quotation fidelity only. |
+| supports | Require a recorded reviewer and rationale. Changed numbers, negation, causal or directional cues may trigger REVIEW. |
+| uncertain | REVIEW until resolved |
+| contradicts | BLOCK |
+
+The lexical rules are conservative English and Chinese cues. A reviewer label is a local assertion. No automated entailment model verifies paraphrases, reviewer identity or undisclosed claims. If claims.json is present, every supported ID must occur in the audit with the same text. This version supports one anchor per claim. A standalone audit covers only the listed claims.
+
+```sh
+./veriloop gate -w "$WS" --report report.md --logs out --require-source-audit
+```
+
+Use a real study workspace with claims and logs for this command. The gate automatically checks a present source-audit.json. The flag requires the file even after removal. Pipeline resume retains this requirement. An unresolved or blocked claim withholds verified export. Changing the audit, source or manuscript requires a fresh review and gate run.
+
+## Preview and apply one change
+
+```sh
+before=$(python -c 'import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$ws/report.md")
+./veriloop revision-patch -w "$ws" --file report.md --sha256 "$before" \
+  --old "Example study" --new "Median score study" --reason "Clarify the title"
+```
+
+Review the preview, then repeat with --apply. Only an unambiguous byte span in a Markdown, LaTeX or text file can be replaced. The receipt in .veriloop-revisions stores both text blocks, their location, reason, before and after file hashes and retained original byte fraction. Protect receipts as manuscript data. The replacement uses an atomic file rename. Use one editor at a time. A stale digest or duplicate target blocks the patch. Even a title edit invalidates the old report digest. Review the change, refresh affected anchors and decisions, rerun the gate and record a new handoff. Never refresh a recorded digest just to clear an error.
+
+Design references include [rw-research-passport](https://github.com/ozrwayne/rw-research-skill/blob/main/skills/rw-research-passport/SKILL.md), [rw-claim-audit](https://github.com/ozrwayne/rw-research-skill/blob/main/skills/rw-claim-audit/SKILL.md) and [rw-revision-patch](https://github.com/ozrwayne/rw-research-skill/blob/main/skills/rw-revision-patch/SKILL.md). This implementation uses VeriLoop's own schemas.

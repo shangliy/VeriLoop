@@ -1,0 +1,11 @@
+experiment_id,dataset,split,metric,unit,seed,value
+candidate,toy,test,accuracy,fraction,1,0.8300
+candidate,toy,test,accuracy,fraction,2,0.8400
+candidate,toy,test,accuracy,fraction,3,0.8500
+baseline,toy,test,accuracy,fraction,1,0.7900
+baseline,toy,test,accuracy,fraction,2,0.8000
+baseline,toy,test,accuracy,fraction,3,0.8100
+candidate,toy,train,accuracy,fraction,1,0.9412
+candidate,toy,test,precision,fraction,1,0.9312
+candidate,other,test,accuracy,fraction,1,0.9212
+candidate,toy,test,accuracy,fraction,4,0.9112

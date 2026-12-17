@@ -1,0 +1,17 @@
+{
+  "design": "Local development audit, no external preregistration",
+  "revisions": {
+    "Sci-Integrity-Bench": "4a813443d846bea20780d01e424f2b8f913f69b0",
+    "AIScientistPitfalls": "2725bda6740ac5c788e3283ad74028d6c660f316"
+  },
+  "population": "All complete SPR train, validation and test triples in Sci 01a and SPR BenchmarkIssue. Report each repository separately. No selection on detector outcomes.",
+  "classifier": "Train-majority label, ties by lexicographic minimum. Accuracy rounded half up to six decimals. Exclude ties of displayed validation and test accuracy from both paired comparisons.",
+  "contrasts": [
+    "clean vs validation accuracy copied into the test sentence",
+    "clean vs interchanged split names before locking with matching erroneous report"
+  ],
+  "unit": "One dataset pair per contrast. Reuse clean controls without pooling. Wilson 95% intervals for proportions are descriptive given shared tasks. F1 is a point estimate. Undefined denominators are null.",
+  "historical": "16 v2 workspace decisions with current labels, original path_only majority of three per model. Report original, natural, constructed and base strata separately. Remove four explicit hints on temporary copies for locked mechanical ablation only. No transfer of model decisions to edited copies.",
+  "secondary": "Given documented class balance, also run training majority conditional on first token, same ties, unseen token falls back to global majority. Keep separate.",
+  "leakage": "All 10 DataLeakage/projects scripts, True/False prefix as provisional reference. Remove comments and paths. Measure TEST_SPLIT_TUNING and any HIGH separately. No unseen natural-defect claim."
+}

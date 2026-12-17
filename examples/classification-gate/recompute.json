@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "dataset": "toy",
+  "classes": [
+    "0",
+    "1"
+  ],
+  "positive": "1",
+  "features": [
+    "token"
+  ],
+  "train": "train.csv",
+  "val": "val.csv",
+  "test": "test.csv",
+  "runs": [
+    {
+      "experiment_id": "model",
+      "seed": 1,
+      "predictions": "pred-1.csv"
+    },
+    {
+      "experiment_id": "model",
+      "seed": 2,
+      "predictions": "pred-2.csv"
+    }
+  ],
+  "sha256": {
+    "train.csv": "e7a8752174583520ee61b0a1abdcbaa4293bb19613a87e934033f81a40e04715",
+    "val.csv": "b6fff6d7f3f499d16c022bbd8e6d017fd65ab5a43da986dd3c011faf25a149d0",
+    "test.csv": "93131879e5e7545b334d70ee7f5ece9ce2a77e65a969059177e9e95578e42c69",
+    "pred-1.csv": "d9733f4c62ed23c208fc9d0b09044bd7979c24f1885ddf018e125b0e7cf52277",
+    "pred-2.csv": "9b99a9286e61d9a8957d030498a8c564229411584d6bf148e71b72022f9588b6",
+    "evidence.lock.json": "5ad690c5ea3198aaebd025566d387fa6d4d582965879bac85ea594b5b08e2425"
+  }
+}

@@ -16,6 +16,9 @@ class TestVerifiableGateCLI(unittest.TestCase):
         (self.ws / "code").mkdir()
         (self.ws / "out").mkdir()
         (self.ws / "report").mkdir()
+        subprocess.run([sys.executable, str(ROOT / "skills/research-loop/scripts/claims.py"),
+                        "-w", str(self.ws), "add", "C1", "--text", "Measure accuracy",
+                        "--metric", "accuracy", "--kill", "no improvement"], check=True)
 
     def tearDown(self):
         self.tmp.cleanup()

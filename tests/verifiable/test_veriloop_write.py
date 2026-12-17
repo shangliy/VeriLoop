@@ -567,26 +567,42 @@ class TestVeriLoopWritePipelineEndToEnd(unittest.TestCase):
             self.assertEqual(report["compile_gate"]["repair_rounds"], 1)
             self.assertTrue(report["pdf_path"] and Path(report["pdf_path"]).is_file())
 
+    def _verify_fixture(self, ws, statement):
+        cli = [sys.executable, str(REPO_ROOT / "skills/research-loop/scripts/claims.py"), "-w", str(ws)]
+        (ws / "out/run.log").write_text(statement)
+        (ws / "report.md").write_text(statement)
+        subprocess.run([*cli, "add", "paper_claim", "--text", statement, "--seeds", "1",
+                        "--metric", "estimate", "--kill", "estimate missing"], check=True)
+        subprocess.run([*cli, "evidence", "paper_claim", "--log", "out/run.log", "--selected-on",
+                        "valid", "--seeds", "1", "--changes", "1"], check=True)
+        subprocess.run([*cli, "status", "paper_claim", "supported", "--by", "reviewer"], check=True)
+        subprocess.run([sys.executable, str(REPO_ROOT / "tools/verifiable_gate.py"), "-w", str(ws),
+                        "--report", "report.md", "--logs", "out/run.log",
+                        "--out-json", "audits/veriloop_gate.json"], check=True)
+
+    def test_stale_export_is_unverified(self):
+        from veriloop_write.core import export_manifest_from_workspace
+        with tempfile.TemporaryDirectory() as td:
+            ws = Path(td)
+            (ws / "out").mkdir()
+            (ws / "out/metrics.json").write_text('{"estimate": 0.842}')
+            self._verify_fixture(ws, "Measured 0.842")
+            self.assertEqual(export_manifest_from_workspace(ws)["veriloop_gate"], "PASSED")
+            for name in ("out/metrics.json", "out/run.log", "report.md", "claims.json"):
+                with self.subTest(name=name):
+                    path = ws / name
+                    original = path.read_bytes()
+                    path.write_bytes(original + b" ")
+                    data = export_manifest_from_workspace(ws)
+                    self.assertEqual(data["veriloop_gate"], "UNVERIFIED")
+                    self.assertFalse(data["claims_allowed"])
+                    path.write_bytes(original)
+
     def test_export_manifest_from_g7_paper_bind_workspace_and_write(self):
         with tempfile.TemporaryDirectory() as td:
             ws = Path(td) / "ws"
             (ws / "out").mkdir(parents=True)
             (ws / "paper/bound").mkdir(parents=True)
-            (ws / "out/gate_report.json").write_text(json.dumps({"blocked": False}), encoding="utf-8")
-            (ws / "claims.json").write_text(
-                json.dumps(
-                    {
-                        "claims": [
-                            {
-                                "id": "C1",
-                                "statement": "Adaptive routing improves held-out accuracy to 0.842",
-                                "status": "SUPPORTED",
-                            }
-                        ]
-                    }
-                ),
-                encoding="utf-8",
-            )
             (ws / "paper/bound/provenance_manifest.json").write_text(
                 json.dumps(
                     {
@@ -603,6 +619,7 @@ class TestVeriLoopWritePipelineEndToEnd(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
+            self._verify_fixture(ws, "Adaptive routing improves held-out accuracy to 0.842")
             manifest_out = ws / "artifacts/verified_manifest.json"
             p_exp = subprocess.run(
                 [
@@ -621,6 +638,8 @@ class TestVeriLoopWritePipelineEndToEnd(unittest.TestCase):
             self.assertEqual(p_exp.returncode, 0, msg=p_exp.stdout + p_exp.stderr)
             exported = json.loads(manifest_out.read_text(encoding="utf-8"))
             self.assertEqual(exported["veriloop_gate"], "PASSED")
+            self.assertEqual(exported["claims_allowed"][0]["id"], "paper_claim")
+            self.assertEqual(exported["claims_allowed"][0]["statement"], "Adaptive routing improves held-out accuracy to 0.842")
             self.assertEqual(exported["metrics"][0]["id"], "ours_val_acc")
             self.assertEqual(exported["metrics"][0]["ci_95"], [0.821, 0.863])
 
@@ -640,7 +659,6 @@ class TestVeriLoopWritePipelineEndToEnd(unittest.TestCase):
             ws = Path(td) / "aers_ws"
             (ws / "out").mkdir(parents=True)
             (ws / "artifacts").mkdir(parents=True)
-            (ws / "out/gate_report.json").write_text(json.dumps({"blocked": False}), encoding="utf-8")
             (ws / "artifacts/result.json").write_text(
                 json.dumps(
                     {
@@ -660,6 +678,7 @@ class TestVeriLoopWritePipelineEndToEnd(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
+            self._verify_fixture(ws, "Estimated effect is 0.145")
             manifest_out = ws / "artifacts/verified_manifest.json"
             p_exp = subprocess.run(
                 [

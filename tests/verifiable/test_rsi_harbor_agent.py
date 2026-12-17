@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from pathlib import Path
 
@@ -318,11 +319,13 @@ class TestRSIHarborAgent(unittest.TestCase):
         executed: list[str] = []
 
         class _MockEnv:
-            async def exec(self, command: str) -> dict:
+            async def exec(self, command: str, **kwargs) -> SimpleNamespace:
                 executed.append(command)
-                return {"returncode": 0}
+                return SimpleNamespace(return_code=0, stdout="", stderr="")
 
-        agent = VeriLoopHarborAgent(model_name="claude-opus-4-6")
+        logdir = tempfile.TemporaryDirectory()
+        self.addCleanup(logdir.cleanup)
+        agent = VeriLoopHarborAgent(logs_dir=Path(logdir.name), model_name="claude-opus-4-6")
         self.assertEqual(agent.name(), "veriloop-rsi-agent")
         self.assertEqual(agent.version(), "3.1.0")
         asyncio.run(agent.install(_MockEnv()))
@@ -355,14 +358,16 @@ class TestRSIHarborAgent(unittest.TestCase):
         calls: list[tuple[str, dict | None]] = []
 
         class _EnvWithDict:
-            async def exec(self, command: str, env: dict | None = None) -> dict:
+            async def exec(self, command: str, env: dict | None = None, **kwargs) -> SimpleNamespace:
                 calls.append((command, env))
-                return {"returncode": 0}
+                return SimpleNamespace(return_code=0, stdout="", stderr="")
 
         with mock.patch.dict(os.environ, {"GOOGLE_API_KEY": "fake-gem-key"}, clear=False):
             os.environ.pop("VERILOOP_RSI_PROVIDER", None)
             os.environ.pop("GEMINI_API_KEY", None)
-            agent = VeriLoopHarborAgent(model_name="google/gemini-2.5-pro")
+            logdir = tempfile.TemporaryDirectory()
+            self.addCleanup(logdir.cleanup)
+            agent = VeriLoopHarborAgent(logs_dir=Path(logdir.name), model_name="google/gemini-2.5-pro")
             self.assertEqual(agent.resolve_provider(), "gemini-cli")
             self.assertIn("@google/gemini-cli", agent.build_install_command())
             run_cmd = agent.build_run_command()

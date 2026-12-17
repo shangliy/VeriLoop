@@ -187,19 +187,19 @@ class TestSessionAlive(unittest.TestCase):
 
     @patch('watchdog.subprocess.run')
     def test_screen_alive(self, mock_run):
-        mock_run.return_value = MagicMock(stdout="my-screen\t(Detached)\n", returncode=0)
+        mock_run.return_value = MagicMock(stdout="123.my-screen\t(Detached)\n", returncode=0)
         self.assertTrue(watchdog.session_alive("my-screen", "screen"))
         args = mock_run.call_args[0][0]
         self.assertIn("screen", args)
 
     @patch('watchdog.subprocess.run')
     def test_screen_dead(self, mock_run):
-        mock_run.return_value = MagicMock(stdout="other-session\t(Detached)\n", returncode=0)
+        mock_run.return_value = MagicMock(stdout="124.my-screen-2\t(Detached)\n", returncode=0)
         self.assertFalse(watchdog.session_alive("my-screen", "screen"))
 
     @patch('watchdog.subprocess.run')
     def test_default_session_type_is_screen(self, mock_run):
-        mock_run.return_value = MagicMock(stdout="exp01\t(Detached)\n", returncode=0)
+        mock_run.return_value = MagicMock(stdout="125.exp01\t(Detached)\n", returncode=0)
         result = watchdog.session_alive("exp01")
         self.assertTrue(result)
         # screen -list should have been called

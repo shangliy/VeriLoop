@@ -1,0 +1,5 @@
+experiment_id,dataset,split,metric,unit,seed,value
+model,toy,test,accuracy,fraction,1,0.75
+model,toy,test,accuracy,fraction,2,0.50
+model,toy,test,f1_macro,fraction,1,0.733333333333
+model,toy,test,auroc,fraction,1,0.833333333333

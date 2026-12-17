@@ -32,6 +32,17 @@ VERILOOP_CORE_SKILLS = frozenset({
     "verifiable-gate",
 })
 
+# These VeriLoop additions ship via --all only. Keep the 87 upstream mirrors
+# and the five --core-only entries independently checkable.
+VERILOOP_EXTENSIONS = frozenset({
+    "deep-research-16",
+    "p-accept-loop",
+    "paper-doctor",
+    "paper-jury",
+    "paper-writing-fusion",
+    "theory-exp-loop",
+})
+
 FORBIDDEN_CODEX_REVIEWER_STRINGS = (
     "mcp__codex__codex",
     "codex-reply",
@@ -143,7 +154,10 @@ def require_count(path: Path, text: str, pattern: str, expected_count: int, fail
 
 def check_inventory() -> list[str]:
     failures: list[str] = []
-    main = skill_names(SKILLS_ROOT) - VERILOOP_CORE_SKILLS
+    installed = skill_names(SKILLS_ROOT)
+    native = VERILOOP_CORE_SKILLS | VERILOOP_EXTENSIONS
+    require(native <= installed, f"missing VeriLoop skills: {sorted(native-installed)}", failures)
+    main = installed - native
     codex = skill_names(CODEX_ROOT)
     catalog = catalog_names()
     main_refs = {path.name for path in (SKILLS_ROOT / "shared-references").glob("*.md")}

@@ -206,6 +206,33 @@ def load_manifest(path: str | Path) -> dict[str, Any]:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+METRIC_INPUTS = (
+    "paper/bound/provenance_manifest.json", "bound/provenance_manifest.json",
+    "artifacts/result.json", "artifacts/results_summary.json", "result.json",
+    "paper/bound/manifest.json", "out/metrics.json",
+)
+
+
+def metric_input_hashes(ws: Path) -> dict[str, str]:
+    """Include additions and deletions in the comparison at export time."""
+    return {name: hashlib.sha256((ws / name).read_bytes()).hexdigest()
+            for name in METRIC_INPUTS if (ws / name).is_file()}
+
+
+def evidence_is_current(ws: Path, claim: dict) -> bool:
+    for evidence in claim.get("evidence", []):
+        path = ws / evidence["log"]
+        if not path.is_file():
+            return False
+        with path.open("rb") as stream:
+            digest = hashlib.sha256()
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+        if digest.hexdigest() != evidence.get("sha256"):
+            return False
+    return bool(claim.get("evidence"))
+
+
 def export_manifest_from_workspace(
     workspace: str | Path,
     out_path: str | Path | None = None,
@@ -214,42 +241,63 @@ def export_manifest_from_workspace(
 ) -> dict[str, Any]:
     """Export a SHA-256-locked verified_manifest.json from a VeriLoop G1-G7 workspace."""
     ws = Path(workspace).resolve()
-    gate_passed = False
-    if gate_report_path and Path(gate_report_path).is_file():
-        gr = json.loads(Path(gate_report_path).read_text(encoding="utf-8"))
-        gate_passed = not bool(gr.get("blocked", True))
-    else:
-        for candidate in (ws / "out/gate_report.json", ws / "gate_report.json"):
-            if candidate.is_file():
-                gr = json.loads(candidate.read_text(encoding="utf-8"))
-                gate_passed = not bool(gr.get("blocked", True))
-                break
+    candidates = [Path(gate_report_path)] if gate_report_path else [
+        ws / "audits/veriloop_gate.json", ws / "out/gate_report.json", ws / "gate_report.json",
+    ]
+    gate = next((load_manifest(p) for p in candidates if p.is_file()), {})
+    claims_file = ws / "claims.json"
+    raw = claims_file.read_bytes() if claims_file.is_file() and not claims_file.is_symlink() else b""
+    ledger = gate.get("checks", {}).get("claims_ledger", {})
+    entries = ledger.get("entries") or {}
+    report = Path(gate.get("report") or ws)
+    gate_passed = bool(
+        gate.get("blocked") is False and raw and report.is_file()
+        and gate.get("workspace") == str(ws)
+        and gate.get("claims_sha256") == hashlib.sha256(raw).hexdigest()
+        and gate.get("report_sha256") == hashlib.sha256(report.read_bytes()).hexdigest()
+        and gate.get("metric_inputs") == metric_input_hashes(ws)
+        and ledger.get("returncode") == 0 and entries
+    )
+    if gate_passed and report.suffix.lower() == ".tex":
+        from tools.tex_utils import expand_latex_file
+        expanded, _, _ = expand_latex_file(report)
+        gate_passed = gate.get("manuscript_sha256") == hashlib.sha256(expanded.encode()).hexdigest()[:16]
+
+    from tools import evidence_binding, recompute_gate, source_audit
+    binding = gate.get("checks", {}).get("evidence_binding")
+    if gate_passed and (binding is not None or evidence_binding.enabled(ws)):
+        current, _ = evidence_binding.verify(ws, report)
+        gate_passed = current["decision"] == "PASS" and current == binding
+
+    independent = gate.get("checks", {}).get("recompute")
+    if gate_passed and (independent is not None or recompute_gate.enabled(ws)):
+        fresh = recompute_gate.verify(ws, binding)
+        gate_passed = fresh["decision"] == "PASS" and fresh == independent
+
+    sources = gate.get("checks", {}).get("source_audit")
+    if gate_passed and (sources is not None or source_audit.enabled(ws)):
+        current = source_audit.verify(ws, report)
+        gate_passed = current["decision"] == "PASS" and current == sources
 
     claims_allowed: list[dict[str, Any]] = []
-    claims_file = ws / "claims.json"
-    if claims_file.is_file():
-        cdata = json.loads(claims_file.read_text(encoding="utf-8"))
-        raw_claims = cdata.get("claims", []) if isinstance(cdata, dict) else []
-        if isinstance(raw_claims, dict):
-            raw_claims = list(raw_claims.values())
-        for idx, cl in enumerate(raw_claims, 1):
-            if not isinstance(cl, dict):
-                continue
-            cid = cl.get("id") or f"C{idx}"
-            stmt = cl.get("statement") or cl.get("claim") or ""
-            status = str(cl.get("status", "")).upper()
-            if status in ("SUPPORTED", "VERIFIED", ""):
-                claims_allowed.append(
-                    {
-                        "id": cid,
-                        "statement": stmt,
-                        "max_strength": cl.get("max_strength", "demonstrates_on_tested_benchmarks"),
-                        "forbidden_words": cl.get("forbidden_words", ["proves universally", "guarantees"]),
-                    }
-                )
-        if not gate_passed and claims_allowed:
-            # Only consider passed if explicitly verified by gate_report
-            pass
+    if gate_passed:
+        claims = json.loads(raw)["claims"]
+        for cid, cl in claims.items():
+            entry = entries.get(cid, {})
+            stmt = cl.get("text") or cl.get("statement") or cl.get("claim")
+            if cl.get("status") == "supported" and not evidence_is_current(ws, cl):
+                claims_allowed.clear()
+                break
+            if (cl.get("status") == "supported" and entry.get("status") == "supported"
+                    and entry.get("flag") == "ok" and entry.get("waived") is False
+                    and isinstance(stmt, str) and stmt.strip()):
+                claims_allowed.append({
+                    "id": cid,
+                    "statement": stmt,
+                    "max_strength": cl.get("max_strength", "demonstrates_on_tested_benchmarks"),
+                    "forbidden_words": cl.get("forbidden_words", ["proves universally", "guarantees"]),
+                })
+        gate_passed = bool(claims_allowed)
 
     metrics: list[dict[str, Any]] = []
     # 1. Native VeriLoop paper_bind.py provenance_manifest.json support
@@ -354,9 +402,24 @@ def export_manifest_from_workspace(
         if "tables" in p.parts or "tab" in p.name.lower()
     )
 
+    if gate_passed and gate["metric_inputs"] != metric_input_hashes(ws):
+        gate_passed = False
+        claims_allowed.clear()
+
+    if gate_passed and binding:
+        # Only displayed, verified slots can enter the writing whitelist in binding mode.
+        metrics = [
+            {"id": key, "value": float(item["display_value"]), "unit": item["display_unit"],
+             "claim_ceiling": "empirical_observation", "evidence": item}
+            for key, item in binding["metrics"].items()
+        ]
+
     manifest = stamp_manifest(
         {
             "veriloop_gate": "PASSED" if gate_passed else "UNVERIFIED",
+            **({"source_audit_sha256": sources["spec_sha256"]} if gate_passed and sources else {}),
+            **({"recompute_sha256": independent["spec_sha256"]} if gate_passed and independent else {}),
+            **({"evidence_lock_sha256": binding["lock_sha256"]} if gate_passed and binding else {}),
             "exported_utc": utc_now(),
             "workspace": str(ws),
             "metrics": metrics,

@@ -1,0 +1,68 @@
+[
+  {
+    "body": {
+      "automatic": [],
+      "created": "2026-12-17T08:13:19.788087+00:00",
+      "files": {
+        ".github/workflows/attest-replay.yml": "49b0737726160f7c66f54aa8331eb8942a03ae980bcb15f74d6aaac49a9e5cee",
+        "KERNEL.md": "1c1295353185958936552250d2faeaf3161e361949fde89263c3fde538a767b2",
+        "docs/RESEARCH_HANDOFF.md": "592b8597bb578083f8107502eb27172688f0c9d50cc04e630bc67726819ce2f5",
+        "eval/independent/local-replay.json": "fe82ae1b064f0f56c331fee91308fc6ddfeadb77cdf425c59f8169054e2f5f2c",
+        "eval/phase5/demo.pub": "64e58487b8dbea4fda126b9ed82feb79a8b3cf8bacb3a1d4ec0e60bbae30c3dd",
+        "eval/phase5/demo.signature.json": "518c900dac8b80641657a13c9d0443e19c03d78a3da7e4ccb60fe8587284af25",
+        "eval/phase5/environment.json": "824b5a4efffcef4afba784e90f48bf9d14334543e1294d1bd80be1df8c112a78",
+        "eval/phase5/receipts.json": "abc4fe0d8c6e66191e3f9d5c60115a25a9ef54571e15221e57548339618a97d6",
+        "eval/workflow_comparison/compare.py": "b747b5d3be3c8085cb36e6dcada2f6d26a323ad6a6443e72c270075c9f0f13e6",
+        "eval/workflow_comparison/results.json": "8e468cd8954411fccb5f23c8d0b40a9106af535756bbdf74e038e989160c9ad9",
+        "tools/ci_replay.py": "db96848dc18b175c0e1a9300e672725a848ba34edd719a08b6a63e0196339734",
+        "tools/research_orchestrator.py": "34f323c7c86c7bf14ce8e522e0169b13fee66c5b29c07e79c4a9ce61ef66242d",
+        "tools/research_passport.py": "e57ff3dc170bb382a8b7335275b4cda097dfbb6d827c4f99c046be81a59bf25d",
+        "tools/source_audit.py": "2695470d8b7fbe3fe9f118022cb978fa52de936fa7fc30b35dd997dd483a0012",
+        "tools/verifiable_gate.py": "385375819b66cf9a812919d4c894447f53834d7be427af90b2e0df7644e8b7a9",
+        "veriloop_write/core.py": "0d55ce750f6b37e174a4c154aa56f594594d48239f32577026ba4535ffc0d5d5"
+      },
+      "handoff": {
+        "decision": "保留本地 T0 标记。单独记录来源核验、修订历史、40 项复跑和两套工作流的配对审计。",
+        "next": "获得公开发布授权后核验 main 的托管复跑证明。",
+        "question": "如何从原始记录追溯论文主张，并核实执行身份？",
+        "stop": "来源、输入或回执变更时先复核，未经验签不声称独立托管执行。",
+        "unknown": "尚无 GitHub 托管签发证明。数字追溯默认精度下没有共同覆盖的配对任务。"
+      },
+      "previous": null
+    },
+    "sha256": "23293261a0190a147147d63aeecb93e7ffaceb278963666a1071045cbe44b269"
+  },
+  {
+    "body": {
+      "automatic": [],
+      "created": "2026-12-17T08:22:19.350018+00:00",
+      "files": {
+        ".github/workflows/attest-replay.yml": "1b0ed790c8748347998fba4e6af1a12e836dc5a4073d2415eefbaf24158868e1",
+        "KERNEL.md": "69b04cfca7ea26c06f9cc211a1070c614292bf22eaa14d031812fb88731fdf21",
+        "docs/RESEARCH_HANDOFF.md": "592b8597bb578083f8107502eb27172688f0c9d50cc04e630bc67726819ce2f5",
+        "eval/independent/local-replay.json": "6261f707356188fab87f7cacc099cf2cb55d091dd9047f1cedf1f51051107128",
+        "eval/phase5/demo.pub": "64e58487b8dbea4fda126b9ed82feb79a8b3cf8bacb3a1d4ec0e60bbae30c3dd",
+        "eval/phase5/demo.signature.json": "518c900dac8b80641657a13c9d0443e19c03d78a3da7e4ccb60fe8587284af25",
+        "eval/phase5/environment.json": "824b5a4efffcef4afba784e90f48bf9d14334543e1294d1bd80be1df8c112a78",
+        "eval/phase5/receipts.json": "abc4fe0d8c6e66191e3f9d5c60115a25a9ef54571e15221e57548339618a97d6",
+        "eval/workflow_comparison/compare.py": "b747b5d3be3c8085cb36e6dcada2f6d26a323ad6a6443e72c270075c9f0f13e6",
+        "eval/workflow_comparison/results.json": "8e468cd8954411fccb5f23c8d0b40a9106af535756bbdf74e038e989160c9ad9",
+        "tools/ci_replay.py": "2d339b1987d2f7059e1b3d0f92d7746247e2e8f0172f023e3fe2064d962621a9",
+        "tools/research_orchestrator.py": "34f323c7c86c7bf14ce8e522e0169b13fee66c5b29c07e79c4a9ce61ef66242d",
+        "tools/research_passport.py": "e57ff3dc170bb382a8b7335275b4cda097dfbb6d827c4f99c046be81a59bf25d",
+        "tools/source_audit.py": "2695470d8b7fbe3fe9f118022cb978fa52de936fa7fc30b35dd997dd483a0012",
+        "tools/verifiable_gate.py": "385375819b66cf9a812919d4c894447f53834d7be427af90b2e0df7644e8b7a9",
+        "veriloop_write/core.py": "0d55ce750f6b37e174a4c154aa56f594594d48239f32577026ba4535ffc0d5d5"
+      },
+      "handoff": {
+        "decision": "43f02d7 的托管复跑 50008834463 已验签，40 项结果与冻结基准一致。本地交接仍按 T0 处理。",
+        "next": "逐提交验签，扩充共同任务与可对齐的指标来源。",
+        "question": "如何从原始记录追溯论文主张，并核实执行身份？",
+        "stop": "来源、输入或回执变更时先复核，未经验签不声称独立托管执行。",
+        "unknown": "默认精度下两套归档没有共同覆盖的数字核验任务，无法排名。"
+      },
+      "previous": "23293261a0190a147147d63aeecb93e7ffaceb278963666a1071045cbe44b269"
+    },
+    "sha256": "eda8e1ab4412383531859661afafed1997843ae1442fb3d158bf28325f7e0e07"
+  }
+]

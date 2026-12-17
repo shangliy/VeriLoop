@@ -1,0 +1,199 @@
+{
+  "lines": [
+    "Test accuracy was {{test}} (Student t interval {{low}} to {{high}}).",
+    "Against {{baseline}}, the gain was {{gain}} or {{relative}} relative."
+  ],
+  "metrics": {
+    "baseline": {
+      "display_unit": "percent",
+      "display_value": "80.00",
+      "inputs": [
+        {
+          "record": 4,
+          "seed": "1",
+          "value": "0.7900"
+        },
+        {
+          "record": 5,
+          "seed": "2",
+          "value": "0.8000"
+        },
+        {
+          "record": 6,
+          "seed": "3",
+          "value": "0.8100"
+        }
+      ],
+      "rendered": "80.00%",
+      "rule": {
+        "dataset": "toy",
+        "decimals": 2,
+        "display": "percent",
+        "experiment_id": "baseline",
+        "metric": "accuracy",
+        "op": "mean",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "source": "results.csv",
+        "split": "test",
+        "unit": "fraction"
+      },
+      "unit": "fraction",
+      "value": "0.8000"
+    },
+    "gain": {
+      "display_unit": "pp",
+      "display_value": "4.00",
+      "rendered": "4.00 pp",
+      "rule": {
+        "baseline": "baseline",
+        "decimals": 2,
+        "new": "test",
+        "op": "percentage_points"
+      },
+      "unit": "pp",
+      "value": "4.0000"
+    },
+    "high": {
+      "display_unit": "percent",
+      "display_value": "86.48",
+      "inputs": [
+        {
+          "record": 1,
+          "seed": "1",
+          "value": "0.8300"
+        },
+        {
+          "record": 2,
+          "seed": "2",
+          "value": "0.8400"
+        },
+        {
+          "record": 3,
+          "seed": "3",
+          "value": "0.8500"
+        }
+      ],
+      "rendered": "86.48%",
+      "rule": {
+        "dataset": "toy",
+        "decimals": 2,
+        "display": "percent",
+        "experiment_id": "candidate",
+        "metric": "accuracy",
+        "op": "ci_high",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "source": "results.csv",
+        "split": "test",
+        "unit": "fraction"
+      },
+      "unit": "fraction",
+      "value": "0.86484338208322959664682867202499922931651630335715"
+    },
+    "low": {
+      "display_unit": "percent",
+      "display_value": "81.52",
+      "inputs": [
+        {
+          "record": 1,
+          "seed": "1",
+          "value": "0.8300"
+        },
+        {
+          "record": 2,
+          "seed": "2",
+          "value": "0.8400"
+        },
+        {
+          "record": 3,
+          "seed": "3",
+          "value": "0.8500"
+        }
+      ],
+      "rendered": "81.52%",
+      "rule": {
+        "dataset": "toy",
+        "decimals": 2,
+        "display": "percent",
+        "experiment_id": "candidate",
+        "metric": "accuracy",
+        "op": "ci_low",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "source": "results.csv",
+        "split": "test",
+        "unit": "fraction"
+      },
+      "unit": "fraction",
+      "value": "0.81515661791677040335317132797500077068348369664285"
+    },
+    "relative": {
+      "display_unit": "percent",
+      "display_value": "5.00",
+      "rendered": "5.00%",
+      "rule": {
+        "baseline": "baseline",
+        "decimals": 2,
+        "new": "test",
+        "op": "relative_change"
+      },
+      "unit": "percent",
+      "value": "5"
+    },
+    "test": {
+      "display_unit": "percent",
+      "display_value": "84.00",
+      "inputs": [
+        {
+          "record": 1,
+          "seed": "1",
+          "value": "0.8300"
+        },
+        {
+          "record": 2,
+          "seed": "2",
+          "value": "0.8400"
+        },
+        {
+          "record": 3,
+          "seed": "3",
+          "value": "0.8500"
+        }
+      ],
+      "rendered": "84.00%",
+      "rule": {
+        "dataset": "toy",
+        "decimals": 2,
+        "display": "percent",
+        "experiment_id": "candidate",
+        "metric": "accuracy",
+        "op": "mean",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "source": "results.csv",
+        "split": "test",
+        "unit": "fraction"
+      },
+      "unit": "fraction",
+      "value": "0.8400"
+    }
+  },
+  "sources": {
+    "results.csv": "21bdadc80e0474a6d03e256710f038106f36fc17206e57d9a8071dcf42b9f3ce"
+  },
+  "spec_sha256": "16f058db84ffc3f24ee8ecdb44d8d37c876dcab6f61d0270f086c204ff474be8",
+  "version": 1
+}

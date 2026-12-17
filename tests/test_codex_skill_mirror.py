@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tools.check_skills_inventory import VERILOOP_CORE_SKILLS, check_inventory
+from tools.check_skills_inventory import VERILOOP_CORE_SKILLS, VERILOOP_EXTENSIONS, check_inventory
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +33,10 @@ def has_send_input_block(text: str) -> bool:
 
 
 def test_codex_skill_set_matches_mainline() -> None:
-    main_names = skill_names(MAIN_SKILLS) - VERILOOP_CORE_SKILLS
+    installed = skill_names(MAIN_SKILLS)
+    assert VERILOOP_CORE_SKILLS.isdisjoint(VERILOOP_EXTENSIONS)
+    assert VERILOOP_CORE_SKILLS | VERILOOP_EXTENSIONS <= installed
+    main_names = installed - VERILOOP_CORE_SKILLS - VERILOOP_EXTENSIONS
     codex_names = skill_names(CODEX_SKILLS)
     assert len(main_names) == 87
     assert main_names == codex_names
@@ -300,13 +303,14 @@ def test_non_degrading_skill_rules_are_documented() -> None:
         assert needle in text
 
 
-def test_codex_gemini_search_uses_auto_gemini_3_model() -> None:
-    text = read(CODEX_SKILLS / "gemini-search" / "SKILL.md")
-
-    assert "DEFAULT_MODEL = auto-gemini-3" in text
-    assert "model: 'auto-gemini-3'" in text
-    assert "DEFAULT_MODEL = gemini-3-pro-preview" not in text
-    assert "model: 'DEFAULT_MODEL'" not in text
+def test_gemini_search_respects_selected_model_and_explicit_override() -> None:
+    for root in (MAIN_SKILLS, CODEX_SKILLS):
+        text = read(root / "gemini-search" / "SKILL.md")
+        assert 'agy --sandbox -p "$prompt"' in text
+        assert 'agy --sandbox --model "$model" -p "$prompt"' in text
+        assert "mcp__gemini-cli__ask-gemini" in text
+        assert "DEFAULT_MODEL =" not in text
+        assert "model: 'DEFAULT_MODEL'" not in text
 
 
 def test_codex_skill_helper_commands_use_installed_aris_repo() -> None:

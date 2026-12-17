@@ -256,21 +256,20 @@ def gates(c, ws):
     has_rev = len(c.get("history", [])) > 1
     g6_fail = False
     g6_detail = ""
-    if has_rev and ev:
-        last_rev_obj = c["history"][-1]
-        rev_seq = last_rev_obj.get("seq")
-        ev_seqs = [e.get("seq") for e in ev if e.get("seq") is not None]
-        if rev_seq is not None and ev_seqs:
-            max_ev_seq = max(ev_seqs)
-            if rev_seq > max_ev_seq:
-                g6_fail = True
-                g6_detail = f"revised seq={rev_seq} ({last_rev_obj['at']}), last evidence seq={max_ev_seq}"
-        else:
-            last_ev = max(e["at"] for e in ev)
-            last_rev = last_rev_obj["at"]
-            if last_rev >= last_ev:
-                g6_fail = True
-                g6_detail = f"revised {last_rev}, last evidence {last_ev}"
+    if has_rev:
+        revision = c["history"][-1]
+
+        def after_revision(entry):
+            if revision.get("seq") is not None and entry.get("seq") is not None:
+                return entry["seq"] > revision["seq"]
+            return entry["at"] > revision["at"]
+
+        prior = {e.get("sha256") for e in ev if not after_revision(e)}
+        confirmed = any(after_revision(e) and e.get("sha256") and e["sha256"] not in prior
+                        for e in method_ev)
+        if not confirmed:
+            g6_fail = True
+            g6_detail = "a revised claim requires new method evidence with a distinct digest"
     out.append(("G6 claim fixed before evidence", not g6_fail, g6_detail))
 
     # G7: uncertainty / paired CI logged on disk when planned_seeds >= 3 or require_ci
@@ -388,6 +387,8 @@ def cmd_diagnose(a, db):
 
 def cmd_status(a, db):
     c = get(db, a.id)
+    if a.waive is not None and (a.by != "user" or not a.waive.strip() or a.status != "supported"):
+        die("a waiver requires a written user reason for supported status", 1)
     if a.status == "supported":
         failed = [(g, d) for g, ok, d in gates(c, a.workspace) if not ok]
         if failed and not a.waive:
@@ -421,9 +422,13 @@ def cmd_check(a, db):
     bad = 0
     report = {}
     for cid, c in db["claims"].items():
+        if c.get("status") not in STATUSES or not str(c.get("text") or "").strip():
+            die(f"invalid status or empty claim text for {cid}", 1)
         res = gates(c, a.workspace)
         fails = [(g, d) for g, ok, d in res if not ok]
-        waived = any(s.get("waive") for s in c["status_log"] if s["to"] == "supported")
+        last = (c.get("status_log") or [{}])[-1]
+        waived = bool(last.get("waive") and last.get("by") == "user"
+                      and (last.get("to") or last.get("status")) == "supported")
         flag = "ok" if not fails else ("WAIVED" if waived else "open")
         if c["status"] == "supported" and fails and not waived:
             bad += 1
@@ -431,6 +436,7 @@ def cmd_check(a, db):
         report[cid] = {
             "status": c["status"],
             "flag": flag,
+            "waived": waived,
             "passed": len(res) - len(fails),
             "total": len(res),
             "revisions": len(c["history"]) - 1,

@@ -361,7 +361,7 @@ def validate_evidence_run(
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="veriloop evidence",
-        description="Evidence synthesis ledger (init/check) & untrusted-source indirect prompt-injection guard.",
+        description="Bind experimental metrics, manage a synthesis ledger or scan untrusted sources.",
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -380,11 +380,29 @@ def build_parser() -> argparse.ArgumentParser:
     p_inj.add_argument("files", nargs="+", type=Path)
     p_inj.add_argument("--json", action="store_true", dest="as_json")
 
+    for name, help_text in (
+        ("bind", "Resolve evidence.json and create a new evidence.lock.json"),
+        ("derive", "Preview derived metrics and rendered lines without writing"),
+        ("verify", "Recompute the lock and match declared report lines"),
+        ("coverage", "List verified slots and uncovered numeric literals"),
+    ):
+        parser = sub.add_parser(name, help=help_text)
+        parser.add_argument("-w", "--workspace", type=Path, default=Path("."))
+        parser.add_argument("--json", action="store_true", dest="as_json")
+        if name in ("verify", "coverage"):
+            parser.add_argument("--report", type=Path, required=True)
+        else:
+            parser.add_argument("--tex", action="store_true", help="Escape percent signs for LaTeX")
     return ap
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.cmd in ("bind", "derive", "verify", "coverage"):
+        if not __package__:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from tools.evidence_binding import run_cli
+        return run_cli(args)
     try:
         if args.cmd == "init":
             data = new_evidence_run(args.question, args.mode, args.max_iterations)

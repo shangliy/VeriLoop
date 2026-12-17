@@ -227,6 +227,9 @@ def main():
     ap.add_argument("--data-dir", default=None, help="Optional host dataset dir mounted read-only in Docker")
     ap.add_argument("--timeout", type=int, default=3600, help="Sandbox command timeout in seconds")
     ap.add_argument("--provider", choices=("offline", "claude-cli", "codex-cli", "gemini-cli"), default="offline", help="Executor provider for ideation/refinement/repair")
+    ap.add_argument("--require-source-audit", action="store_true", help="Require claim-to-source review on resume")
+    ap.add_argument("--require-recompute", action="store_true", help="Require independent recomputation even on resume")
+    ap.add_argument("--require-bindings", action="store_true", help="Require locked evidence even on resume")
     ap.add_argument("--reviewer-provider", choices=("none", "codex-cli", "claude-cli"), default="none", help="Layer-2 cross-model reviewer")
     ap.add_argument("--online-cites", action="store_true", help="Enable online arXiv/Crossref/S2 citation gate")
     ap.add_argument("--budget-limit", type=float, default=5.0, help="Hard USD budget cap (default: $5.00)")
@@ -469,7 +472,15 @@ def main():
     # ---------- STAGE 6: DUAL-LAYER HARD GATE & TARGETED REPAIR ----------
     gate_json = ws / "audits/veriloop_gate.json"
     gate_passed = False
-    if not _is_done("gate_and_repair"):
+    gate_status = "completed"
+    recompute = (a.require_recompute or state["stages"].get("gate_and_repair", {}).get("recompute_required", False)
+                 or (ws / "recompute.json").exists() or (ws / "recompute.json").is_symlink())
+    bound = (recompute or a.require_bindings or state["stages"].get("gate_and_repair", {}).get("bindings_required", False)
+             or any((ws / name).exists() or (ws / name).is_symlink()
+                    for name in ("evidence.json", "evidence.lock.json")))
+    source_review = (a.require_source_audit or state["stages"].get("gate_and_repair", {}).get("source_required", False)
+                     or (ws / "source-audit.json").exists() or (ws / "source-audit.json").is_symlink())
+    if bound or source_review or not _is_done("gate_and_repair"):
         emit_event(ws, "gate_and_repair", "running", "Running VeriLoop dual-layer hard evidence gate")
         log_args = []
         for lp in (ws / "out", ws / "paper/bound/bound_metrics.txt"):
@@ -493,10 +504,16 @@ def main():
         if a.reviewer_provider != "none":
             gate_cmd.extend(["--reviewer-provider", a.reviewer_provider])
 
+        if source_review:
+            gate_cmd.append("--require-source-audit")
+        if recompute:
+            gate_cmd.append("--require-recompute")
+        if bound:
+            gate_cmd.append("--require-bindings")
         r_g = run_cmd(gate_cmd, cwd=ws)
         gate_passed = (r_g.returncode == 0)
         repairs_run = 0
-        if not gate_passed and a.provider in ("claude-cli", "codex-cli") and a.max_repairs > 0:
+        if not recompute and r_g.returncode == 2 and a.provider in ("claude-cli", "codex-cli") and a.max_repairs > 0:
             repairs_run = 1
             emit_event(ws, "gate_and_repair", "repairing", "Hard gate blocked (rc=2); invoking 1-round targeted repair")
             diag = gate_json.read_text(encoding="utf-8")[:4000] if gate_json.is_file() else r_g.stdout[:2000]
@@ -513,12 +530,15 @@ def main():
             r_g = run_cmd(gate_cmd, cwd=ws)
             gate_passed = (r_g.returncode == 0)
 
-        _mark("gate_and_repair", "completed" if gate_passed else "blocked", {
+        review = r_g.returncode == 1 and "VERIFIABLE_GATE: REVIEW" in r_g.stdout.splitlines()
+        gate_status = "completed" if gate_passed else "review" if review else "blocked"
+        _mark("gate_and_repair", gate_status, {
+            "source_required": source_review, "bindings_required": bound, "recompute_required": recompute,
             "passed": gate_passed, "returncode": r_g.returncode, "repairs_run": repairs_run, "gate_json": str(gate_json),
         })
         emit_event(
-            ws, "gate_and_repair", "completed" if gate_passed else "blocked",
-            f"Gate {'PASSED (rc=0)' if gate_passed else f'HARD BLOCKED (rc={r_g.returncode})'}",
+            ws, "gate_and_repair", gate_status,
+            f"Gate {gate_status.upper()} (rc={r_g.returncode})",
             {"repairs_run": repairs_run},
         )
     else:
@@ -555,7 +575,7 @@ def main():
         _mark("package_and_ui", "completed", {"review_ui": str(ui_out), "pdf_audited": bool(pdf_audit_info)})
         emit_event(ws, "package_and_ui", "completed", f"Generated {ui_out}")
 
-    state["status"] = "completed" if gate_passed else "blocked"
+    state["status"] = gate_status
     save_state(ws, state)
 
     final_summary = {
@@ -563,7 +583,7 @@ def main():
         "level": a.level,
         "workspace": str(ws),
         "report": str(report_path),
-        "gate_passed": gate_passed,
+        "gate_passed": gate_passed, "gate_status": gate_status,
         "gate_json": str(gate_json),
         "review_ui": str(ui_out),
         "state_file": str(ws / "state.json"),
@@ -577,7 +597,7 @@ def main():
             f"VERILOOP RESEARCH {state['status'].upper()} | level={a.level} | "
             f"gate_passed={gate_passed} | ui={ui_out}"
         )
-    sys.exit(0 if gate_passed else 2)
+    sys.exit(0 if gate_passed else 1 if gate_status == "review" else 2)
 
 
 if __name__ == "__main__":

@@ -37,7 +37,7 @@ CI_PAIR = re.compile(r"\[\s*([+-]?\d*\.\d+)\s*,\s*([+-]?\d*\.\d+)\s*\]")
 ARXIV = re.compile(r"\b\d{4}\.\d{4,5}(v\d+)?\b")
 DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 LOG_NAME_RE = re.compile(r"\b([A-Za-z0-9_.-]+\.(?:txt|log|out|json|jsonl|csv|tsv))\b")
-TEXT_EXT = {".txt", ".log", ".out", ".json", ".jsonl", ".csv", ".tsv", ".md", ".yaml", ".yml", ""}
+TEXT_EXT = {".txt", ".log", ".out", ".json", ".jsonl", ".csv", ".tsv"}
 MAX_D = 6
 COMMON_FILES = 8
 SPECIFIC_FILES = 3
@@ -112,11 +112,15 @@ def log_files(paths, skip):
                 if os.path.splitext(f)[1].lower() in TEXT_EXT:
                     out.append(os.path.join(root, f))
     skip = os.path.realpath(skip)
-    return sorted({f for f in out if os.path.realpath(f) != skip})
+    excluded = {"evidence.json", "evidence.lock.json", "pipeline_events.jsonl", "gate_report.json", "veriloop_gate.json", "claims.json"}
+    return sorted({f for f in out if os.path.splitext(f)[1].lower() in TEXT_EXT
+                   and os.path.basename(f) not in excluded and not os.path.islink(f)
+                   and not os.path.samefile(f, skip)})
 
 
 def _keys_for(val, dec):
-    keys = {(dec, str(val))}
+    # Exact decimals ignore padding, while rounded keys retain the requested scale.
+    keys = {("exact", val), (dec, str(val))}
     for d in range(1, min(dec, MAX_D) + 1):
         q = Decimal(1).scaleb(-d)
         keys.add((d, str(val.quantize(q, rounding=ROUND_HALF_UP))))
@@ -167,27 +171,15 @@ def build_index(files, max_bytes):
 
 
 def _candidate_keys(val, dec, pct):
-    cands = [(val, min(dec, MAX_D))]
+    cands = [(val, dec)]
     if pct or (Decimal(1) < val <= Decimal(100)):
-        cands.append((val / Decimal(100), min(dec + 2, MAX_D)))
+        cands.append((val / Decimal(100), dec + 2))
     if not pct and (Decimal(0) < val <= Decimal(1)) and dec >= 3:
-        cands.append((val * Decimal(100), max(1, min(dec - 2, MAX_D))))
+        cands.append((val * Decimal(100), dec - 2))
     out = []
-    seen = set()
     for v, d in cands:
-        q = Decimal(1).scaleb(-d)
-        k_main = (d, str(v.quantize(q)))
-        if k_main not in seen:
-            seen.add(k_main)
-            out.append(k_main)
-        norm = v.normalize()
-        nd = max(0, -norm.as_tuple().exponent)
-        for kd in range(max(1, nd), d):
-            kq = Decimal(1).scaleb(-kd)
-            k_sub = (kd, str(v.quantize(kq)))
-            if k_sub not in seen:
-                seen.add(k_sub)
-                out.append(k_sub)
+        out.append(("exact", v))
+        out.append((d, str(v.quantize(Decimal(1).scaleb(-d)))))
     return out
 
 
@@ -216,7 +208,7 @@ def pair_on_same_line(line_keys, a_str, b_str, allowed_files=None):
         mag = s.lstrip("+-")
         val = Decimal(mag if mag[0] != "." else "0" + mag)
         dec = len(mag.split(".")[1])
-        return _signed_tag(sign, val), _candidate_keys(val, min(dec, MAX_D), False)
+        return _signed_tag(sign, val), _candidate_keys(val, dec, False)
 
     try:
         sa, ka = parse_one(a_str)
@@ -324,7 +316,7 @@ def main():
 
                 # First check against row-cited logs if present on a table row
                 if enforce_cited:
-                    sh_c, uh_c = lookup(idx_u, idx_s, sign, val, min(dec, MAX_D), pct, allowed_files=row_cited)
+                    sh_c, uh_c = lookup(idx_u, idx_s, sign, val, dec, pct, allowed_files=row_cited)
                     if sh_c:
                         rec["sources"] = sorted(f"{os.path.relpath(f)}:{l}" for f, l in sh_c.items())[:4]
                         rec["n_files"] = len(sh_c)
@@ -339,7 +331,7 @@ def main():
                         continue
                     else:
                         # Not in cited log — check globally to distinguish WRONG LOG vs UNTRACED
-                        sh_g, uh_g = lookup(idx_u, idx_s, sign, val, min(dec, MAX_D), pct)
+                        sh_g, uh_g = lookup(idx_u, idx_s, sign, val, dec, pct)
                         if sh_g:
                             rec["cited_logs"] = sorted(os.path.basename(f) for f in row_cited)
                             rec["actual_sources"] = sorted(f"{os.path.relpath(f)}:{l}" for f, l in sh_g.items())[:4]
@@ -355,7 +347,7 @@ def main():
                             continue
 
                 # Non-table or no row-cited log: check globally
-                sh, uh = lookup(idx_u, idx_s, sign, val, min(dec, MAX_D), pct)
+                sh, uh = lookup(idx_u, idx_s, sign, val, dec, pct)
                 if sh:
                     rec["sources"] = sorted(f"{os.path.relpath(f)}:{l}" for f, l in sh.items())[:4]
                     rec["n_files"] = len(sh)
@@ -392,6 +384,9 @@ def main():
                         unpaired_pairs.append({"line": ln, "kind": "CI", "pair": f"[{a_s},{b_s}]",
                                                "context": line.strip()[:160]})
 
+    if in_code:
+        print("Unclosed Markdown code fence in report", file=sys.stderr)
+        sys.exit(2)
     all_stale = stale_logs(files, a.scripts)
     cited_stale = [(l, s) for l, s in all_stale if l in cited_log_set]
     workspace_stale = [(l, s) for l, s in all_stale if l not in cited_log_set]
