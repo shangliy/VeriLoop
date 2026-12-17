@@ -49,6 +49,7 @@ Subcommands:
                                     Precision literature locator, concept-block + cutoff search, L0 baseline hunt & attribution guardrail
   ./veriloop eval-paper <citation-f1|sxs-prepare|sxs-unblind> [args...]
                                     ReferenceF1 citation recall/precision + position-debiased blind Side-by-Side (SxS) paper evaluation
+  ./veriloop paperdraw plot RESULTS.csv --out NEW_DIR | check FIGURE.pdf [--width PT]
   ./veriloop passport <record|status> -w WORKSPACE [args...]
   ./veriloop source-audit -w WORKSPACE
   ./veriloop revision-patch -w WORKSPACE --file FILE --sha256 HASH --old TEXT --new TEXT --reason TEXT [--apply]
@@ -243,6 +244,8 @@ def main():
         passthrough([sys.executable, str(ROOT / "tools/lit_search.py"), *rest])
     elif sub == "eval-paper":
         passthrough([sys.executable, str(ROOT / "tools/eval_paper.py"), *rest])
+    elif sub == "paperdraw":
+        passthrough([sys.executable, str(ROOT / "tools/paperdraw.py"), *rest])
     elif sub in ("passport", "source-audit", "revision-patch"):
         args = rest if sub == "passport" else [sub, *rest]
         passthrough([sys.executable, str(ROOT / "tools/research_passport.py"), *args])

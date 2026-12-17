@@ -30,7 +30,7 @@
 
 [Phase 3 controlled evaluation](eval/phase3/README.md) covers report errors, upstream split errors and archived reviewer votes.
 
-[Research handoff and source review](docs/RESEARCH_HANDOFF.md) · [Paired workflow audit](eval/workflow_comparison/README.md) · [Replay and CI attestation](eval/independent/README.md)
+[Research handoff and source review](docs/RESEARCH_HANDOFF.md) · [Paired workflow audit](eval/workflow_comparison/README.md) · [Replay and CI attestation](eval/independent/README.md) · [PaperDraw plots and PDF checks](docs/PAPERDRAW.md)
 
 Studio is read-only by default. Log in as `studio` with the session password printed in the terminal. Use `--enable-exec` for local pipeline and gate actions. The gate requires a nonempty claims ledger. [Verification scope and migration](KERNEL.md)
 

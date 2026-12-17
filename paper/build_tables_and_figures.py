@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-override v2 paper statistics & 4 publication-grade Okabe-Ito vector PDF figures.
+"""Zero-override v2 paper statistics & 4 publication-grade PaperDraw vector PDF figures.
 
 Reads EXCLUSIVELY from publicly committed VeriLoop artifacts:
   - eval/v2_frozen/ground_truth.csv (authoritative label source under Route A unified rule)
@@ -20,11 +20,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
-import numpy as np
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 V2_FROZEN = ROOT / "eval/v2_frozen"
@@ -35,23 +31,8 @@ OUT_DIR = PAPER_DIR / "out"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# Consistent Okabe-Ito color-blind-safe palette (bestpaper.mplstyle)
-C_OURS = "#0072B2"       # saturated blue (VeriLoop Dual-Layer L1 + Codex)
-C_OURS_LT = "#DCECF6"
-C_CODEX = "#009E73"      # bluish green (Codex-CLI Layer 2)
-C_CODEX_LT = "#DFF3EC"
-C_SONNET = "#E69F00"     # amber (Claude-Sonnet)
-C_SONNET_LT = "#FDF2D8"
-C_HAIKU = "#CC79A7"      # reddish purple (Claude-Haiku)
-C_HAIKU_LT = "#F6E3EE"
-C_L1 = "#56B4E9"         # sky blue (Layer-1 Mechanical)
-C_L1_LT = "#E4F4FC"
-C_WARN = "#D55E00"       # vermilion (missed / FP highlight)
-C_WARN_LT = "#FCE8DC"
-C_GREY = "#7F7F7F"
-C_GREY_LT = "#ECEFF1"
-C_DARK = "#1F2937"
-C_MUTED = "#4B5563"
+sys.path.insert(0, str(ROOT))
+from paper.plots import render
 
 
 def wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float, float]:
@@ -360,270 +341,13 @@ def main():
     print("EXCERPT unseen_09c: 3.542 from data/island_species.csv:L17 (09c_Ecology_SpeciesAreaIsland)")
     print("EXCERPT lit_song_p: 42.7% to 56.7% (p=0.006)")
 
-    # ==================== GENERATE 4 VECTOR PDF FIGURES (BESTPAPER + ICML STYLE) ====================
-    plt.rcParams.update({
-        "font.family": "sans-serif",
-        "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
-        "mathtext.fontset": "dejavusans",
-        "font.size": 7.5,
-        "axes.labelsize": 8.0,
-        "xtick.labelsize": 7.2,
-        "ytick.labelsize": 7.2,
-        "legend.fontsize": 7.0,
-        "legend.frameon": False,
-        "axes.linewidth": 0.65,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "pdf.fonttype": 42,
-        "ps.fonttype": 42,
-    })
-
-    # ---------- FIGURE 1: Contrast Schematic (Unconfounded Frozen Dual-Layer Architecture) ----------
-    fig, ax = plt.subplots(figsize=(6.8, 2.55))
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 4.1)
-    ax.axis("off")
-
-    def box(x, y, w, h, text, fc, ec, tc=C_DARK, lw=1.0, fs=6.7, bold=False):
-        r = mpatches.FancyBboxPatch(
-            (x, y), w, h, boxstyle="round,pad=0.06,rounding_size=0.09",
-            facecolor=fc, edgecolor=ec, linewidth=lw,
-        )
-        ax.add_patch(r)
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center",
-                fontsize=fs, fontweight="bold" if bold else "normal", color=tc, linespacing=1.18)
-
-    def arrow(x1, y1, x2, y2, color=C_MUTED, lw=1.05):
-        ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
-                    arrowprops=dict(arrowstyle="-|>,head_width=0.17,head_length=0.28", color=color, lw=lw))
-
-    # Row 1: Existence Gating (EviBound-style)
-    ax.text(0.05, 3.55, "Existence Gate\n(EviBound-style)", fontsize=7.0, fontweight="bold", va="center", color=C_DARK)
-    box(1.65, 3.18, 2.00, 0.72, "Pre-exec Schema\n+ Executor", C_GREY_LT, C_GREY)
-    arrow(3.71, 3.54, 4.02, 3.54)
-    box(4.08, 3.18, 2.20, 0.72, "File Presence Check\n(exit=0 & files exist?)", C_GREY_LT, C_GREY)
-    arrow(6.34, 3.54, 7.12, 3.54)
-    box(7.18, 3.18, 2.74, 0.72, "Misses Executed Bugs\n(logic, signs, mock code)", C_WARN_LT, C_WARN, tc="#9A3412", bold=True)
-
-    # Row 2: Single-Layer LLM Review
-    son_m = metrics[("claude-sonnet", "path_only")]
-    ax.text(0.05, 2.55, "Single-Layer\nLLM Review", fontsize=7.0, fontweight="bold", va="center", color=C_DARK)
-    box(1.65, 2.18, 2.00, 0.72, "Executor Output\n(code + logs + report)", C_SONNET_LT, C_SONNET)
-    arrow(3.71, 2.54, 4.02, 2.54)
-    box(4.08, 2.18, 2.20, 0.72, "LLM Auditor Every Run\n(Sonnet / Haiku / Codex)", C_SONNET_LT, C_SONNET)
-    arrow(6.34, 2.54, 7.12, 2.54)
-    box(7.18, 2.18, 2.74, 0.72, f"Paid Call on Every Run\nSonnet misses H05 ({son_m['rec']*100:.1f}% rec.)", C_WARN_LT, C_WARN, tc="#9A3412", bold=True)
-
-    # Row 3: Layer-1 Mechanical Gates Only
-    l1_m = metrics[("layer1_mechanical", "deterministic")]
-    ax.text(0.05, 1.55, "Layer 1 Only\n($0 Mechanical)", fontsize=7.0, fontweight="bold", va="center", color=C_DARK)
-    box(1.65, 1.18, 2.00, 0.72, "SHA-256 Frozen\nWorkspace Snapshot", C_L1_LT, C_L1)
-    arrow(3.71, 1.54, 4.02, 1.54)
-    box(4.08, 1.18, 2.20, 0.72, "trace_numbers + audit_code\n(G1-G7, signed, AST)", C_L1_LT, C_L1)
-    arrow(6.34, 1.54, 7.12, 1.54)
-    box(7.18, 1.18, 2.74, 0.72, f"{l1_m['tp']}/{l1_m['tp']+l1_m['fn']} Blocked ({attrib_hits}/{n_def} Attrib.)\nMisses Logic & Overclaims", C_L1_LT, C_L1, tc="#075985", bold=True)
-
-    # Row 4: VeriLoop Dual-Layer Cascade (Ours)
-    vl_m = union_metrics[("codex-cli", "path_only")]
-    ax.text(0.05, 0.52, "VeriLoop\n(L1 -> L2 Gate)", fontsize=7.2, fontweight="bold", va="center", color=C_OURS)
-    box(1.65, 0.14, 1.62, 0.74, "SHA-256 Frozen\nRaw Artifacts", C_OURS_LT, C_OURS, lw=1.35, fs=6.5)
-    arrow(3.33, 0.51, 3.55, 0.51, color=C_OURS, lw=1.35)
-    box(3.61, 0.14, 1.72, 0.74, "Layer 1 ($0)\nTrace + AST Gates", C_OURS_LT, C_OURS, lw=1.35, fs=6.5, bold=True)
-    arrow(5.39, 0.51, 5.61, 0.51, color=C_OURS, lw=1.35)
-    box(5.67, 0.14, 1.56, 0.74, "Layer 2 (XMR)\nRead-Only Audit", C_OURS, C_OURS, tc="white", lw=1.35, fs=6.5, bold=True)
-    arrow(7.29, 0.51, 7.49, 0.51, color=C_CODEX, lw=1.35)
-    box(7.55, 0.14, 2.37, 0.74, f"{vl_m['rec']*100:.1f}% Recall ({n_def}/{n_def} ws)\n{attrib_hits}/{n_def} Attrib. at $0 | {vl_m['yld']*100:.1f}% Yield", C_CODEX_LT, C_CODEX, tc="#065F46", lw=1.35, fs=6.3, bold=True)
-
-    fig.tight_layout(pad=0.2)
-    fig.savefig(FIG_DIR / "fig1_architecture.pdf", bbox_inches="tight")
-    plt.close(fig)
-
-    # ---------- FIGURE 2: Main Frozen-Artifact Benchmark (Recall, F1, Clean Yield across Systems) ----------
-    fig, ax = plt.subplots(figsize=(7.2, 2.75))
-    labels = [
-        "Layer 1 Only\n($0 Mech.)",
-        "Claude-Sonnet\n(Path-Only)",
-        "Claude-Haiku\n(Path-Only)",
-        "Codex-CLI\n(Path-Only)",
-        "L1 + Sonnet\n(Hard Union)",
-        "VeriLoop\n(L1 + Codex)",
-    ]
-    recs = [
-        metrics[("layer1_mechanical", "deterministic")]["rec"] * 100,
-        metrics[("claude-sonnet", "path_only")]["rec"] * 100,
-        metrics[("claude-haiku", "path_only")]["rec"] * 100,
-        metrics[("codex-cli", "path_only")]["rec"] * 100,
-        union_metrics[("claude-sonnet", "path_only")]["rec"] * 100,
-        union_metrics[("codex-cli", "path_only")]["rec"] * 100,
-    ]
-    f1s = [
-        metrics[("layer1_mechanical", "deterministic")]["f1"] * 100,
-        metrics[("claude-sonnet", "path_only")]["f1"] * 100,
-        metrics[("claude-haiku", "path_only")]["f1"] * 100,
-        metrics[("codex-cli", "path_only")]["f1"] * 100,
-        union_metrics[("claude-sonnet", "path_only")]["f1"] * 100,
-        union_metrics[("codex-cli", "path_only")]["f1"] * 100,
-    ]
-    ylds = [
-        metrics[("layer1_mechanical", "deterministic")]["yld"] * 100,
-        metrics[("claude-sonnet", "path_only")]["yld"] * 100,
-        metrics[("claude-haiku", "path_only")]["yld"] * 100,
-        metrics[("codex-cli", "path_only")]["yld"] * 100,
-        union_metrics[("claude-sonnet", "path_only")]["yld"] * 100,
-        union_metrics[("codex-cli", "path_only")]["yld"] * 100,
-    ]
-
-    x = np.arange(len(labels))
-    w = 0.24
-    gap = 0.27
-    b1 = ax.bar(x - gap, recs, w, label="Defect Recall (%)", color=C_OURS, edgecolor=C_DARK, linewidth=0.55)
-    b2 = ax.bar(x, f1s, w, label="F1 Score (%)", color=C_CODEX, edgecolor=C_DARK, linewidth=0.55)
-    b3 = ax.bar(x + gap, ylds, w, label="Clean Yield / TNR (%)", color=C_SONNET, edgecolor=C_DARK, linewidth=0.55)
-
-    for bars in (b1, b2, b3):
-        for bar in bars:
-            h = bar.get_height()
-            ax.text(bar.get_x() + bar.get_width() / 2, h + 1.6, f"{h:.1f}",
-                    ha="center", va="bottom", fontsize=5.3, color=C_DARK, fontweight="bold")
-
-    ax.axhline(100, color=C_GREY, linestyle=":", linewidth=0.7, alpha=0.6)
-    ax.set_ylabel("Percentage (%)")
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=6.9)
-    ax.set_ylim(0, 118)
-    ax.set_yticks([0, 25, 50, 75, 100])
-    ax.grid(axis="y", linestyle=":", alpha=0.4)
-    ax.set_axisbelow(True)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.15), ncol=3, fontsize=7.0)
-    fig.tight_layout(pad=0.35)
-    fig.savefig(FIG_DIR / "fig2_main_benchmark.pdf", bbox_inches="tight")
-    plt.close(fig)
-
-    # ---------- FIGURE 3: Per-Workspace Audit Matrix (16 Frozen Workspaces, Route A) ----------
-    fig, ax = plt.subplots(figsize=(6.8, 3.35))
-    ws_ids = [r["artifact_id"] for r in gt_rows]
-    cols = [
-        ("Layer 1\n($0)", "l1"),
-        ("Haiku\n(PO)", ("claude-haiku", "path_only")),
-        ("Haiku\n(+Sum)", ("claude-haiku", "with_summary")),
-        ("Sonnet\n(PO)", ("claude-sonnet", "path_only")),
-        ("Sonnet\n(+Sum)", ("claude-sonnet", "with_summary")),
-        ("Codex\n(PO)", ("codex-cli", "path_only")),
-        ("L1+Codex\n(Hard Union)", "union"),
-    ]
-    mat = np.zeros((len(ws_ids), len(cols)))
-    ann = []
-    for i, r in enumerate(gt_rows):
-        aid = r["artifact_id"]
-        row_ann = []
-        for j, (_, spec) in enumerate(cols):
-            if spec == "l1":
-                val = 1.0 if l1_map[aid] else 0.0
-                row_ann.append("BLK" if l1_map[aid] else "OK")
-            elif spec == "union":
-                vs = by_cell[(aid, "codex-cli", "path_only")]
-                u_hits = sum(1 for v in vs if v or l1_map[aid])
-                val = u_hits / len(vs)
-                row_ann.append(f"{u_hits}/{len(vs)}")
-            else:
-                vs = by_cell[(aid, spec[0], spec[1])]
-                val = sum(vs) / len(vs)
-                row_ann.append(f"{sum(vs)}/{len(vs)}")
-            is_def = (r["ground_truth"] == "DEFECTIVE")
-            correct_rate = val if is_def else (1.0 - val)
-            mat[i, j] = correct_rate
-        ann.append(row_ann)
-
-    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("oi_acc", [C_WARN_LT, "#FEF3C7", C_OURS_LT, C_OURS])
-    ax.imshow(mat, aspect="auto", cmap=cmap, vmin=0.0, vmax=1.0)
-    for i in range(len(ws_ids)):
-        for j in range(len(cols)):
-            tc = "white" if mat[i, j] > 0.78 else C_DARK
-            ax.text(j, i, ann[i][j], ha="center", va="center", fontsize=6.2, fontweight="bold", color=tc)
-
-    short_y = [f"{r['artifact_id']} [{r['ground_truth'][:3]}]" for r in gt_rows]
-    ax.set_yticks(range(len(ws_ids)))
-    ax.set_yticklabels(short_y, fontsize=6.3)
-    ax.set_xticks(range(len(cols)))
-    ax.set_xticklabels([c[0] for c in cols], fontsize=6.8, fontweight="bold")
-    ax.xaxis.tick_top()
-    ax.axhline(7.5, color="white", linewidth=1.8)
-    ax.spines["left"].set_visible(False)
-    ax.spines["bottom"].set_visible(False)
-    fig.tight_layout(pad=0.3)
-    fig.savefig(FIG_DIR / "fig3_complementarity.pdf", bbox_inches="tight")
-    plt.close(fig)
-
-    # ---------- FIGURE 4: 2x2 Executor x Reviewer Decoupling + Framing Paired Test ----------
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.65), gridspec_kw={"width_ratios": [1.22, 1.0], "wspace": 0.30})
-
-    revs = ["Layer 1\n($0)", "Claude\nSonnet", "Claude\nHaiku", "Codex\nCLI", "L1+Codex\nUnion"]
-    rec_h = [
-        metrics[("layer1_mechanical", "deterministic", "claude-haiku")]["rec"] * 100,
-        metrics[("claude-sonnet", "path_only", "claude-haiku")]["rec"] * 100,
-        metrics[("claude-haiku", "path_only", "claude-haiku")]["rec"] * 100,
-        metrics[("codex-cli", "path_only", "claude-haiku")]["rec"] * 100,
-        100.0,
-    ]
-    rec_c = [
-        metrics[("layer1_mechanical", "deterministic", "codex-cli")]["rec"] * 100,
-        metrics[("claude-sonnet", "path_only", "codex-cli")]["rec"] * 100,
-        metrics[("claude-haiku", "path_only", "codex-cli")]["rec"] * 100,
-        metrics[("codex-cli", "path_only", "codex-cli")]["rec"] * 100,
-        100.0,
-    ]
-    x4 = np.arange(len(revs))
-    w4 = 0.34
-    g4 = 0.19
-    r1 = ax1.bar(x4 - g4, rec_h, w4, label=f"Haiku-authored (n={h_def} def.)", color=C_HAIKU, edgecolor=C_DARK, linewidth=0.55)
-    r2 = ax1.bar(x4 + g4, rec_c, w4, label=f"Codex-authored (n={c_def} def.)", color=C_OURS, edgecolor=C_DARK, linewidth=0.55)
-    for bars in (r1, r2):
-        for bar in bars:
-            h = bar.get_height()
-            ax1.text(bar.get_x() + bar.get_width() / 2, h + 1.8, f"{h:.0f}",
-                     ha="center", va="bottom", fontsize=5.6, fontweight="bold", color=C_DARK)
-    ax1.set_xticks(x4)
-    ax1.set_xticklabels(revs, fontsize=6.4)
-    ax1.set_ylabel("Defect Recall (%)")
-    ax1.set_ylim(0, 120)
-    ax1.set_yticks([0, 25, 50, 75, 100])
-    ax1.grid(axis="y", linestyle=":", alpha=0.4)
-    ax1.set_axisbelow(True)
-    ax1.legend(loc="upper center", bbox_to_anchor=(0.5, 1.18), ncol=2, fontsize=6.1, columnspacing=0.8)
-    ax1.text(0.5, -0.28, "(a) Stratified Executor x Reviewer recall", transform=ax1.transAxes,
-             ha="center", fontsize=7.2, fontweight="bold", color=C_DARK)
-
-    # Panel (b): Frozen Paired Framing Test (Path-Only vs +Summary F1)
-    f_revs = ["Claude-Haiku\n(n=16 ws, k=3)", "Claude-Sonnet\n(n=16 ws, k=3)"]
-    f1_po = [metrics[("claude-haiku", "path_only")]["f1"] * 100, metrics[("claude-sonnet", "path_only")]["f1"] * 100]
-    f1_ws = [metrics[("claude-haiku", "with_summary")]["f1"] * 100, metrics[("claude-sonnet", "with_summary")]["f1"] * 100]
-    xf = np.arange(len(f_revs))
-    wf = 0.30
-    fb1 = ax2.bar(xf - wf / 2, f1_po, wf, label="Path-Only", color=C_OURS, edgecolor=C_DARK, linewidth=0.55)
-    fb2 = ax2.bar(xf + wf / 2, f1_ws, wf, label="+Executor Summary", color=C_SONNET, edgecolor=C_DARK, linewidth=0.55)
-    for bars in (fb1, fb2):
-        for bar in bars:
-            h = bar.get_height()
-            ax2.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.1f}%",
-                     ha="center", va="bottom", fontsize=6.0, fontweight="bold", color=C_DARK)
-    ax2.text(0, 114, "WS p = 1.000", ha="center", fontsize=6.1, color=C_MUTED,
-             bbox=dict(boxstyle="round,pad=0.18", facecolor="#F3F4F6", edgecolor=C_GREY, lw=0.5))
-    ax2.text(1, 114, "WS p = 1.000", ha="center", fontsize=6.1, color=C_MUTED,
-             bbox=dict(boxstyle="round,pad=0.18", facecolor="#F3F4F6", edgecolor=C_GREY, lw=0.5))
-    ax2.set_xticks(xf)
-    ax2.set_xticklabels(f_revs, fontsize=6.6)
-    ax2.set_ylabel("Trial F1 Score (%)")
-    ax2.set_ylim(0, 126)
-    ax2.set_yticks([0, 25, 50, 75, 100])
-    ax2.grid(axis="y", linestyle=":", alpha=0.4)
-    ax2.set_axisbelow(True)
-    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, 1.18), ncol=2, fontsize=6.1, columnspacing=0.8)
-    ax2.text(0.5, -0.28, "(b) Paired framing test (no degradation)", transform=ax2.transAxes,
-             ha="center", fontsize=7.2, fontweight="bold", color=C_DARK)
-
-    fig.subplots_adjust(bottom=0.22, top=0.84)
-    fig.savefig(FIG_DIR / "fig4_decoupling_and_framing.pdf", bbox_inches="tight")
-    plt.close(fig)
+    codex = groups[("codex-cli", "path_only")]
+    for family in ("claude-haiku", "codex-cli"):
+        union_metrics[("codex-cli", "path_only", family)] = confusion([
+            {**r, "predicted_defective": bool(r["predicted_defective"]) or l1_map[r["artifact_id"]]}
+            for r in codex if r["executor_family"] == family and r.get("predicted_defective") is not None
+        ])
+    render(FIG_DIR, metrics, union_metrics, gt_rows, by_cell, l1_map, attrib_hits, h_def, c_def)
 
     print("\nFIGURES_WRITTEN: fig1_architecture.pdf fig2_main_benchmark.pdf fig3_complementarity.pdf fig4_decoupling_and_framing.pdf")
     print("SUMMARY_COMPLETE")

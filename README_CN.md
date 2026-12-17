@@ -30,7 +30,7 @@
 
 [Phase 3 对照评测](eval/phase3/README.md) 分列报告抄错、上游切分写错和历史审稿投票。
 
-[研究交接、主张核验和局部修订](docs/RESEARCH_HANDOFF.md) · [两套工作流的配对审计](eval/workflow_comparison/README.md) · [复跑与 CI 签发](eval/independent/README.md)
+[研究交接、主张核验和局部修订](docs/RESEARCH_HANDOFF.md) · [两套工作流的配对审计](eval/workflow_comparison/README.md) · [复跑与 CI 签发](eval/independent/README.md) · [PaperDraw 论文绘图与 PDF 检查](docs/PAPERDRAW.md)
 
 Studio 默认只读。登录名为 `studio`，本次密码显示在终端。需要运行流水线或门禁时显式添加 `--enable-exec`。默认门禁要求非空的声明台账。[验证范围及迁移说明](KERNEL.md)
 

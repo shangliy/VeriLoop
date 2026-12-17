@@ -22,6 +22,8 @@ on:
       - 'examples/classification-gate/**'
       - 'examples/research-handoff/**'
       - 'paper/**'
+      - 'third_party/paperdraw/**'
+      - 'examples/paperdraw/**'
       - 'benchmark_audit/**'
       - 'tests/**'
       - 'agents/**'
@@ -45,6 +47,8 @@ on:
       - 'examples/classification-gate/**'
       - 'examples/research-handoff/**'
       - 'paper/**'
+      - 'third_party/paperdraw/**'
+      - 'examples/paperdraw/**'
       - 'benchmark_audit/**'
       - 'tests/**'
       - 'agents/**'
@@ -80,3 +84,23 @@ jobs:
         run: bash --version | head -1
       - name: Run full test suite
         run: python -m pytest tests/ -q
+
+  paperdraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest -r tools/requirements-paperdraw.txt
+      - name: Check committed figures and regenerate from frozen records
+        run: |
+          python -m pytest -q tests/verifiable/test_paperdraw.py
+          python paper/build_tables_and_figures.py > "$RUNNER_TEMP/stats.txt"
+          diff -u paper/out/stats_summary.txt "$RUNNER_TEMP/stats.txt"
+          for f in paper/figures/fig*.pdf; do
+            python veriloop paperdraw check "$f"
+          done
