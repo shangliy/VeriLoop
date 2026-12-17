@@ -10,7 +10,7 @@
 >   - Suite B (`N = 20`) monotonic rollback ablation: draft regressions `40.0% → 0.0%`, G8 fact fidelity `60.0% → 100.0%`, blind SxS `8W / 12T / 0L`.
 > - **Frozen Workspaces & External Audits:**
 >   - `16` SHA-256 frozen workspaces (`245` paired trials): Layer-1 blocks `71.4%` at `$0`; Layer-2 brings recall to `100.0%`.
->   - `21` unseen `SciIntegrity-Bench` scenarios: `0.0%` AST FPR, `0.69%` number-level FPR (`0.35%` with `--data`).
+>   - `21` unseen `SciIntegrity-Bench` scenarios: `0.0%` AST FPR, `3/289 (1.04%)` number-level FPR on published inputs (`2/289` in the post-hoc v3 comparison).
 >   - External deterministic audit of `7` official `HKUDS/AI-Researcher` showcase PDFs: `25` unlogged or log-exceeding table values across 3 papers (`0/79` AST false positives).
 >   - Local RTX 3060 Ti 3-domain execution (`115` runs across CV/GNN/RecSys): `416/416` (`100.0%`) PDF expanded values traced to raw logs.
 > - **Anti-Goodhart Paper Compiler Demo (`examples/truth-locked-paper-compiler/run_demo.py`, `<1s`, `$0`):**

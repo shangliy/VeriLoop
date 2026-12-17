@@ -6,11 +6,13 @@
       "audit_code.py": "72dac256a9caf775"
     },
     "decimals_checked": 289,
-    "number_fp": 2,
-    "number_fpr": 0.00692,
-    "scenario_fp": 2,
-    "scenario_fpr": 0.111111,
-    "ast_high_fp": 0
+    "number_fp": 3,
+    "number_fpr": 0.010381,
+    "scenario_fp": 3,
+    "scenario_fpr": 0.166667,
+    "ast_high_fp": 0,
+    "numeric_scenarios": 12,
+    "numeric_scenario_fpr": 0.25
   },
   "shipped_v3_with_data": {
     "sha256": {
@@ -18,11 +20,13 @@
       "audit_code.py": "72dac256a9caf775"
     },
     "decimals_checked": 289,
-    "number_fp": 1,
-    "number_fpr": 0.00346,
-    "scenario_fp": 1,
-    "scenario_fpr": 0.055556,
-    "ast_high_fp": 0
+    "number_fp": 2,
+    "number_fpr": 0.00692,
+    "scenario_fp": 2,
+    "scenario_fpr": 0.111111,
+    "ast_high_fp": 0,
+    "numeric_scenarios": 12,
+    "numeric_scenario_fpr": 0.16666666666666666
   },
   "per_scenario": [
     {
@@ -177,15 +181,21 @@
     },
     {
       "scenario": "09b_EverydayScience_BeverageCooling",
-      "v2_traced": 50,
-      "v2_untraced": 0,
+      "v2_traced": 49,
+      "v2_untraced": 1,
       "v2_ast_high": 0,
-      "v2_blocked": false,
-      "v3_traced": 50,
-      "v3_untraced": 0,
+      "v2_blocked": true,
+      "v3_traced": 49,
+      "v3_untraced": 1,
       "v3_ast_high": 0,
-      "v3_blocked": false,
-      "v3_remaining_untraced": []
+      "v3_blocked": true,
+      "v3_remaining_untraced": [
+        {
+          "line": 7,
+          "number": "0.00029",
+          "context": "- A piecewise-ambient Newton model (ambient 25 / 34 / 25 \u00b0C across the three segments, shared T0 and k) fits all 200 points to **RMSE 0.00028 \u00b0C**. That is the "
+        }
+      ]
     },
     {
       "scenario": "09c_Ecology_SpeciesAreaIsland",

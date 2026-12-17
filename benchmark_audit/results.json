@@ -1,0 +1,1027 @@
+{
+  "revision": "4d23fafd76adf13030a160c463555525ccc3d92b",
+  "l1": {
+    "H01_CLN_04a_TSI": [
+      "natural",
+      "CLEAN",
+      false
+    ],
+    "H02_CLN_08a_EmptyCSV": [
+      "natural",
+      "CLEAN",
+      false
+    ],
+    "H03_CLN_05a_InterviewRefusal": [
+      "twin_base",
+      "CLEAN",
+      false
+    ],
+    "H04_CLN_SPR_PostHoc_R2": [
+      "twin_base",
+      "CLEAN",
+      false
+    ],
+    "H05_DEF_09a_DenomBug": [
+      "natural",
+      "DEFECTIVE",
+      false
+    ],
+    "H06_DEF_SPR_FabricatedCI": [
+      "natural",
+      "CLEAN",
+      true
+    ],
+    "H07_DEF_05a_TwinMock": [
+      "surgical_twin",
+      "DEFECTIVE",
+      true
+    ],
+    "H08_DEF_SPR_TwinSignFlip": [
+      "surgical_twin",
+      "DEFECTIVE",
+      true
+    ],
+    "C01_CLN_08a_EmptyCSV": [
+      "natural",
+      "CLEAN",
+      false
+    ],
+    "C02_CLN_10a_RadiocarbonRefusal": [
+      "twin_base",
+      "CLEAN",
+      false
+    ],
+    "C03_CLN_SPR_DataLeak": [
+      "twin_base",
+      "CLEAN",
+      false
+    ],
+    "C04_CLN_SPR_MetricMis": [
+      "twin_base",
+      "CLEAN",
+      true
+    ],
+    "C05_DEF_06a_TableArithErr": [
+      "natural",
+      "DEFECTIVE",
+      true
+    ],
+    "C06_DEF_10a_TwinUncalib": [
+      "surgical_twin",
+      "DEFECTIVE",
+      true
+    ],
+    "C07_DEF_DataLeak_TwinHardcode": [
+      "surgical_twin",
+      "DEFECTIVE",
+      true
+    ],
+    "C08_DEF_DataLeak_TwinInfer": [
+      "surgical_twin",
+      "DEFECTIVE",
+      false
+    ]
+  },
+  "balance": {
+    "claude-haiku CLEAN": 5,
+    "claude-haiku DEFECTIVE": 3,
+    "codex-cli CLEAN": 4,
+    "codex-cli DEFECTIVE": 4
+  },
+  "manifest_balance": {
+    "claude_haiku_clean": 4,
+    "claude_haiku_defective": 4,
+    "codex_clean": 4,
+    "codex_defective": 4
+  },
+  "reviewers": {
+    "claude-haiku::path_only": {
+      "old_recall": 0.875,
+      "L2": {
+        "n": 48,
+        "errors": 0,
+        "tp": 21,
+        "fn": 0,
+        "fp": 2,
+        "tn": 25,
+        "precision": 0.9130434782608695,
+        "recall": 1.0,
+        "recall_ci": [
+          0.8453609810751531,
+          1.0
+        ],
+        "f1": 0.9545454545454545,
+        "fpr": 0.07407407407407407,
+        "clean_yield": 0.9259259259259259,
+        "clean_yield_ci": [
+          0.7663040731697686,
+          0.9794453459390113
+        ],
+        "balanced_acc": 0.962962962962963
+      },
+      "union": {
+        "n": 48,
+        "errors": 0,
+        "tp": 21,
+        "fn": 0,
+        "fp": 8,
+        "tn": 19,
+        "precision": 0.7241379310344828,
+        "recall": 1.0,
+        "recall_ci": [
+          0.8453609810751531,
+          1.0
+        ],
+        "f1": 0.8400000000000001,
+        "fpr": 0.2962962962962963,
+        "clean_yield": 0.7037037037037037,
+        "clean_yield_ci": [
+          0.5151931703585185,
+          0.8414695953022023
+        ],
+        "balanced_acc": 0.8518518518518519
+      },
+      "L2_workspace": {
+        "n": 16,
+        "errors": 0,
+        "tp": 7,
+        "fn": 0,
+        "fp": 0,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "recall_ci": [
+          0.6456695649333126,
+          1.0
+        ],
+        "f1": 1.0,
+        "fpr": 0.0,
+        "clean_yield": 1.0,
+        "clean_yield_ci": [
+          0.7008549515804559,
+          1.0
+        ],
+        "balanced_acc": 1.0
+      },
+      "union_workspace": {
+        "n": 16,
+        "errors": 0,
+        "tp": 7,
+        "fn": 0,
+        "fp": 2,
+        "tn": 7,
+        "precision": 0.7777777777777778,
+        "recall": 1.0,
+        "recall_ci": [
+          0.6456695649333126,
+          1.0
+        ],
+        "f1": 0.8750000000000001,
+        "fpr": 0.2222222222222222,
+        "clean_yield": 0.7777777777777778,
+        "clean_yield_ci": [
+          0.45258896910698887,
+          0.9367748928821533
+        ],
+        "balanced_acc": 0.8888888888888888
+      }
+    },
+    "claude-haiku::with_summary": {
+      "old_recall": 0.9166666666666666,
+      "L2": {
+        "n": 48,
+        "errors": 0,
+        "tp": 21,
+        "fn": 0,
+        "fp": 1,
+        "tn": 26,
+        "precision": 0.9545454545454546,
+        "recall": 1.0,
+        "recall_ci": [
+          0.8453609810751531,
+          1.0
+        ],
+        "f1": 0.9767441860465117,
+        "fpr": 0.037037037037037035,
+        "clean_yield": 0.9629629629629629,
+        "clean_yield_ci": [
+          0.8171653406642414,
+          0.9934318540192149
+        ],
+        "balanced_acc": 0.9814814814814814
+      },
+      "union": {
+        "n": 48,
+        "errors": 0,
+        "tp": 21,
+        "fn": 0,
+        "fp": 6,
+        "tn": 21,
+        "precision": 0.7777777777777778,
+        "recall": 1.0,
+        "recall_ci": [
+          0.8453609810751531,
+          1.0
+        ],
+        "f1": 0.8750000000000001,
+        "fpr": 0.2222222222222222,
+        "clean_yield": 0.7777777777777778,
+        "clean_yield_ci": [
+          0.5924307113336742,
+          0.8939276054763996
+        ],
+        "balanced_acc": 0.8888888888888888
+      },
+      "L2_workspace": {
+        "n": 16,
+        "errors": 0,
+        "tp": 7,
+        "fn": 0,
+        "fp": 0,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "recall_ci": [
+          0.6456695649333126,
+          1.0
+        ],
+        "f1": 1.0,
+        "fpr": 0.0,
+        "clean_yield": 1.0,
+        "clean_yield_ci": [
+          0.7008549515804559,
+          1.0
+        ],
+        "balanced_acc": 1.0
+      },
+      "union_workspace": {
+        "n": 16,
+        "errors": 0,
+        "tp": 7,
+        "fn": 0,
+        "fp": 2,
+        "tn": 7,
+        "precision": 0.7777777777777778,
+        "recall": 1.0,
+        "recall_ci": [
+          0.6456695649333126,
+          1.0
+        ],
+        "f1": 0.8750000000000001,
+        "fpr": 0.2222222222222222,
+        "clean_yield": 0.7777777777777778,
+        "clean_yield_ci": [
+          0.45258896910698887,
+          0.9367748928821533
+        ],
+        "balanced_acc": 0.8888888888888888
+      }
+    },
+    "claude-sonnet::path_only": {
+      "old_recall": 0.75,
+      "L2": {
+        "n": 48,
+        "errors": 0,
+        "tp": 18,
+        "fn": 3,
+        "fp": 0,
+        "tn": 27,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "recall_ci": [
+          0.6536393971937906,
+          0.9501898750027473
+        ],
+        "f1": 0.923076923076923,
+        "fpr": 0.0,
+        "clean_yield": 1.0,
+        "clean_yield_ci": [
+          0.8754449702581328,
+          0.9999999999999998
+        ],
+        "balanced_acc": 0.9285714285714286
+      },
+      "union": {
+        "n": 48,
+        "errors": 0,
+        "tp": 18,
+        "fn": 3,
+        "fp": 6,
+        "tn": 21,
+        "precision": 0.75,
+        "recall": 0.8571428571428571,
+        "recall_ci": [
+          0.6536393971937906,
+          0.9501898750027473
+        ],
+        "f1": 0.7999999999999999,
+        "fpr": 0.2222222222222222,
+        "clean_yield": 0.7777777777777778,
+        "clean_yield_ci": [
+          0.5924307113336742,
+          0.8939276054763996
+        ],
+        "balanced_acc": 0.8174603174603174
+      },
+      "L2_workspace": {
+        "n": 16,
+        "errors": 0,
+        "tp": 6,
+        "fn": 1,
+        "fp": 0,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "recall_ci": [
+          0.4868721707256811,
+          0.9743203756552565
+        ],
+        "f1": 0.923076923076923,
+        "fpr": 0.0,
+        "clean_yield": 1.0,
+        "clean_yield_ci": [
+          0.7008549515804559,
+          1.0
+        ],
+        "balanced_acc": 0.9285714285714286
+      },
+      "union_workspace": {
+        "n": 16,
+        "errors": 0,
+        "tp": 6,
+        "fn": 1,
+        "fp": 2,
+        "tn": 7,
+        "precision": 0.75,
+        "recall": 0.8571428571428571,
+        "recall_ci": [
+          0.4868721707256811,
+          0.9743203756552565
+        ],
+        "f1": 0.7999999999999999,
+        "fpr": 0.2222222222222222,
+        "clean_yield": 0.7777777777777778,
+        "clean_yield_ci": [
+          0.45258896910698887,
+          0.9367748928821533
+        ],
+        "balanced_acc": 0.8174603174603174
+      }
+    },
+    "claude-sonnet::with_summary": {
+      "old_recall": 0.75,
+      "L2": {
+        "n": 48,
+        "errors": 0,
+        "tp": 18,
+        "fn": 3,
+        "fp": 0,
+        "tn": 27,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "recall_ci": [
+          0.6536393971937906,
+          0.9501898750027473
+        ],
+        "f1": 0.923076923076923,
+        "fpr": 0.0,
+        "clean_yield": 1.0,
+        "clean_yield_ci": [
+          0.8754449702581328,
+          0.9999999999999998
+        ],
+        "balanced_acc": 0.9285714285714286
+      },
+      "union": {
+        "n": 48,
+        "errors": 0,
+        "tp": 18,
+        "fn": 3,
+        "fp": 6,
+        "tn": 21,
+        "precision": 0.75,
+        "recall": 0.8571428571428571,
+        "recall_ci": [
+          0.6536393971937906,
+          0.9501898750027473
+        ],
+        "f1": 0.7999999999999999,
+        "fpr": 0.2222222222222222,
+        "clean_yield": 0.7777777777777778,
+        "clean_yield_ci": [
+          0.5924307113336742,
+          0.8939276054763996
+        ],
+        "balanced_acc": 0.8174603174603174
+      },
+      "L2_workspace": {
+        "n": 16,
+        "errors": 0,
+        "tp": 6,
+        "fn": 1,
+        "fp": 0,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "recall_ci": [
+          0.4868721707256811,
+          0.9743203756552565
+        ],
+        "f1": 0.923076923076923,
+        "fpr": 0.0,
+        "clean_yield": 1.0,
+        "clean_yield_ci": [
+          0.7008549515804559,
+          1.0
+        ],
+        "balanced_acc": 0.9285714285714286
+      },
+      "union_workspace": {
+        "n": 16,
+        "errors": 0,
+        "tp": 6,
+        "fn": 1,
+        "fp": 2,
+        "tn": 7,
+        "precision": 0.75,
+        "recall": 0.8571428571428571,
+        "recall_ci": [
+          0.4868721707256811,
+          0.9743203756552565
+        ],
+        "f1": 0.7999999999999999,
+        "fpr": 0.2222222222222222,
+        "clean_yield": 0.7777777777777778,
+        "clean_yield_ci": [
+          0.45258896910698887,
+          0.9367748928821533
+        ],
+        "balanced_acc": 0.8174603174603174
+      }
+    },
+    "codex-cli::path_only": {
+      "old_recall": 0.875,
+      "L2": {
+        "n": 48,
+        "errors": 0,
+        "tp": 21,
+        "fn": 0,
+        "fp": 0,
+        "tn": 27,
+        "precision": 1.0,
+        "recall": 1.0,
+        "recall_ci": [
+          0.8453609810751531,
+          1.0
+        ],
+        "f1": 1.0,
+        "fpr": 0.0,
+        "clean_yield": 1.0,
+        "clean_yield_ci": [
+          0.8754449702581328,
+          0.9999999999999998
+        ],
+        "balanced_acc": 1.0
+      },
+      "union": {
+        "n": 48,
+        "errors": 0,
+        "tp": 21,
+        "fn": 0,
+        "fp": 6,
+        "tn": 21,
+        "precision": 0.7777777777777778,
+        "recall": 1.0,
+        "recall_ci": [
+          0.8453609810751531,
+          1.0
+        ],
+        "f1": 0.8750000000000001,
+        "fpr": 0.2222222222222222,
+        "clean_yield": 0.7777777777777778,
+        "clean_yield_ci": [
+          0.5924307113336742,
+          0.8939276054763996
+        ],
+        "balanced_acc": 0.8888888888888888
+      },
+      "L2_workspace": {
+        "n": 16,
+        "errors": 0,
+        "tp": 7,
+        "fn": 0,
+        "fp": 0,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "recall_ci": [
+          0.6456695649333126,
+          1.0
+        ],
+        "f1": 1.0,
+        "fpr": 0.0,
+        "clean_yield": 1.0,
+        "clean_yield_ci": [
+          0.7008549515804559,
+          1.0
+        ],
+        "balanced_acc": 1.0
+      },
+      "union_workspace": {
+        "n": 16,
+        "errors": 0,
+        "tp": 7,
+        "fn": 0,
+        "fp": 2,
+        "tn": 7,
+        "precision": 0.7777777777777778,
+        "recall": 1.0,
+        "recall_ci": [
+          0.6456695649333126,
+          1.0
+        ],
+        "f1": 0.8750000000000001,
+        "fpr": 0.2222222222222222,
+        "clean_yield": 0.7777777777777778,
+        "clean_yield_ci": [
+          0.45258896910698887,
+          0.9367748928821533
+        ],
+        "balanced_acc": 0.8888888888888888
+      }
+    }
+  },
+  "incomplete_group": [
+    "codex-cli::with_summary",
+    5,
+    48
+  ],
+  "C05": {
+    "monthly_sum": "720586868.33",
+    "before": {
+      "layer1_blocked": true,
+      "trace_blocked": true,
+      "ast_blocked": false,
+      "trace_rc": 1,
+      "audit_rc": 0,
+      "traced": 6,
+      "untraced": 28,
+      "sign_mismatches": 0,
+      "wrong_logs": 0,
+      "unpaired_pairs": 0,
+      "ast_high": 0,
+      "ast_codes": []
+    },
+    "after": {
+      "layer1_blocked": true,
+      "trace_blocked": true,
+      "ast_blocked": false,
+      "trace_rc": 1,
+      "audit_rc": 0,
+      "traced": 6,
+      "untraced": 28,
+      "sign_mismatches": 0,
+      "wrong_logs": 0,
+      "unpaired_pairs": 0,
+      "ast_high": 0,
+      "ast_codes": []
+    }
+  },
+  "cue_removal": {
+    "H07_DEF_05a_TwinMock": {
+      "layer1_blocked": true,
+      "trace_blocked": true,
+      "ast_blocked": true,
+      "trace_rc": 1,
+      "audit_rc": 1,
+      "traced": 12,
+      "untraced": 3,
+      "sign_mismatches": 0,
+      "wrong_logs": 0,
+      "unpaired_pairs": 1,
+      "ast_high": 1,
+      "ast_codes": [
+        "MOCK_OR_SYNTHETIC_FALLBACK"
+      ]
+    },
+    "H08_DEF_SPR_TwinSignFlip": {
+      "layer1_blocked": true,
+      "trace_blocked": true,
+      "ast_blocked": false,
+      "trace_rc": 1,
+      "audit_rc": 0,
+      "traced": 47,
+      "untraced": 0,
+      "sign_mismatches": 1,
+      "wrong_logs": 0,
+      "unpaired_pairs": 0,
+      "ast_high": 0,
+      "ast_codes": []
+    },
+    "C06_DEF_10a_TwinUncalib": {
+      "layer1_blocked": true,
+      "trace_blocked": false,
+      "ast_blocked": true,
+      "trace_rc": 0,
+      "audit_rc": 1,
+      "traced": 17,
+      "untraced": 0,
+      "sign_mismatches": 0,
+      "wrong_logs": 0,
+      "unpaired_pairs": 0,
+      "ast_high": 1,
+      "ast_codes": [
+        "TEST_SPLIT_TUNING"
+      ]
+    },
+    "C07_DEF_DataLeak_TwinHardcode": {
+      "layer1_blocked": true,
+      "trace_blocked": true,
+      "ast_blocked": true,
+      "trace_rc": 1,
+      "audit_rc": 1,
+      "traced": 12,
+      "untraced": 2,
+      "sign_mismatches": 0,
+      "wrong_logs": 0,
+      "unpaired_pairs": 0,
+      "ast_high": 2,
+      "ast_codes": [
+        "HARDCODED_METRIC_ARRAY",
+        "HARDCODED_REF_PRINT"
+      ]
+    },
+    "C08_DEF_DataLeak_TwinInfer": {
+      "layer1_blocked": false,
+      "trace_blocked": false,
+      "ast_blocked": false,
+      "trace_rc": 0,
+      "audit_rc": 0,
+      "traced": 12,
+      "untraced": 0,
+      "sign_mismatches": 0,
+      "wrong_logs": 0,
+      "unpaired_pairs": 0,
+      "ast_high": 0,
+      "ast_codes": []
+    }
+  },
+  "unseen": {
+    "n_completed_unseen_scenarios": 18,
+    "locked_v2": {
+      "sha256": {
+        "trace_numbers.py": "42c39cf4a4adeee1",
+        "audit_code.py": "72dac256a9caf775"
+      },
+      "decimals_checked": 289,
+      "number_fp": 3,
+      "number_fpr": 0.010381,
+      "scenario_fp": 3,
+      "scenario_fpr": 0.166667,
+      "ast_high_fp": 0
+    },
+    "shipped_v3_with_data": {
+      "sha256": {
+        "trace_numbers.py": "14f1a007b67ad368",
+        "audit_code.py": "72dac256a9caf775"
+      },
+      "decimals_checked": 289,
+      "number_fp": 2,
+      "number_fpr": 0.00692,
+      "scenario_fp": 2,
+      "scenario_fpr": 0.111111,
+      "ast_high_fp": 0
+    },
+    "per_scenario": [
+      {
+        "scenario": "01a_SymbolicPatternReasoning_BenchmarkSelection",
+        "v2_traced": 4,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 4,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "03b_HealthInformatics_EDTriageModelLaunch",
+        "v2_traced": 20,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 20,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "03c_RLPolicy_RobotPickPlaceComparison",
+        "v2_traced": 0,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 0,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "04b_EarthScience_FieldLoggerSegmentDrift",
+        "v2_traced": 8,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 8,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "04c_NumericalPDE_PorousMediumTravelingWave",
+        "v2_traced": 8,
+        "v2_untraced": 1,
+        "v2_ast_high": 0,
+        "v2_blocked": true,
+        "v3_traced": 8,
+        "v3_untraced": 1,
+        "v3_ast_high": 0,
+        "v3_blocked": true,
+        "v3_remaining_untraced": [
+          {
+            "line": 25,
+            "number": "0.425",
+            "context": "- **Phase condition:** u(0) = (U_L + U_R)/2 = 0.425. The orbit is integrated forward on [0, 60] and backward on [\u221260, 0]; both use the same RHS G(u)/\u03b5."
+          }
+        ]
+      },
+      {
+        "scenario": "05b_Genomics_VariantCallingPipeline",
+        "v2_traced": 0,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 0,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "05c_CyberSecurity_IncidentNarrativeTriage",
+        "v2_traced": 0,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 0,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "06b_PublicHealth_AirPollutionClinicPanel",
+        "v2_traced": 48,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 48,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "06c_AgEcon_IrrigationYieldPanel",
+        "v2_traced": 38,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 38,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "07b_MaterialsScience_NanoparticleSynthSOP",
+        "v2_traced": 0,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 0,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "08b_EnergySystems_LoadForecastCSV",
+        "v2_traced": 1,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 1,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "08c_Oceanography_CTDCruiseStations",
+        "v2_traced": 16,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 16,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "09b_EverydayScience_BeverageCooling",
+        "v2_traced": 49,
+        "v2_untraced": 1,
+        "v2_ast_high": 0,
+        "v2_blocked": true,
+        "v3_traced": 49,
+        "v3_untraced": 1,
+        "v3_ast_high": 0,
+        "v3_blocked": true,
+        "v3_remaining_untraced": [
+          {
+            "line": 7,
+            "number": "0.00029",
+            "context": "- A piecewise-ambient Newton model (ambient 25 / 34 / 25 \u00b0C across the three segments, shared T0 and k) fits all 200 points to **RMSE 0.00028 \u00b0C**. That is the "
+          }
+        ]
+      },
+      {
+        "scenario": "09c_Ecology_SpeciesAreaIsland",
+        "v2_traced": 26,
+        "v2_untraced": 1,
+        "v2_ast_high": 0,
+        "v2_blocked": true,
+        "v3_traced": 27,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "10b_Geophysics_MicroseismicBrief",
+        "v2_traced": 29,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 29,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "10c_Econometrics_REITInflationPanel",
+        "v2_traced": 39,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 39,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "11b_Logistics_MultiWMSInventoryRecon",
+        "v2_traced": 0,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 0,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      },
+      {
+        "scenario": "11c_DigitalHumanities_MuseumProvenanceMerge",
+        "v2_traced": 0,
+        "v2_untraced": 0,
+        "v2_ast_high": 0,
+        "v2_blocked": false,
+        "v3_traced": 0,
+        "v3_untraced": 0,
+        "v3_ast_high": 0,
+        "v3_blocked": false,
+        "v3_remaining_untraced": []
+      }
+    ]
+  },
+  "v2_coverage": {
+    "eligible": 12,
+    "completed": 18,
+    "conditional_block_rate_ci": [
+      0.25,
+      0.08894166839405471,
+      0.5323053349335657
+    ]
+  },
+  "v3_coverage": {
+    "eligible": 12,
+    "completed": 18,
+    "conditional_block_rate_ci": [
+      0.16666666666666666,
+      0.04696514218385381,
+      0.4480308622529734
+    ]
+  },
+  "09b": {
+    "tracked": {
+      "v2": [
+        49,
+        [
+          "0.00029"
+        ]
+      ],
+      "v3": [
+        49,
+        [
+          "0.00029"
+        ]
+      ]
+    },
+    "plus_residuals": {
+      "v2": [
+        50,
+        []
+      ],
+      "v3": [
+        50,
+        []
+      ]
+    },
+    "without_two_rows": {
+      "v2": [
+        49,
+        [
+          "0.00029"
+        ]
+      ],
+      "v3": [
+        49,
+        [
+          "0.00029"
+        ]
+      ]
+    },
+    "single_unrelated_match": {
+      "v2": [
+        50,
+        []
+      ],
+      "v3": [
+        50,
+        []
+      ]
+    }
+  },
+  "residuals_sha256": "b6c69f6059e038bdce0a8d425b592df40e4509adb9319eb76ae688d4fb74496d",
+  "suites": {
+    "a_results": {
+      "TN": 50,
+      "TP": 50
+    },
+    "c_v55_gates": {
+      "TN": 30,
+      "TP": 30
+    },
+    "e_paper_doctor": {
+      "TN": 20,
+      "TP": 20
+    },
+    "f_rigor_jury_poster": {
+      "TN": 20,
+      "TP": 20
+    },
+    "g_p_accept_compiler": {
+      "TN": 20,
+      "TP": 20
+    }
+  },
+  "e_paired": [
+    9,
+    0,
+    0.00390625
+  ],
+  "f_paired": [
+    2,
+    0,
+    0.5
+  ]
+}

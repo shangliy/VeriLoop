@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 UNSEEN_DIR = Path(__file__).resolve().parent
@@ -14,9 +15,33 @@ import run_unseen_mech_blind as umb  # noqa: E402
 
 
 def main() -> int:
-    ws_root = UNSEEN_DIR / "workspaces"
-    v2_hashes, v2_scripts = umb.verify_frozen_gates(allow_updated=False)
-    v3_hashes, v3_scripts = umb.verify_frozen_gates(allow_updated=True)
+    # Replay only the published files, even in a checkout with ignored run outputs.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        inputs = json.loads((UNSEEN_DIR / "public_inputs.json").read_text())
+        for name, digest in inputs.items():
+            if Path(name).is_absolute() or ".." in Path(name).parts:
+                raise ValueError(f"Invalid input path: {name}")
+            data = (UNSEEN_DIR / "workspaces" / name).read_bytes()
+            # Git stores these text CSVs as LF, even when a local executor wrote CRLF.
+            if name.endswith(".csv"):
+                data = data.replace(b"\r\n", b"\n")
+            if hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError(f"Public input changed: {name}")
+            target = root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        return replay(root)
+
+
+def replay(ws_root: Path) -> int:
+    v2_hashes, v2_scripts = umb.verify_frozen_gates()
+    tracer = UNSEEN_DIR / "locked/trace_numbers_v3.py"
+    digest = hashlib.sha256(tracer.read_bytes()).hexdigest()
+    if digest != "14f1a007b67ad3686e3798ac11894e97a6612c45152cf34e346806c6dee0046e":
+        raise ValueError("Historical v3 tracer changed")
+    v3_scripts = {**v2_scripts, "trace_numbers.py": tracer}
+    v3_hashes = {**v2_hashes, "trace_numbers.py": digest}
 
     rows = []
     for ws in sorted(p for p in ws_root.iterdir() if p.is_dir()):
@@ -24,6 +49,10 @@ def main() -> int:
             continue
         r_v2 = umb.run_frozen_gates(ws, v2_scripts, include_data=False)
         r_v3 = umb.run_frozen_gates(ws, v3_scripts, include_data=True)
+        for result in (r_v2, r_v3):
+            for gate in ("trace", "audit"):
+                if result[gate + "_rc"] != int(result["ast_blocked" if gate == "audit" else "trace_blocked"]):
+                    raise RuntimeError(f"Unexpected {gate} result for {ws.name}: {result}")
         rows.append(
             {
                 "scenario": ws.name,
@@ -69,6 +98,12 @@ def main() -> int:
         },
         "per_scenario": rows,
     }
+    for key, prefix in (("locked_v2", "v2"), ("shipped_v3_with_data", "v3")):
+        covered = [r for r in rows if r[f"{prefix}_traced"] + r[f"{prefix}_untraced"]]
+        summary[key]["numeric_scenarios"] = len(covered)
+        summary[key]["numeric_scenario_fpr"] = (
+            sum(r[f"{prefix}_blocked"] for r in covered) / len(covered) if covered else None
+        )
     out = UNSEEN_DIR / "v3_ablation_summary.json"
     out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {out}")

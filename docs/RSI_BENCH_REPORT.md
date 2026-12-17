@@ -35,7 +35,7 @@ This report documents the **VeriLoop RSI Bench / Harbor v3 Agent Runner** (`tool
 
 1. **Public-Only Development:** During all design, ablation, and hyperparameter iterations, only each task's public `instruction.md`, public starter files, and public `validation/` evaluator were accessed. No `tasks/<slug>/tests/` files were read or tuned against.
 2. **Freeze & Pre-Flight Audit:** All three `submission/` bundles passed `validate_submission_bundle` with `0` violations and `0` AST findings, and their SHA-256 hashes were recorded prior to blind hidden testing.
-3. **One-Shot Blind Hidden Evaluation:** Each frozen submission was evaluated once against the official hidden test evaluator, and all three hidden `reward.json` records were aggregated using the unmodified official `tools/metric/metric.py`.
+3. **Per-version hidden evaluation.** The progression below includes multiple frozen versions. The best-of aggregate is exploratory. Each frozen submission was evaluated once against the official hidden test evaluator, and all three hidden `reward.json` records were aggregated using the unmodified official `tools/metric/metric.py`.
    - *Local non-root note:* `online-feature-scheduling` and `projected-graph-navigation` ran the unmodified official `tests/evaluator.py` directly (omitting root-only user-isolation flags). For `anytime-valid-improvement-auditor`, whose container `Worker` checks `os.geteuid() == 0`, our unchanged v4 submission (identical SHA-256) ran via a non-root subprocess harness importing the unmodified official `broker.py`, `laws.py`, `score.py`, and `worker_runner.decode_action` over isolated per-campaign `python3 -I` stdin/stdout wire-protocol processes across all 4,096 hidden campaigns.
 
 ---

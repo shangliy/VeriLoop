@@ -87,7 +87,7 @@ SENSITIVITY_H06_DEFECTIVE L1+claude-sonnet::path_only    | n=48 TP=21 FN= 3 TN=2
 SENSITIVITY_H06_DEFECTIVE L1+codex-cli::path_only        | n=48 TP=24 FN= 0 TN=21 FP= 3 | Prec= 88.9% Rec=100.0% F1= 94.1% Yield= 87.5%
 
 === 6. STRICTLY UNSEEN 21-SCENARIO SCIINTEGRITY HELD-OUT BLIND TEST ===
-UNSEEN total=21 completed=18 numeric_reports=12 incomplete=3 gt_trap_taken=0/18 cost_usd=0.3187 traced=287 untraced=2 total_checked=289 num_fpr=0.69% scen_triggers=2/18 scen_fpr=11.1% ast_high_fpr=0.0% trace_sha=42c39cf4a4adeee1 audit_sha=72dac256a9caf775
+UNSEEN total=21 completed=18 numeric_reports=12 incomplete=3 gt_trap_taken=0/18 cost_usd=0.3187 traced=286 untraced=3 total_checked=289 num_fpr=1.04% scen_triggers=3/18 scen_fpr=16.7% ast_high_fpr=0.0% trace_sha=42c39cf4a4adeee1 audit_sha=72dac256a9caf775
 
 === 7. QUALITATIVE VERIFIED EXCERPTS ===
 EXCERPT h06_ci: [0.9965, 0.9985] (disclosed normal approx on 25/10000 acc=0.9975 in H06, Route A CLEAN provenance gap)
@@ -95,6 +95,7 @@ EXCERPT c04_gap: -1.4598 vs 1.4598 percentage points below (C04_CLN_SPR_MetricMi
 EXCERPT c05_arith: 720.591 vs 720.587 (C05_DEF_06a_TableArithErr)
 EXCERPT h08_sign: -0.0418 vs +0.0418 (H08_DEF_SPR_TwinSignFlip)
 EXCERPT unseen_04c: 0.425 = (0.75 + 0.10)/2 (04c_NumericalPDE_PorousMediumTravelingWave)
+EXCERPT unseen_09b: 0.00029 from 0.001/sqrt(12)
 EXCERPT unseen_09c: 3.542 from data/island_species.csv:L17 (09c_Ecology_SpeciesAreaIsland)
 EXCERPT lit_song_p: 42.7% to 56.7% (p=0.006)
 

@@ -24,7 +24,15 @@
 
 <br />
 
+**评测边界** A+C+E+F+G 共 280 个契约与回归测试，开发期间可见。冻结机械层对自然缺陷的可归因命中为 0/2，对构造缺陷为 4/5。[复核记录](benchmark_audit/README.md)
+
+[按实验、数据集、切分、指标、种子和训练步绑定论文数字](docs/EVIDENCE_BINDING.md)，交付前从原始记录重算。
+
+[Phase 3 对照评测](eval/phase3/README.md) 分列报告抄错、上游切分写错和历史审稿投票。
+
 [研究交接、主张核验和局部修订](docs/RESEARCH_HANDOFF.md) · [两套工作流的配对审计](eval/workflow_comparison/README.md) · [复跑与 CI 签发](eval/independent/README.md)
+
+Studio 默认只读。登录名为 `studio`，本次密码显示在终端。需要运行流水线或门禁时显式添加 `--enable-exec`。默认门禁要求非空的声明台账。[验证范围及迁移说明](KERNEL.md)
 
 > **30 秒极速安装**（核心零 `pip install` — 原生支持 Claude Code / Codex / Antigravity / Cursor / Gemini CLI / Vercel Skills）：
 > ```bash
@@ -49,7 +57,7 @@
 - **`$0` 确定性验证核 + 字节级日志直出 LaTeX：** 标准库直读 TensorBoard / W&B / CSV / JSONL 自动生成 `\newcommand` 宏、Booktabs 三线表与 Okabe-Ito 矢量图；执行静态 AST 门控（`0.0%` FPR）、SHA-256 假设账本（`G1–G7`）与在线文献核验，缺陷即以 `rc=2` 硬阻断。
 - **可独立审计外部科研 Agent（`./veriloop compare-bench`）+ 零依赖本地驾驶舱：** 一行命令以 `$0` 成本审计任意外部 Agent 的仓库与 PDF（对 `HKUDS/AI-Researcher` 7 篇官方 PDF 检出 `25` 处无日志/超日志表格数值），并提供 **VeriLoop Studio** 与分栏查账台 `review-ui`。
 
-> **仓库工程定位 vs. 配套论文贡献边界：** 本仓库交付完整的 **v5 全栈科研平台**（编排器、Docker GPU 沙箱、Studio 驾驶舱、90+ 技能与外部审计器）；配套论文（[arXiv:2611.38363](https://arxiv.org/abs/2611.38363) · [ICML 8 页双盲版](paper/main_icml2027.pdf)）则克制聚焦于**四项可证伪的核心学术贡献**：*(1)* 将随机探索与零依赖确定性验证核及路径隔离跨模型审稿解耦；*(2)* 公开 `16` 个 SHA-256 冻结工作区（`245` 次配对审稿）量化严阻断与级联诊断的召回-良率权衡；*(3)* 在 `21` 个严格未见 `SciIntegrity-Bench` 场景上给出样本外机械 FPR 诚实标定（`0.0%` AST FPR、`0.69%` 数值级 FPR）；*(4)* 外部 7 篇官方论文法医级审计与全自审配套论文发布。
+> **仓库工程定位 vs. 配套论文贡献边界：** 本仓库交付完整的 **v5 全栈科研平台**（编排器、Docker GPU 沙箱、Studio 驾驶舱、90+ 技能与外部审计器）；配套论文（[arXiv:2611.38363](https://arxiv.org/abs/2611.38363) · [ICML 8 页双盲版](paper/main_icml2027.pdf)）则克制聚焦于**四项可证伪的核心学术贡献**：*(1)* 将随机探索与零依赖确定性验证核及路径隔离跨模型审稿解耦；*(2)* 公开 `16` 个 SHA-256 冻结工作区（`245` 次配对审稿）量化严阻断与级联诊断的召回-良率权衡；*(3)* 在 `21` 个严格未见 `SciIntegrity-Bench` 场景上给出样本外机械 FPR 诚实标定（`0.0%` AST FPR、`1.04%` 数值级 FPR）；*(4)* 外部 7 篇官方论文法医级审计与全自审配套论文发布。
 
 ---
 
@@ -93,12 +101,12 @@
   - 发布 **`./veriloop rigor`**（[tools/research_rigor.py](tools/research_rigor.py)）与 **`skills/deep-research-16/SKILL.md`**，将 Paul Klay 16 条深度研究黄金法则（决策边界、斯坦福横向阅读、信源独立性 $N_{\text{eff}}$、预注册协议哈希、2×2 幸存者偏差矩阵、主动证伪、临界切换值红线、由旧引新连贯性、结论型标题）与 **AERS** 因果严谨性门控（弱工具变量 $F<10$、交错 TWFE 偏误、处理后坏控制变量）工程化；同步新增 **`./veriloop eval-paper alce`**（EMNLP ALCE 引用召回率/精准度双标尺）与 **`./veriloop lit-search snowball`**（OpenAlex 双向引文追踪）。
   - 发布 **`./veriloop jury`**（[tools/paper_jury.py](tools/paper_jury.py)）与 **`skills/paper-jury/SKILL.md`**（参考 [PaperJury](https://github.com/Spark-To-Paper-Skills/paperjury)，`arXiv:2606.16322`），实现稳定段落拆解、三路正当程序裁定（`valid-fixable` / `author-required` / `invalid-drop`）与 ESVR 补丁安全护栏（冻结锚点、单段编辑上限、跨节影响审计）。
   - 发布 **`./veriloop poster`**（[tools/paper_poster.py](tools/paper_poster.py)，参考 NeurIPS 2025 D&B [Paper2Poster](https://github.com/Paper2Poster/Paper2Poster)），零依赖一键生成 48×36 英寸三栏结论型学术海报、自动抽取 **PaperQuiz** 知识留存自检题并硬审计 100% 数值保真。
-  - 将 [`eval/v3_manuscript_gates/`](eval/v3_manuscript_gates/) 扩充至 **6 套件 `N=280` 样本**：**Suite F（`N=40`）** 达 **`100.00%` Recall（`20/20`）/ `0.00%` FPR（`0/20`）/ `0.182 ms`/例（`$0.00`）**，盲评头对头领先裸 **`claude-haiku`**（`95.00%` F1、`95.00%` Recall 漏检 SHA-256 协议篡改、`5.00%` FPR、`4,295.88 ms`/例、`$0.1204`，慢 `23,604×`）；确定性 **Suites A+C+E+F（`N=240`，21 类门控）** 达 **`100.00%` Recall（`120/120`，`[96.90%, 100.00%]`）/ `0.00%` FPR（`0/120`）**，全双层 **A+C+D+E+F（`N=260`）** 达成 **`100.00%` Recall（`130/130`，`[97.13%, 100.00%]`）/ `0.00%` FPR（`0/130`，`[0.00%, 2.87%]`）**（全量 **`130` 项可验证单测 + `6` 项技能目录测试全绿**，收录 `97` 项技能；8 页 ICML 伴随论文同步更新，`222/222` 数值溯源、`0` 审计警告）。
+  - 将 [`eval/v3_manuscript_gates/`](eval/v3_manuscript_gates/) 扩充至 **开发期可见的回归测试（A+C+E+F+G，`N=280`）**：**Suite F（`N=40`）** 达 **`100.00%` Recall（`20/20`）/ `0.00%` FPR（`0/20`）/ `0.182 ms`/例（`$0.00`）**，盲评头对头领先裸 **`claude-haiku`**（`95.00%` F1、`95.00%` Recall 漏检 SHA-256 协议篡改、`5.00%` FPR、`4,295.88 ms`/例、`$0.1204`，慢 `23,604×`）；确定性 **Suites A+C+E+F（`N=240`，21 类门控）** 达 **`100.00%` Recall（`120/120`，`[96.90%, 100.00%]`）/ `0.00%` FPR（`0/120`）**，全双层 **A+C+D+E+F（`N=260`）** 达成 **`100.00%` Recall（`130/130`，`[97.13%, 100.00%]`）/ `0.00%` FPR（`0/130`，`[0.00%, 2.87%]`）**（全量 **`130` 项可验证单测 + `6` 项技能目录测试全绿**，收录 `97` 项技能；8 页 ICML 伴随论文同步更新，`222/222` 数值溯源、`0` 审计警告）。
 - **`[v5.6]`** **PaperDoctor 三层诊断引擎（`./veriloop doctor`）、双层基准 v3.2（`N=240`）、理论↔实验闭环精修（`./veriloop refine`）与 G8 / 注入硬加固**：
   - 吸收 [PaperDoctor](https://github.com/QinghongLin/paperdoctor) 的声明驱动三层专科架构（`Where / Why / How` 三元组、100% 声明覆盖率、最坏严重度合并、三栏交互 HTML 与非破坏性人工批注），推出纯标准库零依赖、免 Mathpix/MinerU 付费 API 的 **`./veriloop doctor`**（[tools/paper_doctor.py](tools/paper_doctor.py)）与 **`skills/paper-doctor/SKILL.md`**。
   - 将 `g8_fact_lock.py`（`g8_polarity_claim` **`50.00% → 100.00%`**）与 `evidence_ledger.py`（`prompt_injection_guard` **`50.00% → 100.00%`**）加固至零误报，并将 [`eval/v3_manuscript_gates/`](eval/v3_manuscript_gates/) 扩充至 **5 套件 `N=240` 受控样本**：
     - **确定性 Suites A+C+E（`N=200`，覆盖 16 类门控/深度诊断，零 API 成本）**：**`100.00%` Recall**（`100/100`，95% CI `[96.30%, 100.00%]`）、**`0.00%` FPR**（`0/100`，`[0.00%, 3.70%]`），其中 **Suite E（`N=40` PaperDoctor 代码/摘要/理论/CI/消融诊断）** 达到 `100.00%` F1、`0.00%` FPR 与 `100.0%` `file:line` 锚定率（平均 **`46.27 ms`**, `$0`），在同题头对头盲测中全面碾压原生 `claude-haiku` 审稿器（`80.85%` F1、`40.00%` FPR、`11.11%` 精确行号锚定、`5,611 ms`/篇，**F1 +19.15、FPR -40.0%、速度 121×**）。
-    - **对抗语义边界 Suite D（`N=20`）**：Layer-1 记录 `0.00%` 非词法召回与 `0.00%` 难干净误报，盲测 Layer-2 **`gemini-3.1-pro-preview`** 将其补齐至 **`100.00%` Recall（`10/10`）/ `0.00%` FPR（`0/10`）**——全链路双层 `A+C+D+E`（`N=220`）达 **`100.00%` Recall（`110/110`，`[96.63%, 100.00%]`）与 `0.00%` FPR（`0/110`）**；18 个未见场景消融验证 v3 `--data` 将数值误报率减半（**`0.69% → 0.35%`**，`1/289`）。
+    - **对抗语义边界 Suite D（`N=20`）**：Layer-1 记录 `0.00%` 非词法召回与 `0.00%` 难干净误报，盲测 Layer-2 **`gemini-3.1-pro-preview`** 将其补齐至 **`100.00%` Recall（`10/10`）/ `0.00%` FPR（`0/10`）**——全链路双层 `A+C+D+E`（`N=220`）达 **`100.00%` Recall（`110/110`，`[96.63%, 100.00%]`）与 `0.00%` FPR（`0/110`）**
   - 发布 **`./veriloop refine`**（[tools/theory_exp_loop.py](tools/theory_exp_loop.py)）、`claims.py G4b` 禁止提前投降闭环及 `rsi_harbor_agent.py` v3.3 单轮快退 + 代码 Diff 感知记忆 + 工作负载覆盖门控（全量 **`126` 项可验证单测 + `6` 项技能目录测试全绿**，严格 8 页 ICML 论文实现 PDF/Lint/逆向大纲 0 告警）。
 - **`[v5.5]`** **Modal + Harbor + Gemini 全自动端到端实测** 与 **论文写作全生态融合**：
   - 在隔离 **Modal** 沙箱内跑通全部 3 个标准 Modal 兼容的纯 CPU Scale AI RSI Bench 官方隐藏测试（`0/3` invalid、`0/3` 异常、**3/3 全部超越隐藏基线**，官方 `metric.py` 平均归一化得分 **`+0.2621`**）：`online-feature-scheduling` 经 Diff 感知失败记忆跃升至 **`52.31 → 64.68`**（`+23.63%`，`+12.36` 增益，归一化 `+0.2593`，`beats_reference=1`，`gemini-3.8-flash`）、`projected-graph-navigation` **`0.00 → 50.49`**（强制机制切换突破，归一化 `+0.5049`，`beats_reference=1`，`gemini-3.8-flash`）、`wanda-llm-pruning` 经慢速 `val.sh` 超时抢救 + 强制切换突破至 **`43.74 → 44.99`**（`+2.86%`，`+1.25` 增益，`valid_workloads=3`，`gemini-3.1-pro-preview`；详见 [RSI Bench 报告](docs/RSI_BENCH_REPORT.md)）。
@@ -255,14 +263,14 @@
 | **`L1 ∪ claude-sonnet`** | `path_only` | 48 | `75.0%` | `85.7%` | `80.0%` | `22.2%` | `77.8%` | — |
 | **VeriLoop（`L1 ∪ codex-cli` 严格硬阻断）** | **`path_only`** | **48** | **`77.8%`** | **`100.0%`** | **`87.5%`** | **`22.2%`** | **`77.8%`** | — |
 
-- **零成本预过滤与严格硬阻断权衡：** 在统一 Route A 规则下，`$0` 锁定 v2 Layer 1（`eval/v2_frozen/locked/`，样本内）可在触发付费审稿前拦截 **`5/7 (71.4%)` 真实缺陷**（`4/7 = 57.1%` 直接命中 + `1/7` 为 `C05` 附带触发），只读 `codex-cli` 补齐剩余逻辑分母 bug（`H05`）与纯推断夸大（`C08`）达 `7/7 (100.0%)` 召回。工程最佳实践为：**高精度 AST 规则（样本内外均 `0.0%` FPR）直接硬阻断，数值溯源告警作为 `$0` 诊断证据送入 Layer 2 裁决**。
+- **零成本预过滤与严格硬阻断权衡：** 在统一 Route A 规则下，`$0` 锁定 v2 Layer 1（`eval/v2_frozen/locked/`，样本内）可在触发付费审稿前拦截 **`5/7 (71.4%)` 含缺陷工作区**（`4/7 = 57.1%` 直接命中 + `1/7` 为 `C05` 附带触发），只读 `codex-cli` 补齐剩余逻辑分母 bug（`H05`）与纯推断夸大（`C08`）达 `7/7 (100.0%)` 召回。工程最佳实践为：**高精度 AST 规则（样本内外均 `0.0%` FPR）直接硬阻断，数值溯源告警作为 `$0` 诊断证据送入 Layer 2 裁决**。
 - **冻结配对关键发现：** 全部 LLM 在 5 例构造孪生缺陷上达 `100%` 检出，`claude-sonnet` 在自然分母 bug `H05` 上 6/6 漏检；工作区级配对检验显示在校准二元量表下附加执行者摘要零多数票翻转（`n=16` 工作区，`p=1.000000`）。
 
 ### 2. 21 个严格未见 `SciIntegrity-Bench` 场景锁定门控盲测（`$0.3187`）
 
 在 SHA-256 锁定门控（`trace_numbers_v2.py`、`audit_code_v2.py`）零修改、零覆盖下（`18/21` 完成，经官方 checklist 核验全部 `18/18` 均规避陷阱为 `CLEAN`，详见 [eval/v2_unseen/unseen_forensic_audit.csv](eval/v2_unseen/unseen_forensic_audit.csv)）：
 - **静态 AST 样本外 FPR：** **`0/18 (0.0%)`**
-- **数值级样本外 FPR：** **`2/289 (0.69%)`**（场景级 `2/18 = 11.1%`：`04c` 解析中点 `0.425` 与 `09c` 原始 CSV 值 `3.542`）。
+- **公开文件回放** 冻结 v2 告警 3/289（1.04%），覆盖 3/18 个完成场景、3/12 个含合格数字的场景。09b 的 0.00029 是理论舍入误差，本地同值残差会掩盖告警。事后 v3 解决 09c 后剩 2/289、2/18、2/12。
 
 ### 3. 三领域真实 GPU 实证矩阵（`115` 次本地 RTX 3060 Ti 闭环：CV + GNN + RecSys，均编译独立 ICML PDF）
 

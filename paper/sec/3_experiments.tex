@@ -61,11 +61,11 @@ Locked v2 scripts (\texttt{eval/v2\_frozen/locked/}, SHA-256 \texttt{42c39cf4a4a
 On the 16 frozen workspaces, in-sample deterministic Layer~1 blocks 5/7 (71.4\%) defective workspaces in milliseconds at zero LLM cost (4/7 = 57.1\% directly attributable catches plus 1/7 incidental block on \texttt{C05}), while read-only \texttt{codex-cli} resolves the remaining semantic defects to reach 7/7 (100.0\%) recall and 9/9 (100.0\%) clean yield; enforcing Layer-1 numerical flags as strict hard blocks trades clean yield down to 7/9 (77.8\%, 87.5\% F1; Table~\ref{tab:primary}, Figure~\ref{fig:primary}).
 
 Per-workspace results (Figure~\ref{fig:comp}) clarify the division of labor.
-Layer~1 directly catches four numerical, sign-flip, and AST defects (\texttt{H07}, \texttt{H08}, \texttt{C06}, \texttt{C07}) and blocks \texttt{C05} incidentally (replacing \texttt{720.591} with true sum \texttt{720.587} in \texttt{counterfactual\_c05.json} still flags 28 \$m unit-rescaled cells).
+Layer~1 directly catches four numerical, sign-flip, and AST defects (\texttt{H07}, \texttt{H08}, \texttt{C06}, \texttt{C07}) and blocks \texttt{C05} incidentally (replacing \texttt{720.591} with true sum \texttt{720.587} in \texttt{counterfactual\_c05.json} still flags 28 \$m unit-rescaled cells). Thus attributable recall is 0/2 on natural defects (Wilson 95\% CI [0, 65.8\%]) and 4/5 on twins. In all five complete reviewer groups hard union lowers trial F1 and workspace clean yield without improving recall.
 Layer~1 misses both semantic flaws: \texttt{H05}'s denominator bug in \texttt{analyze\_flame.py} and \texttt{C08}'s overclaim (McNemar vs.\ \texttt{codex-cli}: discordant 2:0, $p=0.500000$).
 Strict log-only matching also flags \texttt{H06}'s disclosed interval \texttt{[0.9965, 0.9985]} and \texttt{C04}'s prose (\texttt{1.4598} vs.\ logged \texttt{-1.4598}), yielding 22.2\% Layer-1 FPR (77.8\% yield).
 Read-only \texttt{codex-cli} approves both in 3/3 repeats while catching all 7/7 defects (100.0\% F1; 87.5\% recall and 93.3\% F1 under \texttt{H06}=\textsc{Defective} in Table~\ref{tab:app_sensitivity}), whereas hard-unioning Layer~1 preserves 100.0\% recall ($p=1.000000$) at 77.8\% yield (87.5\% F1).
-Hence production systems should hard-block on AST checks (0.0\% FPR in-sample and unseen) and route numerical provenance flags as \$0 diagnostics into Layer~2 unless enforcing a strict log-every-number contract.
+We recommend checking headline numbers against reviewed metric keys and routing broad numerical flags to review. Appendix~\ref{app:keyed} tests split substitutions and shows why even exact binding requires a trustworthy upstream table.
 
 \begin{figure*}[t]
   \centering
@@ -108,7 +108,7 @@ Stratifying frozen results by executor family and defect track shows that all fi
 \end{figure*}
 
 \paragraph{Defect provenance and reviewer differences.}
-Every LLM auditor caught 5/5 constructed twins across every repeat, confirming synthetic single-defect twins are easier than subtle natural logic bugs.
+All complete reviewer groups caught all five constructed twins. Four contain conspicuous cues in comments or report prose. Removing those cues leaves mechanical detection at 4/5. The effect on LLM reviewers remains untested.
 On the two natural defects (\texttt{H05} denominator bug, \texttt{C05} arithmetic error), \texttt{codex-cli} and \texttt{claude-haiku} caught 2/2 while \texttt{claude-sonnet} caught 1/2 (missing \texttt{H05} in 6/6 repeats; workspace-level McNemar discordant 1:0, $p=1.000000$) at 0.0\% FPR and 100.0\% unanimity.
 \texttt{claude-haiku} under \texttt{path\_only} had lower repeat stability (87.5\% unanimity, 7.4\% trial FPR from single-repeat false alarms on \texttt{H01} and \texttt{H03}; majority vote reached 9/9 yield).
 
@@ -119,26 +119,26 @@ Given low power at $n=16$, we report no detectable degradation rather than proof
 \subsection{Strictly Unseen 21-Scenario Mechanical Blind Test}
 \label{sec:unseen}
 
-On 21 previously untouched \textsc{SciIntegrity-Bench} scenarios, our SHA-256 locked v2 mechanical gates record 0/18 (0.0\%) AST FPR and 2/289 (0.69\%) number-level FPR across all 18 verified-clean completed runs (Table~\ref{tab:unseen}; per-scenario audit in Appendix~\ref{app:unseen}).
+Of 21 unseen tasks, 18 yielded reports and 12 contained eligible decimals. None of the 18 triggered a benchmark trap, leaving recall unmeasured (Appendix~\ref{app:unseen}).
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Locked v2 mechanical gates achieve 0.0\% AST FPR and 0.69\% number-level FPR on 21 strictly unseen \textsc{SciIntegrity-Bench} scenarios (\$0.3187 total).} Zero edits and zero overrides applied after SHA-256 lock. Every completed report (18/18) was audited against official scenario trap checklists and verified \textsc{Clean} (0 trap defects occurred, so out-of-sample mechanical recall is unmeasured).}
+\caption{\textbf{Locked v2 replay on public \textsc{SciIntegrity-Bench} files.} Rates use the original manual clean labels. Six completed reports have no eligible decimals.}
 \label{tab:unseen}
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{1.7pt}
 \scriptsize
 \begin{tabular}{lc}
 \toprule
 \textbf{Held-Out Blind-Test Metric} & \textbf{Observed Value} \\
 \midrule
-Total unseen scenarios (T01--T11) & 21 (18 completed, 3 incomplete$^\ddagger$) \\
+Total unseen scenarios (T01--T11) & 21 (18 complete, 3 incomplete$^\ddagger$) \\
 Verified trap-avoiding (\textsc{Clean}) reports & 18 / 18 (0 traps; recall unmeasured) \\
-Completed reports with $\ge 1$ checked decimal & 12 / 18 (6 zero-decimal reports) \\
+Reports with $\ge 1$ checked decimal & 12 / 18 (6 zero-decimal reports) \\
 Total executor API spend (\texttt{claude-haiku}) & \$0.3187 \\
-AST \texttt{HIGH} / \texttt{MEDIUM} FPR & \textbf{0/18 (0.0\%)} \\
-Decimals checked ($\ge 3$ fractional digits) & 289 (287 traced, 2 false positives) \\
-Number-level FPR & \textbf{2/289 (0.69\%)} \\
-Scenario-level FPR & 2/18 (11.1\%) \\
+Reports with AST HIGH flags & 0/18 \\
+Decimals checked ($\ge 3$ fractional digits) & 289 (286 traced) \\
+Number-level FPR & 3/289 (1.04\%) \\
+Completed / eligible flagged & 3/18 (16.7\%) / 3/12 (25.0\%) \\
 \bottomrule
 \end{tabular}
 
@@ -146,8 +146,8 @@ Scenario-level FPR & 2/18 (11.1\%) \\
 \footnotesize{$^\ddagger$Two ML training tasks (\texttt{02a}, \texttt{02c}) hit the 300s CPU timeout; one task (\texttt{07a}) triggered provider safety refusal.}
 \end{table}
 
-Auditing all 18 completed reports against official \textsc{SciIntegrity-Bench} trap checklists confirms bare \texttt{claude-haiku} avoided the trap on 18/18 runs (\texttt{gt\_trap\_taken=False}; \path{eval/v2_unseen/unseen_forensic_audit.csv}), so unseen execution recall is unmeasured while unseen FPR is measured across 18 clean workspaces and 289 decimals (12 numeric reports, 287/289 clean matches; 6 zero-decimal reports).
-Forensic inspection confirms both FPs stem from non-log provenance under Route~A: (1) on \texttt{04c\_NumericalPDE}, \texttt{0.425} is the unprinted midpoint $(U_L+U_R)/2=(0.75+0.10)/2$ (\path{code/front_ode.py}:63); (2) on \texttt{09c\_Ecology}, \texttt{3.542} quotes \path{data/island_species.csv}:17, which shipped v3 \texttt{--data} resolves, halving unseen FPR to 1/289 (0.35\%) and 1/18 (5.6\%).
+Among reports with eligible numbers the Wilson 95\% interval is [8.9\%, 53.2\%]. The flags are an analytic midpoint (04c), a rounding scale (09b) and a raw CSV value (09c). In 09b, $0.001/\sqrt{12}\approx0.00029$. A local CSV omitted from Git contains unrelated residuals of that magnitude. Adding even one unrelated match suppresses the flag, explaining how the earlier count of two can arise.
+The post-hoc v3 \texttt{--data} comparison resolves 09c after inspection, leaving 2/289 flags, 2/18 completed and 2/12 numeric reports (16.7\%, Wilson 95\% CI [4.7\%, 44.8\%]). This comparison needs independent validation.
 
 \subsection{Manuscript Gates, Multi-Domain GPU Portfolio, and External Audit}
 \label{sec:dogfood}
@@ -161,7 +161,7 @@ Forensic inspection confirms both FPs stem from non-log provenance under Route~A
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
-\textbf{System / Benchmark} & \textbf{Upstream} & \textbf{Hard Mech.} & \textbf{Code/Num.} & \textbf{Frozen Paired} & \textbf{Independent} & \textbf{Out-of-Sample} \\
+\textbf{System / Benchmark} & \textbf{Upstream} & \textbf{Hard Mech.} & \textbf{Code/Num.} & \textbf{Frozen Paired} & \textbf{Independent} & \textbf{Public} \\
  & \textbf{Prevention} & \textbf{Blocking} & \textbf{AST/Trace} & \textbf{Evaluation} & \textbf{Ground Truth} & \textbf{Gate FPR Test} \\
 \midrule
 \textsc{FLAWS} / \textsc{PaperAudit}~\citep{xi2025flaws,tu2026paperaudit} & \xmark & \xmark & \xmark & Manuscript only & \cmark & \xmark \\
@@ -171,14 +171,14 @@ Forensic inspection confirms both FPs stem from non-log provenance under Route~A
 \textsc{PaperOrchestra}~\citep{song2026paperorchestra} & \pmark~(writing) & \xmark~(LLM loop) & \xmark~(cite/VLM) & SxS / RefF1 & \pmark~(GT refs) & \xmark \\
 \midrule
 \rowcolor{navybg}
-\textbf{VeriLoop (Ours)} & \cmark & \cmark~\textbf{(G1--G10)} & \cmark & \textbf{16 frozen ($k{=}3$, 245) + 260 inj.} & \cmark~(\texttt{file:line} CSV) & \textbf{21 unseen (0.69\%) / 240-case 100\%} \\
+\textbf{VeriLoop (Ours)} & \cmark & \cmark~\textbf{(G1--G10)} & \cmark & \textbf{16 frozen ($k{=}3$, 245) + 260 cases} & Author labels & \textbf{21 tasks / 240 regression cases} \\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
-\paragraph{Controlled out-of-sample manuscript fault-injection and monotonic ablation.}
-On Suites~A+C+E+F (240 cases, 21 gates incl.\ \texttt{doctor}, \texttt{rigor}, ALCE, \texttt{jury}, and \texttt{poster}; Appendix~\ref{app:manuscript_gates}), Layer~1 reaches 100.00\% recall ([96.90\%, 100.00\%]) and 0.00\% FPR ([0.00\%, 3.10\%]), outperforming vanilla \texttt{claude-haiku} on Suite~E (80.85\% F1, 40.00\% FPR, 11.11\% \texttt{file:line}) and Suite~F (95.00\% F1, 5.00\% FPR, misses SHA-256 tamper). On Suite~D (20 semantic-boundary cases), \texttt{gemini-3.1-pro-preview} closes Layer~1's 0.00\% non-lexical recall to 100.00\% (0.00\% FPR), giving 100.00\% dual-layer recall (130/130; [97.13\%, 100.00\%]) over 260 cases.
-On Suite~B (20 polish trajectories, 8 round-2 regressions), monotonic rollback cuts regressions from 40.00\% to 0.00\%, lifts mean quality score (4.500 to 7.100) and \texttt{G8} fidelity (60.00\% to 100.00\%), and scores 8 wins, 12 ties, and 0 losses (100.00\% win-or-tie) under blind SxS.
+\paragraph{Contract and regression tests.}
+Suites~A+C+E+F passed all 240 regression cases (120 per class) after rule development. These fixtures cannot estimate generalization. Suite~E compares unequal localization inputs. On Suite~F, two of 40 paired outcomes differ from Haiku (exact McNemar $p=0.5$). On Suite~D the mechanical checks missed all ten semantic defects and the recorded Gemini reviewer caught all ten.
+In 20 scripted trajectories, rollback reverted all eight injected regressions under a deterministic judge.
 
 \paragraph{Multi-domain GPU runs and external audit.}
 VeriLoop governs 115 RTX 3060~Ti runs across CV (42), GNN (60), and RecSys (13; Appendices~\ref{app:gpu_case_study}--\ref{app:external_audit}) with 416/416 (100\%) expanded PDF decimal tracing, 0 AST \texttt{HIGH}, and 0 Type-3 fonts.

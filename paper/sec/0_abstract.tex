@@ -3,9 +3,9 @@ Autonomous LLM research agents now write code, run experiments, and draft report
 Existence checks verify file presence without inspecting calculation bugs or unlogged statistics.
 Running frontier auditors on every iteration is costly, and non-paired evaluations confound reviewer skill with execution drift.
 We present \textbf{VeriLoop}, an efficient dual-layer governance harness pairing a stdlib-only deterministic core for execution and manuscript delivery (claim ledger, signed numerical provenance, Python AST checks, manifest-locked writing gates, and monotonic rollback) with read-only cross-model auditing.
-Across paired trials on sixteen frozen workspaces under a unified post-audit rule, zero-cost mechanical gates block 71.4\% of defective workspaces before paid review, while read-only \texttt{codex-cli} reaches 100.0\% recall.
-On twenty-one unseen \textsc{SciIntegrity-Bench} scenarios (all eighteen completed runs verified clean), locked gates record zero AST false positives and a 0.69\% number-level FPR.
-On a controlled two-hundred-forty-case fault-injection suite across twenty-one writing, causal-rigor, structural, and security gates, deterministic checks reach 100.00\% recall with zero false positives while monotonic rollback eliminates polish regressions; an adversarial twenty-case slice maps their non-lexical semantic boundary.
-Applied externally at zero cost to seven official \textsc{AI-Researcher} papers, VeriLoop flags twenty-five unlogged table metrics across three papers with zero AST false positives.
+Across sixteen frozen workspaces, mechanical checks flag five of seven defective runs, but only four flags identify the actual defect, all in constructed examples.
+The complete Codex condition catches all seven defects, including both natural errors that the mechanical checks missed.
+Of eighteen completed unseen tasks, twelve contain eligible numbers and three of 289 checked decimals trigger alerts, with no known trap defects available to estimate recall.
+Deterministic checks pass 240 development fixtures, and rollback corrects eight injected regressions in twenty scripted trajectories.
 We publicly release all locked verification gates, frozen benchmarks, forensic CSVs, and zero-override aggregators in \RepoRef.
 \end{abstract}

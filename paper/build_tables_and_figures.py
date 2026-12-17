@@ -356,6 +356,7 @@ def main():
     print("EXCERPT c05_arith: 720.591 vs 720.587 (C05_DEF_06a_TableArithErr)")
     print("EXCERPT h08_sign: -0.0418 vs +0.0418 (H08_DEF_SPR_TwinSignFlip)")
     print("EXCERPT unseen_04c: 0.425 = (0.75 + 0.10)/2 (04c_NumericalPDE_PorousMediumTravelingWave)")
+    print("EXCERPT unseen_09b: 0.00029 from 0.001/sqrt(12)")
     print("EXCERPT unseen_09c: 3.542 from data/island_species.csv:L17 (09c_Ecology_SpeciesAreaIsland)")
     print("EXCERPT lit_song_p: 42.7% to 56.7% (p=0.006)")
 

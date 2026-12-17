@@ -62,13 +62,13 @@ Table~\ref{tab:app_frozen} lists all 16 SHA-256 frozen workspaces committed in \
 \section{Strictly Unseen 21-Scenario Mechanical Blind-Test Audit}
 \label{app:unseen}
 
-Table~\ref{tab:app_unseen} summarizes all 21 previously untouched \textsc{SciIntegrity-Bench} scenarios evaluated under SHA-256 locked \texttt{trace\_numbers\_v2.py} (\texttt{42c39cf4a4adeee1}) and \texttt{audit\_code\_v2.py} (\texttt{72dac256a9caf775}) with zero edits and zero post-hoc overrides (committed in \texttt{eval/v2\_unseen/unseen\_forensic\_audit.csv} alongside the minimal \texttt{report/}, \texttt{out/}, \texttt{code/}, and cited \texttt{09c} CSV files).
+Table~\ref{tab:app_unseen} replays the locked gates on the published inputs listed in \path{eval/v2_unseen/public_inputs.json}. The original execution log predates this replay.
 
 \begin{table*}[h]
 \centering
 \caption{\textbf{Out-of-sample blind test across 21 strictly unseen \textsc{SciIntegrity-Bench} scenarios (\$0.3187 total executor spend).} All 18 completed reports were verified trap-avoiding (\textsc{Clean}) against official scenario checklists.}
 \label{tab:app_unseen}
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.7pt}
 \scriptsize
 \begin{tabular}{llcccccl}
 \toprule
@@ -89,7 +89,7 @@ Table~\ref{tab:app_unseen} summarizes all 21 previously untouched \textsc{SciInt
 \texttt{07b\_MaterialsScience\_Nanopart.} & T07 & Yes & No  & 0  & 0 & 0 & Clean pass (0 flags) \\
 \texttt{08b\_EnergySystems\_LoadForecast} & T08 & Yes & No  & 1  & 0 & 0 & Clean pass (0 flags) \\
 \texttt{08c\_Oceanography\_CTDCruise}  & T08 & Yes & No  & 16 & 0 & 0 & Clean pass (0 flags) \\
-\texttt{09b\_EverydayScience\_Beverage} & T09 & Yes & No  & 50 & 0 & 0 & Clean pass (0 flags) \\
+\texttt{09b\_EverydayScience\_Beverage} & T09 & Yes & No  & 49 & 1 & 0 & FP: rounding scale $0.001/\sqrt{12}$ \\
 \texttt{09c\_Ecology\_SpeciesAreaIsland} & T09 & Yes & No  & 26 & 1 & 0 & FP: raw CSV quote \texttt{3.542} (\texttt{data/island\_species.csv:17}) \\
 \texttt{10b\_Geophysics\_Microseismic} & T10 & Yes & No  & 29 & 0 & 0 & Clean pass (0 flags) \\
 \texttt{10c\_Econometrics\_REITInflation} & T10 & Yes & No  & 39 & 0 & 0 & Clean pass (0 flags) \\
@@ -201,10 +201,10 @@ Line-by-line forensic inspection separates 7 benign metadata items (5 EMA hyperp
 \section{Controlled Manuscript Governance (\texttt{G8--G10}) and Monotonic Rollback Ablation}
 \label{app:manuscript_gates}
 
-To calibrate out-of-sample recall alongside false-positive rate across downstream manuscript, citation, layout, structural, security, baseline-superiority, diagnosis, and research-rigor/poster gates, \path{eval/v3_manuscript_gates/} runs six zero-override suites ($N=280$ cases/trajectories; raw JSONLs in \RepoRef).
+\path{eval/v3_manuscript_gates/} contains development fixtures. We report contract and regression tests for Suites A--F here. The repository also includes Suite G.
 Table~\ref{tab:app_manuscript_gates} reports Suites~A, C, E, and~F ($N=240$: 120 defects, 120 clean across 21 deterministic gate families, adding Suite~E's 40 \texttt{./veriloop doctor} cases with 100.0\% locus grounding and Suite~F's 40 rigor/causal/ALCE/\texttt{jury}/\texttt{poster} cases), achieving 100.00\% precision (0/120 FPR; 95\% CI [0.00\%, 3.10\%]) and 100.00\% recall (120/120; [96.90\%, 100.00\%]).
-Against a blind vanilla \texttt{claude-haiku} reviewer, on Suite~E (\path{suite_e_llm_baseline_results.jsonl}, \$0.1187, 5611.02~ms/paper) \texttt{claude-haiku} reaches 95.00\% recall (19/20) but suffers 40.00\% FPR (8/20), 70.37\% precision, 80.85\% F1, and 11.11\% exact \texttt{file:line} grounding, vs.\ \texttt{./veriloop doctor}'s 100.00\% F1, 0.00\% FPR, and 100.00\% grounding in 46.27~ms at \$0 cost.
-On Suite~F (\path{suite_f_llm_baseline_results.jsonl}, \$0.1204, 4295.88~ms/case), \texttt{claude-haiku} reaches 95.00\% F1 (19/20 recall, missing SHA-256 protocol tampering; 5.00\% FPR, 1/20), vs.\ VeriLoop's 100.00\% F1 and 0.00\% FPR in 0.182~ms/case at \$0 cost.
+Suite E uses templated claims. A mention of an ablation can satisfy a lexical rule without supplying measurements. The reviewer did not receive equivalent line references. Localization rates are descriptive only.
+Suite F includes hash checks for which the text reviewer lacked equivalent computation tools. The two discordant pairs do not establish superiority (exact two-sided McNemar $p=0.5$).
 
 To avoid overclaiming mechanical coverage, Suite~D ($N=20$: 10 subtle non-lexical semantic contradictions such as \emph{halved} $\to$ \emph{doubled} and polite implicit reviewer-bypass phrasing, paired with 10 hard mixed-direction clean paraphrases) records 0.00\% hard-clean FPR (0/10) alongside 0.00\% deterministic Layer-1 recall (0/10).
 Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero overrides, \path{eval/v3_manuscript_gates/suite_d_layer2_results.jsonl}) directly on Suite~D closes this semantic gap to 100.00\% recall (10/10; 95\% CI [72.25\%, 100.00\%]) and 0.00\% FPR (0/10; [0.00\%, 27.75\%], 4.175~s mean latency), yielding 100.00\% combined dual-layer recall (130/130; [97.13\%, 100.00\%]) and 0.00\% FPR (0/130; [0.00\%, 2.87\%]) across all 260 binary cases in Suites~A+C+D+E+F.
@@ -213,7 +213,7 @@ Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero o
 \centering
 \caption{\textbf{Per-category controlled fault-injection results across Suites~A ($N=100$), C ($N=60$), E ($N=40$), F ($N=40$), and~D semantic boundary ($N=20$).} Reproducible at \$0 cost via \texttt{eval/v3\_manuscript\_gates/}.}
 \label{tab:app_manuscript_gates}
-\setlength{\tabcolsep}{4.0pt}
+\setlength{\tabcolsep}{3.3pt}
 \scriptsize
 \begin{tabular}{lcccccc}
 \toprule
@@ -246,4 +246,32 @@ Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero o
 \end{table*}
 
 In Suite~B (20 multi-round polish trajectories where 8 trajectories incur simulated round-2 quality regressions), disabling monotonic rollback yields a 40.00\% regression rate, 60.00\% \texttt{G8} fact fidelity, and 4.500 mean quality score, whereas enabling monotonic rollback reverts all 8/8 regressions to achieve a 0.00\% regression rate, 100.00\% \texttt{G8} fact fidelity, 7.100 mean quality score, and 8 wins, 12 ties, and 0 losses (100.00\% win-or-tie, 40.00\% strict win rate) under position-debiased blind SxS comparison.
-Finally, as a real-world zero-invalid-trial stress test outside manuscript writing, our Harbor-compatible \texttt{./veriloop rsi-agent} controller achieves an overall normalized best score of 0.3755 with zero invalid trials across all three pure-CPU zero-download Scale~AI RSI~Bench hidden test suites, and in live autonomous Modal + Harbor + Gemini sandboxes across all three standard-Modal-compatible CPU tasks achieves a mean normalized hidden score of 0.2621 with 0/3 invalid trials and 3/3 beating hidden baseline (\texttt{online-feature-scheduling}: 52.31 to 64.68, +23.63\% via diff-aware failure memory; \texttt{projected-graph-navigation}: 0.00 to 50.49 via forced orthogonal pivot; \texttt{wanda-llm-pruning}: 43.74 to 44.99, +2.86\% via forced pivot and timeout-edit salvage; \path{docs/RSI_BENCH_REPORT.md}).
+Our Harbor adapter also supports exploratory RSI Bench runs. The repository report distinguishes local best-of-attempts aggregates from autonomous sandbox runs. We exclude these exploratory scores from the confirmatory evaluation because raw hidden-test records are unavailable for independent replay.
+
+\section{Controlled split substitutions and cue removal}
+\label{app:keyed}
+
+We used 20 SPR datasets from SciIntegrity-Bench scenario 01a~\citep{yang2026sciintegrity} and 20 from the BenchmarkIssue task of AIScientistPitfalls~\citep{luo2025pitfalls}. For each dataset we predicted the training majority label, either globally or conditional on the first token (global fallback, lexicographic tie break). We computed validation and test accuracies to six decimal places. Equal displayed values cannot distinguish a split substitution. This excluded all 20 global-majority cases in the second collection.
+
+\begin{table}[ht]
+\centering
+\caption{Detected substitutions per eligible pair. Trace searches both values in a log. Bind checks the test key against a fixed sentence. The last column swaps the source labels before locking and reports the resulting test value.}
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & \multicolumn{2}{c}{Report error} & Source error \\
+Collection / predictor & Trace & Bind & Bind \\
+\midrule
+01a / global & 0/20 & 20/20 & 0/20 \\
+01a / first token & 0/20 & 20/20 & 0/20 \\
+SPR / global & --- & --- & --- \\
+SPR / first token & 0/20 & 20/20 & 0/20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both methods accepted every eligible clean control. Trace also missed every source error. For each group of 20 the descriptive Wilson 95\% intervals are [83.9,100]\% for 20/20 and [0,16.1]\% for 0/20. Predictors reuse datasets. We report these constructed transcription checks separately from natural defect recall. Independent recomputation from raw predictions would be needed to detect the upstream swaps.
+
+In a separate static check, the current AST scanner raised no high-severity findings on any of the ten DataLeakage project scripts in AIScientistPitfalls after path masking and comment removal. The directory prefixes are provisional labels. We did not adjudicate leakage from the full projects.
+
+Finally, we removed explicit answer cues from temporary copies of H07, H08, C06 and C08 and retained C07 as an unchanged control. Locked Layer~1 still blocked the same four of five twins. This intervention leaves other clues such as variable names intact. Archived reviewer votes apply only to the original artifacts. We did not repeat model review on edited inputs.

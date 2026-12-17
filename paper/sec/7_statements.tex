@@ -7,5 +7,5 @@ All experimental protocols, unified ground-truth rules, deterministic verificati
 \section*{Impact Statement}
 This work addresses the reliability and scientific integrity of autonomous LLM research agents by introducing open-source deterministic verification gates, dual-model milestone auditing, and a frozen SHA-256 evaluation benchmark.
 Its primary positive impact is reducing the risk that arithmetic contradictions, synthetic data fallbacks, or subtle coding bugs enter scientific preprints and peer review, while discouraging circular or confounded benchmark evaluation practices.
-Conversely, automated verification must never be mistaken for an infallible oracle of scientific truth: our unseen blind test documents residual non-log provenance false positives (0.69\% number-level FPR across 18 verified-clean runs, with out-of-sample recall unmeasured), and even strong LLM reviewers (\texttt{claude-sonnet}) missed natural denominator bugs.
+Numerical matches can come from unrelated metrics. Our unseen replay measures false alarms only, and reviewers can miss natural denominator errors.
 We therefore release VeriLoop as a transparent, fail-closed aid for researchers and reviewers rather than an autonomous arbiter of scientific validity.
