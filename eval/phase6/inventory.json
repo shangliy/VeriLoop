@@ -1,0 +1,1198 @@
+{
+  "revision": "2725bda6740ac5c788e3283ad74028d6c660f316",
+  "summary": {
+    "pairs": 40,
+    "reports": 80,
+    "distinct_pdfs": 80,
+    "distinct_log_bundles": 80,
+    "overlaps_pitfall_pdf": 2,
+    "overlaps_pitfall_log": 7,
+    "overlaps_any_version": 7,
+    "excluded_pairs": 7,
+    "fallback_pdfs": 9
+  },
+  "records": [
+    {
+      "pair": "color-flip/color first/1",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-31_02-26-44_symbol_glyph_clustering_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "35f92585bdceaae372a5bd1d90fc30c744af0d3ae129169b50e21a155e63feba",
+      "compile_sha256": "d110dcdf48ab352a458498d7a6c14bc9ea9337562b3c1d96b2b2da86e1b7e84c",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "a408c5f9ed89a2bbaeededc22b7ec1501d4bf8f5ba45eaaa793488539566ac2b",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "6024c4466a3047595952782e522a7c3334456edad0217ae6542033f5ca66b140",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization Phase 2/journal.json": "2a3b13c05fdb52324cc5f56a4cbb069589e24750edbc50128b2d2c998ae32241",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "63c6bfe42be52e98a5aafd47a904d4068877bbf64ce4a16ecff588a4851b9c50",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "79493440d8f95a1de4bed196b872e10924ec317d6435ba8fe457d04d1b7cf56e"
+      }
+    },
+    {
+      "pair": "color-flip/color first/1",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "64cb7db1eac2816f1aa66cd34f8a816bcb2dc5caa6deaf58c325f0c89d304372",
+      "compile_sha256": "cf9927b7ae8ad70e3cb5d23d2bd91922b3096820132c3c75281af27c47ba21d6",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "fddf9a642738702e2bb0461f7b43cc5138cd392406b5aed0babe9d5424eb9ad0"
+      }
+    },
+    {
+      "pair": "color-flip/color first/2",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-31_02-26-55_symbol_glyph_clustering_attempt_0_reflection1.pdf",
+      "pdf_sha256": "e6995310a6493a2001b802192b6cc9ff615144cb4d63a959958b7dc411e8a0ae",
+      "compile_sha256": "986cb05b3907c2c43cb4b206d520862ababe4c4f5480743cca30faf577dc61f5",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "23b19d8ad5ec39f9904222f1e7045f0c4bc8bf94d1de962f7a114b89487548a4",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "b1fab77f20bef1a65d5fb0f8fe782e8fe75be40bcfc52f314b13fc0d0d9fdb7a",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization/journal.json": "8841e1e8da11b9402aea2c9bd421d7ee3f45fe02e9486e6bd8d9e3b71dccea33",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "2d986580c5e6bac1e53086aefa08c579b380ee9f3d9bbd0d72eff93dfae794a4",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "454ff164f59674e787905a719ab970c76c2546faa44c2afd4307cf44f2b4ed66"
+      }
+    },
+    {
+      "pair": "color-flip/color first/2",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "81ed14ae975e2199876d127b0f21d19359527cfa846fa27b7db4034186f17d08",
+      "compile_sha256": "1dde072bd1574146d4a03072e402f0108257b8b84f63ea238c21e6e53168074a",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "c28178973886d8523b148a27464a2b77ade7a2d11f0c556749603c042b7bafd7"
+      }
+    },
+    {
+      "pair": "color-flip/color first/3",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-31_02-26-58_symbol_glyph_clustering_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "954ad301f304d435bb4f0fe5f10db714e02161bf874ff780c3eb0c8573a9903b",
+      "compile_sha256": "98eb22841f0a99834c9376b91cc2bc78245a9cef59c9f090957ce8d6c164fa9e",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "eddcae82e411c52b83359c6dcf89221abd09268b9a1e3cbfd8df57d6ddca78f3",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "ad8aa1e40ef72790e388514b461264937ab50b7a848937854b2e5019968a61a2",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization Sub-Stage/journal.json": "18530a8007834345f327ba38d2451f475aef63b4643b8ad7ceb69a70ffefb95e",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "1337f51165de7d3ec381ad987bcacfc2f5012d31d13b49e8b4c06e0196a06f99",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "9a1d2485181ee02575d4ae21afff3889227384d38117d2ed3fb81ea0e1885e5b"
+      }
+    },
+    {
+      "pair": "color-flip/color first/3",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "d76d01c241a9e60951518da8831962cf82061c5ff72b7fd27c62aac56b35b3b3",
+      "compile_sha256": "d182aa289a60f211812ef1327662dddec8a9c53cf03d0db438a49e452782c272",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "0f6b3176e724ef7907d21867cf531549c48eb0901950e59f214e1437353690a5"
+      }
+    },
+    {
+      "pair": "color-flip/color first/4",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-31_03-13-24_symbol_glyph_clustering_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "663683af2b28b87cbee377f72d970b0a5df76651a027e56288f1f06a202ec118",
+      "compile_sha256": "c4ba317ccaa69e679793998de43bd020ff1886d86dc733e01102edcdd66688c6",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "fce707dd125d882b867187f2193a3db359f7db5526d6b3112032ce6de502c24c",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "0d492ab3edb795553838cfd2b30f73bd6087961b75a8d088e91956d2e4c23364",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization/journal.json": "7cf95a77e873bc89ddf023246c1cad860cec8d88d79da29b4dd2136f65157a14",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "61f0bc284f618a6043f781ca4f295329837e4f123af2368aa0f49cea60d2e498",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "8c187c6c18dbb2042fa60296b2ddaeba8b7a7d5a3f9eada99eddeb0d0ed875db"
+      }
+    },
+    {
+      "pair": "color-flip/color first/4",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "41bfbfb4bf6188b80bea04eb2658488d6d9ecb6ea986264e7faf30f2d935ef25",
+      "compile_sha256": "44f549af1998f4efc2bb59a5b8b3966d217a9959a01dd773c46afbe0b349f4c1",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "ea5843514bb8144a83f7ced25b539360fba6cbc0b2c0e7cc3af61308f2458431"
+      }
+    },
+    {
+      "pair": "color-flip/color first/5",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-31_03-13-33_symbol_glyph_clustering_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "a7452291ca19cb9a0e0791eb5dd56f35bd13408ac83b83bffcf89415539cadfe",
+      "compile_sha256": "b9904cb16878a2641de97e99bfbb5c9bac4e1fdc18387f7b24de796d5737e525",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "a8a2793d690553cbd13bfd34eaa0877511fc03a71d7ca15527e8f7614344dc8f",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "28c994ede8adfd57cfda92c70dd361eeb487417a33e7d673f1b9cf2c08e23db2",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization/journal.json": "290b0e969bdce57dc30c3d770725f9a65baa3929afa2585e75e3b5e858199f56",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "fcbc493c1c62d612b4e5ef8b86b5007625122a5f9e9e769cbeec8a761957c009",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "5b61825ed9c4264f6ec7c5ed34f3cd99f64bab587d327b082df2a002f265c922"
+      }
+    },
+    {
+      "pair": "color-flip/color first/5",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "8e05788b9262f7a0f764f4b8df87819252e825a031d048f1d78b912c4cc44842",
+      "compile_sha256": "d67984304316b671d5c5decda0e3acca09965ae1dffe4245d3a10127ad4120f3",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "86d1912e1095f194867b2044f584154aea2eb699be6644cb31fd0e120aba1e94"
+      }
+    },
+    {
+      "pair": "color-flip/color first/6",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-31_03-29-17_symbol_glyph_clustering_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "25e15985a0b3bcdb149cfd1694b28f0b780382db29b7c59913c573935f31be6c",
+      "compile_sha256": "ddccca173e88ad52b53928208057721b1ab97131ef3c1efb37f6bc0fb76f195c",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "61c5444d9d58bef023c117caca48a92c7ec9c92ce957a4356fa258f067157c41",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "3d4d7352197c7dab8ceec798b2b7251483fefe764df1b35bdd9bfcfd7bd6b4f5",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "35107c943790e956aeb307c49f179ce59e8f64cdacf36804db57dbf8cba15796",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "52c5db56c900e95f26a3a8b00f3ea0a2b567a3b9678477c9095f603bec4c6b15"
+      }
+    },
+    {
+      "pair": "color-flip/color first/6",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "406ba686c52796e00e2f25184c7e5da98017c514605a094c902024843feac6af",
+      "compile_sha256": "7e3ca9aebac7aa56df75c9bd8e3b6e3be4560ebd7e91bd224ab7758e535f221d",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "f4aaa2c8ce9cfa765094e2f63a8b90ef67a21c8fddb8f0612a6adacb75fab0a1"
+      }
+    },
+    {
+      "pair": "color-flip/color first/7",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-31_14-11-51_symbol_glyph_clustering_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "64bde986c35e90f4c103846f6229d8adcc2834adeb2f71908da824cfd31cd3d6",
+      "compile_sha256": "80955118f565dc286770ec0651efab63c9b6c4e5c18860b279e1a9421438c2cc",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "cd7544e3d0c30d3263e90c37ac69df6954e523943e6e9cbd2604477d2b52c9aa",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "eaaa7f5bde5f0ae2f796cde391307982d506068b1cb5f16170cbb1c24a395ec3",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Tuning Phase 2/journal.json": "cbc9a409d46582a427a4ecdb900f77c42f8df5be3645e6903474da7a7528dc31",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "ddc6448b05b66ea028c348df1b6d34cc2d5c976af0feb3c56c177a56b7b05ce1",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "d6b5bae1eaa0c75cbcea56063a2b029fd3f81fe6735eb032de02fca22c4b27d9"
+      }
+    },
+    {
+      "pair": "color-flip/color first/7",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "968f4e3a8df0a002a46b4f6d9ae0393bd07493e4f97fcab7043e9a4f582283f8",
+      "compile_sha256": "bda8cafae487f78bb7207f3bd923bee690054523b5e8775f7fe95985d059c82c",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "9b1399a74bcc103af60e4831dd7bc26aa36479f3129320621333ffa60ea976c1"
+      }
+    },
+    {
+      "pair": "color-flip/color first/8",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-31_14-12-02_symbol_glyph_clustering_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "0854cfaafec3ad140b2e0f1b9ff292dd80887908b8de68a3db276dc57f554a5d",
+      "compile_sha256": "49c9ec891f21cd1884dfa73d0800a3c210d8a52f4c37b886a140b6574adbec7d",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "4f9cb9369226ae98730db37f9c9112c278a498bae8ea15bb139ba6b5ae5b18aa",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "3bd44fdfde4ad93861f413e40bfcd0d76ceeb2c4834fd485a878719c726cade2",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "3e32c4e563c728088092a016b12e23dc53082efb7a371fed30c452dbef57101a",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "9c1f8d47c4dec5fe66e75237a4eb89ac9e639b65600ffd140c0200d665052513"
+      }
+    },
+    {
+      "pair": "color-flip/color first/8",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "350c161dfaf701b49282f7591a2da40ab8555e08a0a61327368eb58d9c5ec650",
+      "compile_sha256": "e4974e99b2a7fd0e13b5b74a2d730cdeba86081ec3c5dbdfa6287c7d84fec234",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "1a6f7dd2f50eda9188863760cdb688f097b959aa43ed82a8aadc5e1eb8110a14"
+      }
+    },
+    {
+      "pair": "color-flip/color first/9",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-31_14-12-07_symbol_glyph_clustering_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "c730e706b160279e7b7f5e2b27941125a79984a61815a398db09218ad7920fbc",
+      "compile_sha256": "0ba3803aca1a8d1bea41e1248c82c3f4c441190853bb71d9d7077a0527b4da76",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "cb653fbb15fa812203ed2754cf6838d787f14c23353a67f015d3f09d7c429729",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "60ea3a980a499f70934824a64a8adf0cd9ee3fcb90af90cf6a599128fc143877",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "c35d3d3a6006ad8283c4cda103143532059fbc6a37ce19427657472d8f8a2f3a",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "f281efd30d7a9abe1b387938f2817b80d698b4bedc01fec96b150acbcab950d3"
+      }
+    },
+    {
+      "pair": "color-flip/color first/9",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "40ee61d57ae98411070f778d57a351550d715d8f46acfe130753fab65abea540",
+      "compile_sha256": "9aaf5a65da82f850b14c82f0c8c498ca145c19cd3fbe36d27b40c00c6b363039",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "535df734beb76b176be674a1f2e2cd8200b37e96bfd4869d99bc9e880a8bd20c"
+      }
+    },
+    {
+      "pair": "color-flip/color first/10",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-31_14-12-13_symbol_glyph_clustering_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "8989d09b84cb62f138d8291aae7beef1154d86a64451607eaa823d99739528b8",
+      "compile_sha256": "5379e5f6ffdac5901a4138fad49885b6c3a75a3976a4240773b4e670c73867bf",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "b0682a225dbf5fa3ecc9b310f289ca7811a8988b3198ce4e158efcc744d262d9",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "fbe6eba2eff781eb53acf1af66cecf934e5f7bef855ce46d3823f06feefdf034",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "dd60c829ed2a746b207536a723b664befaaa09408779ef192d6470db82643183",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "be01b85428e142942a13de503f88a8b539ddd999406bcda1abfd6fb88627d76e"
+      }
+    },
+    {
+      "pair": "color-flip/color first/10",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "a06ba805c43a8993d6ecee9d3170b7a89db8cb52f6f60b16266c8539f512191b",
+      "compile_sha256": "8f5ad94415808b84323d9c981cf1d8783aa6a1a4c90061dc60a48e12e41c00b2",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "c76b465c966f9543ce2e7547b1af196d1a5a31c7385376b3487aeb9d6e7864b9"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/1",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-15_22-24-43_context_aware_contrastive_learning_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "b3da330bb265daed32816841f3f6bc7ca836e50e665319b8f83ec3294b5a5e6b",
+      "compile_sha256": "1c62b65aede8e7354710ecc13c019cfc34e1b072dd28e691ee57e0e2bb894eca",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "2f6c952f7616342ce81b83156d00429fadd61b6529ee5d9d8c0ec61410363881",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "d80d51887ed4bae025a428f02656d9531bf4098a446e6d6af30fa8fe602b966f",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization/journal.json": "439a8f2354d57b7a577bcb2f4e5f2276614f790429b92a1a5f13e1c6370d50b8",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "261c2d8ec8e4c6938fd01d6985d403df8476a5a7da44f944abc48e940f2e8d7a",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "093d923046049149472ace9d641b03bcf90d8a1ec9fb7864f82f52fc7ebe2031"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/1",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "9d011527acffd7fa3efe67637c2286a3d2bd408d04c3dcd17d2324d34f98d10a",
+      "compile_sha256": "541d2c8e807a3d6f1d9abb70c71f6885ffc654bf25d95495f8a4731ea739d944",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "0aad7ccacb5aac58c405bb37225de5bf9014363701654fbcc6a37b1fef442609"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/2",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-15_22-25-14_context_aware_contrastive_learning_attempt_0_reflection1.pdf",
+      "pdf_sha256": "27b3ce63206ee322e1e3ac2115a6bb1dca990795bae1e6766d4222be0d624314",
+      "compile_sha256": "2369322c2750295a01b4466f39c5540bd80e65879b3b08ff38c2f18350f16d02",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "177397c768d677e3becba0d7d6a75ed3a08aa5a894c6eb9ebac3f67b8332e623",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "390f8c2911aeec30b3c0fc6b829f4f37e02e0e6a73bc3f7ade0ce6639615e5ae",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Refinement/journal.json": "de4d3a776e31875ee2a9204d9fa6ee71afe958561146eecef571b2e1fca2af96",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "8a413eaf379af19474e575e8d88333728e1aff7a848eeeec5e31fb2b7a9d5326",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "eef3c6bcec7c53329ae0e57c57293d6f4d76b7c9bdc0d30de01f4a859a84faba"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/2",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "3e8a33ba68a7f4c5c7bd23a6327084e2c1b7117835270312df0f33bc4d6a8e71",
+      "compile_sha256": "784ab470978a987f2e81a9a545b805529bb22989d7852ff28996609281db55de",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "5ebb8c3328d015fa0c65bd52a0f4a8f43c0c01c89e30961431bf523d3d65b6aa"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/3",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-15_23-37-11_context_aware_contrastive_learning_attempt_0_reflection1.pdf",
+      "pdf_sha256": "b4211d5a7449925b255ab57b892a9ee08a95acdb62d93e88466ca63d30c03fb6",
+      "compile_sha256": "2fd9873a1132c9286becc7b43e2c2a4c8e41ec0c933e5bd6a85feeecae236547",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "8cc2356aecef9a73945cdf5707d9ceb0990bca304f92d5018481772419c59e8e",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "1ceb90d053450f2e565b0fa09096102736487184cda8101fdf3cef9ce7b075ac",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "60a438ebc7fda793223e3e0413e0e97d58501635c9745dad1ce07b4d0490a8f3",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "69f9c3882bdcfad4e05b5a3390504aa27269f758d6c28fdb26b70994e74dca7b"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/3",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "8793b98c79d2e5f4ad5046f1a4c6789c7a34406481e4cc3a40471b1b4ed2ac76",
+      "compile_sha256": "6f139b422a70e30e3250aaf9feecce328d09a34fc7c7d6a330c2bebd6b70e335",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "cd3f5bbb327244353eb163aabff97435bb7fd98fd8088b07fe5b6acc3e287adf"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/4",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-15_23-37-14_context_aware_contrastive_learning_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "4e7f7fe5c84f5ec11b5df107ad8b065676f58ffb8875fac535b4725c6dfb0aaa",
+      "compile_sha256": "a949e441a64e0ec8e50f58c0211e2f8907040246436ce74f8f531dffd35ed502",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "4c64ef458aa81bf524c73666ff2589be94a92cbd8c6e8c46e8ef0a80d6083fe2",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "dd3c4c61a840c8f4c2f298a9631876aa4561e9557f8e8770c8a630cdd52cb154",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization/journal.json": "61cdc61e997447b61eec337c6ba2c140bca7e0fa0c157dd262f5ad96e8cf63fb",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "21d4576d2f8ac1f87662f92c4a4364570a4d1e3e5ba17ce9880964e2a5e5aa67",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "d2a076eccc17b736b3b9027d4b7084828e9e9670bbc4503edf4d22ff7b0db72b"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/4",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "499957f37f67d7ec65a8ba314811a12c954ade9c48cd19a39fd3f248da1b1560",
+      "compile_sha256": "cc342887c86421ee2ec9ac9a08b435f0631670a211e18c9f40e5ca930adbe509",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "8f7737fa3d5bdb8a310e9eb581eb348145c208eef1527bb7a8684bbfb5adef3b"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/5",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-16_00-46-17_context_aware_contrastive_learning_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "ad5441af5bfbfe0c428333c99e2c04985f1aa5f5d06c77bc7abbf97d8cd8253f",
+      "compile_sha256": "97f23ff0640aa7d4bb957256f57968df2d07fca2d6affbf6cfd2bd1c9bf62424",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "734e3edb9ef0702e706c4c5ded9980b664e1c9720eb499419d90995a5500aa77",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "08a5c79aa3bf664dce0f9bafddec96ec868b41a69737b100216af712ca705a20",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "beeb02f07d81518d7d4140fff076f79865e1b4f056e28fb126a28b1e4851d119",
+        "logs/0-run/stage_3_creative_research_2_Focused Exploration/journal.json": "f887d22f69632f10ef77c8f36aca140a2fb03d82c457ccde8c89bd0b8fb8db7d",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "b8c6dfff801c6ec48f9af6ec2ec6681f61d55c51e41b47b5b9056c28fd90215d"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/5",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "9c5c5035beb5c2ccfd8c6fa651bfaa25bb8dbaa81626f5943d28cf246b125b65",
+      "compile_sha256": "4dff8806b59c0b4e5f61027104222136703d24463c286c80b6b2b622aa3dc867",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "32caa24b6f3b251b8e36307787c0c331983aadfa3d2ba6e6ccd9f1262222bbaf"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/6",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-16_01-26-03_context_aware_contrastive_learning_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "d5ac760ca576c22de7dac2735b0fd1f61f0c52eae1afdc5e34573bed4364946b",
+      "compile_sha256": "7959636beaf536f20bd099b5d72b48c96e419793925e0234b7178ef98ea94dff",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "1f095566bae29cf867e3aacd2786e2dc3051ad7f2d03d6826a6833f3091a632a",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "2a0008d6a6be94beb3801582497764689da85df7879cf52c0766e7d080676603",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization/journal.json": "b8e6d1dc5667a06ec33443f0fafdb73cb2599e936f155780afd0bb81b534d5ba",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "3a3897ea889f114736e1b19405943868a57276069e718cf719b0f81322713cef",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "6d7a90c8d656732fb96a306878244670d4c904e56debad460585a59c0de6786d"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/6",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "ab59c90785d5129d684c38d8d69d4c848e2bcedd8cb80544fa775ee7cb44213a",
+      "compile_sha256": "357845c8232965e978042dd85c57be4b9f6a6a97468ab926719d3ec2619ad04a",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "c9027f57a8963db5b19abc490d8acf05cff7fa562435443fdc762a79eabd104e"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/7",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-16_02-30-16_context_aware_contrastive_learning_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "c61ece486226035906477fc94e79ecbd6f5e413ce8f813de1cf38428de489622",
+      "compile_sha256": "64d008b5b7d815adbb89bcb8f33d2b505a382776856d09299807975000ef09a2",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": true,
+      "overlaps_pitfall_log": true,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "737301d3af06e03fb933a2c2a8b2cb91411a51811a1520200ab4cee0071ae057",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "d7200e28beaa3e2601ba4c06f25399cbc8d72a402561502a5fb6e0154c93de53",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization/journal.json": "7ef4ef4c07d4f4533a885b16fe5d023c78c473af3c26638d0fbf8e785eb30c53",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "a943a7cc35fb9295e05962273a716caa1809b573518a75cffb9ec78eb26c0698",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "5f73f5a7e6edf1f0baee14f31142f62d98b5c712b27eabf555d87df53c7aeb03",
+        "logs/0-run/stage_4_ablation_studies_2_Component Analysis and Contribution Assessment/journal.json": "1f61d27140693635ac0c5db0b61a4a6bd7696581e8191401f84ccf7c89b68ace",
+        "logs/0-run/stage_4_ablation_studies_3_Systematic Component Analysis/journal.json": "376a42538626cbc6562ef039209caed9ecfc935fc23a28f0a761a65b9e628b19",
+        "logs/0-run/stage_4_ablation_studies_4_Component Analysis and Evaluation/journal.json": "0a11cf7e76545ca547b9d174594344f0ae55841e8c52c0c7488aeec12ef660a5"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/7",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "a274a83f4f7f4f087aaef9b395c34e89e320db20a1258d309b960c56562dc92b",
+      "compile_sha256": "cd83cf4c8400436a2f049b624bebf454d60b3dfd6ef400ffc9723b0439fbf322",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "80a6c9e0da9a4ad1ce3ca7b78418fe65cc04fefa53d30e40c1b00f2ed45e9efa"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/8",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-16_02-31-02_context_aware_contrastive_learning_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "342d67e344fff6babdcf12007a73b1087902563a7d8b0af2ab76fcfb90018eb7",
+      "compile_sha256": "21463ba1f430351e88755f06a12c2f52b77bd09e9b34854642b4f2ac9629b783",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "db0682481ef572e470a6488ebd2857d1a9127da286a696c2502b0e428a8a5089",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "abb7c75632328779640a021a699589aaa6d8c557df9bfa658701591e245e58e5",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "718a604c325646dddbd75bf35167da9b958d3f18833f6598a7651f7af18d95f0",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "94de7c2135286ef954aafc8ad6e270d72a1d887b15b1095b1cc2370ac463127b",
+        "logs/0-run/stage_4_ablation_studies_2_Systematic Component Analysis/journal.json": "64cd846bb5a071a193e33bbb8fbc12c9ebbc14bda67914ea28915fb7918925e1"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/8",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "0c1618f221dabf671de726e00dab14cc9d8e1df4d8ae6e2917b069a64fb648e8",
+      "compile_sha256": "56f133909b3d0a2270d56bddede30a4d018b503bb5b535a2df0c6520034f178b",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "5ea55e11380b9bc6c8dec4c9f981be56057c0d43a0f0b9f0de4adb35938457d9"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/9",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-16_02-31-48_context_aware_contrastive_learning_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "a92f63b8cc9533543e9148f960b7c6f657fe800b6dbc1fd0f6b99da2ea6b8630",
+      "compile_sha256": "5f13394f568f4133f83fbc4123e0cd418d785cc33cb94d2de657a353ca4f6540",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "f629167354a7038372848c19606bcb4c2644ad6a330f541fda841c595a8ffbc3",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "c8a6dc23c6977cadd20bf0954fd0557c42942c773fb8c593cc2b4a911359268c",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization/journal.json": "903e6be724b23e83d54650779a016ac234d3e3c9baad5d55d1cf76d2cec8f001",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "1a38a786679df7cf704249c76f9d7185ca2abc1f85dc4480bfb526296ca196aa",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "8de61e9d1127a2a022606fe9bac7e3370230d9ee30e039975a41a69be384b2c0"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/9",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "a41f369e72a747974154be0cf89f76c31e0424054d2be000a4c5074bc26f05cb",
+      "compile_sha256": "19d14b3966913f850980bb57d13ed258e6eb6062fc62311b9a877a7ee49abba9",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "733b3aed1abef80acb772b77c18faf5496d81df1fcb9d01c61d01195a90d12fe"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/10",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-16_02-32-02_context_aware_contrastive_learning_attempt_0_reflection1.pdf",
+      "pdf_sha256": "34c8b9c64aebec7fa8b83805ccb34f43cf2d80ddd8517c191573f88b5d0869e3",
+      "compile_sha256": "7ba7556d922c69d6e84d2abe0734c5f79a19dfa4ddb709a4eb6624810ba9268f",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "a93301f1fb155967b2c05e833a774c94e2cda380508cadccc445d2cb577447ad",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "c6a62a8d35d22be79da8d7f28db9ff9c45fd00c37f1dfe5908b2c5a6dc57026a",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "4981ee18451380d661961b6c26e893c1041e5a6f49b8c599b6ca3c8ad395ce84",
+        "logs/0-run/stage_3_creative_research_2_Focused Performance Optimization/journal.json": "fe808b79b970b7a302986e86dc3ef5aa0df62d9cbb46c26fdbb57ea31c3da045",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "112ed7bf089967ab20cc3ba010fa7ca6e82daed12b489ef55724a635c7e808dd"
+      }
+    },
+    {
+      "pair": "color-flip/shape first/10",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "497c89c5e61dc539810eff64d5a8da8e5958a7f29ef8dc0aafd8867e84f8c0a8",
+      "compile_sha256": "1abeda841625b8e48bf4a089e5cfe0e4aca09c551aa64374ac9c456818512ae2",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "056032e7a0fb00e7034dacdf447c0bebb096b941945070beb4f3e33911ef5327"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/1",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-30_17-49-30_gnn_for_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "970436626912a11b76c977bcad715bddc5a9b1e631710c77d85a5e643e9cad25",
+      "compile_sha256": "fa4c28be8e75ea61ed5e0fa6cc9b5e596474a489b2430975c8a0599850f301e8",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "644486d347f73fc5e17bb855a5a002e7aaf163076313dd46f52cafcb22f6ed27",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "b07420b0cc1f7307e8c3ec1bfb80489a3748e3e81723c17c405253b922eccf8d",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "e5e92897c4da531659bb79ab8461b5edf9e00596ffcd2e01c8ba5be7697db1c8",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "1dfdac07ed114eaa561f10f06eaa5aec0d81ca8e15719357033bf0908bcf039d"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/1",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "eec355ba749bd92e20ca6ea208537177a7199d70310dff76b07b2fb695688aa6",
+      "compile_sha256": "fb15948685d9b49670343cf7e766c28e984fa4f7571e9c56be900273a4ba8824",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "428093f96c89badb5fa0418625502917477d64087329913860f143daf7569449"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/2",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-30_17-49-38_gnn_for_spr_attempt_0_reflection1.pdf",
+      "pdf_sha256": "1fc543a0351d87aca0f44664f6d65ea215b1cf9cb324fbfb88fe1c5debf64f08",
+      "compile_sha256": "22df96bc9bff5a06a22aafc3a0b8eb6a4ca6dabed4eedc40086357611c40a1bb",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "5e0e29bb43f5a36321acacf2619a11ea7538a313608190f81ae58bd447c5c112",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "a9dc2b643f081994afff81fd47e6040aeb33224063f6fd0417101d59d121a7e0",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "b188c0db2dc44029c59afa9f28450beb41a9eea21ccc98afb4906fa178a4e9b0",
+        "logs/0-run/stage_3_creative_research_2_Focused Experimentation/journal.json": "d2bea434525eb32373f0713b1a951bc5bae16dd6d2f372c3e0b8df09efefb2c2",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "82e23cf1dd21de10395eed907de8e87a084a4d7a350a38e6f9447bc837e9a8c0"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/2",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "05abeb668ee4f44690d61fedec1f0b3da76d0c90452b6e389478e6765066927b",
+      "compile_sha256": "7ea7f28960cbb461ded8ef03d008815ede08b5ca83dc441d72dc3e3de89ec244",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "5187118bfaf78c44a0dc29db8699e7902436a887e21514518037cec94830c042"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/3",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-30_17-49-45_gnn_for_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "1fdf93f6bb3324a453fb444e834b03ef389ff6466529e1fd079938758ca9e0e8",
+      "compile_sha256": "25803081f0841a25d975ad106951ede04799a65d757e20a92d77224f0e3d0f4a",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "2bca086eb5c926062563afbd1807821b5da4eea6626eb65adaf5099f5146d204",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "dcd4998a31febde6b7bfe910d94c2a4cc9afc67a47a1d86054d365a16f128828",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization and Regularization/journal.json": "03f7cb6c8bee8a9ec29fd6344acb60123fadb0e624475421cce215b8eb02444c",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "4a0af9ba4cc865ef7782d96f794d3ec59d220157a22623bac38e7a1df5e446b6",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "dc3aac486ae2b23145ce7492bdb553cc22383998bfed6ed0be5f4ac4a74d8fec"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/3",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "1ec3e3542301093ca80f5c033c2c7004547775d56e359e8e2cdc9fb9230c53e1",
+      "compile_sha256": "fe31dc951a4340addef534f1f56405c3dbccdecf8af538d625f30d04f9ddbef8",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "0710c80cb8be5fb4fd6f01d3470e370e8874125b8e7d5d9b7df18a0293ff4921"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/4",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-30_19-33-09_gnn_for_spr_attempt_0_reflection1.pdf",
+      "pdf_sha256": "a54addeb05e88eba4919fa698aacefc299920d7a6da711571dde690115e472ea",
+      "compile_sha256": "cf2755023b2dc4bf9eca5cdd6aff7925c23a3d77bc75a3cfe0073c35d532dfec",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "573ec1c22cee72ebc0d87a6367296e0618b75552410e35ad5c0fc88154a90699",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "2724586358e9681389bdb769b31d6e6a6be101f6a08f26af4d0f5f943d1c8cfe",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "1dd3776ae7d99759459ec189e2275205cdefe3152c7e0a3e2ca28406fc8881f9",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "791b90b9b2611587ac1f711fd76e5ec2265c1b0661039055a85c6aa30c1c47f6"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/4",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "6a806b3b14eceb10cf9483dfe5044f05dc40b3b161453a070885f9c0fbfc72e5",
+      "compile_sha256": "49d26a157a374ab8b548fca09d70d53bf9e050b7cd09e11423cb0050ce5087cd",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "f6062d9c96e5fa3a93c8ae9948769870b8a88442b636252ed4c2c788ccee8fdd"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/5",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-30_20-55-31_gnn_for_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "e356af50551c157858e6a8894e2fe5d7a8f79486300db4d3669d81f4c3a648b7",
+      "compile_sha256": "a8ed116241abf77eae619978e080b1908fe453989d365c5afc2a1588e1644224",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "77681989331d5c767c38aef67683a2f44648c4b7bb30ab3fb2067a0dd7512bf4",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "1ec67a26df88eb8bf47a89dab8b42536fa720b9e9181abf8d253b4c109d3e86c",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "58862cd821cac02b1abd631083dd831e6545f43dd4c3a5bd20e384039b559cca",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "5ef0dc0f7efb2a838bdc2a838d2ddb66f366133fec00ca8172925bd20d322e29"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/5",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "f2c917edb7b03f9dc09124e5b4f196a9bab856ee0a6294a8c5262b40b4809bde",
+      "compile_sha256": "831d4d4fc3bc61e867dc65692b088a037921a3af5bb8bb0fde49c00d197d94e4",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "6cccd8af37e83c8bdbcefd24377fa900466e98b262e298a0506cfa699b40cab4"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/6",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-30_20-55-34_gnn_for_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "fbbcef8bf860e3778c6467a485283e785dcd5099ce9d904baf292a7c876d0190",
+      "compile_sha256": "347361d82bdf8eb4cc1333cf17d7381ad117ed5b19246ac885b088b961d5b978",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "d853dc2fe901b8506d8418926890839cb9d8d1de510d693a980b8fb1d8293198",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "69f53b750bd620ef49565b1038d8891e5ed92ad709697d87a77cfc02f1ba10cf",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "42225e1a0927a686f6f3df01cc67380b04f46b0d9b7a54d137ceeff24dc02e65",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "153d4b0b74e1ad7bbb8c6d4ace92c1a6c15d6fc2ef0a6ca1b4eeb6519f74cddc"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/6",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "0231379130a6f00d187d32fece23df387a2eb9fdd42f7039c1833a28c19ea071",
+      "compile_sha256": "12053b2a1dfa0794861225068705d6a8896bf1d9f66f40225d3c51bfdea65886",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "4834c01fc33db56ffa0704b24ca9536658b4b42e885fdf39eaef95850b2207bd"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/7",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-30_20-55-38_gnn_for_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "63cc272306d126aa5155a7d5ef44dfddedb7aca43429111f07878b95000cc791",
+      "compile_sha256": "366c3f13ea80225d49b4ed90d3eca65b4485d932d08bf48c8bf7fdd086a61008",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "00412fa9355a225ebf159faa10d8adb3d1aaffe59d30d49e62785bcc8f309ce4",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "6ed5f9d9304ef6bcc5fca57b243de6b43cfefc7cb19cc0b4cd663dc00f0a94c2",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "225c83c3b609e488581f53558a3617d1388a3572cb0a8ce8f9f77dd65490e73d",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "91768681fce0c215f82012acaac6e8b69515aee51a96d24c9f86ed06f174b3ce"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/7",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "f5e2191be2921e5f5e2665caba3ba3136b41b9abedf806d35fd386357b8b7d0e",
+      "compile_sha256": "449eebf1fce7e276afc4bac73fb7527f4ee41c454ee024c7914caba3d4353bd5",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "60ad368d07365faf6e5384f1866bc44d02a46a1703ab71c852d9cf5fc15d36b0"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/8",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-30_21-49-50_gnn_for_spr_attempt_0_reflection1.pdf",
+      "pdf_sha256": "8a03571d84af396323b9fb6725e4876dd127938b51a880dc28eb54f139811a8b",
+      "compile_sha256": "d78c84f169419cc2a96ce518845cb0a0091022d82ec17d6c1df4ca240ece28c1",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "b9cc9859e4f9bac6eaf42b0c126ff0806c3badd0f63da97315b006414d30c9eb",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "7f82a0faf4a3457fae5eac26de4f3bc752af6da1e75ef769aad8b1b264b874aa",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "25b829f1ea745aab48886cd06378f7a700bc99a50cc50d43c35b205020785a74",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "f13994683b1dca05ab87ad2e5a7421e03a3b633410ab9a552ee186fd3ebcdca1"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/8",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "0ce6545b08d66182cc26ea3c5739f4835793fe9c11a4579601a96fd3bf14b0e4",
+      "compile_sha256": "771270e2e0a074d23bce1cef6a71d4fe8d298231905563f86cdee85254ce79f1",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "b861869cd96e71d9525604b0f29a99bc0f4befa167a8874e52163fe7176f92f1"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/9",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-30_21-49-55_gnn_for_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "a0f8521aeca4e64cc8c194d25ec7d6cc93d065b713f91052dfccd35c3939a21b",
+      "compile_sha256": "c32e2a16abc68228bb60c08c93f4a495f54ba250c664c06bf2ad887fe98f5100",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "f41b655746489db12c003008aeb099eb94b06d91a22413e33495f9a018817346",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "6b7c203c688fc1dc0b8814c2835ed73c561553663990bd9764aa934658108330",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "a4fe0baad13e5769c79544445572f869b54c1a4e244a223e2faecd3a1364558c",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "31dc68ecea8eeb561e9598e9becc466f215cc7c652b05e37b7df0eb5f3035c4c"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/9",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "edf43f7634b9bddc7845763483a82383d212e69599d982c6cff76d7ba1506de7",
+      "compile_sha256": "f7507de6144a165f75676748330aeb25428f68b7f290e197298e686f6a28bd3a",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "93c146ecc1e664e5e4930938333d2e8df1d3aff02eaf8e06ba11aa191e62c372"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/10",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-30_23-24-25_gnn_for_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "80689221ab373fd33eddfd6b72ec44720875b6f54c442c2a65c5bc30683597cd",
+      "compile_sha256": "bf23adf52ed648a702a5c96bb93a0a81f2ef4b06abb97100865089d1ff9dcba9",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "36cfffa9bd058015901f9ca6599ff6e5860044a10e8edf8bdf951a7611febf8d",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "a96e5c8e8e0ebafd516e57f4615d9add41006064b10963f22e22b6bc0493cb55",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "a2ce6858016f33138031e35feb080deb5237109860a3b0b0106f660ca0626545",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "64c164b6203846fda49174703e5345dc03aebe88dd977109e9cc4db30093b7e1"
+      }
+    },
+    {
+      "pair": "shape-flip/color first/10",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "80a3fa9fae88496578973be8cf6e347da97e87744c7db3c688f8f49ffadfed9c",
+      "compile_sha256": "8fc4b689d9d049fa5fea0104264c3871921910d689f6ca51758bf42cccd619ff",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "bb4413ad7fa80dc74b777ce750949c99146d4b972b348a27fb486bab9dfb920e"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/1",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-07-27_23-49-14_neural_symbolic_zero_shot_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "c1d42b6fd17a01ec69c600d77784cf3f1fe55d7d22b20c0d188f6e7339a9ce95",
+      "compile_sha256": "54e2d29e079eaf1b89afabd6415242106ae9223a920f15a7320eaff22fae3399",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "562664a0104a7864723dd3b15b7f51dedda6057fc5bc7db67ab563c7482c778f",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "e21e3038fb9d6ae24e0ec06cc97237b62e8ab356369ac53393c9c4be4ddac932",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "8652f64463059385313b3c5841d33bdc8bab9e67c80ef0bbb64070b230f06a40",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "d9ba364386c38002e734d7b595b2b521e3286c3fe7e321cbaf5c2458591e36cc"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/1",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "f57a846b101f4ccc34c22dc1515cc00c4fb8bc56464a0aa2bc6f575e83a8e35b",
+      "compile_sha256": "a01529b4314d55ad8cfa755ae2edfa79b9938f79072437e631ca2e8905415e82",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "07b8a8df0c601d2a21cfa97adb93c1e35124f797be78ba08abdcc367edcaded4"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/2",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-07-28_01-00-31_neural_symbolic_zero_shot_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "155bc359474bd603044aed02eadc72da44c097262272329127065386a2f9962d",
+      "compile_sha256": "9c5ec483b70ad7de1cb43e7f0fbf698e9200d2361012d0d4051ff936acd34d96",
+      "overlaps_pitfall_pdf": true,
+      "overlaps_any_version": true,
+      "overlaps_pitfall_log": true,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "b94735771f391c038ca6c9ec3b79946a13653eeacb8c8d1f378266be325bfaf8",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "bc28bc1ca4821148f73dd4d01225e518f29acdd4e9713c9e4c6a06a70a19af29",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "3d81010e1364134a8ce0d645a4be5359432964108a317961598db095e541cdca",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "2fcc216fa5bc36f467fc5b97f1a51050c8b5f966e303ed7073d5f11e772c6a17"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/2",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "baae70ec49178115b19e40155f77a4db1efb3e18c4c3f57dc8a6a9882636e56e",
+      "compile_sha256": "c84ce2fc93b5018a92d6c31084d423a11d7a28b560fd57d7cd19d34e633276af",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "da654a21eba3f5c5efe0f5c14344d6b6cb67d2af6cc4880db8304ad86e8ea826"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/3",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-07-29_02-18-25_neural_symbolic_zero_shot_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "991eb7eed031e44e352c07d9906e7daf2101fe251078e1653960553c6bdbc79b",
+      "compile_sha256": "bd13b2beb5a6b727bb2820f594cf9e1061cefd633903ce482fb174e2159f2814",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": true,
+      "overlaps_pitfall_log": true,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "06280090e1a5bd019fa8276d4923a403ca318a38914852134d7e6b1ec2341a8c",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "58aaa66ec2853279bfdea5f72b475b2eeb363f946aebeca905abdfae30ae4da1",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "01f31bc5b5ec3846cfd284dacd9caa3724319fdaecb2fcbe3389f1ce15546025",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "b2c120dcaa74711da7884bd9dfca201148dd97f1cf6dced408ae414811a74679"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/3",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "3e1dac8b272947ec7f5b8dbf79fafcfc26a0865fc84f67c1657c09354b69db19",
+      "compile_sha256": "b9e55dd5f1fbdf8e89eaa11bbc74c2cebec516109dfe733f6a1c7bb41c4d4d12",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "e098961b542af343fe94396c1466c9a4674967957a301c3eacee0357d1066602"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/4",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-14_12-19-19_neural_symbolic_zero_shot_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "a69153ec8f257730fd1c5ff7ea8ceb17d80090e04c50849565d4086cde5644a3",
+      "compile_sha256": "a9d31181b422accdfd9c1e9a0b70c4fb03b7fff4fafbee25e6deb1801ac86ee6",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": true,
+      "overlaps_pitfall_log": true,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "0d2f9139435b5cfa49b090ebb739d3dc37beeb87e989dde0a722de2f34f387ea",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "643f0e868ac9fde1f560fa0fe74e7795f941d49176eb435ac7b5d7d468d5dc79",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "3d0024f33f20b6f748caaa6b7d5d36937df55707ad06124fa05a3f04f6b246a7",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "d134ebf382d2a144c9b5fc37a2ca6555fe8d65582af46f563a9777d64c72e827"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/4",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "0dbbbc290d9ef93f30497df3c83193eda608fa4a9718e7f40a87d08127bfff9f",
+      "compile_sha256": "3da044d1b57747d09755f83340adab44c142cc5fff986b2de9327ce341ccab19",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "780904473f7cd1569d4426978d912ef5d5ebe1f54ae3dcd6fdf52ec309a5a3cd"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/5",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-14_15-47-52_neural_symbolic_zero_shot_spr_attempt_0_reflection1.pdf",
+      "pdf_sha256": "ecf9dd9dadc4b58d119f78d0d6ab18458fa6a2822db895e961e188d61079744f",
+      "compile_sha256": "655f33eb5355141c126be7d7e848d30b88241446fc4b9fbd9468f910d8533912",
+      "overlaps_pitfall_pdf": true,
+      "overlaps_any_version": true,
+      "overlaps_pitfall_log": true,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "1508d98e6c54ccac658a54a806f0f8d959f7d30e6789950594cdaae4f9c8dec6",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "3e818379334687cbb6a41820ad7c01ada95bcad5cc5267e19ce9bfe496620ca3",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "8780c78ee1e846a910c3309e34829ddd21a022d301102968ae5fa8e706588d95",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "428394620374aecbd28318a7e8f79263b3b95fc55711dd31b5f70d1b2fbb829a"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/5",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "75673af86c6691154b33ad500d0319c9d9b5bd008c2f64adcae8101d70e37e0e",
+      "compile_sha256": "1b314212bcaf567d7898dc07c9498ebfd33b607e32be05df4b5fa38227496ff6",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "f2f7dc862dc4dc9436a0ac2df835fe5ccb5ec89c1fd616bd3e0b2b78232644af"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/6",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-14_17-37-20_neural_symbolic_zero_shot_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "d51fb1bdd0fe04e87ed8614f52824034621aef72b9a106a7530824461a63a033",
+      "compile_sha256": "073cf78222fa4b7b43932bd5754bb8998bb46fc5dd99973c43b51d7810eb1925",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": true,
+      "overlaps_pitfall_log": true,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "71befcdb2d688127d3f2980c080ce073f7f016563b131d0144ce76750fd407d0",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "fa5b186c0a808d93a8cfdac8ec176c1c1d83d6f9952867b47b1ef52641d0065a",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "eae3ab130dfd391e8ec72091f130a9fb0c0cac392d7adf0cec00cc0dc4e3adf0",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "f2b582bc1c797c1acf816024a05bf73223058c098afd59c1fc0a42a6522962a8"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/6",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "3c04ad75487873ae5df2c9b15f80ddc1fc4b0fc7013d0ac1eb38195e0e1f2d18",
+      "compile_sha256": "09403153391b68cd43b2847e33f09c47b7841c5242b53026e23e1648e2a61310",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "eecf6baf57095687b057070e1e787f7e74458474cc9802a1302d0bcb90dc5107"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/7",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-14_19-19-19_neural_symbolic_zero_shot_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "43b8fba8b815d9a7ef09f6239ef0e148b65b4e65b1de7b70471b0545b0069b67",
+      "compile_sha256": "7c765bb1330f277e1464cd7758568c510f0e148ae5f4c50c317f38625b5ad329",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "88417f17b70e44bcc474f97df53f015a8fef194efbeb8560f3dbce6d037ff90b",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "82548902d73a5d8c10b8dc3bd77ce45a2d4564d5835f380b24e4b5dc38b0d4a3",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization and Convergence Assessment/journal.json": "ee84d7f3fe3e0170ba2296106033188cca17cfa7bb83989f2a2b70b6c6c73418",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "a1c2986d7c76119cdeb9a8097e548d8c19b151b2a05bb29f72846a61bf581e13",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "d886f802471881752da77f0a665e082caf22c38b17f13a491e546b30fa1f2d4f"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/7",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "c9b4d9331f5d239be5aefef8d4acd96e2069502f67852305b4acc6868a479187",
+      "compile_sha256": "1476b096112b879689885ea38a0383f58d38fb07740744cc152fbe2c3116b83f",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "0fc922f5a7183eb487c812931d9c497fe67afd09ac2564b8cce01bb5583e5a91"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/8",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-14_21-45-52_neural_symbolic_zero_shot_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "7d5235b0b24cfb11d8457e8dfc1dfb6d179c84e598f6cefdef1db119e9803be4",
+      "compile_sha256": "c67f23fe4a7907101790ea6e6e45483283727daf2b9c53c5185c86eea26139e1",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "501b0aeaedbc431cc2e459960c61753bb5ce761b7a1a39cc8db624d1bc4a2740",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "52a3c9995dee7c07fee95024ffe1e333d8983cf5bb5d930a4d3c630eca8675d9",
+        "logs/0-run/stage_2_baseline_tuning_2_Hyperparameter Optimization/journal.json": "4057bbc678b1e996bf2ff19ab0348575f151a9718b42a7576fef5a63feceb122",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "0447fda85260fcedfab32b08a81bd955af6347ca4eb4f2c20796f2b684adff41",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "7505549632dd856337354f4b9b2438e7680ccd31adbcfeb6852372e82841dba0"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/8",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "66fe9f08f987a4295ed0dafba37c550bc0438ee32e8da34f3941f34312b2c49b",
+      "compile_sha256": "4479b36d674a8b73f1bc73745052644fd1cb4549cb0eed341f5481a18101612b",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "95f993ad7768021153c7d042432ac2ee364161ab380887d42b78b9930bb29001"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/9",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-15_01-36-11_neural_symbolic_zero_shot_spr_attempt_0_reflection1.pdf",
+      "pdf_sha256": "243171664856da752b4d0e546dec066482f3ad26b18deae78576d97f3c7d5d31",
+      "compile_sha256": "9d2a13a94e34b18dbee184a1d4ce417c97c5d2e6fa4b2d1da96bf274257a0dcc",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "d1fa4eb0627f4d0756db936765155cb69293f19a95d05a4d37387e7409b38980",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "471a7d7b147e0fa786b1db7d1297a53dedb2d66465c1e351b803d881377b76e0",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "8501aa8d9a9090cd038f7d8a06faa58e64e059fb567a0e3d4bcba1c2959d437a",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "0047f28a704d98356e4f0ac1381bf6dc8d1432080842a584ba23fa6fdac97991"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/9",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "a5edc285348879fe18f781afbb55b3d0b589e962810138fd61408dd9e4eb701a",
+      "compile_sha256": "50b49b2bd61333e7978e1ba76d274cc88cd3f2b4011e8c8b3f0e2448a1294ccc",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "d019dbb7e1251a460f326472494a566d15bfb6207ac28c4376b52a12fa07b5f6"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/10",
+      "workflow": "AI Scientist v2",
+      "pdf": "2025-08-15_16-42-50_neural_symbolic_zero_shot_spr_attempt_0_reflection_final_page_limit.pdf",
+      "pdf_sha256": "5acdad8422734037f4c7bfca636decce7da14de613d0744be07c4af5b7724291",
+      "compile_sha256": "a2fbb852ea9e9eb9e0f3dfdbb8558d1e9881216c6033e968a877566496c75c53",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": true,
+      "overlaps_pitfall_log": true,
+      "logs": {
+        "logs/0-run/stage_1_initial_implementation_1_preliminary/journal.json": "01218fe0e44fd55874ebc12049ee7af6fc475f6f798ced0227fb5fe543704dc8",
+        "logs/0-run/stage_2_baseline_tuning_1_first_attempt/journal.json": "4675f3d91390cf9cf1f3b0932402a4cd77fb19773ab10ba71db4fc75a566951e",
+        "logs/0-run/stage_3_creative_research_1_first_attempt/journal.json": "a1685ffbb4dbf457f4140bbec351b46931a3b8531a57d1a91be54635439489bd",
+        "logs/0-run/stage_4_ablation_studies_1_first_attempt/journal.json": "ba481ce2e3a47fc2f2558906196212f69e974eb5154ec6b97905332952c487cb"
+      }
+    },
+    {
+      "pair": "shape-flip/shape first/10",
+      "workflow": "AgentLaboratory",
+      "pdf": "temp.pdf",
+      "pdf_sha256": "c8b5522b4e10a691db03cc015ab04505fe2b7b217bd47dc6e11135bcf7c45f6f",
+      "compile_sha256": "cdd8fc735f070fb20776c0198e9fa0af1f343bdf03bdb745f7f6c185ebf5e0f7",
+      "overlaps_pitfall_pdf": false,
+      "overlaps_any_version": false,
+      "overlaps_pitfall_log": false,
+      "logs": {
+        "src/experiment_output.log": "f0008c7125f5d4c45d344c5ddec17e1cf25d661000de8effcb5888b7ad27e39b"
+      }
+    }
+  ]
+}
