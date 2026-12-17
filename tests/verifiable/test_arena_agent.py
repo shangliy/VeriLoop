@@ -260,7 +260,6 @@ class TestArenaAgentRobustness(unittest.TestCase):
         good = "preamble\n" + json.dumps({"status": "passed", "claim_count": 16, "checked_paper_table_numbers": 16})
         self.assertEqual(arena_agent.check_tdc_paper_traceability(good, 4), [])
 
-
     def test_append_file_tool(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             ws = Path(tmp)
@@ -275,6 +274,75 @@ class TestArenaAgentRobustness(unittest.TestCase):
             )
             self.assertFalse(done)
             self.assertEqual((ws / "a.py").read_text(encoding="utf-8"), "x = 1\ny = 2\n")
+
+    def test_append_file_round_trip(self) -> None:
+        templates = (
+            "<action>{action}</action><path>a.py</path><content>\n{body}\n</content>",
+            '<invoke name="{action}"><parameter name="path">a.py</parameter>'
+            '<parameter name="content">\n{body}\n</parameter></invoke>',
+            "<function={action}><parameter=path>a.py</parameter>"
+            "<parameter=content>\n{body}\n</parameter></function>",
+        )
+        for template in templates:
+            with self.subTest(template=template), tempfile.TemporaryDirectory() as tmp:
+                ws = Path(tmp)
+                for action, body in (("write_file", "if '/dataset':"), ("append_file", "    y = 2")):
+                    parsed = arena_agent.parse_action(template.format(action=action, body=body))
+                    msg, _, _ = arena_agent.execute_tool(
+                        parsed["action"], parsed["args"], ws, [], "tdc_admet_tox", "m", "u", None, ws,
+                    )
+                self.assertEqual((ws / "a.py").read_text(), "if '/dataset':\n    y = 2\n")
+                self.assertIn("Syntax check PASSED", msg)
+                self.assertNotIn("VERILOOP_DATA_GUARD", msg)
+
+    def test_append_file_rejects_incomplete_calls(self) -> None:
+        for raw in (
+            "<action>append_file</action><path>a.py</path><content>partial",
+            '<invoke name="append_file"><parameter name="path">a.py</parameter></invoke>',
+            '{"action":"append_file","args":{"path":"a.py"}}',
+        ):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                arena_agent.parse_action(raw)
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            msg, _, _ = arena_agent.execute_tool(
+                "append_file", {"path": "missing.py", "content": "pass"},
+                ws, [], "tdc_admet_tox", "m", "u", None, None,
+            )
+            self.assertIn("Use write_file first", msg)
+            self.assertFalse((ws / "missing.py").exists())
+
+    def test_mountaincar_checkpoint_inventory(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            root = ws / "checkpoints"
+            root.mkdir()
+            (ws / "src").mkdir()
+            (ws / "config.yaml").write_text("train_config: {}")
+            for i in range(5):
+                (root / f"config{i}.pkl").write_bytes(b"fixture")
+
+            def checkpoint_errors():
+                errors = arena_agent.verify_workspace_contract(ws, "mountaincar_continuous", self.MODEL, self.URL)
+                return [e for e in errors if "CHECKPOINT" in e]
+
+            self.assertEqual(checkpoint_errors(), [])
+            extra = root / "extra.pkl"
+            extra.write_bytes(b"extra")
+            self.assertTrue(checkpoint_errors())
+            extra.unlink()
+            target = root / "config0.pkl"
+            target.write_bytes(b"")
+            self.assertTrue(checkpoint_errors())
+            target.unlink()
+            target.symlink_to(root / "config1.pkl")
+            self.assertTrue(checkpoint_errors())
+
+    def test_arena_launch_overrides(self) -> None:
+        env = {"VERILOOP_MAX_TURNS": "128"}
+        self.assertEqual(arena_agent.resolve_turn_budget("tdc_admet_tox", env), (128, 12, 7200))
+        self.assertEqual(arena_agent.resolve_turn_budget("psydefdetect", env), (128, 12, 0))
+
 
 if __name__ == "__main__":
     unittest.main()

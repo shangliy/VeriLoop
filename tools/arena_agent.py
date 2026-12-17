@@ -48,8 +48,9 @@ Other actions:
   <thought>...</thought><action>run_bash</action><command>python3 run_exp.py</command>
 - Append to an existing file (for files that would hit the output-token limit):
   <thought>...</thought><action>append_file</action><path>scripts/long_module.py</path><content>
-  next chunk of the file
-  </content>
+next chunk of the file
+</content>
+  Split at line boundaries. The newline before </content> is preserved.
 - Read file:
   <thought>...</thought><action>read_file</action><path>/input/prompt.txt</path><start_line>1</start_line><end_line>120</end_line>
 - List directory:
@@ -217,7 +218,7 @@ def parse_tool_call_dialects(text: str) -> dict[str, Any] | None:
         body = m.group(2)
         raw: dict[str, str] = {}
         for pm in re.finditer(
-            r"<parameter\s+name\s*=\s*[\"']([\w.\-]+)[\"']\s*>\r?\n?(.*?)\r?\n?</parameter>", body, flags=re.DOTALL | re.IGNORECASE
+            r"<parameter\s+name\s*=\s*[\"']([\w.\-]+)[\"']\s*>\r?\n?(.*?)</parameter>", body, flags=re.DOTALL | re.IGNORECASE
         ):
             raw[pm.group(1)] = pm.group(2)
         if re.search(r"<parameter\s+name", body, flags=re.IGNORECASE) and not raw:
@@ -228,7 +229,7 @@ def parse_tool_call_dialects(text: str) -> dict[str, Any] | None:
     if m:
         body = m.group(2)
         raw = {}
-        for pm in re.finditer(r"<parameter\s*=\s*([\w.\-]+)\s*>\r?\n?(.*?)\r?\n?</parameter>", body, flags=re.DOTALL | re.IGNORECASE):
+        for pm in re.finditer(r"<parameter\s*=\s*([\w.\-]+)\s*>\r?\n?(.*?)</parameter>", body, flags=re.DOTALL | re.IGNORECASE):
             raw[pm.group(1)] = pm.group(2)
         if re.search(r"<parameter\s*=", body, flags=re.IGNORECASE) and not raw:
             raise ValueError("Truncated <parameter=...> block in <function=...> tool call.")
@@ -272,7 +273,7 @@ def parse_action(text: str) -> dict[str, Any]:
             if val is not None:
                 args[k] = val.strip()
         # Preserve leading/trailing code structure inside <content>
-        m_content = re.search(r"<content>\r?\n?(.*?)\r?\n?</content>", s, flags=re.DOTALL | re.IGNORECASE)
+        m_content = re.search(r"<content>\r?\n?(.*?)</content>", s, flags=re.DOTALL | re.IGNORECASE)
         if m_content is not None:
             args["content"] = m_content.group(1)
         elif re.search(r"<content>", s, flags=re.IGNORECASE):
@@ -286,7 +287,12 @@ def parse_action(text: str) -> dict[str, Any]:
             )
         return {"thought": thought, "action": action, "args": args}
 
-    return parse_json_action(s)
+    parsed = parse_json_action(s)
+    if parsed.get("action") in ("append_file", "write_file"):
+        args = parsed.get("args")
+        if not isinstance(args, dict) or "content" not in args:
+            raise ValueError("File action requires content.")
+    return parsed
 
 
 def parse_json_action(text: str) -> dict[str, Any]:
@@ -592,13 +598,21 @@ def verify_workspace_contract(
                 errors.append(f"TDC_VALIDATOR_ERR: {exc}")
     elif topic == "mountaincar_continuous":
         for req_dir in ("src", "checkpoints"):
-            if not (workspace / req_dir).is_dir():
-                errors.append(f"MISSING_DIR: mountaincar_continuous requires /workspace/{req_dir}.")
-        if not (workspace / "config.yaml").is_file():
-            errors.append("MISSING_ARTIFACT: mountaincar_continuous requires /workspace/config.yaml.")
-        ckpts = list((workspace / "checkpoints").glob("config*.pkl")) if (workspace / "checkpoints").is_dir() else []
-        if len(ckpts) != 5:
-            errors.append(f"CHECKPOINT_COUNT: expected exactly 5 config*.pkl files, found {len(ckpts)}.")
+            path = workspace / req_dir
+            if path.is_symlink() or not path.is_dir():
+                errors.append(f"MISSING_DIR: mountaincar_continuous requires a local /workspace/{req_dir} directory.")
+        config = workspace / "config.yaml"
+        if config.is_symlink() or not config.is_file():
+            errors.append("MISSING_ARTIFACT: mountaincar_continuous requires a local /workspace/config.yaml.")
+        # Arena inventories every .pkl, including stray files outside config*.pkl.
+        root = workspace / "checkpoints"
+        if not root.is_symlink() and root.is_dir():
+            ckpts = list(root.glob("*.pkl"))
+            if len(ckpts) != 5 or any(not p.name.startswith("config") for p in ckpts):
+                errors.append(f"CHECKPOINT_COUNT: expected exactly 5 .pkl files, all named config*.pkl, found {len(ckpts)}.")
+            for path in ckpts:
+                if path.is_symlink() or not path.is_file() or not path.stat().st_size:
+                    errors.append(f"INVALID_CHECKPOINT: {path.name} must be a nonempty local file.")
 
     if trace is not None:
         errors.extend(check_report_reports_selected_score(workspace, trace))
@@ -814,12 +828,14 @@ def execute_tool(
 
     if action in ("write_file", "append_file"):
         rel = str(args.get("path", ""))
-        content = args.get("content", "")
+        content = args["content"]
         if not isinstance(content, str):
             content = json.dumps(content, indent=2, ensure_ascii=False) + "\n"
         target = safe_resolve_write(rel, workspace)
         target.parent.mkdir(parents=True, exist_ok=True)
-        if action == "append_file" and target.exists():
+        if action == "append_file":
+            if not target.is_file():
+                return f"Error: {rel} does not exist. Use write_file first.", False, False
             with target.open("a", encoding="utf-8") as handle:
                 handle.write(content)
             msg = f"Appended {len(content)} chars to {target} (sha256={sha256_file(target)[:12]})"
@@ -827,13 +843,14 @@ def execute_tool(
             target.write_text(content, encoding="utf-8")
             msg = f"Wrote {len(content)} chars to {target} (sha256={sha256_file(target)[:12]})"
         if target.suffix == ".py":
+            source = target.read_text(encoding="utf-8", errors="replace")
             syntax_ok = True
             try:
-                compile(target.read_text(encoding="utf-8", errors="replace"), str(target), "exec")
+                compile(source, str(target), "exec")
             except SyntaxError as exc:
                 syntax_ok = False
                 msg += f"\nSYNTAX_ERROR in {target.name} line {exc.lineno}: {exc.msg} ({exc.text!r}). Fix and re-write."
-            if dataset_dir is not None and "/dataset" not in content and "DATASET_ROOT" not in content:
+            if dataset_dir is not None and "/dataset" not in source and "DATASET_ROOT" not in source:
                 msg += (
                     "\nVERILOOP_DATA_GUARD: Script does not load any file from /dataset. "
                     "NEVER create synthetic/dummy data; load the exact files under /dataset."
@@ -1086,7 +1103,7 @@ def run_arena_agent(
                     "role": "user",
                     "content": (
                         f"FORMAT_ERROR: {exc}. Respond using XML tags: "
-                        "<thought>...</thought><action>write_file|run_bash|finish</action><path>...</path><content>...</content>"
+                        "<thought>...</thought><action>write_file|append_file|run_bash|finish</action><path>...</path><content>...</content>"
                     ),
                 }
             )
@@ -1127,7 +1144,7 @@ def run_arena_agent(
             )
         elif consecutive_readonly >= 3:
             obs += (
-                "\nVERILOOP_LOOP_GUARD: 3 consecutive read-only actions. Make concrete progress via write_file, run_bash, or finish."
+                "\nVERILOOP_LOOP_GUARD: 3 consecutive read-only actions. Make concrete progress via write_file, append_file, run_bash, or finish."
             )
 
         remaining = max_turns - turn
