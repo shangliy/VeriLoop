@@ -30,6 +30,7 @@ import argparse
 import difflib
 import json
 import math
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN, ROUND_HALF_UP
 import re
 import sys
 from pathlib import Path
@@ -377,12 +378,20 @@ def extract_experimental_numbers(tex: str) -> dict[str, Any]:
     return {"numbers": numbers, "cis": cis, "p_values": p_values}
 
 
-def _value_in_whitelist(val: float, whitelist: set[float], allow_rounding: bool = False) -> bool:
+def _value_in_whitelist(val: float, whitelist: set[float], allow_rounding: bool = False, raw: str = "") -> bool:
+    # Compare in displayed units. Integers, counts and scientific notation stay strict.
+    token = raw.strip().rstrip("%").rstrip(chr(92)).strip().replace(",", "")
+    displayed = Decimal(token) if allow_rounding and re.fullmatch(r"[+-]?\d*\.\d+", token) else None
     for w in whitelist:
         if math.isclose(val, w, rel_tol=0.0, abs_tol=1e-9):
             return True
-        if allow_rounding and (val * w >= 0) and math.isclose(val, w, rel_tol=0.0, abs_tol=0.055):
-            return True
+        if displayed is not None and val * w > 0 and math.isfinite(w):
+            try:
+                if any(Decimal(str(w)).quantize(displayed, rounding=mode) == displayed
+                       for mode in (ROUND_HALF_EVEN, ROUND_HALF_UP)):
+                    return True
+            except InvalidOperation:
+                continue
     return False
 
 
@@ -455,7 +464,7 @@ def run_g8_fact_lock(
     # 1. Numerical whitelist & sign-flip check
     for item in v1_ext["numbers"]:
         val = item["value"]
-        if not _value_in_whitelist(val, wl["values"], allow_rounding=allow_rounding):
+        if not _value_in_whitelist(val, wl["values"], allow_rounding=allow_rounding, raw=item["raw"]):
             if _is_sign_flip(val, wl["values"]):
                 violations.append(
                     {

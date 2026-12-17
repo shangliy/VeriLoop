@@ -4,6 +4,7 @@
   3. tools/research_orchestrator.py (Level-1 & Level-2 7-stage pipeline, --resume, hard-block rc=2)
   4. tools/studio_server.py        (live HTTP API /api/state, /api/launch dry-run, --export-html)
 """
+import base64
 import io
 import json
 import subprocess
@@ -258,12 +259,24 @@ class TestStudioServer(unittest.TestCase):
             self.assertIn("M7_SEResNet_Full", txt)
 
         # Live ephemeral HTTP server test
-        srv = ThreadingHTTPServer(("127.0.0.1", 0), ss.make_handler(ws))
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), ss.make_handler(ws, token="fixture", enable_exec=True))
         port = srv.server_address[1]
         t = threading.Thread(target=srv.serve_forever, daemon=True)
         t.start()
         try:
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/state", timeout=5) as resp:
+            origin = f"http://127.0.0.1:{port}"
+            auth = "Basic " + base64.b64encode(b"studio:fixture").decode()
+            headers = {"Authorization": auth, "Origin": origin, "Content-Type": "application/json"}
+            with self.assertRaises(urllib.error.HTTPError) as missing:
+                urllib.request.urlopen(origin+"/api/state", timeout=5)
+            self.assertEqual(missing.exception.code, 401)
+            for override, code in [({"Origin":"https://example.org"},403), ({"Host":"example.org"},403),
+                                   ({"Content-Type":"text/plain"},415)]:
+                req = urllib.request.Request(origin+"/api/gate", data=b"{}", headers={**headers, **override})
+                with self.assertRaises(urllib.error.HTTPError) as invalid:
+                    urllib.request.urlopen(req, timeout=5)
+                self.assertEqual(invalid.exception.code, code)
+            with urllib.request.urlopen(urllib.request.Request(origin+"/api/state", headers=headers), timeout=5) as resp:
                 self.assertEqual(resp.status, 200)
                 data = json.loads(resp.read().decode("utf-8"))
                 self.assertEqual(data["workspace_name"], "gpu-overnight-research")
@@ -271,7 +284,7 @@ class TestStudioServer(unittest.TestCase):
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/launch",
                 data=json.dumps({"level": 2, "dry_run": True, "papers": ["1706.04599"]}).encode("utf-8"),
-                headers={"Content-Type": "application/json"},
+                headers=headers,
                 method="POST",
             )
             with urllib.request.urlopen(req, timeout=5) as resp:

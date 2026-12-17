@@ -12,6 +12,8 @@ Also supports `--export-html <path>` to emit a self-contained static Studio snap
 from __future__ import annotations
 
 import argparse
+import base64
+import secrets
 import html
 import json
 import os
@@ -91,7 +93,7 @@ def collect_workspace_snapshot(ws: Path, active_job: dict | None = None) -> dict
         if any((ws / "paper").glob("*.tex")) or (ws / "report/report.md").is_file():
             inferred["draft"] = {"status": "completed"}
         if isinstance(gate, dict):
-            inferred["gate_and_repair"] = {"status": "blocked" if gate.get("blocked") else "completed"}
+            inferred["gate_and_repair"] = {"status": "review" if gate.get("decision") == "REVIEW" else "blocked" if gate.get("blocked") else "completed"}
         if (ws / "review_ui.html").is_file() or isinstance(pdf_audit, dict):
             inferred["package_and_ui"] = {"status": "completed"}
         if inferred:
@@ -120,7 +122,7 @@ def collect_workspace_snapshot(ws: Path, active_job: dict | None = None) -> dict
     }
 
 
-def render_studio_html(initial_snapshot: dict, static_mode: bool = False) -> str:
+def render_studio_html(initial_snapshot: dict, static_mode: bool = False, enable_exec: bool = False) -> str:
     snap_json = json.dumps(initial_snapshot, ensure_ascii=False).replace("</", "<\\/")
     stages_json = json.dumps(STAGES)
     ws_esc = html.escape(initial_snapshot["workspace"])
@@ -196,7 +198,7 @@ def render_studio_html(initial_snapshot: dict, static_mode: bool = False) -> str
       <div class="sub">Level-1 / Level-2 Autonomous Research Cockpit + Real-Time Hard-Gate Verification</div>
     </div>
   </div>
-  <div class="ws-pill" id="ws-pill">{ws_esc}</div>
+  <div class="ws-pill" id="ws-pill">{"Read only · " if not enable_exec else ""}{ws_esc}</div>
 </header>
 
 <nav class="tabs">
@@ -215,7 +217,7 @@ def render_studio_html(initial_snapshot: dict, static_mode: bool = False) -> str
         <h2>Live Pipeline Events &amp; Stage Logs</h2>
         <div class="terminal" id="log-term"></div>
         <div class="btn-row">
-          <button class="btn btn-green" onclick="triggerGate()" {"disabled" if static_mode else ""}>Re-Run Hard Gate (./veriloop gate)</button>
+          <button class="btn btn-green" onclick="triggerGate()" {"disabled" if not enable_exec or static_mode else ""}>Re-Run Hard Gate (./veriloop gate)</button>
           <button class="btn btn-primary" onclick="refreshState()" {"disabled" if static_mode else ""}>Refresh Snapshot</button>
         </div>
       </div>
@@ -258,8 +260,7 @@ def render_studio_html(initial_snapshot: dict, static_mode: bool = False) -> str
         <input id="f-papers" placeholder="e.g., 1706.04599 1512.03385 1710.09412" />
         <label>Baseline Repo URL or Local Path</label>
         <input id="f-repo" placeholder="e.g., https://github.com/... or ./code" />
-        <label>Experiment Command (optional)</label>
-        <input id="f-cmd" placeholder="e.g., python3 code/train.py --seeds 42 43 44" />
+        <p>Custom training commands run through the local CLI only.</p>
         <div class="row">
           <div>
             <label>Executor Provider</label>
@@ -292,8 +293,8 @@ def render_studio_html(initial_snapshot: dict, static_mode: bool = False) -> str
           </div>
         </div>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="launchPipeline(false)" {"disabled" if static_mode else ""}>Launch Full Verified Pipeline</button>
-          <button class="btn btn-green" onclick="launchPipeline(true)" {"disabled" if static_mode else ""}>Dry-Run Plan ($0)</button>
+          <button class="btn btn-primary" onclick="launchPipeline(false)" {"disabled" if not enable_exec or static_mode else ""}>Launch Full Verified Pipeline</button>
+          <button class="btn btn-green" onclick="launchPipeline(true)" {"disabled" if not enable_exec or static_mode else ""}>Dry-Run Plan ($0)</button>
         </div>
         <div id="launch-msg" style="margin-top:10px; font-size:12px; color:#7dd3fc;"></div>
       </div>
@@ -320,7 +321,7 @@ def render_studio_html(initial_snapshot: dict, static_mode: bool = False) -> str
         <h2 style="margin:0;">Split-Pane Paper ↔ Raw Log &amp; Citation Workbench</h2>
         <button class="btn btn-green" onclick="reloadWorkbench()" {"disabled" if static_mode else ""}>Reload Review UI</button>
       </div>
-      {"<p style='color:var(--muted);font-size:13px;'>Static snapshot mode: open <code>review_ui.html</code> in your workspace for the full interactive split-pane workbench, or run <code>./veriloop studio -w &lt;ws&gt;</code>.</p>" if static_mode else "<iframe id='review-frame' class='review-frame' src='/review-ui'></iframe>"}
+      {"<p style='color:var(--muted);font-size:13px;'>Static snapshot mode: open <code>review_ui.html</code> in your workspace for the full interactive split-pane workbench, or run <code>./veriloop studio -w &lt;ws&gt;</code>.</p>" if static_mode else "<iframe id='review-frame' class='review-frame' sandbox='allow-scripts' src='/review-ui'></iframe>"}
     </div>
   </section>
 </main>
@@ -350,8 +351,9 @@ function render(snap) {{
 
   // KPIs
   const gateBlocked = snap.gate ? snap.gate.blocked : null;
-  const gateTxt = gateBlocked === null ? 'NOT RUN' : (gateBlocked ? 'BLOCKED (rc=2)' : 'PASSED (rc=0)');
-  const gateCls = gateBlocked === null ? 'info' : (gateBlocked ? 'bad' : 'ok');
+  const gateReview = snap.gate && snap.gate.decision === "REVIEW";
+  const gateTxt = gateReview ? 'REVIEW (rc=1)' : gateBlocked === null ? 'NOT RUN' : (gateBlocked ? 'BLOCKED (rc=2)' : 'PASSED (rc=0)');
+  const gateCls = gateReview || gateBlocked === null ? 'info' : (gateBlocked ? 'bad' : 'ok');
   const pdfTr = snap.pdf_audit && snap.pdf_audit.pdf_number_trace;
   const pdfTxt = pdfTr ? `${{pdfTr.traced}} / ${{pdfTr.traced + pdfTr.untraced}}` : '—';
   const claimsCnt = Object.keys(snap.claims || {{}}).length;
@@ -359,7 +361,7 @@ function render(snap) {{
   const spent = Number((snap.budget && snap.budget.total_usd) || 0).toFixed(4);
   document.getElementById('kpi-row').innerHTML = `
     <div class="card"><div class="kpi-lbl">Dual-Layer Hard Gate</div><div class="kpi ${{gateCls}}">${{gateTxt}}</div></div>
-    <div class="card"><div class="kpi-lbl">Expanded PDF Numbers</div><div class="kpi ok">${{pdfTxt}}</div></div>
+    <div class="card"><div class="kpi-lbl">Expanded PDF Numbers</div><div class="kpi ok">${{esc(pdfTxt)}}</div></div>
     <div class="card"><div class="kpi-lbl">Claims Ledger (Supported)</div><div class="kpi info">${{supCnt}} / ${{claimsCnt}}</div></div>
     <div class="card"><div class="kpi-lbl">Tracked API Spend</div><div class="kpi warn">$${{spent}}</div></div>
   `;
@@ -370,7 +372,7 @@ function render(snap) {{
   const gtrace = snap.gate_trace || [];
   let lines = evs.map(e => `<div class="log-line">[${{esc(e.timestamp_utc)}}] <code>[${{esc(e.stage)}}]</code> <strong>${{esc(e.status)}}</strong>: ${{esc(e.message)}}</div>`);
   if (!lines.length && gtrace.length) {{
-    lines = gtrace.map(g => `<div class="log-line">[${{esc(g.timestamp_utc)}}] <code>[stage-gate]</code> ${{esc(g.stage)}} passed=${{g.passed}} traced=${{g.traced}} ast_high=${{g.ast_high}} (${{g.gate_elapsed_ms}}ms)</div>`);
+    lines = gtrace.map(g => `<div class="log-line">[${{esc(g.timestamp_utc)}}] <code>[stage-gate]</code> ${{esc(g.stage)}} passed=${{esc(g.passed)}} traced=${{esc(g.traced)}} ast_high=${{esc(g.ast_high)}} (${{esc(g.gate_elapsed_ms)}}ms)</div>`);
   }}
   term.innerHTML = lines.length ? lines.join('') : '<div class="log-line" style="color:#64748b;">Ready. Launch a Level-1 or Level-2 pipeline or run a hard gate check.</div>';
   term.scrollTop = term.scrollHeight;
@@ -378,7 +380,7 @@ function render(snap) {{
   // Claims
   const cEntries = Object.entries(snap.claims || {{}});
   document.getElementById('claims-box').innerHTML = cEntries.length ? `<table><thead><tr><th>Claim</th><th>Status</th><th>Evidence</th></tr></thead><tbody>` +
-    cEntries.map(([cid, c]) => `<tr><td><code>${{esc(cid)}}</code></td><td><span class="badge ${{c.status==='supported'?'ok':'info'}}">${{esc(c.status)}}</span></td><td>${{(c.evidence||[]).length}} logs</td></tr>`).join('') + `</tbody></table>`
+    cEntries.map(([cid, c]) => `<tr><td><code>${{esc(cid)}}</code></td><td><span class="badge ${{c.status==='supported'?'ok':'info'}}">${{esc(c.status)}}</span></td><td>${{esc((c.evidence||[]).length)}} logs</td></tr>`).join('') + `</tbody></table>`
     : '<div style="font-size:12px;color:var(--muted);">No claims registered in claims.json yet.</div>';
 
   // Formula <-> Code Alignments
@@ -395,7 +397,7 @@ function render(snap) {{
     for (const ds of dsKeys) {{
       const rows = Object.values(bds[ds]).slice(0, 24);
       htmlOut += `<div style="margin-bottom:10px;"><span class="badge info">${{esc(ds)}}</span></div><table><thead><tr><th>Method</th><th>Metric</th><th>Seeds</th><th>Mean ± Std</th><th>95% CI</th></tr></thead><tbody>` +
-        rows.map(r => `<tr><td><code>${{esc(r.method)}}</code></td><td><code>${{esc(r.metric)}}</code></td><td>${{r.n_seeds}}</td><td><strong>${{Number(r.mean).toFixed(4)}} ± ${{Number(r.std).toFixed(4)}}</strong></td><td>[${{Number(r.ci_lo).toFixed(4)}}, ${{Number(r.ci_hi).toFixed(4)}}]</td></tr>`).join('') +
+        rows.map(r => `<tr><td><code>${{esc(r.method)}}</code></td><td><code>${{esc(r.metric)}}</code></td><td>${{esc(r.n_seeds)}}</td><td><strong>${{Number(r.mean).toFixed(4)}} ± ${{Number(r.std).toFixed(4)}}</strong></td><td>[${{Number(r.ci_lo).toFixed(4)}}, ${{Number(r.ci_hi).toFixed(4)}}]</td></tr>`).join('') +
         `</tbody></table>`;
     }}
     document.getElementById('metrics-box').innerHTML = htmlOut;
@@ -417,7 +419,6 @@ async function launchPipeline(dryRun) {{
     idea: document.getElementById('f-idea').value,
     papers: document.getElementById('f-papers').value.trim().split(/\\s+/).filter(Boolean),
     repo: document.getElementById('f-repo').value.trim() || null,
-    train_cmd: document.getElementById('f-cmd').value.trim(),
     provider: document.getElementById('f-provider').value,
     reviewer_provider: document.getElementById('f-reviewer').value,
     budget_limit: Number(document.getElementById('f-budget').value || 5.0),
@@ -434,7 +435,7 @@ async function launchPipeline(dryRun) {{
 }}
 
 async function triggerGate() {{
-  const r = await fetch('/api/gate', {{ method: 'POST' }});
+  const r = await fetch('/api/gate', {{ method: 'POST', headers: {{'Content-Type': 'application/json'}}, body: '{{}}' }});
   await refreshState();
   reloadWorkbench();
 }}
@@ -455,7 +456,10 @@ if (!STATIC_MODE) {{
 """
 
 
-def make_handler(ws: Path):
+def make_handler(ws: Path, *, token: str, enable_exec: bool = False):
+    if not token:
+        raise ValueError("Studio requires a session token")
+    auth = "Basic " + base64.b64encode(("studio:" + token).encode()).decode()
     job_lock = threading.Lock()
     active_job: dict = {"running": False, "pid": None, "last_rc": None}
 
@@ -466,15 +470,37 @@ def make_handler(ws: Path):
         def _send_bytes(self, body: bytes, content_type: str, code: int = 200):
             self.send_response(code)
             self.send_header("Content-Type", content_type)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "SAMEORIGIN")
+            if urlparse(self.path).path == "/review-ui":
+                self.send_header("Content-Security-Policy", "sandbox allow-scripts; default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
 
+        def _authorized(self, write=False):
+            host = f"127.0.0.1:{self.server.server_port}"
+            if self.headers.get_all("Host") != [host]:
+                self.send_error(403)
+                return False
+            if not secrets.compare_digest(self.headers.get("Authorization", "").encode(), auth.encode()):
+                self.send_response(401)
+                self.send_header("WWW-Authenticate", 'Basic realm="VeriLoop Studio"')
+                self.end_headers()
+                return False
+            if write and (not enable_exec or self.headers.get_all("Origin") != ["http://" + host]):
+                self.send_error(403)
+                return False
+            return True
+
         def do_GET(self):
+            if not self._authorized():
+                return
             parsed = urlparse(self.path)
             if parsed.path == "/":
                 snap = collect_workspace_snapshot(ws, active_job)
-                self._send_bytes(render_studio_html(snap, static_mode=False).encode("utf-8"), "text/html; charset=utf-8")
+                self._send_bytes(render_studio_html(snap, enable_exec=enable_exec).encode("utf-8"), "text/html; charset=utf-8")
             elif parsed.path == "/api/state":
                 snap = collect_workspace_snapshot(ws, active_job)
                 self._send_bytes(json.dumps(snap).encode("utf-8"), "application/json")
@@ -508,14 +534,35 @@ def make_handler(ws: Path):
 
         def do_POST(self):
             parsed = urlparse(self.path)
-            length = int(self.headers.get("Content-Length", "0"))
-            raw = self.rfile.read(length) if length > 0 else b"{}"
+            if not self._authorized(write=True):
+                return
+            if self.headers.get_content_type() != "application/json":
+                self.send_error(415)
+                return
             try:
-                body = json.loads(raw.decode("utf-8"))
-            except Exception:
-                body = {}
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 65536:
+                    raise ValueError
+                body = json.loads(self.rfile.read(length).decode("utf-8"))
+                if not isinstance(body, dict):
+                    raise ValueError
+            except (ValueError, RecursionError):
+                self.send_error(400)
+                return
+            if "train_cmd" in body and body["train_cmd"]:
+                self._send_bytes(b'{"ok":false,"message":"Use the local CLI for custom training commands."}', "application/json", 400)
+                return
 
             if parsed.path == "/api/launch":
+                papers = body.get("papers", [])
+                if not isinstance(papers, list) or any(
+                    not isinstance(item, str) or not item.strip() or item.startswith("-") for item in papers
+                ):
+                    self.send_error(400)
+                    return
+                if any(str(value).startswith("-") for value in body.values()):
+                    self.send_error(400)
+                    return
                 with job_lock:
                     if active_job.get("running"):
                         self._send_bytes(json.dumps({"ok": False, "message": "A pipeline job is already running."}).encode(), "application/json", 409)
@@ -535,8 +582,6 @@ def make_handler(ws: Path):
                         cmd.extend(["--papers", *[str(x) for x in body["papers"]]])
                     if body.get("repo"):
                         cmd.extend(["--repo", str(body["repo"])])
-                    if body.get("train_cmd"):
-                        cmd.extend(["--train-cmd", str(body["train_cmd"])])
                     if body.get("online_cites"):
                         cmd.append("--online-cites")
                     if body.get("dry_run"):
@@ -585,6 +630,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--workspace", "-w", default=".", help="Workspace directory to monitor/orchestrate")
     ap.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
+    ap.add_argument("--enable-exec", action="store_true", help="Enable authenticated pipeline and gate actions")
     ap.add_argument("--port", type=int, default=8765, help="Bind port (default: 8765)")
     ap.add_argument("--export-html", default=None, help="Export a self-contained static Studio HTML snapshot and exit 0")
     a = ap.parse_args()
@@ -599,8 +645,12 @@ def main():
         print(f"STUDIO_SNAPSHOT WRITTEN: {out_p} | workspace={ws}")
         sys.exit(0)
 
-    srv = ThreadingHTTPServer((a.host, a.port), make_handler(ws))
-    print(f"VERILOOP STUDIO LIVE -> http://{a.host}:{a.port}  (workspace={ws})", flush=True)
+    if a.host not in ("127.0.0.1", "localhost"):
+        ap.error("Studio only listens on loopback")
+    token = secrets.token_urlsafe(32)
+    srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(ws, token=token, enable_exec=a.enable_exec))
+    print(f"Studio login: studio  Session password: {token}", file=sys.stderr, flush=True)
+    print(f"VERILOOP STUDIO LIVE -> http://127.0.0.1:{srv.server_port}  (workspace={ws})", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

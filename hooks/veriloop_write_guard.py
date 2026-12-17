@@ -79,14 +79,7 @@ _BASH_PROTECTED_TARGET_RE: list[tuple[str, re.Pattern[str], str]] = [
         "eval/v2_frozen/{locked,workspaces}/ are SHA-256 frozen benchmark artifacts.",
     ),
 ]
-# Legitimate VeriLoop commands that are allowed to write these files
-_ALLOWED_VERILOOP_CMD_RE = re.compile(
-    r"(?:\./veriloop\s+(?:claims|export-manifest|bind|research|demo|sandbox|eval-v2)\b|"
-    r"python3?\s+[^\n]*(?:claims\.py|export_manifest\.py|paper_bind\.py|sandbox_runner\.py))",
-    re.I,
-)
-
-
+# Advisory only. A command name is never an exemption for shell mutations.
 def _normalize_path(raw: str) -> str:
     return raw.replace("\\", "/").strip()
 
@@ -128,7 +121,7 @@ def evaluate_tool_event(event: dict[str, Any]) -> dict[str, Any]:
 
     elif tool_name == "Bash":
         cmd = str(tool_input.get("command") or "")
-        if cmd and not _ALLOWED_VERILOOP_CMD_RE.search(cmd) and _BASH_MUTATION_RE.search(cmd):
+        if cmd and _BASH_MUTATION_RE.search(cmd):
             for code, pat, msg in _BASH_PROTECTED_TARGET_RE:
                 if pat.search(cmd):
                     reason = f"[VeriLoop Anti-Tamper Guard · {code}] Blocked shell mutation targeting protected artifact: {msg}"

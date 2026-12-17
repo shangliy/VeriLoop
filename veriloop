@@ -77,8 +77,8 @@ Subcommands:
                                     Harbor-compatible RSI Bench controller (timer anti-early-stop + best-checkpoint vault + AST/bundle gate)
   ./veriloop rsi-compass <export-experience|verify-experience|guard-evolution> [args...]
                                     RSI-Compass (Harbor 0.26.0) frozen ExperienceSpec exporter + anti-negative-transfer evolution gate
-  ./veriloop studio -w <ws> [--port 8765] [--export-html out.html]
-                                    Launch VeriLoop Studio local Web cockpit (Launcher + Live Monitor + Audit Workbench)
+  ./veriloop studio -w <ws> [--port 8765] [--enable-exec] [--export-html out.html]
+                                    Launch authenticated local Studio (read-only by default)
   ./veriloop milestone-audit [args...]
                                     Independent dual-model milestone audit (latest Claude + latest
                                     Gemini in parallel on SHA-256 frozen artifacts -> action plan)
