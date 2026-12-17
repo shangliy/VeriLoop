@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+import tarfile
 import tempfile
 from pathlib import Path
 
@@ -22,7 +23,44 @@ def compare(actual, reference):
         raise ValueError("replay differs from frozen predictions or training receipts")
 
 
-def run():
+def docker_command(root):
+    # Import only the audited interpreter snapshot. No base image, workspace or credentials.
+    with tempfile.TemporaryFile() as stream:
+        with tarfile.open(fileobj=stream, mode="w") as archive:
+            for child in sorted(root.iterdir()):
+                archive.add(child, arcname=child.name)
+        stream.seek(0)
+        image = subprocess.check_output(
+            ["/usr/bin/docker", "image", "import", "-"],
+            stdin=stream,
+            text=True,
+            timeout=60,
+        ).strip()
+    attest.require(image.startswith("sha256:"), "unexpected image identifier")
+    return [
+        "/usr/bin/docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--pids-limit=64",
+        "--memory=256m",
+        image,
+        replay.PYTHON,
+        "-I",
+        "-S",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+    ]
+
+
+def run(backend="bwrap"):
     lock = json.loads(attest.LOCK.read_bytes())
     attest.validate_inputs(lock)
     with tempfile.TemporaryDirectory() as td:
@@ -50,6 +88,8 @@ def run():
             "utf8",
             "-c",
         ]
+        if backend == "docker":
+            command = docker_command(root)
         probe = subprocess.check_output(
             [*command, "import os; print(os.geteuid(),os.getegid())"],
             env={},
@@ -78,6 +118,7 @@ def run():
         schema="veriloop.ci.replay.v1",
         source=os.environ.get("GITHUB_SHA", "local"),
         namespace_uid=65534,
+        backend=backend,
         driver_sha256=replay.sha(Path(__file__).read_bytes()),
         runtime=runtime,
         material=lock["material"],
@@ -88,8 +129,9 @@ def run():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--backend", choices=["docker", "bwrap"], default="bwrap")
     args = parser.parse_args()
-    record = run()
+    record = run(args.backend)
     attest.write_new(args.output, attest.canonical(record) + b"\n")
     print(
         json.dumps(

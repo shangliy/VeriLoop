@@ -31,7 +31,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y bubblewrap python3-cryptography
           /usr/bin/python3 eval/phase5/attest.py verify --public eval/phase5/demo.pub --signature eval/phase5/demo.signature.json
-          /usr/bin/python3 tools/ci_replay.py --output replay.json
+          /usr/bin/python3 tools/ci_replay.py --backend docker --output replay.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: replay
