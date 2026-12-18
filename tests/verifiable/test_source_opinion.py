@@ -27,7 +27,8 @@ class TestOpinion(unittest.TestCase):
 
     def test_read_only(self):
         with tempfile.TemporaryDirectory() as td:
-            ws = Path(td) / "ws"
+            # Match the CLI when the temporary root is a symlink (macOS /var).
+            ws = Path(td).resolve() / "ws"
             shutil.copytree(ROOT / "examples/research-handoff", ws)
             old = {p.name: p.read_bytes() for p in ws.iterdir()}
             answer = dict(
