@@ -177,12 +177,14 @@ def patch(ws, a):
     return dict(decision="PASS", applied=a.apply, **item)
 
 
-def locate_candidates(ws, item):
+def locate_candidates(ws, item, unit=None):
     """Keep original one-based source coordinates for each candidate sentence."""
-    from tools.evidence_sentences import split, locate, excerpt
+    from tools.evidence_sentences import split, locate, excerpt, navigation
 
     raw = source_path(ws, item["source"]).read_bytes()
     require(digest(raw) == item["source_sha256"], "source changed before localization")
+    if unit is not None:
+        return navigation(raw.decode(), item["text"], item["source_line"], unit)
     indexed = [
         (line_no, number, text)
         for line_no, line in enumerate(raw.decode().splitlines(), 1)
@@ -207,7 +209,7 @@ def locate_candidates(ws, item):
     ), excerpt(sentences, ranked)
 
 
-def with_triage(ws, result, folder=None, locate=False):
+def with_triage(ws, result, folder=None, locate=False, unit=None):
     """Attach diagnostic signals without replacing existing decisions."""
     from tools.source_triage import classify, wording, verify_files
 
@@ -220,9 +222,9 @@ def with_triage(ws, result, folder=None, locate=False):
     signals = [wording(*pair) for pair in pairs]
     extra = dict(advisory_only=True, entries={})
     targets = list(signals)
-    if locate:
+    if locate or unit:
         for item, signal in zip(items, signals, strict=True):
-            candidates, text = locate_candidates(ws, item)
+            candidates, text = locate_candidates(ws, item, unit)
             signal["retrieval"] = candidates
             if text and folder is not None:
                 candidates["excerpt_sha256"] = digest(text.encode())
@@ -262,7 +264,13 @@ def main():
     audit.add_argument(
         "--triage", action="store_true", help="Show advisory local wording checks"
     )
-    audit.add_argument(
+    navigation_mode = audit.add_mutually_exclusive_group()
+    navigation_mode.add_argument(
+        "--context",
+        choices=("sentence", "paragraph"),
+        help="Rank six source units and list adjacent qualification cues separately",
+    )
+    navigation_mode.add_argument(
         "--locate",
         action="store_true",
         help="Find up to three candidate sentences in each verified source without changing the registered quote",
@@ -285,9 +293,9 @@ def main():
             result = status(ws)
         else:
             result = source_audit.verify(ws)
-            if a.triage or a.nli_dir or a.locate:
+            if a.triage or a.nli_dir or a.locate or a.context:
                 try:
-                    result = with_triage(ws, result, a.nli_dir, a.locate)
+                    result = with_triage(ws, result, a.nli_dir, a.locate, a.context)
                 except (ImportError, RuntimeError) as exc:
                     parser.error(f"offline triage unavailable: {exc}")
     except (ValueError, TypeError, KeyError, OSError, RuntimeError) as exc:

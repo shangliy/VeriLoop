@@ -90,3 +90,16 @@ The first command ranks up to three sentences in each hash-checked source using 
 With the model enabled, the original quote retains its own NLI result. The retrieval result adds a separate prediction for candidates joined in source order and a SHA-256 digest of the joined UTF-8 excerpt. Identical excerpt and claim pairs share a model call. Neither result changes the gate or replaces the registered evidence.
 
 Inspect the surrounding paragraphs, especially for multiple premises or exclusions. The English-oriented splitter may break on abbreviations or miss unspaced boundaries. Rankings were [evaluated on pre-segmented abstracts](../eval/phase12/README.md), with no evidence of comparable accuracy on long documents.
+
+### Cross-sentence and paragraph context
+
+```sh
+python veriloop source-audit -w "$ws" --context sentence
+python veriloop source-audit -w "$ws" --context paragraph
+```
+
+Choose one context mode or the original three-sentence `--locate` mode. Both context modes list up to six positive-scoring matches under `triage.entries.<id>.retrieval`. Inspect `line`, `end_line` and the one-based sentence number when present. Paragraph mode merges consecutive nonempty lines. Blank lines separate paragraphs. Markdown headings separate sections and are omitted. Sentence mode treats blank lines as boundaries for neighbor hints. A source without paragraph breaks can yield one large paragraph.
+
+The `cues` field highlights contrast, limited scope and uncertainty. Inspect `adjacent_cues` for immediately preceding or following unranked text and `near_ranks` for the relevant matches. These English and Chinese expressions are hints, and lexical matching is limited on unsegmented text. Review the original, especially for implicit conditions. The output includes source text. With `--nli-dir`, only the ranked matches in document order enter the additional model prediction. Hints remain separate. Overlength input is skipped. The registered quote, audit requirements and gate decision remain unchanged.
+
+[Full-paper replay](../eval/phase13/README.md) measured paragraph retrieval with known papers and supplied paragraph boundaries. Reconstructing paragraphs from local text and displaying hints can change the user experience and review cost.

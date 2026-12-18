@@ -127,3 +127,75 @@ def context(sentences, claim, sections):
         )
         for i in anchors + additions
     ]
+
+
+def source_units(text, unit):
+    """Map one-based physical locations to sentences or blank-line separated paragraphs."""
+    if unit not in ("sentence", "paragraph"):
+        raise ValueError("expected sentence or paragraph")
+    section = 0
+    units = []
+    for line, raw in enumerate(text.splitlines(), 1):
+        stripped = raw.strip()
+        if not stripped:
+            if unit == "sentence":
+                section += 1
+            continue
+        if re.match(r"^#{1,6}\s+", stripped):
+            section += 1
+            continue
+        if unit == "sentence":
+            for number, s in enumerate(split(stripped), 1):
+                units.append(
+                    dict(
+                        line=line,
+                        end_line=line,
+                        sentence=number,
+                        section=section,
+                        text=s,
+                    )
+                )
+        elif units and units[-1]["end_line"] == line - 1:
+            units[-1]["end_line"] = line
+            units[-1]["text"] += " " + stripped
+        else:
+            units.append(dict(line=line, end_line=line, section=section, text=stripped))
+    return units
+
+
+def navigation(text, claim, registered_line, unit):
+    """Preserve six BM25 hits and show immediate caveats separately from model input."""
+    units = source_units(text, unit)
+    texts = [u["text"] for u in units]
+    ranked = locate(texts, claim, limit=6)
+    ranks = {i: rank for rank, i in enumerate(ranked, 1)}
+
+    def entry(i):
+        item = units[i]
+        return dict(
+            line=item["line"],
+            end_line=item["end_line"],
+            **({"sentence": item["sentence"]} if unit == "sentence" else {}),
+            registered_line=item["line"] <= registered_line <= item["end_line"],
+            cues=cues(texts[i]),
+            text=texts[i],
+        )
+
+    matches = [dict(rank=ranks[i], **entry(i)) for i in ranked]
+    adjacent = {}
+    for i in ranked:
+        for j in (i - 1, i + 1):
+            if (
+                0 <= j < len(units)
+                and j not in ranks
+                and units[j]["section"] == units[i]["section"]
+                and cues(texts[j])
+            ):
+                adjacent.setdefault(j, []).append(ranks[i])
+    notes = [dict(near_ranks=adjacent[j], **entry(j)) for j in sorted(adjacent)]
+    return dict(
+        unit=unit,
+        status="CANDIDATES" if matches else "NO_MATCH",
+        matches=matches,
+        adjacent_cues=notes,
+    ), excerpt(texts, ranked)

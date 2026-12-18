@@ -1,0 +1,132 @@
+{
+  "qasper": {
+    "total": 1005,
+    "excluded": 207,
+    "all": {
+      "three": {
+        "n": 798,
+        "complete": 274,
+        "any": 360,
+        "units": 2372,
+        "words": 234560,
+        "gained": 0,
+        "lost": 119
+      },
+      "six": {
+        "n": 798,
+        "complete": 393,
+        "any": 508,
+        "units": 4662,
+        "words": 472494,
+        "gained": 0,
+        "lost": 0
+      },
+      "context": {
+        "n": 798,
+        "complete": 354,
+        "any": 443,
+        "units": 4731,
+        "words": 449750,
+        "gained": 44,
+        "lost": 83
+      }
+    },
+    "multi": {
+      "three": {
+        "n": 158,
+        "complete": 10,
+        "any": 71,
+        "units": 471,
+        "words": 42686,
+        "gained": 0,
+        "lost": 10
+      },
+      "six": {
+        "n": 158,
+        "complete": 20,
+        "any": 105,
+        "units": 920,
+        "words": 87057,
+        "gained": 0,
+        "lost": 0
+      },
+      "context": {
+        "n": 158,
+        "complete": 19,
+        "any": 90,
+        "units": 936,
+        "words": 83079,
+        "gained": 7,
+        "lost": 8
+      }
+    }
+  },
+  "answers": {
+    "usable": 1283,
+    "unmapped_or_ambiguous": 269,
+    "unanswerable": 163,
+    "empty": 49
+  },
+  "development": {
+    "total": 367,
+    "excluded": 0,
+    "all": {
+      "three": {
+        "n": 367,
+        "complete": 305,
+        "any": 318,
+        "units": 1090,
+        "words": 29271,
+        "gained": 0,
+        "lost": 44
+      },
+      "six": {
+        "n": 367,
+        "complete": 349,
+        "any": 353,
+        "units": 2033,
+        "words": 52849,
+        "gained": 0,
+        "lost": 0
+      },
+      "context": {
+        "n": 367,
+        "complete": 335,
+        "any": 345,
+        "units": 2101,
+        "words": 52888,
+        "gained": 6,
+        "lost": 20
+      }
+    },
+    "multi": {
+      "three": {
+        "n": 23,
+        "complete": 7,
+        "any": 20,
+        "units": 67,
+        "words": 1652,
+        "gained": 0,
+        "lost": 10
+      },
+      "six": {
+        "n": 23,
+        "complete": 17,
+        "any": 21,
+        "units": 120,
+        "words": 3022,
+        "gained": 0,
+        "lost": 0
+      },
+      "context": {
+        "n": 23,
+        "complete": 14,
+        "any": 22,
+        "units": 132,
+        "words": 3145,
+        "gained": 0,
+        "lost": 3
+      }
+    }
+  }
+}
