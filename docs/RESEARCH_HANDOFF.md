@@ -59,3 +59,21 @@ The opinion client connects directly to loopback, without HTTP proxies or redire
 ### External citation screening
 
 The [SciCiteVal replay](../eval/phase10/README.md) tests wording rules and a separate offline DeBERTa classifier. It does not evaluate the Ollama prompt. On 302 correct citations, combining the two screens sent 252 to review. Read the cited sentence in context before escalating a negation mismatch. A neutral model response leaves support unresolved. The study changes no gate decisions.
+
+### Optional local triage
+
+```sh
+python veriloop source-audit -w examples/research-handoff --triage
+python veriloop source-audit -w examples/research-handoff --nli-dir "$MODEL"
+```
+
+The first command needs only the standard library. It attaches `triage.entries` to the existing audit. Flags describe numbers, causal language, negation and direction. The screen recognizes common author-year citations, explicit reference lists, TeX citation commands and a small set of bibliographic cues. It preserves bare years and ambiguous measurements. It selects a local clause for polarity and causal wording only when one clause matches at least two distinct English content terms, covers at least half the claim terms and scores strictly above all alternatives. Otherwise it compares the full passage. These are lexical heuristics. Inspect ambiguous years, bracketed values and compound sentences manually.
+
+The second command also runs a trusted local [DeBERTa snapshot](https://huggingface.co/cross-encoder/nli-deberta-v3-base/tree/6c749ce3425cd33b46d187e45b92bbf96ee12ec7) matching the [pinned files](../eval/phase10/model.sha256). Set MODEL to its directory. Use PyTorch and Transformers as described in the [Phase 10 replay](../eval/phase10/README.md). No downloads are requested during classification. Each registered quote and claim is passed to the classifier. The score array uses contradiction, entailment, neutral order.
+
+* CONTRADICTION calls for urgent human review.
+* NEUTRAL leaves support unresolved. Inspect the complete paper and evidence context.
+* ENTAILMENT indicates model agreement. The reviewer remains responsible for the citation.
+* TRUNCATED indicates more than 512 tokens. Inference is skipped to avoid silently dropping evidence.
+
+The original decision and exit code remain in force for successful triage. Blocked audits skip inference. Missing model files, mismatched digests and changed evidence make the requested run fail. No claim ledger or manuscript is edited. See [external validation](../eval/phase11/README.md).

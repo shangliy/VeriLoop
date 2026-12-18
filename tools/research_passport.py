@@ -177,6 +177,35 @@ def patch(ws, a):
     return dict(decision="PASS", applied=a.apply, **item)
 
 
+def with_triage(ws, result, folder=None):
+    """Attach diagnostic signals without replacing existing decisions."""
+    from tools.source_triage import classify, wording, verify_files
+
+    if result["decision"] == "BLOCK":
+        return result
+    raw = source_path(ws, source_audit.SPEC).read_bytes()
+    require(digest(raw) == result["spec_sha256"], "claim specification changed")
+    items = parse_json(raw)["claims"]
+    pairs = [(item["quote"], item["text"]) for item in items]
+    signals = [wording(*pair) for pair in pairs]
+    extra = dict(advisory_only=True, entries={})
+    if folder is not None:
+        votes = classify(folder, pairs)
+        extra["model_manifest_sha256"] = verify_files(folder)
+        for signal, vote in zip(signals, votes, strict=True):
+            signal["nli"] = vote
+    for item, signal in zip(items, signals, strict=True):
+        gate = result["entries"][item["id"]]["decision"]
+        signal["gate_decision"] = gate
+        if gate == "REVIEW" and not signal["flags"]:
+            signal["notice"] = (
+                "Original review remains required even without local wording flags."
+            )
+        extra["entries"][item["id"]] = signal
+    require(source_audit.audit(ws) == result, "claim or source changed during triage")
+    return dict(result, triage=extra)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="action", required=True)
@@ -189,7 +218,16 @@ def main():
     for name in ("file", "sha256", "old", "new", "reason"):
         edit.add_argument("--" + name, required=True)
     edit.add_argument("--apply", action="store_true")
-    for cmd in (rec, edit, subs.add_parser("status"), subs.add_parser("source-audit")):
+    audit = subs.add_parser("source-audit")
+    audit.add_argument(
+        "--triage", action="store_true", help="Show advisory local wording checks"
+    )
+    audit.add_argument(
+        "--nli-dir",
+        type=Path,
+        help="Also screen registered claim excerpts with a pinned offline DeBERTa snapshot",
+    )
+    for cmd in (rec, edit, subs.add_parser("status"), audit):
         cmd.add_argument("-w", "--workspace", default=".", type=Path)
     a = parser.parse_args()
     ws = a.workspace.resolve()
@@ -202,6 +240,11 @@ def main():
             result = status(ws)
         else:
             result = source_audit.verify(ws)
+            if a.triage or a.nli_dir:
+                try:
+                    result = with_triage(ws, result, a.nli_dir)
+                except (ImportError, RuntimeError) as exc:
+                    parser.error(f"offline triage unavailable: {exc}")
     except (ValueError, TypeError, KeyError, OSError, RuntimeError) as exc:
         result = dict(decision="BLOCK", error=str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -1,0 +1,39 @@
+{
+  "overlap": {
+    "prior_fields": 1328,
+    "current_fields": 562,
+    "exact_matches": 0
+  },
+  "results": {
+    "SUPPORT": {
+      "n": 138,
+      "baseline": 69,
+      "candidate": 54,
+      "added": 2,
+      "removed": 17,
+      "localized": 43,
+      "metadata_removed": 0,
+      "nli": {
+        "ENTAILMENT": 44,
+        "NEUTRAL": 87,
+        "CONTRADICTION": 7,
+        "TRUNCATED": 0
+      }
+    },
+    "CONTRADICT": {
+      "n": 71,
+      "baseline": 52,
+      "candidate": 40,
+      "added": 0,
+      "removed": 12,
+      "localized": 21,
+      "metadata_removed": 0,
+      "nli": {
+        "ENTAILMENT": 3,
+        "NEUTRAL": 25,
+        "CONTRADICTION": 43,
+        "TRUNCATED": 0
+      }
+    }
+  }
+}
