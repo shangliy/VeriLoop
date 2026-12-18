@@ -136,10 +136,15 @@ class PaperDraw(unittest.TestCase):
     def test_reference_pages(self):
         from tools.paperdraw import manuscript, figure_map
 
-        sources = sorted((ROOT / "paper/figures").glob("fig*.pdf"))
+        figures = dict(
+            zip(
+                (3, 5, 6, 7),
+                sorted((ROOT / "paper/figures").glob("fig*.pdf")),
+                strict=True,
+            )
+        )
         with tempfile.TemporaryDirectory() as td:
-            for name, first in (("main", 2), ("main_icml2027", 3)):
-                figures = dict(zip((first, 5, 6, 7), sources, strict=True))
+            for name in ("main", "main_icml2027"):
                 report = manuscript(
                     ROOT / f"paper/{name}.pdf", Path(td) / name, "Lexend", [], figures
                 )

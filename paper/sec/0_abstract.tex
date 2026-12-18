@@ -1,9 +1,8 @@
 \begin{abstract}
-A research agent can finish an experiment and still let held-out outcomes influence model selection. Can inexpensive checks identify such failures before a human or model reviews the work?
+An experiment can finish successfully even when held-out outcomes influence model selection, raising the question of which errors automated checks can catch before review.
 We present \textbf{VeriLoop}, which records the evidence behind research claims, checks code and reported numbers, and gives read-only reviewers the same frozen artifacts.
 Across sixteen frozen workspaces, mechanical checks flag five of seven defective runs, but only four flags identify the actual defect, all in constructed examples.
-Codex flagged all seven defective workspaces when given the artifacts alone. Adding mechanical blocks to its verdicts also blocked two of nine clean workspaces.
+Codex flagged all seven defective workspaces and cleared all nine clean ones, while combining its verdicts with mechanical blocks rejected two clean workspaces without catching any additional defects.
 Of eighteen completed unseen tasks, twelve contain eligible numbers and three of 289 checked decimals trigger alerts, with no known trap defects available to estimate recall.
-Deterministic checks pass 240 development fixtures, and rollback corrects eight injected regressions in twenty scripted trajectories.
-We publicly release all locked verification gates, frozen benchmarks, forensic CSVs, and zero-override aggregators in \RepoRef.
+To support replication, we release the frozen workspaces, verification scripts and results in \RepoRef, including 240 development fixtures and twenty scripted trajectories in which rollback corrects eight injected regressions.
 \end{abstract}
