@@ -1,4 +1,4 @@
-"""Make two print-size alternatives from a percentage table or inspect a PDF."""
+"""Compare printed plots and inspect figures inside the compiled manuscript."""
 
 import argparse
 import csv
@@ -78,6 +78,8 @@ def table(labels, headings, values, path, style="dots", width=WIDTH, colors=COLO
         raise ValueError(
             "labels do not fit at printed size; shorten names or increase width"
         )
+    if style == "matrix":
+        return compact_table(labels, headings, values, path, step, label_width)
     c = fk.Canvas(37 + len(labels) * 20)
     c.text(3, 13, "Method", 8, "bold", color=INK)
     c.text(3, 26, "Percent", 7.4, color=MUTED)
@@ -165,6 +167,102 @@ def parse(raw):
     return labels, headings, values
 
 
+def compact_table(labels, headings, values, path, step, label_width):
+    """A compact alternative with redundant value labels and linear colour intensity."""
+    c = fk.Canvas(26 + 15 * len(labels))
+    c.text(3, 13, "Method", 8, "bold", color=INK)
+    for j, h in enumerate(headings):
+        c.text(label_width + (j + 0.5) * step, 13, h, 8, "bold", ha="center", color=INK)
+    c.rule(0, c.W, 18, color=GRID)
+    for i, (label, row) in enumerate(zip(labels, values)):
+        y = 27 + 15 * i
+        c.text(3, y + 2.6, label, 8, color=INK)
+        for j, v in enumerate(row):
+            x = label_width + j * step
+            rect(
+                c, x + 1, y - 7, step - 2, 14, fk.tint(COLORS[0], 0.97 - 0.48 * v / 100)
+            )
+            c.text(
+                x + step / 2, y + 2.6, f"{v:.1f}%", 7.7, "bold", ha="center", color=INK
+            )
+    write(c, path)
+
+
+def recommend(plots, n, m, choice):
+    # Never let a layout preference override a failed check.
+    preference = "matrix" if n >= 10 and m >= 2 else "bars" if m == 1 else "dots"
+    eligible = [r for r in plots if not any(f[0] == "ERROR" for f in r["findings"])]
+    if choice != "auto":
+        eligible = [r for r in eligible if r["file"] == choice + ".pdf"]
+    if not eligible:
+        return None
+    best = min(
+        eligible, key=lambda r: (len(r["findings"]), r["file"] != preference + ".pdf")
+    )
+    return best["file"]
+
+
+def manuscript(pdf, out, font, expected):
+    """Check extractable figure text after placement, including TeX scaling."""
+    import pymupdf
+
+    raw = pdf.read_bytes()
+    report = dict(
+        pdf_sha256=hashlib.sha256(raw).hexdigest(), font=font, pages=[], findings=[]
+    )
+    if not font.strip():
+        raise ValueError("font filter must be nonempty")
+    with pymupdf.open(stream=raw, filetype="pdf") as doc:
+        report["total_pages"] = len(doc)
+        out.mkdir(parents=True, exist_ok=False)
+        for page in doc:
+            spans = [
+                s
+                for b in page.get_text(
+                    "dict", flags=pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES
+                )["blocks"]
+                for line in b.get("lines", [])
+                for s in line["spans"]
+                if font.casefold() in s["font"].casefold() and s["text"].strip()
+            ]
+            if not spans:
+                continue
+            num = page.number + 1
+            size = min(s["size"] for s in spans)
+            if size < fk.MIN_TYPE - 0.05:
+                report["findings"].append(
+                    [
+                        "ERROR",
+                        "type",
+                        f"page {num}: {size:.2f} pt below {fk.MIN_TYPE:g} pt",
+                    ]
+                )
+            filename = f"page-{num:03d}.png"
+            page.get_pixmap(
+                matrix=pymupdf.Matrix(
+                    1400 / max(page.rect.width, page.rect.height),
+                    1400 / max(page.rect.width, page.rect.height),
+                )
+            ).save(out / filename)
+            report["pages"].append(
+                dict(
+                    page=num, spans=len(spans), min_pt=round(size, 3), preview=filename
+                )
+            )
+    seen = {p["page"] for p in report["pages"]}
+    if not seen:
+        report["findings"].append(["ERROR", "coverage", "no matching text spans"])
+    if expected and (set(expected) - seen):
+        report["findings"].append(
+            [
+                "ERROR",
+                "coverage",
+                f"missing expected pages {sorted(set(expected) - seen)}",
+            ]
+        )
+    return report
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="mode", required=True)
@@ -176,25 +274,45 @@ def main():
         )
         if mode == "plot":
             arg.add_argument("--out", type=Path, required=True)
+            arg.add_argument(
+                "--pick", choices=("auto", "dots", "bars", "matrix"), default="auto"
+            )
+    proof = sub.add_parser("manuscript")
+    proof.add_argument("input", type=Path)
+    proof.add_argument("--font", default="Lexend")
+    proof.add_argument("--expect-pages", type=int, nargs="+")
+    proof.add_argument("--out", required=True, type=Path)
     a = p.parse_args()
-    if not 100 <= a.width <= 1000:
+    if a.mode != "manuscript" and not 100 <= a.width <= 1000:
         p.error("width must be between 100 and 1000 pt")
     try:
+        if a.mode == "manuscript":
+            report = manuscript(a.input, a.out, a.font, a.expect_pages)
+            (a.out / "checks.json").write_text(json.dumps(report, indent=2) + "\n")
+            print(json.dumps(report, indent=2))
+            return int(bool(report["findings"]))
         if a.mode == "plot":
             raw = a.input.read_bytes()
             data = parse(raw)
             a.out.mkdir(parents=True, exist_ok=False)
             items = []
-            for style in ("dots", "bars"):
+            for style in ("dots", "bars", "matrix"):
                 pdf = a.out / (style + ".pdf")
                 table(*data, pdf, style, a.width)
                 items.append((style.title(), pdf))
-            preview(items, a.out / "compare.png")
+            preview(items, a.out / "compare.png", columns=3)
             report = dict(
                 csv_sha256=hashlib.sha256(raw).hexdigest(),
                 width=a.width,
                 plots=[review(pdf, a.width) for _, pdf in items],
             )
+            report["pick"] = a.pick
+            winner = recommend(report["plots"], len(data[0]), len(data[1]), a.pick)
+            report["selected"] = winner
+            if winner:
+                selected = (a.out / winner).read_bytes()
+                report["selected_sha256"] = hashlib.sha256(selected).hexdigest()
+                (a.out / "selected.pdf").write_bytes(selected)
             (a.out / "checks.json").write_text(json.dumps(report, indent=2) + "\n")
         else:
             report = dict(plots=[review(a.input, a.width)])

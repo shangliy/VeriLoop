@@ -47,3 +47,9 @@ before=$(python -c 'import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],"rb
 Review the preview, then repeat with --apply. Only an unambiguous byte span in a Markdown, LaTeX or text file can be replaced. The receipt in .veriloop-revisions stores both text blocks, their location, reason, before and after file hashes and retained original byte fraction. Protect receipts as manuscript data. The replacement uses an atomic file rename. Use one editor at a time. A stale digest or duplicate target blocks the patch. Even a title edit invalidates the old report digest. Review the change, refresh affected anchors and decisions, rerun the gate and record a new handoff. Never refresh a recorded digest just to clear an error.
 
 Design references include [rw-research-passport](https://github.com/ozrwayne/rw-research-skill/blob/main/skills/rw-research-passport/SKILL.md), [rw-claim-audit](https://github.com/ozrwayne/rw-research-skill/blob/main/skills/rw-claim-audit/SKILL.md) and [rw-revision-patch](https://github.com/ozrwayne/rw-research-skill/blob/main/skills/rw-revision-patch/SKILL.md). This implementation uses VeriLoop's own schemas.
+
+## Optional local second opinion
+
+Run `python veriloop source-opinion -w "$ws" --model qwen2.5:3b` with a locally installed model served by Ollama on 127.0.0.1 port 11434. The command sends each registered excerpt and claim to that service. Use a trusted local model and server for private work. It refuses an already blocked audit and rechecks material freshness after generation.
+
+The short prompt from the [ten-case comparison](../eval/phase7/README.md) produces an advisory JSON record. REVIEW asks for human inspection. UNRESOLVED indicates an unusable response. NO_OBJECTION only records that this model saw no conflict. The command never writes the ledger, changes a gate result or supplies the required reviewer rationale. Review the full original passage before accepting a paraphrase.

@@ -64,5 +64,51 @@
       "previous": "23293261a0190a147147d63aeecb93e7ffaceb278963666a1071045cbe44b269"
     },
     "sha256": "eda8e1ab4412383531859661afafed1997843ae1442fb3d158bf28325f7e0e07"
+  },
+  {
+    "body": {
+      "automatic": [],
+      "created": "2026-12-18T01:46:38.014843+00:00",
+      "files": {
+        ".github/workflows/attest-replay.yml": "1b0ed790c8748347998fba4e6af1a12e836dc5a4073d2415eefbaf24158868e1",
+        "KERNEL.md": "69b04cfca7ea26c06f9cc211a1070c614292bf22eaa14d031812fb88731fdf21",
+        "docs/PAPERDRAW.md": "a2478a02c19a790352003979a01b499c0f85cb54804b29cb425c8db307d51adb",
+        "docs/RESEARCH_HANDOFF.md": "556c72d4b87c5840cde8c8b6ecfd6847995e137df53d11dd00d0c069b5c065e0",
+        "eval/arena_mountaincar/receipt.json": "c5e61de691b3c2198a743507d746adeb148e9740b5496e57391c1baf203c5182",
+        "eval/independent/local-replay.json": "6261f707356188fab87f7cacc099cf2cb55d091dd9047f1cedf1f51051107128",
+        "eval/phase5/demo.pub": "64e58487b8dbea4fda126b9ed82feb79a8b3cf8bacb3a1d4ec0e60bbae30c3dd",
+        "eval/phase5/demo.signature.json": "518c900dac8b80641657a13c9d0443e19c03d78a3da7e4ccb60fe8587284af25",
+        "eval/phase5/environment.json": "824b5a4efffcef4afba784e90f48bf9d14334543e1294d1bd80be1df8c112a78",
+        "eval/phase5/receipts.json": "abc4fe0d8c6e66191e3f9d5c60115a25a9ef54571e15221e57548339618a97d6",
+        "eval/phase6/archive.json": "328dc8380d52e2bc4360a9d28c0a4a23ada9252a59ab7322c6ecc0d11f2015cc",
+        "eval/phase6/pilot.jsonl": "df496e8b6a521e4af80eab55f7df1a3536c38409b27311fc14a100255277e95d",
+        "eval/phase6/summary.json": "08a441a3bb72abcd1474bd7736ed2ccd6f008c521025a4f8fe2bd896f260395e",
+        "eval/phase7/README.md": "c95497e7ad64a29411ce9cc5f83b2a0105107b6db47f6554110196f3abf1d776",
+        "eval/phase7/compare.py": "c93e5404905f32e845c3982080b9926e10ce7e870cae48d276f52719a18b01e4",
+        "eval/phase7/icml-placement.json": "bfa5390cf620a0f6b853b64df9f104d269283a0b4d81a1e42a94ea6288d29292",
+        "eval/phase7/opinions.jsonl": "77a34cb3fd4c29a41d023eb8a404092972f9b06e6db4f99ed664881608701d4e",
+        "eval/phase7/summary.json": "432890b2269e266f06fe73a0899950c0e8e5c4913c9786f3fb62a030fc8840d7",
+        "eval/workflow_comparison/compare.py": "b747b5d3be3c8085cb36e6dcada2f6d26a323ad6a6443e72c270075c9f0f13e6",
+        "eval/workflow_comparison/results.json": "8e468cd8954411fccb5f23c8d0b40a9106af535756bbdf74e038e989160c9ad9",
+        "paper/main_icml2027.pdf": "3868cdf6cd13ed43b3d048956d02da13e1154a9cf99e6e894103bc44bf1e2c8a",
+        "tools/ci_replay.py": "2d339b1987d2f7059e1b3d0f92d7746247e2e8f0172f023e3fe2064d962621a9",
+        "tools/paperdraw.py": "0dcbeb20a7acdc25a676eb6d61c90c0fb562fa0cce5f9e2dbe9e8cb0c6fb3b8b",
+        "tools/research_orchestrator.py": "34f323c7c86c7bf14ce8e522e0169b13fee66c5b29c07e79c4a9ce61ef66242d",
+        "tools/research_passport.py": "e57ff3dc170bb382a8b7335275b4cda097dfbb6d827c4f99c046be81a59bf25d",
+        "tools/source_audit.py": "2695470d8b7fbe3fe9f118022cb978fa52de936fa7fc30b35dd997dd483a0012",
+        "tools/source_opinion.py": "f50ea6f1e1ef63c0af745cc832f05d7c1e48ea6a1da9f82649fdfb715e10a123",
+        "tools/verifiable_gate.py": "385375819b66cf9a812919d4c894447f53834d7be427af90b2e0df7644e8b7a9",
+        "veriloop_write/core.py": "0d55ce750f6b37e174a4c154aa56f594594d48239f32577026ba4535ffc0d5d5"
+      },
+      "handoff": {
+        "decision": "本地 20 次对照完成。短提示误报 0/5，扩展提示 5/5。模型仅作复核建议。成稿四个匹配页最小图中文字为 7.3 磅。",
+        "next": "独立标注自然缺陷，复核不同模型的误报和漏报。",
+        "question": "模型复核会否误拦，图表在双栏成稿中是否可读？",
+        "stop": "输入或模型变化后重新验证。未经验签的本地回执只作 T0 记录。",
+        "unknown": "构造样本未测量自然缺陷的表现。字体匹配无法检查栅格文字。"
+      },
+      "previous": "eda8e1ab4412383531859661afafed1997843ae1442fb3d158bf28325f7e0e07"
+    },
+    "sha256": "ab00e651695fdc0963a4d8cd483e1f79441a292695d1959fd3fcbd11fbd7bc21"
   }
 ]

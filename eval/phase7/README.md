@@ -5,3 +5,14 @@ Freeze this code before inference. Evaluate the remaining ten sci_token rows fro
 Run both prompts once on the same source and claim, alternating order. Fix the Phase 6 Qwen model digest, CPU settings, seed, output schema and context limit. Primary outcome is unnecessary referrals on five clean claims. Also report referrals on three swapped splits and two unsupported causal claims. Count invalid or truncated answers separately. No retries or prompt selection on these ten tasks. Keep model responses advisory even if they appear accurate.
 
 Run `python eval/phase7/compare.py --run /tmp/opinions.jsonl` with local Ollama. Score with `python eval/phase7/compare.py --summary /tmp/opinions.jsonl`.
+
+## First run
+
+The code was committed locally as 16adf5c before the 20 requests. The [receipts](opinions.jsonl) and [summary](summary.json) are local observations. No remote model attestation was performed.
+
+| Prompt | Unnecessary review / 5 clean | Split swaps referred / 3 | Causal overclaims referred / 2 | Unresolved / 10 |
+|---|---:|---:|---:|---:|
+| Extended | 5 | 3 | 2 | 0 |
+| Direct | 0 | 3 | 2 | 0 |
+
+The longer instruction referred every example. The short prompt separated the ten cases on this model. Five clean cases leave considerable uncertainty about the false referral rate. This single template family and seed do not establish reliability on natural defects or other models. Neither prompt can authorize release.

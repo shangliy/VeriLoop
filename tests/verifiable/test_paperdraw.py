@@ -44,8 +44,16 @@ class PaperDraw(unittest.TestCase):
                 result["csv_sha256"], hashlib.sha256(csv.read_bytes()).hexdigest()
             )
             self.assertEqual(result, json.loads((out / "checks.json").read_text()))
-            self.assertEqual([r["findings"] for r in result["plots"]], [[], []])
-            for name in ["compare.png", "dots.pdf", "bars.pdf"]:
+            self.assertEqual([r["findings"] for r in result["plots"]], [[], [], []])
+            self.assertEqual(result["selected"], "dots.pdf")
+            self.assertEqual(
+                (out / "selected.pdf").read_bytes(), (out / "dots.pdf").read_bytes()
+            )
+            self.assertEqual(
+                result["selected_sha256"],
+                hashlib.sha256((out / "selected.pdf").read_bytes()).hexdigest(),
+            )
+            for name in ["compare.png", "matrix.pdf", "dots.pdf", "bars.pdf"]:
                 self.assertGreater((out / name).stat().st_size, 1000)
             self.assertNotEqual(
                 subprocess.run(cmd, cwd=td, capture_output=True).returncode, 0
@@ -63,3 +71,38 @@ class PaperDraw(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 parse(s.encode())
+
+    def test_pick(self):
+        from tools.paperdraw import recommend
+
+        plots = [dict(file=f"{s}.pdf", findings=[]) for s in ("dots", "bars", "matrix")]
+        self.assertEqual(recommend(plots, 10, 3, "auto"), "matrix.pdf")
+        self.assertEqual(recommend(plots, 3, 1, "auto"), "bars.pdf")
+        self.assertEqual(recommend(plots, 3, 2, "matrix"), "matrix.pdf")
+        plots[2]["findings"] = [("ERROR", "type", "tiny")]
+        self.assertIsNone(recommend(plots, 10, 3, "matrix"))
+        self.assertNotEqual(recommend(plots, 10, 3, "auto"), "matrix.pdf")
+
+    def test_placement(self):
+        import pymupdf
+        from tools.paperdraw import manuscript
+
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td)
+            checked = manuscript(
+                ROOT / "paper/main_icml2027.pdf", out / "proof", "Lexend", [3, 5, 6, 7]
+            )
+            self.assertFalse(checked["findings"])
+            self.assertEqual([r["page"] for r in checked["pages"]], [3, 5, 6, 7])
+            with (
+                pymupdf.open(ROOT / "paper/figures/fig2_main_benchmark.pdf") as src,
+                pymupdf.open() as doc,
+            ):
+                page = doc.new_page()
+                page.show_pdf_page(pymupdf.Rect(0, 0, 200, 80), src, 0)
+                doc.save(out / "tiny.pdf")
+            issues = manuscript(out / "tiny.pdf", out / "tiny", "Lexend", [1, 2])
+            self.assertEqual({i[1] for i in issues["findings"]}, {"type", "coverage"})
+            self.assertTrue(
+                manuscript(out / "tiny.pdf", out / "missing", "Other", [])["findings"]
+            )
