@@ -77,3 +77,16 @@ The second command also runs a trusted local [DeBERTa snapshot](https://huggingf
 * TRUNCATED indicates more than 512 tokens. Inference is skipped to avoid silently dropping evidence.
 
 The original decision and exit code remain in force for successful triage. Blocked audits skip inference. Missing model files, mismatched digests and changed evidence make the requested run fail. No claim ledger or manuscript is edited. See [external validation](../eval/phase11/README.md).
+
+### Find candidate evidence in the registered source
+
+```sh
+python veriloop source-audit -w examples/research-handoff --locate
+python veriloop source-audit -w "$ws" --locate --nli-dir "$MODEL"
+```
+
+The first command ranks up to three sentences in each hash-checked source using BM25. Look under `triage.entries.<id>.retrieval.matches`. Line numbers and sentence positions within lines start at one. The list uses relevance order. The `registered_line` flag indicates a shared line with the registered quote. A matching line does not imply that the candidate covers the whole quote. NO_MATCH means there was no positive lexical match. Output includes source text, so keep it private for unpublished work.
+
+With the model enabled, the original quote retains its own NLI result. The retrieval result adds a separate prediction for candidates joined in source order and a SHA-256 digest of the joined UTF-8 excerpt. Identical excerpt and claim pairs share a model call. Neither result changes the gate or replaces the registered evidence.
+
+Inspect the surrounding paragraphs, especially for multiple premises or exclusions. The English-oriented splitter may break on abbreviations or miss unspaced boundaries. Rankings were [evaluated on pre-segmented abstracts](../eval/phase12/README.md), with no evidence of comparable accuracy on long documents.

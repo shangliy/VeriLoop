@@ -177,7 +177,37 @@ def patch(ws, a):
     return dict(decision="PASS", applied=a.apply, **item)
 
 
-def with_triage(ws, result, folder=None):
+def locate_candidates(ws, item):
+    """Keep original one-based source coordinates for each candidate sentence."""
+    from tools.evidence_sentences import split, locate, excerpt
+
+    raw = source_path(ws, item["source"]).read_bytes()
+    require(digest(raw) == item["source_sha256"], "source changed before localization")
+    indexed = [
+        (line_no, number, text)
+        for line_no, line in enumerate(raw.decode().splitlines(), 1)
+        for number, text in enumerate(split(line), 1)
+    ]
+    sentences = [t for _, _, t in indexed]
+    ranked = locate(sentences, item["text"])
+    matches = []
+    for rank, i in enumerate(ranked, 1):
+        line, number, text = indexed[i]
+        matches.append(
+            dict(
+                rank=rank,
+                line=line,
+                sentence=number,
+                text=text,
+                registered_line=line == item["source_line"],
+            )
+        )
+    return dict(
+        status="CANDIDATES" if matches else "NO_MATCH", matches=matches
+    ), excerpt(sentences, ranked)
+
+
+def with_triage(ws, result, folder=None, locate=False):
     """Attach diagnostic signals without replacing existing decisions."""
     from tools.source_triage import classify, wording, verify_files
 
@@ -189,11 +219,21 @@ def with_triage(ws, result, folder=None):
     pairs = [(item["quote"], item["text"]) for item in items]
     signals = [wording(*pair) for pair in pairs]
     extra = dict(advisory_only=True, entries={})
+    targets = list(signals)
+    if locate:
+        for item, signal in zip(items, signals, strict=True):
+            candidates, text = locate_candidates(ws, item)
+            signal["retrieval"] = candidates
+            if text and folder is not None:
+                candidates["excerpt_sha256"] = digest(text.encode())
+                targets.append(candidates)
+                pairs.append((text, item["text"]))
     if folder is not None:
-        votes = classify(folder, pairs)
+        distinct = list(dict.fromkeys(pairs))
+        votes = dict(zip(distinct, classify(folder, distinct), strict=True))
         extra["model_manifest_sha256"] = verify_files(folder)
-        for signal, vote in zip(signals, votes, strict=True):
-            signal["nli"] = vote
+        for target, pair in zip(targets, pairs, strict=True):
+            target["nli"] = votes[pair]
     for item, signal in zip(items, signals, strict=True):
         gate = result["entries"][item["id"]]["decision"]
         signal["gate_decision"] = gate
@@ -223,6 +263,11 @@ def main():
         "--triage", action="store_true", help="Show advisory local wording checks"
     )
     audit.add_argument(
+        "--locate",
+        action="store_true",
+        help="Find up to three candidate sentences in each verified source without changing the registered quote",
+    )
+    audit.add_argument(
         "--nli-dir",
         type=Path,
         help="Also screen registered claim excerpts with a pinned offline DeBERTa snapshot",
@@ -240,9 +285,9 @@ def main():
             result = status(ws)
         else:
             result = source_audit.verify(ws)
-            if a.triage or a.nli_dir:
+            if a.triage or a.nli_dir or a.locate:
                 try:
-                    result = with_triage(ws, result, a.nli_dir)
+                    result = with_triage(ws, result, a.nli_dir, a.locate)
                 except (ImportError, RuntimeError) as exc:
                     parser.error(f"offline triage unavailable: {exc}")
     except (ValueError, TypeError, KeyError, OSError, RuntimeError) as exc:

@@ -1,0 +1,95 @@
+{
+  "all": {
+    "pairs": 367,
+    "lead": {
+      "any": 111,
+      "complete": 103,
+      "sentences": 1101
+    },
+    "single": {
+      "any": 190,
+      "complete": 175,
+      "sentences": 365
+    },
+    "three": {
+      "any": 318,
+      "complete": 305,
+      "sentences": 1090
+    }
+  },
+  "multi": {
+    "pairs": 23,
+    "lead": {
+      "any": 8,
+      "complete": 3,
+      "sentences": 69
+    },
+    "single": {
+      "any": 13,
+      "complete": 0,
+      "sentences": 23
+    },
+    "three": {
+      "any": 20,
+      "complete": 7,
+      "sentences": 67
+    }
+  },
+  "no_match": 2,
+  "by_label": {
+    "SUPPORT": {
+      "pairs": 253,
+      "full": 134,
+      "model_pairs": 43,
+      "single": {
+        "referred": 50,
+        "added": 9,
+        "removed": 93,
+        "tokens": 2211,
+        "priority": 3,
+        "neutral": 27,
+        "entailment": 12,
+        "unresolved": 1,
+        "broad": 31
+      },
+      "three": {
+        "referred": 70,
+        "added": 1,
+        "removed": 65,
+        "tokens": 5285,
+        "priority": 2,
+        "neutral": 28,
+        "entailment": 12,
+        "unresolved": 1,
+        "broad": 31
+      }
+    },
+    "CONTRADICT": {
+      "pairs": 114,
+      "full": 75,
+      "model_pairs": 21,
+      "single": {
+        "referred": 42,
+        "added": 11,
+        "removed": 44,
+        "tokens": 1220,
+        "priority": 14,
+        "neutral": 6,
+        "entailment": 1,
+        "unresolved": 0,
+        "broad": 20
+      },
+      "three": {
+        "referred": 53,
+        "added": 5,
+        "removed": 27,
+        "tokens": 3050,
+        "priority": 16,
+        "neutral": 5,
+        "entailment": 0,
+        "unresolved": 0,
+        "broad": 21
+      }
+    }
+  }
+}
