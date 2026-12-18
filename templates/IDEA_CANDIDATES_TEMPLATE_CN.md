@@ -4,6 +4,8 @@
 >
 > 当前 idea 失败时（result-to-claim 为负，或需要转向），从这里选择下一个候选，而不是重新运行整个 idea 发现流程。
 
+如果暂时没有候选题目，可先填 [从复现到研究问题](REPLICATION_TO_QUESTION_CN.md)，把可区分的机制假设和确认实验带回候选池。
+
 ## 当前 Idea
 
 **进行中**: [Idea 名称] → 详见 `idea-stage/docs/research_contract.md`

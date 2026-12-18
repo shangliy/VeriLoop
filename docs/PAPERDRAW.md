@@ -88,3 +88,20 @@ python veriloop audit-pdf paper/main_icml2027.pdf --compile-log paper/main_icml2
 Use the actual build paths. The repository PDFs may have no local logs. Explicit log checking requires Poppler pdfinfo, a readable log, and a single supported output footer matching the PDF basename, page count and byte length. Missing or incompatible evidence and recognized undefined citation or reference warnings fail the audit. The JSON report includes the log digest. Metadata compatibility cannot prove that two files came from the same build.
 
 Without this option, the existing PDF text check still runs and a sibling log can supply overflow warnings. Use `--logs` for numerical evidence. The [archive comparison](../eval/phase9/README.md) illustrates when text alone misses unresolved references.
+
+## Read the paper through its figures
+
+```sh
+python veriloop paperdraw review paper/main_icml2027.tex --out reader-pass
+```
+
+Open reader-pass/index.html offline. The [companion example](../paper/out/guide-review/index.html) includes the abstract, main-text figures and captions, table captions and conclusion. The JSON report maps each float to its source file and line and records inspected PDF files, fonts and hashes. Preview images inside the page are raster thumbnails. Submit the original vector PDFs.
+
+This optional reading pass draws on the [Zhuang Liu Lab writing guide](https://github.com/zlab-princeton-internal/writing-guide/tree/bcdf2aa627551475868064df11443c7564502ce4) and [figure guide](https://github.com/zlab-princeton-internal/figure-guide/tree/26efd48245f8265dc2e8fe7f25e5e66acdbf0ffd). The implementation and examples are local. Use the target venue's formatting rules. The companion figures retain their embedded Lexend fonts.
+
+1. Read the abstract and state the central finding in one sentence. Point to the comparison that supports it. Check that the experimental unit, denominator and scope agree between the text and visual.
+2. Read the captions without the surrounding paragraphs. Identify the comparison, the encoded quantities and at least one important limitation. Short captions under 12 whitespace tokens get an editorial prompt. This local heuristic is a reminder, especially for English prose.
+3. Inspect each compiled page at final size. Check ticks, symbols, alignment and legend distinction in grayscale. Use the manuscript command for placement and size checks.
+4. Read the conclusion. Identify the decision a reader can make and the test that could change it. Check evidence behind citations separately.
+
+The command accepts trusted TeX projects. It follows local includes without running TeX. It handles common literal figure and table environments and PDF paths relative to the root manuscript directory. Macros, verbatim environments, subfigures, complex tables and custom layouts can be misread. It leaves unfamiliar macros visible. It stops before the bibliography or appendix, omits table bodies and previews only the first page of a PDF asset. It flags possible citation spacing issues, isolated subsections, missing labels, raster content and other review prompts. Notes are advisory. A clean report cannot certify scientific support or page layout.

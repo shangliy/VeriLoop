@@ -136,15 +136,10 @@ class PaperDraw(unittest.TestCase):
     def test_reference_pages(self):
         from tools.paperdraw import manuscript, figure_map
 
-        figures = dict(
-            zip(
-                (3, 5, 6, 7),
-                sorted((ROOT / "paper/figures").glob("fig*.pdf")),
-                strict=True,
-            )
-        )
+        sources = sorted((ROOT / "paper/figures").glob("fig*.pdf"))
         with tempfile.TemporaryDirectory() as td:
-            for name in ("main", "main_icml2027"):
+            for name, first in (("main", 2), ("main_icml2027", 3)):
+                figures = dict(zip((first, 5, 6, 7), sources, strict=True))
                 report = manuscript(
                     ROOT / f"paper/{name}.pdf", Path(td) / name, "Lexend", [], figures
                 )
@@ -152,6 +147,37 @@ class PaperDraw(unittest.TestCase):
                 self.assertEqual(len(report["figures"]), 4)
         with self.assertRaises(ValueError):
             figure_map(["3=a.pdf", "3=b.pdf"])
+
+    def test_reading_page(self):
+        from tools.guide_review import review
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            r = review(ROOT / "paper/main_icml2027.tex", root / "paper")
+            self.assertEqual(
+                [f["label"] for f in r["floats"] if f["kind"] == "figure"],
+                ["fig:arch", "fig:primary", "fig:comp", "fig:decoupling"],
+            )
+            self.assertEqual(len(r["floats"]), 8)
+            self.assertIn("clean runs", r["conclusion"])
+            self.assertEqual(
+                (root / "paper/index.html").read_text().count("data:image/png;base64,"),
+                4,
+            )
+            (root / "main.tex").write_text(r"""% \begin{figure}\end{figure}
+\input{part}
+""")
+            (root / "part.tex").write_text(r"""\begin{figure}
+\caption[Short]{\textbf{Nested} 50\% <script>alert(1)</script>}
+\includegraphics{missing.pdf}
+\end{figure}
+""")
+            rep = review(root / "main.tex", root / "out")
+            (f,) = rep["floats"]
+            self.assertEqual((f["source"], f["line"]), ("part.tex", 1))
+            self.assertTrue(f["caption"].startswith("Nested 50%"))
+            self.assertIn("Missing label", f["notes"])
+            self.assertNotIn("<script>", (root / "out/index.html").read_text())
 
     def test_intervals(self):
         from tools.paperdraw import parse, table, wilson, review

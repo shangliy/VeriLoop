@@ -19,6 +19,7 @@ Ready-to-use templates for each ARIS workflow. Copy, fill in your content, and r
 | Template | For Workflow | What to do |
 |----------|-------------|------------|
 | [RESEARCH_BRIEF_TEMPLATE_CN.md](RESEARCH_BRIEF_TEMPLATE_CN.md) | Workflow 1 | 研究简报中文模板 |
+| [REPLICATION_TO_QUESTION_CN.md](REPLICATION_TO_QUESTION_CN.md) | Workflow 1 → 1.5 | 从独立复现、边界扫描到可证伪的研究问题 |
 | [IDEA_CANDIDATES_TEMPLATE_CN.md](IDEA_CANDIDATES_TEMPLATE_CN.md) | Workflow 1 | Idea 候选池中文模板 |
 | [EXPERIMENT_PLAN_TEMPLATE_CN.md](EXPERIMENT_PLAN_TEMPLATE_CN.md) | Workflow 1.5 | 实验计划中文模板 |
 

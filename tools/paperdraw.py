@@ -511,6 +511,11 @@ def main():
                 choices=("auto", "dots", "bars", "matrix", "interval"),
                 default="auto",
             )
+    reader = sub.add_parser(
+        "review", help="Build a local reading page for a trusted TeX manuscript"
+    )
+    reader.add_argument("input", type=Path)
+    reader.add_argument("--out", type=Path, required=True)
     proof = sub.add_parser("manuscript")
     proof.add_argument("input", type=Path)
     proof.add_argument("--font", default="Lexend")
@@ -524,9 +529,25 @@ def main():
     )
     proof.add_argument("--out", required=True, type=Path)
     a = p.parse_args()
-    if a.mode != "manuscript" and not 100 <= a.width <= 1000:
+    if a.mode in ("plot", "check") and not 100 <= a.width <= 1000:
         p.error("width must be between 100 and 1000 pt")
     try:
+        if a.mode == "review":
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            from tools.guide_review import review as reader_review
+
+            result = reader_review(a.input, a.out)
+            print(
+                json.dumps(
+                    dict(
+                        page=str(a.out / "index.html"),
+                        floats=len(result["floats"]),
+                        notes=len(result["notes"])
+                        + sum(len(f["notes"]) for f in result["floats"]),
+                    )
+                )
+            )
+            return 0
         if a.mode == "manuscript":
             report = manuscript(
                 a.input, a.out, a.font, a.expect_pages, figure_map(a.figure)

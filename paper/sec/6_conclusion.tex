@@ -1,7 +1,9 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-Autonomous research agents rarely fail by omitting files; they execute cleanly while introducing subtle code bugs, arithmetic contradictions, or unsupported claims.
-Across 245 paired trials on 16 SHA-256 frozen workspaces (9 clean, 7 defective), deterministic Layer~1 blocks 5/7 (71.4\%) defects at \$0 cost while read-only \texttt{codex-cli} resolves remaining semantic flaws for 7/7 (100.0\%) recall and 9/9 (100.0\%) yield (versus 77.8\% yield under strict numerical hard blocking).
-On public files the frozen tracer flags 3/289 numbers across 3/12 eligible reports. We recommend explicit metric binding for headline results and diagnostic review of numerical alerts.
-Credible governance requires frozen SHA-256 artifacts, unified rules, locked checkers, and zero overrides.
+The decision to block a report matters as much as the ability to flag it.
+On 16 frozen workspaces, mechanical checks flagged five of seven defective runs but identified the cause in only four constructed cases.
+Codex alone flagged all seven and accepted all nine clean runs. Blocking on either verdict rejected two clean runs with no gain in recall.
+On public files the frozen tracer flagged 3/289 numbers across 3/12 eligible reports. Those reports contain no known trap defects from which to estimate recall.
+We recommend binding headline results to named metrics and sending unmatched numbers for review.
+A larger study of independently identified failures should measure how often each reviewer diagnoses the cause and how much review time each alert costs.

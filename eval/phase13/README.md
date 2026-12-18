@@ -44,3 +44,18 @@ cmp "$out/summary.json" eval/phase13/summary.json
 ```
 
 Use `python eval/phase13/plot.py` with [plotting dependencies](../../tools/requirements-paperdraw.txt). The [offline tests](../../tests/verifiable/test_phase13.py) replay the committed QASPER counts without external files.
+
+## Exploratory intervention after scoring
+
+The initial comparison suggests a [research question about evidence spacing](../../templates/REPLICATION_TO_QUESTION_CN.md). We inspected the original results before choosing this diagnostic. We reused the same questions without fitting parameters. The [script](distance.py) retains questions with exactly one distinct mapped set of two evidence paragraphs from the same section of at least four paragraphs. It changes the order seen by the retriever, never the archived papers.
+
+For each feasible starting slot, put the two evidence paragraphs next to each other or insert two existing paragraphs between them. Keep their internal order, section membership, query, distractor order, text, and six-paragraph cap fixed. Average first across starting positions, then equally across questions. The 122 starting slots belong to 26 questions from 25 papers.
+
+| Placement | Six BM25 hits | Top three plus context |
+|---|---:|---:|
+| Adjacent | 15.4% | 38.2% |
+| Two intervening paragraphs | 15.4% | 7.7% |
+
+In this intervention the relative advantage of context retrieval changes by 30.5 percentage points. These rates are averages across placements. They measure sensitivity of this particular algorithm to input ordering. Rearranging paragraphs may break discourse, and selecting only two-paragraph cases limits interpretation. The result cannot establish how often the mechanism occurs in intact papers. A new experiment could vary distractor similarity independently of spacing and test the predicted interaction on separate documents.
+
+Run `python eval/phase13/distance.py "$QASPER"` to reproduce [the per-question counts](distance.json).

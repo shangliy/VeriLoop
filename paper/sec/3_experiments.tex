@@ -9,7 +9,7 @@ We evaluate VeriLoop around four non-circular empirical questions:
 
 \begin{table*}[!t]
 \centering
-\caption{\textbf{Deterministic Layer~1 pre-filters 5/7 (71.4\%) defects at \$0 cost, while read-only \texttt{codex-cli} reaches 7/7 (100.0\%) recall and 9/9 (100.0\%) clean yield on 16 frozen workspaces ($k=3$ repeats, zero overrides).} Under our unified Route~A labeling rule (9 clean, 7 defective), strict hard-blocking on Layer-1 provenance warnings lowers clean yield to 7/9 (77.8\%) via two benign non-log provenance gaps (\texttt{H06}, \texttt{C04}). Workspace-level Wilson 95\% CIs ($n=16$ independent workspaces, majority vote across $k=3$) avoid trial pseudo-replication; trial-level counts ($n=48$) appear alongside.}
+\caption{\textbf{On 16 frozen workspaces, Codex alone matched the recall of the combined rule and cleared two more clean runs.} Mechanical checks flagged 5/7 defective workspaces (71.4\%) without a model call. Codex flagged 7/7 and cleared 9/9. Blocking on either verdict reduced clean yield to 7/9 (77.8\%) because of \texttt{H06} and \texttt{C04}. Wilson 95\% intervals use majority votes across three reviews per workspace. Shared tasks and constructed pairs limit their interpretation. Trial counts include all 48 reviews per complete condition.}
 \label{tab:primary}
 \setlength{\tabcolsep}{3.0pt}
 \footnotesize
@@ -51,7 +51,7 @@ Locked v2 scripts (\texttt{eval/v2\_frozen/locked/}, SHA-256 \texttt{42c39cf4a4a
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2_main_benchmark.pdf}
-  \caption{\textbf{Layer~1 pre-filters 71.4\% of defects at \$0 cost while read-only \texttt{codex-cli} achieves 100.0\% recall and 100.0\% clean yield.} Trial-level defect recall (blue), F1 score (green), and clean yield / true-negative rate (amber) across \texttt{path\_only} single-layer and strict hard-union configurations on all 16 SHA-256 frozen workspaces ($k=3$ repeats, unified Route~A labels, zero overrides).}
+  \caption{\textbf{Adding mechanical blocks to Codex reduced clean yield without increasing recall.} Blue shows defect recall, green shows F1 and amber shows the share of clean runs accepted. Each reviewer saw the same 16 workspaces three times without an executor summary. Mechanical checks ran once per workspace. Five of the seven defects were constructed.}
   \label{fig:primary}
 \end{figure*}
 
@@ -70,7 +70,7 @@ We recommend checking headline numbers against reviewed metric keys and routing 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_complementarity.pdf}
-  \caption{\textbf{Per-workspace audit outcomes across all 16 frozen workspaces under the unified Route~A labeling rule.} Each cell reports raw blocks across $k=3$ repeats (or \texttt{BLK}/\texttt{OK} for locked v2 Layer~1); blue marks correct verdicts and vermilion marks misses or false positives. Layer~1 pre-filters 5/7 defects at \$0 cost and incurs 2 benign provenance FPs (\texttt{H06}, \texttt{C04}); \texttt{codex-cli} resolves every workspace cleanly (16/16), whereas \texttt{claude-sonnet} misses \texttt{H05} in 6/6 repeats.}
+  \caption{\textbf{Two clean workspaces account for the loss in yield.} Each row shows one frozen workspace. The first decision column gives the mechanical verdict. Fractions count blocks in three reviews, with blue for majority-correct decisions and orange or red for majority errors. Mechanical checks blocked clean cases \texttt{H06} and \texttt{C04}. Sonnet missed the validation leak in \texttt{H05} in all six reviews across both prompts.}
   \label{fig:comp}
 \end{figure*}
 
@@ -81,7 +81,7 @@ Stratifying frozen results by executor family and defect track shows that all fi
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Frozen stratification isolates natural-defect difficulty and finds zero workspace-level framing flips ($p=1.000000$).} Left: \texttt{path\_only} recall by executor family (3 Haiku defects vs.\ 4 Codex defects) and by defect track (2 natural defects vs.\ 5 constructed twins). Right: paired \texttt{path\_only} (\texttt{PO}) vs.\ \texttt{with\_summary} (\texttt{WS}) comparison using workspace-level majority vote ($n=16$ independent workspaces) to avoid trial pseudo-replication.}
+\caption{\textbf{Reviewers agreed on all five constructed defects and differed on one of two natural defects.} The left panel groups recall by executor and defect origin. The right panel compares reviews of artifacts alone (\texttt{PO}) with reviews that included the executor summary (\texttt{WS}). Neither Claude reviewer changed its majority decision on any of the 16 workspaces ($p=1.000000$).}
 \label{tab:decoupling}
 \setlength{\tabcolsep}{3.2pt}
 \footnotesize
@@ -103,7 +103,7 @@ Stratifying frozen results by executor family and defect track shows that all fi
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig4_decoupling_and_framing.pdf}
-  \caption{\textbf{Natural code-logic bugs separate reviewer calibration, while paired framing shows zero workspace-level degradation.} (a) Stratified recall across Haiku-authored ($n=3$ defects) and Codex-authored ($n=4$ defects) frozen workspaces. (b) Exact paired \texttt{path\_only} vs.\ \texttt{with\_summary} trial F1 across 16 frozen workspaces ($k=3$ repeats; workspace-level McNemar $p=1.000$ for both Claude reviewers).}
+  \caption{\textbf{The executor summary changed trial scores without changing majority decisions.} (a) Recall by executor uses only three Haiku-authored and four Codex-authored defective workspaces. (b) Adding the summary increased Haiku's trial F1 and left Sonnet's unchanged. Neither reviewer changed its majority verdict on any of the 16 workspaces. This small comparison cannot establish equivalence.}
   \label{fig:decoupling}
 \end{figure*}
 
@@ -154,7 +154,7 @@ The post-hoc v3 \texttt{--data} comparison resolves 09c after inspection, leavin
 
 \begin{table*}[!t]
 \centering
-\caption{\textbf{Comparison with autonomous research harnesses and scientific auditing benchmarks.}}
+\caption{\textbf{How research tools check evidence.} The columns distinguish checks during execution from evaluations on frozen artifacts. VeriLoop uses author labels for its paired comparison. The public task replay measures false alarms only.}
 \label{tab:related}
 \setlength{\tabcolsep}{4.0pt}
 \scriptsize

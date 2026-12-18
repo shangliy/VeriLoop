@@ -2,12 +2,12 @@
 \label{sec:method}
 
 Given a research workspace containing scripts (\texttt{code/}), raw execution logs (\texttt{out/}), and a draft report (\texttt{report/report.md}), VeriLoop decides whether to approve delivery (exit code~0) or block with actionable file-and-line diagnostics (exit code~2) through a deterministic first layer and an independent read-only second layer (Figure~\ref{fig:arch}).
-All verification utilities are implemented in Python~3 using only the standard library so they execute deterministically in milliseconds at zero API cost and can be audited line by line.
+The frozen first-layer checks use the Python~3 standard library and make no model API calls. The second layer can incur model charges.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
-  \caption{\textbf{VeriLoop pairs zero-cost mechanical pre-filtering with read-only Layer-2 auditing on frozen raw artifacts.} Existence gates miss executed bugs; single-layer LLM review incurs paid calls on every run (and \texttt{claude-sonnet} misses \texttt{H05}); in-sample Layer~1 blocks 5/7 (71.4\%) defects at \$0 cost (4/7 directly attributable plus 1/7 incidental on \texttt{C05}) while missing semantic flaws (\texttt{H05}, \texttt{C08}); cascading Layer~1 into read-only \texttt{codex-cli} reaches 7/7 (100.0\%) recall.}
+  \caption{\textbf{What does each review strategy catch?} On 16 frozen workspaces, the mechanical checks flagged five of seven defective runs without a model call. Four flags identified the defect. The fifth flagged \texttt{C05} for an unrelated reason. Combining these checks with Codex by blocking on either verdict caught all seven but also blocked two clean runs.}
   \label{fig:arch}
 \end{figure*}
 
@@ -54,7 +54,7 @@ Inspired by \textsc{PaperOrchestra}~\citep{song2026paperorchestra}, refinement r
 \subsection{Independent Layer-2 Auditing and Dual-Model Milestone Gates}
 \label{sec:layer2}
 
-Static AST and log-tracing rules cannot catch semantic calculation errors (such as dividing segment residuals by a global sample size) or inferential leaps that contradict logged numbers without inventing new decimals.
+Our static checks missed the use of held-out outcomes in breakpoint selection. A report can also reproduce every logged number while drawing an unsupported conclusion.
 VeriLoop therefore pairs Layer~1 with a read-only Layer-2 auditor (\texttt{run\_audit.py} and \texttt{verifiable\_gate.py}) that receives raw workspace file paths, SHA-256 manifests, and an explicit defect rubric rather than persuasive executor prose.
 Delivery passes only if both layers approve, forming the conservative dual-layer union $\mathrm{Block}_{\text{VL}} = \mathrm{Block}_{L1} \lor \mathrm{Block}_{L2}$.
 Finally, to prevent circular evaluation metrics or post-hoc overrides from entering a project across research phases, VeriLoop includes a dual-model milestone gate (\texttt{milestone-dual-audit}) that freezes intermediate artifacts by SHA-256, runs independent frontier auditors in parallel against an eight-point anti-self-deception rubric, mechanically overrides any reviewer that votes approve while listing a blocker, and emits a prioritized next-action checklist before work advances.

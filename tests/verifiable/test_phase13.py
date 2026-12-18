@@ -68,6 +68,17 @@ class Context(unittest.TestCase):
         self.assertEqual(sets, [[0]])
         self.assertEqual(status, {"unmapped_or_ambiguous": 2, "usable": 1, "empty": 1})
 
+    def test_position_intervention(self):
+        from eval.phase13.distance import placements
+
+        sections = [0, 1, 1, 1, 1, 1, 2]
+        rows = list(placements(sections, 1, 5))
+        self.assertEqual([gap for gap, _, _ in rows], [1, 3, 1, 3])
+        for gap, order, targets in rows:
+            self.assertEqual([order[i] for i in sorted(targets)], [1, 5])
+            self.assertEqual(max(targets) - min(targets), gap)
+            self.assertEqual([v for v in order if v not in (1, 5)], [0, 2, 3, 4, 6])
+
     def test_replay(self):
         labels = json.loads((score.HERE / "labels.json").read_text())
         rows = score.read(score.HERE / "predictions.jsonl")
