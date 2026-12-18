@@ -22,7 +22,7 @@ def tokens(text):
     ]
 
 
-def locate(sentences, claim):
+def locate(sentences, claim, limit=3):
     """BM25 within a passage. Stable tie break by source position, no zero-score padding."""
     words = set(tokens(claim))
     docs = [Counter(tokens(s)) for s in sentences]
@@ -40,8 +40,90 @@ def locate(sentences, claim):
         )
         if score > 0:
             scores.append((i, score))
-    return [i for i, _ in sorted(scores, key=lambda x: -x[1])[:3]]
+    return [i for i, _ in sorted(scores, key=lambda x: -x[1])[:limit]]
 
 
 def excerpt(sentences, indices):
     return " ".join(sentences[i] for i in sorted(indices))
+
+
+CUES = {
+    "contrast": re.compile(
+        r"\b(?:however|whereas|although|but|nevertheless|in contrast|despite)\b|但是|然而|尽管",
+        re.I,
+    ),
+    "scope": re.compile(
+        r"\b(?:only|except|unless|limited to|restricted to|provided that|excluding|under the assumption)\b|仅限|只有|除非|仅在",
+        re.I,
+    ),
+    "uncertainty": re.compile(
+        r"\b(?:may|might|uncertain|inconclusive|not significant|no evidence|cannot|could not|did not)\b|不显著|无法|未能|尚无",
+        re.I,
+    ),
+}
+LINK = re.compile(
+    r"^(?:these|this|those|it|they|such|we also|therefore|thus|consequently|in particular)\b|^因此|^这些",
+    re.I,
+)
+
+
+def cues(text):
+    return [name for name, pattern in CUES.items() if pattern.search(text)]
+
+
+def context(sentences, claim, sections):
+    """Keep three lexical anchors, then add up to three context units within section boundaries."""
+    if len(sentences) != len(sections):
+        raise ValueError("section count mismatch")
+    ranked = locate(sentences, claim, limit=None)
+    anchors = ranked[:3]
+    positions = {i: rank for rank, i in enumerate(ranked)}
+    candidates = {}
+    for rank, i in enumerate(anchors):
+        for j in (i + 1, i - 1):
+            if (
+                not 0 <= j < len(sentences)
+                or sections[j] != sections[i]
+                or j in anchors
+            ):
+                continue
+            candidates.setdefault(j, []).append(i)
+
+    def priority(j):
+        # A gap between two hits and a local qualification take precedence over a bare neighbor.
+        linked = any(LINK.search(sentences[max(i, j)].strip()) for i in candidates[j])
+        kind = (
+            0
+            if len(candidates[j]) > 1
+            else 1
+            if cues(sentences[j])
+            else 2
+            if linked
+            else 3
+        )
+        return (
+            kind,
+            min(positions[i] for i in candidates[j]),
+            positions.get(j, len(sentences)),
+            j,
+        )
+
+    additions = sorted(candidates, key=priority)[:3]
+    for i in ranked[3:]:
+        if len(additions) >= 3:
+            break
+        if i not in additions:
+            additions.append(i)
+    return [
+        dict(
+            index=i,
+            role="anchor"
+            if i in anchors
+            else "neighbor"
+            if i in candidates
+            else "fallback",
+            links=candidates.get(i, []),
+            cues=cues(sentences[i]),
+        )
+        for i in anchors + additions
+    ]
