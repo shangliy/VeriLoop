@@ -17,6 +17,32 @@ ROOT = Path(__file__).resolve().parents[2]
     "optional figure dependencies",
 )
 class PaperDraw(unittest.TestCase):
+    def test_frozen_figure_replay(self):
+        from paper.verify_figures import audit
+
+        expected = json.loads((ROOT / "eval/phase8/figure-data.json").read_text())
+        self.assertEqual(audit(), expected)
+        self.assertEqual(expected["trial_metrics"]["Haiku"]["tp"], 21)
+        self.assertEqual(expected["workspace_majority_hits"]["Haiku"], 7)
+
+    def test_invalid_trials(self):
+        from paper.verify_figures import votes, LAYER
+
+        row = json.loads(
+            (ROOT / "eval/v2_frozen/results_layer1.jsonl").read_text().splitlines()[0]
+        )
+        truth = {row["artifact_id"]: row}
+        for invalid in (
+            [],
+            [row, row],
+            [dict(row, bundle_sha256="wrong")],
+            [dict(row, predicted_defective=None)],
+            [dict(row, predicted_defective="False")],
+            [dict(row, repeat=True)],
+        ):
+            with self.assertRaises(ValueError):
+                votes(invalid, truth, [LAYER], 1)
+
     def test_manuscript(self):
         from tools.paperdraw import review
 

@@ -30,6 +30,14 @@ The reserved header `Method,Successes,Total` selects interval.pdf automatically.
 
 The [example](../examples/paperdraw/counts.csv) uses [archived path-only majority referrals](../eval/phase8/recheck.json) among seven defective workspaces including five constructed twins. The intervals illustrate the binomial calculation. Case selection and shared inputs limit interpretation. They do not estimate deployment performance or test paired differences between methods.
 
+## Replay the companion paper
+
+Run `python paper/verify_figures.py` before regenerating the plots. This command reads the frozen Route A labels, Layer 1 decisions, reviewer trials and C05 counterfactual record. It checks each workspace hash against the label table and requires one record per scheduled trial. The incomplete Codex summary arm is checked separately and excluded from plots. All other votes must resolve.
+
+Figure 2 and metrics.csv count individual decisions. For example, Haiku flags 21 of 21 defective trials. The interval example counts majority votes across workspaces, giving 7 of 7. The [replay receipt](../eval/phase8/figure-data.json) records both results and file hashes.
+
+The verifier recomputes metrics independently of the paper build script, renders all four figures in a temporary directory with the shared plotting code, and compares their labels and vector paths to the committed PDFs. The PaperDraw test job checks the receipt before rebuilding. A shared rendering bug, incorrect reference labels or a misleading caption can still pass. Review these separately.
+
 ## Manuscript
 
 ```sh

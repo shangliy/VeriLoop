@@ -1,0 +1,98 @@
+{
+  "inputs": {
+    "eval/v2_frozen/ground_truth.csv": "bcb4c7b65034fe6e1f48b944edded747fd1257c27698302f57cf3a538dae5457",
+    "eval/v2_frozen/results_layer1.jsonl": "1def7f6eaf7927b1b0c965b7dbb4a5f63a59cdcc9647eaac4f5163a366140f8a",
+    "eval/v2_frozen/results_factorial_v2.jsonl": "a0ca56a1a10254ff42860c5ea303c701e72d2bc2618584a179fec9655c28220b",
+    "eval/v2_frozen/counterfactual_c05.json": "bb606198f7b334b6b6760ca4b5311ea126a8f3597c2acfa70cb59af2df22e95b",
+    "examples/paperdraw/counts.csv": "3b35fa580a09a1b982d7fe1be7453823156c43aa463501646de3b49b9be744ba",
+    "examples/paperdraw/metrics.csv": "0ea757840a8ce0567c38a06817f6b33ce64c6f15c7f14452545ce416c14acdda"
+  },
+  "excluded_codex_summary": {
+    "completed": 5,
+    "scheduled": 48
+  },
+  "workspace_majority_hits": {
+    "Layer 1": 5,
+    "Haiku": 7,
+    "Sonnet": 6,
+    "Codex": 7
+  },
+  "trial_metrics": {
+    "Layer 1": {
+      "tp": 5,
+      "fn": 2,
+      "fp": 2,
+      "tn": 7,
+      "rec": 0.7142857142857143,
+      "f1": 0.7142857142857143,
+      "yld": 0.7777777777777778
+    },
+    "Haiku": {
+      "tp": 21,
+      "fn": 0,
+      "fp": 2,
+      "tn": 25,
+      "rec": 1.0,
+      "f1": 0.9545454545454546,
+      "yld": 0.9259259259259259
+    },
+    "Sonnet": {
+      "tp": 18,
+      "fn": 3,
+      "fp": 0,
+      "tn": 27,
+      "rec": 0.8571428571428571,
+      "f1": 0.9230769230769231,
+      "yld": 1.0
+    },
+    "Codex": {
+      "tp": 21,
+      "fn": 0,
+      "fp": 0,
+      "tn": 27,
+      "rec": 1.0,
+      "f1": 1.0,
+      "yld": 1.0
+    },
+    "L1 + Sonnet": {
+      "tp": 18,
+      "fn": 3,
+      "fp": 6,
+      "tn": 21,
+      "rec": 0.8571428571428571,
+      "f1": 0.8,
+      "yld": 0.7777777777777778
+    },
+    "L1 + Codex": {
+      "tp": 21,
+      "fn": 0,
+      "fp": 6,
+      "tn": 21,
+      "rec": 1.0,
+      "f1": 0.875,
+      "yld": 0.7777777777777778
+    }
+  },
+  "figures": [
+    {
+      "file": "fig1_architecture.pdf",
+      "sha256": "5da423f557333635949832ee01d23f833e6238556ad8f7eeaae731f2911b97f5",
+      "paths": 26
+    },
+    {
+      "file": "fig2_main_benchmark.pdf",
+      "sha256": "cae15eb9b8cf0947016bfa4cc311037cb0f6e69fba543c85a8606391586c0a5b",
+      "paths": 59
+    },
+    {
+      "file": "fig3_complementarity.pdf",
+      "sha256": "4dd3f69e1c892905c6f55f2af23535ef0afe3f336a84c6b2c9cd57714c9465df",
+      "paths": 117
+    },
+    {
+      "file": "fig4_decoupling_and_framing.pdf",
+      "sha256": "75fc32dffbd0ef8d2c67d3251c2568facb6a6231141d11f9e037caedefde934c",
+      "paths": 32
+    }
+  ]
+}
