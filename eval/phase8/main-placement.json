@@ -1,0 +1,90 @@
+{
+  "pdf_sha256": "4b40ea5ee78e8371657e5693b60b84cc1b29f0b5d8cbd901721ffc6f3e23aa06",
+  "font": "Lexend",
+  "pages": [
+    {
+      "page": 3,
+      "spans": 23,
+      "min_pt": 7.345,
+      "preview": "page-003.png"
+    },
+    {
+      "page": 5,
+      "spans": 38,
+      "min_pt": 7.345,
+      "preview": "page-005.png"
+    },
+    {
+      "page": 6,
+      "spans": 166,
+      "min_pt": 7.246,
+      "preview": "page-006.png"
+    },
+    {
+      "page": 7,
+      "spans": 30,
+      "min_pt": 7.445,
+      "preview": "page-007.png"
+    }
+  ],
+  "findings": [],
+  "total_pages": 14,
+  "figures": [
+    {
+      "page": 3,
+      "file": "fig1_architecture.pdf",
+      "sha256": "5da423f557333635949832ee01d23f833e6238556ad8f7eeaae731f2911b97f5",
+      "source_spans": 23,
+      "placed_spans": 23,
+      "vectors": {
+        "source_paths": 26,
+        "placed_paths": 26,
+        "raster": false,
+        "matched": true
+      },
+      "matched": true
+    },
+    {
+      "page": 5,
+      "file": "fig2_main_benchmark.pdf",
+      "sha256": "cae15eb9b8cf0947016bfa4cc311037cb0f6e69fba543c85a8606391586c0a5b",
+      "source_spans": 38,
+      "placed_spans": 38,
+      "vectors": {
+        "source_paths": 59,
+        "placed_paths": 59,
+        "raster": false,
+        "matched": true
+      },
+      "matched": true
+    },
+    {
+      "page": 6,
+      "file": "fig3_complementarity.pdf",
+      "sha256": "4dd3f69e1c892905c6f55f2af23535ef0afe3f336a84c6b2c9cd57714c9465df",
+      "source_spans": 166,
+      "placed_spans": 166,
+      "vectors": {
+        "source_paths": 117,
+        "placed_paths": 117,
+        "raster": false,
+        "matched": true
+      },
+      "matched": true
+    },
+    {
+      "page": 7,
+      "file": "fig4_decoupling_and_framing.pdf",
+      "sha256": "75fc32dffbd0ef8d2c67d3251c2568facb6a6231141d11f9e037caedefde934c",
+      "source_spans": 30,
+      "placed_spans": 30,
+      "vectors": {
+        "source_paths": 32,
+        "placed_paths": 32,
+        "raster": false,
+        "matched": true
+      },
+      "matched": true
+    }
+  ]
+}

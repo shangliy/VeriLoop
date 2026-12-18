@@ -72,6 +72,8 @@ def table(labels, headings, values, path, style="dots", width=WIDTH, colors=COLO
     cmap = FT2Font(str(fk.FONTS / "Lexend-Regular.ttf")).get_charmap()
     if any(ord(ch) not in cmap for label in labels + headings for ch in label):
         raise ValueError("label contains characters unavailable in Lexend")
+    if style == "interval":
+        return interval_plot(labels, values, path, width)
     label_width = max(46, max(fk.text_width(s, 8) for s in labels) + 15)
     step = (width - label_width) / len(headings)
     if step < 76 or any(fk.text_width(h, 8, "bold") > step - 6 for h in headings):
@@ -121,6 +123,52 @@ def table(labels, headings, values, path, style="dots", width=WIDTH, colors=COLO
     write(c, path)
 
 
+def wilson(k, n):
+    """Two-sided 95% Wilson score interval for one binomial proportion."""
+    if not 0 <= k <= n or n == 0:
+        raise ValueError("expected 0 <= successes <= total with positive total")
+    z = 1.959963984540054
+    rate = k / n
+    center = (k + z * z / 2) / (n + z * z)
+    half = z * math.sqrt(k * (1 - rate) + z * z / 4) / (n + z * z)
+    return rate, max(0, center - half), min(1, center + half)
+
+
+def interval_plot(labels, values, path, width):
+    rows = []
+    for k, n in values:
+        rate, lo, hi = wilson(k, n)
+        rows.append((rate, lo, hi, f"{k}/{n}", f"{rate:.1%}  [{lo:.1%}, {hi:.1%}]"))
+    left = max(46, max(fk.text_width(label, 8) for label in labels) + 18)
+    counts = left + max(32, max(fk.text_width(r[3], 8) for r in rows))
+    start = counts + 18
+    end = width - max(114, max(fk.text_width(r[4], 8) for r in rows) + 18)
+    if end - start < 76:
+        raise ValueError("counts and intervals do not fit at printed size")
+    c = fk.Canvas(27 + 20 * len(rows))
+    c.text(3, 13, "Method", 8, "bold", color=INK)
+    c.text(counts, 13, "k/n", 8, "bold", ha="right", color=INK)
+    c.text(width - 3, 13, "Rate  [95% Wilson CI]", 8, "bold", ha="right", color=INK)
+
+    def x(p):
+        return start + p * (end - start)
+
+    for t in (0, 0.5, 1):
+        c.text(x(t), 13, f"{t:.0%}", 7.4, ha="center", color=MUTED)
+        rect(c, x(t) - 0.25, 18, 0.5, len(rows) * 20, GRID)
+    c.rule(0, width, 18, color=GRID)
+    for i, (rate, lo, hi, count, ci) in enumerate(rows):
+        y = 29 + 20 * i
+        c.text(3, y + 2.6, labels[i], 8, color=INK)
+        c.text(counts, y + 2.6, count, 8, ha="right", color=MUTED)
+        rect(c, x(lo), y - 0.65, x(hi) - x(lo), 1.3, COLORS[0])
+        for t in (lo, hi):
+            rect(c, x(t) - 0.5, y - 3, 1, 6, COLORS[0])
+        dot(c, x(rate), y, INK)
+        c.text(width - 3, y + 2.6, ci, 8, ha="right", color=INK)
+    write(c, path)
+
+
 def review(pdf, width):
     import figcheck
 
@@ -165,6 +213,19 @@ def parse(raw):
     headings = [s.strip() for s in header[1:]]
     if len(set(labels)) != len(labels) or len(set(headings)) != len(headings):
         raise ValueError("method and metric names must be unique")
+    if headings == ["Successes", "Total"]:
+        if header[0].strip() != "Method":
+            raise ValueError("expected Method,Successes,Total")
+        if any(
+            not v.strip().isascii() or not v.strip().isdecimal() or len(v.strip()) > 15
+            for r in body
+            for v in r[1:]
+        ):
+            raise ValueError("expected unsigned integer counts up to 15 digits")
+        counts = [[int(v) for v in r[1:]] for r in body]
+        for k, n in counts:
+            wilson(k, n)
+        return labels, headings, counts
     values = [[float(s) for s in r[1:]] for r in body]
     if any(not math.isfinite(v) or not 0 <= v <= 100 for r in values for v in r):
         raise ValueError("expected finite percentages in [0,100]")
@@ -220,13 +281,13 @@ def text_spans(page, font=""):
     ]
 
 
-def matches_placement(reference, placed):
+def placement_transform(reference, placed):
     """Match a complete set of labels after translation and uniform scaling."""
     if not reference or len(reference) != len(placed):
-        return False
+        return None
     a = reference[0]
     if a["size"] <= 0:
-        return False
+        return None
     for b in placed:
         if b["text"] != a["text"] or b["size"] <= 0:
             continue
@@ -248,8 +309,76 @@ def matches_placement(reference, placed):
             else:
                 break
         if not remaining:
-            return True
-    return False
+            return scale, dx, dy
+    return None
+
+
+def vector_match(src, dst, transform):
+    """Compare PyMuPDF path commands in paint order under the label transform."""
+    scale, dx, dy = transform
+    for key in (
+        "type",
+        "fill",
+        "color",
+        "stroke_opacity",
+        "fill_opacity",
+        "closePath",
+        "lineJoin",
+        "lineCap",
+        "dashes",
+        "even_odd",
+    ):
+        if src[key] != dst[key]:
+            return False
+    if abs((src["width"] or 0) * scale - (dst["width"] or 0)) > 0.01:
+        return False
+    if len(src["items"]) != len(dst["items"]):
+        return False
+    for a, b in zip(src["items"], dst["items"]):
+        if a[0] != b[0] or a[0] not in ("re", "l", "c", "qu"):
+            return False
+        if a[0] == "re":
+            if a[2] != b[2]:
+                return False
+            left, right = (a[1].tl, a[1].br), (b[1].tl, b[1].br)
+        elif a[0] == "qu":
+            left, right = a[1], b[1]
+        else:
+            left, right = a[1:], b[1:]
+        for u, v in zip(left, right, strict=True):
+            if abs(u.x * scale + dx - v.x) > 0.1 or abs(u.y * scale + dy - v.y) > 0.1:
+                return False
+    return True
+
+
+def verify_vectors(ref, page, transform):
+    scale, dx, dy = transform
+
+    def overlaps(rect):
+        x0, y0, x1, y1 = rect
+        return (
+            x1 >= dx - 0.1
+            and y1 >= dy - 0.1
+            and x0 <= dx + scale * ref.rect.width + 0.1
+            and y0 <= dy + scale * ref.rect.height + 0.1
+        )
+
+    source = ref.get_drawings()
+    placed = [d for d in page.get_drawings() if overlaps(d["rect"])]
+    raster = bool(ref.get_image_info()) or any(
+        overlaps(i["bbox"]) for i in page.get_image_info()
+    )
+    matched = (
+        not raster
+        and len(source) == len(placed)
+        and all(vector_match(a, b, transform) for a, b in zip(source, placed))
+    )
+    return dict(
+        source_paths=len(source),
+        placed_paths=len(placed),
+        raster=raster,
+        matched=matched,
+    )
 
 
 def figure_map(items):
@@ -277,10 +406,11 @@ def verify_placements(doc, figures, report):
             if len(ref) != 1:
                 raise ValueError(f"{src.name}: expected a single figure page")
             labels = text_spans(ref[0], report["font"])
-        placed = (
-            text_spans(doc[num - 1], report["font"]) if 1 <= num <= len(doc) else []
-        )
-        matched = matches_placement(labels, placed)
+            page = doc[num - 1] if 1 <= num <= len(doc) else None
+            placed = text_spans(page, report["font"]) if page is not None else []
+            transform = placement_transform(labels, placed)
+            vectors = verify_vectors(ref[0], page, transform) if transform else None
+        matched = vectors is not None and vectors["matched"]
         report["figures"].append(
             dict(
                 page=num,
@@ -288,10 +418,19 @@ def verify_placements(doc, figures, report):
                 sha256=hashlib.sha256(raw).hexdigest(),
                 source_spans=len(labels),
                 placed_spans=len(placed),
+                vectors=vectors,
                 matched=matched,
             )
         )
-        if not matched:
+        if vectors is not None and not matched:
+            report["findings"].append(
+                [
+                    "ERROR",
+                    "graphics",
+                    f"page {num}: vector mismatch or unsupported image in {src.name}",
+                ]
+            )
+        elif not matched:
             report["findings"].append(
                 [
                     "ERROR",
@@ -302,7 +441,7 @@ def verify_placements(doc, figures, report):
 
 
 def manuscript(pdf, out, font, expected, figures=None):
-    """Check extractable figure text after placement, including TeX scaling."""
+    """Check figure text and referenced vectors after placement, including TeX scaling."""
     import pymupdf
 
     raw = pdf.read_bytes()
@@ -368,7 +507,9 @@ def main():
         if mode == "plot":
             arg.add_argument("--out", type=Path, required=True)
             arg.add_argument(
-                "--pick", choices=("auto", "dots", "bars", "matrix"), default="auto"
+                "--pick",
+                choices=("auto", "dots", "bars", "matrix", "interval"),
+                default="auto",
             )
     proof = sub.add_parser("manuscript")
     proof.add_argument("input", type=Path)
@@ -379,7 +520,7 @@ def main():
         action="append",
         default=[],
         metavar="PAGE=PDF",
-        help="compare embedded labels to one original PDF per page",
+        help="compare embedded labels and vectors to one original PDF per page",
     )
     proof.add_argument("--out", required=True, type=Path)
     a = p.parse_args()
@@ -396,13 +537,19 @@ def main():
         if a.mode == "plot":
             raw = a.input.read_bytes()
             data = parse(raw)
+            counts = data[1] == ["Successes", "Total"]
+            styles = ("interval",) if counts else ("dots", "bars", "matrix")
+            if a.pick != "auto" and a.pick not in styles:
+                raise ValueError(
+                    "interval plots require Method,Successes,Total and vice versa"
+                )
             a.out.mkdir(parents=True, exist_ok=False)
             items = []
-            for style in ("dots", "bars", "matrix"):
+            for style in styles:
                 pdf = a.out / (style + ".pdf")
                 table(*data, pdf, style, a.width)
                 items.append((style.title(), pdf))
-            preview(items, a.out / "compare.png", columns=3)
+            preview(items, a.out / "compare.png", columns=len(styles))
             report = dict(
                 csv_sha256=hashlib.sha256(raw).hexdigest(),
                 width=a.width,

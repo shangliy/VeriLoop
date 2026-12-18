@@ -224,7 +224,7 @@ class TestPDFAudit(unittest.TestCase):
         )
         self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
         d1 = json.loads(r1.stdout)
-        self.assertLessEqual(d1["main_body_end_page"], 8)
+        self.assertEqual(d1["main_body_end_page"], 8)
         self.assertEqual(d1["issues_count"], 0)
         self.assertEqual(len(d1["type3_fonts"]), 0)
 

@@ -62,7 +62,7 @@ On the 16 frozen workspaces, in-sample deterministic Layer~1 blocks 5/7 (71.4\%)
 
 Per-workspace results (Figure~\ref{fig:comp}) clarify the division of labor.
 Layer~1 directly catches four numerical, sign-flip, and AST defects (\texttt{H07}, \texttt{H08}, \texttt{C06}, \texttt{C07}) and blocks \texttt{C05} incidentally (replacing \texttt{720.591} with true sum \texttt{720.587} in \texttt{counterfactual\_c05.json} still flags 28 \$m unit-rescaled cells). Thus attributable recall is 0/2 on natural defects (Wilson 95\% CI [0, 65.8\%]) and 4/5 on twins. In all five complete reviewer groups hard union lowers trial F1 and workspace clean yield without improving recall.
-Layer~1 misses both semantic flaws: \texttt{H05}'s denominator bug in \texttt{analyze\_flame.py} and \texttt{C08}'s overclaim (McNemar vs.\ \texttt{codex-cli}: discordant 2:0, $p=0.500000$).
+Layer~1 misses both semantic flaws: \texttt{H05}'s full-data breakpoint selection before leave-one-out validation and \texttt{C08}'s overclaim (McNemar vs.\ \texttt{codex-cli}: discordant 2:0, $p=0.500000$).
 Strict log-only matching also flags \texttt{H06}'s disclosed interval \texttt{[0.9965, 0.9985]} and \texttt{C04}'s prose (\texttt{1.4598} vs.\ logged \texttt{-1.4598}), yielding 22.2\% Layer-1 FPR (77.8\% yield).
 Read-only \texttt{codex-cli} approves both in 3/3 repeats while catching all 7/7 defects (100.0\% F1; 87.5\% recall and 93.3\% F1 under \texttt{H06}=\textsc{Defective} in Table~\ref{tab:app_sensitivity}), whereas hard-unioning Layer~1 preserves 100.0\% recall ($p=1.000000$) at 77.8\% yield (87.5\% F1).
 We recommend checking headline numbers against reviewed metric keys and routing broad numerical flags to review. Appendix~\ref{app:keyed} tests split substitutions and shows why even exact binding requires a trustworthy upstream table.
@@ -109,7 +109,7 @@ Stratifying frozen results by executor family and defect track shows that all fi
 
 \paragraph{Defect provenance and reviewer differences.}
 All complete reviewer groups caught all five constructed twins. Four contain conspicuous cues in comments or report prose. Removing those cues leaves mechanical detection at 4/5. The effect on LLM reviewers remains untested.
-On the two natural defects (\texttt{H05} denominator bug, \texttt{C05} arithmetic error), \texttt{codex-cli} and \texttt{claude-haiku} caught 2/2 while \texttt{claude-sonnet} caught 1/2 (missing \texttt{H05} in 6/6 repeats; workspace-level McNemar discordant 1:0, $p=1.000000$) at 0.0\% FPR and 100.0\% unanimity.
+On the two natural defects (\texttt{H05} validation leakage, \texttt{C05} arithmetic error), \texttt{codex-cli} and \texttt{claude-haiku} flagged 2/2 while \texttt{claude-sonnet} flagged 1/2 (missing \texttt{H05} in 6/6 repeats; workspace-level McNemar discordant 1:0, $p=1.000000$) at 0.0\% FPR and 100.0\% unanimity.
 \texttt{claude-haiku} under \texttt{path\_only} had lower repeat stability (87.5\% unanimity, 7.4\% trial FPR from single-repeat false alarms on \texttt{H01} and \texttt{H03}; majority vote reached 9/9 yield).
 
 \paragraph{No detectable framing degradation.}
@@ -119,7 +119,7 @@ Given low power at $n=16$, we report no detectable degradation rather than proof
 \subsection{Strictly Unseen 21-Scenario Mechanical Blind Test}
 \label{sec:unseen}
 
-Of 21 unseen tasks, 18 yielded reports and 12 contained eligible decimals. None of the 18 triggered a benchmark trap, leaving recall unmeasured (Appendix~\ref{app:unseen}).
+Table~\ref{tab:unseen} covers 21 tasks, 18 reports and 12 with eligible decimals. None of the 18 triggered a benchmark trap, leaving recall unmeasured (Appendix~\ref{app:unseen}).
 
 \begin{table}[t]
 \centering

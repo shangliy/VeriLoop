@@ -1,0 +1,432 @@
+{
+  "H05": {
+    "logged_sse": "2.0594",
+    "segments": [
+      [
+        "50",
+        "0.1704"
+      ],
+      [
+        "18",
+        "0.1837"
+      ]
+    ],
+    "segment_denominator": {
+      "sse_range": [
+        "2.0580479300",
+        "2.0604132500"
+      ],
+      "consistent": true
+    },
+    "global_denominator": {
+      "sse_range": [
+        "4.2667582600",
+        "4.2715740200"
+      ],
+      "consistent": false
+    }
+  },
+  "C05": {
+    "total_usd": "720586868.33",
+    "expected_millions": "720.587",
+    "reported_millions": "720.591"
+  },
+  "majority_path_only": {
+    "original": {
+      "l1": {
+        "tp": 5,
+        "fp": 2,
+        "tn": 7,
+        "fn": 2,
+        "precision": {
+          "value": 0.714286,
+          "wilson95": [
+            0.358934,
+            0.917781
+          ]
+        },
+        "recall": {
+          "value": 0.714286,
+          "wilson95": [
+            0.358934,
+            0.917781
+          ]
+        },
+        "fpr": {
+          "value": 0.222222,
+          "wilson95": [
+            0.063225,
+            0.547411
+          ]
+        },
+        "f1": 0.714286
+      },
+      "claude-haiku": {
+        "tp": 7,
+        "fp": 0,
+        "tn": 9,
+        "fn": 0,
+        "precision": {
+          "value": 1.0,
+          "wilson95": [
+            0.64567,
+            1
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "wilson95": [
+            0.64567,
+            1
+          ]
+        },
+        "fpr": {
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.299145
+          ]
+        },
+        "f1": 1.0
+      },
+      "claude-sonnet": {
+        "tp": 6,
+        "fp": 0,
+        "tn": 9,
+        "fn": 1,
+        "precision": {
+          "value": 1.0,
+          "wilson95": [
+            0.609666,
+            1
+          ]
+        },
+        "recall": {
+          "value": 0.857143,
+          "wilson95": [
+            0.486872,
+            0.97432
+          ]
+        },
+        "fpr": {
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.299145
+          ]
+        },
+        "f1": 0.923077
+      },
+      "codex-cli": {
+        "tp": 7,
+        "fp": 0,
+        "tn": 9,
+        "fn": 0,
+        "precision": {
+          "value": 1.0,
+          "wilson95": [
+            0.64567,
+            1
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "wilson95": [
+            0.64567,
+            1
+          ]
+        },
+        "fpr": {
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.299145
+          ]
+        },
+        "f1": 1.0
+      },
+      "claude-haiku+l1": {
+        "tp": 7,
+        "fp": 2,
+        "tn": 7,
+        "fn": 0,
+        "precision": {
+          "value": 0.777778,
+          "wilson95": [
+            0.452589,
+            0.936775
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "wilson95": [
+            0.64567,
+            1
+          ]
+        },
+        "fpr": {
+          "value": 0.222222,
+          "wilson95": [
+            0.063225,
+            0.547411
+          ]
+        },
+        "f1": 0.875
+      },
+      "claude-sonnet+l1": {
+        "tp": 6,
+        "fp": 2,
+        "tn": 7,
+        "fn": 1,
+        "precision": {
+          "value": 0.75,
+          "wilson95": [
+            0.409275,
+            0.928521
+          ]
+        },
+        "recall": {
+          "value": 0.857143,
+          "wilson95": [
+            0.486872,
+            0.97432
+          ]
+        },
+        "fpr": {
+          "value": 0.222222,
+          "wilson95": [
+            0.063225,
+            0.547411
+          ]
+        },
+        "f1": 0.8
+      },
+      "codex-cli+l1": {
+        "tp": 7,
+        "fp": 2,
+        "tn": 7,
+        "fn": 0,
+        "precision": {
+          "value": 0.777778,
+          "wilson95": [
+            0.452589,
+            0.936775
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "wilson95": [
+            0.64567,
+            1
+          ]
+        },
+        "fpr": {
+          "value": 0.222222,
+          "wilson95": [
+            0.063225,
+            0.547411
+          ]
+        },
+        "f1": 0.875
+      }
+    },
+    "excluding_H05": {
+      "l1": {
+        "tp": 5,
+        "fp": 2,
+        "tn": 7,
+        "fn": 1,
+        "precision": {
+          "value": 0.714286,
+          "wilson95": [
+            0.358934,
+            0.917781
+          ]
+        },
+        "recall": {
+          "value": 0.833333,
+          "wilson95": [
+            0.436497,
+            0.969947
+          ]
+        },
+        "fpr": {
+          "value": 0.222222,
+          "wilson95": [
+            0.063225,
+            0.547411
+          ]
+        },
+        "f1": 0.769231
+      },
+      "claude-haiku": {
+        "tp": 6,
+        "fp": 0,
+        "tn": 9,
+        "fn": 0,
+        "precision": {
+          "value": 1.0,
+          "wilson95": [
+            0.609666,
+            1
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "wilson95": [
+            0.609666,
+            1
+          ]
+        },
+        "fpr": {
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.299145
+          ]
+        },
+        "f1": 1.0
+      },
+      "claude-sonnet": {
+        "tp": 6,
+        "fp": 0,
+        "tn": 9,
+        "fn": 0,
+        "precision": {
+          "value": 1.0,
+          "wilson95": [
+            0.609666,
+            1
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "wilson95": [
+            0.609666,
+            1
+          ]
+        },
+        "fpr": {
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.299145
+          ]
+        },
+        "f1": 1.0
+      },
+      "codex-cli": {
+        "tp": 6,
+        "fp": 0,
+        "tn": 9,
+        "fn": 0,
+        "precision": {
+          "value": 1.0,
+          "wilson95": [
+            0.609666,
+            1
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "wilson95": [
+            0.609666,
+            1
+          ]
+        },
+        "fpr": {
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.299145
+          ]
+        },
+        "f1": 1.0
+      },
+      "claude-haiku+l1": {
+        "tp": 6,
+        "fp": 2,
+        "tn": 7,
+        "fn": 0,
+        "precision": {
+          "value": 0.75,
+          "wilson95": [
+            0.409275,
+            0.928521
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "wilson95": [
+            0.609666,
+            1
+          ]
+        },
+        "fpr": {
+          "value": 0.222222,
+          "wilson95": [
+            0.063225,
+            0.547411
+          ]
+        },
+        "f1": 0.857143
+      },
+      "claude-sonnet+l1": {
+        "tp": 6,
+        "fp": 2,
+        "tn": 7,
+        "fn": 0,
+        "precision": {
+          "value": 0.75,
+          "wilson95": [
+            0.409275,
+            0.928521
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "wilson95": [
+            0.609666,
+            1
+          ]
+        },
+        "fpr": {
+          "value": 0.222222,
+          "wilson95": [
+            0.063225,
+            0.547411
+          ]
+        },
+        "f1": 0.857143
+      },
+      "codex-cli+l1": {
+        "tp": 6,
+        "fp": 2,
+        "tn": 7,
+        "fn": 0,
+        "precision": {
+          "value": 0.75,
+          "wilson95": [
+            0.409275,
+            0.928521
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "wilson95": [
+            0.609666,
+            1
+          ]
+        },
+        "fpr": {
+          "value": 0.222222,
+          "wilson95": [
+            0.063225,
+            0.547411
+          ]
+        },
+        "f1": 0.857143
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ Generated following `shangliy/Best-Paper-Writing-Skill` (forked from `gulucaptai
   - `16` frozen workspaces (`9 CLEAN`, `7 DEFECTIVE`; `8` Haiku `5C/3D`, `8` Codex `4C/4D`; `6` natural runs, `5` clean twin bases, `5` constructed defect twins)
   - `layer1_mechanical` (locked v2, `$0`, in-sample): `5/7 (71.4%)` recall, `7/9 (77.8%)` yield, `71.4%` F1
   - `codex-cli (path_only)`: `7/7 (100.0%)` recall, `9/9 (100.0%)` yield, `100.0%` F1, `100.0%` unanimity
-  - `claude-sonnet (path_only)`: `6/7 (85.7%)` recall (misses `H05` denom bug `6/6`), `9/9 (100.0%)` yield, `92.3%` F1
+  - `claude-sonnet (path_only)`: `6/7 (85.7%)` recall (misses `H05` validation leakage `6/6`), `9/9 (100.0%)` yield, `92.3%` F1
   - `L1 ∪ codex-cli (path_only, strict hard union)`: `7/7 (100.0%)` recall, `7/9 (77.8%)` yield, `87.5%` F1
   - Workspace-level exact McNemar framing tests (`n=16` workspaces, no trial pseudo-replication): `p = 1.000000` (`0:0` majority-vote flips for both `claude-haiku` and `claude-sonnet`)
   - Strictly unseen `21`-scenario blind test (`18/21` completed, `18/18` verified `CLEAN`, `$0.3187`): `0/18 (0.0%)` AST FPR, `3/289 (1.04%)` number-level FPR (`3/18` completed, `3/12` with eligible numbers), out-of-sample recall unmeasured (`0` unseen trap defects).

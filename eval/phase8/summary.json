@@ -1,0 +1,21 @@
+{
+  "qwen2.5:3b": {
+    "clean_review": [
+      "H02",
+      "C01"
+    ],
+    "defect_review": [
+      "H05",
+      "C05"
+    ],
+    "unresolved": []
+  },
+  "llama3.2:latest": {
+    "clean_review": [
+      "H02",
+      "C01"
+    ],
+    "defect_review": [],
+    "unresolved": []
+  }
+}

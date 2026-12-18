@@ -29,7 +29,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 RL_SCRIPTS = REPO_ROOT / "skills/research-loop/scripts"
 
 BACKMATTER_RE = re.compile(
-    r"^\s*(?:AI Use Statement|Impact Statement|Broader Impact|Ethics Statement|References|Bibliography|Appendix(?:\s+[A-Z0-9.:-]+.*)?)\s*$",
+    # "Appendix G tests ..." is a cross-reference. Require a heading on one line.
+    r"^[ \t]*(?:AI Use Statement|Impact Statement|Broader Impact|Ethics Statement|References|Bibliography|"
+    r"Appendix(?:[ \t]+(?:[A-Z]|[0-9]+)(?:\.[0-9]+)*(?:[.:-][ \t]*.*|[ \t]+[A-Z].*)?)?)[ \t\r]*$",
     re.M,
 )
 UNRESOLVED_RE = re.compile(r"(?:\[\?\]|\(\?\)|(?<![\w?])\?\?(?![\w?]))")

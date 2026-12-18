@@ -127,6 +127,42 @@ class PaperDraw(unittest.TestCase):
         with self.assertRaises(ValueError):
             figure_map(["3=a.pdf", "3=b.pdf"])
 
+    def test_intervals(self):
+        from tools.paperdraw import parse, table, wilson, review
+
+        self.assertAlmostEqual(wilson(0, 2)[2], 0.65761977)
+        self.assertAlmostEqual(wilson(7, 7)[1], 0.64566956)
+        for pair in ("0,0", "3,2", "1.0,2", "-1,2", "1,2e2"):
+            with self.assertRaises(ValueError):
+                parse(f"Method,Successes,Total\nA,{pair}".encode())
+        with tempfile.TemporaryDirectory() as td:
+            pdf = Path(td) / "interval.pdf"
+            data = parse((ROOT / "examples/paperdraw/counts.csv").read_bytes())
+            table(*data, pdf, "interval")
+            self.assertFalse(review(pdf, 486)["findings"])
+
+    def test_same_labels_changed_graphics(self):
+        import pymupdf
+        from tools.paperdraw import manuscript
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for name, end in [("original", 150), ("shorter", 100)]:
+                with pymupdf.open() as doc:
+                    page = doc.new_page(width=250, height=100)
+                    page.insert_text((10, 25), "A", fontsize=10)
+                    page.draw_rect((10, 40, end, 60), fill=(0, 0, 1))
+                    doc.save(root / f"{name}.pdf")
+            report = manuscript(
+                root / "shorter.pdf",
+                root / "proof",
+                "Helvetica",
+                [1],
+                {1: root / "original.pdf"},
+            )
+            self.assertEqual([f[1] for f in report["findings"]], ["graphics"])
+            self.assertFalse(report["figures"][0]["matched"])
+
     def test_stale_plot(self):
         import pymupdf
         from tools.paperdraw import manuscript, review, table

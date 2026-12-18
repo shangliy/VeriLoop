@@ -18,6 +18,18 @@ Use a new output directory per revision. Compare dots.pdf, bars.pdf and matrix.p
 
 The [example](../examples/paperdraw/metrics.csv) uses rounded Figure 2 values. Supply UTF-8 CSV with a method label column, one to four numeric percentage columns in [0, 100], and one to thirty rows. Use 82.5 for 82.5%. Labels must fit and be supported by Lexend. Plots use one decimal place, preserve row order and use a zero-based scale. The checker inspects layout and fonts. Verify the source data separately.
 
+## Rates with denominators
+
+```sh
+python veriloop paperdraw plot examples/paperdraw/counts.csv --out rates
+```
+
+The reserved header `Method,Successes,Total` selects interval.pdf automatically. Use unsigned integers up to 15 digits with a positive total and successes no greater than the total. The plot shows the raw fraction, point estimate and two-sided 95% Wilson interval. You can also request `--pick interval` explicitly. Ordinary percentage tables cannot recover denominators.
+
+![Workspace referrals among seven defective cases](../examples/paperdraw/interval.png)
+
+The [example](../examples/paperdraw/counts.csv) uses [archived path-only majority referrals](../eval/phase8/recheck.json) among seven defective workspaces including five constructed twins. The intervals illustrate the binomial calculation. Case selection and shared inputs limit interpretation. They do not estimate deployment performance or test paired differences between methods.
+
 ## Manuscript
 
 ```sh
@@ -53,4 +65,6 @@ python veriloop paperdraw manuscript paper/main_icml2027.pdf --out proof-2 \
 
 Each reference must be a single page. Use one reference per manuscript page where only the target figure uses the chosen font. The checker records source hashes and compares all matching text spans, including numbers, font names, sizes and positions. It allows translation and uniform scaling, with tolerances of 0.25 pt for origins and 0.05 pt for sizes. Missing text, a changed label or a different layout requires review. A re-export that splits text spans may also need review.
 
-A matching result covers the text layer only. Check bars, curves, images and captions visually, and verify underlying data separately. Standalone `paperdraw check` also reports a coverage error for blank PDFs and PDFs without extractable text.
+For each reference, the checker uses the label transform to compare vector paths overlapping the figure in paint order. It checks line, rectangle, quadrilateral and cubic curve coordinates within 0.1 pt, stroke width within 0.01 pt, and paint properties including fill and stroke colors. Extra paths, raster images and unsupported commands require review. Unrelated marks crossing the figure can also trigger review. Without references the command only checks text coverage and size.
+
+Inspect clipping, overlays and captions visually and verify underlying data separately. Standalone `paperdraw check` also reports a coverage error for blank PDFs and PDFs without extractable text.

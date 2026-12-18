@@ -34,6 +34,14 @@ Table~\ref{tab:app_frozen} lists all 16 SHA-256 frozen workspaces committed in \
 \end{tabular}
 \end{table*}
 
+\paragraph{Post-hoc correction to H05.}
+The archived ID reflects an incorrect denominator diagnosis. Segment RMSE uses each segment's own size.
+We retain the defective label because the breakpoint was selected using all outcomes before leave-one-out validation.
+The resulting score need not estimate performance on unseen data. We did not measure the bias.
+Excluding H05, Layer~1 flags 5/6 defective workspaces and clears 7/9 clean ones.
+Each path-only reviewer majority flags 6/6 and clears 9/9. The union with Layer~1 clears 7/9.
+These counts measure referrals, not diagnostic accuracy.
+
 \begin{table*}[h]
 \centering
 \caption{\textbf{Dual-label sensitivity analysis comparing Table~\ref{tab:primary} under the post-audit Route~A rule (\texttt{H06}=\textsc{Clean}, 9C/7D) versus the original raw JSONL label (\texttt{H06}=\textsc{Defective}, 8C/8D).} All metrics are computed directly from immutable trial JSONLs with zero overrides.}
