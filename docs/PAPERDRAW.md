@@ -76,3 +76,15 @@ Each reference must be a single page. Use one reference per manuscript page wher
 For each reference, the checker uses the label transform to compare vector paths overlapping the figure in paint order. It checks line, rectangle, quadrilateral and cubic curve coordinates within 0.1 pt, stroke width within 0.01 pt, and paint properties including fill and stroke colors. Extra paths, raster images and unsupported commands require review. Unrelated marks crossing the figure can also trigger review. Without references the command only checks text coverage and size.
 
 Inspect clipping, overlays and captions visually and verify underlying data separately. Standalone `paperdraw check` also reports a coverage error for blank PDFs and PDFs without extractable text.
+
+## Compiler diagnostics
+
+After the final TeX pass, keep the compiler log with the matching PDF and run
+
+```sh
+python veriloop audit-pdf paper/main_icml2027.pdf --compile-log paper/main_icml2027.log --max-main-pages 8
+```
+
+Use the actual build paths. The repository PDFs may have no local logs. Explicit log checking requires Poppler pdfinfo, a readable log, and a single supported output footer matching the PDF basename, page count and byte length. Missing or incompatible evidence and recognized undefined citation or reference warnings fail the audit. The JSON report includes the log digest. Metadata compatibility cannot prove that two files came from the same build.
+
+Without this option, the existing PDF text check still runs and a sibling log can supply overflow warnings. Use `--logs` for numerical evidence. The [archive comparison](../eval/phase9/README.md) illustrates when text alone misses unresolved references.

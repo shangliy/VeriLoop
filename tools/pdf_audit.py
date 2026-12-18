@@ -17,6 +17,7 @@ Usage:
   pdf_audit.py examples/gpu-dl-benchmark/paper/gpu_showcase.pdf --logs examples/gpu-dl-benchmark/paper/bound/bound_metrics.txt examples/gpu-dl-benchmark/out/gpu_runs.log --render-dir /tmp/gpu_pages
 """
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -194,6 +195,30 @@ def _run(cmd: list[str]) -> tuple[int, str, str]:
     return p.returncode, p.stdout, p.stderr
 
 
+def check_compile_log(text: str, pdf_name: str, pages: int, size: int) -> dict | None:
+    """Require one compatible output footer before attributing compiler warnings."""
+    outputs = re.findall(
+        r"^Output written on (.+?\.pdf)\s*\(\s*(\d+)\s+pages?,\s*(\d+)\s+bytes\)\.",
+        text, re.M,
+    )
+    if len(outputs) != 1 or len(re.findall(r"^Output written on ", text, re.M)) != 1:
+        return {"severity": "HIGH", "code": "COMPILE_LOG_UNVERIFIED",
+                "detail": "Expected a single PDF output footer with page and byte counts"}
+    name, count, length = outputs[0]
+    if Path(name).name != pdf_name or not pages or (int(count), int(length)) != (pages, size):
+        return {"severity": "HIGH", "code": "COMPILE_LOG_MISMATCH",
+                "detail": f"Expected {pdf_name} ({pages} pages, {size} bytes), found {name} ({count} pages, {length} bytes)"}
+    warning = re.search(
+        r"^(?:LaTeX|Package (?:natbib|biblatex)) Warning:\s*(?:There were undefined (?:references|citations)|"
+        r"(?:Citation|Reference) [^\n]{0,200}?(?:undefined|not found))",
+        text, re.M | re.I,
+    )
+    if warning:
+        return {"severity": "HIGH", "code": "COMPILE_UNRESOLVED_REF",
+                "detail": f"Log line {text.count(chr(10), 0, warning.start()) + 1} — {warning.group()}"}
+    return None
+
+
 def audit_pdf(
     pdf_path: Path,
     max_main_pages: int | None = None,
@@ -206,6 +231,7 @@ def audit_pdf(
     grid_dir: Path | None = None,
     guidelines_path: Path | None = None,
     citation_map_path: Path | None = None,
+    compile_log: Path | None = None,
 ) -> dict:
     issues = []
     warnings = []
@@ -304,11 +330,26 @@ def audit_pdf(
                         "detail": f"Forbidden/identifying term '{term}' found in compiled PDF",
                     })
 
-    # 5. Sibling LaTeX .log Overfull hbox check
-    tex_log = pdf_path.with_suffix(".log")
-    if tex_log.is_file():
+    # 5. Explicit logs also require matching output metadata and resolved citations.
+    tex_log = compile_log or pdf_path.with_suffix(".log")
+    log_text = ""
+    if compile_log is not None or tex_log.is_file():
+        try:
+            raw = tex_log.read_bytes()
+        except OSError as exc:
+            issues.append({"severity": "HIGH", "code": "COMPILE_LOG_UNREADABLE", "detail": str(exc)})
+        else:
+            log_text = raw.decode("utf-8", errors="replace")
+            if compile_log is not None:
+                info["compile_log"] = {"path": str(compile_log), "sha256": hashlib.sha256(raw).hexdigest()}
+                finding = check_compile_log(log_text, pdf_path.name, info["pages"], pdf_path.stat().st_size)
+                if finding:
+                    issues.append(finding)
+                    if finding["code"] != "COMPILE_UNRESOLVED_REF":
+                        log_text = ""
+    if log_text:
         overfulls = []
-        for m in OVERFULL_RE.finditer(tex_log.read_text(encoding="utf-8", errors="replace")):
+        for m in OVERFULL_RE.finditer(log_text):
             pts = float(m.group(1))
             if pts >= 10.0:
                 overfulls.append(pts)
@@ -402,6 +443,7 @@ def main():
     ap.add_argument("pdf", help="Compiled PDF file to audit")
     ap.add_argument("--max-main-pages", type=int, default=None, help="Maximum allowed main-body pages (e.g. 8 for ICML)")
     ap.add_argument("--forbidden-terms", nargs="*", default=[], help="Terms that must NOT appear (double-blind anonymity check)")
+    ap.add_argument("--compile-log", type=Path, help="Require matching LaTeX output metadata and check undefined citations and references")
     ap.add_argument("--logs", nargs="*", default=[], help="Optional raw log file(s)/dir(s) for expanded-macro PDF number tracing")
     ap.add_argument("--render-dir", default=None, help="Optional directory to render per-page PNG screenshots for visual inspection")
     ap.add_argument("--grid-out", default=None, help="Optional directory to build 2x2 page grids, HTML layout sheet, and VLM format-review prompt JSON")
@@ -416,6 +458,7 @@ def main():
     res = audit_pdf(
         Path(a.pdf).resolve(),
         max_main_pages=a.max_main_pages,
+        compile_log=a.compile_log,
         forbidden_terms=a.forbidden_terms,
         log_paths=[Path(p).resolve() for p in a.logs] if a.logs else None,
         render_dir=Path(a.render_dir).resolve() if a.render_dir else None,
