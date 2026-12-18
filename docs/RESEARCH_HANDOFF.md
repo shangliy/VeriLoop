@@ -55,3 +55,7 @@ Run `python veriloop source-opinion -w "$ws" --model qwen2.5:3b` with a locally 
 The short prompt from the [ten-case comparison](../eval/phase7/README.md) produces an advisory JSON record. REVIEW asks for human inspection. UNRESOLVED indicates an unusable response. NO_OBJECTION only records that this model saw no conflict. The command never writes the ledger, changes a gate result or supplies the required reviewer rationale. Review the full original passage before accepting a paraphrase.
 
 The opinion client connects directly to loopback, without HTTP proxies or redirects. It checks the requested model name in every completed response and compares the installed model digest before and after the batch. A changed digest or a response from another model stops the run. These checks detect local drift. They cannot authenticate the server or detect a temporary change reversed before the final check.
+
+### External citation screening
+
+The [SciCiteVal replay](../eval/phase10/README.md) tests wording rules and a separate offline DeBERTa classifier. It does not evaluate the Ollama prompt. On 302 correct citations, combining the two screens sent 252 to review. Read the cited sentence in context before escalating a negation mismatch. A neutral model response leaves support unresolved. The study changes no gate decisions.

@@ -1,0 +1,54 @@
+{
+  "correct": {
+    "nli": {
+      "contradiction": 20,
+      "entailment": 86,
+      "neutral": 196
+    },
+    "reasons": {
+      "causal or universal wording needs inspection": 3,
+      "direction differs": 1,
+      "negation differs": 121,
+      "numerical wording needs inspection": 33,
+      "recorded reviewer judgment": 144
+    },
+    "truncated_nli": {
+      "contradiction": 8,
+      "entailment": 7,
+      "neutral": 92
+    }
+  },
+  "incorrect": {
+    "nli": {
+      "contradiction": 68,
+      "entailment": 37,
+      "neutral": 197
+    },
+    "reasons": {
+      "causal or universal wording needs inspection": 3,
+      "direction differs": 1,
+      "negation differs": 125,
+      "numerical wording needs inspection": 48,
+      "recorded reviewer judgment": 125
+    },
+    "truncated_nli": {
+      "contradiction": 14,
+      "entailment": 5,
+      "neutral": 88
+    }
+  },
+  "unrelated": {
+    "nli": {
+      "contradiction": 32,
+      "neutral": 398
+    },
+    "reasons": {
+      "numerical wording needs inspection": 427,
+      "recorded reviewer judgment": 3
+    },
+    "truncated_nli": {
+      "contradiction": 1,
+      "neutral": 2
+    }
+  }
+}

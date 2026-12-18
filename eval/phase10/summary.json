@@ -1,0 +1,99 @@
+{
+  "rows": 1034,
+  "unique_pairs": 1029,
+  "sources": 299,
+  "paired": {
+    "pairs": 286,
+    "methods": {
+      "wording": {
+        "distorted_only": 28,
+        "correct_only": 13,
+        "both": 138,
+        "neither": 107
+      },
+      "nli": {
+        "distorted_only": 49,
+        "correct_only": 2,
+        "both": 203,
+        "neither": 32
+      },
+      "union": {
+        "distorted_only": 25,
+        "correct_only": 1,
+        "both": 239,
+        "neither": 21
+      }
+    }
+  },
+  "classes": {
+    "correct": {
+      "rows": 302,
+      "sources": 294,
+      "max_rows_per_source": 2,
+      "truncated": 107,
+      "methods": {
+        "wording": {
+          "referred": 158,
+          "row_rate": 0.52317881,
+          "source_rate": 0.5255102
+        },
+        "nli": {
+          "referred": 216,
+          "row_rate": 0.71523179,
+          "source_rate": 0.71598639
+        },
+        "union": {
+          "referred": 252,
+          "row_rate": 0.83443709,
+          "source_rate": 0.83673469
+        }
+      }
+    },
+    "incorrect": {
+      "rows": 302,
+      "sources": 294,
+      "max_rows_per_source": 2,
+      "truncated": 107,
+      "methods": {
+        "wording": {
+          "referred": 177,
+          "row_rate": 0.58609272,
+          "source_rate": 0.58333333
+        },
+        "nli": {
+          "referred": 265,
+          "row_rate": 0.87748344,
+          "source_rate": 0.8792517
+        },
+        "union": {
+          "referred": 278,
+          "row_rate": 0.9205298,
+          "source_rate": 0.92176871
+        }
+      }
+    },
+    "unrelated": {
+      "rows": 430,
+      "sources": 5,
+      "max_rows_per_source": 347,
+      "truncated": 3,
+      "methods": {
+        "wording": {
+          "referred": 427,
+          "row_rate": 0.99302326,
+          "source_rate": 0.99827089
+        },
+        "nli": {
+          "referred": 430,
+          "row_rate": 1.0,
+          "source_rate": 1.0
+        },
+        "union": {
+          "referred": 430,
+          "row_rate": 1.0,
+          "source_rate": 1.0
+        }
+      }
+    }
+  }
+}
