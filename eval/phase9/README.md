@@ -1,0 +1,7 @@
+# PDF reference checks against archived compiler diagnostics
+
+Freeze predictions before extracting compiler diagnostics. Use Git blobs at AIScientistPitfalls revision `2725bda6740ac5c788e3283ad74028d6c660f316`. Reuse all 20 DataLeakage pairs and 33 MetricMisuse pairs from the earlier archive comparisons. Their PDF flags were already known. Separately include all seven AgentLaboratory BenchmarkIssue reports. Directory names and availability of six logs were inspected. No upstream program is executed.
+
+Compare literal double question marks and VeriLoop's existing unresolved-reference regex on default Poppler text. Exclude exact PDF duplicates and matches to pitfall_detection. Require one compiler output footer matching both page count and byte length. These checks reduce version ambiguity but cannot prove identical builds. Exclude missing, ambiguous or mismatched logs. Count all exclusions. Use LaTeX and natbib undefined citation/reference warnings as a proxy. Report each method's four agreement cells per group and workflow and the number of pairs with both reports eligible. Zero eligible reports means no comparison.
+
+A log warning can be invisible in the PDF and ordinary text can contain question marks. This is a historical artifact comparison. It cannot establish scientific validity, workflow superiority or independent accuracy on natural research defects. No changes to the detectors after seeing outcomes.
