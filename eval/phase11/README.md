@@ -1,0 +1,9 @@
+# Citation triage on a second external collection
+
+Use [SciFact](https://github.com/allenai/scifact) development claims from the [release archive](https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz). See [Wadden et al., 2020](https://aclanthology.org/2020.emnlp-main.609/). This is a public development benchmark of expert-written claims. It is not a natural citation-error study or a private test. Model training overlap is unknown.
+
+Before inspecting individual labels, freeze both screens and protocol. All 209 annotated claim-document pairs from 188 of 300 claims enter. The other 112 have no labeled evidence document. Each pair counts once. Repeated claims and documents are dependent. No evidence retrieval is tested. Score each support or contradiction group separately, keeping all records. Check exact normalized input overlap against Phase 10.
+
+* Compare the Phase 10 wording simulation and candidate on full abstracts. Report referrals, transitions in both directions, localization and metadata removal. Lower support referrals are useful only if contradiction referrals do not fall. Keep the primary gate unchanged regardless of outcome.
+* Separately, run the Phase 10 frozen DeBERTa classifier on the concatenation of all annotated evidence sentences in document order, deduplicated by sentence index. Distinguish contradiction alerts, neutral results requiring verification and entailment. Tied scores count as neutral. Inputs over 512 tokens remain unresolved without truncation. Report all four counts for each class. Compare the number of alerts with sending both neutral and contradictory outputs to review. Do not rank full-abstract screeners against a model given annotated rationales.
+* Commit predictions before joining row labels. Reject conflicting labels or missing receipts. Do not tune on this release. The local process reads a public archive containing labels. No independent custodian enforces separation.
