@@ -56,3 +56,32 @@ class TestOpinion(unittest.TestCase):
             compare.summarize(base / "opinions.jsonl"),
             json.loads((base / "summary.json").read_text()),
         )
+
+    def test_incomplete_receipts(self):
+        for row in (
+            None,
+            {},
+            {"done_reason": "stop"},
+            {"done_reason": "stop", "prompt_eval_count": 1},
+        ):
+            self.assertEqual(so.advice(row), "UNRESOLVED")
+
+    def test_wrong_model_and_incomplete_inference(self):
+        for reply in (
+            {"model": "other", "done": True},
+            {"model": "fixture", "done": False},
+        ):
+            with patch.object(so, "local", return_value=reply):
+                with self.assertRaises(ValueError):
+                    so.infer("fixture", "source", "claim")
+
+    def test_model_drift(self):
+        tags = [
+            {"models": [{"name": "fixture", "digest": d}]} for d in ("first", "second")
+        ]
+        with (
+            patch.object(so, "local", side_effect=tags),
+            patch.object(so, "infer", return_value={}),
+        ):
+            with self.assertRaisesRegex(ValueError, "model digest changed"):
+                so.opinions(ROOT / "examples/research-handoff", "fixture")

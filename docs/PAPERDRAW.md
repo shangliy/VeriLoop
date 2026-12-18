@@ -38,3 +38,19 @@ python veriloop paperdraw manuscript paper/main_icml2027.pdf --out proof-1 --exp
 ```
 
 The manuscript command scans all pages for extractable text matching the font name (default Lexend, configurable with `--font`). It reports the smallest size after placement, saves PNG previews of matching pages and records the manuscript SHA-256 in checks.json. It fails below the 7 pt floor with the PaperDraw 0.05 pt tolerance, when no text matches, or when a required page has no matching text. Supply expected pages to detect omitted figures. Outlined or raster text cannot be measured. Other text in the same font can also match. Inspect the previews for caption alignment, contrast and clipping.
+
+## Check for stale figure labels
+
+Use the original vector figure as a reference after compiling the paper. Run the following command from the repository root.
+
+```sh
+python veriloop paperdraw manuscript paper/main_icml2027.pdf --out proof-2 \
+  --figure 3=paper/figures/fig1_architecture.pdf \
+  --figure 5=paper/figures/fig2_main_benchmark.pdf \
+  --figure 6=paper/figures/fig3_complementarity.pdf \
+  --figure 7=paper/figures/fig4_decoupling_and_framing.pdf
+```
+
+Each reference must be a single page. Use one reference per manuscript page where only the target figure uses the chosen font. The checker records source hashes and compares all matching text spans, including numbers, font names, sizes and positions. It allows translation and uniform scaling, with tolerances of 0.25 pt for origins and 0.05 pt for sizes. Missing text, a changed label or a different layout requires review. A re-export that splits text spans may also need review.
+
+A matching result covers the text layer only. Check bars, curves, images and captions visually, and verify underlying data separately. Standalone `paperdraw check` also reports a coverage error for blank PDFs and PDFs without extractable text.

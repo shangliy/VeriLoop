@@ -110,5 +110,58 @@
       "previous": "eda8e1ab4412383531859661afafed1997843ae1442fb3d158bf28325f7e0e07"
     },
     "sha256": "ab00e651695fdc0963a4d8cd483e1f79441a292695d1959fd3fcbd11fbd7bc21"
+  },
+  {
+    "body": {
+      "automatic": [],
+      "created": "2026-12-18T03:48:09.028043+00:00",
+      "files": {
+        ".github/workflows/attest-replay.yml": "1b0ed790c8748347998fba4e6af1a12e836dc5a4073d2415eefbaf24158868e1",
+        "KERNEL.md": "69b04cfca7ea26c06f9cc211a1070c614292bf22eaa14d031812fb88731fdf21",
+        "docs/PAPERDRAW.md": "818cecce63e80551a731e265a34c6bbff35b8ceba5aa57f473daa2cb9852f906",
+        "docs/RESEARCH_HANDOFF.md": "946d68638ad5452424c9d3fb2c017bbac25a3abcf65c2ea5f286438f15612f3a",
+        "eval/arena_mountaincar/receipt.json": "c5e61de691b3c2198a743507d746adeb148e9740b5496e57391c1baf203c5182",
+        "eval/independent/local-replay.json": "6261f707356188fab87f7cacc099cf2cb55d091dd9047f1cedf1f51051107128",
+        "eval/phase5/demo.pub": "64e58487b8dbea4fda126b9ed82feb79a8b3cf8bacb3a1d4ec0e60bbae30c3dd",
+        "eval/phase5/demo.signature.json": "518c900dac8b80641657a13c9d0443e19c03d78a3da7e4ccb60fe8587284af25",
+        "eval/phase5/environment.json": "824b5a4efffcef4afba784e90f48bf9d14334543e1294d1bd80be1df8c112a78",
+        "eval/phase5/receipts.json": "abc4fe0d8c6e66191e3f9d5c60115a25a9ef54571e15221e57548339618a97d6",
+        "eval/phase6/archive.json": "328dc8380d52e2bc4360a9d28c0a4a23ada9252a59ab7322c6ecc0d11f2015cc",
+        "eval/phase6/pilot.jsonl": "df496e8b6a521e4af80eab55f7df1a3536c38409b27311fc14a100255277e95d",
+        "eval/phase6/summary.json": "08a441a3bb72abcd1474bd7736ed2ccd6f008c521025a4f8fe2bd896f260395e",
+        "eval/phase7/README.md": "4c51e8a158c6e87357adf9651ed14a7ba09f3a8dea710d328a01d13290b209d9",
+        "eval/phase7/compare.py": "c93e5404905f32e845c3982080b9926e10ce7e870cae48d276f52719a18b01e4",
+        "eval/phase7/icml-labels.json": "269b707a197018b8a2ade7b3b510d53c5ecf392245994205bb64909d8c76375d",
+        "eval/phase7/icml-placement.json": "bfa5390cf620a0f6b853b64df9f104d269283a0b4d81a1e42a94ea6288d29292",
+        "eval/phase7/main-labels.json": "5fe177a768a9f082f0ab61547f3130379025e8130cd50c09caeea81c3dc5f0d1",
+        "eval/phase7/opinions.jsonl": "77a34cb3fd4c29a41d023eb8a404092972f9b06e6db4f99ed664881608701d4e",
+        "eval/phase7/summary.json": "432890b2269e266f06fe73a0899950c0e8e5c4913c9786f3fb62a030fc8840d7",
+        "eval/workflow_comparison/compare.py": "b747b5d3be3c8085cb36e6dcada2f6d26a323ad6a6443e72c270075c9f0f13e6",
+        "eval/workflow_comparison/results.json": "8e468cd8954411fccb5f23c8d0b40a9106af535756bbdf74e038e989160c9ad9",
+        "paper/figures/fig1_architecture.pdf": "5da423f557333635949832ee01d23f833e6238556ad8f7eeaae731f2911b97f5",
+        "paper/figures/fig2_main_benchmark.pdf": "cae15eb9b8cf0947016bfa4cc311037cb0f6e69fba543c85a8606391586c0a5b",
+        "paper/figures/fig3_complementarity.pdf": "4dd3f69e1c892905c6f55f2af23535ef0afe3f336a84c6b2c9cd57714c9465df",
+        "paper/figures/fig4_decoupling_and_framing.pdf": "75fc32dffbd0ef8d2c67d3251c2568facb6a6231141d11f9e037caedefde934c",
+        "paper/main.pdf": "ece88953b3831e358b1e142751addc1fc0bb59ce56a2d0e5eb280cb348b0c2f2",
+        "paper/main_icml2027.pdf": "3868cdf6cd13ed43b3d048956d02da13e1154a9cf99e6e894103bc44bf1e2c8a",
+        "tools/ci_replay.py": "2d339b1987d2f7059e1b3d0f92d7746247e2e8f0172f023e3fe2064d962621a9",
+        "tools/paperdraw.py": "16da7aa335cac884716e13ca08ecaf41b00436cebcd4556c28d82a4357acbfcf",
+        "tools/research_orchestrator.py": "34f323c7c86c7bf14ce8e522e0169b13fee66c5b29c07e79c4a9ce61ef66242d",
+        "tools/research_passport.py": "e57ff3dc170bb382a8b7335275b4cda097dfbb6d827c4f99c046be81a59bf25d",
+        "tools/source_audit.py": "2695470d8b7fbe3fe9f118022cb978fa52de936fa7fc30b35dd997dd483a0012",
+        "tools/source_opinion.py": "1d205d4b5fc5ed8b93e4b8750491367442a967ed548a787fc0fce27488704795",
+        "tools/verifiable_gate.py": "385375819b66cf9a812919d4c894447f53834d7be427af90b2e0df7644e8b7a9",
+        "veriloop_write/core.py": "0d55ce750f6b37e174a4c154aa56f594594d48239f32577026ba4535ffc0d5d5"
+      },
+      "handoff": {
+        "decision": "两版各四图均匹配 257 个文字片段。本地模型复核核对批次前后摘要，意见仅供参考。",
+        "next": "独立复核图形、图注和原始数据，扩展自然缺陷盲测。",
+        "question": "成稿是否保留原图文字和数值位置，复核模型版本是否稳定？",
+        "stop": "检测到模型版本变化或图文不匹配时暂停引用相关结果。",
+        "unknown": "未验证非文字图元和推理服务的真实身份，未扩大自然缺陷评测。"
+      },
+      "previous": "ab00e651695fdc0963a4d8cd483e1f79441a292695d1959fd3fcbd11fbd7bc21"
+    },
+    "sha256": "2da6c57581c7e99e44ff06714f0f399da6eaf5e51ded65573674df4ef904c3b0"
   }
 ]

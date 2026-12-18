@@ -106,3 +106,58 @@ class PaperDraw(unittest.TestCase):
             self.assertTrue(
                 manuscript(out / "tiny.pdf", out / "missing", "Other", [])["findings"]
             )
+
+    def test_reference_pages(self):
+        from tools.paperdraw import manuscript, figure_map
+
+        figures = dict(
+            zip(
+                (3, 5, 6, 7),
+                sorted((ROOT / "paper/figures").glob("fig*.pdf")),
+                strict=True,
+            )
+        )
+        with tempfile.TemporaryDirectory() as td:
+            for name in ("main", "main_icml2027"):
+                report = manuscript(
+                    ROOT / f"paper/{name}.pdf", Path(td) / name, "Lexend", [], figures
+                )
+                self.assertFalse(report["findings"])
+                self.assertEqual(len(report["figures"]), 4)
+        with self.assertRaises(ValueError):
+            figure_map(["3=a.pdf", "3=b.pdf"])
+
+    def test_stale_plot(self):
+        import pymupdf
+        from tools.paperdraw import manuscript, review, table
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            with pymupdf.open() as doc:
+                doc.new_page(width=486, height=160)
+                doc.save(root / "blank.pdf")
+            self.assertTrue(review(root / "blank.pdf", 486)["findings"])
+            for name, values in [("old", [60, 90]), ("new", [90, 60])]:
+                table(
+                    ["Alpha", "Beta"],
+                    ["Recall"],
+                    [[x] for x in values],
+                    root / f"{name}.pdf",
+                )
+            with pymupdf.open(root / "old.pdf") as src, pymupdf.open() as doc:
+                page = doc.new_page()
+                page.show_pdf_page(src[0].rect + (40, 50, 40, 50), src, 0)
+                doc.save(root / "draft.pdf")
+            for name in ("old", "new"):
+                report = manuscript(
+                    root / "draft.pdf",
+                    root / name,
+                    "Lexend",
+                    [1],
+                    {1: root / f"{name}.pdf"},
+                )
+                self.assertEqual(report["figures"][0]["matched"], name == "old")
+                self.assertEqual(
+                    [x[1] for x in report["findings"]],
+                    [] if name == "old" else ["placement"],
+                )

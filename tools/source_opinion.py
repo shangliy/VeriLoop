@@ -14,13 +14,19 @@ OPTIONS = dict(
 )
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def local(endpoint, data=None):
     req = urllib.request.Request(
         "http://127.0.0.1:11434/api/" + endpoint,
         data=None if data is None else json.dumps(data).encode(),
         headers={"Content-Type": "application/json"},
     )
-    with urllib.request.urlopen(req, timeout=120) as response:
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    with opener.open(req, timeout=120) as response:
         return json.load(response)
 
 
@@ -51,6 +57,11 @@ def infer(model, source, claim, prefix=""):
             },
         ),
     )
+    require(
+        isinstance(result, dict) and result.get("model") == model,
+        "unexpected model in inference response",
+    )
+    require(result.get("done") is True, "incomplete inference response")
     return {
         k: result.get(k)
         for k in (
@@ -65,21 +76,34 @@ def infer(model, source, claim, prefix=""):
 
 def advice(row):
     if (
-        row["done_reason"] != "stop"
-        or type(row["prompt_eval_count"]) is not int
+        not isinstance(row, dict)
+        or row.get("done_reason") != "stop"
+        or not isinstance(row.get("response"), str)
+        or type(row.get("prompt_eval_count")) is not int
         or row["prompt_eval_count"] <= 0
         or row["prompt_eval_count"] >= OPTIONS["num_ctx"] - OPTIONS["num_predict"]
     ):
         return "UNRESOLVED"
     try:
         answer = parse_json(row["response"])
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, RecursionError):
         return "UNRESOLVED"
     if answer == {"verdict": "PASS"}:
         return "NO_OBJECTION"
     if answer == {"verdict": "BLOCK"}:
         return "REVIEW"
     return "UNRESOLVED"
+
+
+def installed_digest(model):
+    matches = [
+        m.get("digest") for m in local("tags")["models"] if m.get("name") == model
+    ]
+    require(
+        len(matches) == 1 and isinstance(matches[0], str) and matches[0].strip(),
+        "expected one installed Ollama model with a digest",
+    )
+    return matches[0]
 
 
 def opinions(ws, model):
@@ -91,17 +115,19 @@ def opinions(ws, model):
         verified["decision"] != "BLOCK",
         "resolve blocked audit entries before requesting an opinion",
     )
-    models = {m["name"]: m["digest"] for m in local("tags")["models"]}
-    require(model in models, "model must already be installed in Ollama")
+    model_digest = installed_digest(model)
     rows = {}
     for item in items:
         raw_result = infer(model, item["quote"], item["text"])
         rows[item["id"]] = dict(opinion=advice(raw_result), **raw_result)
+    require(
+        installed_digest(model) == model_digest, "model digest changed during inference"
+    )
     require(audit(ws) == verified, "audit changed during inference")
     return dict(
         advisory_only=True,
         model=model,
-        model_digest=models[model],
+        model_digest=model_digest,
         spec_sha256=verified["spec_sha256"],
         entries=rows,
     )

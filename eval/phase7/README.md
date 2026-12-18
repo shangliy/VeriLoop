@@ -16,3 +16,7 @@ The code was committed locally as 16adf5c before the 20 requests. The [receipts]
 | Direct | 0 | 3 | 2 | 0 |
 
 The longer instruction referred every example. The short prompt separated the ten cases on this model. Five clean cases leave considerable uncertainty about the false referral rate. This single template family and seed do not establish reliability on natural defects or other models. Neither prompt can authorize release.
+
+## Manuscript label checks
+
+Both the [single-column manuscript](main-labels.json) and the [ICML draft](icml-labels.json) contain 257 matched Lexend text spans across four figures. See the [replay command](../../docs/PAPERDRAW.md#check-for-stale-figure-labels). Substitute paper/main.pdf for the single-column manuscript and use a new output directory. The PNG preview filenames in each report refer to the local replay directory.

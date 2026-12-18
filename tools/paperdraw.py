@@ -125,6 +125,10 @@ def review(pdf, width):
     import figcheck
 
     page, facts, findings = figcheck.check(pdf, width)
+    if not text_spans(page):
+        findings.append(
+            ("ERROR", "coverage", "no extractable text to verify in this figure")
+        )
     page.parent.close()
     return dict(file=Path(pdf).name, facts=facts, findings=findings)
 
@@ -202,7 +206,102 @@ def recommend(plots, n, m, choice):
     return best["file"]
 
 
-def manuscript(pdf, out, font, expected):
+def text_spans(page, font=""):
+    import pymupdf
+
+    return [
+        s
+        for block in page.get_text(
+            "dict", flags=pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES
+        )["blocks"]
+        for line in block.get("lines", [])
+        for s in line["spans"]
+        if font.casefold() in s["font"].casefold() and s["text"].strip()
+    ]
+
+
+def matches_placement(reference, placed):
+    """Match a complete set of labels after translation and uniform scaling."""
+    if not reference or len(reference) != len(placed):
+        return False
+    a = reference[0]
+    if a["size"] <= 0:
+        return False
+    for b in placed:
+        if b["text"] != a["text"] or b["size"] <= 0:
+            continue
+        scale = b["size"] / a["size"]
+        dx, dy = (v - u * scale for u, v in zip(a["origin"], b["origin"]))
+        remaining = placed.copy()
+        for src in reference:
+            x, y = src["origin"]
+            for index, dest in enumerate(remaining):
+                if (
+                    src["text"] == dest["text"]
+                    and src["font"] == dest["font"]
+                    and abs(src["size"] * scale - dest["size"]) <= 0.05
+                    and abs(x * scale + dx - dest["origin"][0]) <= 0.25
+                    and abs(y * scale + dy - dest["origin"][1]) <= 0.25
+                ):
+                    remaining.pop(index)
+                    break
+            else:
+                break
+        if not remaining:
+            return True
+    return False
+
+
+def figure_map(items):
+    figures = {}
+    for item in items:
+        number, _, path = item.partition("=")
+        if (
+            not number.isdecimal()
+            or int(number) < 1
+            or not path
+            or int(number) in figures
+        ):
+            raise ValueError("use one --figure PAGE=PDF per positive page number")
+        figures[int(number)] = Path(path)
+    return figures
+
+
+def verify_placements(doc, figures, report):
+    import pymupdf
+
+    report["figures"] = []
+    for num, src in figures.items():
+        raw = src.read_bytes()
+        with pymupdf.open(stream=raw, filetype="pdf") as ref:
+            if len(ref) != 1:
+                raise ValueError(f"{src.name}: expected a single figure page")
+            labels = text_spans(ref[0], report["font"])
+        placed = (
+            text_spans(doc[num - 1], report["font"]) if 1 <= num <= len(doc) else []
+        )
+        matched = matches_placement(labels, placed)
+        report["figures"].append(
+            dict(
+                page=num,
+                file=src.name,
+                sha256=hashlib.sha256(raw).hexdigest(),
+                source_spans=len(labels),
+                placed_spans=len(placed),
+                matched=matched,
+            )
+        )
+        if not matched:
+            report["findings"].append(
+                [
+                    "ERROR",
+                    "placement",
+                    f"page {num}: text or position mismatch for {src.name}",
+                ]
+            )
+
+
+def manuscript(pdf, out, font, expected, figures=None):
     """Check extractable figure text after placement, including TeX scaling."""
     import pymupdf
 
@@ -214,17 +313,11 @@ def manuscript(pdf, out, font, expected):
         raise ValueError("font filter must be nonempty")
     with pymupdf.open(stream=raw, filetype="pdf") as doc:
         report["total_pages"] = len(doc)
+        if figures:
+            verify_placements(doc, figures, report)
         out.mkdir(parents=True, exist_ok=False)
         for page in doc:
-            spans = [
-                s
-                for b in page.get_text(
-                    "dict", flags=pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES
-                )["blocks"]
-                for line in b.get("lines", [])
-                for s in line["spans"]
-                if font.casefold() in s["font"].casefold() and s["text"].strip()
-            ]
+            spans = text_spans(page, font)
             if not spans:
                 continue
             num = page.number + 1
@@ -281,13 +374,22 @@ def main():
     proof.add_argument("input", type=Path)
     proof.add_argument("--font", default="Lexend")
     proof.add_argument("--expect-pages", type=int, nargs="+")
+    proof.add_argument(
+        "--figure",
+        action="append",
+        default=[],
+        metavar="PAGE=PDF",
+        help="compare embedded labels to one original PDF per page",
+    )
     proof.add_argument("--out", required=True, type=Path)
     a = p.parse_args()
     if a.mode != "manuscript" and not 100 <= a.width <= 1000:
         p.error("width must be between 100 and 1000 pt")
     try:
         if a.mode == "manuscript":
-            report = manuscript(a.input, a.out, a.font, a.expect_pages)
+            report = manuscript(
+                a.input, a.out, a.font, a.expect_pages, figure_map(a.figure)
+            )
             (a.out / "checks.json").write_text(json.dumps(report, indent=2) + "\n")
             print(json.dumps(report, indent=2))
             return int(bool(report["findings"]))
