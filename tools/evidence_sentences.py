@@ -76,6 +76,18 @@ def context(sentences, claim, sections):
     if len(sentences) != len(sections):
         raise ValueError("section count mismatch")
     ranked = locate(sentences, claim, limit=None)
+    return expand_ranked(sentences, sections, ranked)
+
+
+def expand_ranked(sentences, sections, ranked):
+    """Expand a supplied ranking, allowing order and rank interventions independently."""
+    if len(sentences) != len(sections):
+        raise ValueError("section count mismatch")
+    ranked = list(ranked)
+    if any(type(i) is not int or not 0 <= i < len(sentences) for i in ranked) or len(
+        set(ranked)
+    ) != len(ranked):
+        raise ValueError("expected distinct in-range paragraph indices")
     anchors = ranked[:3]
     positions = {i: rank for rank, i in enumerate(ranked)}
     candidates = {}

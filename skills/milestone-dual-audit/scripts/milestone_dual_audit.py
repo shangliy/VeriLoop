@@ -14,8 +14,18 @@ Backends supported:
 
 Exit codes:
   0 = APPROVE (both reviewers approved with 0 BLOCKER and 0 MAJOR) or --dry-run
+      (also APPROVE_SINGLE when --allow-single-reviewer is passed)
   2 = REVISE / BLOCK (at least one BLOCKER or MAJOR -> revise next actions first)
+  3 = APPROVE_SINGLE (only one reviewer ran and it approved; not a dual-model pass)
   1 = runtime / provider / schema error (fail-closed)
+
+Deterministic Layer-1 checks (no LLM; findings count toward the merged decision):
+  --coverage-dir DIR      every top-level result entry under DIR must be in the manifest or
+                          named in a manifest text file (else MAJOR UNREPORTED_RESULT)
+  --prereg FILE=GLOB      FILE's first git commit must predate the earliest output matching GLOB
+                          (else BLOCKER PREREG_CHRONOLOGY)
+  always on               manifest result files are scanned for NaN / inf / (0/0) / >1000% CI
+                          bounds (MAJOR DEGENERATE_OUTPUT)
 """
 import argparse
 import concurrent.futures
@@ -118,6 +128,209 @@ def read_bounded(path: Path, max_bytes: int) -> str:
     return raw
 
 
+# ---------------------------------------------------------------------------
+# Deterministic Layer-1 checks (stdlib only, no LLM)
+# ---------------------------------------------------------------------------
+# Result files only: prose (.tex/.md) legitimately says things like "zero NaN/Inf".
+RESULT_SCAN_EXTS = {".txt", ".log", ".csv", ".json", ".jsonl", ".tsv"}
+DEGENERATE_PATTERNS = [
+    ("NaN value", re.compile(r"(?<![A-Za-z0-9_])nan(?![A-Za-z0-9_])", re.IGNORECASE)),
+    ("infinite value", re.compile(r"(?<![A-Za-z0-9_])[-+]?inf(?:inity)?(?![A-Za-z0-9_.])", re.IGNORECASE)),
+    ("zero-denominator ratio (0/0)", re.compile(r"\(\s*0\s*/\s*0\s*\)")),
+]
+CI_PCT_RE = re.compile(r"\[\s*([-+]?\d+(?:\.\d+)?)\s*%\s*,\s*([-+]?\d+(?:\.\d+)?)\s*%\s*\]")
+CI_PCT_ABS_LIMIT = 1000.0
+MAX_SCAN_BYTES = 8 * 1024 * 1024
+
+
+def _l1_finding(severity: str, category: str, title: str, file_line: str, evidence: str, fix: str) -> dict:
+    return {
+        "reviewer": "layer1",
+        "severity": severity,
+        "category": category,
+        "title": title,
+        "file_line": file_line,
+        "evidence": evidence,
+        "smallest_fix": fix,
+    }
+
+
+def scan_degenerate_outputs(manifest: list[dict], max_hits_per_file: int = 3) -> list[dict]:
+    """Flag NaN / inf / (0/0) / absurd percentage CIs in result-like manifest files (not code)."""
+    findings = []
+    for entry in manifest:
+        p = Path(entry["path"])
+        if p.suffix.lower() not in RESULT_SCAN_EXTS or entry["bytes"] > MAX_SCAN_BYTES:
+            continue
+        hits = []
+        for ln, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            reasons = [name for name, rx in DEGENERATE_PATTERNS if rx.search(line)]
+            for m in CI_PCT_RE.finditer(line):
+                if max(abs(float(m.group(1))), abs(float(m.group(2)))) > CI_PCT_ABS_LIMIT:
+                    reasons.append(f"CI bound beyond +/-{CI_PCT_ABS_LIMIT:.0f}%")
+                    break
+            if reasons:
+                hits.append((ln, sorted(set(reasons)), line.strip()[:160]))
+        if hits:
+            first = hits[0][0]
+            ev = "; ".join(f"L{ln} [{', '.join(r)}]: {txt}" for ln, r, txt in hits[:max_hits_per_file])
+            if len(hits) > max_hits_per_file:
+                ev += f"; ... (+{len(hits) - max_hits_per_file} more lines)"
+            findings.append(_l1_finding(
+                "MAJOR", "DEGENERATE_OUTPUT",
+                f"Degenerate values in result file ({len(hits)} line(s))",
+                f"{entry['rel_path']}:{first}", ev,
+                "Fix the analysis code that produced NaN/inf/0-denominator/degenerate CIs, or remove "
+                "the affected statistic from the reported results and say why.",
+            ))
+    return findings
+
+
+def _manifest_text_corpus(manifest: list[dict]) -> str:
+    chunks = []
+    for entry in manifest:
+        p = Path(entry["path"])
+        if p.suffix.lower() in ALLOWED_TEXT_EXTS and entry["bytes"] <= MAX_SCAN_BYTES:
+            chunks.append(p.read_text(encoding="utf-8", errors="replace"))
+    return "\n".join(chunks).lower()
+
+
+def check_result_coverage(
+    workspace: Path, manifest: list[dict], coverage_dirs: list[str], ignore_globs: list[str]
+) -> list[dict]:
+    """Every top-level entry of each coverage dir must be frozen in the manifest or named in its text."""
+    import fnmatch
+
+    manifest_paths = [Path(e["path"]).resolve() for e in manifest]
+    corpus = _manifest_text_corpus(manifest)
+    findings = []
+    for raw in coverage_dirs:
+        d = Path(raw)
+        if not d.is_absolute():
+            d = (workspace / d).resolve()
+        if not d.is_dir():
+            raise FileNotFoundError(f"--coverage-dir not found: {raw} (resolved: {d})")
+        groups: dict[str, list[Path]] = {}
+        for child in sorted(d.iterdir()):
+            if child.name.startswith(".") or child.name == "__pycache__":
+                continue
+            try:
+                rel = str(child.relative_to(workspace))
+            except ValueError:
+                rel = str(child)
+            if any(fnmatch.fnmatch(rel, g) or fnmatch.fnmatch(child.name, g) for g in ignore_globs):
+                continue
+            # Group sibling outputs of one experiment: foo/, foo.json, foo.txt, foo.log, foo.MEMFIX.md
+            groups.setdefault(child.name.split(".")[0], []).append(child)
+        for stem, members in groups.items():
+            covered = False
+            for child in members:
+                rc = child.resolve()
+                if any(mp == rc or rc in mp.parents for mp in manifest_paths):
+                    covered = True
+                    break
+                if child.name.lower() in corpus:
+                    covered = True
+                    break
+            if covered or stem.lower() in corpus:
+                continue
+            rels = []
+            for child in members:
+                try:
+                    rels.append(str(child.relative_to(workspace)) + ("/" if child.is_dir() else ""))
+                except ValueError:
+                    rels.append(str(child))
+            findings.append(_l1_finding(
+                "MAJOR", "UNREPORTED_RESULT",
+                f"Result group `{stem}` ({len(members)} entr{'y' if len(members) == 1 else 'ies'}) not covered by any audited artifact",
+                rels[0],
+                f"{', '.join(rels[:6])}{' ...' if len(rels) > 6 else ''} exist under coverage dir `{raw}` but none is "
+                f"in the frozen manifest and `{stem}` is not named in any manifest text file; auditors cannot see it.",
+                "Add this result (or the analysis that reports it) to --artifacts and report it, or "
+                "exclude it explicitly with --coverage-ignore and state the exclusion in the paper.",
+            ))
+    return findings
+
+
+def _git_first_commit_ts(workspace: Path, path: Path) -> int | None:
+    try:
+        p = subprocess.run(
+            ["git", "log", "--follow", "--diff-filter=A", "--format=%ct", "--", str(path)],
+            cwd=str(workspace), capture_output=True, text=True, timeout=60,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    stamps = [int(x) for x in p.stdout.split() if x.strip().isdigit()]
+    return min(stamps) if p.returncode == 0 and stamps else None
+
+
+def check_prereg_chronology(workspace: Path, specs: list[str]) -> tuple[list[dict], list[str]]:
+    """For each FILE=GLOB, require git first-commit(FILE) < earliest mtime of outputs matching GLOB."""
+    findings, notes = [], []
+    for spec in specs:
+        if "=" not in spec:
+            raise ValueError(f"--prereg expects FILE=GLOB, got: {spec}")
+        f_raw, glob_pat = spec.split("=", 1)
+        f_path = Path(f_raw)
+        if not f_path.is_absolute():
+            f_path = (workspace / f_path).resolve()
+        rel_f = f_raw
+        outputs = [p for p in workspace.glob(glob_pat) if p.is_file()]
+        if not outputs:
+            raise FileNotFoundError(f"--prereg glob matched no outputs: {glob_pat}")
+        earliest = min(outputs, key=lambda p: p.stat().st_mtime)
+        e_ts = earliest.stat().st_mtime
+        e_iso = datetime.fromtimestamp(e_ts, timezone.utc).isoformat()
+        try:
+            e_rel = str(earliest.relative_to(workspace))
+        except ValueError:
+            e_rel = str(earliest)
+        if not f_path.exists():
+            raise FileNotFoundError(f"--prereg file not found: {f_raw}")
+        c_ts = _git_first_commit_ts(workspace, f_path)
+        if c_ts is None:
+            findings.append(_l1_finding(
+                "BLOCKER", "PREREG_CHRONOLOGY", "Pre-registration file is not committed to git",
+                f"{rel_f}:1",
+                f"No git commit adds `{rel_f}`; its lock time is unverifiable. Earliest matching output: "
+                f"`{e_rel}` at {e_iso}.",
+                "Do not call these analyses pre-registered; relabel them post-hoc, or provide a verifiable "
+                "timestamp (git commit / registry) that predates the first output.",
+            ))
+            continue
+        c_iso = datetime.fromtimestamp(c_ts, timezone.utc).isoformat()
+        if c_ts >= e_ts:
+            findings.append(_l1_finding(
+                "BLOCKER", "PREREG_CHRONOLOGY", "Pre-registration first committed after outputs existed",
+                f"{rel_f}:1",
+                f"First git commit of `{rel_f}`: {c_iso}; earliest output `{e_rel}` (glob `{glob_pat}`, "
+                f"{len(outputs)} files): {e_iso}.",
+                "Relabel every test from this design file as post-hoc in the paper and artifacts, and drop "
+                "this --prereg assertion once that is done.",
+            ))
+        else:
+            notes.append(
+                f"PREREG_OK {rel_f}: first commit {c_iso} < earliest output {e_rel} {e_iso} "
+                f"({len(outputs)} files)"
+            )
+    return findings, notes
+
+
+def format_layer1_for_prompt(findings: list[dict], notes: list[str]) -> str:
+    if not findings and not notes:
+        return ""
+    lines = []
+    for f in findings:
+        lines.append(f"- [{f['severity']} / {f['category']}] {f['file_line']}: {f['title']} -- {f['evidence']}")
+    lines.extend(f"- {n}" for n in notes)
+    return "\n".join(lines)
+
+
+def reviewer_names(kinds: list[str]) -> str:
+    labels = {"claude": "Claude", "gemini": "Gemini"}
+    return " and ".join(labels.get(k, k) for k in kinds)
+
+
 def build_isolated_prompt(
     milestone: str,
     workspace: Path,
@@ -126,7 +339,20 @@ def build_isolated_prompt(
     prev_plan_summary: str,
     max_file_chars: int,
     max_total_chars: int,
+    reviewer_kinds: list[str] | None = None,
+    layer1_text: str = "",
 ) -> str:
+    kinds = reviewer_kinds or ["claude", "gemini"]
+    if len(kinds) >= 2:
+        role_line = (
+            f"- You are one of {len(kinds)} independent frontier-model auditors ({reviewer_names(kinds)}) "
+            "evaluating the EXACT SAME frozen artifact snapshot in parallel."
+        )
+    else:
+        role_line = (
+            f"- You are the ONLY model auditor ({reviewer_names(kinds)}) for this frozen artifact snapshot; "
+            "no second model will catch what you miss."
+        )
     rubric = (SKILL_DIR / "references/milestone-rubric.md").read_text(encoding="utf-8")
     parts = [
         "You are an independent, hostile scientific-integrity and methodology auditor.",
@@ -134,7 +360,7 @@ def build_isolated_prompt(
         f"Workspace root: {workspace}",
         "",
         "STRICT INDEPENDENCE RULES:",
-        "- You are one of two independent frontier-model auditors (Claude and Gemini) evaluating the EXACT SAME frozen artifact snapshot in parallel.",
+        role_line,
         "- You receive NO executor summary or rebuttal. Trust ONLY the raw code, logs, tables, and text on disk.",
         "- Verify every deterministic pre-audit warning directly against the raw files (distinguish true defects from false positives).",
         "- Every finding MUST cite concrete `file:line` or exact artifact evidence and propose the smallest decisive fix.",
@@ -151,6 +377,13 @@ def build_isolated_prompt(
             "",
             "=== LAYER-1 DETERMINISTIC PRE-AUDIT OUTPUT (verify TP vs FP) ===",
             preaudit_output[:12000],
+        ])
+    if layer1_text:
+        parts.extend([
+            "",
+            "=== DETERMINISTIC LAYER-1 CHECKS (coverage / pre-registration chronology / degenerate outputs) ===",
+            "These findings are already counted in the merged decision; verify them and look for related defects.",
+            layer1_text[:12000],
         ])
     if prev_plan_summary:
         parts.extend([
@@ -474,8 +707,15 @@ def merge_dual_reviews(
     manifest: list[dict],
     claude_rev: dict | None,
     gemini_rev: dict | None,
+    layer1_findings: list[dict] | None = None,
+    allow_single_reviewer: bool = False,
 ) -> dict:
-    """Conservatively synthesize Claude + Gemini reviews without averaging away blockers."""
+    """Conservatively synthesize Claude + Gemini reviews without averaging away blockers.
+
+    Deterministic Layer-1 findings count toward the decision like reviewer findings. When only
+    one reviewer ran, a clean pass is reported as APPROVE_SINGLE (exit 3), never as APPROVE.
+    """
+    layer1 = list(layer1_findings or [])
     active = [r for r in (claude_rev, gemini_rev) if r is not None]
     if not active:
         raise RuntimeError("No reviewer outputs to merge")
@@ -514,7 +754,7 @@ def merge_dual_reviews(
 
     gemini_only = [gf for gf in g_findings if id(gf) not in matched_g_ids]
 
-    all_findings = c_findings + g_findings
+    all_findings = c_findings + g_findings + layer1
     blocker_count = sum(1 for f in all_findings if f["severity"] == "BLOCKER")
     major_count = sum(1 for f in all_findings if f["severity"] == "MAJOR")
     minor_count = sum(1 for f in all_findings if f["severity"] == "MINOR")
@@ -529,6 +769,15 @@ def merge_dual_reviews(
         merged_decision = "BLOCK"
     else:
         merged_decision = "APPROVE"
+    single_reviewer = len(active) < 2
+    if merged_decision == "APPROVE" and single_reviewer:
+        merged_decision = "APPROVE_SINGLE"
+    if merged_decision == "APPROVE":
+        exit_code = 0
+    elif merged_decision == "APPROVE_SINGLE":
+        exit_code = 0 if allow_single_reviewer else 3
+    else:
+        exit_code = 2
 
     # Build prioritized next-action revision plan (Consensus first, then unique BLOCKER -> MAJOR -> MINOR)
     next_actions = []
@@ -545,7 +794,7 @@ def merge_dual_reviews(
             "done_criteria": f"Resolve consensus {item['severity']} at {item['file_line']} and re-run milestone-audit.",
         })
 
-    for item in sorted(claude_only + gemini_only, key=lambda x: SEVERITY_RANK[x["severity"]]):
+    for item in sorted(layer1 + claude_only + gemini_only, key=lambda x: SEVERITY_RANK[x["severity"]]):
         next_actions.append({
             "priority": sev_to_prio[item["severity"]],
             "source": f"{item['reviewer'].upper()}-ONLY",
@@ -580,13 +829,16 @@ def merge_dual_reviews(
         "milestone": milestone,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "merged_decision": merged_decision,
-        "gate_passed": merged_decision == "APPROVE",
-        "exit_code": 0 if merged_decision == "APPROVE" else 2,
+        "gate_passed": exit_code == 0,
+        "exit_code": exit_code,
+        "single_reviewer": single_reviewer,
+        "reviewers_run": [r["reviewer"] for r in active],
         "reviewer_disagreement": disagreement,
         "counts": {
             "consensus": len(consensus),
             "claude_only": len(claude_only),
             "gemini_only": len(gemini_only),
+            "layer1": len(layer1),
             "blocker": blocker_count,
             "major": major_count,
             "minor": minor_count,
@@ -609,6 +861,7 @@ def merge_dual_reviews(
         "consensus_findings": consensus,
         "claude_only_findings": claude_only,
         "gemini_only_findings": gemini_only,
+        "layer1_findings": layer1,
         "claim_verdicts": {
             "claude": (claude_rev or {}).get("claim_verdicts", []),
             "gemini": (gemini_rev or {}).get("claim_verdicts", []),
@@ -625,14 +878,22 @@ def render_markdown_report(plan: dict) -> str:
         f"- **Merged Decision:** **`{plan['merged_decision']}`** (exit code `{plan['exit_code']}`)",
         f"- **Timestamp (UTC):** {plan['timestamp_utc']}",
         f"- **Findings Summary:** `{c['blocker']}` BLOCKER · `{c['major']}` MAJOR · `{c['minor']}` MINOR "
-        f"(Consensus: `{c['consensus']}`, Claude-only: `{c['claude_only']}`, Gemini-only: `{c['gemini_only']}`)",
+        f"(Consensus: `{c['consensus']}`, Claude-only: `{c['claude_only']}`, Gemini-only: `{c['gemini_only']}`, "
+        f"Layer-1: `{c.get('layer1', 0)}`)",
         f"- **Reviewer Disagreement:** `{plan['reviewer_disagreement']}`",
+    ]
+    if plan.get("single_reviewer"):
+        lines.append(
+            f"- **WARNING — single reviewer:** only `{', '.join(plan.get('reviewers_run', []))}` ran. "
+            "This is NOT a dual-model audit; a clean pass is reported as `APPROVE_SINGLE`."
+        )
+    lines.extend([
         "",
         "## 1. Independent Reviewer Verdicts",
         "",
         "| Reviewer | Model | Verdict | Sycophancy Override | Summary |",
         "|---|---|---|---|---|",
-    ]
+    ])
     for name in ("claude", "gemini"):
         info = plan["reviewers"].get(name)
         if info:
@@ -654,8 +915,8 @@ def render_markdown_report(plan: dict) -> str:
     else:
         lines.append("_None._")
 
-    lines.extend(["", "## 3. Unique Single-Model Catches (Preserved Verbatim)", ""])
-    uniques = plan["claude_only_findings"] + plan["gemini_only_findings"]
+    lines.extend(["", "## 3. Deterministic Layer-1 Findings + Unique Single-Model Catches", ""])
+    uniques = plan.get("layer1_findings", []) + plan["claude_only_findings"] + plan["gemini_only_findings"]
     if uniques:
         for idx, item in enumerate(uniques, 1):
             lines.append(
@@ -711,6 +972,14 @@ def main():
     ap.add_argument("--max-total-chars", type=int, default=120000)
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--dry-run", action="store_true", help="Freeze manifest and write prompt preview without calling LLMs ($0)")
+    ap.add_argument("--allow-single-reviewer", action="store_true",
+                    help="Exit 0 (not 3) when only one reviewer ran and approved; decision stays APPROVE_SINGLE")
+    ap.add_argument("--coverage-dir", action="append", default=[],
+                    help="Results dir whose every top-level entry must be audited or named (repeatable)")
+    ap.add_argument("--coverage-ignore", action="append", default=[],
+                    help="Glob (rel path or name) excluded from --coverage-dir checks (repeatable)")
+    ap.add_argument("--prereg", action="append", default=[],
+                    help="FILE=GLOB: FILE's first git commit must predate earliest output matching GLOB (repeatable)")
     args = ap.parse_args()
 
     workspace = Path(args.workspace).resolve()
@@ -736,6 +1005,12 @@ def main():
     files = expand_artifacts(workspace, args.artifacts)
     manifest = build_manifest(workspace, files)
 
+    layer1_findings = scan_degenerate_outputs(manifest)
+    layer1_findings += check_result_coverage(workspace, manifest, args.coverage_dir, args.coverage_ignore)
+    prereg_findings, prereg_notes = check_prereg_chronology(workspace, args.prereg)
+    layer1_findings += prereg_findings
+    layer1_text = format_layer1_for_prompt(layer1_findings, prereg_notes)
+
     preaudit_out = ""
     if args.preaudit_cmd:
         p = subprocess.run(args.preaudit_cmd.split(), cwd=str(workspace), capture_output=True, text=True)
@@ -746,6 +1021,10 @@ def main():
         prev_obj = json.loads(Path(args.prev_plan).read_text(encoding="utf-8"))
         prev_summary = json.dumps(prev_obj.get("revised_next_actions", []), indent=2)
 
+    claude_backend = resolve_backend("claude", args.claude_backend)
+    gemini_backend = resolve_backend("gemini", args.gemini_backend)
+    reviewer_kinds = [k for k, b in (("claude", claude_backend), ("gemini", gemini_backend)) if b != "skip"]
+
     prompt = build_isolated_prompt(
         milestone=args.milestone,
         workspace=workspace,
@@ -754,14 +1033,13 @@ def main():
         prev_plan_summary=prev_summary,
         max_file_chars=args.max_file_chars,
         max_total_chars=args.max_total_chars,
+        reviewer_kinds=reviewer_kinds,
+        layer1_text=layer1_text,
     )
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     safe_ms = re.sub(r"[^A-Za-z0-9._-]+", "_", args.milestone)
     prefix = out_dir / f"{stamp}_{safe_ms}"
-
-    claude_backend = resolve_backend("claude", args.claude_backend)
-    gemini_backend = resolve_backend("gemini", args.gemini_backend)
 
     if args.dry_run:
         prompt_path = Path(f"{prefix}_dryrun_prompt.txt")
@@ -774,6 +1052,8 @@ def main():
             "gemini_backend": gemini_backend,
             "gemini_model": args.gemini_model,
             "prompt_chars": len(prompt),
+            "layer1_findings": layer1_findings,
+            "prereg_notes": prereg_notes,
             "artifact_manifest": manifest,
         }, indent=2), encoding="utf-8")
         print(
@@ -782,6 +1062,12 @@ def main():
         )
         print(f"  manifest: {manifest_path}")
         print(f"  prompt  : {prompt_path} ({len(prompt)} chars)")
+        if len(reviewer_kinds) < 2:
+            print(f"  WARNING : single reviewer ({', '.join(reviewer_kinds) or 'none'}); a pass would be APPROVE_SINGLE")
+        for f in layer1_findings:
+            print(f"  LAYER1  : [{f['severity']}/{f['category']}] {f['file_line']} -- {f['title']}")
+        for n in prereg_notes:
+            print(f"  LAYER1  : {n}")
         sys.exit(0)
 
     tasks = {}
@@ -844,6 +1130,8 @@ def main():
         manifest=manifest,
         claude_rev=results.get("claude"),
         gemini_rev=results.get("gemini"),
+        layer1_findings=layer1_findings,
+        allow_single_reviewer=args.allow_single_reviewer,
     )
     plan_path = Path(f"{prefix}_action_plan.json")
     report_path = Path(f"{prefix}_report.md")
@@ -854,8 +1142,11 @@ def main():
     print(
         f"MILESTONE_DUAL_AUDIT: {plan['merged_decision']} (rc={plan['exit_code']}) | "
         f"BLOCKER={c['blocker']} MAJOR={c['major']} MINOR={c['minor']} "
-        f"(consensus={c['consensus']}, claude_only={c['claude_only']}, gemini_only={c['gemini_only']})"
+        f"(consensus={c['consensus']}, claude_only={c['claude_only']}, gemini_only={c['gemini_only']}, "
+        f"layer1={c['layer1']})"
     )
+    if plan["single_reviewer"]:
+        print(f"  WARNING    : single reviewer ({', '.join(plan['reviewers_run'])}); not a dual-model audit")
     print(f"  report     : {report_path}")
     print(f"  action_plan: {plan_path}")
     sys.exit(plan["exit_code"])

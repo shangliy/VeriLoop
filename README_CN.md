@@ -103,7 +103,8 @@ Studio 默认只读。登录名为 `studio`，本次密码显示在终端。需�
   - 发布 **`./veriloop poster`**（[tools/paper_poster.py](tools/paper_poster.py)，参考 NeurIPS 2025 D&B [Paper2Poster](https://github.com/Paper2Poster/Paper2Poster)），零依赖一键生成 48×36 英寸三栏结论型学术海报、自动抽取 **PaperQuiz** 知识留存自检题并硬审计 100% 数值保真。
   - 将 [`eval/v3_manuscript_gates/`](eval/v3_manuscript_gates/) 扩充至 **开发期可见的回归测试（A+C+E+F+G，`N=280`）**：**Suite F（`N=40`）** 达 **`100.00%` Recall（`20/20`）/ `0.00%` FPR（`0/20`）/ `0.182 ms`/例（`$0.00`）**，盲评头对头领先裸 **`claude-haiku`**（`95.00%` F1、`95.00%` Recall 漏检 SHA-256 协议篡改、`5.00%` FPR、`4,295.88 ms`/例、`$0.1204`，慢 `23,604×`）；确定性 **Suites A+C+E+F（`N=240`，21 类门控）** 达 **`100.00%` Recall（`120/120`，`[96.90%, 100.00%]`）/ `0.00%` FPR（`0/120`）**，全双层 **A+C+D+E+F（`N=260`）** 达成 **`100.00%` Recall（`130/130`，`[97.13%, 100.00%]`）/ `0.00%` FPR（`0/130`，`[0.00%, 2.87%]`）**（全量 **`130` 项可验证单测 + `6` 项技能目录测试全绿**，收录 `97` 项技能；8 页 ICML 伴随论文同步更新，`222/222` 数值溯源、`0` 审计警告）。
 - **`[v5.6]`** **PaperDoctor 三层诊断引擎（`./veriloop doctor`）、双层基准 v3.2（`N=240`）、理论↔实验闭环精修（`./veriloop refine`）与 G8 / 注入硬加固**：
-  - 吸收 [PaperDoctor](https://github.com/QinghongLin/paperdoctor) 的声明驱动三层专科架构（`Where / Why / How` 三元组、100% 声明覆盖率、最坏严重度合并、三栏交互 HTML 与非破坏性人工批注），推出纯标准库零依赖、免 Mathpix/MinerU 付费 API 的 **`./veriloop doctor`**（[tools/paper_doctor.py](tools/paper_doctor.py)）与 **`skills/paper-doctor/SKILL.md`**。
+  - 吸收 [PaperDoctor](https://github.com/QinghongLin/paperdoctor) 的声明驱动三层专科架构（`Where / Why / How` 三元组、[上游审查报告导入](docs/PAPERDOCTOR.md)、最高严重度合并、交互 HTML 与非破坏性人工批注），推出纯标准库零依赖、免 Mathpix/MinerU 付费 API 的 **`./veriloop doctor`**（[tools/paper_doctor.py](tools/paper_doctor.py)）与 **`skills/paper-doctor/SKILL.md`**。
+  - [使用 ASReview 筛选文献，并将 PaperDoctor 的审查结果交接到 RW 研究档案](docs/SCREENING_HANDOFF.md)。
   - 将 `g8_fact_lock.py`（`g8_polarity_claim` **`50.00% → 100.00%`**）与 `evidence_ledger.py`（`prompt_injection_guard` **`50.00% → 100.00%`**）加固至零误报，并将 [`eval/v3_manuscript_gates/`](eval/v3_manuscript_gates/) 扩充至 **5 套件 `N=240` 受控样本**：
     - **确定性 Suites A+C+E（`N=200`，覆盖 16 类门控/深度诊断，零 API 成本）**：**`100.00%` Recall**（`100/100`，95% CI `[96.30%, 100.00%]`）、**`0.00%` FPR**（`0/100`，`[0.00%, 3.70%]`），其中 **Suite E（`N=40` PaperDoctor 代码/摘要/理论/CI/消融诊断）** 达到 `100.00%` F1、`0.00%` FPR 与 `100.0%` `file:line` 锚定率（平均 **`46.27 ms`**, `$0`），在同题头对头盲测中全面碾压原生 `claude-haiku` 审稿器（`80.85%` F1、`40.00%` FPR、`11.11%` 精确行号锚定、`5,611 ms`/篇，**F1 +19.15、FPR -40.0%、速度 121×**）。
     - **对抗语义边界 Suite D（`N=20`）**：Layer-1 记录 `0.00%` 非词法召回与 `0.00%` 难干净误报，盲测 Layer-2 **`gemini-3.1-pro-preview`** 将其补齐至 **`100.00%` Recall（`10/10`）/ `0.00%` FPR（`0/10`）**——全链路双层 `A+C+D+E`（`N=220`）达 **`100.00%` Recall（`110/110`，`[96.63%, 100.00%]`）与 `0.00%` FPR（`0/110`）**
@@ -332,6 +333,10 @@ npx skills add shangliy/VeriLoop --list                         # Vercel Skills 
 # Cursor:      /add-plugin shangliy/VeriLoop
 # Codex CLI:   codex plugin marketplace add shangliy/VeriLoop  &&  codex plugin add veriloop@veriloop
 ```
+
+[选题生成与筛选](docs/IDEATE.md) · [从失败记录推导四种可检验问题](examples/ideation/README.md)
+
+完整实验需要先做[选题评审](docs/RESEARCH_QUESTION.md)。运行 `./veriloop research -w ./my_study --init-question` 创建记录，或查看[真实复盘](eval/question_review/README.md)。
 
 ---
 

@@ -34,6 +34,11 @@ Use this skill at **every milestone checkpoint** in a research or paper-writing 
 5. **Conservative Merge Rule (Never Average Away Blockers):**
    - Any `BLOCKER` or `MAJOR` from **either** Gemini or Claude sets the merged milestone status to **`BLOCK`** or **`REVISE`** (CLI exit code `2`) and halts advancement to the next stage.
    - Findings raised by **both** models are elevated as **Dual-Model Consensus**; findings raised by only one model are preserved verbatim as **Gemini-Only** or **Claude-Only** catches.
+   - **Single reviewer is never a dual pass:** if only one model ran (e.g. `--gemini-backend skip` or Gemini unavailable), a clean result is `APPROVE_SINGLE` with exit code `3`; pass `--allow-single-reviewer` to accept it as exit `0` (the decision label stays `APPROVE_SINGLE`). The prompt tells the model it is the only auditor.
+   - **Deterministic Layer-1 checks** (no LLM; their findings count toward the merged decision and are shown to the reviewers):
+     - `--coverage-dir out` — every top-level result group under `out/` (siblings `foo/`, `foo.json`, `foo.log` grouped) must be frozen in `--artifacts` or named in a manifest text file, else `MAJOR UNREPORTED_RESULT`. Exclude deliberately with `--coverage-ignore 'glob'` and say so in the paper.
+     - `--prereg 'PREREG_X.md=out/x_run/*'` — the design file's first git commit must predate the earliest matching output, else `BLOCKER PREREG_CHRONOLOGY` (uncommitted design file is also a BLOCKER).
+     - Always on: result files in the manifest (`.txt/.log/.csv/.json/.jsonl/.tsv`, not prose) are scanned for `nan`, `inf`, `(0/0)` and percentage CI bounds beyond ±1000% → `MAJOR DEGENERATE_OUTPUT`.
 6. **Feedback → Revised Next Actions:** Every milestone run produces:
    - `<stamp>_<milestone>_claude.json` — independent Claude review
    - `<stamp>_<milestone>_gemini.json` — independent Gemini review
@@ -72,7 +77,7 @@ When `./veriloop milestone-audit` exits with code `2` (`BLOCK` or `REVISE`):
    - **`P1 (MAJOR)`:** Fix or run the smallest decisive follow-up check; document any resolved disagreement with disk evidence.
    - **`P2 (MINOR)`:** Batch into the next revision pass.
 4. **Re-run `./veriloop milestone-audit`** on the updated frozen snapshot (passing `--prev-plan <prev_action_plan.json>` so both models verify that prior `P0/P1` items were genuinely resolved by new evidence on disk rather than silently dropped).
-5. Advance to the next pipeline stage **only when exit code is `0` (`APPROVE`)** or the human user explicitly signs off on a narrowed scope.
+5. Advance to the next pipeline stage **only when exit code is `0` (`APPROVE`)** — exit `3` (`APPROVE_SINGLE`) means only one model reviewed; get the second model running or have the human sign off — or the human user explicitly signs off on a narrowed scope.
 
 ## Files
 

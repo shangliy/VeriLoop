@@ -1,0 +1,59 @@
+{
+  "claim": "ReAct 的 HotpotQA 精确匹配率高于 Act，原表分别为 27.4% 和 25.7%。",
+  "source": "https://arxiv.org/pdf/2210.03629",
+  "locator": "第 5 页表 1，HotpotQA EM 列，Act 和 ReAct 行",
+  "doi": "https://doi.org/10.48550/arxiv.2210.03629",
+  "snapshot": "react.openalex.json",
+  "snapshot_sha256": "3aefd13d5e319b4005f34308ed921d008b0a3fefca6f3cdb24ed9df8538eef60",
+  "search_date": "2026-12-18",
+  "search_scope": "网页检索 ReAct reproduction HotpotQA Act-only baseline 及 On the Brittle Foundations of ReAct Prompting，核读下列三项。",
+  "search_limit": "便利样本。未遍历引文网络、其他语种和全部代码仓库。报告中的数值未独立重跑。",
+  "target": {
+    "task": "HotpotQA",
+    "model": "PaLM-540B",
+    "contrast": "ReAct 减 Act",
+    "protocol": "原题集、六个示例、原工具及解码与步数设置",
+    "metric": "答案精确匹配率"
+  },
+  "records": [
+    {
+      "work": "Cvijanovic-ReAct-reproduction",
+      "source": "https://app.readytensor.ai/publications/reproduction-of-iclr-2023-paper-react-synergizing-reasoning-and-acting-in-language-models-2Y9YiDFOcQz3",
+      "locator": "Paper reproducer 署名、模型说明、表 1",
+      "kind": "run",
+      "team": "Jovan Cvijanović",
+      "independence": "independent",
+      "basis": "按公开复现者署名与原论文作者无重叠编码，未核验其他合作关系。",
+      "protocol_match": {"task":"same","model":"changed","contrast":"same","protocol":"unknown","metric":"unknown"},
+      "finding": "报告使用 GPT-3.5 Turbo，HotpotQA 表中 ReAct 29.4、Act 28.2。评分细节与题集是否一致待核。"
+    },
+    {
+      "work": "Seanlxx256/ReAct-Reproduction",
+      "source": "https://github.com/Seanlxx256/ReAct-Reproduction",
+      "locator": "README 开头、500 题运行命令",
+      "kind": "run",
+      "team": "Seanlxx256",
+      "independence": "unverified",
+      "basis": "仓库提供别名，未核实团队成员。",
+      "protocol_match": {"task":"same","model":"changed","contrast":"same","protocol":"unknown","metric":"unknown"},
+      "finding": "自述在 GPT-4.1 mini 上运行 500 道题。模型不同，未将其纳入原配置计数。"
+    },
+    {
+      "work": "arxiv:2405.13966",
+      "source": "https://arxiv.org/pdf/2405.13966",
+      "locator": "第 2 页实验概述及第 2.1 节",
+      "kind": "related",
+      "team": "Brittle Foundations authors",
+      "independence": "unverified",
+      "basis": "按实验任务排除，未核查团队。",
+      "finding": "关注 ALFWorld 的提示变化，不能据此判断 HotpotQA 的精确匹配差异。"
+    }
+  ],
+  "boundary": {
+    "variable": "示例与测试题所需检索步骤的结构相似性",
+    "fixed": "固定可用模型、题目、文档快照、六个示例的总预算和评分器，对每题配对改变示例。更换原模型须报告为迁移检验。",
+    "prediction": "若主要依赖示例中的动作模板，降低结构相似性后 ReAct 相对 Act 的收益下降。",
+    "rival_prediction": "若收益主要来自在线推理，在控制题目难度和实体重合后，两组差值接近。",
+    "stop": "若无法独立标注检索结构或无法平衡示例预算，先修复测量。若基线效应不稳定，暂停机制归因。"
+  }
+}

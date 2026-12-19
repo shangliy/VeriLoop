@@ -1,0 +1,50 @@
+{
+  "test": {
+    "all": {
+      "n": 1225,
+      "first_net": -29,
+      "all_net": -36,
+      "changed": 61,
+      "winner_flips": 0
+    },
+    "fixed_first_multi": {
+      "n": 358,
+      "first_net": 15,
+      "all_net": 8,
+      "changed": 31,
+      "winner_flips": 0
+    },
+    "fixed_all_multi": {
+      "n": 211,
+      "first_net": 8,
+      "all_net": 11,
+      "changed": 7,
+      "winner_flips": 0
+    },
+    "reclassified": 147
+  },
+  "train": {
+    "all": {
+      "n": 1855,
+      "first_net": -73,
+      "all_net": -74,
+      "changed": 1,
+      "winner_flips": 0
+    },
+    "fixed_first_multi": {
+      "n": 549,
+      "first_net": 29,
+      "all_net": 28,
+      "changed": 1,
+      "winner_flips": 0
+    },
+    "fixed_all_multi": {
+      "n": 544,
+      "first_net": 28,
+      "all_net": 28,
+      "changed": 0,
+      "winner_flips": 0
+    },
+    "reclassified": 5
+  }
+}

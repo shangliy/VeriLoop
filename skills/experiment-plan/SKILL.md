@@ -31,6 +31,12 @@ The goal is not to generate a giant benchmark wishlist. The goal is to turn a pr
 
 ### Phase 0: Load the Proposal Context
 
+For a new paper, distinguish a bounded feasibility pilot from a full study.
+Read the [question decision](../../docs/RESEARCH_QUESTION.md) before committing
+to full experiments. If unresolved, compare alternatives and plan only the
+smallest test that can change the decision. Keep failed and retired questions
+in the record even if a manuscript already exists.
+
 Read the most relevant existing files first if they exist:
 
 - `refine-logs/FINAL_PROPOSAL.md`

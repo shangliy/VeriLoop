@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "question": "How many additional valid evidence sets would change a retriever choice on a fixed question population?",
+  "alternatives": [
+    {
+      "question": "Does neighborhood expansion reverse the winner when scoring any versus complete evidence?",
+      "tradeoff": "Drop as a standalone claim. Known endpoint differences, two related lexical policies and no measured downstream benefit leave too little evidence of impact."
+    },
+    {
+      "question": "Does evidence completeness predict when a reader should abstain?",
+      "tradeoff": "Revise. Sufficiency is already studied. Requires independent reader outcomes and a specific decision cost."
+    },
+    {
+      "question": "Can the ordering of two reproduced methods be certified when failed hyperparameter trials are missing?",
+      "tradeoff": "Reopen outside retrieval. Strong practical stakes, but first obtain complete search histories and distinguish an original result from existing budget curves."
+    }
+  ],
+  "assessment": {
+    "importance": "A benchmark custodian must decide whether to fund more judgments before publishing a winner.",
+    "novelty": "Unresolved. Separate fixed-cohort sensitivity to missing valid sets from standard pooling bias and annotation completion.",
+    "surprise": "The biggest apparent change might come from which questions qualify, even if fixed-cohort rankings remain stable.",
+    "generality": "Needs independently annotated sets on at least one other task and distinct retrieval families.",
+    "mechanism": "Adding alternatives changes whether a prediction qualifies and can also remove a question from the multi-paragraph subgroup. Freeze membership to isolate the first effect.",
+    "impact": "Compare the annotation cost of resolving a contested ranking against random double annotation under a shared budget."
+  },
+  "closest_work": [
+    {
+      "url": "https://arxiv.org/abs/2602.06526",
+      "overlap": "Completes missing relevance judgments.",
+      "gap": "Check whether prior methods already optimize a system-level decision with alternative evidence sets."
+    },
+    {
+      "url": "https://arxiv.org/abs/2608.26379",
+      "overlap": "Studies downstream usefulness of retrieval evidence signals for system selection.",
+      "gap": "Establish whether selective new annotations improve decision stability beyond those signals."
+    }
+  ],
+  "strongest_objection": "The observed label sensitivity could be ordinary missing judgments. Neither split changes its aggregate winner and the stricter cohort is selected using all annotations.",
+  "kill_criterion": "Do not fund a full run unless an independent pilot finds a consequential decision change or a lower review cost than random allocation at the same decision error.",
+  "pilot": {
+    "outcome": "inconclusive",
+    "path": "pilot.json",
+    "sha256": "4396193c9ac804e8770ef77dc53905537ac4f7af6d1cea2c8f726e5e6c75ce3e",
+    "interpretation": "Retrospective. The fixed first-annotation Multi net gain moved from 15 to 8 on test. Neither split changed its overall winner."
+  },
+  "decision": "revise",
+  "reason": "No demonstrated decision change or cost reduction. Resolve overlap with work on incomplete judgments and obtain independent labels before a full experiment."
+}

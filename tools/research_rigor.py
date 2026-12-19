@@ -23,6 +23,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from tools.tex_utils import read_manuscript_text  # noqa: E402
+
 GENERIC_TITLE_RE = re.compile(
     r"^(?:results?|methods?|methodology|experiments?|evaluation|discussion|background|overview|"
     r"introduction|conclusion|appendix|analysis|data|summary|findings|metrics|ablations?)$",
@@ -257,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
         data = json.loads(Path(args.brief_json).read_text(encoding="utf-8"))
         res = audit_rigor_brief(data, strict=args.strict)
     else:
-        txt = Path(args.doc).read_text(encoding="utf-8", errors="ignore")
+        txt = read_manuscript_text(Path(args.doc))
         res = audit_prose_flow_and_causal(txt, strict=args.strict)
 
     if args.json:

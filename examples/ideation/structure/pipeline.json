@@ -1,0 +1,14 @@
+{
+  "goal": "explain",
+  "observation": "示例系统先用首轮证据改写查询，再从第二轮候选中作答。",
+  "decision": "是否值得继续改进查询改写？",
+  "metric": "第二轮证据完整率",
+  "budget": "两轮检索，每轮取十段",
+  "inputs": {
+    "question": "request",
+    "evidence": "request",
+    "index": "stable"
+  },
+  "signal": "evidence",
+  "function": "retrieve"
+}

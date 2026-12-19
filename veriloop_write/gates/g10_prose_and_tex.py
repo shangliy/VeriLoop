@@ -769,6 +769,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--compile", default=None, help="Optional main .tex file to compile via latexmk/pdflatex")
     ap.add_argument("--max-overfull-pt", type=float, default=10.0, help="Max allowed Overfull \\hbox pt")
     ap.add_argument("--allow-bullets", action="store_true", help="Do not fail on bullet lists in prose")
+    ap.add_argument("--strict-anti-defensive", action="store_true", help="Flag self-undermining phrases in prose")
     ap.add_argument("--out-json", default=None, help="Optional path to save structured JSON report")
     args = ap.parse_args(argv)
 
@@ -779,6 +780,7 @@ def main(argv: list[str] | None = None) -> int:
         config={
             "max_overfull_hbox_pt": args.max_overfull_pt,
             "forbid_prose_bullets": not args.allow_bullets,
+            "strict_anti_defensive": args.strict_anti_defensive,
         },
     )
     if args.out_json:

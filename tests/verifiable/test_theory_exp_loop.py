@@ -151,6 +151,8 @@ class TestTheoryExpLoop(unittest.TestCase):
             ws2 = Path(td) / "orch_ws"
             (ws2 / "code").mkdir(parents=True)
             (ws2 / "code/train.py").write_text('print(\'{"val_acc": 0.65}\')\n', encoding="utf-8")
+            from tests.question_fixture import reviewed
+            reviewed(ws2)
             p_block = subprocess.run(
                 [
                     sys.executable,

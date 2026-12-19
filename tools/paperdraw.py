@@ -172,7 +172,12 @@ def interval_plot(labels, values, path, width):
 def review(pdf, width):
     import figcheck
 
-    page, facts, findings = figcheck.check(pdf, width)
+    import pymupdf
+
+    try:
+        page, facts, findings = figcheck.check(pdf, width)
+    except pymupdf.FileDataError as exc:
+        raise ValueError(f"Expected a readable figure PDF, got {pdf}") from exc
     if not text_spans(page):
         findings.append(
             ("ERROR", "coverage", "no extractable text to verify in this figure")

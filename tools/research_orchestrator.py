@@ -7,7 +7,7 @@ hypothesis -> implementation) workflows directly into VeriLoop's deterministic
 verification stack:
 
   Stage 1: ingest                      (arXiv LaTeX + GitHub AST formula<->code map)
-  Stage 2: ideate_and_register         (gap/plan synthesis + claims.py registration)
+  Stage 2: ideate_and_register         (question decision + claims.py registration)
   Stage 3: execute                     (local or Docker GPU sandbox + NaN/OOM watchdog)
   Stage 4: refine_until_beats_baseline (closed-loop L1->L2->L3 diagnosis & theory revision; blocks draft if sub-baseline)
   Stage 5: bind                        (TensorBoard/W&B/CSV -> byte-stable LaTeX macros/figs)
@@ -21,12 +21,16 @@ Zero external Python dependencies (stdlib only).
 """
 from __future__ import annotations
 
+if __package__:
+    from . import research_question
+else:
+    import research_question
+
 import argparse
 import json
 import os
 import subprocess
 import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -93,7 +97,7 @@ def run_cmd(cmd: list[str], cwd: Path | None = None, timeout: int = 1800) -> sub
     return subprocess.run(cmd, cwd=str(cwd) if cwd else None, capture_output=True, text=True, timeout=timeout)
 
 
-def synthesize_research_plan(ws: Path, level: int, idea: str, papers: list[str], provider: str) -> tuple[str, str]:
+def synthesize_research_plan(ws: Path, level: int, idea: str, papers: list[str], provider: str, review=None) -> tuple[str, str]:
     """Generate wiki/RESEARCH_PLAN.md and return (claim_text, kill_criterion)."""
     ingest_p = ws / "out/ingest_manifest.json"
     ingest = json.loads(ingest_p.read_text(encoding="utf-8")) if ingest_p.is_file() else {}
@@ -101,7 +105,10 @@ def synthesize_research_plan(ws: Path, level: int, idea: str, papers: list[str],
     unmatched = ingest.get("unmatched_equations", [])
     alignments = ingest.get("alignments", [])
 
-    if level == 1 and idea.strip():
+    if review:
+        claim_text = review["question"]
+        kill_text = review["kill_criterion"]
+    elif level == 1 and idea.strip():
         claim_text = idea.strip()
         kill_text = "Proposed method fails to improve primary metric over baseline across planned seeds on validation/test."
     else:
@@ -179,13 +186,13 @@ def discover_or_write_report(ws: Path, level: int, claim_text: str) -> Path:
         f"# VeriLoop Level-{level} Verified Research Report",
         "",
         f"- **Hypothesis (`C1_Primary`):** {claim_text}",
-        f"- **Selection Protocol:** Validation-only checkpoint selection; zero manual metric overrides.",
+        "- **Selection Protocol:** Validation-only checkpoint selection; zero manual metric overrides.",
         "",
         "## Bound Experimental Results",
         "",
     ]
     if bound_txt.is_file():
-        b_lines = [l for l in bound_txt.read_text(encoding="utf-8").splitlines() if l.startswith("BOUND ")]
+        b_lines = [line for line in bound_txt.read_text(encoding="utf-8").splitlines() if line.startswith("BOUND ")]
         if b_lines:
             lines.append("Source: `paper/bound/bound_metrics.txt`")
             lines.append("")
@@ -194,7 +201,7 @@ def discover_or_write_report(ws: Path, level: int, claim_text: str) -> Path:
         else:
             lines.append("See `paper/bound/bound_metrics.txt` for raw bound metrics.")
     elif sandbox_log.is_file():
-        tail = [l for l in sandbox_log.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()][-15:]
+        tail = [line for line in sandbox_log.read_text(encoding="utf-8", errors="replace").splitlines() if line.strip()][-15:]
         lines.append("Source: `out/sandbox_last.log`")
         lines.append("")
         for tl in tail:
@@ -237,13 +244,31 @@ def main():
     ap.add_argument("--report", default=None, help="Explicit report/manuscript path (default: auto-discover or draft)")
     ap.add_argument("--bib", default=None, help="Optional BibTeX path for citation verification")
     ap.add_argument("--resume", action="store_true", help="Skip stages already marked completed in state.json")
-    ap.add_argument("--dry-run", action="store_true", help="Emit resolved 7-stage execution plan and exit 0")
+    modes = ap.add_mutually_exclusive_group()
+    modes.add_argument("--dry-run", action="store_true", help="Show execution plan without starting a study")
+    modes.add_argument("--init-question", action="store_true", help="Create question.json for review without overwriting")
+    modes.add_argument("--check-question", action="store_true", help="Check question.json and pilot evidence without running experiments")
     ap.add_argument("--json", action="store_true", help="Emit final JSON summary")
     a = ap.parse_args()
     global _EVENT_STREAM
     _EVENT_STREAM = sys.stderr if a.json else sys.stdout
 
     ws = Path(a.workspace).resolve()
+    question_path = ws / research_question.FILE
+    if a.init_question:
+        ws.mkdir(parents=True, exist_ok=True)
+        try:
+            with question_path.open("x", encoding="utf-8") as f:
+                json.dump(research_question.template(a.idea), f, indent=2, ensure_ascii=False)
+                f.write("\n")
+        except FileExistsError:
+            ap.error(f"{question_path} already exists")
+        print(json.dumps({"created": str(question_path)}) if a.json else question_path)
+        return
+    if a.check_question:
+        review = research_question.check(ws, a.idea, load_state(ws).get("question_sha256"))
+        print(json.dumps(review, ensure_ascii=False) if a.json else f"{review['decision']}: {review['reason']}")
+        sys.exit(0 if review["decision"] == "go" else 2)
     plan_doc = {
         "schema_version": 1,
         "generated_utc": utc_now(),
@@ -254,6 +279,7 @@ def main():
         "tex_dir": a.tex_dir,
         "repo": a.repo,
         "train_cmd": a.train_cmd,
+        "question_review": str(question_path),
         "sandbox": a.sandbox,
         "provider": a.provider,
         "reviewer_provider": a.reviewer_provider,
@@ -322,10 +348,38 @@ def main():
             emit_event(ws, "ingest", "skipped", "No papers or repo provided")
 
     # ---------- STAGE 2: IDEATE & REGISTER CLAIMS ----------
-    claim_text = a.idea or "VeriLoop primary hypothesis"
+    resolved_train_cmd = a.train_cmd.strip()
+    if not resolved_train_cmd:
+        for cand_py in ("code/run.py", "code/train.py", "code/run_experiment.py"):
+            if (ws / cand_py).is_file():
+                resolved_train_cmd = f"{sys.executable} {cand_py}"
+                break
+
+    review = None
+    # An explicit existing report without an experiment remains auditable.
+    audit_only = a.report and Path(a.report).is_file() and not resolved_train_cmd
+    if not audit_only or question_path.exists() or state.get("question_sha256"):
+        review = research_question.check(ws, a.idea, state.get("question_sha256"))
+        if _is_done("ideate_and_register") and review["decision"] == "go" and not (ws / "claims.json").is_file():
+            review = {"decision": "blocked", "reason": "registered claims missing on resume"}
+        if review["decision"] != "go":
+            state["status"] = "question_" + review["decision"]
+            save_state(ws, state)
+            emit_event(ws, "question_review", "blocked", review["reason"], review)
+            summary = {"status": state["status"], "gate_passed": False, "question_review": review}
+            (ws / "audits/pipeline_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+            if a.json:
+                print(json.dumps(summary, ensure_ascii=False))
+            else:
+                print("Review question.json before launching. Use --init-question to create a new record.")
+            sys.exit(2)
+        state["question_sha256"] = review["sha256"]
+        save_state(ws, state)
+        emit_event(ws, "question_review", "go", review["reason"], review)
+    claim_text = review["question"] if review else a.idea or "VeriLoop primary hypothesis"
     if not _is_done("ideate_and_register"):
         emit_event(ws, "ideate_and_register", "running", f"Synthesizing Level-{a.level} research plan & registering C1_Primary")
-        claim_text, kill_text = synthesize_research_plan(ws, a.level, a.idea, a.papers, a.provider)
+        claim_text, kill_text = synthesize_research_plan(ws, a.level, a.idea, a.papers, a.provider, review)
         claims_file = ws / "claims.json"
         if not claims_file.is_file():
             r_cl = run_cmd([
@@ -341,17 +395,16 @@ def main():
                 "--scope", f"Level-{a.level} VeriLoop orchestrated study",
             ], cwd=ws)
             if r_cl.returncode != 0:
-                emit_event(ws, "ideate_and_register", "warn", r_cl.stderr.strip()[:200])
+                emit_event(ws, "ideate_and_register", "blocked", r_cl.stderr.strip()[:200])
+                state["status"] = "registration_failed"
+                _mark("ideate_and_register", "blocked")
+                if a.json:
+                    print(json.dumps({"status": state["status"], "gate_passed": False}))
+                sys.exit(2)
         _mark("ideate_and_register", "completed", {"claim": claim_text[:200]})
         emit_event(ws, "ideate_and_register", "completed", "Wrote wiki/RESEARCH_PLAN.md & initialized claims.json")
 
     # ---------- STAGE 3: EXECUTE (SANDBOX) ----------
-    resolved_train_cmd = a.train_cmd.strip()
-    if not resolved_train_cmd:
-        for cand_py in ("code/run.py", "code/train.py", "code/run_experiment.py"):
-            if (ws / cand_py).is_file():
-                resolved_train_cmd = f"{sys.executable} {cand_py}"
-                break
     if not _is_done("execute"):
         if resolved_train_cmd:
             emit_event(ws, "execute", "running", f"Running experiment in {a.sandbox} sandbox: {resolved_train_cmd}")
@@ -584,6 +637,7 @@ def main():
         "workspace": str(ws),
         "report": str(report_path),
         "gate_passed": gate_passed, "gate_status": gate_status,
+        "question_review": review,
         "gate_json": str(gate_json),
         "review_ui": str(ui_out),
         "state_file": str(ws / "state.json"),

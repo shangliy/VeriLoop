@@ -17,6 +17,16 @@ ROOT = Path(__file__).resolve().parents[2]
     "optional figure dependencies",
 )
 class PaperDraw(unittest.TestCase):
+    def test_source_is_not_a_plot(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "tools/paperdraw.py"), "check", __file__],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("readable figure PDF", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_frozen_figure_replay(self):
         from paper.verify_figures import audit
 

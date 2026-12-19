@@ -34,3 +34,12 @@ This skill fuses **P-Accept v3.0**'s blind, peer-anchored calibration with **Ver
      - `PROTOCOL_NONSTANDARD`: refuses $K<10$, $M<3$, disabled A/B swap, or weak evaluator shortcuts (stamped with SHA-256 `receipt_sha256`).
      - `SANITY_HALT`: refuses scores from an inverted/collapsed evaluator ($C_{\text{tier}} < 0.35$).
      - `P_ACCEPT_REGRESSION`: monotonic rollback if calibrated $P(\text{Accept})$ drops (`delta < -0.005`).
+
+## 6. Anti-Premature-Stop Completion Rule (`./veriloop submit-gate --require-blind-accept`)
+
+**NEVER terminate a research or paper-polishing loop based on a context-aware or trajectory review** (a reviewer that saw V1→V2→V3 progress will systematically reward relative improvement and mask cold-start veto flaws). A manuscript may be declared ready/accepted **ONLY** when `./veriloop submit-gate --tex <main.tex> --require-blind-accept ...` exits `0` (`READY_TO_SUBMIT`):
+- All `\input`/`\include` sections are recursively expanded and hash-locked (`source_sha256`).
+- Deterministic gates pass (`verifiable_gate`, `paper_doctor`, `audit-pdf`, `audit-figures`, `research_rigor`, `reporting_checklist --strict`, `accept-cal blind` with `0` leaks).
+- Cold zero-leak blind `accept-cal calibrate` matches the exact current `source_sha256`, reaches `p_accept_single_shot >= threshold`, and has zero unresolved `major`/`critical`/`fatal` flaws.
+- `PaperJury` triage ledger has `0` open `critical`/`major` blockers and `0` open `valid-fixable` items.
+- Any `CONTINUE_ITERATING` (exit `2`) verdict forces another remediation iteration rather than premature stop.

@@ -38,7 +38,7 @@ SEVERITY_RANK = {
     "error": 4,
     "warning": 3,
     "unverifiable": 2,
-    "blocked": 1,
+    "blocked": 3.5,
     "pass": 0,
     "": -1,
 }
@@ -124,26 +124,9 @@ def _load_paper_text(paper_path: Path) -> tuple[str, list[tuple[str, int, str]]]
         lines = [(paper_path.name, i + 1, ln) for i, ln in enumerate(txt.splitlines())]
         return txt, lines
     if suffix == ".tex":
-        # Build per-file line map across root + included sec/*.tex files
-        line_map: list[tuple[str, int, str]] = []
-        raw_root = paper_path.read_text(encoding="utf-8", errors="ignore")
-        base_dir = paper_path.parent
-        expanded_parts: list[str] = []
-        for idx, ln in enumerate(raw_root.splitlines(), 1):
-            m_in = re.match(r"^\s*\\input\{([^}]+)\}", ln)
-            if m_in:
-                rel = m_in.group(1).strip()
-                cand = base_dir / (rel if rel.endswith(".tex") else f"{rel}.tex")
-                if cand.is_file():
-                    rel_label = str(cand.relative_to(base_dir))
-                    ctext = cand.read_text(encoding="utf-8", errors="ignore")
-                    expanded_parts.append(ctext)
-                    for c_idx, c_ln in enumerate(ctext.splitlines(), 1):
-                        line_map.append((rel_label, c_idx, c_ln))
-                    continue
-            expanded_parts.append(ln)
-            line_map.append((paper_path.name, idx, ln))
-        return "\n".join(expanded_parts), line_map
+        from tools.tex_utils import expand_latex_file
+        expanded_txt, line_map, _ = expand_latex_file(paper_path)
+        return expanded_txt, line_map
     txt = paper_path.read_text(encoding="utf-8", errors="ignore")
     lines = [(paper_path.name, i + 1, ln) for i, ln in enumerate(txt.splitlines())]
     return txt, lines
@@ -822,6 +805,7 @@ def _merge_reports(
             cid = r.get("id")
             if cid is not None:
                 idx[cid] = {
+                    **{k: r[k] for k in ("reference", "verify", "quote") if k in r},
                     "skill": sname,
                     "where": r.get("where", ""),
                     "status": r.get("status", "pass"),
@@ -841,7 +825,7 @@ def _merge_reports(
             if cid in idx:
                 verdicts[sname] = idx[cid]
         statuses = [v["status"] for v in verdicts.values() if v.get("status")]
-        overall = max(statuses, key=lambda s: SEVERITY_RANK.get(s, -1)) if statuses else "pass"
+        overall = max(statuses, key=lambda s: SEVERITY_RANK.get(s, -1)) if statuses else "blocked"
         if overall in status_counts:
             status_counts[overall] += 1
         if c.get("where"):
@@ -870,10 +854,12 @@ def _merge_reports(
 
     total_items = len(merged_claims) + standalone_total
     grounded_rate = round((grounded_count + standalone_grounded) / total_items, 4) if total_items else 1.0
+    if not merged_claims:
+        grounded_rate = 0.0
     blocking_errors = status_counts["error"] + status_counts["blocked"]
 
     return {
-        "passed": blocking_errors == 0,
+        "passed": bool(merged_claims) and blocking_errors == 0,
         "summary": {
             "total_claims": len(merged_claims),
             "total_standalone_findings": standalone_total,
@@ -919,9 +905,11 @@ def render_doctor_html(review: dict[str, Any], paper_name: str, code_dir: Path |
                 code_ref = str(v.get("where"))
             why = html_mod.escape(str(v.get("reason", "")))
             how = html_mod.escape(str(v.get("suggest", "")))
+            evidence = " · ".join(str(v[k]) for k in ("reference", "verify") if v.get(k))
+            detail = f"<div>{html_mod.escape(evidence)}</div>" if evidence else ""
             how_html = f"<div class='how'><b>How:</b> {how}</div>" if how else ""
             v_rows.append(
-                f"<div class='vrow'><b>[{html_mod.escape(sname)}]</b> <code>{wh}</code> — {why}{how_html}</div>"
+                f"<div class='vrow'><b>[{html_mod.escape(sname)}]</b> <code>{wh}</code> — {why}{detail}{how_html}</div>"
             )
         ref_attr = f" data-code-ref='{html_mod.escape(code_ref)}'" if code_ref else ""
         cards_html.append(
@@ -948,8 +936,23 @@ def render_doctor_html(review: dict[str, Any], paper_name: str, code_dir: Path |
                 f"</div>"
             )
 
+    plan_html = []
+    if review.get("plan"):
+        plan_html.append("<h3>Reproduction plan · not executed</h3>")
+        for item in review["plan"]:
+            body = html_mod.escape(json.dumps(item, ensure_ascii=False, indent=2))
+            plan_html.append(f"<pre>{body}</pre>")
+
     summary = review["summary"]
     by_s = summary["by_status"]
+    import_banner = ""
+    if review.get("paperdoctor"):
+        meta = review["paperdoctor"]
+        import_banner = (
+            f"<p>Imported {len(meta['id_map'])} PaperDoctor claims. "
+            "Quotes checked against extracted text. External verdicts are supplied evidence.</p>"
+            f"<details><summary>Input fingerprints</summary><pre>{html_mod.escape(json.dumps(meta, indent=2))}</pre></details>"
+        )
     snippets_json = json.dumps(code_snippets).replace("</", "<\\/")
 
     return f"""<!DOCTYPE html>
@@ -964,11 +967,11 @@ header {{ background: #111827; color: #f9fafb; padding: 14px 20px; display: flex
 .grid {{ display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; padding: 16px; height: calc(100vh - 64px); box-sizing: border-box; }}
 .pane {{ background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; overflow-y: auto; }}
 .card {{ border: 1px solid #e5e7eb; border-left: 4px solid #9ca3af; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; cursor: pointer; }}
-.card.st-error {{ border-left-color: #dc2626; background: #fef2f2; }}
+.card.st-blocked, .card.st-error {{ border-left-color: #dc2626; background: #fef2f2; }}
 .card.st-warning {{ border-left-color: #d97706; background: #fffbeb; }}
 .card.st-pass {{ border-left-color: #059669; }}
 .badge {{ padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 800; color: #fff; }}
-.b-error {{ background: #dc2626; }} .b-warning {{ background: #d97706; }} .b-pass {{ background: #059669; }} .b-unverifiable {{ background: #6b7280; }}
+.b-blocked, .b-error {{ background: #dc2626; }} .b-warning {{ background: #d97706; }} .b-pass {{ background: #059669; }} .b-unverifiable {{ background: #6b7280; }}
 .claim {{ font-weight: 600; margin: 6px 0 4px; font-size: 14px; }}
 .quote {{ font-family: ui-monospace, monospace; font-size: 12px; color: #4b5563; background: rgba(0,0,0,0.03); padding: 4px 6px; border-radius: 4px; }}
 .vrow {{ font-size: 12px; margin-top: 6px; }}
@@ -982,6 +985,7 @@ pre {{ background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; o
 <header>
   <div><b>VeriLoop PaperDoctor</b> · {html_mod.escape(paper_name)}</div>
   <div class="pills">
+    <span>{'PASSED' if review["passed"] else 'BLOCKED'} · Blocked: {by_s['blocked']} · Unverifiable: {by_s['unverifiable']}</span>
     <span style="background:#dc2626">Errors: {by_s['error']}</span>
     <span style="background:#d97706">Warnings: {by_s['warning']}</span>
     <span style="background:#059669">Pass: {by_s['pass']}</span>
@@ -995,13 +999,21 @@ pre {{ background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; o
   </div>
   <div class="pane">
     <h3>Companion Code &amp; Evidence Viewer</h3>
+    {import_banner}
     <div id="code-title" style="font-size:12px;color:#4b5563;margin-bottom:8px;">Click any finding card with a <code>file:line</code> locator to inspect code context.</div>
     <pre id="code-box">// Select a code finding card on the left...</pre>
+    {''.join(plan_html)}
   </div>
 </div>
 <script>
 const SNIPPETS = {snippets_json};
-const STORE_KEY = "veriloop_doctor_notes_" + {json.dumps(paper_name)};
+const STORE_KEY = "veriloop_doctor_notes_" + {json.dumps(paper_name)} + "_" + {json.dumps(review.get("paperdoctor",{}).get("manuscript_text_sha256",""))};
+try {{
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{{}}");
+  document.querySelectorAll('.card[data-id] input').forEach(el => {{
+    el.value = saved[el.closest('.card').dataset.id] || "";
+  }});
+}} catch {{ /* Local storage may be disabled. */ }}
 function saveNote(id, val) {{
   const cur = JSON.parse(localStorage.getItem(STORE_KEY) || "{{}}");
   cur[id] = val;
@@ -1030,6 +1042,7 @@ def run_paper_doctor(
     bib_path: str | Path | None = None,
     out_dir: str | Path | None = None,
     strict: bool = False,
+    paperdoctor_reports: str | Path | None = None,
 ) -> dict[str, Any]:
     """Run full 3-tier VeriLoop PaperDoctor diagnosis and optionally write review.json + HTML."""
     pp = Path(paper_path).resolve()
@@ -1136,20 +1149,38 @@ def run_paper_doctor(
                         "suggest": "Add verified BibTeX entry via `./veriloop fetch-bib` or remove broken key.",
                     })
 
-    # Phase 3: Merge into unified review.json
-    review = _merge_reports(
-        claims,
-        {"code": check_code, "theory": check_theory, "exp": check_exp},
-        standalone,
-        check_exp.get("plan", []),
-    )
-    if strict and review["summary"]["by_status"]["warning"] > 0:
+    specialists = {"code": check_code, "theory": check_theory, "exp": check_exp}
+    plan = list(check_exp.get("plan", []))
+    imported = None
+    local_claims = list(claims)
+    if paperdoctor_reports is not None:
+        from tools.paperdoctor_import import load_reports
+
+        folder = Path(paperdoctor_reports).resolve()
+        if out_dir and Path(out_dir).resolve() == folder:
+            raise ValueError("Use a separate output directory to preserve the source reports")
+        extra, verdicts, findings, todo, imported = load_reports(folder, full_text, len(claims) + 1)
+        claims.extend(extra)
+        specialists.update(verdicts)
+        standalone.update(findings)
+        plan.extend(todo)
+    if not claims:
+        standalone["coverage"] = [{
+            "where": pp.name, "status": "blocked",
+            "reason": "No claims were found. The manuscript has not been verified.",
+            "suggest": "Check text extraction or supply anchored claims via --paperdoctor-reports.",
+        }]
+    review = _merge_reports(claims, specialists, standalone, plan)
+    if imported is not None:
+        review["paperdoctor"] = imported
+    counts = review["summary"]["by_status"]
+    if strict and (counts["warning"] or counts["unverifiable"]):
         review["passed"] = False
 
     if out_dir:
         od = Path(out_dir)
         od.mkdir(parents=True, exist_ok=True)
-        (od / "check_claim.json").write_text(json.dumps({"total": len(claims), "results": claims}, indent=2) + "\n", encoding="utf-8")
+        (od / "check_claim.json").write_text(json.dumps({"total": len(local_claims), "results": local_claims}, indent=2) + "\n", encoding="utf-8")
         (od / "check_code.json").write_text(json.dumps(check_code, indent=2) + "\n", encoding="utf-8")
         (od / "check_theory.json").write_text(json.dumps(check_theory, indent=2) + "\n", encoding="utf-8")
         (od / "check_exp.json").write_text(json.dumps(check_exp, indent=2) + "\n", encoding="utf-8")
@@ -1170,19 +1201,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--code", default=None, help="Companion codebase directory for paper-vs-code verification")
     ap.add_argument("--logs", default=None, help="Raw execution logs directory for numerical provenance check")
     ap.add_argument("--bib", default=None, help="BibTeX file for citation verification")
+    ap.add_argument("--paperdoctor-reports", help="Import upstream PaperDoctor reports/ alongside local checks")
     ap.add_argument("--out-dir", default=None, help="Output directory for check_*.json, review.json, and paper_doctor.html")
-    ap.add_argument("--strict", action="store_true", help="Fail closed on warnings as well as errors")
+    ap.add_argument("--strict", action="store_true", help="Also block warnings and unverifiable findings")
     ap.add_argument("--json", action="store_true", help="Print full JSON review to stdout")
     args = ap.parse_args(argv)
 
-    review = run_paper_doctor(
-        args.paper,
-        code_dir=args.code,
-        logs_dir=args.logs,
-        bib_path=args.bib,
-        out_dir=args.out_dir,
-        strict=args.strict,
-    )
+    try:
+        review = run_paper_doctor(
+            args.paper,
+            code_dir=args.code,
+            logs_dir=args.logs,
+            bib_path=args.bib,
+            out_dir=args.out_dir,
+            strict=args.strict,
+            paperdoctor_reports=args.paperdoctor_reports,
+        )
+    except (ValueError, OSError) as exc:
+        ap.error(str(exc))
     if args.json:
         print(json.dumps(review, indent=2, ensure_ascii=False))
     else:
@@ -1191,7 +1227,7 @@ def main(argv: list[str] | None = None) -> int:
         status = "PASSED" if review["passed"] else "BLOCKED"
         print(
             f"PAPER_DOCTOR: {status} | claims={s['total_claims']} standalone={s['total_standalone_findings']} "
-            f"| errors={bs['error']} warnings={bs['warning']} pass={bs['pass']} "
+            f"| blocked={bs['blocked']} unverifiable={bs['unverifiable']} errors={bs['error']} warnings={bs['warning']} pass={bs['pass']} "
             f"| grounded={s['grounded_locus_rate']*100:.1f}%"
         )
         if review.get("artifacts"):

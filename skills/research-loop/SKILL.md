@@ -23,10 +23,13 @@ Four rules carry most of the weight:
    framing, and finally from the user.
 3. **Claims are fixed before evidence and every rewording is recorded.**
    `claims.py` holds the ledger and refuses "supported" until the gates pass.
-4. **No premature surrender — if your theory is right, the experiment should work.**
+4. **No premature surrender AND no premature stop — verify cold before declaring done.**
    Honesty means never fabricating or hiding a poor result; it NEVER means
-   merely disclosing a sub-baseline result and stopping. When an experiment
-   underperforms or fails to beat a baseline, treat it as a falsification signal
+   merely disclosing a sub-baseline result and stopping. Conversely, never
+   declare a manuscript "accepted/ready" from a trajectory/context-aware review:
+   before exiting the loop, run `./veriloop submit-gate --tex <main.tex> --require-blind-accept`
+   and treat exit code `2` (`CONTINUE_ITERATING`) as a mandatory continuation trigger.
+   When an experiment underperforms or fails to beat a baseline, treat it as a falsification signal
    and run the mandatory **L1 → L2 → L3 Failure-to-Theory Escalation Loop**
    (logged via `claims.py diagnose`):
    - **L1 Implementation & Protocol Audit (`impl_bug` / `hyperparam`):** Verify
@@ -69,9 +72,20 @@ Pick by what the user brought:
 | The user has | Start at |
 |---|---|
 | A report / table / contribution list to judge | **Audit** (the most common entry) |
-| A chosen idea, nothing run yet | **Register**, then Run |
+| A chosen idea, nothing run yet | Review the question, register a bounded pilot, then decide whether to scale |
 | Results in logs, no report yet | **Report**, then Audit |
-| A request to run the whole thing | Register -> Run -> Report -> Audit -> Decide, stopping at each gate |
+| A request to run the whole thing | Question review -> Register -> Run -> Report -> Audit -> Decide, stopping at each gate |
+
+## 0. Review the question before a full study
+
+For a new paper, compare the idea with a real alternative and the closest prior work.
+State who would act differently, what result would surprise them, what mechanism
+could explain it, and where it might fail. Record the strongest objection and a
+stopping rule before a bounded pilot. Keep pilot claims separate from confirmation.
+Use the [question decision record](../../docs/RESEARCH_QUESTION.md) for the
+research CLI. A drop or revise decision ends the full-study path. Keep the
+evidence and reopen selection. Implementation debugging applies to a live
+question and cannot establish novelty. A successful build cannot establish merit.
 
 ## 1. Register (before anything runs)
 

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import source_audit  # noqa: E402
+from tools import rw_handoff, source_audit  # noqa: E402
 from tools.evidence_binding import EXIT, digest, parse_json, require, source_path  # noqa: E402
 
 BOOK = "passport.json"
@@ -120,7 +120,12 @@ def record(ws, a):
         k: getattr(a, k) for k in ("question", "decision", "unknown", "next", "stop")
     }
     require(all(s.strip() for s in fields.values()), "empty handoff field")
-    files, auto = materials(ws, a.material)
+    attachments = {
+        k: getattr(a, k, None) for k in ("doctor", "screen") if getattr(a, k, None)
+    }
+    files, auto = materials(ws, [*a.material, *attachments.values()])
+    if attachments:
+        rw_handoff.checks(ws, files, **attachments)
     body = dict(
         previous=previous,
         created=datetime.now(timezone.utc).isoformat(),
@@ -128,9 +133,54 @@ def record(ws, a):
         automatic=auto,
         handoff=fields,
     )
+    if attachments:
+        body["attachments"] = attachments
     records.append(dict(body=body, sha256=digest(encode(body))))
     atomic(ws / BOOK, old, encode(records))
     return status(ws)
+
+
+def export_rw(ws, a):
+    current = status(ws)
+    require(
+        not current["stale"] and current["decision"] != "BLOCK",
+        "blocked or stale passport",
+    )
+    last = history(ws)[1][-1]
+    require(last["sha256"] == current["head"], "passport changed")
+    body = last["body"]
+    issues = rw_handoff.checks(ws, body["files"], **body.get("attachments", {}))
+    if current["decision"] == "REVIEW":
+        issues.append("Source audit requires review.")
+    data = rw_handoff.snapshot(last, a, issues)
+    payload = encode(data)
+    path = ws / a.out
+    require(
+        path.parent == ws
+        and path.suffix == ".json"
+        and path.name != BOOK
+        and path.name not in TRACKED,
+        "choose a separate JSON filename in workspace",
+    )
+    require(status(ws) == current, "workspace changed during export")
+    if not a.check:
+        require(
+            not path.exists() and not path.is_symlink(),
+            "output exists, choose a new file or use --check",
+        )
+        atomic(path, None, payload)
+    require(source_path(ws, path.name).read_bytes() == payload, "RW snapshot mismatch")
+    return dict(
+        decision="PASS",
+        check="snapshot integrity only",
+        head=current["head"],
+        file=path.name,
+        sha256=digest(payload),
+        materials=len(data["materials"]),
+        unknowns=len(data["unknowns"]),
+        handoff="prepared",
+        release_approved=False,
+    )
 
 
 def patch(ws, a):
@@ -256,6 +306,24 @@ def main():
         rec.add_argument("--" + name, required=True)
     rec.add_argument("--material", action="append", required=True)
     rec.add_argument("--previous")
+    rec.add_argument(
+        "--doctor",
+        help="Track merged review.json and check registered PaperDoctor inputs",
+    )
+    rec.add_argument(
+        "--screen", help="Track screening JSON and reconcile its registered inputs"
+    )
+    rw = subs.add_parser(
+        "export-rw", help="Create or check an RW Research Passport v1 snapshot"
+    )
+    rw.add_argument("--project-id", required=True)
+    rw.add_argument("--title", required=True)
+    rw.add_argument("--stage", required=True, choices=rw_handoff.STAGES)
+    rw.add_argument("--to-stage", required=True, choices=rw_handoff.STAGES)
+    rw.add_argument("--out", default="rw-passport.json")
+    rw.add_argument(
+        "--check", action="store_true", help="Compare existing snapshot without writing"
+    )
     edit = subs.add_parser("revision-patch")
     for name in ("file", "sha256", "old", "new", "reason"):
         edit.add_argument("--" + name, required=True)
@@ -280,13 +348,15 @@ def main():
         type=Path,
         help="Also screen registered claim excerpts with a pinned offline DeBERTa snapshot",
     )
-    for cmd in (rec, edit, subs.add_parser("status"), audit):
+    for cmd in (rec, rw, edit, subs.add_parser("status"), audit):
         cmd.add_argument("-w", "--workspace", default=".", type=Path)
     a = parser.parse_args()
     ws = a.workspace.resolve()
     try:
         if a.action == "record":
             result = record(ws, a)
+        elif a.action == "export-rw":
+            result = export_rw(ws, a)
         elif a.action == "revision-patch":
             result = patch(ws, a)
         elif a.action == "status":

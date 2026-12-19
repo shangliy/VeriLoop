@@ -103,3 +103,5 @@ Choose one context mode or the original three-sentence `--locate` mode. Both con
 The `cues` field highlights contrast, limited scope and uncertainty. Inspect `adjacent_cues` for immediately preceding or following unranked text and `near_ranks` for the relevant matches. These English and Chinese expressions are hints, and lexical matching is limited on unsegmented text. Review the original, especially for implicit conditions. The output includes source text. With `--nli-dir`, only the ranked matches in document order enter the additional model prediction. Hints remain separate. Overlength input is skipped. The registered quote, audit requirements and gate decision remain unchanged.
 
 [Full-paper replay](../eval/phase13/README.md) measured paragraph retrieval with known papers and supplied paragraph boundaries. Reconstructing paragraphs from local text and displaying hints can change the user experience and review cost.
+
+[ASReview screening, PaperDoctor attachments and RW v1 export](SCREENING_HANDOFF.md).

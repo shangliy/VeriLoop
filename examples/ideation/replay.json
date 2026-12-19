@@ -1,0 +1,49 @@
+{
+  "scope": "retrospective, additional contrasts only",
+  "original_brier": 0.24739999999999995,
+  "original_records": 2,
+  "retrieval": {
+    "status": "revise",
+    "units": 2966,
+    "settings": {
+      "original": {
+        "base": 0.38941335131490223,
+        "simple": 0.5461901550910316,
+        "alternative": 0.545515846257586,
+        "vs_base": 0.15610249494268374,
+        "vs_simple": -0.0006743088334456582
+      },
+      "expanded": {
+        "base": 0.2612946729602158,
+        "simple": 0.46325016857720835,
+        "alternative": 0.46426163182737695,
+        "vs_base": 0.20296695886716115,
+        "vs_simple": 0.0010114632501685983
+      }
+    },
+    "worst_gain": -0.0006743088334456582,
+    "minimum_gain": 0.02
+  },
+  "timing": {
+    "status": "revise",
+    "units": 1362,
+    "settings": {
+      "cos": {
+        "base": 0.2216484771550851,
+        "simple": 0.20411160058737152,
+        "alternative": 0.3039647577092511,
+        "vs_base": 0.08231628055416598,
+        "vs_simple": 0.09985315712187956
+      },
+      "cond": {
+        "base": 0.1469708837825578,
+        "simple": 0.12187958883994127,
+        "alternative": 0.14023494860499267,
+        "vs_base": -0.006735935177565128,
+        "vs_simple": 0.0183553597650514
+      }
+    },
+    "worst_gain": -0.006735935177565128,
+    "minimum_gain": 0.01
+  }
+}

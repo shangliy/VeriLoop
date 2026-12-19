@@ -1,0 +1,1076 @@
+{
+  "scope": "seen development annotations, assistant-authored drafts, lexical diagnostic only",
+  "inputs": {
+    "taste.csv": "19ed6d93c503b9930c208f2baf37fa04435e0c8b5721c33b61f4ffc3415f4277",
+    "drafts.tsv": "0c11441f4951fa4e29c25002f2d18eeeb74b27a468b78045a3bbfb6ea8e7d592"
+  },
+  "papers": {
+    "n": 50,
+    "approach_matches": {
+      "proposal": 33,
+      "majority": 14
+    },
+    "by_approach": {
+      "synthesis": [
+        1,
+        3
+      ],
+      "extend": [
+        5,
+        9
+      ],
+      "robustify": [
+        4,
+        5
+      ],
+      "derive": [
+        3,
+        5
+      ],
+      "map": [
+        7,
+        9
+      ],
+      "system": [
+        10,
+        14
+      ],
+      "optimize": [
+        3,
+        5
+      ]
+    },
+    "prefix_top1": {
+      "both": 5,
+      "why_only": 10,
+      "probe_only": 10,
+      "neither": 25
+    },
+    "prefix_top5": {
+      "both": 16,
+      "why_only": 9,
+      "probe_only": 9,
+      "neither": 16
+    },
+    "top1": {
+      "both": 5,
+      "why_only": 10,
+      "probe_only": 14,
+      "neither": 21
+    },
+    "top5": {
+      "both": 19,
+      "why_only": 6,
+      "probe_only": 16,
+      "neither": 9
+    },
+    "within_top1": {
+      "both": 14,
+      "why_only": 9,
+      "probe_only": 19,
+      "neither": 8
+    },
+    "cases": [
+      {
+        "case": 1,
+        "reference": "synthesis",
+        "proposal": "synthesis",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 16,
+            "prefix": 50
+          },
+          "within": {
+            "why": 1,
+            "probe": 2,
+            "prefix": 3
+          }
+        }
+      },
+      {
+        "case": 2,
+        "reference": "robustify",
+        "proposal": "robustify",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 2,
+            "prefix": 50
+          },
+          "within": {
+            "why": 5,
+            "probe": 1,
+            "prefix": 5
+          }
+        }
+      },
+      {
+        "case": 3,
+        "reference": "optimize",
+        "proposal": "optimize",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 50,
+            "prefix": 50
+          },
+          "within": {
+            "why": 5,
+            "probe": 5,
+            "prefix": 5
+          }
+        }
+      },
+      {
+        "case": 4,
+        "reference": "optimize",
+        "proposal": "optimize",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 2,
+            "probe": 50,
+            "prefix": 50
+          },
+          "within": {
+            "why": 1,
+            "probe": 5,
+            "prefix": 5
+          }
+        }
+      },
+      {
+        "case": 5,
+        "reference": "system",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 9,
+            "prefix": 1
+          },
+          "within": {
+            "why": 1,
+            "probe": 2,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 6,
+        "reference": "system",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 4,
+            "probe": 1,
+            "prefix": 6
+          },
+          "within": {
+            "why": 3,
+            "probe": 1,
+            "prefix": 4
+          }
+        }
+      },
+      {
+        "case": 7,
+        "reference": "extend",
+        "proposal": "extend",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 1,
+            "prefix": 50
+          },
+          "within": {
+            "why": 9,
+            "probe": 1,
+            "prefix": 9
+          }
+        }
+      },
+      {
+        "case": 8,
+        "reference": "derive",
+        "proposal": "derive",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 50,
+            "prefix": 50
+          },
+          "within": {
+            "why": 5,
+            "probe": 5,
+            "prefix": 5
+          }
+        }
+      },
+      {
+        "case": 9,
+        "reference": "system",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 2,
+            "prefix": 50
+          },
+          "within": {
+            "why": 14,
+            "probe": 1,
+            "prefix": 14
+          }
+        }
+      },
+      {
+        "case": 10,
+        "reference": "robustify",
+        "proposal": "robustify",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 4,
+            "probe": 1,
+            "prefix": 1
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 11,
+        "reference": "system",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 4,
+            "probe": 1,
+            "prefix": 1
+          },
+          "within": {
+            "why": 3,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 12,
+        "reference": "robustify",
+        "proposal": "robustify",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 3,
+            "prefix": 1
+          },
+          "within": {
+            "why": 5,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 13,
+        "reference": "extend",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 4
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 2
+          }
+        }
+      },
+      {
+        "case": 14,
+        "reference": "optimize",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 50,
+            "prefix": 50
+          },
+          "within": {
+            "why": 5,
+            "probe": 5,
+            "prefix": 5
+          }
+        }
+      },
+      {
+        "case": 15,
+        "reference": "map",
+        "proposal": "map",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 2,
+            "probe": 1,
+            "prefix": 1
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 16,
+        "reference": "system",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 50
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 14
+          }
+        }
+      },
+      {
+        "case": 17,
+        "reference": "robustify",
+        "proposal": "map",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 3,
+            "prefix": 2
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 18,
+        "reference": "map",
+        "proposal": "derive",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 1,
+            "prefix": 50
+          },
+          "within": {
+            "why": 9,
+            "probe": 1,
+            "prefix": 9
+          }
+        }
+      },
+      {
+        "case": 19,
+        "reference": "extend",
+        "proposal": "extend",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 1,
+            "prefix": 1
+          },
+          "within": {
+            "why": 9,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 20,
+        "reference": "synthesis",
+        "proposal": "extend",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 2,
+            "prefix": 1
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 21,
+        "reference": "map",
+        "proposal": "map",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 7,
+            "probe": 1,
+            "prefix": 5
+          },
+          "within": {
+            "why": 2,
+            "probe": 1,
+            "prefix": 2
+          }
+        }
+      },
+      {
+        "case": 22,
+        "reference": "extend",
+        "proposal": "extend",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 2,
+            "probe": 2,
+            "prefix": 50
+          },
+          "within": {
+            "why": 2,
+            "probe": 2,
+            "prefix": 9
+          }
+        }
+      },
+      {
+        "case": 23,
+        "reference": "map",
+        "proposal": "map",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 4,
+            "probe": 50,
+            "prefix": 50
+          },
+          "within": {
+            "why": 1,
+            "probe": 9,
+            "prefix": 9
+          }
+        }
+      },
+      {
+        "case": 24,
+        "reference": "map",
+        "proposal": "map",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 2,
+            "prefix": 1
+          },
+          "within": {
+            "why": 9,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 25,
+        "reference": "system",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 2,
+            "prefix": 2
+          },
+          "within": {
+            "why": 1,
+            "probe": 2,
+            "prefix": 2
+          }
+        }
+      },
+      {
+        "case": 26,
+        "reference": "system",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 2,
+            "prefix": 3
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 27,
+        "reference": "optimize",
+        "proposal": "map",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 8,
+            "probe": 3,
+            "prefix": 6
+          },
+          "within": {
+            "why": 2,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 28,
+        "reference": "system",
+        "proposal": "optimize",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 29,
+        "reference": "system",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 12,
+            "prefix": 50
+          },
+          "within": {
+            "why": 1,
+            "probe": 3,
+            "prefix": 14
+          }
+        }
+      },
+      {
+        "case": 30,
+        "reference": "system",
+        "proposal": "synthesis",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 3,
+            "prefix": 2
+          },
+          "within": {
+            "why": 1,
+            "probe": 2,
+            "prefix": 2
+          }
+        }
+      },
+      {
+        "case": 31,
+        "reference": "extend",
+        "proposal": "extend",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 32,
+        "reference": "optimize",
+        "proposal": "optimize",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 5,
+            "prefix": 50
+          },
+          "within": {
+            "why": 5,
+            "probe": 1,
+            "prefix": 5
+          }
+        }
+      },
+      {
+        "case": 33,
+        "reference": "system",
+        "proposal": "synthesis",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 10,
+            "probe": 1,
+            "prefix": 1
+          },
+          "within": {
+            "why": 4,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 34,
+        "reference": "derive",
+        "proposal": "derive",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 1,
+            "prefix": 1
+          },
+          "within": {
+            "why": 5,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 35,
+        "reference": "system",
+        "proposal": "optimize",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 1,
+            "prefix": 50
+          },
+          "within": {
+            "why": 14,
+            "probe": 1,
+            "prefix": 14
+          }
+        }
+      },
+      {
+        "case": 36,
+        "reference": "synthesis",
+        "proposal": "robustify",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 8,
+            "prefix": 4
+          },
+          "within": {
+            "why": 3,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 37,
+        "reference": "extend",
+        "proposal": "extend",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 4,
+            "prefix": 50
+          },
+          "within": {
+            "why": 9,
+            "probe": 1,
+            "prefix": 9
+          }
+        }
+      },
+      {
+        "case": 38,
+        "reference": "extend",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 50,
+            "prefix": 50
+          },
+          "within": {
+            "why": 9,
+            "probe": 9,
+            "prefix": 9
+          }
+        }
+      },
+      {
+        "case": 39,
+        "reference": "robustify",
+        "proposal": "robustify",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 50,
+            "prefix": 50
+          },
+          "within": {
+            "why": 5,
+            "probe": 5,
+            "prefix": 5
+          }
+        }
+      },
+      {
+        "case": 40,
+        "reference": "derive",
+        "proposal": "derive",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 6,
+            "probe": 6,
+            "prefix": 5
+          },
+          "within": {
+            "why": 1,
+            "probe": 2,
+            "prefix": 2
+          }
+        }
+      },
+      {
+        "case": 41,
+        "reference": "map",
+        "proposal": "map",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 6,
+            "probe": 1,
+            "prefix": 1
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 42,
+        "reference": "map",
+        "proposal": "map",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 13,
+            "prefix": 9
+          },
+          "within": {
+            "why": 9,
+            "probe": 3,
+            "prefix": 2
+          }
+        }
+      },
+      {
+        "case": 43,
+        "reference": "derive",
+        "proposal": "optimize",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 50,
+            "prefix": 50
+          },
+          "within": {
+            "why": 1,
+            "probe": 5,
+            "prefix": 5
+          }
+        }
+      },
+      {
+        "case": 44,
+        "reference": "system",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 3,
+            "probe": 1,
+            "prefix": 1
+          },
+          "within": {
+            "why": 2,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 45,
+        "reference": "map",
+        "proposal": "map",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 2,
+            "probe": 2,
+            "prefix": 4
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 2
+          }
+        }
+      },
+      {
+        "case": 46,
+        "reference": "extend",
+        "proposal": "optimize",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 2,
+            "prefix": 50
+          },
+          "within": {
+            "why": 9,
+            "probe": 1,
+            "prefix": 9
+          }
+        }
+      },
+      {
+        "case": 47,
+        "reference": "extend",
+        "proposal": "map",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 3,
+            "probe": 1,
+            "prefix": 50
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 9
+          }
+        }
+      },
+      {
+        "case": 48,
+        "reference": "derive",
+        "proposal": "map",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 50,
+            "probe": 50,
+            "prefix": 50
+          },
+          "within": {
+            "why": 5,
+            "probe": 5,
+            "prefix": 5
+          }
+        }
+      },
+      {
+        "case": 49,
+        "reference": "system",
+        "proposal": "system",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 2,
+            "prefix": 2
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      },
+      {
+        "case": 50,
+        "reference": "map",
+        "proposal": "derive",
+        "majority": "system",
+        "ranks": {
+          "all": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          },
+          "within": {
+            "why": 1,
+            "probe": 1,
+            "prefix": 1
+          }
+        }
+      }
+    ]
+  },
+  "benchmarks": {
+    "paired": {
+      "MuSiQue": {
+        "counts": {
+          "n": 600,
+          "both": 118,
+          "neither": 387,
+          "blocked": 230,
+          "neither_after_prerequisite": 157,
+          "gain": 87,
+          "loss": 8,
+          "net": 79,
+          "oracle_extra": 8,
+          "minimum_extra": 6
+        },
+        "pattern": "hidden_losses",
+        "status": "draft",
+        "question": "「标题优先」整体更好，却在哪些事前可识别的单位上应保留「继续 BM25」？",
+        "floor_sensitivity": {
+          "1": "hidden_losses",
+          "3": "hidden_losses",
+          "6": "hidden_losses",
+          "9": "prerequisite"
+        }
+      },
+      "2Wiki": {
+        "counts": {
+          "n": 600,
+          "both": 156,
+          "neither": 133,
+          "blocked": 78,
+          "neither_after_prerequisite": 55,
+          "gain": 310,
+          "loss": 1,
+          "net": 309,
+          "oracle_extra": 1,
+          "minimum_extra": 6
+        },
+        "pattern": "prerequisite",
+        "status": "draft",
+        "question": "在「2Wiki」中，单独修复「首段正确」能挽回多少原本两种策略均失败的单位？",
+        "floor_sensitivity": {
+          "1": "hidden_losses",
+          "3": "prerequisite",
+          "6": "prerequisite",
+          "9": "prerequisite"
+        }
+      },
+      "HotpotQA": {
+        "counts": {
+          "n": 600,
+          "both": 319,
+          "neither": 187,
+          "blocked": 127,
+          "neither_after_prerequisite": 60,
+          "gain": 93,
+          "loss": 1,
+          "net": 92,
+          "oracle_extra": 1,
+          "minimum_extra": 6
+        },
+        "pattern": "prerequisite",
+        "status": "draft",
+        "question": "在「HotpotQA」中，单独修复「首段正确」能挽回多少原本两种策略均失败的单位？",
+        "floor_sensitivity": {
+          "1": "hidden_losses",
+          "3": "prerequisite",
+          "6": "prerequisite",
+          "9": "prerequisite"
+        }
+      },
+      "QASPER": {
+        "counts": {
+          "n": 211,
+          "both": 23,
+          "neither": 165,
+          "blocked": null,
+          "neither_after_prerequisite": null,
+          "gain": 17,
+          "loss": 6,
+          "net": 11,
+          "oracle_extra": 6,
+          "minimum_extra": 3
+        },
+        "pattern": "hidden_losses",
+        "status": "draft",
+        "question": "「邻段扩展」整体更好，却在哪些事前可识别的单位上应保留「BM25」？",
+        "floor_sensitivity": {
+          "1": "hidden_losses",
+          "3": "hidden_losses",
+          "6": "hidden_losses",
+          "9": "reachability"
+        }
+      }
+    },
+    "decisions": {
+      "retired": "drop",
+      "replacement": "revise"
+    }
+  }
+}

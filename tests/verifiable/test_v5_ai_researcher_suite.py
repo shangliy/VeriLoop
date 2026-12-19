@@ -172,6 +172,8 @@ print("TRAINING COMPLETE")
             )
 
             # Run full Level-2 offline pipeline end to end
+            from tests.question_fixture import reviewed
+            reviewed(ws)
             r = subprocess.run(
                 [
                     sys.executable, str(ROOT / "tools/research_orchestrator.py"),

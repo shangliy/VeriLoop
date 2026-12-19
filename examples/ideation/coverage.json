@@ -1,0 +1,54 @@
+{
+  "observation": "同一批多段证据题上，加入邻段后至少命中一段的题数减少，完整命中的题数增加。",
+  "decision": "检索策略的选择应该更重视覆盖更多问题，还是补全已有证据？",
+  "mechanism": "缺失的限定条件会改变结论，补全证据能减少回答错误。",
+  "rival": "其他段落已提供等价信息，补全标注集合没有额外作用。",
+  "perturbation": "对部分命中的问题，用缺失的标注段替换一个无关段，分别与等长的同节未标注段替换做配对比较。",
+  "prediction_if_mechanism": "替换为缺失标注段后，限定条件正确率提高。",
+  "prediction_if_rival": "两种替换下限定条件正确率的差距落在预先设定的等效区间内。",
+  "discovery": {
+    "stakeholder": "用文献证据核对论文主张的研究者",
+    "assumption": "给定阅读预算时，补全标注证据比只提供部分证据更有助于核对限定条件。",
+    "consequence": "若有增益，评估检索系统时单独报告条件完整性，并检查增加的答案收益能否抵消失去覆盖的成本。",
+    "if_reversed": "若无实际增益，保留广覆盖策略并核查替代证据，避免按标注集合完整性单独选型。",
+    "outcome": "限定条件回答正确率的配对差，缺失标注段组减同节对照组",
+    "control": "冻结回答模型、问题和证据位置。独立盲评答案并标注对照段是否包含等价信息。",
+    "if_neither": "若正确率下降，检查冲突证据和阅读干扰。若精度不足，保留未决结论。",
+    "mechanism_direction": "up",
+    "rival_direction": "flat",
+    "findings": [
+      {
+        "source": "studies/evidence-distance/transitions.json",
+        "locator": "test.totals.context_any 与 six_any",
+        "finding": "至少命中一段的题数从 136 降至 117。",
+        "contrast": "邻段策略减 BM25",
+        "population": "QASPER 测试集 211 道多段题",
+        "conditions": "同一文档内检索，同一标注映射",
+        "budget": "每题六段",
+        "unit": "问题",
+        "metric": "至少命中一段",
+        "direction": "down"
+      },
+      {
+        "source": "studies/evidence-distance/transitions.json",
+        "locator": "test.totals.context 与 six",
+        "finding": "完整命中的题数从 29 升至 40。",
+        "contrast": "邻段策略减 BM25",
+        "population": "QASPER 测试集 211 道多段题",
+        "conditions": "同一文档内检索，同一标注映射",
+        "budget": "每题六段",
+        "unit": "问题",
+        "metric": "完整命中",
+        "direction": "up"
+      }
+    ]
+  },
+  "metric": "限定条件回答正确率",
+  "action": "用缺失的标注段替换一个无关段",
+  "baseline": "保留原始检索结果",
+  "simple": "替换为同节等长未标注段",
+  "setting": "独立收集的部分命中多段题",
+  "transfer": "另一个未见领域的部分命中题",
+  "signal": "题目是否包含显式适用范围",
+  "budget": "每题六段与相同总词数上限"
+}

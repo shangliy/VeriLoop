@@ -1,0 +1,15 @@
+{
+  "goal": "revisit",
+  "observation": "教学情景。假定对一百篇候选逐篇估计词项概率的新预算已经足够，旧预算只能重排一部分。",
+  "decision": "扩大打分预算后，是否应重新评估查询似然方法？",
+  "metric": "nDCG@10",
+  "budget": "各自在同一算力上遵守每档处理上限，未重排候选按原顺序追加",
+  "classic": "查询似然重排",
+  "baseline": "向量相似度重排",
+  "reference": "https://arxiv.org/abs/2612.25077",
+  "resource": "每题可重排的候选篇数",
+  "old_capacity": 20,
+  "required_capacity": 100,
+  "new_capacity": 120,
+  "invariant": "问题、候选池、先验次序、相关性标注及各自模型版本"
+}

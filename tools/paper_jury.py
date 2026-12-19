@@ -35,6 +35,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from tools.tex_utils import read_manuscript_text  # noqa: E402
+
 AUTHOR_REQUIRED_RE = re.compile(
     r"\b(run\s+(?:additional|more|new)\s+(?:experiments?|seeds?|baselines?|ablations?)|"
     r"missing\s+(?:ablation|baseline|dataset|experiment|human\s+eval|user\s+study)|"
@@ -286,12 +291,12 @@ def main(argv: list[str] | None = None) -> int:
 
     args = ap.parse_args(argv)
     if args.cmd == "decompose":
-        txt = Path(args.manuscript).read_text(encoding="utf-8", errors="ignore")
+        txt = read_manuscript_text(Path(args.manuscript))
         print(json.dumps(decompose_manuscript(txt), indent=2, ensure_ascii=False))
         return 0
 
     if args.cmd == "triage":
-        txt = Path(args.manuscript).read_text(encoding="utf-8", errors="ignore")
+        txt = read_manuscript_text(Path(args.manuscript))
         crits = json.loads(Path(args.critiques).read_text(encoding="utf-8"))
         res = triage_critiques(txt, crits)
         if args.out_ledger:
@@ -302,7 +307,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "audit-patch":
         b = Path(args.before).read_text(encoding="utf-8")
         a = Path(args.after).read_text(encoding="utf-8")
-        full = Path(args.manuscript).read_text(encoding="utf-8") if args.manuscript else ""
+        full = read_manuscript_text(Path(args.manuscript)) if args.manuscript else ""
         res = audit_bounded_patch(b, a, full_manuscript=full, frozen_anchors=args.anchor, max_edit_ratio=args.max_edit_ratio)
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0 if res["passed"] else 2

@@ -30,6 +30,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from tools.tex_utils import read_manuscript_text  # noqa: E402
+
 REPORTING_PACKS: dict[str, dict[str, Any]] = {
     "ml_venue": {
         "name": "ML/CS Top-Venue Reproducibility & Ethics Checklist (NeurIPS/ICML/SIGIR/ACL)",
@@ -299,7 +304,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-json", default=None, help="Optional JSON output path")
     args = ap.parse_args(argv)
 
-    text = Path(args.tex).read_text(encoding="utf-8")
+    text = read_manuscript_text(Path(args.tex))
     res = audit_reporting_checklist(text, args.pack, strict=args.strict, not_applicable_ids=set(args.na))
     if args.out_json:
         op = Path(args.out_json)
