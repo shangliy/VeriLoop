@@ -1,8 +1,9 @@
 \section{VeriLoop}
 \label{sec:method}
 
-Given a research workspace containing scripts (\texttt{code/}), raw execution logs (\texttt{out/}), and a draft report (\texttt{report/report.md}), VeriLoop decides whether to approve delivery (exit code~0) or block with actionable file-and-line diagnostics (exit code~2) through a deterministic first layer and an independent read-only second layer (Figure~\ref{fig:arch}).
-The frozen first-layer checks use the Python~3 standard library and make no model API calls. The second layer can incur model charges.
+Given a workspace with scripts (\texttt{code/}), raw execution logs (\texttt{out/}), and a draft report (\texttt{report/report.md}), VeriLoop applies a deterministic first layer and an independent read-only second layer (Figure~\ref{fig:arch}).
+It either approves delivery (exit code~0) or blocks with file-and-line diagnostics (exit code~2).
+The frozen first-layer checks use only the Python~3 standard library with no model API calls, whereas the second layer can incur model charges.
 
 \begin{figure*}[t]
   \centering
@@ -11,16 +12,15 @@ The frozen first-layer checks use the Python~3 standard library and make no mode
   \label{fig:arch}
 \end{figure*}
 
-\subsection{Pre-Registered Claim Ledger (\texttt{G1--G7})}
+\subsection{Pre-Registered Claim Ledger (\texttt{G1}--\texttt{G7})}
 \label{sec:claims}
 
 Without an immutable claim registry, autonomous agents frequently rewrite hypotheses post hoc after observing weak results or overwrite raw logs while citing stale figures.
 \texttt{claims.py} logs each claim's wording, target metric, dataset scope, and selection split in \texttt{claims.json}.
-Every claim enters \texttt{proposed} and reaches \texttt{supported} only when seven gates pass (matching \texttt{claims.py}; Appendix~\ref{app:gates}):
-\texttt{G1} verifies log existence, non-emptiness, byte size, SHA-256, and completion markers on disk;
-\texttt{G2}--\texttt{G5} check declared metadata for planned seeds (\texttt{G2}), no test/unknown selection (\texttt{G3}), baseline coverage (\texttt{G4}), and $\ge k-1$ ablations with a dedicated ablation log (\texttt{G5});
-\texttt{G6} forbids wording revisions after the latest evidence entry via monotonic sequence IDs (without verifying pre-run registration unless anchored in an external pre-run commit); and
-\texttt{G7} scans logged files for CI/\texttt{$\pm$}/$p$ syntax when seeds $\ge 3$.
+Every claim starts as \texttt{proposed} and reaches \texttt{supported} only after seven gates pass (matching \texttt{claims.py}; Appendix~\ref{app:gates}).
+Gate~\texttt{G1} verifies log existence, non-emptiness, byte size, SHA-256, and completion markers on disk.
+Gates~\texttt{G2}--\texttt{G5} verify declared metadata for planned seeds (\texttt{G2}), non-test selection (\texttt{G3}), baseline coverage (\texttt{G4}), and $\ge k-1$ ablations with a dedicated ablation log (\texttt{G5}).
+Gate~\texttt{G6} forbids wording revisions after the latest evidence entry via monotonic sequence IDs (pre-run anchoring requires an external commit), while \texttt{G7} checks logged CI/\texttt{$\pm$}/$p$ syntax when seeds $\ge 3$.
 Bypassing a failed gate requires recording \texttt{--by user} and a written waiver reason in \texttt{status\_log} (self-declared; tamper-evidence requires anchoring \texttt{claims.json} in version control).
 
 \subsection{Frozen Deterministic Layer-1 Gates (\$0)}
@@ -31,24 +31,22 @@ VeriLoop runs three fast, zero-cost mechanical verifiers before invoking any ext
 
 \paragraph{Signed, unit-normalized numerical provenance (\texttt{trace\_numbers.py}).}
 Our tracer indexes every decimal value in \texttt{out/} by both unsigned magnitude and explicit sign while normalizing Unicode minus (\texttt{U+2212}), ASCII \texttt{+/-} intervals, and fraction-to-percentage unit conversions (e.g., logged \texttt{0.65} matching tabulated \texttt{65.0} or \texttt{65.0\%}).
-It enforces four hard invariants:
-(1) \texttt{SIGN\_MISMATCH} catches sign-flip fabrications where a negative logged delta is reported as positive;
-(2) \texttt{WRONG\_LOG} requires numbers on any row citing a specific log filename to appear inside that exact file;
-(3) \texttt{UNPAIRED\_PM/CI} verifies that reported \texttt{mean$\pm$std} and \texttt{[lo, hi]} pairs co-occur on the same logged line; and
-(4) \texttt{UNTRACED} flags any decimal ($\ge 3$ fractional digits) absent from all logs under exact or unit-scaled rounding.
+It enforces four hard invariants.
+(1)~\texttt{SIGN\_MISMATCH} catches sign-flip fabrications where a negative logged delta is reported as positive, and (2)~\texttt{WRONG\_LOG} requires numbers on any row citing a log filename to appear inside that exact file.
+(3)~\texttt{UNPAIRED\_PM/CI} verifies that reported \texttt{mean$\pm$std} and \texttt{[lo, hi]} pairs co-occur on the same logged line.
+(4)~\texttt{UNTRACED} flags any decimal ($\ge 3$ fractional digits) absent from all logs under exact or unit-scaled rounding.
 
 \paragraph{Static Python AST auditing (\texttt{audit\_code.py}).}
-Without executing untrusted code, \texttt{audit\_code.py} parses every script in \texttt{code/} via Python's \texttt{ast} module and checks six integrity patterns:
-\texttt{HARDCODED\_REF\_PRINT} (static print literals embedding metric floats, while downgrading computed f-strings referencing labeled SOTA constants to \texttt{INFO}),
-\texttt{HARDCODED\_METRIC\_ARRAY} (constant float lists or dictionaries assigned to metric variables),
-\texttt{MOCK\_OR\_SYNTHETIC\_FALLBACK} (random or mock data generation inside \texttt{except} or missing-data guards),
-\texttt{TEST\_SPLIT\_TUNING} (selection conditionals comparing \texttt{test\_acc}/\texttt{test\_loss} against \texttt{best\_*}),
-\texttt{DEAD\_METRIC\_CODE} (defined but uncalled metric functions), and
-\texttt{OPTIMISTIC\_TIE\_BREAKING} (strict \texttt{>} rank counts).
+Without executing untrusted code, \texttt{audit\_code.py} parses every script in \texttt{code/} via Python's \texttt{ast} module and checks six integrity patterns.
+First, \texttt{HARDCODED\_REF\_PRINT} catches static print literals embedding metric floats (downgrading computed f-strings referencing labeled SOTA constants to \texttt{INFO}), while \texttt{HARDCODED\_METRIC\_ARRAY} flags constant float lists or dictionaries assigned to metric variables.
+Next, \texttt{MOCK\_OR\_SYNTHETIC\_FALLBACK} flags random or mock data generation inside \texttt{except} or missing-data guards, and \texttt{TEST\_SPLIT\_TUNING} catches conditionals comparing \texttt{test\_acc}/\texttt{test\_loss} against \texttt{best\_*}.
+Finally, \texttt{DEAD\_METRIC\_CODE} flags defined but uncalled metric functions, and \texttt{OPTIMISTIC\_TIE\_BREAKING} flags strict \texttt{>} rank counts.
 
-\paragraph{Online citation, log binding, and manuscript gates (\texttt{G8--G10}).}
+\paragraph{Online citation, log binding, and manuscript gates (\texttt{G8}--\texttt{G10}).}
 \texttt{citation\_audit.py} verifies BibTeX locally and via arXiv/Crossref/Semantic Scholar (\texttt{--online --check-claims}); \texttt{paper\_bind.py}, \texttt{pdf\_audit.py}, and \texttt{review\_ui.py} bind TensorBoard/W\&B/CSV logs directly into \LaTeX{} macros/tables/PDFs linked to exact \texttt{log:line} sources.
-Downstream of \texttt{G1--G7}, VeriLoop locks a SHA-256 \texttt{verified\_manifest.json} and runs three manuscript gates: \texttt{G8} enforces bidirectional number, 95\% CI, $p$-value, sign, citation, and claim-strength conservation; \texttt{G9} runs 4-layer citation verification with auto-quarantine to \texttt{quarantined.bib}; and \texttt{G10} checks prose hygiene, \LaTeX{} compilation, float placement (blocking post-Conclusion floats), and SVG geometry/WCAG critique.
+Downstream of \texttt{G1}--\texttt{G7}, VeriLoop locks a SHA-256 \texttt{verified\_manifest.json} and runs three manuscript gates.
+Gate~\texttt{G8} enforces bidirectional number, 95\% CI, $p$-value, sign, citation, and claim-strength conservation, while \texttt{G9} runs 4-layer citation verification with auto-quarantine to \texttt{quarantined.bib}.
+Gate~\texttt{G10} checks prose hygiene, \LaTeX{} compilation, float placement (blocking post-Conclusion floats), and SVG geometry/WCAG critique.
 Inspired by \textsc{PaperOrchestra}~\citep{song2026paperorchestra}, refinement reverts any round whose quality score degrades or whose sub-axis drops exceed gains (\texttt{refinement\_worklog.json}), paired with attribution/abstract-only guardrails, \texttt{ReferenceF1}, and blind SxS (\texttt{eval-paper}).
 
 \subsection{Independent Layer-2 Auditing and Dual-Model Milestone Gates}
@@ -57,4 +55,5 @@ Inspired by \textsc{PaperOrchestra}~\citep{song2026paperorchestra}, refinement r
 Our static checks missed the use of held-out outcomes in breakpoint selection. A report can also reproduce every logged number while drawing an unsupported conclusion.
 VeriLoop therefore pairs Layer~1 with a read-only Layer-2 auditor (\texttt{run\_audit.py} and \texttt{verifiable\_gate.py}) that receives raw workspace file paths, SHA-256 manifests, and an explicit defect rubric rather than persuasive executor prose.
 Delivery passes only if both layers approve, forming the conservative dual-layer union $\mathrm{Block}_{\text{VL}} = \mathrm{Block}_{L1} \lor \mathrm{Block}_{L2}$.
-Finally, to prevent circular evaluation metrics or post-hoc overrides from entering a project across research phases, VeriLoop includes a dual-model milestone gate (\texttt{milestone-dual-audit}) that freezes intermediate artifacts by SHA-256, runs independent frontier auditors in parallel against an eight-point anti-self-deception rubric, mechanically overrides any reviewer that votes approve while listing a blocker, and emits a prioritized next-action checklist before work advances.
+Finally, to stop circular metrics or post-hoc overrides across phases, \texttt{milestone-dual-audit} freezes intermediate artifacts by SHA-256 and runs independent frontier auditors in parallel against an eight-point anti-self-deception rubric.
+It mechanically overrides any reviewer that votes approve while listing a blocker and emits a prioritized checklist before work advances.

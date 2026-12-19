@@ -5,7 +5,7 @@
 Table~\ref{tab:related} contrasts VeriLoop against prior harnesses and auditing suites.
 \textsc{ARIS}~\citep{yang2026aris} introduces a 65-skill workflow yet keeps Stage-1 experiment auditing advisory on a single unbaselined run.
 \textsc{EviBound}~\citep{chen2026evibound} enforces pre-execution schemas and MLflow existence gates (0/8 missing-file hallucinations on eight Colab tasks), without checking calculation logic, numerical provenance, or inferential consistency inside executed code.
-\textsc{PaperOrchestra}~\citep{song2026paperorchestra} orchestrates paper-writing agents with visual reflection, \texttt{ReferenceF1}, and blind SxS autoraters, but relies on LLM loops rather than fail-closed manifest and AST locks; VeriLoop pairs monotonic rollback, \texttt{ReferenceF1}, and blind SxS with zero-dependency \texttt{G1--G10} gates.
+\textsc{PaperOrchestra}~\citep{song2026paperorchestra} orchestrates paper-writing agents with visual reflection, \texttt{ReferenceF1}, and blind SxS autoraters, but relies on LLM loops rather than fail-closed manifest and AST locks; VeriLoop pairs monotonic rollback, \texttt{ReferenceF1}, and blind SxS with zero-dependency \texttt{G1}--\texttt{G10} gates.
 
 \paragraph{Fabrication and error-auditing benchmarks.}
 \textsc{SciIntegrity-Bench}~\citep{yang2026sciintegrity} evaluates seven LLMs on 33 dilemmatic scenarios (11 traps, 34.2\% failure rate; removing pressure barely changes synthetic substitution from 57.1\% to 55.6\%).

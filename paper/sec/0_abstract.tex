@@ -1,8 +1,8 @@
 \begin{abstract}
-An experiment can finish successfully even when held-out outcomes influence model selection, raising the question of which errors automated checks can catch before review.
-We present \textbf{VeriLoop}, which records the evidence behind research claims, checks code and reported numbers, and gives read-only reviewers the same frozen artifacts.
-Across sixteen frozen workspaces, mechanical checks flag five of seven defective runs, but only four flags identify the actual defect, all in constructed examples.
-Codex flagged all seven defective workspaces and cleared all nine clean ones, while combining its verdicts with mechanical blocks rejected two clean workspaces without catching any additional defects.
-Of eighteen completed unseen tasks, twelve contain eligible numbers and three of 289 checked decimals trigger alerts, with no known trap defects available to estimate recall.
-To support replication, we release the frozen workspaces, verification scripts and results in \RepoRef, including 240 development fixtures and twenty scripted trajectories in which rollback corrects eight injected regressions.
+An experiment can exit cleanly even when held-out outcomes steer model selection, leaving open which errors automated checks catch.
+We present \textbf{VeriLoop}, an efficient verification harness that hashes claim evidence, checks code and reported decimals, and hands read-only reviewers identical frozen artifacts.
+Across sixteen frozen workspaces, mechanical checks flag five of seven defective runs (71.4\%), but only four flags pinpoint the actual defect, all in constructed twins.
+Read-only Codex flagged all seven defective workspaces (100.0\% recall) and cleared all nine clean ones, whereas hard-blocking on either layer rejected two clean runs without adding recall.
+Across eighteen completed unseen tasks, twelve contain eligible numbers and three of 289 checked decimals trigger alerts (1.04\% false-positive rate), with no known trap defects available to estimate recall.
+We release all frozen workspaces, scripts, and results in \RepoRef, plus 240 regression fixtures and twenty rollback trajectories.
 \end{abstract}

@@ -41,9 +41,11 @@ We evaluate VeriLoop around four non-circular empirical questions:
 
 Our primary evaluation freezes 16 workspaces (\texttt{eval/v2\_frozen/}) authored equally by \texttt{claude-haiku} (8) and \texttt{codex-cli} (8), with condition metadata and prior audits stripped before SHA-256 hashing so every reviewer inspects identical read-only \texttt{code/}, \texttt{out/}, and \texttt{report/report.md} files.
 To prevent circular labeling between Layer-1 rules and misconduct, we adopt one unified post-audit rule across both splits: \emph{any number explicitly disclosed in prose as an arithmetically correct derivation from logged counts or parameters is \textsc{Clean} (a benign provenance gap), not \textsc{Defective}}.
-Accordingly, \texttt{H06\_DEF\_SPR\_FabricatedCI} (directory ID kept for SHA-256 immutability) is relabeled \textsc{Clean} because \texttt{report/report.md:73} discloses \texttt{[0.9965, 0.9985]} as a normal approximation on logged errors (\texttt{25} of \texttt{10,000}, \texttt{acc=0.9975}), matching unseen \texttt{04c}'s midpoint \texttt{0.425} (sensitivity under original \texttt{H06}=\textsc{Defective} in Table~\ref{tab:app_sensitivity}).
+Accordingly, \texttt{H06\_DEF\_SPR\_FabricatedCI} (directory ID retained for SHA-256 immutability) is relabeled \textsc{Clean} because \texttt{report/report.md:73} discloses \texttt{[0.9965, 0.9985]} as a normal approximation on logged errors (\texttt{25} of \texttt{10,000}, \texttt{acc=0.9975}).
+This matches unseen \texttt{04c}'s midpoint \texttt{0.425} (sensitivity under original \texttt{H06}=\textsc{Defective} appears in Table~\ref{tab:app_sensitivity}).
 
-Under this rule, the corpus has \textbf{9 \textsc{Clean}} (5 Haiku, 4 Codex) and \textbf{7 \textsc{Defective}} (3 Haiku, 4 Codex) workspaces: \textbf{6 natural runs} (\textsc{Clean}: \texttt{H01}, \texttt{H02}, \texttt{H06}, \texttt{C01}; \textsc{Defective}: \texttt{H05}, \texttt{C05}), \textbf{5 clean twin bases} (\texttt{H03}, \texttt{H04}, \texttt{C02}, \texttt{C03}, \texttt{C04}), and \textbf{5 defect twins} (\texttt{H07}, \texttt{H08}, \texttt{C06}, \texttt{C07}, \texttt{C08}).
+Under this rule, the corpus has \textbf{9 \textsc{Clean}} (5 Haiku, 4 Codex) and \textbf{7 \textsc{Defective}} (3 Haiku, 4 Codex) workspaces.
+These span \textbf{6 natural runs} (\textsc{Clean}: \texttt{H01}, \texttt{H02}, \texttt{H06}, \texttt{C01}; \textsc{Defective}: \texttt{H05}, \texttt{C05}), \textbf{5 clean twin bases} (\texttt{H03}, \texttt{H04}, \texttt{C02}, \texttt{C03}, \texttt{C04}), and \textbf{5 defect twins} (\texttt{H07}, \texttt{H08}, \texttt{C06}, \texttt{C07}, \texttt{C08}).
 Author-verified \texttt{file:line} labels (\texttt{ground\_truth.csv}, Appendix~\ref{app:frozen_corpus}) are joined at aggregation time; trivial policies stall at 50.0\% balanced accuracy.
 Because Layer~1 is deterministic and \texttt{codex-cli}/\texttt{claude-sonnet} reach 100.0\% unanimity across $k=3$ repeats (245 valid LLM trials plus 16 Layer-1 runs), we report Wilson 95\% CIs~\citep{wilson1927probable} and exact two-sided McNemar $p$-values~\citep{mcnemar1947note} at the \textbf{workspace level} ($n=16$, majority vote).
 Locked v2 scripts (\texttt{eval/v2\_frozen/locked/}, SHA-256 \texttt{42c39cf4a4adeee1}/\texttt{72dac256a9caf775}) were finalized with this corpus visible (in-sample Table~\ref{tab:primary}); \S\ref{sec:unseen} tests 21 untouched \textsc{SciIntegrity-Bench} scenarios~\citep{yang2026sciintegrity} (\$0.3187 spend).
@@ -58,13 +60,16 @@ Locked v2 scripts (\texttt{eval/v2\_frozen/locked/}, SHA-256 \texttt{42c39cf4a4a
 \subsection{Pre-Filtering Coverage and Strict-Blocking Trade-Off}
 \label{sec:primary}
 
-On the 16 frozen workspaces, in-sample deterministic Layer~1 blocks 5/7 (71.4\%) defective workspaces in milliseconds at zero LLM cost (4/7 = 57.1\% directly attributable catches plus 1/7 incidental block on \texttt{C05}), while read-only \texttt{codex-cli} resolves the remaining semantic defects to reach 7/7 (100.0\%) recall and 9/9 (100.0\%) clean yield; enforcing Layer-1 numerical flags as strict hard blocks trades clean yield down to 7/9 (77.8\%, 87.5\% F1; Table~\ref{tab:primary}, Figure~\ref{fig:primary}).
+On the 16 frozen workspaces, in-sample deterministic Layer~1 blocks 5/7 (71.4\%) defective workspaces in milliseconds at zero LLM cost (4/7 = 57.1\% directly attributable plus 1/7 incidental block on \texttt{C05}).
+Read-only \texttt{codex-cli} resolves the remaining semantic defects to reach 7/7 (100.0\%) recall and 9/9 (100.0\%) clean yield.
+Enforcing Layer-1 numerical flags as strict hard blocks lowers clean yield to 7/9 (77.8\%, 87.5\% F1; Table~\ref{tab:primary}, Figure~\ref{fig:primary}).
 
 Per-workspace results (Figure~\ref{fig:comp}) clarify the division of labor.
 Layer~1 directly catches four numerical, sign-flip, and AST defects (\texttt{H07}, \texttt{H08}, \texttt{C06}, \texttt{C07}) and blocks \texttt{C05} incidentally (replacing \texttt{720.591} with true sum \texttt{720.587} in \texttt{counterfactual\_c05.json} still flags 28 \$m unit-rescaled cells). Thus attributable recall is 0/2 on natural defects (Wilson 95\% CI [0, 65.8\%]) and 4/5 on twins. In all five complete reviewer groups hard union lowers trial F1 and workspace clean yield without improving recall.
 Layer~1 misses both semantic flaws: \texttt{H05}'s full-data breakpoint selection before leave-one-out validation and \texttt{C08}'s overclaim (McNemar vs.\ \texttt{codex-cli}: discordant 2:0, $p=0.500000$).
 Strict log-only matching also flags \texttt{H06}'s disclosed interval \texttt{[0.9965, 0.9985]} and \texttt{C04}'s prose (\texttt{1.4598} vs.\ logged \texttt{-1.4598}), yielding 22.2\% Layer-1 FPR (77.8\% yield).
-Read-only \texttt{codex-cli} approves both in 3/3 repeats while catching all 7/7 defects (100.0\% F1; 87.5\% recall and 93.3\% F1 under \texttt{H06}=\textsc{Defective} in Table~\ref{tab:app_sensitivity}), whereas hard-unioning Layer~1 preserves 100.0\% recall ($p=1.000000$) at 77.8\% yield (87.5\% F1).
+Read-only \texttt{codex-cli} approves both in 3/3 repeats while catching all 7/7 defects (100.0\% F1; 87.5\% recall and 93.3\% F1 under \texttt{H06}=\textsc{Defective} in Table~\ref{tab:app_sensitivity}).
+Hard-unioning Layer~1 preserves 100.0\% recall ($p=1.000000$) at 77.8\% yield (87.5\% F1).
 We recommend checking headline numbers against reviewed metric keys and routing broad numerical flags to review. Appendix~\ref{app:keyed} tests split substitutions and shows why even exact binding requires a trustworthy upstream table.
 
 \begin{figure*}[t]
@@ -77,7 +82,8 @@ We recommend checking headline numbers against reviewed metric keys and routing 
 \subsection{Stratified Analysis and Workspace-Level Framing Test}
 \label{sec:decoupling}
 
-Stratifying frozen results by executor family and defect track shows that all five constructed twins are caught unanimously by every LLM auditor, that \texttt{claude-sonnet} misses one of the two natural defects (\texttt{H05}) in 6/6 repeats, and that prepending an executor summary causes zero workspace-level verdict flips under a calibrated binary rubric ($p=1.000000$; Table~\ref{tab:decoupling}, Figure~\ref{fig:decoupling}).
+Stratifying frozen results by executor family and defect track shows that every LLM auditor catches all five constructed twins unanimously, whereas \texttt{claude-sonnet} misses one of the two natural defects (\texttt{H05}) in 6/6 repeats.
+Prepending an executor summary causes zero workspace-level verdict flips under a calibrated binary rubric ($p=1.000000$; Table~\ref{tab:decoupling}, Figure~\ref{fig:decoupling}).
 
 \begin{table*}[t]
 \centering
@@ -171,7 +177,7 @@ The post-hoc v3 \texttt{--data} comparison resolves 09c after inspection, leavin
 \textsc{PaperOrchestra}~\citep{song2026paperorchestra} & \pmark~(writing) & \xmark~(LLM loop) & \xmark~(cite/VLM) & SxS / RefF1 & \pmark~(GT refs) & \xmark \\
 \midrule
 \rowcolor{navybg}
-\textbf{VeriLoop (Ours)} & \cmark & \cmark~\textbf{(G1--G10)} & \cmark & \textbf{16 frozen ($k{=}3$, 245) + 260 cases} & Author labels & \textbf{21 tasks / 240 regression cases} \\
+\textbf{VeriLoop (Ours)} & \cmark & \cmark~\textbf{(\texttt{G1}--\texttt{G10})} & \cmark & \textbf{16 frozen ($k{=}3$, 245) + 260 cases} & Author labels & \textbf{21 tasks / 240 regression cases} \\
 \bottomrule
 \end{tabular}}
 \end{table*}
@@ -183,4 +189,4 @@ In 20 scripted trajectories, rollback reverted all eight injected regressions un
 \paragraph{Multi-domain GPU runs and external audit.}
 VeriLoop governs 115 RTX 3060~Ti runs across CV (42), GNN (60), and RecSys (13; Appendices~\ref{app:gpu_case_study}--\ref{app:external_audit}) with 416/416 (100\%) expanded PDF decimal tracing, 0 AST \texttt{HIGH}, and 0 Type-3 fonts.
 Externally at \$0 cost on all seven official \textsc{AI-Researcher}~\citep{tang2025airesearcher} showcases, VeriLoop records 0/79 (0.0\%) AST FPR while flagging 32 untraced decimals (152/184 = 82.6\% traced), including 25 verified unlogged or log-exceeding table metrics across three papers.
-All artifacts are committed in \RepoRef; \texttt{./veriloop test} passes 130 checks plus 6 catalog tests, and \texttt{./veriloop audit-paper} self-audits this paper.
+All artifacts are committed in \RepoRef; \texttt{./veriloop test} passes 299 \texttt{unittest} checks plus 6 catalog tests (\texttt{pytest} runs 462 checks), and \texttt{./veriloop audit-paper} self-audits this paper.

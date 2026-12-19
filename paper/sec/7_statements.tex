@@ -2,7 +2,8 @@
 Large language models were used in two distinct roles in this work.
 First, frontier LLMs (\texttt{claude-haiku}, \texttt{claude-sonnet}, and \texttt{codex-cli}) served directly as the experimental subjects (autonomous research executors and independent read-only auditors) evaluated across all 245 paired frozen-artifact trials and 21 unseen \textsc{SciIntegrity-Bench} blind-test runs.
 Second, AI coding and writing assistants aided in implementing harness utilities, plotting scripts, and LaTeX prose refinement.
-All experimental protocols, unified ground-truth rules, deterministic verification rules, unit tests, numbers, citations, and final manuscript claims were independently audited by the authors, including two internal hostile milestone audits that eliminated tautological leakage metrics, circular \texttt{H06} labeling, and trial-level pseudo-replication, plus automated provenance and writing verification via \texttt{./veriloop audit-paper}.
+All experimental protocols, unified ground-truth rules, deterministic verification rules, unit tests, numbers, citations, and final manuscript claims were independently audited by the authors.
+This audit included two internal hostile milestone reviews that eliminated tautological leakage metrics, circular \texttt{H06} labeling, and trial-level pseudo-replication, alongside automated provenance and writing verification via \texttt{./veriloop audit-paper}.
 
 \section*{Impact Statement}
 This work addresses the reliability and scientific integrity of autonomous LLM research agents by introducing open-source deterministic verification gates, dual-model milestone auditing, and a frozen SHA-256 evaluation benchmark.

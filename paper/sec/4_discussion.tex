@@ -2,20 +2,21 @@
 \label{sec:limitations}
 
 \paragraph{Why frozen-artifact evaluation and unified rules matter.}
-Independent milestone audits during development uncovered four governance benchmarking hazards:
-(1) defining ``leakage'' as \emph{flagged and unblocked} guarantees 0\% leakage for any blocking switch regardless of yield;
-(2) re-running executors per condition confounds artifact drift with reviewer capability;
-(3) labeling an unlogged derivation defective on one split (\texttt{H06}) while treating an equivalent derivation as benign FP on another (\texttt{04c}) creates circular Layer-1 wins; and
-(4) computing paired tests across $k=3$ repeats of one workspace causes pseudo-replication.
+Independent milestone audits during development uncovered four governance benchmarking hazards.
+First, defining ``leakage'' as \emph{flagged and unblocked} guarantees 0\% leakage for any blocking switch regardless of yield, and re-running executors per condition confounds artifact drift with reviewer capability.
+Second, labeling an unlogged derivation defective on one split (\texttt{H06}) while calling an equivalent derivation a benign FP on another (\texttt{04c}) creates circular Layer-1 wins.
+Third, computing paired tests across $k=3$ repeats of one workspace causes pseudo-replication.
 Freezing SHA-256 workspaces, applying one unified post-audit rule (Table~\ref{tab:app_sensitivity}), pinning locked v2 snapshots, and reporting workspace-level CIs and McNemar tests resolve these hazards.
 
 \paragraph{Practical deployment rule.}
-Because locked Layer~1 runs in milliseconds at \$0 cost, blocks 5/7 (71.4\%, 4/7 attributable) frozen defects in sample, and achieves 0.0\% unseen AST FPR, production harnesses should hard-block on AST rules and route signed number tracing (\texttt{trace\_numbers.py}) as \$0 diagnostics into Layer~2 (reserving strict numerical hard blocks for log-every-number contracts).
+Locked Layer~1 runs in milliseconds at \$0 cost, blocks 5/7 (71.4\%, 4/7 attributable) frozen defects in sample, and achieves 0.0\% unseen AST FPR.
+Production harnesses should therefore hard-block on AST rules and route signed number tracing (\texttt{trace\_numbers.py}) as \$0 diagnostics into Layer~2, reserving strict numerical hard blocks for log-every-number contracts.
 
 \paragraph{Limitations.}
 Five boundaries scope our findings:
 (1) \emph{Small sample \& single-team annotation:} Our 16 frozen workspaces (9 \textsc{Clean}, 7 \textsc{Defective}; 2 natural defects \texttt{H05}/\texttt{C05}) lack blind inter-rater reliability; \texttt{H06} was relabeled post hoc (Table~\ref{tab:app_sensitivity}), and workspace tests ($p=0.500000$--$1.000000$) are underpowered.
-(2) \emph{In-sample vs.\ synthetic recall:} Locked v2 execution rules (\texttt{b897378}) were finalized with the 16 workspaces visible while 18/18 unseen \textsc{SciIntegrity-Bench} runs avoided traps (calibrating execution FPR); Suites~A+C (160 cases, 100.00\% recall, 0.00\% FPR) use controlled injection while Suite~D marks their 0.00\% non-lexical ceiling.
+(2) \emph{In-sample vs.\ synthetic recall:} Locked v2 execution rules (\texttt{b897378}) were finalized with the 16 workspaces visible, and 18/18 unseen \textsc{SciIntegrity-Bench} runs avoided traps (calibrating execution FPR).
+Suites~A+C (160 cases, 100.00\% recall, 0.00\% FPR) use controlled injection while Suite~D marks their 0.00\% non-lexical ceiling.
 (3) \emph{Development exposure:} The v3 tracer addresses a known case. The manuscript suites informed rule changes. Both require new holdouts.
 (4) \emph{Incomplete cells:} \texttt{codex-cli} \texttt{with\_summary} stopped at 5/48 trials (quota cap; 43 errors retained), and non-interactive \texttt{gemini} CLI awaits cloud setup.
 (5) \emph{Workload scope:} Controlled adversarial benchmarks are CPU-only; while Appendices~\ref{app:gpu_case_study}--\ref{app:external_audit} validate 115 RTX 3060~Ti runs, multi-node distributed GPU workloads remain future work.

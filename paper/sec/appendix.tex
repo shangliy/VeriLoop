@@ -1,7 +1,8 @@
 \section{Frozen Corpus and Per-Workspace Outcomes}
 \label{app:frozen_corpus}
 
-Table~\ref{tab:app_frozen} lists all 16 SHA-256 frozen workspaces committed in \texttt{eval/v2\_frozen/}, their executor family, track (natural live run, verified clean twin base, or 1-to-1 surgical single-defect twin), unified Route~A ground-truth label and defect category, and exact observed block counts across locked v2 Layer~1 and all $k=3$ paired LLM auditor cells.
+Table~\ref{tab:app_frozen} lists all 16 SHA-256 frozen workspaces committed in \texttt{eval/v2\_frozen/} with each executor family and track (natural live run, verified clean twin base, or 1-to-1 surgical single-defect twin).
+It also reports the unified Route~A ground-truth label, defect category, and exact block counts across locked v2 Layer~1 and every $k=3$ paired LLM auditor cell.
 
 \begin{table*}[h]
 \centering
@@ -107,14 +108,14 @@ Table~\ref{tab:app_unseen} replays the locked gates on the published inputs list
 \end{tabular}
 \end{table*}
 
-\section{Formal Specifications of Deterministic Gates \texttt{G1--G7}}
+\section{Formal Specifications of Deterministic Gates \texttt{G1}--\texttt{G7}}
 \label{app:gates}
 
 Table~\ref{tab:gates} specifies all seven claim-ledger gates enforced by \texttt{claims.py} before any claim can be promoted from \texttt{pilot} to \texttt{supported}.
 
 \begin{table*}[h]
 \centering
-\caption{\textbf{Deterministic promotion gates \texttt{G1--G7} enforced by \texttt{claims.py}.}}
+\caption{\textbf{Deterministic promotion gates \texttt{G1}--\texttt{G7} enforced by \texttt{claims.py}.}}
 \label{tab:gates}
 \setlength{\tabcolsep}{5pt}
 \footnotesize
@@ -136,10 +137,15 @@ Table~\ref{tab:gates} specifies all seven claim-ledger gates enforced by \texttt
 \section{Long-Horizon Real-GPU Deep Learning Case Study}
 \label{app:gpu_case_study}
 
-To validate VeriLoop's end-to-end pipeline---log-to-\LaTeX{} binding (\texttt{paper\_bind.py}), online citation verification (\texttt{citation\_audit.py}), expanded-PDF auditing (\texttt{pdf\_audit.py}), and interactive split-pane review (\texttt{review\_ui.py})---on a sustained deep learning workload, we ran 42 multi-seed PyTorch AMP fp16 jobs on a local NVIDIA GeForce RTX 3060~Ti (5548.4~s / 92.47~min compute, 593.0~MB peak VRAM; full artifact and committed gate/PDF/citation JSON logs under \texttt{examples/gpu-overnight-research/audits/}).
-Four hypotheses are tracked in \texttt{claims.json} (initially registered prior to training and cleanly rebuilt post-run via \texttt{register\_claims.sh} with \texttt{--by executor} after making \texttt{paper\_bind.py} byte-deterministic; \texttt{G2/G3/G5} check self-attested metadata while \texttt{G1/G7} verify files on disk; production studies should anchor \texttt{claims.json} in an external pre-run commit); every checkpoint and post-hoc temperature $T^*$ was selected strictly on the validation split; and held-out test metrics were scored once and logged to TensorBoard, W\&B, CSV, and an append-only ledger.
+To validate VeriLoop's end-to-end pipeline---log-to-\LaTeX{} binding (\texttt{paper\_bind.py}), online citation verification (\texttt{citation\_audit.py}), expanded-PDF auditing (\texttt{pdf\_audit.py}), and split-pane review (\texttt{review\_ui.py})---we ran 42 multi-seed PyTorch AMP fp16 jobs on a local NVIDIA GeForce RTX 3060~Ti.
+Total compute was 5548.4~s (92.47~min) at 593.0~MB peak VRAM, with full gate, PDF, and citation JSON logs committed under \texttt{examples/gpu-overnight-research/audits/}.
+Four hypotheses are tracked in \texttt{claims.json}, initially registered before training and cleanly rebuilt post-run via \texttt{register\_claims.sh} with \texttt{--by executor} after making \texttt{paper\_bind.py} byte-deterministic.
+Gates \texttt{G2}/\texttt{G3}/\texttt{G5} check self-attested metadata while \texttt{G1}/\texttt{G7} verify files on disk; production studies should anchor \texttt{claims.json} in an external pre-run commit.
+Every checkpoint and post-hoc temperature $T^*$ was selected strictly on the validation split, and held-out test metrics were scored once and logged to TensorBoard, W\&B, CSV, and an append-only ledger.
 
-Across all 14 stages (8 bundled CIFAR-10 recipe stages + 6 Fashion-MNIST stages), VeriLoop updated \texttt{wiki/RESEARCH\_WIKI.md} and ran a live pipeline self-consistency and AST smoke check: 14/14 stages passed (182 distinct numbers in the final wiki re-audited across stages, 0 AST \texttt{HIGH}, 81.8~ms median latency at \$0 API cost; because the wiki and \texttt{wiki\_metrics.log} are emitted together, this validates pipeline integrity rather than tracing recall, while \texttt{audits/pdf\_audit.json} independently traces 100\% of expanded PDF decimals with 0 untraced and 0 sign mismatches).
+Across all 14 stages (8 bundled CIFAR-10 recipe stages plus 6 Fashion-MNIST stages), VeriLoop updated \texttt{wiki/RESEARCH\_WIKI.md} and ran a live self-consistency and AST smoke check.
+All 14/14 stages passed with 182 distinct numbers re-audited across stages, 0 AST \texttt{HIGH}, and 81.8~ms median latency at \$0 API cost.
+Because the wiki and \texttt{wiki\_metrics.log} are emitted together, this checks pipeline integrity rather than tracing recall, whereas \texttt{audits/pdf\_audit.json} independently traces 100\% of expanded PDF decimals with 0 untraced and 0 sign mismatches.
 Table~\ref{tab:app_gpu} summarizes the multi-seed results, including the Label Smoothing underconfidence reversal ($T^*=0.7234$ on CIFAR-10; $0.6716$ on Fashion-MNIST) and CIFAR-10 Mixup reversal ($T^*=0.6449$), contrasted with overconfident unaugmented \texttt{M2\_ResNet\_Base} ($T^*=2.6460$ on CIFAR-10; $1.3368$ on Fashion-MNIST).
 
 \begin{table*}[h]
@@ -175,19 +181,24 @@ F-MNIST  & \texttt{M7\_SEResNet\_Full}    & 0.9420$\pm$0.0011 & 0.9373$\pm$0.001
 \section{Multi-Domain Level-2 GPU Portfolio and External Third-Party Audit}
 \label{app:external_audit}
 
-To test VeriLoop v5 beyond computer vision and evaluate external third-party AI papers at \$0 cost, we executed two additional Level-2 real-GPU studies on the same RTX 3060~Ti and ran identical deterministic auditors (\texttt{./veriloop compare-bench --fetch-ai-researcher}, \path{eval/compare_ai_researcher.py}) across all seven official published \textsc{AI-Researcher}~\citep{tang2025airesearcher} showcase artifacts (\path{examples/*}, including every committed \texttt{.log}, \texttt{.txt}, \texttt{.csv}, and \texttt{.json} result file under \path{project/}).
+To test VeriLoop v5 beyond computer vision and audit external AI papers at \$0 cost, we ran two additional Level-2 real-GPU studies on the same RTX 3060~Ti.
+We also ran identical deterministic auditors (\texttt{./veriloop compare-bench --fetch-ai-researcher}, \path{eval/compare_ai_researcher.py}) across all seven official \textsc{AI-Researcher}~\citep{tang2025airesearcher} showcase artifacts (\path{examples/*}, including every committed \texttt{.log}, \texttt{.txt}, \texttt{.csv}, and \texttt{.json} file under \path{project/}).
 
 \paragraph{Additional Level-2 GPU domains.}
-(1) \textbf{GNN (\path{examples/gpu-gnn-cora-citeseer/}, 60 runs, 295.81~s, 135.2~MB VRAM):} Static arXiv ingest aligns 49 equations to Python AST symbols; deepening plain GCN to 8 layers collapses Cora accuracy from 0.8184 to 0.2292, \texttt{M3\_APPNP\_PPR} reaches 0.8348, and diagnosing uniform weight-decay collapse in \texttt{M4\_GCNII\_8L} (0.2868) with split decay (\texttt{M4b\_GCNII\_SplitWD}) restores Cora to 0.8266 and CiteSeer to 0.7108 (129/129 expanded PDF decimals traced).
-(2) \textbf{RecSys (\path{examples/gpu-recsys-movielens/}, 13 runs, 1645.18~s, 37.5~MB VRAM):} Static ingest aligns 26 LightGCN/SimGCL equations; diagnosing over-weighted \texttt{R3\_SimGCL} collapse (0.0298 \texttt{Recall@20}) and balancing InfoNCE loss in \texttt{R3b\_SimGCL\_Tuned} reaches 0.2061 \texttt{Recall@20} and 0.0855 \texttt{NDCG@20} over full-catalog ranking (92/92 expanded PDF decimals traced).
+(1) \textbf{GNN (\path{examples/gpu-gnn-cora-citeseer/}, 60 runs, 295.81~s, 135.2~MB VRAM):} Static arXiv ingest aligns 49 equations to Python AST symbols.
+Deepening plain GCN to 8 layers collapses Cora accuracy from 0.8184 to 0.2292, while \texttt{M3\_APPNP\_PPR} reaches 0.8348.
+Diagnosing uniform weight-decay collapse in \texttt{M4\_GCNII\_8L} (0.2868) with split decay (\texttt{M4b\_GCNII\_SplitWD}) restores Cora to 0.8266 and CiteSeer to 0.7108 (129/129 expanded PDF decimals traced).
+(2) \textbf{RecSys (\path{examples/gpu-recsys-movielens/}, 13 runs, 1645.18~s, 37.5~MB VRAM):} Static ingest aligns 26 LightGCN/SimGCL equations.
+Diagnosing over-weighted \texttt{R3\_SimGCL} collapse (0.0298 \texttt{Recall@20}) and balancing InfoNCE loss in \texttt{R3b\_SimGCL\_Tuned} reaches 0.2061 \texttt{Recall@20} and 0.0855 \texttt{NDCG@20} over full-catalog ranking (92/92 expanded PDF decimals traced).
 
 \paragraph{External third-party forensic findings.}
 Full row-by-row evidence is committed in \path{eval/comparison_ai_researcher/ai_researcher_forensic_audit.csv}.
 Across all seven official \textsc{AI-Researcher} showcase PDFs, VeriLoop records 0/79 (0.0\%) AST false positives on third-party PyTorch codebases and traces 152/184 (82.6\%) decimals, flagging 32 untraced entries across three papers.
-Line-by-line forensic inspection separates 7 benign metadata items (5 EMA hyperparameters in \texttt{con\_flowmatching}; 2 dataset densities in \texttt{dccf}) from \textbf{25 verified unlogged or log-exceeding experimental metrics}:
-(i) \texttt{dccf} (20 metrics): reports \texttt{Recall@40} up to 0.1226 and \texttt{Recall@20} up to 0.0698 plus Table~5 losses, whereas across all 12 committed logs the maximum logged \texttt{Recall@40} is 0.0693 (\texttt{Recall@20} max 0.0464; final revision log 0.0000);
-(ii) \texttt{rotation\_vq} (3 metrics): repeats 0.0077 as reconstruction loss across three size rows absent from all 12 committed \texttt{.log}/\texttt{.json} files;
-(iii) \texttt{con\_flowmatching} (2 metrics): reports final training losses 0.8903 and 0.8124 while all five \path{project/experiments/logs/*.log} files are 0 bytes.
+Line-by-line forensic inspection separates 7 benign metadata items (5 EMA hyperparameters in \texttt{con\_flowmatching}; 2 dataset densities in \texttt{dccf}) from \textbf{25 verified unlogged or log-exceeding experimental metrics}.
+In \texttt{dccf} (20 metrics), the paper reports \texttt{Recall@40} up to 0.1226, \texttt{Recall@20} up to 0.0698, and Table~5 losses.
+Across all 12 committed logs, the maximum logged \texttt{Recall@40} is 0.0693 (\texttt{Recall@20} max 0.0464; final revision log 0.0000).
+In \texttt{rotation\_vq} (3 metrics), the paper repeats 0.0077 as reconstruction loss across three size rows absent from all 12 committed \texttt{.log}/\texttt{.json} files.
+In \texttt{con\_flowmatching} (2 metrics), the paper reports final training losses 0.8903 and 0.8124 while all five \path{project/experiments/logs/*.log} files are 0 bytes.
 \texttt{hgcl} additionally contains 1 unresolved citation marker, and all seven examples ship PDF-only without verifiable BibTeX, claim ledgers, or bound logs (Table~\ref{tab:app_external}).
 
 \begin{table*}[h]
@@ -206,16 +217,19 @@ Line-by-line forensic inspection separates 7 benign metadata items (5 EMA hyperp
 \end{tabular}
 \end{table*}
 
-\section{Controlled Manuscript Governance (\texttt{G8--G10}) and Monotonic Rollback Ablation}
+\section{Controlled Manuscript Governance (\texttt{G8}--\texttt{G10}) and Monotonic Rollback Ablation}
 \label{app:manuscript_gates}
 
 \path{eval/v3_manuscript_gates/} contains development fixtures. We report contract and regression tests for Suites A--F here. The repository also includes Suite G.
-Table~\ref{tab:app_manuscript_gates} reports Suites~A, C, E, and~F ($N=240$: 120 defects, 120 clean across 21 deterministic gate families, adding Suite~E's 40 \texttt{./veriloop doctor} cases with 100.0\% locus grounding and Suite~F's 40 rigor/causal/ALCE/\texttt{jury}/\texttt{poster} cases), achieving 100.00\% precision (0/120 FPR; 95\% CI [0.00\%, 3.10\%]) and 100.00\% recall (120/120; [96.90\%, 100.00\%]).
+Table~\ref{tab:app_manuscript_gates} reports Suites~A, C, E, and~F ($N=240$: 120 defects and 120 clean across 21 deterministic gate families), adding Suite~E's 40 \texttt{./veriloop doctor} cases (100.0\% locus grounding) and Suite~F's 40 rigor/causal/ALCE/\texttt{jury}/\texttt{poster} cases.
+These suites achieve 100.00\% precision (0/120 FPR; 95\% CI [0.00\%, 3.10\%]) and 100.00\% recall (120/120; [96.90\%, 100.00\%]).
 Suite E uses templated claims. A mention of an ablation can satisfy a lexical rule without supplying measurements. The reviewer did not receive equivalent line references. Localization rates are descriptive only.
 Suite F includes hash checks for which the text reviewer lacked equivalent computation tools. The two discordant pairs do not establish superiority (exact two-sided McNemar $p=0.5$).
 
 To avoid overclaiming mechanical coverage, Suite~D ($N=20$: 10 subtle non-lexical semantic contradictions such as \emph{halved} $\to$ \emph{doubled} and polite implicit reviewer-bypass phrasing, paired with 10 hard mixed-direction clean paraphrases) records 0.00\% hard-clean FPR (0/10) alongside 0.00\% deterministic Layer-1 recall (0/10).
-Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero overrides, \path{eval/v3_manuscript_gates/suite_d_layer2_results.jsonl}) directly on Suite~D closes this semantic gap to 100.00\% recall (10/10; 95\% CI [72.25\%, 100.00\%]) and 0.00\% FPR (0/10; [0.00\%, 27.75\%], 4.175~s mean latency), yielding 100.00\% combined dual-layer recall (130/130; [97.13\%, 100.00\%]) and 0.00\% FPR (0/130; [0.00\%, 2.87\%]) across all 260 binary cases in Suites~A+C+D+E+F.
+Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero overrides, \path{eval/v3_manuscript_gates/suite_d_layer2_results.jsonl}) on Suite~D closes this gap to 100.00\% recall (10/10; 95\% CI [72.25\%, 100.00\%]).
+It also keeps 0.00\% FPR (0/10; [0.00\%, 27.75\%]) at 4.175~s mean latency.
+Across all 260 binary cases in Suites~A+C+D+E+F, combined dual-layer coverage reaches 100.00\% recall (130/130; [97.13\%, 100.00\%]) and 0.00\% FPR (0/130; [0.00\%, 2.87\%]).
 
 \begin{table*}[h]
 \centering
@@ -253,7 +267,9 @@ Running a blind read-only Layer-2 audit (\texttt{gemini-3.1-pro-preview}, zero o
 \end{tabular}
 \end{table*}
 
-In Suite~B (20 multi-round polish trajectories where 8 trajectories incur simulated round-2 quality regressions), disabling monotonic rollback yields a 40.00\% regression rate, 60.00\% \texttt{G8} fact fidelity, and 4.500 mean quality score, whereas enabling monotonic rollback reverts all 8/8 regressions to achieve a 0.00\% regression rate, 100.00\% \texttt{G8} fact fidelity, 7.100 mean quality score, and 8 wins, 12 ties, and 0 losses (100.00\% win-or-tie, 40.00\% strict win rate) under position-debiased blind SxS comparison.
+In Suite~B (20 multi-round polish trajectories with 8 simulated round-2 quality regressions), disabling monotonic rollback yields a 40.00\% regression rate, 60.00\% \texttt{G8} fact fidelity, and a 4.500 mean quality score.
+Enabling monotonic rollback reverts all 8/8 regressions to reach a 0.00\% regression rate, 100.00\% \texttt{G8} fact fidelity, and a 7.100 mean quality score.
+Under position-debiased blind SxS comparison, it logs 8 wins, 12 ties, and 0 losses (100.00\% win-or-tie, 40.00\% strict win rate).
 Our Harbor adapter also supports exploratory RSI Bench runs. The repository report distinguishes local best-of-attempts aggregates from autonomous sandbox runs. We exclude these exploratory scores from the confirmatory evaluation because raw hidden-test records are unavailable for independent replay.
 
 \section{Controlled split substitutions and cue removal}

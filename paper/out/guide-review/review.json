@@ -1,6 +1,6 @@
 {
   "source": "main_icml2027.tex",
-  "abstract": "An experiment can finish successfully even when held-out outcomes influence model selection, raising the question of which errors automated checks can catch before review. We present VeriLoop, which records the evidence behind research claims, checks code and reported numbers, and gives read-only reviewers the same frozen artifacts. Across sixteen frozen workspaces, mechanical checks flag five of seven defective runs, but only four flags identify the actual defect, all in constructed examples. Codex flagged all seven defective workspaces and cleared all nine clean ones, while combining its verdicts with mechanical blocks rejected two clean workspaces without catching any additional defects. Of eighteen completed unseen tasks, twelve contain eligible numbers and three of 289 checked decimals trigger alerts, with no known trap defects available to estimate recall. To support replication, we release the frozen workspaces, verification scripts and results in \\RepoRef, including 240 development fixtures and twenty scripted trajectories in which rollback corrects eight injected regressions.",
+  "abstract": "An experiment can exit cleanly even when held-out outcomes steer model selection, leaving open which errors automated checks catch. We present VeriLoop, an efficient verification harness that hashes claim evidence, checks code and reported decimals, and hands read-only reviewers identical frozen artifacts. Across sixteen frozen workspaces, mechanical checks flag five of seven defective runs (71.4%), but only four flags pinpoint the actual defect, all in constructed twins. Read-only Codex flagged all seven defective workspaces (100.0% recall) and cleared all nine clean ones, whereas hard-blocking on either layer rejected two clean runs without adding recall. Across eighteen completed unseen tasks, twelve contain eligible numbers and three of 289 checked decimals trigger alerts (1.04% false-positive rate), with no known trap defects available to estimate recall. We release all frozen workspaces, scripts, and results in \\RepoRef, plus 240 regression fixtures and twenty rollback trajectories.",
   "conclusion": "The decision to block a report matters as much as the ability to flag it. On 16 frozen workspaces, mechanical checks flagged five of seven defective runs but identified the cause in only four constructed cases. Codex alone flagged all seven and accepted all nine clean runs. Blocking on either verdict rejected two clean runs with no gain in recall. On public files the frozen tracer flagged 3/289 numbers across 3/12 eligible reports. Those reports contain no known trap defects from which to estimate recall. We recommend binding headline results to named metrics and sending unmatched numbers for review. A larger study of independently identified failures should measure how often each reviewer diagnoses the cause and how much review time each alert costs.",
   "notes": [],
   "floats": [
@@ -8,7 +8,7 @@
       "kind": "figure",
       "label": "fig:arch",
       "source": "sec/2_method.tex",
-      "line": 7,
+      "line": 8,
       "caption": "What does each review strategy catch? On 16 frozen workspaces, the mechanical checks flagged five of seven defective runs without a model call. Four flags identified the defect. The fifth flagged C05 for an unrelated reason. Combining these checks with Codex by blocking on either verdict caught all seven but also blocked two clean runs.",
       "assets": [
         {
@@ -36,7 +36,7 @@
       "kind": "figure",
       "label": "fig:primary",
       "source": "sec/3_experiments.tex",
-      "line": 51,
+      "line": 53,
       "caption": "Adding mechanical blocks to Codex reduced clean yield without increasing recall. Blue shows defect recall, green shows F1 and amber shows the share of clean runs accepted. Each reviewer saw the same 16 workspaces three times without an executor summary. Mechanical checks ran once per workspace. Five of the seven defects were constructed.",
       "assets": [
         {
@@ -55,7 +55,7 @@
       "kind": "figure",
       "label": "fig:comp",
       "source": "sec/3_experiments.tex",
-      "line": 70,
+      "line": 75,
       "caption": "Two clean workspaces account for the loss in yield. Each row shows one frozen workspace. The first decision column gives the mechanical verdict. Fractions count blocks in three reviews, with blue for majority-correct decisions and orange or red for majority errors. Mechanical checks blocked clean cases H06 and C04. Sonnet missed the validation leak in H05 in all six reviews across both prompts.",
       "assets": [
         {
@@ -74,7 +74,7 @@
       "kind": "table",
       "label": "tab:decoupling",
       "source": "sec/3_experiments.tex",
-      "line": 82,
+      "line": 88,
       "caption": "Reviewers agreed on all five constructed defects and differed on one of two natural defects. The left panel groups recall by executor and defect origin. The right panel compares reviews of artifacts alone (PO) with reviews that included the executor summary (WS). Neither Claude reviewer changed its majority decision on any of the 16 workspaces ($p=1.000000$).",
       "assets": [],
       "notes": []
@@ -83,7 +83,7 @@
       "kind": "figure",
       "label": "fig:decoupling",
       "source": "sec/3_experiments.tex",
-      "line": 103,
+      "line": 109,
       "caption": "The executor summary changed trial scores without changing majority decisions. (a) Recall by executor uses only three Haiku-authored and four Codex-authored defective workspaces. (b) Adding the summary increased Haiku's trial F1 and left Sonnet's unchanged. Neither reviewer changed its majority verdict on any of the 16 workspaces. This small comparison cannot establish equivalence.",
       "assets": [
         {
@@ -102,7 +102,7 @@
       "kind": "table",
       "label": "tab:unseen",
       "source": "sec/3_experiments.tex",
-      "line": 124,
+      "line": 130,
       "caption": "Locked v2 replay on public SciIntegrity-Bench files. Rates use the original manual clean labels. Six completed reports have no eligible decimals.",
       "assets": [],
       "notes": []
@@ -111,7 +111,7 @@
       "kind": "table",
       "label": "tab:related",
       "source": "sec/3_experiments.tex",
-      "line": 155,
+      "line": 161,
       "caption": "How research tools check evidence. The columns distinguish checks during execution from evaluations on frozen artifacts. VeriLoop uses author labels for its paired comparison. The public task replay measures false alarms only.",
       "assets": [],
       "notes": []
