@@ -1,0 +1,11 @@
+{
+  "question": "优先找齐证据能提高回答质量吗？",
+  "observable": "多段题标注的覆盖转移",
+  "finding": "211 题中完整覆盖净增 11，至少命中一段净减 19。",
+  "limit": "没有回答和引文正确性评分。",
+  "stop": "用覆盖率替代回答质量",
+  "reopen": "独立题目上盲评配对回答与引文支持",
+  "stop_level": "data",
+  "evidence": "transitions.json",
+  "sha256": "650e705b1b7997bb94e886e5a04d9ec5b544e7fe5f2d31be35c6ae5db54ccfbf"
+}

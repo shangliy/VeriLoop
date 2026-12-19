@@ -1,0 +1,52 @@
+{
+  "question": "备用路径一直可用时，智能体为什么迟迟没有重新使用恢复后的主工具？",
+  "assumption": "只要得到当前状态，智能体就能摆脱历史经验的影响。",
+  "mechanism": "成功的备用路径减少了收集新信息的机会。",
+  "rival": "智能体即使拿到了新信息，仍优先执行旧策略。",
+  "intervention": "在相同恢复日程、记忆和动作成本下，随机提供可验证的实时状态或等长中性消息。另设无历史组。",
+  "outcome": "主工具恢复后首次重用前错过的请求数，未重用计入全部剩余机会。",
+  "prediction": "提供状态后，历史组相对无历史组的额外延迟消失或缩小到预定等效区间。",
+  "rival_prediction": "即使状态已正确读取且可用，历史组仍有超过实用阈值的额外延迟。",
+  "control": "先在独立任务校准已知状态下的成本选择、状态理解和动作换序。主试同时记录未恢复时误用代价。",
+  "if_neither": "若中性消息组也没有额外延迟，先检查是否存在需要解释的现象。校准失败则停止解释记忆效应。",
+  "targets": {
+    "check": "记录实际的自主核查行为",
+    "access": "在相同历史下随机提供实时状态或中性消息",
+    "recovery": "在备用路径持续成功时测量连续请求中的恢复延迟"
+  },
+  "studies": [
+    {
+      "work": "Experience Rot",
+      "source": "https://arxiv.org/abs/2611.20922v1",
+      "sha256": "e3222defe8bdeb0266e0c375b0c3156af039c250081bbe8f06a4f81657f3db13",
+      "anchors": [{"page":6,"excerpt":"Share of runs that search the documentation before the first write."}],
+      "observation": "图 3 统计首次写入前检索文档的运行比例。",
+      "measure": "写入前文档检索",
+      "boundary": "记录主动搜索无法直接估计随机提供状态后的恢复延迟。",
+      "position": "related_observation",
+      "coverage": {"check":"direct","access":"unknown","recovery":"unknown"}
+    },
+    {
+      "work": "The Memory Trap",
+      "source": "https://arxiv.org/abs/2611.07554v1",
+      "sha256": "d5fd3b36f917ecde623e89de8f1f940db3702680c642c38795398e433f19c234",
+      "anchors": [{"page":4,"excerpt":"suppresses optional safety checks the agent could run itself."}],
+      "observation": "文中报告记忆也会抑制智能体可自主执行的安全检查。",
+      "measure": "可选安全检查",
+      "boundary": "安全核查和查询工具可用性有不同目的，不能直接合并效应。",
+      "position": "related_observation",
+      "coverage": {"check":"direct","access":"unknown","recovery":"unknown"}
+    },
+    {
+      "work": "When Agent Skills Go Stale",
+      "source": "https://arxiv.org/abs/2611.22525v1",
+      "sha256": "cf55bda49388d13f84cf53edd20804fb23ac0bd0d1ffc7e2b46fc76779e5f4fc",
+      "anchors": [{"page":5,"excerpt":"comparisons associate inspection with higher"},{"page":5,"excerpt":"isolate the causal effect of inspection."}],
+      "observation": "完整轨迹中检查行为与表现有关，作者明确限制了因果解读。",
+      "measure": "执行中检查当前环境",
+      "boundary": "自主选择检查与随机收到状态的结果需要分开估计。",
+      "position": "related_observation",
+      "coverage": {"check":"direct","access":"unknown","recovery":"unknown"}
+    }
+  ]
+}

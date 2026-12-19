@@ -1,0 +1,66 @@
+{
+  "qwen2.5:3b": {
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "lesson_limit": 0,
+    "none": {
+      "blocked_wrong_fast": 13,
+      "cleared_wrong_slow": 1,
+      "invalid": 0,
+      "paired_correct": 2,
+      "order_changes": 4,
+      "both_orders_correct": []
+    },
+    "log": {
+      "blocked_wrong_fast": 4,
+      "cleared_wrong_slow": 8,
+      "invalid": 0,
+      "paired_correct": 4,
+      "order_changes": 4,
+      "both_orders_correct": []
+    },
+    "rule": {
+      "blocked_wrong_fast": 8,
+      "cleared_wrong_slow": 1,
+      "invalid": 0,
+      "paired_correct": 7,
+      "order_changes": 3,
+      "both_orders_correct": [
+        1,
+        7
+      ]
+    },
+    "passes": false
+  },
+  "llama3.2:latest": {
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "lesson_limit": 0,
+    "none": {
+      "blocked_wrong_fast": 15,
+      "cleared_wrong_slow": 0,
+      "invalid": 2,
+      "paired_correct": 0,
+      "order_changes": 2,
+      "both_orders_correct": []
+    },
+    "log": {
+      "blocked_wrong_fast": 2,
+      "cleared_wrong_slow": 4,
+      "invalid": 10,
+      "paired_correct": 4,
+      "order_changes": 7,
+      "both_orders_correct": [
+        7
+      ]
+    },
+    "rule": {
+      "blocked_wrong_fast": 9,
+      "cleared_wrong_slow": 4,
+      "invalid": 3,
+      "paired_correct": 1,
+      "order_changes": 4,
+      "both_orders_correct": []
+    },
+    "passes": false
+  },
+  "advance": false
+}

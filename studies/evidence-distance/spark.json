@@ -1,0 +1,16 @@
+{
+  "source": "transitions.json",
+  "sha256": "650e705b1b7997bb94e886e5a04d9ec5b544e7fe5f2d31be35c6ae5db54ccfbf",
+  "format": "ordinal",
+  "group": "test",
+  "success_from": 2,
+  "group_label": "QASPER 多段测试题",
+  "base": "BM25",
+  "alternative": "邻段扩展",
+  "metric": "完整证据命中率",
+  "budget": "六段",
+  "unit": "问题",
+  "decision": "哪些问题值得保留 BM25 的原始结果？",
+  "candidate_pool": true,
+  "minimum_extra": 3
+}

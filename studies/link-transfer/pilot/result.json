@@ -1,0 +1,65 @@
+{
+  "mu": {
+    "documents": 21100,
+    "n": 600,
+    "provided": {
+      "first": 328,
+      "reachable": 328,
+      "base": 62,
+      "simple": 133,
+      "exact": 130,
+      "disagree": 27,
+      "wins": 1,
+      "losses": 4,
+      "vs_base": 68,
+      "vs_simple": -3
+    },
+    "pooled": {
+      "first": 370,
+      "reachable": 126,
+      "base": 44,
+      "simple": 52,
+      "exact": 53,
+      "disagree": 33,
+      "wins": 3,
+      "losses": 2,
+      "vs_base": 9,
+      "vs_simple": 1
+    },
+    "change_vs_base": -59,
+    "change_vs_simple": 4,
+    "passed": false
+  },
+  "wi": {
+    "documents": 56687,
+    "n": 600,
+    "provided": {
+      "first": 500,
+      "reachable": 500,
+      "base": 131,
+      "simple": 425,
+      "exact": 416,
+      "disagree": 45,
+      "wins": 11,
+      "losses": 20,
+      "vs_base": 285,
+      "vs_simple": -9
+    },
+    "pooled": {
+      "first": 522,
+      "reachable": 157,
+      "base": 41,
+      "simple": 112,
+      "exact": 118,
+      "disagree": 57,
+      "wins": 10,
+      "losses": 4,
+      "vs_base": 77,
+      "vs_simple": 6
+    },
+    "change_vs_base": -208,
+    "change_vs_simple": 15,
+    "passed": true
+  },
+  "outcome": "fail"
+}

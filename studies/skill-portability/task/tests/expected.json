@@ -1,0 +1,50 @@
+{
+  "gpt": {
+    "on": 180,
+    "off": 142,
+    "A": 180,
+    "B": 173,
+    "ceiling": 192,
+    "A_gain": 3,
+    "A_loss": 3,
+    "B_gain": 1,
+    "B_loss": 8,
+    "opposite": 4,
+    "nonzero": 23,
+    "peers": 13,
+    "trials": 261,
+    "advance": false
+  },
+  "opus": {
+    "on": 143,
+    "off": 116,
+    "A": 146,
+    "B": 145,
+    "ceiling": 163,
+    "A_gain": 5,
+    "A_loss": 2,
+    "B_gain": 2,
+    "B_loss": 0,
+    "opposite": 7,
+    "nonzero": 28,
+    "peers": 12,
+    "trials": 261,
+    "advance": false
+  },
+  "gemini": {
+    "on": 138,
+    "off": 90,
+    "A": 138,
+    "B": 127,
+    "ceiling": 149,
+    "A_gain": 5,
+    "A_loss": 5,
+    "B_gain": 0,
+    "B_loss": 11,
+    "opposite": 7,
+    "nonzero": 32,
+    "peers": 12,
+    "trials": 261,
+    "advance": false
+  }
+}

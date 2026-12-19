@@ -1,0 +1,163 @@
+{
+  "registry_sha256": "7635fd1d5e4bbca688506432c433ed337c30d1a0ab65124ae84d024c76c23ee6",
+  "tasks": 87,
+  "models": {
+    "GPT-5.5": {
+      "primary": {
+        "rates_pct": {
+          "local": 69.6041,
+          "transfer": 69.2635,
+          "on": 68.9655
+        },
+        "contrasts_pp": {
+          "local_transfer": [
+            0.3406,
+            -1.788,
+            2.8097
+          ],
+          "local_on": [
+            0.6386,
+            -1.4049,
+            3.1928
+          ],
+          "transfer_on": [
+            0.298,
+            -1.192,
+            1.8306
+          ]
+        },
+        "advance": false
+      },
+      "reverse": {
+        "rates_pct": {
+          "local": 65.9004,
+          "transfer": 67.135,
+          "on": 67.433
+        },
+        "contrasts_pp": {
+          "local_transfer": [
+            -1.2346,
+            -3.5334,
+            1.2771
+          ],
+          "local_on": [
+            -1.5326,
+            -3.4483,
+            0.7663
+          ],
+          "transfer_on": [
+            -0.298,
+            -2.4691,
+            1.6603
+          ]
+        },
+        "advance": false
+      }
+    },
+    "Opus 4.7": {
+      "primary": {
+        "rates_pct": {
+          "local": 55.1724,
+          "transfer": 55.7684,
+          "on": 54.7893
+        },
+        "contrasts_pp": {
+          "local_transfer": [
+            -0.596,
+            -2.8097,
+            1.8731
+          ],
+          "local_on": [
+            0.3831,
+            -1.6603,
+            2.9374
+          ],
+          "transfer_on": [
+            0.9791,
+            -0.7663,
+            2.7671
+          ]
+        },
+        "advance": false
+      },
+      "reverse": {
+        "rates_pct": {
+          "local": 63.7292,
+          "transfer": 62.2818,
+          "on": 62.8352
+        },
+        "contrasts_pp": {
+          "local_transfer": [
+            1.4474,
+            -0.9366,
+            4.1294
+          ],
+          "local_on": [
+            0.894,
+            -1.0217,
+            3.4483
+          ],
+          "transfer_on": [
+            -0.5534,
+            -2.6394,
+            1.6603
+          ]
+        },
+        "advance": false
+      }
+    },
+    "Gemini 3.1 Pro": {
+      "primary": {
+        "rates_pct": {
+          "local": 53.2567,
+          "transfer": 52.6607,
+          "on": 52.8736
+        },
+        "contrasts_pp": {
+          "local_transfer": [
+            0.596,
+            -2.2989,
+            4.0017
+          ],
+          "local_on": [
+            0.3831,
+            -1.6603,
+            3.0651
+          ],
+          "transfer_on": [
+            -0.2129,
+            -3.4057,
+            2.5968
+          ]
+        },
+        "advance": false
+      },
+      "reverse": {
+        "rates_pct": {
+          "local": 63.2184,
+          "transfer": 60.7067,
+          "on": 60.9195
+        },
+        "contrasts_pp": {
+          "local_transfer": [
+            2.5117,
+            0.0,
+            5.4491
+          ],
+          "local_on": [
+            2.2989,
+            -0.3831,
+            5.7471
+          ],
+          "transfer_on": [
+            -0.2129,
+            -3.4483,
+            3.278
+          ]
+        },
+        "advance": false
+      }
+    }
+  },
+  "advance": false
+}

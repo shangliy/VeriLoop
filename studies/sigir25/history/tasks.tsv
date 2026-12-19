@@ -1,0 +1,50 @@
+1	zero shot LLM passage reranking ranking features	已有搜索引擎能输出多个相关性信号，但没有当前任务的训练标注。怎样改善大模型重排，并判断何时反而有害？
+2	personalized text generation user history retrieval	为历史记录稀少的用户生成符合个人偏好的文本，生成时可访问用户授权使用的历史语料。
+3	location based services next POI recommendation	本地生活服务中存在高频日常消费和低频偶发消费，怎样同时做好下一次推荐？
+4	multimedia recommendation multimodal preference	同一用户选择不同商品时对图片和文字的依赖不同，如何预测下一次选择？
+5	personalized scientific paper search retrieval	科研人员的长期兴趣与当前搜索需求可能冲突。如何让用户对个性化程度有实际控制？
+6	long sequential recommendation multiple interests	用户的超长行为序列中包含噪声和交错的兴趣，如何推断当前真正相关的历史证据？
+7	continual learning text video retrieval	不断有新领域的视频进入文本搜视频系统，怎样维持过去领域的检索能力和在线效率？
+8	late interaction multi vector passage retrieval ColBERT	文档为每个词存向量，查询按最大相似度聚合。怎样降低大规模检索时延同时保持排序？
+9	task oriented dialogue policy planning user	任务型对话用户的反应差异大，如何在有限交互次数内为当前用户规划后续动作？
+10	multimodal recommendation collaborative filtering	商品图文内容和用户行为各自建模都有遗漏，如何让两种信息协同预测用户偏好？
+11	knowledge graph recommendation relations	知识图谱中的多种关系可能以不同顺序共同解释偏好。如何表达复杂交互同时控制参数量？
+12	self improvement language model preference alignment	大模型可以给自己的多份回答作偏好判断，但有些差距很小，如何利用这类反馈继续训练？
+13	iterative retrieval augmented generation question answering	回答开放问题时，多轮检索会增加成本，有时又是必要的。缺少最优轮数标签时如何决策？
+14	recommender systems list reranking candidates	多个候选生成器产出的列表各有优势，最终只能展示一屏，如何避免错过更好的组合？
+15	disk approximate nearest neighbor graph search	大规模近邻图不能全放内存，随机读盘昂贵，如何在给定召回率下减少访问？
+16	LLM sequential recommendation long history	用大模型训练序列推荐器时，长历史输入消耗大量显存，怎样减少训练成本并保留时间信息？
+17	cross domain sequential recommendation transfer	两个商品域之间的共享用户很少，商品有文本和行为日志，怎样迁移序列知识？
+18	large language models recommender systems fine tuning	用商品文本和交互记录微调语言模型作推荐，怎样避免把算力浪费在无用的输入上？
+19	learning path recommendation knowledge concepts	同一个学习目标有多条路径，学生基础和可用时间不同，如何推荐可完成的学习顺序？
+20	user interest prediction personalized recommendation	用户兴趣同时有宽泛类别与具体偏好，如何在大规模系统中预测两者随时间的变化？
+21	cross domain sequential recommendation language models	语言知识对跨域推荐的帮助因用户和历史而异，怎样减少负迁移？
+22	conversational recommendation multimodal dialogue	对话式推荐中，用户可能描述外观或举出相似物品，如何综合对话和商品内容？
+23	offline reinforcement learning recommendation reward	仅有历史策略日志，用户反馈的价值会随交互阶段变化，怎样学习长期推荐策略？
+24	cross encoder passage reranking efficient inference	交叉编码器逐对计算成本高。如何在排序质量损失受限的条件下减少在线推理开销？
+25	dense retrieval scaling robustness out of domain	扩大稠密检索器的训练规模，常规相关性和面对输入变化的稳定性会如何变化？
+26	multi vector document reranking entity retrieval	多向量重排时，同一文档中的词与实体随查询相关程度不同，怎样提高匹配质量？
+27	multi agent retrieval augmented generation collaboration	单个模型在复杂检索问答中可能遗漏证据，多个可调用模型各有盲点，如何提高答案质量？
+28	retrieval augmented generation retriever training	检索指标的提高未必改善生成答案。拥有问题与答案但缺少逐段标注时如何训练系统？
+29	text to video retrieval queries embedding	视频库固定，许多用户用不同说法搜索相似视频，能否利用以往查询改善检索？
+30	language agents self improvement reasoning trajectories	工具型语言智能体可以记录完整行动和最终成败，但缺少人工过程反馈，怎样用自己的经历持续改进？
+31	long form question answering automatic evaluation evidence	长答案含有多个事实，标准答案可能不完整。如何可靠评估开放域回答？
+32	graph approximate nearest neighbor search high dimensional	高维向量图搜索在不同数据分布上代价不稳，怎样低成本定位有希望的搜索区域？
+33	generative retrieval document identifiers decoding	文档标识符逐步生成，输出必须对应真实文档，如何分析和减少生成时丢失的相关项？
+34	maximum inner product search graph nearest neighbor	向量范数差异大，图上的邻近性与查询内积排序不一致，怎样高效找到内积最大的项目？
+35	fashion image retrieval fine grained attributes	用户会用未见过的属性组合描述衣服，怎样在开放类目中准确区分细节相近的商品？
+36	diagram visual question answering reasoning	复杂示意图中既有整体结构也有细小文字和符号，如何减少答题中的视觉误读？
+37	recommender systems feedback loops bias exposure	推荐、用户选择、再训练反复进行，不同来源的内容份额会如何演变，什么因素导致偏差扩大？
+38	retrieval augmented generation knowledge integration	生成模型需要利用可更新的外部知识，但每次在提示中放入长篇证据成本高，怎样改善？
+39	fake news detection large language models evidence	一条消息可能包含互相冲突的证据，如何用语言模型判断其可信度并避免单一视角偏误？
+40	user simulation recommender systems dynamic feedback	离线推荐结果难以预测用户和平台长期相互影响，如何模拟并检验长期变化？
+41	retrieval augmented generation evaluation human annotation	缺少昂贵的领域专家时，普通标注者能否可靠评价带检索证据的回答？怎样确定适用范围？
+42	scientific question answering papers retrieval	研究问题可能需要结合多篇论文的发现，如何降低单篇证据遗漏关键前提的风险？
+43	multi document summarization retrieval salience	多文档摘要的上下文预算固定，怎样筛出关键内容并避免重复？
+44	multimodal click through rate prediction interests	图文商品点击预测中，单个用户有多种兴趣，行为稀疏且不同模态信号不一致。如何提高预测质量？
+45	two tower recommendation pre ranking interaction	预排序需处理海量候选，独立编码用户与物品太粗，逐对全量交互太贵。如何折中？
+46	retrieval augmented planning language models instructions	需要根据已有操作说明生成多步任务计划，如何避免检索来的局部指令组合后无法执行？
+47	sarcasm explanation dialogue speaker context	多人对话中相同的话可能是真诚或讽刺，怎样生成符合上下文的讽刺解释？
+48	interactive video retrieval multi turn dialogue	现实中用户会多轮澄清搜视频需求，应怎样构建可信的交互式视频检索评测？
+49	retrieval augmented language models knowledge utilization	带外部证据的回答可能来自模型记忆，如何判断语言模型在什么条件下真正利用了检索资料？
+50	next point of interest prediction language model trajectory	用户移动轨迹有时空规律，地名又包含语义，如何预测下一地点，尤其在历史稀少时？

@@ -1,0 +1,11 @@
+{
+  "question": "其他框架失败数能指导重测吗？",
+  "observable": "固定配额的预期失败命中",
+  "finding": "其他框架失败数排序命中约 3.67 组，自身长预算失败数排序约 7.29 组。",
+  "limit": "同任务跨版本，无法外推新任务。",
+  "stop": "独用其他框架失败数排序",
+  "reopen": "新版本上检验相对自身历史的增量信息",
+  "stop_level": "method",
+  "evidence": "release.json",
+  "sha256": "f4ae5bf813c64ccd0de90bfe684606fe25cb13ee85cb176291916343ec6ad344"
+}

@@ -1,0 +1,18 @@
+{
+  "source": "rows.jsonl",
+  "sha256": "0042efaa9e9fa47df9da315aa16555779f7a02b2557e0115780d59393a9dfc58",
+  "format": "binary",
+  "prerequisite": "first",
+  "downstream_metric": "排除替换位置后，另一标注段在剩余位置中的命中率",
+  "stage": "首段正确",
+  "group": "wi",
+  "group_label": "2Wiki",
+  "base": "继续 BM25",
+  "alternative": "标题优先",
+  "metric": "首段正确且双段命中率",
+  "budget": "前 20 段",
+  "unit": "问题",
+  "decision": "是否值得训练逐题选择器？",
+  "candidate_pool": true,
+  "minimum_extra": 6
+}

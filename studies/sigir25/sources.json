@@ -1,0 +1,452 @@
+[
+  {
+    "case": 1,
+    "title": "Zero-Shot Reranking with Large Language Models and Precomputed Ranking Features: Opportunities and Limitations",
+    "doi": "10.1145/3726302.3730119",
+    "hashed_id": "cf67355a3333e6e143439161adc2d82e",
+    "index": 122,
+    "group": "ranking",
+    "abstract_sha256": "788fdd27db4cebb6b52562e35d0603db55351703032ac2dad260ca88e72eacaf"
+  },
+  {
+    "case": 2,
+    "title": "Retrieval Augmented Generation with Collaborative Filtering for Personalized Text Generation",
+    "doi": "10.1145/3726302.3730075",
+    "hashed_id": "846c260d715e5b854ffad5f70a516c88",
+    "index": 147,
+    "group": "rag",
+    "abstract_sha256": "39dc1fad62891871afc001a00a1b9c152de1e921ca04ad52a1b92027a228dad5"
+  },
+  {
+    "case": 3,
+    "title": "FIM: Frequency-Aware Multi-View Interest Modeling for Local-Life Service Recommendation",
+    "doi": "10.1145/3726302.3729978",
+    "hashed_id": "cfee398643cbc3dc5eefc89334cacdc1",
+    "index": 164,
+    "group": "recommendation",
+    "abstract_sha256": "5e441017f0bd0a864dfb2f023065c33862c0f184bedbd9032dbd2253e8d9eaad"
+  },
+  {
+    "case": 4,
+    "title": "MELON: Learning Multi-Aspect Modality Preferences for Accurate Multimedia Recommendation",
+    "doi": "10.1145/3726302.3730031",
+    "hashed_id": "eefc9e10ebdc4a2333b42b2dbb8f27b6",
+    "index": 70,
+    "group": "recommendation",
+    "abstract_sha256": "71fc33a97cb01014c110df846776ccdb24f7052e4c2f01d1158bd6033ebaf8f0"
+  },
+  {
+    "case": 5,
+    "title": "Bridging Personalization and Control in Scientific Personalized Search",
+    "doi": "10.1145/3726302.3729913",
+    "hashed_id": "8d9a0adb7c204239c9635426f35c9522",
+    "index": 124,
+    "group": "retrieval",
+    "abstract_sha256": "676e85ffa76f23549e591cef3f222daa33287b40766ef5a1dddfeba1c699416a"
+  },
+  {
+    "case": 6,
+    "title": "Denoising Multi-Interest-Aware Logical Reasoning for Long-Sequence Recommendation",
+    "doi": "10.1145/3726302.3729944",
+    "hashed_id": "7eabe3a1649ffa2b3ff8c02ebfd5659f",
+    "index": 85,
+    "group": "recommendation",
+    "abstract_sha256": "4336abb382a409299f24bf4ae4f63a5115bb7c598990d23efb284b0b1c8b26cb"
+  },
+  {
+    "case": 7,
+    "title": "Continual Text-to-Video Retrieval with Frame Fusion and Task-Aware Routing",
+    "doi": "10.1145/3726302.3729936",
+    "hashed_id": "4b0a59ddf11c58e7446c9df0da541a84",
+    "index": 221,
+    "group": "retrieval",
+    "abstract_sha256": "a1a0793b607849ed8191ec35e4340addf89853cb0c601fecd75956d7bc341561"
+  },
+  {
+    "case": 8,
+    "title": "WARP: An Efficient Engine for Multi-Vector Retrieval",
+    "doi": "10.1145/3726302.3729904",
+    "hashed_id": "d63fbf8c3173730f82b150c5ef38b8ff",
+    "index": 143,
+    "group": "retrieval",
+    "abstract_sha256": "94d98904124a661c8a89b536b1271e89d5de06f65298b31867fcaf5fbca94e4d"
+  },
+  {
+    "case": 9,
+    "title": "Simulating Before Planning: Constructing Intrinsic User World Model for User-Tailored Dialogue Policy Planning",
+    "doi": "10.1145/3726302.3730084",
+    "hashed_id": "cbcb58ac2e496207586df2854b17995f",
+    "index": 59,
+    "group": "dialogue",
+    "abstract_sha256": "95fa39839c4d487ecf8a7f9a87fccd1d55b179152723a4343d9f3a89d57cb06b"
+  },
+  {
+    "case": 10,
+    "title": "COHESION: Composite Graph Convolutional Network with Dual-Stage Fusion for Multimodal Recommendation",
+    "doi": "10.1145/3726302.3729927",
+    "hashed_id": "d5cfead94f5350c12c322b5b664544c1",
+    "index": 191,
+    "group": "recommendation",
+    "abstract_sha256": "f1c53f5f19236a7bb9682306fd9f576f84861a62adcfe33747d03c7fc3b03520"
+  },
+  {
+    "case": 11,
+    "title": "Hypercomplex Knowledge Graph-Aware Recommendation",
+    "doi": "10.1145/3726302.3730001",
+    "hashed_id": "b5b41fac0361d157d9673ecb926af5ae",
+    "index": 83,
+    "group": "recommendation",
+    "abstract_sha256": "42e3391f7f90deeadc36c56e542eee538f1ebda26bb8ef38e30a49bfe8fe6349"
+  },
+  {
+    "case": 12,
+    "title": "Preference-Strength-Aware Self-Improving Alignment with Generative Preference Models",
+    "doi": "10.1145/3726302.3730063",
+    "hashed_id": "01d8bae291b1e4724443375634ccfa0e",
+    "index": 201,
+    "group": "agent",
+    "abstract_sha256": "11fea9303bd972fc58237d016ae223199efc9d7fd6968215d9bf2ae0d5c85cad"
+  },
+  {
+    "case": 13,
+    "title": "Knowing You Don`t Know: Learning When to Continue Search in Multi-round RAG through Self-Practicing",
+    "doi": "10.1145/3726302.3730018",
+    "hashed_id": "cf9a242b70f45317ffd281241fa66502",
+    "index": 193,
+    "group": "rag",
+    "abstract_sha256": "292cb9cdb4882adf25a07bae3a1cc4264f14862e3aebd799d7d943043f1e574d"
+  },
+  {
+    "case": 14,
+    "title": "Comprehensive List Generation for Multi-Generator Reranking",
+    "doi": "10.1145/3726302.3729933",
+    "hashed_id": "c60d060b946d6dd6145dcbad5c4ccf6f",
+    "index": 195,
+    "group": "ranking",
+    "abstract_sha256": "58aaa0112587f28a56002b53c85805490441d11252544b2d4342a42b91999d54"
+  },
+  {
+    "case": 15,
+    "title": "Highly Efficient Disk-based Nearest Neighbor Search on Extended Neighborhood Graph",
+    "doi": "10.1145/3726302.3729996",
+    "hashed_id": "9e3cfc48eccf81a0d57663e129aef3cb",
+    "index": 209,
+    "group": "retrieval",
+    "abstract_sha256": "484cca9f5753ebc7282e37378c8433d5089951c3dd8fa9077e2c61c2a96ca48f"
+  },
+  {
+    "case": 16,
+    "title": "Multi-Grained Patch Training for Efficient LLM-based Recommendation",
+    "doi": "10.1145/3726302.3730042",
+    "hashed_id": "23ce1851341ec1fa9e0c259de10bf87c",
+    "index": 94,
+    "group": "recommendation",
+    "abstract_sha256": "5bdc0c2f7674f7e77f7ca2c7ebcbcc05ffecf1a334c2b73b83a20ec876f2a1cd"
+  },
+  {
+    "case": 17,
+    "title": "Bridge the Domains: Large Language Models Enhanced Cross-domain Sequential Recommendation",
+    "doi": "10.1145/3726302.3729911",
+    "hashed_id": "6d0f846348a856321729a2f36734d1a7",
+    "index": 103,
+    "group": "recommendation",
+    "abstract_sha256": "fc1ca046cccc67371722269115a6d048022a470b85d15b7be53340c2de25d816"
+  },
+  {
+    "case": 18,
+    "title": "MSL: Not All Tokens Are What You Need for Tuning LLM as a Recommender",
+    "doi": "10.1145/3726302.3730041",
+    "hashed_id": "df6d2338b2b8fce1ec2f6dda0a630eb0",
+    "index": 173,
+    "group": "recommendation",
+    "abstract_sha256": "62d3a3dcc874d749adcec858bf0422399056d9588c7a2b4997fd73436ef454f7"
+  },
+  {
+    "case": 19,
+    "title": "LIGHT: Enhancing Learning Path Recommendation via Knowledge Topology-Aware Sequence Optimization",
+    "doi": "10.1145/3726302.3730022",
+    "hashed_id": "d2ddea18f00665ce8623e36bd4e3c7c5",
+    "index": 200,
+    "group": "recommendation",
+    "abstract_sha256": "4d6237b433ae8505794300948769a8f92b3f7784158a7163e9d16934d2c4f389"
+  },
+  {
+    "case": 20,
+    "title": "MGIPF: Multi-Granularity Interest Prediction Framework for Personalized Recommendation",
+    "doi": "10.1145/3726302.3730033",
+    "hashed_id": "eddea82ad2755b24c4e168c5fc2ebd40",
+    "index": 44,
+    "group": "recommendation",
+    "abstract_sha256": "ce38ceb8de4330e5c773fe439973a796b77e146b09870479c0967658e558a343"
+  },
+  {
+    "case": 21,
+    "title": "X-Cross: Dynamic Integration of Language Models for Cross-Domain Sequential Recommendation",
+    "doi": "10.1145/3726302.3730117",
+    "hashed_id": "c24cd76e1ce41366a4bbe8a49b02a028",
+    "index": 54,
+    "group": "recommendation",
+    "abstract_sha256": "f305257fa683487e6f79d6f1893c93c24214ee47b81720ca19aee8072c6c2776"
+  },
+  {
+    "case": 22,
+    "title": "MSCRS: Multi-modal Semantic Graph Prompt Learning Framework for Conversational Recommender Systems",
+    "doi": "10.1145/3726302.3730040",
+    "hashed_id": "feab05aa91085b7a8012516bc3533958",
+    "index": 181,
+    "group": "dialogue",
+    "abstract_sha256": "ffd9f38ede28c18c619499742ffaa094830326d8ca000be6fab0c2f0b1105176"
+  },
+  {
+    "case": 23,
+    "title": "DARLR: Dual-Agent Offline Reinforcement Learning for Recommender Systems with Dynamic Reward",
+    "doi": "10.1145/3726302.3729942",
+    "hashed_id": "a760880003e7ddedfef56acb3b09697f",
+    "index": 213,
+    "group": "agent",
+    "abstract_sha256": "5fd93420c1fca931ec643c04cc0f21ad108ce6092226d14deb796a1cc2cd5c5a"
+  },
+  {
+    "case": 24,
+    "title": "Efficient Re-ranking with Cross-encoders via Early Exit",
+    "doi": "10.1145/3726302.3729962",
+    "hashed_id": "4a08142c38dbe374195d41c04562d9f8",
+    "index": 9,
+    "group": "ranking",
+    "abstract_sha256": "8a84626c7fdfc58d4d31b48f05d52265a71a652e85471a18380bb60896378422"
+  },
+  {
+    "case": 25,
+    "title": "On the Scaling of Robustness and Effectiveness in Dense Retrieval",
+    "doi": "10.1145/3726302.3730049",
+    "hashed_id": "98b297950041a42470269d56260243a1",
+    "index": 105,
+    "group": "retrieval",
+    "abstract_sha256": "98f759ff591a8d1c9c9a66d9e291cb17165df9234ee12379117244bd5444778f"
+  },
+  {
+    "case": 26,
+    "title": "QDER: Query-Specific Document and Entity Representations for Multi-Vector Document Re-Ranking",
+    "doi": "10.1145/3726302.3730065",
+    "hashed_id": "07cdfd23373b17c6b337251c22b7ea57",
+    "index": 15,
+    "group": "ranking",
+    "abstract_sha256": "90da551bdebb95c40037428d7325818ce4d7765ef5718d8315b09e6ac7d73b7d"
+  },
+  {
+    "case": 27,
+    "title": "CIRAG: Retrieval-Augmented Language Model with Collective Intelligence",
+    "doi": "10.1145/3726302.3729921",
+    "hashed_id": "56352739f59643540a3a6e16985f62c7",
+    "index": 34,
+    "group": "rag",
+    "abstract_sha256": "ccacaa02368b4c5af0d768c36e914b3c5a374df6c54bb3a678c22f51ffcb9ae2"
+  },
+  {
+    "case": 28,
+    "title": "Boosting Retrieval-Augmented Generation with Generation-Augmented Retrieval: A Co-Training Approach",
+    "doi": "10.1145/3726302.3729907",
+    "hashed_id": "3a835d3215755c435ef4fe9965a3f2a0",
+    "index": 157,
+    "group": "rag",
+    "abstract_sha256": "ecaccaa653847adb5e9277c83ca33c5856d0d7ba6ac44b06ce12e7efca51871d"
+  },
+  {
+    "case": 29,
+    "title": "Queries Are Not Alone: Clustering Text Embeddings for Video Search",
+    "doi": "10.1145/3726302.3730066",
+    "hashed_id": "9fd81843ad7f202f26c1a174c7357585",
+    "index": 107,
+    "group": "retrieval",
+    "abstract_sha256": "9ca8141f65a013681c141bc383b1992546ca36191efb41b04440bbf7fcb9f5b3"
+  },
+  {
+    "case": 30,
+    "title": "Empowering Large Language Model Agent through Step-Level Self-Critique and Self-Training",
+    "doi": "10.1145/3726302.3729965",
+    "hashed_id": "6d9cb7de5e8ac30bd5e8734bc96a35c1",
+    "index": 202,
+    "group": "agent",
+    "abstract_sha256": "d6623e6a64366dfd828974684145b8a844d7358569f290cf4b6fa54623eaca2d"
+  },
+  {
+    "case": 31,
+    "title": "OBELLA: Open the Book for Evaluating Long-Form Large Language Model Answers in Open-Domain Question Answering",
+    "doi": "10.1145/3726302.3730047",
+    "hashed_id": "69cb3ea317a32c4e6143e665fdb20b14",
+    "index": 138,
+    "group": "rag",
+    "abstract_sha256": "e67f4c374091680c09a1800584c53b640cdd98f9605c1a2ae27eacac7196be64"
+  },
+  {
+    "case": 32,
+    "title": "Locality-Sensitive Indexing for Graph-Based Approximate Nearest Neighbor Search",
+    "doi": "10.1145/3726302.3730028",
+    "hashed_id": "06eb61b839a0cefee4967c67ccb099dc",
+    "index": 30,
+    "group": "retrieval",
+    "abstract_sha256": "8a064a81b8ae9a3234ee22426803e851d7f45df8029b7c079ee350e94a69e723"
+  },
+  {
+    "case": 33,
+    "title": "Constrained Auto-Regressive Decoding Constrains Generative Retrieval",
+    "doi": "10.1145/3726302.3729934",
+    "hashed_id": "959a557f5f6beb411fd954f3f34b21c3",
+    "index": 183,
+    "group": "retrieval",
+    "abstract_sha256": "054abf11aa13ffb5d15676445e0d6aa4689e92a62096f2ab5dc0e66aefceffa2"
+  },
+  {
+    "case": 34,
+    "title": "Stitching Inner Product and Euclidean Metrics for Topology-aware Maximum Inner Product Search",
+    "doi": "10.1145/3726302.3730088",
+    "hashed_id": "a8abb4bb284b5b27aa7cb790dc20f80b",
+    "index": 21,
+    "group": "retrieval",
+    "abstract_sha256": "63bc4e1dd667b95268a6cde746937716c614b5ea2d2df0d752f1fb04a8f5de4c"
+  },
+  {
+    "case": 35,
+    "title": "Open-World Fine-Grained Fashion Retrieval with LLM-based Commonsense Knowledge Infusion",
+    "doi": "10.1145/3726302.3730050",
+    "hashed_id": "08b255a5d42b89b0585260b6f2360bdd",
+    "index": 38,
+    "group": "retrieval",
+    "abstract_sha256": "b251f6ca30e0896dafa985381d68b019a74054653ccaa8948fdcbd3f43743766"
+  },
+  {
+    "case": 36,
+    "title": "GlFoMR: A Glance-then-Focus Multimodal Reasoning Framework for Diagram Question Answering",
+    "doi": "10.1145/3726302.3729990",
+    "hashed_id": "85422afb467e9456013a2a51d4dff702",
+    "index": 171,
+    "group": "rag",
+    "abstract_sha256": "6b01984cc761f27bd171c944f34a14943e70a61faad9b2a9365c22eaff2c581d"
+  },
+  {
+    "case": 37,
+    "title": "Exploring the Escalation of Source Bias in User, Data, and Recommender System Feedback Loop",
+    "doi": "10.1145/3726302.3729972",
+    "hashed_id": "2f2b265625d76a6704b08093c652fd79",
+    "index": 231,
+    "group": "agent",
+    "abstract_sha256": "54acbf506bd1bbda9bdc37257322a885f3133f3e8619dfd94c6bfb35cc6ad07c"
+  },
+  {
+    "case": 38,
+    "title": "Parametric Retrieval Augmented Generation",
+    "doi": "10.1145/3726302.3729957",
+    "hashed_id": "9bf31c7ff062936a96d3c8bd1f8f2ff3",
+    "index": 151,
+    "group": "rag",
+    "abstract_sha256": "af6ff10f38b2aeb159c0a8117aef99a971b162933adf2fe0bb56b51a54c851ae"
+  },
+  {
+    "case": 39,
+    "title": "The Truth Becomes Clearer Through Debate! Multi-Agent Systems with Large Language Models Unmask Fake News",
+    "doi": "10.1145/3726302.3730092",
+    "hashed_id": "dc87c13749315c7217cdc4ac692e704c",
+    "index": 104,
+    "group": "agent",
+    "abstract_sha256": "4b3c98fb4b8fe2721c5498e49d2a86e39f3e3695506ead274f7731fbb94d1ace"
+  },
+  {
+    "case": 40,
+    "title": "Agentic Feedback Loop Modeling Improves Recommendation and User Simulation",
+    "doi": "10.1145/3726302.3729893",
+    "hashed_id": "c5cc17e395d3049b03e0f1ccebb02b4d",
+    "index": 12,
+    "group": "agent",
+    "abstract_sha256": "bc6c88433c77b6fd3ac52052d32921a06ccb360a3c75ece331f75f20717aab83"
+  },
+  {
+    "case": 41,
+    "title": "The Viability of Crowdsourcing for RAG Evaluation",
+    "doi": "10.1145/3726302.3730093",
+    "hashed_id": "61b4a64be663682e8cb037d9719ad8cd",
+    "index": 50,
+    "group": "rag",
+    "abstract_sha256": "64ca00582f3824a2c069303234afb48f1e2c1a7b121f8558d669bcd5777ef4e9"
+  },
+  {
+    "case": 42,
+    "title": "UPPR+: Scaling Uncertain Personalised PageRank Computation on Billion-Sized Graphs with Mutually Exclusive Edges",
+    "doi": "10.1145/3726302.3730113",
+    "hashed_id": "05311655a15b75fab86956663e1819cd",
+    "index": 206,
+    "group": "ranking",
+    "abstract_sha256": "0be56812e8c3ae796c86221a6fa19ff746ea48c0da6b21354a58e7ebda37eaa7"
+  },
+  {
+    "case": 43,
+    "title": "A Unified Retrieval Framework with Document Ranking and EDU Filtering for Multi-document Summarization",
+    "doi": "10.1145/3726302.3729884",
+    "hashed_id": "c3e0c62ee91db8dc7382bde7419bb573",
+    "index": 156,
+    "group": "ranking",
+    "abstract_sha256": "0a80d16adacb464ee548d84dff4396b965f1532379984404bd98efc59a539f25"
+  },
+  {
+    "case": 44,
+    "title": "Diffusion-based Multi-modal Synergy Interest Network for Click-through Rate Prediction",
+    "doi": "10.1145/3726302.3729949",
+    "hashed_id": "e2ef524fbf3d9fe611d5a8e90fefdc9c",
+    "index": 33,
+    "group": "ranking",
+    "abstract_sha256": "f549e6a0dc5b1bdc99bed11dece3032faf827aaed86ecd6ea89ee6b11eb67276"
+  },
+  {
+    "case": 45,
+    "title": "A Learnable Fully Interacted Two-Tower Model for Pre-Ranking System",
+    "doi": "10.1145/3726302.3729881",
+    "hashed_id": "41f1f19176d383480afa65d325c06ed0",
+    "index": 188,
+    "group": "ranking",
+    "abstract_sha256": "32212f89b9808f6baf22514c411a79aef87ae021314b84e8ac692abdfa36e163"
+  },
+  {
+    "case": 46,
+    "title": "Are Generative AI Agents Effective Personalized Financial Advisors?",
+    "doi": "10.1145/3726302.3729897",
+    "hashed_id": "4b6538a44a1dfdc2b83477cd76dee98e",
+    "index": 154,
+    "group": "agent",
+    "abstract_sha256": "b44e45206bc343f518790ab19b121de4f70cf0d01ff00b7d3e7aa2cc7dfba9ec"
+  },
+  {
+    "case": 47,
+    "title": "Incorporating Communication Style and Interaction of Speakers for Sarcasm Explanation in Dialogue",
+    "doi": "10.1145/3726302.3730006",
+    "hashed_id": "cfecdb276f634854f3ef915e2e980c31",
+    "index": 88,
+    "group": "dialogue",
+    "abstract_sha256": "7de23ef667dbdced2671d2ac588e1c2832824ca21ae090f1ce5a0fd57f92efbe"
+  },
+  {
+    "case": 48,
+    "title": "IVCR-200K: A Large-Scale Multi-turn Dialogue Benchmark for Interactive Video Corpus Retrieval",
+    "doi": "10.1145/3726302.3730015",
+    "hashed_id": "fec8d47d412bcbeece3d9128ae855a7a",
+    "index": 55,
+    "group": "dialogue",
+    "abstract_sha256": "89297df4067a255744e3aec3ba1ee0601cd877d8afb3d0743c8ebf91fa9a5744"
+  },
+  {
+    "case": 49,
+    "title": "Ask and Retrieve Knowledge: Towards Proactive Asking with Imperfect Information in Medical Multi-turn Dialogues",
+    "doi": "10.1145/3726302.3729898",
+    "hashed_id": "ca9c267dad0305d1a6308d2a0cf1c39c",
+    "index": 214,
+    "group": "dialogue",
+    "abstract_sha256": "f8016adac764275a4b6ffe6811b142098de89e0ebc9f2d4ef6370aec50dbfabf"
+  },
+  {
+    "case": 50,
+    "title": "ID-Free Not Risk-Free: LLM-Powered Agents Unveil Risks in ID-Free Recommender Systems",
+    "doi": "10.1145/3726302.3730003",
+    "hashed_id": "788d986905533aba051261497ecffcbb",
+    "index": 162,
+    "group": "agent",
+    "abstract_sha256": "979be6cff67139f50aecea48d85638648e8f6353efdd85e3f573a96376c26a60"
+  }
+]

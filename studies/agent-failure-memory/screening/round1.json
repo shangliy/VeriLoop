@@ -1,0 +1,91 @@
+{
+  "schema": "veriloop-screen/v1",
+  "input_sha256": {
+    "search": "16f2fafd64deb907487ac06d257dfd57e94c1cb906c9c478cf599305649199bb",
+    "labels": "771e90a3632e78a6e45c5efc5979a7b904722cbd94d3ec3f4f0d3d67e25aefc2",
+    "protocol": "a08f79959613176a22e8e9707521fcee0c891bbca28f3feb51a7df3200555344"
+  },
+  "origin": "ai",
+  "source_errors": {},
+  "counts": {
+    "total": 12,
+    "relevant": 2,
+    "irrelevant": 2,
+    "pending": 8
+  },
+  "decisions": {
+    "vl-6ec53d21c5b27f4f0aac9eeb": {
+      "label": 1,
+      "note": "Experience reuse after tool change",
+      "time": "2026-12-19T01:14:14.162090+00:00",
+      "reviewer": "AI:Codex"
+    },
+    "vl-db55a4365846719d39440187": {
+      "label": 1,
+      "note": "Consolidation of agent memory",
+      "time": "2026-12-19T01:14:14.162157+00:00",
+      "reviewer": "AI:Codex"
+    },
+    "vl-79d266de84a3a7680e1ccdcd": {
+      "label": 0,
+      "note": "Within-question retrieval escalation",
+      "time": "2026-12-19T01:14:14.162197+00:00",
+      "reviewer": "AI:Codex"
+    },
+    "vl-4cf33f9c7abd05b98d8c8106": {
+      "label": 0,
+      "note": "Within-question retrieval routing",
+      "time": "2026-12-19T01:14:14.162235+00:00",
+      "reviewer": "AI:Codex"
+    }
+  },
+  "queue": [
+    {
+      "vl_id": "vl-7414856f46e52b45d08323aa",
+      "title": "STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?",
+      "url": "https://arxiv.org/abs/2605.06527"
+    },
+    {
+      "vl_id": "vl-25e63d4f3544cc99597ec17a",
+      "title": "When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents",
+      "url": "https://arxiv.org/abs/2611.14326"
+    },
+    {
+      "vl_id": "vl-7a5f8b73842d982325115d45",
+      "title": "When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents",
+      "url": "https://arxiv.org/abs/2604.27003"
+    },
+    {
+      "vl_id": "vl-bb276aa566df0a1c99d8c39c",
+      "title": "PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents",
+      "url": "https://arxiv.org/abs/2608.04003"
+    },
+    {
+      "vl_id": "vl-5f904a39bb499337f9e45d65",
+      "title": "When Agent Skills Go Stale: Runtime Behavior and Selective Maintenance in Evolving Environments",
+      "url": "https://arxiv.org/abs/2611.22525"
+    },
+    {
+      "vl_id": "vl-836719c1024d34f9124a2604",
+      "title": "BenchTrace: A Benchmark for Testing Reflection Ability and Controlled Evolution in LLM Agents",
+      "url": "https://arxiv.org/abs/2605.29225"
+    },
+    {
+      "vl_id": "vl-ca7fd6a4d5830ee01e21fc4c",
+      "title": "From AutoResearch to Continual AutoResearch: Do Agents Learn Across Tasks?",
+      "url": "https://arxiv.org/abs/2611.05108"
+    },
+    {
+      "vl_id": "vl-1fd6a445b69c60d19a2e91cb",
+      "title": "The Memory Trap: Language Agents Overgeneralize from Benign Interactions",
+      "url": "https://arxiv.org/abs/2611.07554"
+    }
+  ],
+  "asreview": {
+    "version": "3.2",
+    "features": "tfidf",
+    "classifier": "nb",
+    "querier": "max"
+  },
+  "scope": "Screening only. Pending records have no decision. No full-text inclusion or independent reviewer is implied."
+}

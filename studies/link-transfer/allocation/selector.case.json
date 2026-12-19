@@ -1,0 +1,11 @@
+{
+  "question": "应训练逐题选择器吗？",
+  "observable": "两种固定动作的逐题择优上限",
+  "finding": "2Wiki 与 HotpotQA 各只能多找齐一题。",
+  "limit": "上限只适用于这两个动作。",
+  "stop": "在现有两动作间训练选择器",
+  "reopen": "改变动作集合，先复查收益上限",
+  "stop_level": "method",
+  "evidence": "result.json",
+  "sha256": "a5466cd5c7327c568f06f0475b69acebb522d1a24d67a336d9ed3d758552f8a1"
+}

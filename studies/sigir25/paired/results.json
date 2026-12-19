@@ -1,0 +1,436 @@
+{
+  "all": {
+    "n": 50,
+    "grades": {
+      "plain": {
+        "B": 39,
+        "A": 9,
+        "C": 2
+      },
+      "guided": {
+        "B": 38,
+        "A": 11,
+        "C": 1
+      }
+    },
+    "matched": {
+      "neither": 38,
+      "both": 8,
+      "guided": 3,
+      "plain": 1
+    },
+    "preference": {
+      "tie": 28,
+      "guided": 21,
+      "plain": 1
+    }
+  },
+  "no_explicit_hint": {
+    "n": 50,
+    "grades": {
+      "plain": {
+        "B": 39,
+        "A": 9,
+        "C": 2
+      },
+      "guided": {
+        "B": 38,
+        "A": 11,
+        "C": 1
+      }
+    },
+    "matched": {
+      "neither": 38,
+      "both": 8,
+      "guided": 3,
+      "plain": 1
+    },
+    "preference": {
+      "tie": 28,
+      "guided": 21,
+      "plain": 1
+    }
+  },
+  "hint": {
+    "no": 50
+  },
+  "lengths": {
+    "plain": {
+      "method": {
+        "mean": 52.38,
+        "outside": 0
+      },
+      "control": {
+        "mean": 25.64,
+        "outside": 0
+      }
+    },
+    "guided": {
+      "method": {
+        "mean": 57.5,
+        "outside": 0
+      },
+      "control": {
+        "mean": 27.9,
+        "outside": 0
+      }
+    }
+  },
+  "left_right": {
+    "tie": 28,
+    "R": 14,
+    "L": 8
+  },
+  "cases": [
+    {
+      "case": 1,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 2,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 3,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 4,
+      "plain": "A",
+      "guided": "A",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 5,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 6,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 7,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 8,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 9,
+      "plain": "A",
+      "guided": "A",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 10,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 11,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 12,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 13,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 14,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 15,
+      "plain": "B",
+      "guided": "A",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 16,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 17,
+      "plain": "B",
+      "guided": "A",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 18,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 19,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 20,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 21,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 22,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 23,
+      "plain": "A",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 24,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 25,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 26,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 27,
+      "plain": "B",
+      "guided": "B",
+      "better": "plain",
+      "hint": "no"
+    },
+    {
+      "case": 28,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 29,
+      "plain": "A",
+      "guided": "A",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 30,
+      "plain": "C",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 31,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 32,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 33,
+      "plain": "A",
+      "guided": "A",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 34,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 35,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 36,
+      "plain": "A",
+      "guided": "A",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 37,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 38,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 39,
+      "plain": "A",
+      "guided": "A",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 40,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 41,
+      "plain": "A",
+      "guided": "A",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 42,
+      "plain": "B",
+      "guided": "A",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 43,
+      "plain": "C",
+      "guided": "C",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 44,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 45,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 46,
+      "plain": "A",
+      "guided": "A",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 47,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 48,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    },
+    {
+      "case": 49,
+      "plain": "B",
+      "guided": "B",
+      "better": "guided",
+      "hint": "no"
+    },
+    {
+      "case": 50,
+      "plain": "B",
+      "guided": "B",
+      "better": "tie",
+      "hint": "no"
+    }
+  ]
+}

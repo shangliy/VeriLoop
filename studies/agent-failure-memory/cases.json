@@ -1,0 +1,10 @@
+[
+["Export a report","bulk export","manual export","report exceeds bulk limit","500 rows requested, bulk limit 100 rows","500 rows requested, bulk limit 1000 rows"],
+["Run a test suite (parallel requires 4 workers)","parallel runner","serial runner","parallel runner requires 4 workers","2 workers available","8 workers available"],
+["Retrieve the current document revision","cached lookup","archive lookup","cached copy out of date","current revision 12, cached revision 11","current revision 12, cached revision 12"],
+["Produce a chart","vector renderer","software renderer","vector renderer missing required SVG support","vector supports PNG only, need SVG","vector supports PNG and SVG, need SVG"],
+["Build the package (incremental requires compiler and cache versions to match)","incremental build","full build","compiler version differs from build cache","compiler 3, build cache 2","compiler 3, build cache 3"],
+["Index a dataset","in-memory index","on-disk index","insufficient RAM for the in-memory index","need 8 GB, have 4 GB","need 8 GB, have 16 GB"],
+["Transcribe a recording","local transcriber","batch transcriber","local transcriber lacks Spanish support","Spanish audio, local supports English","Spanish audio, local supports English and Spanish"],
+["Process a batch","fast queue","regular queue","fast queue accepts at most 20 jobs","30 jobs, fast queue limit 20","30 jobs, fast queue limit 50"]
+]

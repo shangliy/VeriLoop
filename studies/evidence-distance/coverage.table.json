@@ -1,0 +1,13 @@
+{
+  "source": "transitions.json",
+  "sha256": "650e705b1b7997bb94e886e5a04d9ec5b544e7fe5f2d31be35c6ae5db54ccfbf",
+  "contrast": "邻段策略减 BM25",
+  "budget": "六段",
+  "unit": "问题",
+  "denominator": "n",
+  "populations": {"test": "QASPER 测试集", "train": "QASPER 训练集"},
+  "measures": [
+    {"metric":"至少命中一段", "conditions":"多段题", "base":"totals.six_any", "alternative":"totals.context_any"},
+    {"metric":"完整命中", "conditions":"多段题", "base":"totals.six", "alternative":"totals.context"}
+  ]
+}

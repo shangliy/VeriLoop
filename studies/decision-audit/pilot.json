@@ -1,0 +1,66 @@
+{
+  "records": 26379,
+  "errors": 728,
+  "excluded": [
+    "openml.org/t/189355"
+  ],
+  "1h8c_gp3": {
+    "failed": 240,
+    "base_misses": 0,
+    "alt_misses": 0,
+    "wins": 0,
+    "losses": 0,
+    "tasks": 103,
+    "hard_misses": 0,
+    "min_drop_one_vs_base": 0,
+    "min_drop_one_vs_hard": 0,
+    "jobs": 9270,
+    "switched": 0,
+    "net_positive_tasks": 0,
+    "net_negative_tasks": 0,
+    "recovery_gain_pp": 0.0,
+    "expected_base_misses_pooled": 0.0,
+    "expected_base_misses_within_task": 0.0,
+    "marginal_failures": {
+      "AutoGluon_benchmark": 0,
+      "GAMA_benchmark": 37,
+      "H2OAutoML": 10,
+      "TPOT": 47,
+      "autosklearn": 2,
+      "flaml": 17,
+      "lightautoml": 34,
+      "mljarsupervised_benchmark": 80,
+      "mlr3automl": 13
+    }
+  },
+  "4h8c_gp3": {
+    "failed": 411,
+    "base_misses": 57,
+    "alt_misses": 71,
+    "wins": 4,
+    "losses": 18,
+    "tasks": 103,
+    "hard_misses": 88,
+    "min_drop_one_vs_base": -14,
+    "min_drop_one_vs_hard": 12,
+    "jobs": 9270,
+    "switched": 154,
+    "net_positive_tasks": 0,
+    "net_negative_tasks": 4,
+    "recovery_gain_pp": -3.406326,
+    "expected_base_misses_pooled": 0.961,
+    "expected_base_misses_within_task": 57.4,
+    "marginal_failures": {
+      "AutoGluon_benchmark": 3,
+      "GAMA_benchmark": 62,
+      "H2OAutoML": 10,
+      "TPOT": 48,
+      "autosklearn": 6,
+      "flaml": 60,
+      "lightautoml": 66,
+      "mljarsupervised_benchmark": 136,
+      "mlr3automl": 20
+    }
+  },
+  "screen_pass": false
+}

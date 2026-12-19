@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": 1,
+      "quote": "每个模型 8 次经验写入、96 次选择。",
+      "claim": "两个模型的预设请求完整。",
+      "source": "冻结主试",
+      "evidence_type": [
+        "code"
+      ]
+    },
+    {
+      "id": 2,
+      "quote": "两个模型均未满足限制解除后规则比另两组各多误选至少两次慢方案的门槛。",
+      "claim": "自写规则增加错误的预设假设未通过。",
+      "source": "冻结主试",
+      "evidence_type": [
+        "experiment"
+      ]
+    },
+    {
+      "id": 3,
+      "quote": "完整日志相对无记忆在限制未解除时分别少错 9 和 12 次，在解除后分别多错 7 和 5 次。",
+      "claim": "完整日志对两种错误有相反方向的影响。",
+      "source": "事后检查",
+      "evidence_type": [
+        "experiment"
+      ]
+    },
+    {
+      "id": 4,
+      "quote": "交点分别为 56.25% 与约 70.59%。",
+      "claim": "相等错误成本下经验交点可复算。",
+      "source": "事后检查",
+      "evidence_type": [
+        "theoretical"
+      ]
+    },
+    {
+      "id": 5,
+      "quote": "已提出用前提、验证器和反证来筛选持久化规则。",
+      "claim": "已有工作讨论以反证检验经验写入。",
+      "source": "问题与近邻",
+      "evidence_type": [
+        "related_work"
+      ]
+    },
+    {
+      "id": 6,
+      "quote": "失败记忆会不会让智能体停止检查条件，从而失去纠正错误经验的机会？",
+      "claim": "待验证的多轮行为假设。",
+      "source": "下一项可证伪问题",
+      "evidence_type": [
+        "experiment"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "result.json",
+  "sha256": "3cc7ca1d0892ec9209b82c076198d414bad4c17854d973fc14d953bfebd7ffb1",
+  "contrast": "全库打分统计减逐题打分统计，固定给定候选",
+  "budget": "最终选择两段",
+  "unit": "问题",
+  "denominator": "n",
+  "populations": {"mu": "MuSiQue", "wi": "2Wiki", "hot": "HotpotQA"},
+  "measures": [
+    {"metric":"双段命中", "conditions":"前两名", "base":"totals.L.base", "alternative":"totals.G.base"},
+    {"metric":"双段命中", "conditions":"标题规则", "base":"totals.L.exact", "alternative":"totals.G.exact"}
+  ]
+}

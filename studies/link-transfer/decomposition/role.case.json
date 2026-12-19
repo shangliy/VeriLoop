@@ -1,0 +1,11 @@
+{
+  "question": "首段优化会损害完整检索吗？",
+  "observable": "固定候选时首段与双段命中",
+  "finding": "MuSiQue 与 2Wiki 改变打分统计后二者在标题规则下一起上升。",
+  "limit": "首段排名不代表语义角色。",
+  "stop": "从混合干预推断首段优化导致损失",
+  "reopen": "独立标注角色，匹配初始名次与分数间隔",
+  "stop_level": "hypothesis",
+  "evidence": "result.json",
+  "sha256": "3cc7ca1d0892ec9209b82c076198d414bad4c17854d973fc14d953bfebd7ffb1"
+}

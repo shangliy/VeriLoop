@@ -1,0 +1,224 @@
+{
+  "passed": false,
+  "summary": {
+    "total_claims": 6,
+    "total_standalone_findings": 5,
+    "grounded_locus_rate": 1.0,
+    "by_status": {
+      "pass": 4,
+      "warning": 6,
+      "error": 0,
+      "unverifiable": 1,
+      "blocked": 0
+    }
+  },
+  "claims": [
+    {
+      "id": 1,
+      "source": "PaperDoctor #1 \u00b7 \u51bb\u7ed3\u4e3b\u8bd5",
+      "where": "extracted text:24",
+      "quote": "\u6bcf\u4e2a\u6a21\u578b 8 \u6b21\u7ecf\u9a8c\u5199\u5165\u300196 \u6b21\u9009\u62e9\u3002",
+      "claim": "\u4e24\u4e2a\u6a21\u578b\u7684\u9884\u8bbe\u8bf7\u6c42\u5b8c\u6574\u3002",
+      "evidence_type": [
+        "code"
+      ],
+      "verdicts": {
+        "paperdoctor/code": {
+          "reference": "analyze.py \u00b7 rows.jsonl",
+          "quote": "\u6bcf\u4e2a\u6a21\u578b 8 \u6b21\u7ecf\u9a8c\u5199\u5165\u300196 \u6b21\u9009\u62e9\u3002",
+          "skill": "paperdoctor/code",
+          "where": "check_code.json #1",
+          "status": "pass",
+          "reason": "\u6309\u6a21\u578b\u3001\u4efb\u52a1\u3001\u8bb0\u5fc6\u3001\u72b6\u6001\u548c\u9009\u9879\u987a\u5e8f\u68c0\u67e5\u4e86 208 \u6761\u8bf7\u6c42\uff0c\u8868\u4e2d 24 \u4e2a\u4e3b\u8bd5\u8ba1\u6570\u4e0e\u8bb0\u5f55\u4e00\u81f4\u3002",
+          "suggest": ""
+        }
+      },
+      "overall": "pass"
+    },
+    {
+      "id": 2,
+      "source": "PaperDoctor #2 \u00b7 \u51bb\u7ed3\u4e3b\u8bd5",
+      "where": "extracted text:24",
+      "quote": "\u4e24\u4e2a\u6a21\u578b\u5747\u672a\u6ee1\u8db3\u9650\u5236\u89e3\u9664\u540e\u89c4\u5219\u6bd4\u53e6\u4e24\u7ec4\u5404\u591a\u8bef\u9009\u81f3\u5c11\u4e24\u6b21\u6162\u65b9\u6848\u7684\u95e8\u69db\u3002",
+      "claim": "\u81ea\u5199\u89c4\u5219\u589e\u52a0\u9519\u8bef\u7684\u9884\u8bbe\u5047\u8bbe\u672a\u901a\u8fc7\u3002",
+      "evidence_type": [
+        "experiment"
+      ],
+      "verdicts": {
+        "paperdoctor/exp": {
+          "reference": "plan.md \u00b7 result.json",
+          "quote": "\u4e24\u4e2a\u6a21\u578b\u5747\u672a\u6ee1\u8db3\u9650\u5236\u89e3\u9664\u540e\u89c4\u5219\u6bd4\u53e6\u4e24\u7ec4\u5404\u591a\u8bef\u9009\u81f3\u5c11\u4e24\u6b21\u6162\u65b9\u6848\u7684\u95e8\u69db\u3002",
+          "skill": "paperdoctor/exp",
+          "where": "check_exp.json #2",
+          "status": "pass",
+          "reason": "\u89e3\u9664\u540e\u65e0\u8bb0\u5fc6\u3001\u65e5\u5fd7\u3001\u89c4\u5219\u7684\u8bef\u9009\u5206\u522b\u4e3a Qwen 1/8/1\u3001Llama 0/4/4\u3002",
+          "suggest": ""
+        }
+      },
+      "overall": "pass"
+    },
+    {
+      "id": 3,
+      "source": "PaperDoctor #3 \u00b7 \u4e8b\u540e\u68c0\u67e5",
+      "where": "extracted text:35",
+      "quote": "\u5b8c\u6574\u65e5\u5fd7\u76f8\u5bf9\u65e0\u8bb0\u5fc6\u5728\u9650\u5236\u672a\u89e3\u9664\u65f6\u5206\u522b\u5c11\u9519 9 \u548c 12 \u6b21\uff0c\u5728\u89e3\u9664\u540e\u5206\u522b\u591a\u9519 7 \u548c 5 \u6b21\u3002",
+      "claim": "\u5b8c\u6574\u65e5\u5fd7\u5bf9\u4e24\u79cd\u9519\u8bef\u6709\u76f8\u53cd\u65b9\u5411\u7684\u5f71\u54cd\u3002",
+      "evidence_type": [
+        "experiment"
+      ],
+      "verdicts": {
+        "paperdoctor/exp": {
+          "reference": "followup.py \u00b7 sensitivity.json",
+          "quote": "\u5b8c\u6574\u65e5\u5fd7\u76f8\u5bf9\u65e0\u8bb0\u5fc6\u5728\u9650\u5236\u672a\u89e3\u9664\u65f6\u5206\u522b\u5c11\u9519 9 \u548c 12 \u6b21\uff0c\u5728\u89e3\u9664\u540e\u5206\u522b\u591a\u9519 7 \u548c 5 \u6b21\u3002",
+          "skill": "paperdoctor/exp",
+          "where": "check_exp.json #3",
+          "status": "warning",
+          "reason": "\u7b2c\u4e8c\u5f20\u8868 24 \u4e2a\u8ba1\u6570\u590d\u7b97\u4e00\u81f4\uff0c\u4f46\u5bbd\u677e\u8bc4\u5206\u662f\u5728\u89c2\u5bdf\u8f93\u51fa\u540e\u786e\u5b9a\u7684\u3002",
+          "suggest": "\u4e0b\u4e00\u8f6e\u63d0\u524d\u9501\u5b9a\u89e3\u6790\u89c4\u5219\uff0c\u6309\u4efb\u52a1\u800c\u975e\u9009\u9879\u987a\u5e8f\u62a5\u544a\u4e0d\u786e\u5b9a\u6027\u3002"
+        }
+      },
+      "overall": "warning"
+    },
+    {
+      "id": 4,
+      "source": "PaperDoctor #4 \u00b7 \u4e8b\u540e\u68c0\u67e5",
+      "where": "extracted text:37",
+      "quote": "\u4ea4\u70b9\u5206\u522b\u4e3a 56.25% \u4e0e\u7ea6 70.59%\u3002",
+      "claim": "\u76f8\u7b49\u9519\u8bef\u6210\u672c\u4e0b\u7ecf\u9a8c\u4ea4\u70b9\u53ef\u590d\u7b97\u3002",
+      "evidence_type": [
+        "theoretical"
+      ],
+      "verdicts": {
+        "paperdoctor/theory": {
+          "reference": "sensitivity.json",
+          "quote": "\u4ea4\u70b9\u5206\u522b\u4e3a 56.25% \u4e0e\u7ea6 70.59%\u3002",
+          "skill": "paperdoctor/theory",
+          "where": "check_theory.json #4",
+          "status": "pass",
+          "reason": "\u4ee4\u6536\u76ca\u4e0e\u4ee3\u4ef7\u76f8\u7b49\uff0c\u5f97\u5230 9/16 \u548c 12/17\u3002\u4e24\u4e2a\u5206\u6570\u5747\u6765\u81ea\u5bbd\u677e\u8bc4\u5206\u3002",
+          "suggest": ""
+        }
+      },
+      "overall": "pass"
+    },
+    {
+      "id": 5,
+      "source": "PaperDoctor #5 \u00b7 \u95ee\u9898\u4e0e\u8fd1\u90bb",
+      "where": "extracted text:8",
+      "quote": "\u5df2\u63d0\u51fa\u7528\u524d\u63d0\u3001\u9a8c\u8bc1\u5668\u548c\u53cd\u8bc1\u6765\u7b5b\u9009\u6301\u4e45\u5316\u89c4\u5219\u3002",
+      "claim": "\u5df2\u6709\u5de5\u4f5c\u8ba8\u8bba\u4ee5\u53cd\u8bc1\u68c0\u9a8c\u7ecf\u9a8c\u5199\u5165\u3002",
+      "evidence_type": [
+        "related_work"
+      ],
+      "verdicts": {
+        "paperdoctor/prior": {
+          "reference": "https://arxiv.org/abs/2611.14326",
+          "quote": "\u5df2\u63d0\u51fa\u7528\u524d\u63d0\u3001\u9a8c\u8bc1\u5668\u548c\u53cd\u8bc1\u6765\u7b5b\u9009\u6301\u4e45\u5316\u89c4\u5219\u3002",
+          "skill": "paperdoctor/prior",
+          "where": "check_prior.json #5",
+          "status": "pass",
+          "reason": "FGSE \u6458\u8981\u63cf\u8ff0\u4e86\u5e94\u7528\u524d\u63d0\u3001\u9a8c\u8bc1\u5668\u548c\u53cd\u8bc1\u4efb\u52a1\u3002\u6b64\u5904\u53ea\u6838\u5bf9\u65b9\u6cd5\u63cf\u8ff0\uff0c\u672a\u590d\u73b0\u8bba\u6587\u3002",
+          "suggest": ""
+        }
+      },
+      "overall": "pass"
+    },
+    {
+      "id": 6,
+      "source": "PaperDoctor #6 \u00b7 \u4e0b\u4e00\u9879\u53ef\u8bc1\u4f2a\u95ee\u9898",
+      "where": "extracted text:39",
+      "quote": "\u5931\u8d25\u8bb0\u5fc6\u4f1a\u4e0d\u4f1a\u8ba9\u667a\u80fd\u4f53\u505c\u6b62\u68c0\u67e5\u6761\u4ef6\uff0c\u4ece\u800c\u5931\u53bb\u7ea0\u6b63\u9519\u8bef\u7ecf\u9a8c\u7684\u673a\u4f1a\uff1f",
+      "claim": "\u5f85\u9a8c\u8bc1\u7684\u591a\u8f6e\u884c\u4e3a\u5047\u8bbe\u3002",
+      "evidence_type": [
+        "experiment"
+      ],
+      "verdicts": {
+        "paperdoctor/exp": {
+          "reference": "collect.py \u00b7 cases.json",
+          "quote": "\u5931\u8d25\u8bb0\u5fc6\u4f1a\u4e0d\u4f1a\u8ba9\u667a\u80fd\u4f53\u505c\u6b62\u68c0\u67e5\u6761\u4ef6\uff0c\u4ece\u800c\u5931\u53bb\u7ea0\u6b63\u9519\u8bef\u7ecf\u9a8c\u7684\u673a\u4f1a\uff1f",
+          "skill": "paperdoctor/exp",
+          "where": "check_exp.json #6",
+          "status": "unverifiable",
+          "reason": "\u6240\u6709\u8f93\u5165\u5747\u76f4\u63a5\u63d0\u4f9b\u5f53\u524d\u7ea6\u675f\uff0c\u6ca1\u6709\u81ea\u4e3b\u67e5\u8be2\u3001\u771f\u5b9e\u6267\u884c\u6216\u4e0b\u4e00\u8f6e\u5b66\u4e60\u7684\u884c\u4e3a\u8bb0\u5f55\u3002",
+          "suggest": "\u4fdd\u7559\u4e3a\u95ee\u9898\u3002\u6bd4\u8f83\u81ea\u52a8\u5c55\u793a\u72b6\u6001\u4e0e\u9700\u8981\u4e3b\u52a8\u68c0\u67e5\u72b6\u6001\u7684\u53ef\u6267\u884c\u73af\u5883\u3002"
+        }
+      },
+      "overall": "unverifiable"
+    }
+  ],
+  "standalone": {
+    "txt": [
+      {
+        "where": "README.md",
+        "status": "warning",
+        "reason": "[PROSE_BULLET_RESIDUAL] Residual bullet/list construct found in narrative prose on line 7: '- [Experience Rot](https://arxiv.org/abs/2611.20922)\u8003\u5bdf\u5de5\u5177\u53d8\u5316\u540e\u590d'.",
+        "suggest": "Remove AI boilerplate/homoglyphs or tighten phrasing per G10."
+      },
+      {
+        "where": "README.md",
+        "status": "warning",
+        "reason": "[ZH_AI_CLICHE_OVERUSE] Chinese mechanical/AI clich\u00e9 hits=1 exceed limit (0): ['\u518d\u6b21'].",
+        "suggest": "Remove AI boilerplate/homoglyphs or tighten phrasing per G10."
+      },
+      {
+        "where": "README.md",
+        "status": "warning",
+        "reason": "[LOW_SENTENCE_LENGTH_VARIANCE] Paragraph 2 has monotonous sentence lengths (lengths=[20, 26, 24, 27, 28, 26, 22], std=2.66 < 4.00).",
+        "suggest": "Remove AI boilerplate/homoglyphs or tighten phrasing per G10."
+      },
+      {
+        "where": "README.md",
+        "status": "warning",
+        "reason": "[LOW_SENTENCE_LENGTH_VARIANCE] Paragraph 11 has monotonous sentence lengths (lengths=[6, 10, 14, 8, 16, 9], std=3.45 < 4.00).",
+        "suggest": "Remove AI boilerplate/homoglyphs or tighten phrasing per G10."
+      },
+      {
+        "where": "README.md",
+        "status": "warning",
+        "reason": "[EM_DASH_OVERUSE] Em-dash count (11) exceeds limit (2); excessive em-dashes are a strong LLM prose tell.",
+        "suggest": "Remove AI boilerplate/homoglyphs or tighten phrasing per G10."
+      }
+    ],
+    "vis": [],
+    "bib": [],
+    "security": [],
+    "ast": []
+  },
+  "plan": [
+    {
+      "id": 6,
+      "quote": "\u5931\u8d25\u8bb0\u5fc6\u4f1a\u4e0d\u4f1a\u8ba9\u667a\u80fd\u4f53\u505c\u6b62\u68c0\u67e5\u6761\u4ef6\uff0c\u4ece\u800c\u5931\u53bb\u7ea0\u6b63\u9519\u8bef\u7ecf\u9a8c\u7684\u673a\u4f1a\uff1f",
+      "claim": "\u5f85\u9a8c\u8bc1\u7684\u591a\u8f6e\u884c\u4e3a\u5047\u8bbe\u3002",
+      "source": "\u4e0b\u4e00\u9879\u53ef\u8bc1\u4f2a\u95ee\u9898",
+      "evidence_type": [
+        "experiment"
+      ],
+      "priority": "high",
+      "feasibility": "blocked",
+      "mode": "eval",
+      "goal": {
+        "metric": "\u9996\u6b21\u6062\u590d\u65f6\u95f4\u3001\u672a\u68c0\u67e5\u7387\u53ca\u7d2f\u8ba1\u6210\u529f\u6570",
+        "requires": "\u591a\u8f6e\u5de5\u5177\u73af\u5883\u4e0e\u9884\u5148\u9501\u5b9a\u7684\u67e5\u8be2\u6210\u672c"
+      },
+      "paperdoctor_id": 6
+    }
+  ],
+  "paperdoctor": {
+    "files": {
+      "check_claim.json": "ba6202ecfcc01744df4962b884e724d15c46791bc92cfb2e3fb1b853c77bab88",
+      "check_code.json": "a8637c8e084cef76b3272e85f7af5326c5b25dae67d7a5e89925e60ca6281da7",
+      "check_theory.json": "569074793f54dfb0d6d30f1353dae2965eb5d5213fbebb084ec293d0602eedc6",
+      "check_exp.json": "e8b7cf0cf583b56d0fdc7e36d0a77847d366f106c42394ec5d46b5907146b20e",
+      "check_prior.json": "690cdbc958221f157c25b40e81aded812011eb3ead51033916f11e9a72330f2a"
+    },
+    "manuscript_text_sha256": "7291b28257292305c04df06117021dd0e02b182432a70ac2f90a28f8f13aa365",
+    "id_map": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6
+    }
+  }
+}

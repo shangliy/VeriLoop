@@ -1,0 +1,59 @@
+{
+  "mu": {
+    "full": {
+      "seeds": 6000,
+      "edges": 38976,
+      "early": 0
+    },
+    "loose": {
+      "seeds": 5536,
+      "edges": 34242,
+      "early": 74
+    },
+    "unseen": {
+      "seeds": 5531,
+      "edges": 34147,
+      "early": 75
+    },
+    "too_few_endpoints": 28,
+    "empty_lists": 508
+  },
+  "wi": {
+    "full": {
+      "seeds": 6000,
+      "edges": 23411,
+      "early": 0
+    },
+    "loose": {
+      "seeds": 5946,
+      "edges": 23229,
+      "early": 13
+    },
+    "unseen": {
+      "seeds": 5946,
+      "edges": 23229,
+      "early": 13
+    },
+    "too_few_endpoints": 29,
+    "empty_lists": 74
+  },
+  "hot": {
+    "full": {
+      "seeds": 6000,
+      "edges": 10777,
+      "early": 0
+    },
+    "loose": {
+      "seeds": 5999,
+      "edges": 10772,
+      "early": 1
+    },
+    "unseen": {
+      "seeds": 5999,
+      "edges": 10772,
+      "early": 1
+    },
+    "too_few_endpoints": 180,
+    "empty_lists": 261
+  }
+}

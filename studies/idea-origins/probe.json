@@ -1,0 +1,36 @@
+{
+  "manual_categories": {
+    "迁移": 10,
+    "机制": 14,
+    "系统": 13,
+    "评测": 9,
+    "基准": 4
+  },
+  "withhold_explanations_and_probe": {
+    "discover": {
+      "blocked": "missing or unfinished mechanism"
+    },
+    "generate": {
+      "blocked": "missing or unfinished mechanism"
+    }
+  },
+  "complete_brief": {
+    "outputs": [
+      "decision",
+      "mechanism",
+      "boundary",
+      "selection"
+    ]
+  },
+  "predictions_verbatim_from_brief": true,
+  "archived_reversal": {
+    "leads": 2,
+    "mechanism": "",
+    "rival": ""
+  },
+  "synthetic_direction_control": {
+    "reversal": true,
+    "both_improve": false,
+    "tie_and_gain": false
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "mu": {
+    "all": {
+      "n": 600,
+      "hits": {
+        "single": 267,
+        "pool": 247,
+        "sum": 278,
+        "union": 268
+      },
+      "union_vs": {
+        "single": {
+          "gain": 27,
+          "loss": 26
+        },
+        "pool": {
+          "gain": 32,
+          "loss": 11
+        },
+        "sum": {
+          "gain": 2,
+          "loss": 12
+        }
+      },
+      "edges": [
+        3872,
+        38976
+      ]
+    },
+    "first_wrong": {
+      "n": 230,
+      "hits": {
+        "single": 62,
+        "pool": 70,
+        "sum": 77,
+        "union": 70
+      },
+      "union_vs": {
+        "single": {
+          "gain": 23,
+          "loss": 15
+        },
+        "pool": {
+          "gain": 7,
+          "loss": 7
+        },
+        "sum": {
+          "gain": 2,
+          "loss": 9
+        }
+      },
+      "edges": [
+        1540,
+        16522
+      ]
+    },
+    "first_right": {
+      "n": 370,
+      "hits": {
+        "single": 205,
+        "pool": 177,
+        "sum": 201,
+        "union": 198
+      },
+      "union_vs": {
+        "single": {
+          "gain": 4,
+          "loss": 11
+        },
+        "pool": {
+          "gain": 25,
+          "loss": 4
+        },
+        "sum": {
+          "gain": 0,
+          "loss": 3
+        }
+      },
+      "edges": [
+        2332,
+        22454
+      ]
+    }
+  },
+  "wi": {
+    "all": {
+      "n": 600,
+      "hits": {
+        "single": 493,
+        "pool": 509,
+        "sum": 528,
+        "union": 524
+      },
+      "union_vs": {
+        "single": {
+          "gain": 35,
+          "loss": 4
+        },
+        "pool": {
+          "gain": 21,
+          "loss": 6
+        },
+        "sum": {
+          "gain": 1,
+          "loss": 5
+        }
+      },
+      "edges": [
+        2475,
+        23411
+      ]
+    },
+    "first_wrong": {
+      "n": 78,
+      "hits": {
+        "single": 27,
+        "pool": 63,
+        "sum": 62,
+        "union": 59
+      },
+      "union_vs": {
+        "single": {
+          "gain": 33,
+          "loss": 1
+        },
+        "pool": {
+          "gain": 1,
+          "loss": 5
+        },
+        "sum": {
+          "gain": 1,
+          "loss": 4
+        }
+      },
+      "edges": [
+        280,
+        3339
+      ]
+    },
+    "first_right": {
+      "n": 522,
+      "hits": {
+        "single": 466,
+        "pool": 446,
+        "sum": 466,
+        "union": 465
+      },
+      "union_vs": {
+        "single": {
+          "gain": 2,
+          "loss": 3
+        },
+        "pool": {
+          "gain": 20,
+          "loss": 1
+        },
+        "sum": {
+          "gain": 0,
+          "loss": 1
+        }
+      },
+      "edges": [
+        2195,
+        20072
+      ]
+    }
+  },
+  "hot": {
+    "all": {
+      "n": 600,
+      "hits": {
+        "single": 484,
+        "pool": 484,
+        "sum": 487,
+        "union": 488
+      },
+      "union_vs": {
+        "single": {
+          "gain": 25,
+          "loss": 21
+        },
+        "pool": {
+          "gain": 4,
+          "loss": 0
+        },
+        "sum": {
+          "gain": 1,
+          "loss": 0
+        }
+      },
+      "edges": [
+        1017,
+        10777
+      ]
+    },
+    "first_wrong": {
+      "n": 127,
+      "hits": {
+        "single": 72,
+        "pool": 87,
+        "sum": 87,
+        "union": 88
+      },
+      "union_vs": {
+        "single": {
+          "gain": 23,
+          "loss": 7
+        },
+        "pool": {
+          "gain": 1,
+          "loss": 0
+        },
+        "sum": {
+          "gain": 1,
+          "loss": 0
+        }
+      },
+      "edges": [
+        198,
+        2331
+      ]
+    },
+    "first_right": {
+      "n": 473,
+      "hits": {
+        "single": 412,
+        "pool": 397,
+        "sum": 400,
+        "union": 400
+      },
+      "union_vs": {
+        "single": {
+          "gain": 2,
+          "loss": 14
+        },
+        "pool": {
+          "gain": 3,
+          "loss": 0
+        },
+        "sum": {
+          "gain": 0,
+          "loss": 0
+        }
+      },
+      "edges": [
+        819,
+        8446
+      ]
+    }
+  }
+}

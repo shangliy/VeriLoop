@@ -1,0 +1,22 @@
+version: 1
+name: veriloop-skill-replay
+tasks:
+  labels:
+    suite: veriloop-skill-replay
+arms:
+  - name: gpt
+    model: gpt
+    k: 1
+    harness: &replay
+      kind: command
+      command: ["python3", "environment/agent.py"]
+  - name: opus
+    model: opus
+    k: 1
+    harness: *replay
+  - name: gemini
+    model: gemini
+    k: 1
+    harness: *replay
+budget:
+  max_concurrent: 2

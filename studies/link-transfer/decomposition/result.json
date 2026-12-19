@@ -1,0 +1,269 @@
+{
+  "mu": {
+    "n": 600,
+    "documents": 21100,
+    "totals": {
+      "L": {
+        "first": 328,
+        "reachable": 328,
+        "base": 62,
+        "exact": 130
+      },
+      "G": {
+        "first": 392,
+        "reachable": 392,
+        "base": 53,
+        "exact": 147
+      },
+      "D": {
+        "first": 392,
+        "reachable": 392,
+        "base": 53,
+        "exact": 147
+      },
+      "P": {
+        "first": 370,
+        "reachable": 126,
+        "base": 44,
+        "exact": 53
+      }
+    },
+    "transitions": {
+      "LG": {
+        "first_gain": 111,
+        "first_loss": 47,
+        "reachable_gain": 111,
+        "reachable_loss": 47,
+        "base_gain": 16,
+        "base_loss": 25,
+        "exact_gain": 42,
+        "exact_loss": 25,
+        "changed_correct_seed": 31,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 0,
+        "same_seed_pair_loss": 6
+      },
+      "GD": {
+        "first_gain": 0,
+        "first_loss": 0,
+        "reachable_gain": 0,
+        "reachable_loss": 0,
+        "base_gain": 0,
+        "base_loss": 0,
+        "exact_gain": 0,
+        "exact_loss": 0,
+        "changed_correct_seed": 0,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 0,
+        "same_seed_pair_loss": 0
+      },
+      "DP": {
+        "first_gain": 0,
+        "first_loss": 22,
+        "reachable_gain": 0,
+        "reachable_loss": 266,
+        "base_gain": 0,
+        "base_loss": 9,
+        "exact_gain": 1,
+        "exact_loss": 95,
+        "changed_correct_seed": 0,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 244,
+        "same_seed_pair_loss": 92
+      },
+      "LP": {
+        "first_gain": 98,
+        "first_loss": 56,
+        "reachable_gain": 21,
+        "reachable_loss": 223,
+        "base_gain": 14,
+        "base_loss": 32,
+        "exact_gain": 13,
+        "exact_loss": 90,
+        "changed_correct_seed": 28,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 163,
+        "same_seed_pair_loss": 69
+      }
+    },
+    "pattern": true
+  },
+  "wi": {
+    "n": 600,
+    "documents": 56687,
+    "totals": {
+      "L": {
+        "first": 500,
+        "reachable": 500,
+        "base": 131,
+        "exact": 416
+      },
+      "G": {
+        "first": 556,
+        "reachable": 556,
+        "base": 84,
+        "exact": 450
+      },
+      "D": {
+        "first": 556,
+        "reachable": 556,
+        "base": 84,
+        "exact": 450
+      },
+      "P": {
+        "first": 522,
+        "reachable": 157,
+        "base": 41,
+        "exact": 118
+      }
+    },
+    "transitions": {
+      "LG": {
+        "first_gain": 74,
+        "first_loss": 18,
+        "reachable_gain": 74,
+        "reachable_loss": 18,
+        "base_gain": 18,
+        "base_loss": 65,
+        "exact_gain": 60,
+        "exact_loss": 26,
+        "changed_correct_seed": 26,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 0,
+        "same_seed_pair_loss": 13
+      },
+      "GD": {
+        "first_gain": 0,
+        "first_loss": 0,
+        "reachable_gain": 0,
+        "reachable_loss": 0,
+        "base_gain": 0,
+        "base_loss": 0,
+        "exact_gain": 0,
+        "exact_loss": 0,
+        "changed_correct_seed": 0,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 0,
+        "same_seed_pair_loss": 0
+      },
+      "DP": {
+        "first_gain": 0,
+        "first_loss": 34,
+        "reachable_gain": 0,
+        "reachable_loss": 399,
+        "base_gain": 0,
+        "base_loss": 43,
+        "exact_gain": 0,
+        "exact_loss": 332,
+        "changed_correct_seed": 0,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 365,
+        "same_seed_pair_loss": 307
+      },
+      "LP": {
+        "first_gain": 70,
+        "first_loss": 48,
+        "reachable_gain": 31,
+        "reachable_loss": 374,
+        "base_gain": 7,
+        "base_loss": 97,
+        "exact_gain": 28,
+        "exact_loss": 326,
+        "changed_correct_seed": 23,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 322,
+        "same_seed_pair_loss": 282
+      }
+    },
+    "pattern": true
+  },
+  "hot": {
+    "n": 600,
+    "documents": 66635,
+    "totals": {
+      "L": {
+        "first": 507,
+        "reachable": 507,
+        "base": 194,
+        "exact": 352
+      },
+      "G": {
+        "first": 480,
+        "reachable": 480,
+        "base": 130,
+        "exact": 304
+      },
+      "D": {
+        "first": 480,
+        "reachable": 480,
+        "base": 130,
+        "exact": 304
+      },
+      "P": {
+        "first": 473,
+        "reachable": 320,
+        "base": 123,
+        "exact": 213
+      }
+    },
+    "transitions": {
+      "LG": {
+        "first_gain": 45,
+        "first_loss": 72,
+        "reachable_gain": 45,
+        "reachable_loss": 72,
+        "base_gain": 50,
+        "base_loss": 114,
+        "exact_gain": 51,
+        "exact_loss": 99,
+        "changed_correct_seed": 66,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 0,
+        "same_seed_pair_loss": 35
+      },
+      "GD": {
+        "first_gain": 0,
+        "first_loss": 0,
+        "reachable_gain": 0,
+        "reachable_loss": 0,
+        "base_gain": 0,
+        "base_loss": 0,
+        "exact_gain": 0,
+        "exact_loss": 0,
+        "changed_correct_seed": 0,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 0,
+        "same_seed_pair_loss": 0
+      },
+      "DP": {
+        "first_gain": 0,
+        "first_loss": 7,
+        "reachable_gain": 0,
+        "reachable_loss": 160,
+        "base_gain": 0,
+        "base_loss": 7,
+        "exact_gain": 0,
+        "exact_loss": 91,
+        "changed_correct_seed": 0,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 153,
+        "same_seed_pair_loss": 87
+      },
+      "LP": {
+        "first_gain": 45,
+        "first_loss": 79,
+        "reachable_gain": 29,
+        "reachable_loss": 216,
+        "base_gain": 48,
+        "base_loss": 119,
+        "exact_gain": 42,
+        "exact_loss": 181,
+        "changed_correct_seed": 62,
+        "first_gain_pair_loss": 0,
+        "lost_access_same_seed": 130,
+        "same_seed_pair_loss": 110
+      }
+    },
+    "pattern": false
+  }
+}

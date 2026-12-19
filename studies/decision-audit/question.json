@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "question": "Does using earlier long-budget stress tests find more reproducible failures per CPU hour than spending the same resources directly on regression tests?",
+  "decision": "revise",
+  "reason": "An exploratory result on historical suites suggests a signal, but independent version pairs, cost accounting and reproducible fault labels are missing. The two previously screened rules failed."
+}

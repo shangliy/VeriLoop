@@ -1,0 +1,45 @@
+{
+  "n": 50,
+  "sha256": "19ed6d93c503b9930c208f2baf37fa04435e0c8b5721c33b61f4ffc3415f4277",
+  "opportunity": {
+    "puzzle": 4,
+    "explanation": 9,
+    "scope": 6,
+    "evidence": 3,
+    "bridge": 4,
+    "risk": 7,
+    "resource": 17
+  },
+  "approach": {
+    "synthesis": 3,
+    "extend": 9,
+    "robustify": 5,
+    "derive": 5,
+    "map": 9,
+    "system": 14,
+    "optimize": 5
+  },
+  "joint": {
+    "puzzle/map": 4,
+    "explanation/extend": 2,
+    "explanation/derive": 2,
+    "explanation/map": 3,
+    "explanation/optimize": 2,
+    "scope/extend": 3,
+    "scope/robustify": 1,
+    "scope/system": 2,
+    "evidence/map": 1,
+    "evidence/system": 2,
+    "bridge/synthesis": 3,
+    "bridge/extend": 1,
+    "risk/robustify": 4,
+    "risk/derive": 1,
+    "risk/map": 1,
+    "risk/system": 1,
+    "resource/extend": 3,
+    "resource/derive": 2,
+    "resource/system": 9,
+    "resource/optimize": 3
+  },
+  "occupied_pairs": 20
+}

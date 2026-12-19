@@ -1,0 +1,83 @@
+{
+  "mu": {
+    "A": 126,
+    "B": 205,
+    "M": 205,
+    "raw": [
+      192,
+      267,
+      269
+    ],
+    "only_A": 8,
+    "only_B": 87,
+    "oracle": 213,
+    "headroom": 8,
+    "learned": 205,
+    "choose_B": 600,
+    "delta": 0,
+    "available": 3872,
+    "selected": [
+      2525,
+      1614
+    ],
+    "new": [
+      2381,
+      1549
+    ],
+    "advance": false
+  },
+  "wi": {
+    "A": 157,
+    "B": 466,
+    "M": 465,
+    "raw": [
+      174,
+      493,
+      492
+    ],
+    "only_A": 1,
+    "only_B": 310,
+    "oracle": 467,
+    "headroom": 1,
+    "learned": 466,
+    "choose_B": 600,
+    "delta": 0,
+    "available": 2475,
+    "selected": [
+      2464,
+      2136
+    ],
+    "new": [
+      2412,
+      2115
+    ],
+    "advance": false
+  },
+  "hot": {
+    "A": 320,
+    "B": 412,
+    "M": 412,
+    "raw": [
+      390,
+      484,
+      484
+    ],
+    "only_A": 1,
+    "only_B": 93,
+    "oracle": 413,
+    "headroom": 1,
+    "learned": 412,
+    "choose_B": 600,
+    "delta": 0,
+    "available": 1017,
+    "selected": [
+      1015,
+      960
+    ],
+    "new": [
+      951,
+      931
+    ],
+    "advance": false
+  }
+}

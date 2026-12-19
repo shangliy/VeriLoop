@@ -1,0 +1,11 @@
+{
+  "question": "失败记忆会减少主动查询吗？",
+  "observable": "直接展示当前条件后的选择",
+  "finding": "主试没有自主查询机会。",
+  "limit": "无法推断模型是否会付费查询。",
+  "stop": "用单次被动选择衡量探索",
+  "reopen": "校准显式状态决策后提供主动查询动作",
+  "stop_level": "measurement",
+  "evidence": "referee.md",
+  "sha256": "dda88c4ff03004c525903443f23f205b55837c7878831a312e79abb42744bee4"
+}

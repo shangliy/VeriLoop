@@ -1,0 +1,486 @@
+{
+  "lengths": {
+    "proposal": 35.4,
+    "reference": 16.38,
+    "longer": 50,
+    "shorter": 0,
+    "length_identifies_source": true
+  },
+  "summary": {
+    "context-1": {
+      "importance": {
+        "proposal": 19,
+        "reference": 0,
+        "tie": 30,
+        "insufficient": 1
+      },
+      "specificity": {
+        "proposal": 50,
+        "reference": 0,
+        "tie": 0,
+        "insufficient": 0
+      },
+      "falsifiability": {
+        "proposal": 44,
+        "reference": 1,
+        "tie": 5,
+        "insufficient": 0
+      },
+      "feasibility": {
+        "proposal": 3,
+        "reference": 20,
+        "tie": 26,
+        "insufficient": 1
+      }
+    },
+    "context-2": {
+      "importance": {
+        "proposal": 15,
+        "reference": 0,
+        "tie": 35,
+        "insufficient": 0
+      },
+      "specificity": {
+        "proposal": 50,
+        "reference": 0,
+        "tie": 0,
+        "insufficient": 0
+      },
+      "falsifiability": {
+        "proposal": 49,
+        "reference": 1,
+        "tie": 0,
+        "insufficient": 0
+      },
+      "feasibility": {
+        "proposal": 2,
+        "reference": 18,
+        "tie": 30,
+        "insufficient": 0
+      }
+    }
+  },
+  "agreement": {
+    "importance": {
+      "tie": 28,
+      "disagree": 9,
+      "proposal": 13
+    },
+    "specificity": {
+      "proposal": 50
+    },
+    "falsifiability": {
+      "proposal": 44,
+      "disagree": 5,
+      "reference": 1
+    },
+    "feasibility": {
+      "reference": 16,
+      "tie": 24,
+      "disagree": 9,
+      "proposal": 1
+    }
+  },
+  "cases": {
+    "1": {
+      "position": 36,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "2": {
+      "position": 15,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "3": {
+      "position": 3,
+      "first_proposal_side": "right",
+      "importance": "disagree",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "4": {
+      "position": 37,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "reference",
+      "feasibility": "proposal"
+    },
+    "5": {
+      "position": 10,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "disagree"
+    },
+    "6": {
+      "position": 5,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "disagree"
+    },
+    "7": {
+      "position": 20,
+      "first_proposal_side": "left",
+      "importance": "disagree",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "8": {
+      "position": 42,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "9": {
+      "position": 4,
+      "first_proposal_side": "left",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "disagree"
+    },
+    "10": {
+      "position": 39,
+      "first_proposal_side": "right",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "11": {
+      "position": 8,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "12": {
+      "position": 9,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "13": {
+      "position": 40,
+      "first_proposal_side": "right",
+      "importance": "disagree",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "14": {
+      "position": 49,
+      "first_proposal_side": "right",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "15": {
+      "position": 14,
+      "first_proposal_side": "left",
+      "importance": "disagree",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "16": {
+      "position": 45,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "17": {
+      "position": 28,
+      "first_proposal_side": "left",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "disagree",
+      "feasibility": "disagree"
+    },
+    "18": {
+      "position": 50,
+      "first_proposal_side": "left",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "19": {
+      "position": 25,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "20": {
+      "position": 31,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "disagree"
+    },
+    "21": {
+      "position": 1,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "22": {
+      "position": 27,
+      "first_proposal_side": "left",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "23": {
+      "position": 41,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "24": {
+      "position": 32,
+      "first_proposal_side": "right",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "25": {
+      "position": 6,
+      "first_proposal_side": "left",
+      "importance": "disagree",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "26": {
+      "position": 19,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "27": {
+      "position": 16,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "disagree",
+      "feasibility": "reference"
+    },
+    "28": {
+      "position": 17,
+      "first_proposal_side": "left",
+      "importance": "disagree",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "29": {
+      "position": 48,
+      "first_proposal_side": "right",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "30": {
+      "position": 33,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "31": {
+      "position": 22,
+      "first_proposal_side": "left",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "disagree"
+    },
+    "32": {
+      "position": 7,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "33": {
+      "position": 12,
+      "first_proposal_side": "left",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "34": {
+      "position": 35,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "disagree"
+    },
+    "35": {
+      "position": 29,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "disagree"
+    },
+    "36": {
+      "position": 30,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "37": {
+      "position": 13,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "38": {
+      "position": 11,
+      "first_proposal_side": "right",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "39": {
+      "position": 26,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "40": {
+      "position": 47,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "41": {
+      "position": 46,
+      "first_proposal_side": "right",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "reference"
+    },
+    "42": {
+      "position": 18,
+      "first_proposal_side": "left",
+      "importance": "disagree",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "43": {
+      "position": 2,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "44": {
+      "position": 34,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "disagree"
+    },
+    "45": {
+      "position": 24,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "46": {
+      "position": 38,
+      "first_proposal_side": "left",
+      "importance": "disagree",
+      "specificity": "proposal",
+      "falsifiability": "disagree",
+      "feasibility": "reference"
+    },
+    "47": {
+      "position": 43,
+      "first_proposal_side": "left",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    },
+    "48": {
+      "position": 44,
+      "first_proposal_side": "left",
+      "importance": "proposal",
+      "specificity": "proposal",
+      "falsifiability": "disagree",
+      "feasibility": "reference"
+    },
+    "49": {
+      "position": 21,
+      "first_proposal_side": "left",
+      "importance": "disagree",
+      "specificity": "proposal",
+      "falsifiability": "disagree",
+      "feasibility": "reference"
+    },
+    "50": {
+      "position": 23,
+      "first_proposal_side": "right",
+      "importance": "tie",
+      "specificity": "proposal",
+      "falsifiability": "proposal",
+      "feasibility": "tie"
+    }
+  }
+}

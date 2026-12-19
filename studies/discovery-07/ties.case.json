@@ -1,0 +1,11 @@
+{
+  "question": "历史强关系更像桥梁吗？",
+  "observable": "存续位置不变时交换边身份的结果",
+  "finding": "两套网络实测值均落在置换范围内。",
+  "limit": "模拟范围不能证明完全中介。",
+  "stop": "从历史排序差值直接推断桥梁身份",
+  "reopen": "区分等尝试数与等实际命中数，独立核验桥梁角色",
+  "stop_level": "hypothesis",
+  "evidence": "identity.json",
+  "sha256": "adeefd646a695c186632ce817a15dc1fc45c866a3940b940fcecfc54417b1eec"
+}

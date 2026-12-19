@@ -1,0 +1,634 @@
+{
+  "canvas": {
+    "width": 934,
+    "height": 332
+  },
+  "style": {
+    "font_family": "Lato"
+  },
+  "nodes": [
+    {
+      "id": "n0",
+      "label": "1   Select six paragraphs",
+      "x": 142.0,
+      "y": 23,
+      "width": 275,
+      "height": 39,
+      "fill": "#162E49",
+      "stroke": "#162E49",
+      "text_color": "#FFFFFF",
+      "font_size": 18,
+      "shape": "rounded"
+    },
+    {
+      "id": "n1",
+      "label": "2   Track each question",
+      "x": 465.0,
+      "y": 23,
+      "width": 325,
+      "height": 39,
+      "fill": "#162E49",
+      "stroke": "#162E49",
+      "text_color": "#FFFFFF",
+      "font_size": 18,
+      "shape": "rounded"
+    },
+    {
+      "id": "n2",
+      "label": "3   Score the same sets",
+      "x": 791.0,
+      "y": 23,
+      "width": 281,
+      "height": 39,
+      "fill": "#162E49",
+      "stroke": "#162E49",
+      "text_color": "#FFFFFF",
+      "font_size": 18,
+      "shape": "rounded"
+    },
+    {
+      "id": "n3",
+      "label": "P2",
+      "x": 23,
+      "y": 135,
+      "width": 39,
+      "height": 40,
+      "fill": "#375AA6",
+      "stroke": "#375AA6",
+      "text_color": "#FFFFFF",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n4",
+      "label": "P6",
+      "x": 69,
+      "y": 135,
+      "width": 39,
+      "height": 40,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n5",
+      "label": "P10",
+      "x": 115,
+      "y": 135,
+      "width": 39,
+      "height": 40,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n6",
+      "label": "P5",
+      "x": 161,
+      "y": 135,
+      "width": 39,
+      "height": 40,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n7",
+      "label": "P8",
+      "x": 207,
+      "y": 135,
+      "width": 39,
+      "height": 40,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n8",
+      "label": "P4",
+      "x": 253,
+      "y": 135,
+      "width": 39,
+      "height": 40,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n9",
+      "label": "P2",
+      "x": 23,
+      "y": 236,
+      "width": 39,
+      "height": 40,
+      "fill": "#00786F",
+      "stroke": "#00786F",
+      "text_color": "#FFFFFF",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n10",
+      "label": "P6",
+      "x": 69,
+      "y": 236,
+      "width": 39,
+      "height": 40,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n11",
+      "label": "P10",
+      "x": 115,
+      "y": 236,
+      "width": 39,
+      "height": 40,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n12",
+      "label": "P3",
+      "x": 161,
+      "y": 236,
+      "width": 39,
+      "height": 40,
+      "fill": "#00786F",
+      "stroke": "#00786F",
+      "text_color": "#FFFFFF",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n13",
+      "label": "P1",
+      "x": 207,
+      "y": 236,
+      "width": 39,
+      "height": 40,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n14",
+      "label": "P7",
+      "x": 253,
+      "y": 236,
+      "width": 39,
+      "height": 40,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 17,
+      "shape": "rounded"
+    },
+    {
+      "id": "n15",
+      "label": "66",
+      "x": 418,
+      "y": 142,
+      "width": 71,
+      "height": 46,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 22,
+      "shape": "rounded"
+    },
+    {
+      "id": "n16",
+      "label": "9",
+      "x": 499,
+      "y": 142,
+      "width": 71,
+      "height": 46,
+      "fill": "#CBEEE5",
+      "stroke": "#CBEEE5",
+      "text_color": "#162E49",
+      "font_size": 22,
+      "shape": "rounded"
+    },
+    {
+      "id": "n17",
+      "label": "0",
+      "x": 580,
+      "y": 142,
+      "width": 71,
+      "height": 46,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 22,
+      "shape": "rounded"
+    },
+    {
+      "id": "n18",
+      "label": "27",
+      "x": 418,
+      "y": 197,
+      "width": 71,
+      "height": 46,
+      "fill": "#FBE4D5",
+      "stroke": "#FBE4D5",
+      "text_color": "#AD471F",
+      "font_size": 22,
+      "shape": "rounded"
+    },
+    {
+      "id": "n19",
+      "label": "63",
+      "x": 499,
+      "y": 197,
+      "width": 71,
+      "height": 46,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 22,
+      "shape": "rounded"
+    },
+    {
+      "id": "n20",
+      "label": "17",
+      "x": 580,
+      "y": 197,
+      "width": 71,
+      "height": 46,
+      "fill": "#00786F",
+      "stroke": "#00786F",
+      "text_color": "#FFFFFF",
+      "font_size": 22,
+      "shape": "rounded"
+    },
+    {
+      "id": "n21",
+      "label": "1",
+      "x": 418,
+      "y": 252,
+      "width": 71,
+      "height": 46,
+      "fill": "#FBE4D5",
+      "stroke": "#FBE4D5",
+      "text_color": "#AD471F",
+      "font_size": 22,
+      "shape": "rounded"
+    },
+    {
+      "id": "n22",
+      "label": "5",
+      "x": 499,
+      "y": 252,
+      "width": 71,
+      "height": 46,
+      "fill": "#FBE4D5",
+      "stroke": "#FBE4D5",
+      "text_color": "#AD471F",
+      "font_size": 22,
+      "shape": "rounded"
+    },
+    {
+      "id": "n23",
+      "label": "23",
+      "x": 580,
+      "y": 252,
+      "width": 71,
+      "height": 46,
+      "fill": "#E7EEF6",
+      "stroke": "#E7EEF6",
+      "text_color": "#162E49",
+      "font_size": 22,
+      "shape": "rounded"
+    },
+    {
+      "id": "n24",
+      "label": " ",
+      "x": 799.72,
+      "y": 103,
+      "width": 141.44,
+      "height": 19,
+      "fill": "#375AA6",
+      "stroke": "#375AA6",
+      "text_color": "#162E49",
+      "font_size": 18,
+      "shape": "rounded"
+    },
+    {
+      "id": "n25",
+      "label": " ",
+      "x": 789.84,
+      "y": 139,
+      "width": 121.68,
+      "height": 19,
+      "fill": "#00786F",
+      "stroke": "#00786F",
+      "text_color": "#162E49",
+      "font_size": 18,
+      "shape": "rounded"
+    },
+    {
+      "id": "n26",
+      "label": " ",
+      "x": 744.08,
+      "y": 230,
+      "width": 30.16,
+      "height": 19,
+      "fill": "#375AA6",
+      "stroke": "#375AA6",
+      "text_color": "#162E49",
+      "font_size": 18,
+      "shape": "rounded"
+    },
+    {
+      "id": "n27",
+      "label": " ",
+      "x": 749.8,
+      "y": 266,
+      "width": 41.6,
+      "height": 19,
+      "fill": "#00786F",
+      "stroke": "#00786F",
+      "text_color": "#162E49",
+      "font_size": 18,
+      "shape": "rounded"
+    }
+  ],
+  "edges": [],
+  "labels": [
+    {
+      "text": "Example: need P2 and P3",
+      "x": 4,
+      "y": 75,
+      "font_size": 18,
+      "color": "#162E49",
+      "anchor": "start"
+    },
+    {
+      "text": "BM25",
+      "x": 4,
+      "y": 104,
+      "font_size": 19,
+      "color": "#375AA6",
+      "anchor": "start"
+    },
+    {
+      "text": "partial",
+      "x": 272,
+      "y": 104,
+      "font_size": 17,
+      "color": "#375AA6",
+      "anchor": "end"
+    },
+    {
+      "text": "anchors",
+      "x": 68,
+      "y": 177,
+      "font_size": 16,
+      "color": "#576A7C",
+      "anchor": "middle"
+    },
+    {
+      "text": "added",
+      "x": 206,
+      "y": 177,
+      "font_size": 16,
+      "color": "#576A7C",
+      "anchor": "middle"
+    },
+    {
+      "text": "Context",
+      "x": 4,
+      "y": 205,
+      "font_size": 19,
+      "color": "#00786F",
+      "anchor": "start"
+    },
+    {
+      "text": "complete",
+      "x": 272,
+      "y": 205,
+      "font_size": 17,
+      "color": "#00786F",
+      "anchor": "end"
+    },
+    {
+      "text": "anchors",
+      "x": 68,
+      "y": 278,
+      "font_size": 16,
+      "color": "#576A7C",
+      "anchor": "middle"
+    },
+    {
+      "text": "added",
+      "x": 206,
+      "y": 278,
+      "font_size": 16,
+      "color": "#576A7C",
+      "anchor": "middle"
+    },
+    {
+      "text": "Color marks required evidence.",
+      "x": 4,
+      "y": 318,
+      "font_size": 16,
+      "color": "#576A7C",
+      "anchor": "start"
+    },
+    {
+      "text": "BM25 rows",
+      "x": 300,
+      "y": 75,
+      "font_size": 17,
+      "color": "#375AA6",
+      "anchor": "start"
+    },
+    {
+      "text": "Context columns",
+      "x": 625,
+      "y": 75,
+      "font_size": 17,
+      "color": "#00786F",
+      "anchor": "end"
+    },
+    {
+      "text": "None",
+      "x": 418,
+      "y": 109,
+      "font_size": 17,
+      "color": "#162E49",
+      "anchor": "middle"
+    },
+    {
+      "text": "None",
+      "x": 369,
+      "y": 149,
+      "font_size": 17,
+      "color": "#162E49",
+      "anchor": "end"
+    },
+    {
+      "text": "Partial",
+      "x": 499,
+      "y": 109,
+      "font_size": 17,
+      "color": "#162E49",
+      "anchor": "middle"
+    },
+    {
+      "text": "Partial",
+      "x": 369,
+      "y": 204,
+      "font_size": 17,
+      "color": "#162E49",
+      "anchor": "end"
+    },
+    {
+      "text": "Full",
+      "x": 580,
+      "y": 109,
+      "font_size": 17,
+      "color": "#162E49",
+      "anchor": "middle"
+    },
+    {
+      "text": "Full",
+      "x": 369,
+      "y": 259,
+      "font_size": 17,
+      "color": "#162E49",
+      "anchor": "end"
+    },
+    {
+      "text": "Improved",
+      "x": 300,
+      "y": 318,
+      "font_size": 17,
+      "color": "#00786F",
+      "anchor": "start"
+    },
+    {
+      "text": "Declined",
+      "x": 462,
+      "y": 318,
+      "font_size": 17,
+      "color": "#AD471F",
+      "anchor": "middle"
+    },
+    {
+      "text": "Unchanged",
+      "x": 622,
+      "y": 318,
+      "font_size": 17,
+      "color": "#576A7C",
+      "anchor": "end"
+    },
+    {
+      "text": "Any evidence",
+      "x": 650,
+      "y": 73,
+      "font_size": 19,
+      "color": "#162E49",
+      "anchor": "start"
+    },
+    {
+      "text": "BM25",
+      "x": 650,
+      "y": 109,
+      "font_size": 17,
+      "color": "#375AA6",
+      "anchor": "start"
+    },
+    {
+      "text": "136",
+      "x": 881.44,
+      "y": 109,
+      "font_size": 18,
+      "color": "#375AA6",
+      "anchor": "start"
+    },
+    {
+      "text": "Context",
+      "x": 650,
+      "y": 145,
+      "font_size": 17,
+      "color": "#00786F",
+      "anchor": "start"
+    },
+    {
+      "text": "117",
+      "x": 861.6800000000001,
+      "y": 145,
+      "font_size": 18,
+      "color": "#00786F",
+      "anchor": "start"
+    },
+    {
+      "text": "Complete set",
+      "x": 650,
+      "y": 200,
+      "font_size": 19,
+      "color": "#162E49",
+      "anchor": "start"
+    },
+    {
+      "text": "BM25",
+      "x": 650,
+      "y": 236,
+      "font_size": 17,
+      "color": "#375AA6",
+      "anchor": "start"
+    },
+    {
+      "text": "29",
+      "x": 770.16,
+      "y": 236,
+      "font_size": 18,
+      "color": "#375AA6",
+      "anchor": "start"
+    },
+    {
+      "text": "Context",
+      "x": 650,
+      "y": 272,
+      "font_size": 17,
+      "color": "#00786F",
+      "anchor": "start"
+    },
+    {
+      "text": "40",
+      "x": 781.6,
+      "y": 272,
+      "font_size": 18,
+      "color": "#00786F",
+      "anchor": "start"
+    },
+    {
+      "text": "211 multi-paragraph questions",
+      "x": 650,
+      "y": 318,
+      "font_size": 16,
+      "color": "#576A7C",
+      "anchor": "start"
+    }
+  ]
+}

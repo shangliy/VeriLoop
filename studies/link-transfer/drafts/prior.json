@@ -1,0 +1,16 @@
+[
+  {
+    "question": "Do literal title links increase complete pair retrieval by 5pp across two new benchmarks?",
+    "scope": "prospective",
+    "prediction": 0.54,
+    "outcome": "pass",
+    "lesson": "BM25 plus literal title links improves complete pair hit by 11 and 50.83 points on provided pools."
+  },
+  {
+    "question": "Can one real competing title reverse the sign of cross-encoder link utility on both datasets?",
+    "scope": "prospective",
+    "prediction": 0.08,
+    "outcome": "fail",
+    "lesson": "Matched cross-encoder advantage changes sign only on MuSiQue with interval spanning zero. 2Wiki still positive."
+  }
+]

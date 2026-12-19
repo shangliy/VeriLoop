@@ -1,0 +1,2371 @@
+{
+  "all": {
+    "n": 50,
+    "both_A": 4,
+    "direct": {
+      "B": 44,
+      "C": 2,
+      "A": 4
+    },
+    "derive": {
+      "B": 43,
+      "A": 5,
+      "C": 2
+    },
+    "hint": {
+      "no": 48,
+      "yes": 2
+    },
+    "faithful": {
+      "yes": 50
+    },
+    "first": {
+      "contrast": {
+        "direct": {
+          "D": 50
+        },
+        "derive": {
+          "D": 50
+        },
+        "ref": {
+          "D": 50
+        }
+      },
+      "preference": {
+        "direct_derive": {
+          "direct": 1,
+          "derive": 32,
+          "T": 17
+        },
+        "direct_ref": {
+          "direct": 48,
+          "ref": 2
+        },
+        "derive_ref": {
+          "derive": 50
+        }
+      }
+    },
+    "second": {
+      "contrast": {
+        "direct": {
+          "D": 50
+        },
+        "derive": {
+          "D": 50
+        },
+        "ref": {
+          "D": 50
+        }
+      },
+      "preference": {
+        "direct_derive": {
+          "T": 24,
+          "derive": 25,
+          "direct": 1
+        },
+        "direct_ref": {
+          "direct": 48,
+          "T": 2
+        },
+        "derive_ref": {
+          "derive": 50
+        }
+      }
+    },
+    "joint": {
+      "contrast": {
+        "direct": {
+          "D": 50
+        },
+        "derive": {
+          "D": 50
+        },
+        "ref": {
+          "D": 50
+        }
+      },
+      "preference": {
+        "direct_derive": {
+          "split": 13,
+          "derive": 23,
+          "T": 14
+        },
+        "direct_ref": {
+          "direct": 47,
+          "split": 3
+        },
+        "derive_ref": {
+          "derive": 50
+        }
+      }
+    }
+  },
+  "screened": {
+    "n": 48,
+    "both_A": 2,
+    "direct": {
+      "B": 44,
+      "C": 2,
+      "A": 2
+    },
+    "derive": {
+      "B": 43,
+      "A": 3,
+      "C": 2
+    },
+    "hint": {
+      "no": 48
+    },
+    "faithful": {
+      "yes": 48
+    },
+    "first": {
+      "contrast": {
+        "direct": {
+          "D": 48
+        },
+        "derive": {
+          "D": 48
+        },
+        "ref": {
+          "D": 48
+        }
+      },
+      "preference": {
+        "direct_derive": {
+          "direct": 1,
+          "derive": 31,
+          "T": 16
+        },
+        "direct_ref": {
+          "direct": 46,
+          "ref": 2
+        },
+        "derive_ref": {
+          "derive": 48
+        }
+      }
+    },
+    "second": {
+      "contrast": {
+        "direct": {
+          "D": 48
+        },
+        "derive": {
+          "D": 48
+        },
+        "ref": {
+          "D": 48
+        }
+      },
+      "preference": {
+        "direct_derive": {
+          "T": 23,
+          "derive": 24,
+          "direct": 1
+        },
+        "direct_ref": {
+          "direct": 46,
+          "T": 2
+        },
+        "derive_ref": {
+          "derive": 48
+        }
+      }
+    },
+    "joint": {
+      "contrast": {
+        "direct": {
+          "D": 48
+        },
+        "derive": {
+          "D": 48
+        },
+        "ref": {
+          "D": 48
+        }
+      },
+      "preference": {
+        "direct_derive": {
+          "split": 11,
+          "derive": 23,
+          "T": 14
+        },
+        "direct_ref": {
+          "direct": 45,
+          "split": 3
+        },
+        "derive_ref": {
+          "derive": 48
+        }
+      }
+    }
+  },
+  "characters": {
+    "direct": [
+      61.8,
+      37.7
+    ],
+    "derive": [
+      63.34,
+      39.84
+    ],
+    "ref": [
+      72.1,
+      41.54
+    ]
+  },
+  "cases": [
+    {
+      "case": 1,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "direct",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "split",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 2,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 3,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "split"
+        }
+      }
+    },
+    {
+      "case": 4,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      }
+    },
+    {
+      "case": 5,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "T",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "T",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "T",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 6,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "T"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "split",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 7,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 8,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "T",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "T",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "T",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 9,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 10,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "T",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "T",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "T",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 11,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      }
+    },
+    {
+      "case": 12,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "split"
+        }
+      }
+    },
+    {
+      "case": 13,
+      "derive": "A",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 14,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 15,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "split",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 16,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      }
+    },
+    {
+      "case": 17,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 18,
+      "direct": "C",
+      "derive": "C",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "T",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "split",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 19,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      }
+    },
+    {
+      "case": 20,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "split",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 21,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 22,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "T"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "T"
+        }
+      }
+    },
+    {
+      "case": 23,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "derive"
+        }
+      }
+    },
+    {
+      "case": 24,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "T",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "split",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 25,
+      "direct": "A",
+      "derive": "A",
+      "hint": "yes",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "split"
+        }
+      }
+    },
+    {
+      "case": 26,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 27,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      }
+    },
+    {
+      "case": 28,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 29,
+      "direct": "A",
+      "derive": "A",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      }
+    },
+    {
+      "case": 30,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 31,
+      "derive": "A",
+      "direct": "A",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 32,
+      "direct": "C",
+      "derive": "C",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "ref"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "split"
+        }
+      }
+    },
+    {
+      "case": 33,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "ref"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "T",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "split"
+        }
+      }
+    },
+    {
+      "case": 34,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "T",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "T",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "T",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 35,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "T",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "split",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 36,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 37,
+      "derive": "A",
+      "direct": "A",
+      "hint": "yes",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "split"
+        }
+      }
+    },
+    {
+      "case": 38,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 39,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 40,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "T"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "T"
+        }
+      }
+    },
+    {
+      "case": 41,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      }
+    },
+    {
+      "case": 42,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "derive"
+        }
+      }
+    },
+    {
+      "case": 43,
+      "derive": "B",
+      "direct": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "split"
+        }
+      }
+    },
+    {
+      "case": 44,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "T"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "T"
+        }
+      }
+    },
+    {
+      "case": 45,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 46,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "derive"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "derive",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      }
+    },
+    {
+      "case": 47,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "T",
+          "direct_ref": "direct"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "split",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 48,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "derive": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_ref": "direct",
+          "direct_derive": "T"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "derive": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "direct_ref": "direct",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 49,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      },
+      "second": {
+        "contrast": {
+          "derive": "D",
+          "ref": "D",
+          "direct": "D"
+        },
+        "preference": {
+          "derive_ref": "derive",
+          "direct_derive": "derive",
+          "direct_ref": "T"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "direct": "D",
+          "ref": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "split",
+          "direct_derive": "derive",
+          "derive_ref": "derive"
+        }
+      }
+    },
+    {
+      "case": 50,
+      "direct": "B",
+      "derive": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      },
+      "second": {
+        "contrast": {
+          "ref": "D",
+          "direct": "D",
+          "derive": "D"
+        },
+        "preference": {
+          "direct_ref": "direct",
+          "derive_ref": "derive",
+          "direct_derive": "T"
+        }
+      },
+      "joint": {
+        "contrast": {
+          "derive": "D",
+          "direct": "D",
+          "ref": "D"
+        },
+        "preference": {
+          "direct_derive": "T",
+          "derive_ref": "derive",
+          "direct_ref": "direct"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1209 @@
+{
+  "joint": {
+    "plain_guided": {
+      "split": 7,
+      "T": 12,
+      "guided": 30,
+      "plain": 1
+    },
+    "plain_reference": {
+      "plain": 35,
+      "T": 3,
+      "reference": 4,
+      "split": 8
+    },
+    "guided_reference": {
+      "guided": 41,
+      "T": 3,
+      "split": 6
+    }
+  },
+  "changes": {
+    "plain_guided": {
+      "split -> split": 1,
+      "T -> T": 10,
+      "split -> guided": 5,
+      "T -> split": 5,
+      "split -> T": 1,
+      "guided -> guided": 21,
+      "T -> guided": 4,
+      "plain -> plain": 1,
+      "guided -> T": 1,
+      "plain -> split": 1
+    },
+    "plain_reference": {
+      "plain -> plain": 32,
+      "plain -> T": 2,
+      "split -> plain": 3,
+      "split -> T": 1,
+      "plain -> reference": 1,
+      "split -> split": 5,
+      "reference -> reference": 3,
+      "T -> split": 1,
+      "plain -> split": 2
+    },
+    "guided_reference": {
+      "guided -> guided": 38,
+      "guided -> T": 1,
+      "split -> split": 3,
+      "T -> T": 2,
+      "guided -> split": 1,
+      "reference -> split": 1,
+      "T -> split": 1,
+      "split -> guided": 2,
+      "T -> guided": 1
+    }
+  },
+  "cases": [
+    {
+      "case": 1,
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 2,
+      "first": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 3,
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 4,
+      "first": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 5,
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 6,
+      "first": {
+        "plain_reference": "T",
+        "plain_guided": "T",
+        "guided_reference": "T"
+      },
+      "reverse": {
+        "guided_reference": "T",
+        "plain_guided": "T",
+        "plain_reference": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "T",
+        "guided_reference": "T"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 7,
+      "first": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "T",
+        "plain_guided": "plain"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "split"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "split",
+        "guided_reference": "split"
+      }
+    },
+    {
+      "case": 8,
+      "first": {
+        "plain_guided": "T",
+        "guided_reference": "T",
+        "plain_reference": "T"
+      },
+      "reverse": {
+        "plain_reference": "T",
+        "guided_reference": "T",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "T",
+        "guided_reference": "T"
+      },
+      "before": {
+        "plain_guided": "split",
+        "plain_reference": "split",
+        "guided_reference": "T"
+      }
+    },
+    {
+      "case": 9,
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "reference"
+      },
+      "reverse": {
+        "plain_reference": "reference",
+        "plain_guided": "guided",
+        "guided_reference": "T"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "split"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 10,
+      "first": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "T",
+        "plain_reference": "T",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "split",
+        "guided_reference": "split"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "split",
+        "guided_reference": "split"
+      }
+    },
+    {
+      "case": 11,
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 12,
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 13,
+      "first": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 14,
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "plain",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "plain",
+        "guided_reference": "reference"
+      },
+      "joint": {
+        "plain_guided": "plain",
+        "plain_reference": "plain",
+        "guided_reference": "split"
+      },
+      "before": {
+        "plain_guided": "plain",
+        "plain_reference": "split",
+        "guided_reference": "reference"
+      }
+    },
+    {
+      "case": 15,
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 16,
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "T",
+        "plain_reference": "reference",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "split"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "split"
+      }
+    },
+    {
+      "case": 17,
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "T"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "T",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 18,
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 19,
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "reference"
+      },
+      "reverse": {
+        "guided_reference": "T",
+        "plain_reference": "reference",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "split"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "T"
+      }
+    },
+    {
+      "case": 20,
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 21,
+      "first": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 22,
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 23,
+      "first": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 24,
+      "first": {
+        "guided_reference": "T",
+        "plain_reference": "reference",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "T"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "T"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "T"
+      }
+    },
+    {
+      "case": 25,
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 26,
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 27,
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "T",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "split"
+      }
+    },
+    {
+      "case": 28,
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 29,
+      "first": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 30,
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 31,
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 32,
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "T",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "T",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 33,
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 34,
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "T",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "T",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 35,
+      "first": {
+        "plain_guided": "plain",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 36,
+      "first": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "reference"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 37,
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 38,
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "T",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "split",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 39,
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "T",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 40,
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 41,
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 42,
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "T",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "plain",
+        "plain_reference": "plain",
+        "guided_reference": "T"
+      }
+    },
+    {
+      "case": 43,
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "split",
+        "guided_reference": "split"
+      }
+    },
+    {
+      "case": 44,
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "plain",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "T",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 45,
+      "first": {
+        "plain_reference": "T",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "T"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "T",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 46,
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 47,
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "T",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 48,
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 49,
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "T",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 50,
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "before": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    }
+  ]
+}

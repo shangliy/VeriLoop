@@ -1,0 +1,91 @@
+{
+  "systems": {
+    "GAMA_benchmark": {
+      "eligible": 98,
+      "quota": 10,
+      "failures": 16,
+      "peer_errors": 1.0,
+      "duration": 0.0,
+      "four_hour": 1.652174,
+      "peer_duration": 1.0,
+      "random": 1.632653,
+      "focal_combined": 1.0,
+      "augmented": 1.0
+    },
+    "H2OAutoML": {
+      "eligible": 102,
+      "quota": 11,
+      "failures": 0,
+      "peer_errors": 0.0,
+      "duration": 0.0,
+      "four_hour": 0.0,
+      "peer_duration": 0.0,
+      "random": 0.0,
+      "focal_combined": 0.0,
+      "augmented": 0.0
+    },
+    "flaml": {
+      "eligible": 100,
+      "quota": 10,
+      "failures": 0,
+      "peer_errors": 0.0,
+      "duration": 0.0,
+      "four_hour": 0.0,
+      "peer_duration": 0.0,
+      "random": 0.0,
+      "focal_combined": 0.0,
+      "augmented": 0.0
+    },
+    "lightautoml": {
+      "eligible": 95,
+      "quota": 10,
+      "failures": 0,
+      "peer_errors": 0.0,
+      "duration": 0.0,
+      "four_hour": 0.0,
+      "peer_duration": 0.0,
+      "random": 0.0,
+      "focal_combined": 0.0,
+      "augmented": 0.0
+    },
+    "mljarsupervised_benchmark": {
+      "eligible": 88,
+      "quota": 9,
+      "failures": 3,
+      "peer_errors": 1.0,
+      "duration": 1.0,
+      "four_hour": 1.119048,
+      "peer_duration": 1.0,
+      "random": 0.306818,
+      "focal_combined": 2.0,
+      "augmented": 2.0
+    },
+    "TPOT": {
+      "eligible": 90,
+      "quota": 9,
+      "failures": 15,
+      "peer_errors": 1.666667,
+      "duration": 5.0,
+      "four_hour": 4.517647,
+      "peer_duration": 4.0,
+      "random": 1.5,
+      "focal_combined": 6.0,
+      "augmented": 4.0
+    }
+  },
+  "total": {
+    "eligible": 573,
+    "quota": 59,
+    "failures": 34,
+    "peer_errors": 3.666667,
+    "duration": 6.0,
+    "four_hour": 7.288869,
+    "peer_duration": 6.0,
+    "random": 3.439471,
+    "focal_combined": 9.0,
+    "augmented": 7.0
+  },
+  "comparator": "four_hour",
+  "wins": 0,
+  "screen_pass": false
+}

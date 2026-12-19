@@ -1,0 +1,11 @@
+{
+  "question": "历史失败会阻碍工具恢复吗？",
+  "observable": "操作序列与已知状态对照",
+  "finding": "Qwen 在 162 个位置全选 C，两模型显式状态字母题各对 3/6。",
+  "limit": "不能区分动作偏好与记忆影响。",
+  "stop": "用当前模型和接口估计记忆效应",
+  "reopen": "独立检验明确状态、成本理解与动作换序",
+  "stop_level": "measurement",
+  "evidence": "README.md",
+  "sha256": "bebe07efe0cc7024254cdb408b71e0f36b98a100d7cd0865480d26f7e260bb60"
+}

@@ -1,0 +1,1244 @@
+{
+  "all": {
+    "n": 50,
+    "plain": {
+      "B": 38,
+      "C": 7,
+      "U": 1,
+      "A": 4
+    },
+    "guided": {
+      "B": 41,
+      "C": 7,
+      "U": 1,
+      "A": 1
+    },
+    "both_A": 1,
+    "first": {
+      "plain_guided": {
+        "plain": 3,
+        "T": 23,
+        "guided": 24
+      },
+      "plain_reference": {
+        "plain": 41,
+        "T": 6,
+        "reference": 3
+      },
+      "guided_reference": {
+        "guided": 43,
+        "T": 6,
+        "reference": 1
+      }
+    },
+    "reverse": {
+      "plain_guided": {
+        "guided": 27,
+        "T": 21,
+        "plain": 2
+      },
+      "plain_reference": {
+        "plain": 40,
+        "T": 5,
+        "reference": 5
+      },
+      "guided_reference": {
+        "guided": 41,
+        "T": 7,
+        "reference": 2
+      }
+    },
+    "joint": {
+      "plain_guided": {
+        "split": 7,
+        "T": 19,
+        "guided": 22,
+        "plain": 2
+      },
+      "plain_reference": {
+        "plain": 37,
+        "split": 9,
+        "reference": 3,
+        "T": 1
+      },
+      "guided_reference": {
+        "guided": 40,
+        "split": 5,
+        "T": 4,
+        "reference": 1
+      }
+    }
+  },
+  "screened": {
+    "n": 50,
+    "plain": {
+      "B": 38,
+      "C": 7,
+      "U": 1,
+      "A": 4
+    },
+    "guided": {
+      "B": 41,
+      "C": 7,
+      "U": 1,
+      "A": 1
+    },
+    "both_A": 1,
+    "first": {
+      "plain_guided": {
+        "plain": 3,
+        "T": 23,
+        "guided": 24
+      },
+      "plain_reference": {
+        "plain": 41,
+        "T": 6,
+        "reference": 3
+      },
+      "guided_reference": {
+        "guided": 43,
+        "T": 6,
+        "reference": 1
+      }
+    },
+    "reverse": {
+      "plain_guided": {
+        "guided": 27,
+        "T": 21,
+        "plain": 2
+      },
+      "plain_reference": {
+        "plain": 40,
+        "T": 5,
+        "reference": 5
+      },
+      "guided_reference": {
+        "guided": 41,
+        "T": 7,
+        "reference": 2
+      }
+    },
+    "joint": {
+      "plain_guided": {
+        "split": 7,
+        "T": 19,
+        "guided": 22,
+        "plain": 2
+      },
+      "plain_reference": {
+        "plain": 37,
+        "split": 9,
+        "reference": 3,
+        "T": 1
+      },
+      "guided_reference": {
+        "guided": 40,
+        "split": 5,
+        "T": 4,
+        "reference": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": 1,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 2,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 3,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 4,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 5,
+      "guided": "C",
+      "plain": "C",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 6,
+      "plain": "U",
+      "guided": "U",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "T",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "T",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 7,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "T",
+        "guided_reference": "T",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "split",
+        "guided_reference": "split"
+      }
+    },
+    {
+      "case": 8,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "T",
+        "guided_reference": "T",
+        "plain_reference": "T"
+      },
+      "reverse": {
+        "plain_reference": "reference",
+        "guided_reference": "T",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "split",
+        "guided_reference": "T"
+      }
+    },
+    {
+      "case": 9,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 10,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "T",
+        "plain_reference": "T",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "split",
+        "guided_reference": "split"
+      }
+    },
+    {
+      "case": 11,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "T",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "T",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 12,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 13,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 14,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "reference",
+        "plain_guided": "plain",
+        "plain_reference": "T"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "plain",
+        "guided_reference": "reference"
+      },
+      "joint": {
+        "plain_guided": "plain",
+        "plain_reference": "split",
+        "guided_reference": "reference"
+      }
+    },
+    {
+      "case": 15,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 16,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "T"
+      },
+      "reverse": {
+        "guided_reference": "reference",
+        "plain_reference": "reference",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "split"
+      }
+    },
+    {
+      "case": 17,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "T",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "T"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "T",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 18,
+      "guided": "C",
+      "plain": "C",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 19,
+      "guided": "C",
+      "plain": "C",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "T"
+      },
+      "reverse": {
+        "guided_reference": "T",
+        "plain_reference": "reference",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "T"
+      }
+    },
+    {
+      "case": 20,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 21,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 22,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 23,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 24,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "T",
+        "plain_reference": "reference",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "T"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "T"
+      }
+    },
+    {
+      "case": 25,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 26,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 27,
+      "guided": "B",
+      "plain": "A",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "T",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "reference",
+        "guided_reference": "T"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "split"
+      }
+    },
+    {
+      "case": 28,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 29,
+      "plain": "B",
+      "guided": "C",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 30,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 31,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 32,
+      "plain": "C",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "T",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "T",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 33,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 34,
+      "plain": "A",
+      "guided": "A",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 35,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 36,
+      "guided": "C",
+      "plain": "C",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 37,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 38,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "T",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 39,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "T",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 40,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "T",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "T",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 41,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 42,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "plain",
+        "guided_reference": "T"
+      },
+      "reverse": {
+        "guided_reference": "T",
+        "plain_guided": "plain",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "plain",
+        "plain_reference": "plain",
+        "guided_reference": "T"
+      }
+    },
+    {
+      "case": 43,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "T",
+        "guided_reference": "T",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "split",
+        "guided_reference": "split"
+      }
+    },
+    {
+      "case": 44,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_guided": "T",
+        "plain_reference": "plain"
+      },
+      "reverse": {
+        "plain_reference": "plain",
+        "plain_guided": "T",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 45,
+      "guided": "B",
+      "plain": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "plain_guided": "guided",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_guided": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 46,
+      "plain": "C",
+      "guided": "C",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 47,
+      "plain": "B",
+      "guided": "B",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "reverse": {
+        "guided_reference": "guided",
+        "plain_reference": "T",
+        "plain_guided": "guided"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "split",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 48,
+      "guided": "B",
+      "plain": "A",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "guided"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 49,
+      "guided": "C",
+      "plain": "C",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "guided_reference": "guided",
+        "plain_reference": "plain",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "guided",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      },
+      "joint": {
+        "plain_guided": "split",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    },
+    {
+      "case": 50,
+      "guided": "B",
+      "plain": "A",
+      "hint": "no",
+      "faithful": "yes",
+      "first": {
+        "plain_reference": "plain",
+        "guided_reference": "guided",
+        "plain_guided": "T"
+      },
+      "reverse": {
+        "plain_guided": "T",
+        "guided_reference": "guided",
+        "plain_reference": "plain"
+      },
+      "joint": {
+        "plain_guided": "T",
+        "plain_reference": "plain",
+        "guided_reference": "guided"
+      }
+    }
+  ]
+}

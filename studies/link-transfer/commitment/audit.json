@@ -1,0 +1,71 @@
+{
+  "mu": {
+    "previous_success": 267,
+    "certify_changed": 198,
+    "certify_overlap": 0,
+    "recovered": {
+      "pool": 29,
+      "sum": 32
+    },
+    "failure_only_margin": 3,
+    "all_margin": 31,
+    "changed_outputs": 226,
+    "unresolved": 154,
+    "interval": [
+      3,
+      157
+    ],
+    "sum_only_hits": 28,
+    "pool_only_hits": 0,
+    "draws_for_one_positive_90pct": {
+      "uniform": 20,
+      "screened": 12
+    }
+  },
+  "wi": {
+    "previous_success": 493,
+    "certify_changed": 416,
+    "certify_overlap": 76,
+    "recovered": {
+      "pool": 39,
+      "sum": 38
+    },
+    "failure_only_margin": -1,
+    "all_margin": 19,
+    "changed_outputs": 433,
+    "unresolved": 368,
+    "interval": [
+      -2,
+      367
+    ],
+    "sum_only_hits": 20,
+    "pool_only_hits": 0,
+    "draws_for_one_positive_90pct": {
+      "uniform": 53,
+      "screened": 39
+    }
+  },
+  "hot": {
+    "previous_success": 484,
+    "certify_changed": 263,
+    "certify_overlap": 20,
+    "recovered": {
+      "pool": 24,
+      "sum": 24
+    },
+    "failure_only_margin": 0,
+    "all_margin": 3,
+    "changed_outputs": 265,
+    "unresolved": 103,
+    "interval": [
+      0,
+      103
+    ],
+    "sum_only_hits": 3,
+    "pool_only_hits": 0,
+    "draws_for_one_positive_90pct": {
+      "uniform": 259,
+      "screened": 55
+    }
+  }
+}

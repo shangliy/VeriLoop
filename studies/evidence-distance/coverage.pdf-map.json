@@ -1,0 +1,50 @@
+[
+  {
+    "sha256": "19c191a796a81ed2edc71d14e431819f795a7d475fbead8a7a56ff1fc485b406",
+    "page": 4,
+    "header": "Split Endpoint or step Before After Change (pp)",
+    "label": "Test Any evidence",
+    "contrast": "邻段策略减 BM25",
+    "population": "QASPER Test",
+    "conditions": "多段题",
+    "budget": "六段",
+    "metric": "Any evidence",
+    "unit": "问题"
+  },
+  {
+    "sha256": "19c191a796a81ed2edc71d14e431819f795a7d475fbead8a7a56ff1fc485b406",
+    "page": 4,
+    "header": "Split Endpoint or step Before After Change (pp)",
+    "label": "Test Complete set",
+    "contrast": "邻段策略减 BM25",
+    "population": "QASPER Test",
+    "conditions": "多段题",
+    "budget": "六段",
+    "metric": "Complete set",
+    "unit": "问题"
+  },
+  {
+    "sha256": "19c191a796a81ed2edc71d14e431819f795a7d475fbead8a7a56ff1fc485b406",
+    "page": 4,
+    "header": "Split Endpoint or step Before After Change (pp)",
+    "label": "Train Any evidence",
+    "contrast": "邻段策略减 BM25",
+    "population": "QASPER Train",
+    "conditions": "多段题",
+    "budget": "六段",
+    "metric": "Any evidence",
+    "unit": "问题"
+  },
+  {
+    "sha256": "19c191a796a81ed2edc71d14e431819f795a7d475fbead8a7a56ff1fc485b406",
+    "page": 4,
+    "header": "Split Endpoint or step Before After Change (pp)",
+    "label": "Train Complete set",
+    "contrast": "邻段策略减 BM25",
+    "population": "QASPER Train",
+    "conditions": "多段题",
+    "budget": "六段",
+    "metric": "Complete set",
+    "unit": "问题"
+  }
+]

@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,top=0.9in,bottom=0.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newtxtext,newtxmath,microtype,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[font=small,labelfont=bf]{caption}
+\definecolor{ink}{HTML}{005B78}
+\usepackage[colorlinks,allcolors=ink,pdftitle={When Retrieval Metrics Disagree}]{hyperref}
+\input{values}
+\makeatletter\let\tableinput\@@input\makeatother
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\huge\bfseries When Retrieval Metrics Disagree\par}
+\vspace{5pt}
+{\Large Finding One Supporting Paragraph or Finding Them All?\par}
+\vspace{8pt}
+Anonymous authors
+\end{center}
+
+\begin{abstract}
+Which retrieval system should a scientist use to check a claim? The answer can reverse even when the questions, documents and reading budget stay fixed. On 211 QASPER questions requiring multiple paragraphs, BM25 finds at least one supporting paragraph for 136 questions. Replacing up to three of its six hits with nearby paragraphs lowers that count to 117, yet raises complete evidence coverage from 29 to 40. All 17 newly completed cases already had a partial match under BM25. The same reversal appears on a second split. A comparison with random paragraphs from the same sections suggests that local adjacency accounts for part of the gain. We derive how much credit for partial evidence would reverse the choice and show why the result changes when questions with single-paragraph answers enter the evaluation.
+\end{abstract}
+
+\section{Introduction}
+Does the new method improve accuracy on every dataset? A scientist searching a paper finds a paragraph reporting a higher average score. The next paragraph names two datasets on which accuracy fell. A search engine that returns the first paragraph has found relevant evidence, yet the second paragraph settles the question.
+
+A search benchmark can reward either outcome. Counting questions with any supporting passage favors a system that reaches many questions. Requiring a complete evidence set rewards a system that spends extra slots on a question it has already reached. How often does that distinction change which system wins?
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{framework.pdf}
+\caption{A ranking reversal at six paragraphs. Left, a schematic question requires P2 and P3. Both policies keep three anchors. Center, each of 211 real test questions contributes to one cell. For example, 17 move from partial to full coverage and 27 from partial to none. Right, scoring those same outputs by either endpoint selects a different winner.}
+\label{fig:framework}
+\end{figure}
+
+Figure~\ref{fig:framework} shows why the distinction matters. The neighborhood policy finishes some evidence sets that BM25 starts, but it also loses the last supporting paragraph on other questions. We measure both changes for each question, derive the decision implied by different values of partial evidence, and test whether choosing an immediate neighbor offers an advantage over choosing another paragraph in the same section.
+\clearpage
+\section{Evidence retrieval as a choice between objectives}
+
+\subsection{What existing evaluations measure}
+Evidence annotations make several distinct retrieval objectives observable. FEVER links factual judgments to supporting or refuting evidence \cite{fever}. HotpotQA provides supporting facts across documents \cite{hot}, and SciFact asks for the rationale behind scientific claim verification \cite{sci}. QASPER supplies alternative annotations within a research paper \cite{dasigi}. A single paper can therefore furnish multiple acceptable ways to answer one question. Counting fragments across those alternatives can overstate how many complete answers a reader could check.
+
+Banerjee et al.~\cite{ban} show that retrieving some relevant text is easier than retrieving all required text on multi-fact questions. A gap between those scores is inevitable whenever partial matches exist. Our question concerns \emph{comparisons between policies}. A large gap for each policy is compatible with either the same ordering or opposite orderings across metrics. Paired outcomes reveal which changes produce a reversal.
+
+\subsection{How a fixed budget creates a trade-off}
+A retriever can rank passages independently using sparse or dense representations \cite{bm,dpr}, condition its next search on earlier passages \cite{feldman}, or score sets of complementary passages jointly \cite{song}. Graph-based selection also allocates limited space across related chunks \cite{spect}. We isolate the allocation decision by keeping the highest ranked hits fixed and varying how the remaining slots are filled.
+
+Document structure gives a retriever several ways to allocate those slots. Buchmann et al.~\cite{doc} study the structure learned by long-document encoders. Huang et al.~\cite{huang} incorporate hierarchy into retrieval. Yoo and Kwon~\cite{yoo} measure how widely evidence is dispersed in embedding space. Here distance is the number of positions between paragraphs within a section. Sampling within that section lets us compare immediate neighbors with other paragraphs under the same section allocation.
+
+\subsection{A decision rule for partial evidence}
+For a question $q$, let $\mathcal E_q$ contain its usable evidence sets. Given the returned paragraphs $S$, define
+\[
+ A_q(S)=\mathbf 1\{S\cap(\cup_{E\in\mathcal E_q}E)\ne\varnothing\},\qquad
+ F_q(S)=\mathbf 1\{\exists E\in\mathcal E_q:\ E\subseteq S\}.
+\]
+A complete set always implies a hit. The three possible outcomes are therefore no hit, partial coverage and full coverage. Give them values $0$, $\lambda$ and $1$ respectively, where $0\leq\lambda\leq1$. Let $\Delta A$ and $\Delta F$ denote differences in mean hit and completion rates between two policies. Their mean utility difference is
+\begin{equation}
+\Delta U(\lambda)=(1-\lambda)\Delta F+\lambda\Delta A .
+\label{eq:value}
+\end{equation}
+The difference $A_q-F_q$ picks out exactly the questions for which the retriever found some support but left every alternative incomplete. If $\Delta F>0$ and $\Delta A<0$, the preferred policy switches at $\lambda^*=\Delta F/(\Delta F-\Delta A)$. This threshold describes the preferences consistent with each choice. Estimating what partial evidence is worth to a reader requires a separate experiment.
+\clearpage
+\section{Experimental design}
+\subsection{Questions and evidence sets}
+We use QASPER v0.3, where researchers wrote questions from paper titles and abstracts and other readers supplied answers and evidence \cite{dasigi}. We index nonempty body paragraphs in section order. An annotation qualifies when its answer is answerable and each evidence string maps uniquely to one paragraph after whitespace normalization. A missing figure or a duplicate paragraph can exclude an entire annotation. We deduplicate mapped sets and accept any complete alternative.
+
+Of 3,554 test annotations, 2,607 map completely, 503 have missing or ambiguous matches, 366 are unanswerable and 78 have empty evidence. This leaves \Eligible{} of 1,451 questions from 402 of 416 papers. On train, 1,903 of 2,675 annotations map, leaving 1,855 of 2,593 questions from 797 of 888 papers. We designate a question as \emph{Multi} if every mapped set needs at least two paragraphs. The test split contains 211 such questions from 156 papers and train contains 544 from 395 papers. All remaining eligible questions have at least one single-paragraph alternative.
+
+\subsection{Four ways to fill six slots}
+We score positive lexical matches within each paper using BM25 \cite{bm}, $k_1=1.2$ and $b=0.75$. We case-fold, tokenize words and numbers, filter stop words and count each query term once. For document frequency $f$ among $N$ paragraphs, its weight is $\log(1+(N-f+0.5)/(f+0.5))$. Original paragraph order breaks ties. BM25 returns at most six hits. We use the first three available hits as shared anchors.
+
+The two neighborhood policies consider unselected immediate neighbors in the same section. \emph{Plain} visits anchors in rank order, next paragraph before previous. \emph{Context} first takes a neighbor shared by two anchors, then candidates with contrast, scope or uncertainty cues, then pairs with a linking phrase at the start of the later paragraph, then other neighbors. Within each tier we prefer the best linked anchor rank, then candidate lexical rank, then current position. Both policies deduplicate, take up to three additions and fill unused addition slots from the remaining ranked list. A neighbor can have zero lexical overlap.
+
+
+\emph{Section sample} replaces the neighbors selected by Plain with a uniform sample of non-anchor paragraphs without replacement from the same sections. We preserve the number of neighbors assigned to each section and apply the same lexical refill rule. Actual neighbors remain eligible. We average 256 draws per question, seeding a separate pseudorandom stream with each question ID. This control measures the advantage of a particular choice of neighbors over random draws within a section. It also includes any changes to lexical refill caused by that choice.
+
+The primary budget allows up to six paragraphs. The secondary budget takes the longest prefix of that output fitting 500 whitespace-delimited words, stopping at the first overflow without skipping or cutting text. This also tests ordering within the returned list. Neither budget equalizes model tokens.
+
+\subsection{Analysis status and uncertainty}
+The original local plan covered completion, the word cap and a position intervention. We added the paired endpoint comparison, utility analysis and section control after seeing completion results. Development informed the design. We report train separately as a second sample from the same benchmark. Neither split is used to fit a model.
+
+We preserve the pairing between methods \cite{dror} by resampling papers with replacement and keeping their eligible questions together. We report percentile intervals over 10,000 draws of the question-weighted mean with seed 1729. Intervals for the exploratory analyses are descriptive, without multiplicity correction, and condition on the recorded random draws.
+\clearpage
+\section{What changes when the evaluation changes?}
+\subsection{A first hit and a complete set favor different policies}
+On Multi test questions, Context loses 9.0 percentage points of hit rate and gains 5.2 points of completion relative to BM25. The paired difference between these effects is 14.2 points $[7.7,20.7]$. On train it is 10.7 points $[6.4,14.9]$. The reversal also occurs with Plain, which finds evidence on 117 test questions and completes 38.
+
+\begin{table}[h]
+\centering\small
+\caption{Paired comparisons on questions requiring multiple paragraphs. The first two rows per split compare BM25 with Context. The next three trace completion from BM25 to Section sample, then Plain, then Context. Counts involving sampling are means. Brackets give 95\% paper-cluster intervals for changes in percentage points.}
+\label{tab:effects}
+\begin{tabular}{llrrr}
+\toprule
+Split & Endpoint or step & Before & After & Change (pp)\\
+\midrule
+\tableinput{transitions.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The transition matrix in Figure~\ref{fig:framework} explains the apparent conflict. Of 107 partial BM25 results, 17 become complete and 27 lose all evidence. Nine previously missed questions acquire partial support. Of the 29 complete results, five become partial and one loses all support. No previously missed question becomes complete. On train, all 47 newly completed questions also start from partial coverage. A metric that counts any hit assigns zero gain to every one of these completions.
+
+\subsection{How valuable would a partial result need to be?}
+On test, Context gains 11 complete results and loses 30 partial results in net terms. Equation~\ref{eq:value} gives a total utility difference of $11-30\lambda$. Context wins when a partial result is worth less than $11/30$, or 37\% of a complete result. Train gives $28-58\lambda$ and a threshold of 48\%. A user who assigns half credit to partial results would prefer BM25 on both samples. A user who assigns one quarter would prefer Context.
+
+\subsection{Is finding the right section enough?}
+Table~\ref{tab:effects} separates the gain into three comparisons. On test, drawing paragraphs from the anchor sections raises mean completions from 29 to 34.2. Choosing actual neighbors brings the count to 38. Prioritizing cues adds two more. On train, neighbors also improve over the section sample, while prioritizing cues leaves the total unchanged. The ordering of these comparisons matters. The section quota comes from Plain, so the increments describe this particular sequence of policies.
+\clearpage
+\section{When does the reversal disappear?}
+The composition of the benchmark determines whether the trade-off is visible. On the 1,014 test questions with a single-paragraph alternative, Context completes 560 and BM25 completes 607. Those 47 losses in net terms outweigh the 11 additional completions on Multi. Across all eligible questions BM25 leads on both endpoints, with 809 versus 719 hits and 636 versus 600 completions.
+
+\begin{table}[h]
+\centering\small
+\caption{Complete questions in natural order. B, P and C denote BM25, Plain and Context. Wins and losses compare C with B on the same questions. Differences are percentage points with paired 95\% paper-cluster intervals. The word limit applies in addition to the six slots.}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrlrrrrrr}
+\toprule
+Split&Group&$n$&Budget&B&P&C&Wins&Losses&C minus B\\
+\midrule
+\tableinput{natural.tex}
+\bottomrule
+\end{tabular}
+\label{tab:natural}
+\end{table}
+
+The six slots cost different amounts of reading. Across test questions BM25 returns 7,139 paragraphs totaling 699,758 words, while Context returns 7,236 paragraphs totaling 674,674 words. The 500-word cap brings the totals to 497,430 and 494,971 respectively. The overall test deficit shrinks from 36 completions to four, although Context still trails by 44 on train. Among Multi test questions Context retains a lead of eight.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.92\linewidth]{mixture.pdf}
+\caption{Left, Context minus BM25 with six slots. Circles denote test and squares train. Single available has 1,014 and 1,311 questions respectively. Other sample sizes are in Table~\ref{tab:natural}. Bars are paired 95\% intervals. Right, reweighting the two disjoint groups within each split. Open markers locate the observed mix and filled markers the implied zero crossing.}
+\label{fig:mix}
+\end{figure}
+
+
+Holding each group's measured completion rates fixed, the overall difference at Multi share $p$ is $(1-p)(-47/1014)+p(11/211)$ on test. The implied zero crossing is \BreakEven\%, well above the observed 17.2\%. Train implies 60.2\%. Figure~\ref{fig:mix} varies the workload mix while giving partial matches zero credit. Equation~\ref{eq:value} instead varies credit on a fixed workload. Both decisions affect which policy appears preferable.
+\clearpage
+\section{Discussion}
+\subsection{What the transitions establish}
+A retrieval evaluation for scientific verification should report how often a policy loses the last piece of evidence and how often it supplies the missing piece. These events answer different questions. The first measures how often a reader loses a starting point. The second measures how often the returned material contains a complete annotated rationale. Reporting both makes the implicit value of partial results open to inspection.
+
+The absence of direct transitions from no hit to full coverage is an empirical finding. Nothing in the policy rules it out. Two adjacent paragraphs could both support the answer even if their shared anchor does not. A policy trained to search for complementary passages could produce different transitions. The transitions give a way to test that prediction across retrievers with different scoring functions.
+
+\subsection{How much can we attribute to proximity?}
+The section control suggests that immediate adjacency helps beyond section choice for Plain. A separate, planned test of Context gave weaker evidence. We held the lexical ranking fixed and placed the two required paragraphs either side by side or with two intervening paragraphs in the same section. Among 20 eligible test questions, the near placement improved mean completion by \GapCI{} percentage points. The lower bound failed the planned criterion of exceeding zero (Appendix~\ref{app:gap}). The two experiments change different things. One replaces neighbors for naturally occurring questions. The other rearranges a selected set of evidence pairs and alters the surrounding discourse.
+
+\subsection{Limitations}
+More annotators can supply more acceptable sets while making it harder to qualify as Multi. As a post-hoc check we score and classify by the first usable annotation in archive order. Multi grows from 211 to 358 on test. Context gains a net 15 of 358 there and loses 44 of 867 elsewhere. Train yields $+29/549$ and $-102/1306$. Both directions persist, though archive order is arbitrary and a single annotation can omit valid support.
+
+
+The study concerns lexical retrieval in a known paper. All measurements depend on the available annotations, which can omit valid support. Giving every partial match the same value ignores how much evidence is missing. The benchmark contains no user preference measurements. Even a complete set may fail to produce a correct answer because readers can be sensitive to passage order \cite{liu}. Evaluating generated citations \cite{gao} would additionally require checking how each passage supports the claims in the answer.
+
+\section{Conclusion}
+On questions requiring multiple paragraphs, a search for any supporting passage favors BM25, while a search for complete evidence favors neighborhood expansion. Across both Multi samples, Context completes 64 questions left incomplete by BM25. BM25 had partial evidence for all 64. When choosing a retriever for scientific work, report the transitions between no, partial and complete evidence alongside the reading budget. A reader looking for a place to start and a reviewer checking a claim can reasonably choose different systems.
+\clearpage
+\begingroup\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\clearpage
+\appendix
+\section{A controlled test of evidence spacing}
+\label{app:gap}
+\paragraph{From pilot to paired experiment.}
+In development we tried a position perturbation after inspecting performance. Across 26 questions, the advantage of Context over BM25 was 30.5 points larger for adjacent evidence than for evidence separated by two intervening paragraphs. We froze the follow-up design locally before computing test and train outcomes. The pilot reranked after moving paragraphs. Here we preserve the original ranked IDs, including lexical ties, to ensure BM25 sees exactly the same evidence at both distances.
+
+We require one distinct mapped alternative consisting of two paragraphs in the same section of length $L\ge4$. For each start $i=1,\ldots,L-3$, put the pair at $(i,i+1)$ or $(i,i+3)$ in their original relative order. Fill remaining positions with other section paragraphs in their original order. Keep the query, text, section membership and six-slot budget fixed. Record whether each policy returns both IDs. For question $q$, average the paired near-minus-far difference across starts, then average equally across questions. Since BM25 is invariant, this equals the change in the advantage over BM25. The 55 test starts and 1,077 train starts are repeated measurements.
+
+\paragraph{Rank competition.}
+A second intervention suppresses up to three highest ranked paragraphs outside the mapped pair from the lexical list. All text remains available for neighborhood expansion. This changes anchor availability, fallback and lexical tie priorities among neighbors. We suppress three IDs in all 20 test cases and 118 of 120 train cases. This oracle experiment cannot be deployed. It isolates competition for positions in a ranked list without editing word frequencies.
+
+\begin{table}[h]
+\centering\small
+\caption{Paired intervention. The anchor column counts questions with zero, one or two evidence anchors. B is BM25 completion at both distances. Near and far are Context completion percentages. The last column is in percentage points.}
+\begin{tabular}{llrrrrrr}
+\toprule
+Split&Competition&$n$&Anchors&B&Near&Far&Near minus far\\
+\midrule
+\tableinput{controlled.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Primary result.}
+The planned criterion required a strictly positive lower 95\% bound in the original test ranking. We obtain \GapCI{} points. The lower bound is zero. Only two questions have nonzero mean differences. Both have one evidence anchor. Across all their starts, each succeeds only when adjacent. The secondary train effect is larger. For the competition interaction, original minus reduced, test gives $-10.0$ points $[-35.0,15.0]$ and train gives $-11.4$ $[-19.8,-3.2]$. Test remains compatible with either direction.
+
+\paragraph{Why anchors matter.}
+For a unique evidence pair $E$, let $A$ be the anchors and $D$ the additions. Completion is equivalent to $E\setminus A\subseteq D$. With two evidence anchors the distance effect is identically zero. With one, adjacency guarantees candidacy of the missing paragraph, though three higher priority neighbors can still exclude it. With zero, both paragraphs must enter via other anchors or fallback. On train, the 37 one-anchor questions contribute $26.47/120$ to the mean effect and the 81 zero-anchor questions contribute $-0.67/120$. The latter term shows why an explanation based solely on following an evidence hit is incomplete.
+
+\paragraph{Reproducibility.}
+The accompanying code verifies the QASPER archive digests and regenerates the comparisons from question records. The original plan was local, without external registration. AI tools assisted with design, software, analysis and writing.
+\end{document}

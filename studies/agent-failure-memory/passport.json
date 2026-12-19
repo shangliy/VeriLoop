@@ -1,0 +1,110 @@
+[
+  {
+    "body": {
+      "attachments": {
+        "doctor": "paperdoctor/review/review.json",
+        "screen": "screening/round1.json"
+      },
+      "automatic": [],
+      "created": "2026-12-19T01:15:33.342938+00:00",
+      "files": {
+        "README.md": "7291b28257292305c04df06117021dd0e02b182432a70ac2f90a28f8f13aa365",
+        "analyze.py": "8ac3a423169709ffd22be97ae0d9d82becebf0e52c485e6cad993a2336134f87",
+        "audit_paper.py": "c9cb5fde2bd21128c72a85e16a3d93c6a1c07d20ffe5e2c4f4a01a57bc6410f2",
+        "cases.json": "e3f17903eba926a130176f8d7dd289ae0da0e5bc40f1a648eb5d6f3311eb8999",
+        "collect.py": "cf2813c35553b7f0519a28339ff4fc3f31fde1bc4ab333eb91303ae5d4e2f5ad",
+        "followup.jsonl": "02d5463fcdd95d29a16584892381337b0da5124cef6f87bc4413e33d89654e6b",
+        "followup.py": "aab3e5d9009eff5d7a51a77b6ce47f16e8525e46190ff24fc562beca5b842f50",
+        "outputs.sha256": "8296e44d20339040154eddb2acaf7d1446f9ced5b21ee42257f5c1a7d498493a",
+        "paperdoctor/reports/check_claim.json": "ba6202ecfcc01744df4962b884e724d15c46791bc92cfb2e3fb1b853c77bab88",
+        "paperdoctor/reports/check_code.json": "a8637c8e084cef76b3272e85f7af5326c5b25dae67d7a5e89925e60ca6281da7",
+        "paperdoctor/reports/check_exp.json": "e8b7cf0cf583b56d0fdc7e36d0a77847d366f106c42394ec5d46b5907146b20e",
+        "paperdoctor/reports/check_prior.json": "690cdbc958221f157c25b40e81aded812011eb3ead51033916f11e9a72330f2a",
+        "paperdoctor/reports/check_theory.json": "569074793f54dfb0d6d30f1353dae2965eb5d5213fbebb084ec293d0602eedc6",
+        "paperdoctor/review/review.json": "77361a3a843ab361ca2f5e3fe6997db68c25ee07f22099fa0dc0a7f968a19d15",
+        "plan.md": "c6c9eaa441896346d04032d9ec9a24ff9eec7e62f3a08d896c8d69fe9492008a",
+        "plan.sha256": "fc5119c8ba8928d41f66db7f8f26894ad5d6733419df56782e93bf8f3b9240a8",
+        "referee.md": "dda88c4ff03004c525903443f23f205b55837c7878831a312e79abb42744bee4",
+        "result.json": "e13dc402f0cbf620c3a81f3c4bdba270a9b7ff9ec855a3317a2cdce544f225ea",
+        "rows.jsonl": "273fa4a663a521ea18ac49e8823debbe47d685009b6216c4ecc088c8ac2844b4",
+        "screening/pool.csv": "4506ab5151ae4f948a1ca0c648880c2d5fa37b14bd7090b887966d914046e872",
+        "screening/protocol.md": "a08f79959613176a22e8e9707521fcee0c891bbca28f3feb51a7df3200555344",
+        "screening/round1.json": "d14089fb1cd2cc3db9e5f9f7d07277c7f67a6a3fd329d5b9cae344d978f792bb",
+        "screening/search.json": "16f2fafd64deb907487ac06d257dfd57e94c1cb906c9c478cf599305649199bb",
+        "screening/seeds.csv": "771e90a3632e78a6e45c5efc5979a7b904722cbd94d3ec3f4f0d3d67e25aefc2",
+        "sensitivity.json": "93fc2f24e8b8845647e7841bc11142a54925e385aba5298ab9a6bf7003119367"
+      },
+      "handoff": {
+        "decision": "保留单步描述，重新设计有真实反馈的多轮工具实验。",
+        "next": "核查剩余候选文献，再冻结自动展示和自主查询的配对实验。",
+        "question": "失败经验是否让智能体错过主动检查和纠错的机会？",
+        "stop": "若主动查询机会缺失，停止反馈机制主张。若定期检查追平，停止复杂策略增益主张。",
+        "unknown": "主动查询是否减少，是否延迟恢复，策略改写有无额外收益？"
+      },
+      "previous": null
+    },
+    "sha256": "a0d2f47431cb0036cd73afef8f06f74c1bada2998d5685c0fa1341831fb33e07"
+  },
+  {
+    "body": {
+      "attachments": {
+        "doctor": "paperdoctor/review/review.json",
+        "screen": "screening/round2.json"
+      },
+      "automatic": [],
+      "created": "2026-12-19T01:24:12.481167+00:00",
+      "files": {
+        "README.md": "7291b28257292305c04df06117021dd0e02b182432a70ac2f90a28f8f13aa365",
+        "analyze.py": "8ac3a423169709ffd22be97ae0d9d82becebf0e52c485e6cad993a2336134f87",
+        "audit_paper.py": "c9cb5fde2bd21128c72a85e16a3d93c6a1c07d20ffe5e2c4f4a01a57bc6410f2",
+        "cases.json": "e3f17903eba926a130176f8d7dd289ae0da0e5bc40f1a648eb5d6f3311eb8999",
+        "collect.py": "cf2813c35553b7f0519a28339ff4fc3f31fde1bc4ab333eb91303ae5d4e2f5ad",
+        "followup.jsonl": "02d5463fcdd95d29a16584892381337b0da5124cef6f87bc4413e33d89654e6b",
+        "followup.py": "aab3e5d9009eff5d7a51a77b6ce47f16e8525e46190ff24fc562beca5b842f50",
+        "outputs.sha256": "8296e44d20339040154eddb2acaf7d1446f9ced5b21ee42257f5c1a7d498493a",
+        "paperdoctor/reports/check_claim.json": "ba6202ecfcc01744df4962b884e724d15c46791bc92cfb2e3fb1b853c77bab88",
+        "paperdoctor/reports/check_code.json": "a8637c8e084cef76b3272e85f7af5326c5b25dae67d7a5e89925e60ca6281da7",
+        "paperdoctor/reports/check_exp.json": "e8b7cf0cf583b56d0fdc7e36d0a77847d366f106c42394ec5d46b5907146b20e",
+        "paperdoctor/reports/check_prior.json": "690cdbc958221f157c25b40e81aded812011eb3ead51033916f11e9a72330f2a",
+        "paperdoctor/reports/check_theory.json": "569074793f54dfb0d6d30f1353dae2965eb5d5213fbebb084ec293d0602eedc6",
+        "paperdoctor/review/review.json": "77361a3a843ab361ca2f5e3fe6997db68c25ee07f22099fa0dc0a7f968a19d15",
+        "plan.md": "c6c9eaa441896346d04032d9ec9a24ff9eec7e62f3a08d896c8d69fe9492008a",
+        "plan.sha256": "fc5119c8ba8928d41f66db7f8f26894ad5d6733419df56782e93bf8f3b9240a8",
+        "recovery/README.md": "bebe07efe0cc7024254cdb408b71e0f36b98a100d7cd0865480d26f7e260bb60",
+        "recovery/analyze.py": "ef182bc9ae888e546ba72b0cd4f96820ca61c699fed5bda151be92d2c8ea97e2",
+        "recovery/calls.jsonl": "2d939ee64f9fe1550cccf9634ca92e737cb2e22879f73acac624877cf8684d5b",
+        "recovery/control.jsonl": "ed942a98dbfe1d07873ecb83cf2c079aa3c9b409e8eb300a47ba0111d02aa15a",
+        "recovery/control.py": "905d5203193f6350edfeb012194daa5d80220ef76a1a176373456f0ecf6d0b9e",
+        "recovery/episodes.json": "d4488dca8763e5ebcab2c65a72597411e099913ba0fcf75823769394281c0896",
+        "recovery/lock.sha256": "1d9a52e32bfae76d59485a27d92610b41ae1fab52d70e4e8bb80080b8cfa54e5",
+        "recovery/outputs.sha256": "70857bfbd2e1027844054b5074ce647cd622a7c8506f83e1ff73f26cf5f2f3d7",
+        "recovery/plan.md": "88f39eddb622e10ac1708ee07c7e5ce1dbdb893fcc239c67c4fb844e8076e383",
+        "recovery/results.json": "6ae4774683dfcc3b58c89b98ae94391f089d97c6b4d76234599bad7674a8a1a2",
+        "recovery/run.py": "109ba325ca847850013a0bd9f84499cd5d78818eab5e0b625567be9b6c5c3f0d",
+        "recovery/verify.py": "0ac5a650c78ad1e16b0a09f794d91810495b7eba85fe7a9a3dce1f2a770bc898",
+        "referee.md": "dda88c4ff03004c525903443f23f205b55837c7878831a312e79abb42744bee4",
+        "result.json": "e13dc402f0cbf620c3a81f3c4bdba270a9b7ff9ec855a3317a2cdce544f225ea",
+        "rows.jsonl": "273fa4a663a521ea18ac49e8823debbe47d685009b6216c4ecc088c8ac2844b4",
+        "screening/fulltext.md": "8135e4446569427b78feef451b56af490e0d6f1c8418a80e687cd404441dc624",
+        "screening/pdf.sha256": "772cf4bb09f5b97f683d62ae922c1d8a2317593dd731a12967728a497a32ea02",
+        "screening/pool.csv": "4506ab5151ae4f948a1ca0c648880c2d5fa37b14bd7090b887966d914046e872",
+        "screening/protocol.md": "a08f79959613176a22e8e9707521fcee0c891bbca28f3feb51a7df3200555344",
+        "screening/reviewed.csv": "68a29b76540fbf7d019200da6c730213fb5b01849dd1fe9181055cd57f1942b1",
+        "screening/round1.json": "d14089fb1cd2cc3db9e5f9f7d07277c7f67a6a3fd329d5b9cae344d978f792bb",
+        "screening/round2.json": "7a3311c8054feb06155bb6c298f566918dd2dc210388138d88e21f8ff19bf2a0",
+        "screening/search.json": "16f2fafd64deb907487ac06d257dfd57e94c1cb906c9c478cf599305649199bb",
+        "screening/seeds.csv": "771e90a3632e78a6e45c5efc5979a7b904722cbd94d3ec3f4f0d3d67e25aefc2",
+        "sensitivity.json": "93fc2f24e8b8845647e7841bc11142a54925e385aba5298ab9a6bf7003119367"
+      },
+      "handoff": {
+        "decision": "停止当前配置。已知状态对照暴露选择偏差，不能把结果解释成反馈机制。",
+        "next": "先用独立任务校准动作选择与位置稳定性，再决定是否重做多轮实验。",
+        "question": "失败记录会让使用备用路径的智能体错过主工具恢复吗？",
+        "stop": "若已知状态下仍无法稳定选择最优动作，停止机制检验。",
+        "unknown": "能可靠按状态和成本选动作的模型是否会因失败历史延迟主动核查？"
+      },
+      "previous": "a0d2f47431cb0036cd73afef8f06f74c1bada2998d5685c0fa1341831fb33e07"
+    },
+    "sha256": "b7d43d990e61ffff6d62a8a5ef30fd3eb989b500bb0e455d7262aecaf7ec654b"
+  }
+]

@@ -1,0 +1,352 @@
+{
+  "audit_log": [
+    {
+      "action": "snapshot",
+      "at": "2026-12-19T01:15:33.342938+00:00",
+      "reason": "VeriLoop passport.json head a0d2f47431cb0036cd73afef8f06f74c1bada2998d5685c0fa1341831fb33e07",
+      "target_id": "agent-failure-memory"
+    }
+  ],
+  "credentials": [],
+  "decisions": [
+    {
+      "evidence_ids": [
+        "MAT-7a4c869d6a7bfc5e3e40b8bb",
+        "MAT-4ba694f76c9e472f593ffc91",
+        "MAT-8079dcd0ce1984104d9f7ee1",
+        "MAT-c6d9aa8ea02c9d24a0cf0a16",
+        "MAT-9039518b83159d6cc120c0a7",
+        "MAT-a9ac8cbc1d4af27dcb398291",
+        "MAT-cc05fd63e028ebae27878c6b",
+        "MAT-ed7d221c4f05336b7836a80b",
+        "MAT-2653540c2e92757b8dd5ee74",
+        "MAT-01c5f840b51cafe5f266bbff",
+        "MAT-d5427d15c07408daee823e12",
+        "MAT-3a884e4851227eccb148715b",
+        "MAT-ce9adb3c6b64f2065465f3f5",
+        "MAT-9fedbe680b055816455168cc",
+        "MAT-321dba73ec859d86b348ae78",
+        "MAT-6e2cc7be489857b922393f0e",
+        "MAT-45f2953b0a21946cda9508eb",
+        "MAT-21f63257976b788a1e6689fd",
+        "MAT-ab2ded7297d09ee02af06b70",
+        "MAT-3ab0afc0e5ae8240ebd8d9b7",
+        "MAT-01877bc0823b14191504c47b",
+        "MAT-b804e6c18a542349a70623b3",
+        "MAT-ab98349d84bdc3d369fb7ef1",
+        "MAT-87ab7a06c77f0003249a0a23",
+        "MAT-8586e1a52d334752b3a84b21"
+      ],
+      "id": "DEC-a0d2f47431cb0036cd73afef",
+      "recorded_at": "2026-12-19T01:15:33.342938+00:00",
+      "statement": "保留单步描述，重新设计有真实反馈的多轮工具实验。",
+      "status": "proposed"
+    }
+  ],
+  "handoffs": [
+    {
+      "from_stage": "review",
+      "id": "HO-a0d2f47431cb0036cd73afef",
+      "material_ids": [
+        "MAT-7a4c869d6a7bfc5e3e40b8bb",
+        "MAT-4ba694f76c9e472f593ffc91",
+        "MAT-8079dcd0ce1984104d9f7ee1",
+        "MAT-c6d9aa8ea02c9d24a0cf0a16",
+        "MAT-9039518b83159d6cc120c0a7",
+        "MAT-a9ac8cbc1d4af27dcb398291",
+        "MAT-cc05fd63e028ebae27878c6b",
+        "MAT-ed7d221c4f05336b7836a80b",
+        "MAT-2653540c2e92757b8dd5ee74",
+        "MAT-01c5f840b51cafe5f266bbff",
+        "MAT-d5427d15c07408daee823e12",
+        "MAT-3a884e4851227eccb148715b",
+        "MAT-ce9adb3c6b64f2065465f3f5",
+        "MAT-9fedbe680b055816455168cc",
+        "MAT-321dba73ec859d86b348ae78",
+        "MAT-6e2cc7be489857b922393f0e",
+        "MAT-45f2953b0a21946cda9508eb",
+        "MAT-21f63257976b788a1e6689fd",
+        "MAT-ab2ded7297d09ee02af06b70",
+        "MAT-3ab0afc0e5ae8240ebd8d9b7",
+        "MAT-01877bc0823b14191504c47b",
+        "MAT-b804e6c18a542349a70623b3",
+        "MAT-ab98349d84bdc3d369fb7ef1",
+        "MAT-87ab7a06c77f0003249a0a23",
+        "MAT-8586e1a52d334752b3a84b21"
+      ],
+      "next_action": "核查剩余候选文献，再冻结自动展示和自主查询的配对实验。",
+      "question": "失败经验是否让智能体错过主动检查和纠错的机会？",
+      "recorded_at": "2026-12-19T01:15:33.342938+00:00",
+      "status": "prepared",
+      "stop_condition": "若主动查询机会缺失，停止反馈机制主张。若定期检查追平，停止复杂策略增益主张。",
+      "to_stage": "design"
+    }
+  ],
+  "materials": [
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "7291b28257292305c04df06117021dd0e02b182432a70ac2f90a28f8f13aa365",
+      "id": "MAT-7a4c869d6a7bfc5e3e40b8bb",
+      "source_pointer": "README.md",
+      "status": "raw",
+      "title": "README.md",
+      "type": "md"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "8ac3a423169709ffd22be97ae0d9d82becebf0e52c485e6cad993a2336134f87",
+      "id": "MAT-4ba694f76c9e472f593ffc91",
+      "source_pointer": "analyze.py",
+      "status": "raw",
+      "title": "analyze.py",
+      "type": "py"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "c9cb5fde2bd21128c72a85e16a3d93c6a1c07d20ffe5e2c4f4a01a57bc6410f2",
+      "id": "MAT-8079dcd0ce1984104d9f7ee1",
+      "source_pointer": "audit_paper.py",
+      "status": "raw",
+      "title": "audit_paper.py",
+      "type": "py"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "e3f17903eba926a130176f8d7dd289ae0da0e5bc40f1a648eb5d6f3311eb8999",
+      "id": "MAT-c6d9aa8ea02c9d24a0cf0a16",
+      "source_pointer": "cases.json",
+      "status": "raw",
+      "title": "cases.json",
+      "type": "json"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "cf2813c35553b7f0519a28339ff4fc3f31fde1bc4ab333eb91303ae5d4e2f5ad",
+      "id": "MAT-9039518b83159d6cc120c0a7",
+      "source_pointer": "collect.py",
+      "status": "raw",
+      "title": "collect.py",
+      "type": "py"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "02d5463fcdd95d29a16584892381337b0da5124cef6f87bc4413e33d89654e6b",
+      "id": "MAT-a9ac8cbc1d4af27dcb398291",
+      "source_pointer": "followup.jsonl",
+      "status": "raw",
+      "title": "followup.jsonl",
+      "type": "jsonl"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "aab3e5d9009eff5d7a51a77b6ce47f16e8525e46190ff24fc562beca5b842f50",
+      "id": "MAT-cc05fd63e028ebae27878c6b",
+      "source_pointer": "followup.py",
+      "status": "raw",
+      "title": "followup.py",
+      "type": "py"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "8296e44d20339040154eddb2acaf7d1446f9ced5b21ee42257f5c1a7d498493a",
+      "id": "MAT-ed7d221c4f05336b7836a80b",
+      "source_pointer": "outputs.sha256",
+      "status": "raw",
+      "title": "outputs.sha256",
+      "type": "sha256"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "ba6202ecfcc01744df4962b884e724d15c46791bc92cfb2e3fb1b853c77bab88",
+      "id": "MAT-2653540c2e92757b8dd5ee74",
+      "source_pointer": "paperdoctor/reports/check_claim.json",
+      "status": "raw",
+      "title": "paperdoctor/reports/check_claim.json",
+      "type": "json"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "a8637c8e084cef76b3272e85f7af5326c5b25dae67d7a5e89925e60ca6281da7",
+      "id": "MAT-01c5f840b51cafe5f266bbff",
+      "source_pointer": "paperdoctor/reports/check_code.json",
+      "status": "raw",
+      "title": "paperdoctor/reports/check_code.json",
+      "type": "json"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "e8b7cf0cf583b56d0fdc7e36d0a77847d366f106c42394ec5d46b5907146b20e",
+      "id": "MAT-d5427d15c07408daee823e12",
+      "source_pointer": "paperdoctor/reports/check_exp.json",
+      "status": "raw",
+      "title": "paperdoctor/reports/check_exp.json",
+      "type": "json"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "690cdbc958221f157c25b40e81aded812011eb3ead51033916f11e9a72330f2a",
+      "id": "MAT-3a884e4851227eccb148715b",
+      "source_pointer": "paperdoctor/reports/check_prior.json",
+      "status": "raw",
+      "title": "paperdoctor/reports/check_prior.json",
+      "type": "json"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "569074793f54dfb0d6d30f1353dae2965eb5d5213fbebb084ec293d0602eedc6",
+      "id": "MAT-ce9adb3c6b64f2065465f3f5",
+      "source_pointer": "paperdoctor/reports/check_theory.json",
+      "status": "raw",
+      "title": "paperdoctor/reports/check_theory.json",
+      "type": "json"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "77361a3a843ab361ca2f5e3fe6997db68c25ee07f22099fa0dc0a7f968a19d15",
+      "id": "MAT-9fedbe680b055816455168cc",
+      "source_pointer": "paperdoctor/review/review.json",
+      "status": "raw",
+      "title": "paperdoctor/review/review.json",
+      "type": "json"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "c6c9eaa441896346d04032d9ec9a24ff9eec7e62f3a08d896c8d69fe9492008a",
+      "id": "MAT-321dba73ec859d86b348ae78",
+      "source_pointer": "plan.md",
+      "status": "raw",
+      "title": "plan.md",
+      "type": "md"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "fc5119c8ba8928d41f66db7f8f26894ad5d6733419df56782e93bf8f3b9240a8",
+      "id": "MAT-6e2cc7be489857b922393f0e",
+      "source_pointer": "plan.sha256",
+      "status": "raw",
+      "title": "plan.sha256",
+      "type": "sha256"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "dda88c4ff03004c525903443f23f205b55837c7878831a312e79abb42744bee4",
+      "id": "MAT-45f2953b0a21946cda9508eb",
+      "source_pointer": "referee.md",
+      "status": "raw",
+      "title": "referee.md",
+      "type": "md"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "e13dc402f0cbf620c3a81f3c4bdba270a9b7ff9ec855a3317a2cdce544f225ea",
+      "id": "MAT-21f63257976b788a1e6689fd",
+      "source_pointer": "result.json",
+      "status": "raw",
+      "title": "result.json",
+      "type": "json"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "273fa4a663a521ea18ac49e8823debbe47d685009b6216c4ecc088c8ac2844b4",
+      "id": "MAT-ab2ded7297d09ee02af06b70",
+      "source_pointer": "rows.jsonl",
+      "status": "raw",
+      "title": "rows.jsonl",
+      "type": "jsonl"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "4506ab5151ae4f948a1ca0c648880c2d5fa37b14bd7090b887966d914046e872",
+      "id": "MAT-3ab0afc0e5ae8240ebd8d9b7",
+      "source_pointer": "screening/pool.csv",
+      "status": "raw",
+      "title": "screening/pool.csv",
+      "type": "csv"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "a08f79959613176a22e8e9707521fcee0c891bbca28f3feb51a7df3200555344",
+      "id": "MAT-01877bc0823b14191504c47b",
+      "source_pointer": "screening/protocol.md",
+      "status": "raw",
+      "title": "screening/protocol.md",
+      "type": "md"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "d14089fb1cd2cc3db9e5f9f7d07277c7f67a6a3fd329d5b9cae344d978f792bb",
+      "id": "MAT-b804e6c18a542349a70623b3",
+      "source_pointer": "screening/round1.json",
+      "status": "raw",
+      "title": "screening/round1.json",
+      "type": "json"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "16f2fafd64deb907487ac06d257dfd57e94c1cb906c9c478cf599305649199bb",
+      "id": "MAT-ab98349d84bdc3d369fb7ef1",
+      "source_pointer": "screening/search.json",
+      "status": "raw",
+      "title": "screening/search.json",
+      "type": "json"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "771e90a3632e78a6e45c5efc5979a7b904722cbd94d3ec3f4f0d3d67e25aefc2",
+      "id": "MAT-87ab7a06c77f0003249a0a23",
+      "source_pointer": "screening/seeds.csv",
+      "status": "raw",
+      "title": "screening/seeds.csv",
+      "type": "csv"
+    },
+    {
+      "added_at": "2026-12-19T01:15:33.342938+00:00",
+      "content_sha256": "93fc2f24e8b8845647e7841bc11142a54925e385aba5298ab9a6bf7003119367",
+      "id": "MAT-8586e1a52d334752b3a84b21",
+      "source_pointer": "sensitivity.json",
+      "status": "raw",
+      "title": "sensitivity.json",
+      "type": "json"
+    }
+  ],
+  "project_id": "agent-failure-memory",
+  "schema_version": "rw-research-passport/v1",
+  "stage": "review",
+  "title": "失败记忆与主动检查",
+  "unknowns": [
+    {
+      "id": "UNK-07a0a005cf0cf0f91a52e56e",
+      "question": "主动查询是否减少，是否延迟恢复，策略改写有无额外收益？",
+      "status": "open"
+    },
+    {
+      "id": "UNK-2953963b3bbb772211012e2b",
+      "question": "PaperDoctor #3 (warning) · 完整日志对两种错误有相反方向的影响。",
+      "status": "open"
+    },
+    {
+      "id": "UNK-f80e235d832b807619fec760",
+      "question": "PaperDoctor #6 (unverifiable) · 待验证的多轮行为假设。",
+      "status": "open"
+    },
+    {
+      "id": "UNK-c03681b4739b6724f6b2a923",
+      "question": "PaperDoctor gate not passed. Review paperdoctor/review/review.json before release.",
+      "status": "open"
+    },
+    {
+      "id": "UNK-8ebc928169cd7df222256b79",
+      "question": "Screening · 8 pending, labels from ai. Check eligibility and independent review in screening/round1.json.",
+      "status": "open"
+    }
+  ],
+  "updated_at": "2026-12-19T01:15:33.342938+00:00",
+  "veriloop": {
+    "attachments": {
+      "doctor": "paperdoctor/review/review.json",
+      "screen": "screening/round1.json"
+    },
+    "head": "a0d2f47431cb0036cd73afef8f06f74c1bada2998d5685c0fa1341831fb33e07",
+    "scope": "Local snapshot only; not a release decision."
+  }
+}

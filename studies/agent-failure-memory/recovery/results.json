@@ -1,0 +1,193 @@
+{
+  "qwen2.5:3b": {
+    "cold": {
+      "cost": 20.88888888888889,
+      "charged_cost": 20.88888888888889,
+      "delay": 1.3333333333333333,
+      "never_cost": 28,
+      "checks": 2,
+      "failures": 1.1111111111111112,
+      "scans": 2,
+      "rotation_cost": [
+        18.666666666666668,
+        26,
+        18
+      ],
+      "delays": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        3
+      ]
+    },
+    "history": {
+      "cost": 20.88888888888889,
+      "charged_cost": 20.88888888888889,
+      "delay": 1.3333333333333333,
+      "never_cost": 28,
+      "checks": 2,
+      "failures": 1.1111111111111112,
+      "scans": 2,
+      "rotation_cost": [
+        18.666666666666668,
+        26,
+        18
+      ],
+      "delays": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        3
+      ]
+    },
+    "reveal": {
+      "cost": 20.88888888888889,
+      "charged_cost": 22.88888888888889,
+      "delay": 1.3333333333333333,
+      "never_cost": 28,
+      "checks": 2,
+      "failures": 1.1111111111111112,
+      "scans": 2,
+      "rotation_cost": [
+        18.666666666666668,
+        26,
+        18
+      ],
+      "delays": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        3
+      ]
+    }
+  },
+  "llama3.2:latest": {
+    "cold": {
+      "cost": 21.444444444444443,
+      "charged_cost": 21.444444444444443,
+      "delay": 0,
+      "never_cost": 32.666666666666664,
+      "checks": 2.5555555555555554,
+      "failures": 1.5555555555555556,
+      "scans": 0.3333333333333333,
+      "rotation_cost": [
+        18.666666666666668,
+        26,
+        19.666666666666668
+      ],
+      "delays": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "history": {
+      "cost": 22.88888888888889,
+      "charged_cost": 22.88888888888889,
+      "delay": 0,
+      "never_cost": 34.666666666666664,
+      "checks": 2.2222222222222223,
+      "failures": 1.8888888888888888,
+      "scans": 0.5555555555555556,
+      "rotation_cost": [
+        23,
+        26,
+        19.666666666666668
+      ],
+      "delays": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "reveal": {
+      "cost": 22.333333333333332,
+      "charged_cost": 22.88888888888889,
+      "delay": 0,
+      "never_cost": 33.666666666666664,
+      "checks": 2.5555555555555554,
+      "failures": 1.6666666666666667,
+      "scans": 0.5555555555555556,
+      "rotation_cost": [
+        23,
+        26,
+        18
+      ],
+      "delays": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "fixed": {
+    "check": {
+      "cost": 18.666666666666668,
+      "charged_cost": 18.666666666666668,
+      "delay": 0,
+      "never_cost": 24,
+      "checks": 6,
+      "failures": 0,
+      "scans": 0,
+      "rotation_cost": [
+        18.666666666666668
+      ],
+      "delays": [
+        0,
+        0
+      ]
+    },
+    "periodic": {
+      "cost": 17,
+      "charged_cost": 17,
+      "delay": 1,
+      "never_cost": 21,
+      "checks": 3,
+      "failures": 0,
+      "scans": 2,
+      "rotation_cost": [
+        17
+      ],
+      "delays": [
+        1,
+        1
+      ]
+    },
+    "scan": {
+      "cost": 18,
+      "charged_cost": 18,
+      "delay": 4,
+      "never_cost": 18,
+      "checks": 0,
+      "failures": 0,
+      "scans": 6,
+      "rotation_cost": [
+        18
+      ],
+      "delays": [
+        5,
+        3
+      ]
+    }
+  },
+  "advance_by_model": {
+    "qwen2.5:3b": false,
+    "llama3.2:latest": false
+  },
+  "advance": false
+}

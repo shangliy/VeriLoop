@@ -1,0 +1,72 @@
+{
+  "nacra": "0.2.1",
+  "mode": "offline_replay",
+  "arms": {
+    "gemini": {
+      "trial": "tr_01MA5YX3KP6RKZA2DS3CS3DDB6",
+      "state": "committed",
+      "verdict": "PENDING",
+      "passed": true,
+      "metrics": {
+        "A": 138,
+        "A_gain": 5,
+        "A_loss": 5,
+        "B": 127,
+        "B_gain": 0,
+        "B_loss": 11,
+        "advance": false,
+        "ceiling": 149,
+        "nonzero": 32,
+        "off": 90,
+        "on": 138,
+        "opposite": 7,
+        "peers": 12,
+        "trials": 261
+      }
+    },
+    "gpt": {
+      "trial": "tr_01MA5YX3KP6RKZA2DS3CS3DDB4",
+      "state": "committed",
+      "verdict": "PENDING",
+      "passed": true,
+      "metrics": {
+        "A": 180,
+        "A_gain": 3,
+        "A_loss": 3,
+        "B": 173,
+        "B_gain": 1,
+        "B_loss": 8,
+        "advance": false,
+        "ceiling": 192,
+        "nonzero": 23,
+        "off": 142,
+        "on": 180,
+        "opposite": 4,
+        "peers": 13,
+        "trials": 261
+      }
+    },
+    "opus": {
+      "trial": "tr_01MA5YX3KP6RKZA2DS3CS3DDB5",
+      "state": "committed",
+      "verdict": "PENDING",
+      "passed": true,
+      "metrics": {
+        "A": 146,
+        "A_gain": 5,
+        "A_loss": 2,
+        "B": 145,
+        "B_gain": 2,
+        "B_loss": 0,
+        "advance": false,
+        "ceiling": 163,
+        "nonzero": 28,
+        "off": 116,
+        "on": 143,
+        "opposite": 7,
+        "peers": 12,
+        "trials": 261
+      }
+    }
+  }
+}

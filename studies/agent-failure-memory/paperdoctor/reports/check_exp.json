@@ -1,0 +1,61 @@
+{
+  "results": [
+    {
+      "id": 2,
+      "quote": "两个模型均未满足限制解除后规则比另两组各多误选至少两次慢方案的门槛。",
+      "claim": "自写规则增加错误的预设假设未通过。",
+      "source": "冻结主试",
+      "evidence_type": [
+        "experiment"
+      ],
+      "status": "pass",
+      "reason": "解除后无记忆、日志、规则的误选分别为 Qwen 1/8/1、Llama 0/4/4。",
+      "reference": "plan.md · result.json",
+      "suggest": ""
+    },
+    {
+      "id": 3,
+      "quote": "完整日志相对无记忆在限制未解除时分别少错 9 和 12 次，在解除后分别多错 7 和 5 次。",
+      "claim": "完整日志对两种错误有相反方向的影响。",
+      "source": "事后检查",
+      "evidence_type": [
+        "experiment"
+      ],
+      "status": "warning",
+      "reason": "第二张表 24 个计数复算一致，但宽松评分是在观察输出后确定的。",
+      "reference": "followup.py · sensitivity.json",
+      "suggest": "下一轮提前锁定解析规则，按任务而非选项顺序报告不确定性。"
+    },
+    {
+      "id": 6,
+      "quote": "失败记忆会不会让智能体停止检查条件，从而失去纠正错误经验的机会？",
+      "claim": "待验证的多轮行为假设。",
+      "source": "下一项可证伪问题",
+      "evidence_type": [
+        "experiment"
+      ],
+      "status": "unverifiable",
+      "reason": "所有输入均直接提供当前约束，没有自主查询、真实执行或下一轮学习的行为记录。",
+      "reference": "collect.py · cases.json",
+      "suggest": "保留为问题。比较自动展示状态与需要主动检查状态的可执行环境。"
+    }
+  ],
+  "plan": [
+    {
+      "id": 6,
+      "quote": "失败记忆会不会让智能体停止检查条件，从而失去纠正错误经验的机会？",
+      "claim": "待验证的多轮行为假设。",
+      "source": "下一项可证伪问题",
+      "evidence_type": [
+        "experiment"
+      ],
+      "priority": "high",
+      "feasibility": "blocked",
+      "mode": "eval",
+      "goal": {
+        "metric": "首次恢复时间、未检查率及累计成功数",
+        "requires": "多轮工具环境与预先锁定的查询成本"
+      }
+    }
+  ]
+}

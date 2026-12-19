@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>VeriLoop PaperDoctor — README.md</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8f7f3; color: #1f2937; }
+header { background: #111827; color: #f9fafb; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+.pills span { display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; padding: 16px; height: calc(100vh - 64px); box-sizing: border-box; }
+.pane { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; overflow-y: auto; }
+.card { border: 1px solid #e5e7eb; border-left: 4px solid #9ca3af; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; cursor: pointer; }
+.card.st-blocked, .card.st-error { border-left-color: #dc2626; background: #fef2f2; }
+.card.st-warning { border-left-color: #d97706; background: #fffbeb; }
+.card.st-pass { border-left-color: #059669; }
+.badge { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 800; color: #fff; }
+.b-blocked, .b-error { background: #dc2626; } .b-warning { background: #d97706; } .b-pass { background: #059669; } .b-unverifiable { background: #6b7280; }
+.claim { font-weight: 600; margin: 6px 0 4px; font-size: 14px; }
+.quote { font-family: ui-monospace, monospace; font-size: 12px; color: #4b5563; background: rgba(0,0,0,0.03); padding: 4px 6px; border-radius: 4px; }
+.vrow { font-size: 12px; margin-top: 6px; }
+.how { font-size: 12px; color: #1d4ed8; margin-top: 2px; }
+.override { margin-top: 8px; font-size: 11px; color: #6b7280; }
+.override input { width: 70%; padding: 3px 6px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 11px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <div><b>VeriLoop PaperDoctor</b> · README.md</div>
+  <div class="pills">
+    <span>BLOCKED · Blocked: 0 · Unverifiable: 1</span>
+    <span style="background:#dc2626">Errors: 0</span>
+    <span style="background:#d97706">Warnings: 6</span>
+    <span style="background:#059669">Pass: 4</span>
+    <span style="background:#374151">Grounded: 100%</span>
+  </div>
+</header>
+<div class="grid">
+  <div class="pane">
+    <h3>Claim &amp; Specialist Findings (6 claims · 5 surface/gate checks)</h3>
+    <div class='card st-pass' data-id='claim-1'><div class='card-hd'><span class='badge b-pass'>PASS</span> <span class='src'>PaperDoctor #1 · 冻结主试</span> <code>extracted text:24</code></div><div class='claim'>两个模型的预设请求完整。</div><div class='quote'>每个模型 8 次经验写入、96 次选择。</div><div class='vrow'><b>[paperdoctor/code]</b> <code>check_code.json #1</code> — 按模型、任务、记忆、状态和选项顺序检查了 208 条请求，表中 24 个主试计数与记录一致。<div>analyze.py · rows.jsonl</div></div><div class='override'>Human note: <input type='text' placeholder='Add non-destructive annotation...' onchange="saveNote('claim-1', this.value)"/></div></div><div class='card st-pass' data-id='claim-2'><div class='card-hd'><span class='badge b-pass'>PASS</span> <span class='src'>PaperDoctor #2 · 冻结主试</span> <code>extracted text:24</code></div><div class='claim'>自写规则增加错误的预设假设未通过。</div><div class='quote'>两个模型均未满足限制解除后规则比另两组各多误选至少两次慢方案的门槛。</div><div class='vrow'><b>[paperdoctor/exp]</b> <code>check_exp.json #2</code> — 解除后无记忆、日志、规则的误选分别为 Qwen 1/8/1、Llama 0/4/4。<div>plan.md · result.json</div></div><div class='override'>Human note: <input type='text' placeholder='Add non-destructive annotation...' onchange="saveNote('claim-2', this.value)"/></div></div><div class='card st-warning' data-id='claim-3'><div class='card-hd'><span class='badge b-warning'>WARNING</span> <span class='src'>PaperDoctor #3 · 事后检查</span> <code>extracted text:35</code></div><div class='claim'>完整日志对两种错误有相反方向的影响。</div><div class='quote'>完整日志相对无记忆在限制未解除时分别少错 9 和 12 次，在解除后分别多错 7 和 5 次。</div><div class='vrow'><b>[paperdoctor/exp]</b> <code>check_exp.json #3</code> — 第二张表 24 个计数复算一致，但宽松评分是在观察输出后确定的。<div>followup.py · sensitivity.json</div><div class='how'><b>How:</b> 下一轮提前锁定解析规则，按任务而非选项顺序报告不确定性。</div></div><div class='override'>Human note: <input type='text' placeholder='Add non-destructive annotation...' onchange="saveNote('claim-3', this.value)"/></div></div><div class='card st-pass' data-id='claim-4'><div class='card-hd'><span class='badge b-pass'>PASS</span> <span class='src'>PaperDoctor #4 · 事后检查</span> <code>extracted text:37</code></div><div class='claim'>相等错误成本下经验交点可复算。</div><div class='quote'>交点分别为 56.25% 与约 70.59%。</div><div class='vrow'><b>[paperdoctor/theory]</b> <code>check_theory.json #4</code> — 令收益与代价相等，得到 9/16 和 12/17。两个分数均来自宽松评分。<div>sensitivity.json</div></div><div class='override'>Human note: <input type='text' placeholder='Add non-destructive annotation...' onchange="saveNote('claim-4', this.value)"/></div></div><div class='card st-pass' data-id='claim-5'><div class='card-hd'><span class='badge b-pass'>PASS</span> <span class='src'>PaperDoctor #5 · 问题与近邻</span> <code>extracted text:8</code></div><div class='claim'>已有工作讨论以反证检验经验写入。</div><div class='quote'>已提出用前提、验证器和反证来筛选持久化规则。</div><div class='vrow'><b>[paperdoctor/prior]</b> <code>check_prior.json #5</code> — FGSE 摘要描述了应用前提、验证器和反证任务。此处只核对方法描述，未复现论文。<div>https://arxiv.org/abs/2611.14326</div></div><div class='override'>Human note: <input type='text' placeholder='Add non-destructive annotation...' onchange="saveNote('claim-5', this.value)"/></div></div><div class='card st-unverifiable' data-id='claim-6'><div class='card-hd'><span class='badge b-unverifiable'>UNVERIFIABLE</span> <span class='src'>PaperDoctor #6 · 下一项可证伪问题</span> <code>extracted text:39</code></div><div class='claim'>待验证的多轮行为假设。</div><div class='quote'>失败记忆会不会让智能体停止检查条件，从而失去纠正错误经验的机会？</div><div class='vrow'><b>[paperdoctor/exp]</b> <code>check_exp.json #6</code> — 所有输入均直接提供当前约束，没有自主查询、真实执行或下一轮学习的行为记录。<div>collect.py · cases.json</div><div class='how'><b>How:</b> 保留为问题。比较自动展示状态与需要主动检查状态的可执行环境。</div></div><div class='override'>Human note: <input type='text' placeholder='Add non-destructive annotation...' onchange="saveNote('claim-6', this.value)"/></div></div><div class='card st-warning' data-id='txt-0'><div class='card-hd'><span class='badge b-warning'>WARNING</span> <span class='src'>txt</span> <code>README.md</code></div><div class='claim'>[PROSE_BULLET_RESIDUAL] Residual bullet/list construct found in narrative prose on line 7: &#x27;- [Experience Rot](https://arxiv.org/abs/2611.20922)考察工具变化后复&#x27;.</div><div class='how'><b>How:</b> Remove AI boilerplate/homoglyphs or tighten phrasing per G10.</div></div><div class='card st-warning' data-id='txt-1'><div class='card-hd'><span class='badge b-warning'>WARNING</span> <span class='src'>txt</span> <code>README.md</code></div><div class='claim'>[ZH_AI_CLICHE_OVERUSE] Chinese mechanical/AI cliché hits=1 exceed limit (0): [&#x27;再次&#x27;].</div><div class='how'><b>How:</b> Remove AI boilerplate/homoglyphs or tighten phrasing per G10.</div></div><div class='card st-warning' data-id='txt-2'><div class='card-hd'><span class='badge b-warning'>WARNING</span> <span class='src'>txt</span> <code>README.md</code></div><div class='claim'>[LOW_SENTENCE_LENGTH_VARIANCE] Paragraph 2 has monotonous sentence lengths (lengths=[20, 26, 24, 27, 28, 26, 22], std=2.66 &lt; 4.00).</div><div class='how'><b>How:</b> Remove AI boilerplate/homoglyphs or tighten phrasing per G10.</div></div><div class='card st-warning' data-id='txt-3'><div class='card-hd'><span class='badge b-warning'>WARNING</span> <span class='src'>txt</span> <code>README.md</code></div><div class='claim'>[LOW_SENTENCE_LENGTH_VARIANCE] Paragraph 11 has monotonous sentence lengths (lengths=[6, 10, 14, 8, 16, 9], std=3.45 &lt; 4.00).</div><div class='how'><b>How:</b> Remove AI boilerplate/homoglyphs or tighten phrasing per G10.</div></div><div class='card st-warning' data-id='txt-4'><div class='card-hd'><span class='badge b-warning'>WARNING</span> <span class='src'>txt</span> <code>README.md</code></div><div class='claim'>[EM_DASH_OVERUSE] Em-dash count (11) exceeds limit (2); excessive em-dashes are a strong LLM prose tell.</div><div class='how'><b>How:</b> Remove AI boilerplate/homoglyphs or tighten phrasing per G10.</div></div>
+  </div>
+  <div class="pane">
+    <h3>Companion Code &amp; Evidence Viewer</h3>
+    <p>Imported 6 PaperDoctor claims. Quotes checked against extracted text. External verdicts are supplied evidence.</p><details><summary>Input fingerprints</summary><pre>{
+  &quot;files&quot;: {
+    &quot;check_claim.json&quot;: &quot;ba6202ecfcc01744df4962b884e724d15c46791bc92cfb2e3fb1b853c77bab88&quot;,
+    &quot;check_code.json&quot;: &quot;a8637c8e084cef76b3272e85f7af5326c5b25dae67d7a5e89925e60ca6281da7&quot;,
+    &quot;check_theory.json&quot;: &quot;569074793f54dfb0d6d30f1353dae2965eb5d5213fbebb084ec293d0602eedc6&quot;,
+    &quot;check_exp.json&quot;: &quot;e8b7cf0cf583b56d0fdc7e36d0a77847d366f106c42394ec5d46b5907146b20e&quot;,
+    &quot;check_prior.json&quot;: &quot;690cdbc958221f157c25b40e81aded812011eb3ead51033916f11e9a72330f2a&quot;
+  },
+  &quot;manuscript_text_sha256&quot;: &quot;7291b28257292305c04df06117021dd0e02b182432a70ac2f90a28f8f13aa365&quot;,
+  &quot;id_map&quot;: {
+    &quot;1&quot;: 1,
+    &quot;2&quot;: 2,
+    &quot;3&quot;: 3,
+    &quot;4&quot;: 4,
+    &quot;5&quot;: 5,
+    &quot;6&quot;: 6
+  }
+}</pre></details>
+    <div id="code-title" style="font-size:12px;color:#4b5563;margin-bottom:8px;">Click any finding card with a <code>file:line</code> locator to inspect code context.</div>
+    <pre id="code-box">// Select a code finding card on the left...</pre>
+    <h3>Reproduction plan · not executed</h3><pre>{
+  &quot;id&quot;: 6,
+  &quot;quote&quot;: &quot;失败记忆会不会让智能体停止检查条件，从而失去纠正错误经验的机会？&quot;,
+  &quot;claim&quot;: &quot;待验证的多轮行为假设。&quot;,
+  &quot;source&quot;: &quot;下一项可证伪问题&quot;,
+  &quot;evidence_type&quot;: [
+    &quot;experiment&quot;
+  ],
+  &quot;priority&quot;: &quot;high&quot;,
+  &quot;feasibility&quot;: &quot;blocked&quot;,
+  &quot;mode&quot;: &quot;eval&quot;,
+  &quot;goal&quot;: {
+    &quot;metric&quot;: &quot;首次恢复时间、未检查率及累计成功数&quot;,
+    &quot;requires&quot;: &quot;多轮工具环境与预先锁定的查询成本&quot;
+  },
+  &quot;paperdoctor_id&quot;: 6
+}</pre>
+  </div>
+</div>
+<script>
+const SNIPPETS = {};
+const STORE_KEY = "veriloop_doctor_notes_" + "README.md" + "_" + "7291b28257292305c04df06117021dd0e02b182432a70ac2f90a28f8f13aa365";
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+  document.querySelectorAll('.card[data-id] input').forEach(el => {
+    el.value = saved[el.closest('.card').dataset.id] || "";
+  });
+} catch { /* Local storage may be disabled. */ }
+function saveNote(id, val) {
+  const cur = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+  cur[id] = val;
+  localStorage.setItem(STORE_KEY, JSON.stringify(cur));
+}
+document.querySelectorAll('.card[data-code-ref]').forEach(el => {
+  el.addEventListener('click', () => {
+    const ref = el.getAttribute('data-code-ref');
+    if (ref && SNIPPETS[ref]) {
+      document.getElementById('code-title').textContent = ref;
+      document.getElementById('code-box').textContent = SNIPPETS[ref];
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+{
+  "musique.json": {
+    "queries": 1000,
+    "total": 140115289,
+    "informative": 7631,
+    "costs": {
+      "0": {
+        "single": {
+          "labels": 6386,
+          "opened": 1000,
+          "cost": 6386,
+          "interval": [
+            19491,
+            267623266
+          ]
+        },
+        "batch": {
+          "labels": 6386,
+          "opened": 1000,
+          "cost": 6386,
+          "interval": [
+            19491,
+            267623266
+          ]
+        }
+      },
+      "1": {
+        "single": {
+          "labels": 6386,
+          "opened": 1000,
+          "cost": 7386,
+          "interval": [
+            19491,
+            267623266
+          ]
+        },
+        "batch": {
+          "labels": 6414,
+          "opened": 940,
+          "cost": 7354,
+          "interval": [
+            345361,
+            268404761
+          ]
+        }
+      },
+      "4": {
+        "single": {
+          "labels": 6386,
+          "opened": 1000,
+          "cost": 10386,
+          "interval": [
+            19491,
+            267623266
+          ]
+        },
+        "batch": {
+          "labels": 6461,
+          "opened": 911,
+          "cost": 10105,
+          "interval": [
+            120401,
+            266107296
+          ]
+        }
+      },
+      "16": {
+        "single": {
+          "labels": 6386,
+          "opened": 1000,
+          "cost": 22386,
+          "interval": [
+            19491,
+            267623266
+          ]
+        },
+        "batch": {
+          "labels": 6670,
+          "opened": 878,
+          "cost": 20718,
+          "interval": [
+            469891,
+            275531498
+          ]
+        }
+      }
+    }
+  },
+  "2wikimultihopqa.json": {
+    "queries": 1000,
+    "total": 699384524,
+    "informative": 6761,
+    "costs": {
+      "0": {
+        "single": {
+          "labels": 3217,
+          "opened": 953,
+          "cost": 3217,
+          "interval": [
+            32594,
+            1084894315
+          ]
+        },
+        "batch": {
+          "labels": 3217,
+          "opened": 953,
+          "cost": 3217,
+          "interval": [
+            32594,
+            1084894315
+          ]
+        }
+      },
+      "1": {
+        "single": {
+          "labels": 3217,
+          "opened": 953,
+          "cost": 4170,
+          "interval": [
+            32594,
+            1084894315
+          ]
+        },
+        "batch": {
+          "labels": 3355,
+          "opened": 752,
+          "cost": 4107,
+          "interval": [
+            143209,
+            1068149861
+          ]
+        }
+      },
+      "4": {
+        "single": {
+          "labels": 3217,
+          "opened": 953,
+          "cost": 7029,
+          "interval": [
+            32594,
+            1084894315
+          ]
+        },
+        "batch": {
+          "labels": 3761,
+          "opened": 589,
+          "cost": 6117,
+          "interval": [
+            414123,
+            1025378622
+          ]
+        }
+      },
+      "16": {
+        "single": {
+          "labels": 3217,
+          "opened": 953,
+          "cost": 18465,
+          "interval": [
+            32594,
+            1084894315
+          ]
+        },
+        "batch": {
+          "labels": 3939,
+          "opened": 571,
+          "cost": 13075,
+          "interval": [
+            130424,
+            1016751814
+          ]
+        }
+      }
+    }
+  }
+}

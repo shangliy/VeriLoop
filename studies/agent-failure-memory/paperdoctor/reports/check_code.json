@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "id": 1,
+      "quote": "每个模型 8 次经验写入、96 次选择。",
+      "claim": "两个模型的预设请求完整。",
+      "source": "冻结主试",
+      "evidence_type": [
+        "code"
+      ],
+      "status": "pass",
+      "reason": "按模型、任务、记忆、状态和选项顺序检查了 208 条请求，表中 24 个主试计数与记录一致。",
+      "reference": "analyze.py · rows.jsonl",
+      "suggest": ""
+    }
+  ]
+}
