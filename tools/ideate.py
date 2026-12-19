@@ -21,6 +21,7 @@ try:
     import idea_replay
     import idea_construct
     import idea_transfer
+    import idea_mechanism
 except ImportError:
     from tools import research_question as rq
     from tools import (
@@ -32,6 +33,7 @@ except ImportError:
         idea_replay,
         idea_construct,
         idea_transfer,
+        idea_mechanism,
     )
 
 
@@ -861,6 +863,12 @@ def main():
     )
     construct.add_argument("--spec", type=Path, required=True)
     construct.add_argument("--output", type=Path, required=True)
+    derive_cmd = sub.add_parser(
+        "derive",
+        help="Audit a 5-stage algorithmic mechanism derivation against anti-wrapper and orthogonal-axis checks",
+    )
+    derive_cmd.add_argument("--spec", type=Path, required=True)
+    derive_cmd.add_argument("--output", type=Path, required=True)
     neighbors = sub.add_parser(
         "neighbors", help="Find background before a cutoff in local arXiv metadata"
     )
@@ -965,6 +973,13 @@ def main():
         raw = a.spec.read_bytes()
         spec = json.loads(raw.decode("utf8"), object_pairs_hook=rq._object)
         result = idea_construct.construct(spec)
+        result["spec_sha256"] = hashlib.sha256(raw).hexdigest()
+        put(a.output, result)
+        return result
+    if a.action == "derive":
+        raw = a.spec.read_bytes()
+        spec = json.loads(raw.decode("utf8"), object_pairs_hook=rq._object)
+        result = idea_mechanism.derive(spec)
         result["spec_sha256"] = hashlib.sha256(raw).hexdigest()
         put(a.output, result)
         return result

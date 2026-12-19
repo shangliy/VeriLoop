@@ -12,6 +12,17 @@ For cost-sensitive proposals, run `python studies/sigir25/challenge.py setup`. C
 
 If a background already describes a working system, ask which result is still in doubt. Compare measuring the boundary of a prior result with changing the method. Decide between them using the actual downstream question. See the [equal-length trial](../studies/sigir25/transfer/README.md) for cases where the two paths diverge. A mechanism match, a preference for a pilot and a verified original contribution are separate outcomes.
 
+## Algorithmic mechanism derivation (anti-wrapper operator search)
+
+Forensic review of 200 SIGIR 2025 development cases ([mechanism gap audit](../studies/sigir25/mechanism_gap_audit.md)) showed that unconstrained ideation frequently defaults to external wrappers (filters, selectors, gates, or post-hoc reweighters) while missing internal rewrites of representation geometry, compute placement, loss/logit normalization, or decoding structure. Audit a structured 5-stage derivation before committing to a mechanism:
+
+~~~sh
+out=$(mktemp -d)
+./veriloop ideate derive --spec examples/ideation/mechanism.json --output "$out/derived.json"
+~~~
+
+Supply `task`, `bottleneck_object`, `baseline_operator`, an `anti_wrapper_counterexample` (showing why both the baseline and a naive external wrapper fail on the same minimal instance), and at least three orthogonal `operator_moves` across `representation_transform`, `compute_placement_shift`, `supervision_loss_rewrite`, and `decoding_index_rewrite`. The checker flags wrapper-only selections, unbroken counterexamples, and unjustified higher online cost when an equal- or lower-cost internal rewrite already breaks the counterexample. See the [one-shot 50-paper unseen 2026 blind evaluation](../studies/unseen50/README.md) comparing `plain`, `derive_v1`, and `derive_v2`.
+
 ## Two-phase prior-neighbor retrieval before committing to a mechanism
 
 Topic-level background search often misses prior work that already uses the exact mechanism you just drafted. Run a second dated search keyed on the drafted operation itself, excluding the initial topic sources:

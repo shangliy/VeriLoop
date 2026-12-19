@@ -1,0 +1,38 @@
+{
+  "task": "Fine-tune a generative language model for sequential recommendation without wasting gradient mass on non-existent catalog tokens.",
+  "bottleneck_object": "supervision_loss",
+  "baseline_operator": "Standard autoregressive cross-entropy over the full vocabulary softmax denominator.",
+  "anti_wrapper_counterexample": {
+    "setup": "Two valid catalog items share a prefix while 99.9% of vocabulary continuations are invalid item strings.",
+    "baseline_failure": "Full-vocabulary softmax pushes probability mass away from invalid tokens rather than separating competing valid items.",
+    "wrapper_failure": "Constrained beam decoding at inference time only masks invalid outputs after training, leaving training gradients dominated by invalid-token negatives.",
+    "why_wrapper_fails": "An inference-time filter never alters the softmax normalization denominator during backpropagation."
+  },
+  "operator_moves": [
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Quantize catalog items into hierarchical balanced codebook tokens so every prefix has high branching occupancy.",
+      "replaced_or_removed_step": "Free-form natural language item titles",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Mask invalid non-catalog continuations directly inside the training softmax normalization denominator with adaptive temperature scaling.",
+      "replaced_or_removed_step": "Unmasked full-vocabulary cross-entropy denominator",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Move catalog validity projection from inference-time trie decoding into a precomputed prefix mask applied during training forward passes.",
+      "replaced_or_removed_step": "Post-hoc constrained beam search alone",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true
+    }
+  ],
+  "selected_axis": "supervision_loss_rewrite",
+  "mechanism": "Mask invalid non-catalog continuations inside the training softmax denominator and apply adaptive temperature scaling so gradients directly separate valid competing items.",
+  "cheapest_rival": "Standard full-vocabulary SFT paired with inference-time trie-constrained beam decoding.",
+  "distinguishing_prediction": "Under identical inference-time trie decoding, training-time denominator masking yields sharper valid-item rank separation on sparse long-tail prefixes."
+}
