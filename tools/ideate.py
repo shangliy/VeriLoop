@@ -22,6 +22,7 @@ try:
     import idea_construct
     import idea_transfer
     import idea_mechanism
+    import idea_insightpro
 except ImportError:
     from tools import research_question as rq
     from tools import (
@@ -34,6 +35,7 @@ except ImportError:
         idea_construct,
         idea_transfer,
         idea_mechanism,
+        idea_insightpro,
     )
 
 
@@ -863,6 +865,21 @@ def main():
     )
     construct.add_argument("--spec", type=Path, required=True)
     construct.add_argument("--output", type=Path, required=True)
+    insightpro_cmd = sub.add_parser(
+        "insightpro",
+        help="Harvest real domain problems & cross-domain insights from the public InsightPro API ahead of derive_v2",
+    )
+    insightpro_cmd.add_argument("--query", required=True, help="Target research question or topic")
+    insightpro_cmd.add_argument("--cross-query", default=None, help="Optional mechanism query for cross-domain insight search")
+    insightpro_cmd.add_argument("--domain", default=None, help="Optional explicit InsightPro domain_id")
+    insightpro_cmd.add_argument("--lang", choices=["en", "zh"], default="en")
+    insightpro_cmd.add_argument("--domain-limit", type=int, default=3)
+    insightpro_cmd.add_argument("--overview-limit", type=int, default=8)
+    insightpro_cmd.add_argument("--cross-limit", type=int, default=12)
+    insightpro_cmd.add_argument("--resolve-papers", type=int, default=8)
+    insightpro_cmd.add_argument("--base-url", default=None)
+    insightpro_cmd.add_argument("--output", type=Path, required=True)
+    insightpro_cmd.add_argument("--brief", type=Path, default=None, help="Optional path to write derive_v2 Markdown brief")
     derive_cmd = sub.add_parser(
         "derive",
         help="Audit a 5-stage algorithmic mechanism derivation against anti-wrapper and orthogonal-axis checks",
@@ -976,6 +993,30 @@ def main():
         result["spec_sha256"] = hashlib.sha256(raw).hexdigest()
         put(a.output, result)
         return result
+    if a.action == "insightpro":
+        packet = idea_insightpro.harvest(
+            a.query,
+            cross_query=a.cross_query,
+            domain=a.domain,
+            lang=a.lang,
+            domain_limit=a.domain_limit,
+            overview_limit=a.overview_limit,
+            cross_limit=a.cross_limit,
+            resolve_papers=a.resolve_papers,
+            base_url=a.base_url,
+        )
+        idea_insightpro.write_packet(packet, a.output, a.brief)
+        return dict(
+            status="inspect",
+            primary_domain=packet["primary_domains"][0]["id"],
+            problems=len(packet["problems"]),
+            in_domain_insights=len(packet["in_domain_insights"]),
+            cross_domain_insights=len(packet["cross_domain_insights"]),
+            papers=len(packet["papers"]),
+            packet_sha256=packet["packet_sha256"],
+            output=str(a.output),
+            brief=(str(a.brief) if a.brief else None),
+        )
     if a.action == "derive":
         raw = a.spec.read_bytes()
         spec = json.loads(raw.decode("utf8"), object_pairs_hook=rq._object)

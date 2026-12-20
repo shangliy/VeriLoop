@@ -12,6 +12,21 @@ For cost-sensitive proposals, run `python studies/sigir25/challenge.py setup`. C
 
 If a background already describes a working system, ask which result is still in doubt. Compare measuring the boundary of a prior result with changing the method. Decide between them using the actual downstream question. See the [equal-length trial](../studies/sigir25/transfer/README.md) for cases where the two paths diverge. A mechanism match, a preference for a pilot and a verified original contribution are separate outcomes.
 
+## Upstream cross-domain problem & insight harvesting (InsightPro public API -> `derive_v2`)
+
+Before running `derive_v2` on an unfamiliar or crowded research direction, harvest real domain `problems` and cross-domain transferable `insights` from the public read-only InsightPro knowledge base (`https://insightpro-api.einsia.ai`, no API key required):
+
+~~~sh
+out=$(mktemp -d)
+./veriloop ideate insightpro \
+  --query "semantic id generative recommendation unlearning shared prefix" \
+  --cross-query "orthogonal gradient projection negative preference optimization" \
+  --output "$out/insightpro_packet.json" \
+  --brief "$out/insightpro_brief.md"
+~~~
+
+This produces a SHA-256-fingerprinted packet (`packet_sha256`), full `search_log` provenance (exact URLs, HTTP statuses, and resolved paper metadata/abstracts), target-domain `problems`, strictly out-of-domain `cross_domain_insights`, and a compact `derive_v2_brief` Markdown handoff. Treat harvested InsightPro entries strictly as upstream raw material (never as proof of novelty): pass the real `problem_ids`, `insight_ids`, and `packet_sha256` into `mechanism_spec.json` under `insightpro_provenance`, derive an internal-operator mechanism via `derive_v2`, run two-phase prior-neighbor screening (`./veriloop ideate neighbors --after`), pass `./veriloop ideate derive`, and then advance to pre-registered G1–G7 claims and real-GPU validation.
+
 ## Algorithmic mechanism derivation (anti-wrapper operator search)
 
 Forensic review of 200 SIGIR 2025 development cases ([mechanism gap audit](../studies/sigir25/mechanism_gap_audit.md)) showed that unconstrained ideation frequently defaults to external wrappers (filters, selectors, gates, or post-hoc reweighters) while missing internal rewrites of representation geometry, compute placement, loss/logit normalization, or decoding structure. Audit a structured 5-stage derivation before committing to a mechanism:

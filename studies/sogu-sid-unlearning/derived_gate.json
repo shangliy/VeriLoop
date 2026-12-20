@@ -1,0 +1,57 @@
+{
+  "status": "draft",
+  "task": "Unlearn targeted user-item interactions in Semantic-ID (RQ-VAE) autoregressive generative recommendation without degrading recommendation quality on same-prefix sibling items.",
+  "bottleneck_object": "supervision_loss",
+  "baseline_operator": "Full-sequence Gradient Ascent / NPO / GradDiff / scalar-weighted Neighborhood-Aware Unlearning (NAU) applying unlearning gradients across all Semantic-ID tokens (including shared prefixes).",
+  "anti_wrapper_counterexample": {
+    "setup": "Target item T=(a,b,x) and sibling item S=(a,b,y) share prefix (a,b) in an RQ-VAE codebook; user history h predicts both T and S.",
+    "baseline_failure": "Full-sequence GA/NPO pushes down log p(a|h) and log p(b|h,a), simultaneously destroying sibling S's probability even though S is in the retain set.",
+    "wrapper_failure": "Post-hoc output filtering (blocking T at beam-search decode time) leaves T's parameters and log-likelihood intact in model weights (failing privacy/MIA unlearning audits) and fails to remove spam-induced bias on related sequences.",
+    "why_wrapper_fails": "Inference-time filtering neither modifies model parameters nor eliminates gradient interference on shared prefix transitions during unlearning updates."
+  },
+  "explored_axes": 3,
+  "operator_moves": [
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Focus unlearning loss strictly on distinguishing suffix transitions (k >= k*) combined with sibling-subspace orthogonal gradient projection and local sibling-branch KL anchoring.",
+      "replaced_or_removed_step": "Unmasked full-sequence unlearning ascent with conflicting scalar penalty",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Re-quantize codebook centroids around forgotten items to separate target leaf codes from sibling prefixes.",
+      "replaced_or_removed_step": "Static frozen RQ-VAE semantic codebook",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Freeze lower transformer layers during unlearning and only update final output projection weights.",
+      "replaced_or_removed_step": "Full-network parameter unlearning updates",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": false,
+      "operator_class": "internal_operator"
+    }
+  ],
+  "selected_axis": "supervision_loss_rewrite",
+  "selected_operator_class": "internal_operator",
+  "deployment_regime": "trainable",
+  "mechanism": "Focus unlearning gradients strictly on distinguishing suffix transitions (k >= k*), project forgetting gradients onto the orthogonal complement of same-prefix sibling retain gradients, and anchor the local sibling branch distribution via masked KL.",
+  "cheapest_rival": "GradDiff and scalar-weighted Neighborhood-Aware Unlearning (NAU) over full semantic-ID sequences.",
+  "distinguishing_prediction": "Across multi-seed real Semantic-ID generative recommenders, SOGU simultaneously achieves near-Retrain target forgetting and dramatically lower same-prefix sibling Recall@10/NDCG@10 degradation than GA, GradDiff, NPO, GlobalOrtho, and NAU-style scalar regularization.",
+  "findings": [],
+  "next_step": "Run `./veriloop ideate neighbors --after TOPIC_JSON` keyed on the drafted internal operator to verify no prior work already uses it, then freeze before piloting.",
+  "insightpro_provenance": {
+    "packet_sha256": "593c6283addaa29d5cb192c92791d354871479b73c2f097791cd53d7d762a4ee",
+    "problem_ids": [
+      "generative-llm-rec-P0084"
+    ],
+    "insight_ids": [
+      "instruction-following-I0155"
+    ]
+  },
+  "spec_sha256": "5021e928e69306c9abd733d9f807c6bab2bd74a135a00da4ea1edd62bdfc922b"
+}

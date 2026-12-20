@@ -1,0 +1,30 @@
+{
+  "dataset": "amazon_mi",
+  "num_users": 25849,
+  "num_items": 8074,
+  "num_interactions": 259557,
+  "rqvae": {
+    "num_items": 8074,
+    "codebook_size": 16,
+    "max_c4": 64,
+    "level_utilization": [
+      16,
+      16,
+      16
+    ],
+    "recon_mse": 0.001794,
+    "num_p2_prefixes": 221,
+    "mean_p2_group_size": 36.53,
+    "median_p2_group_size": 27.0,
+    "intra_p2_cosine": 0.541,
+    "random_cosine": 0.301
+  },
+  "forget_items_count": 40,
+  "sibling_items_count": 1775,
+  "forget_train_interactions": 6498,
+  "forget_train_fraction": 0.0313,
+  "forget_test_cases": 795,
+  "sibling_test_cases": 5078,
+  "global_test_cases": 25849,
+  "elapsed_sec": 10.7
+}

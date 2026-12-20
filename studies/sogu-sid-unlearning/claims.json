@@ -1,0 +1,411 @@
+{
+ "schema_version": 2,
+ "next_seq": 27,
+ "claims": {
+  "C1_sibling_preservation": {
+   "text": "SOGU achieves higher same-prefix sibling Recall@10 and lower Oracle-Gap at matched target forgetting than GA, GradDiff, NPO, GlobalOrtho, and NAU on MovieLens-1M and Amazon Musical Instruments.",
+   "metric": "Sib-R@10 / Oracle-Gap",
+   "direction": "higher",
+   "select_on": "val",
+   "seeds_planned": 3,
+   "require_ci": true,
+   "baselines": [
+    "Original",
+    "Retrain",
+    "GA",
+    "GradDiff",
+    "NPO",
+    "NAU",
+    "GlobalOrtho"
+   ],
+   "kill": "If SOGU fails to beat both NPO and NAU on Sib-R@10 or Oracle-Gap at matched target forgetting across >= 2 real datasets.",
+   "scope": "MovieLens-1M + Amazon-Musical-Instruments-2023",
+   "status": "supported",
+   "registered": "2026-12-19T18:40:33.230117-08:00",
+   "history": [
+    {
+     "seq": 1,
+     "at": "2026-12-19T18:40:33.230117-08:00",
+     "text": "SOGU achieves higher same-prefix sibling Recall@10 and lower Oracle-Gap at matched target forgetting than GA, GradDiff, NPO, GlobalOrtho, and NAU on MovieLens-1M and Amazon Musical Instruments.",
+     "why": "registered"
+    }
+   ],
+   "evidence": [
+    {
+     "seq": 3,
+     "at": "2026-12-19T20:26:45.443998-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ml1m_test_results.jsonl",
+     "sha256": "e3b9e23eaf289d270582862b9723f9a5fcd658fe7e4b81d07f93548f18967e6a",
+     "size_bytes": 20907,
+     "role": "method",
+     "dataset": "ml1m",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 3038,
+     "changes": 3,
+     "ablated": 3,
+     "note": "ML-1M 3-seed test benchmark"
+    },
+    {
+     "seq": 4,
+     "at": "2026-12-19T20:26:45.519454-08:00",
+     "log": "studies/sogu-sid-unlearning/out/amazon_mi_test_results.jsonl",
+     "sha256": "b9f5e6ab974b60bf25377e25bb5659366f551b20d97518cb003687edf0205654",
+     "size_bytes": 21030,
+     "role": "method",
+     "dataset": "amazon_mi",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 7078,
+     "changes": 3,
+     "ablated": 3,
+     "note": "Amazon MI 3-seed test benchmark"
+    },
+    {
+     "seq": 5,
+     "at": "2026-12-19T20:26:45.596640-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ml1m_test_results.jsonl",
+     "sha256": "e3b9e23eaf289d270582862b9723f9a5fcd658fe7e4b81d07f93548f18967e6a",
+     "size_bytes": 20907,
+     "role": "baseline",
+     "dataset": "ml1m",
+     "arm": "Original",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 3038
+    },
+    {
+     "seq": 6,
+     "at": "2026-12-19T20:26:45.670384-08:00",
+     "log": "studies/sogu-sid-unlearning/out/amazon_mi_test_results.jsonl",
+     "sha256": "b9f5e6ab974b60bf25377e25bb5659366f551b20d97518cb003687edf0205654",
+     "size_bytes": 21030,
+     "role": "baseline",
+     "dataset": "amazon_mi",
+     "arm": "Original",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 7078
+    },
+    {
+     "seq": 7,
+     "at": "2026-12-19T20:26:45.743623-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ml1m_test_results.jsonl",
+     "sha256": "e3b9e23eaf289d270582862b9723f9a5fcd658fe7e4b81d07f93548f18967e6a",
+     "size_bytes": 20907,
+     "role": "baseline",
+     "dataset": "ml1m",
+     "arm": "Retrain",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 3038
+    },
+    {
+     "seq": 8,
+     "at": "2026-12-19T20:26:45.821622-08:00",
+     "log": "studies/sogu-sid-unlearning/out/amazon_mi_test_results.jsonl",
+     "sha256": "b9f5e6ab974b60bf25377e25bb5659366f551b20d97518cb003687edf0205654",
+     "size_bytes": 21030,
+     "role": "baseline",
+     "dataset": "amazon_mi",
+     "arm": "Retrain",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 7078
+    },
+    {
+     "seq": 9,
+     "at": "2026-12-19T20:26:45.898863-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ml1m_test_results.jsonl",
+     "sha256": "e3b9e23eaf289d270582862b9723f9a5fcd658fe7e4b81d07f93548f18967e6a",
+     "size_bytes": 20907,
+     "role": "baseline",
+     "dataset": "ml1m",
+     "arm": "GA",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 3038
+    },
+    {
+     "seq": 10,
+     "at": "2026-12-19T20:26:45.976523-08:00",
+     "log": "studies/sogu-sid-unlearning/out/amazon_mi_test_results.jsonl",
+     "sha256": "b9f5e6ab974b60bf25377e25bb5659366f551b20d97518cb003687edf0205654",
+     "size_bytes": 21030,
+     "role": "baseline",
+     "dataset": "amazon_mi",
+     "arm": "GA",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 7078
+    },
+    {
+     "seq": 11,
+     "at": "2026-12-19T20:26:46.047984-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ml1m_test_results.jsonl",
+     "sha256": "e3b9e23eaf289d270582862b9723f9a5fcd658fe7e4b81d07f93548f18967e6a",
+     "size_bytes": 20907,
+     "role": "baseline",
+     "dataset": "ml1m",
+     "arm": "GradDiff",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 3038
+    },
+    {
+     "seq": 12,
+     "at": "2026-12-19T20:26:46.120414-08:00",
+     "log": "studies/sogu-sid-unlearning/out/amazon_mi_test_results.jsonl",
+     "sha256": "b9f5e6ab974b60bf25377e25bb5659366f551b20d97518cb003687edf0205654",
+     "size_bytes": 21030,
+     "role": "baseline",
+     "dataset": "amazon_mi",
+     "arm": "GradDiff",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 7078
+    },
+    {
+     "seq": 13,
+     "at": "2026-12-19T20:26:46.194066-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ml1m_test_results.jsonl",
+     "sha256": "e3b9e23eaf289d270582862b9723f9a5fcd658fe7e4b81d07f93548f18967e6a",
+     "size_bytes": 20907,
+     "role": "baseline",
+     "dataset": "ml1m",
+     "arm": "NPO",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 3038
+    },
+    {
+     "seq": 14,
+     "at": "2026-12-19T20:26:46.267957-08:00",
+     "log": "studies/sogu-sid-unlearning/out/amazon_mi_test_results.jsonl",
+     "sha256": "b9f5e6ab974b60bf25377e25bb5659366f551b20d97518cb003687edf0205654",
+     "size_bytes": 21030,
+     "role": "baseline",
+     "dataset": "amazon_mi",
+     "arm": "NPO",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 7078
+    },
+    {
+     "seq": 15,
+     "at": "2026-12-19T20:26:46.342362-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ml1m_test_results.jsonl",
+     "sha256": "e3b9e23eaf289d270582862b9723f9a5fcd658fe7e4b81d07f93548f18967e6a",
+     "size_bytes": 20907,
+     "role": "baseline",
+     "dataset": "ml1m",
+     "arm": "NAU",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 3038
+    },
+    {
+     "seq": 16,
+     "at": "2026-12-19T20:26:46.418822-08:00",
+     "log": "studies/sogu-sid-unlearning/out/amazon_mi_test_results.jsonl",
+     "sha256": "b9f5e6ab974b60bf25377e25bb5659366f551b20d97518cb003687edf0205654",
+     "size_bytes": 21030,
+     "role": "baseline",
+     "dataset": "amazon_mi",
+     "arm": "NAU",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 7078
+    },
+    {
+     "seq": 17,
+     "at": "2026-12-19T20:26:46.491614-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ml1m_test_results.jsonl",
+     "sha256": "e3b9e23eaf289d270582862b9723f9a5fcd658fe7e4b81d07f93548f18967e6a",
+     "size_bytes": 20907,
+     "role": "baseline",
+     "dataset": "ml1m",
+     "arm": "GlobalOrtho",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 3038
+    },
+    {
+     "seq": 18,
+     "at": "2026-12-19T20:26:46.566784-08:00",
+     "log": "studies/sogu-sid-unlearning/out/amazon_mi_test_results.jsonl",
+     "sha256": "b9f5e6ab974b60bf25377e25bb5659366f551b20d97518cb003687edf0205654",
+     "size_bytes": 21030,
+     "role": "baseline",
+     "dataset": "amazon_mi",
+     "arm": "GlobalOrtho",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 7078
+    },
+    {
+     "seq": 19,
+     "at": "2026-12-19T20:26:46.639068-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ablation_report.txt",
+     "sha256": "9022f66fae4f63f4a36f4b744784e895a9867fc93c81fe1648f34d67b614a4e8",
+     "size_bytes": 5812,
+     "role": "ablation",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 10116,
+     "complete_marker": "SUMMARY: ALL ABLATIONS COMPLETE"
+    },
+    {
+     "seq": 20,
+     "at": "2026-12-19T20:26:46.711546-08:00",
+     "log": "studies/sogu-sid-unlearning/out/stats_ci_report.txt",
+     "sha256": "61ab8608744440ca4b75441c4ccda7d9321efd193a71be9e3406f08fb8bd734c",
+     "size_bytes": 13914,
+     "role": "ci",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 10116,
+     "has_ci": true,
+     "complete_marker": "SUMMARY: ALL 66 RUNS COMPLETE"
+    }
+   ],
+   "diagnoses": [],
+   "status_log": [
+    {
+     "at": "2026-12-19T20:26:47.310554-08:00",
+     "from": "proposed",
+     "to": "supported",
+     "by": "reviewer"
+    }
+   ]
+  },
+  "C2_component_necessity": {
+   "text": "Each SOGU component (suffix-focused loss, sibling-subspace orthogonal projection, local sibling-branch KL anchoring) contributes positively to the forgetting-vs-sibling-retention frontier.",
+   "metric": "Oracle-Gap",
+   "direction": "lower",
+   "select_on": "val",
+   "seeds_planned": 3,
+   "require_ci": true,
+   "baselines": [
+    "SOGU-noSuffix",
+    "SOGU-noOrtho",
+    "SOGU-noSibKL"
+   ],
+   "kill": "If removing any component strictly dominates full SOGU on both datasets.",
+   "scope": "MovieLens-1M + Amazon-Musical-Instruments-2023",
+   "status": "supported",
+   "registered": "2026-12-19T18:40:33.436521-08:00",
+   "history": [
+    {
+     "seq": 2,
+     "at": "2026-12-19T18:40:33.436521-08:00",
+     "text": "Each SOGU component (suffix-focused loss, sibling-subspace orthogonal projection, local sibling-branch KL anchoring) contributes positively to the forgetting-vs-sibling-retention frontier.",
+     "why": "registered"
+    }
+   ],
+   "evidence": [
+    {
+     "seq": 21,
+     "at": "2026-12-19T20:26:46.786043-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ml1m_test_results.jsonl",
+     "sha256": "e3b9e23eaf289d270582862b9723f9a5fcd658fe7e4b81d07f93548f18967e6a",
+     "size_bytes": 20907,
+     "role": "method",
+     "dataset": "ml1m",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 3038,
+     "changes": 3,
+     "ablated": 3
+    },
+    {
+     "seq": 22,
+     "at": "2026-12-19T20:26:46.862114-08:00",
+     "log": "studies/sogu-sid-unlearning/out/amazon_mi_test_results.jsonl",
+     "sha256": "b9f5e6ab974b60bf25377e25bb5659366f551b20d97518cb003687edf0205654",
+     "size_bytes": 21030,
+     "role": "method",
+     "dataset": "amazon_mi",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 7078,
+     "changes": 3,
+     "ablated": 3
+    },
+    {
+     "seq": 23,
+     "at": "2026-12-19T20:26:46.934573-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ablation_report.txt",
+     "sha256": "9022f66fae4f63f4a36f4b744784e895a9867fc93c81fe1648f34d67b614a4e8",
+     "size_bytes": 5812,
+     "role": "baseline",
+     "arm": "SOGU-noSuffix",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 10116,
+     "complete_marker": "SUMMARY: ALL ABLATIONS COMPLETE"
+    },
+    {
+     "seq": 24,
+     "at": "2026-12-19T20:26:47.007421-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ablation_report.txt",
+     "sha256": "9022f66fae4f63f4a36f4b744784e895a9867fc93c81fe1648f34d67b614a4e8",
+     "size_bytes": 5812,
+     "role": "baseline",
+     "arm": "SOGU-noOrtho",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 10116,
+     "complete_marker": "SUMMARY: ALL ABLATIONS COMPLETE"
+    },
+    {
+     "seq": 25,
+     "at": "2026-12-19T20:26:47.079564-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ablation_report.txt",
+     "sha256": "9022f66fae4f63f4a36f4b744784e895a9867fc93c81fe1648f34d67b614a4e8",
+     "size_bytes": 5812,
+     "role": "baseline",
+     "arm": "SOGU-noSibKL",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 10116,
+     "complete_marker": "SUMMARY: ALL ABLATIONS COMPLETE"
+    },
+    {
+     "seq": 26,
+     "at": "2026-12-19T20:26:47.155779-08:00",
+     "log": "studies/sogu-sid-unlearning/out/ablation_report.txt",
+     "sha256": "9022f66fae4f63f4a36f4b744784e895a9867fc93c81fe1648f34d67b614a4e8",
+     "size_bytes": 5812,
+     "role": "ablation",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 10116,
+     "complete_marker": "SUMMARY: ALL ABLATIONS COMPLETE"
+    },
+    {
+     "seq": 27,
+     "at": "2026-12-19T20:26:47.229152-08:00",
+     "log": "studies/sogu-sid-unlearning/out/stats_ci_report.txt",
+     "sha256": "61ab8608744440ca4b75441c4ccda7d9321efd193a71be9e3406f08fb8bd734c",
+     "size_bytes": 13914,
+     "role": "ci",
+     "seeds": 3,
+     "selected_on": "valid",
+     "n": 10116,
+     "has_ci": true,
+     "complete_marker": "SUMMARY: ALL 66 RUNS COMPLETE"
+    }
+   ],
+   "diagnoses": [],
+   "status_log": [
+    {
+     "at": "2026-12-19T20:26:47.385847-08:00",
+     "from": "proposed",
+     "to": "supported",
+     "by": "reviewer"
+    }
+   ]
+  }
+ }
+}

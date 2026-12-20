@@ -1,0 +1,30 @@
+{
+  "dataset": "ml1m",
+  "num_users": 6040,
+  "num_items": 3416,
+  "num_interactions": 999611,
+  "rqvae": {
+    "num_items": 3416,
+    "codebook_size": 16,
+    "max_c4": 15,
+    "level_utilization": [
+      16,
+      16,
+      16
+    ],
+    "recon_mse": 0.001796,
+    "num_p2_prefixes": 246,
+    "mean_p2_group_size": 13.89,
+    "median_p2_group_size": 10.0,
+    "intra_p2_cosine": 0.5884,
+    "random_cosine": 0.439
+  },
+  "forget_items_count": 40,
+  "sibling_items_count": 626,
+  "forget_train_interactions": 50725,
+  "forget_train_fraction": 0.0514,
+  "forget_test_cases": 246,
+  "sibling_test_cases": 1038,
+  "global_test_cases": 6040,
+  "elapsed_sec": 4.6
+}

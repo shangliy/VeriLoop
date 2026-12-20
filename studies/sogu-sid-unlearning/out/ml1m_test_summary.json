@@ -1,0 +1,844 @@
+{
+  "Original": {
+    "glob_r10": {
+      "mean": 0.0915,
+      "std": 0.0059
+    },
+    "glob_n10": {
+      "mean": 0.0479,
+      "std": 0.0017
+    },
+    "sib_r10": {
+      "mean": 0.0934,
+      "std": 0.0031
+    },
+    "sib_n10": {
+      "mean": 0.045,
+      "std": 0.003
+    },
+    "sib_nll": {
+      "mean": 7.0064,
+      "std": 0.0079
+    },
+    "forget_hit10": {
+      "mean": 0.3033,
+      "std": 0.0111
+    },
+    "forget_ndcg10": {
+      "mean": 0.1695,
+      "std": 0.0036
+    },
+    "forget_nll": {
+      "mean": 5.5208,
+      "std": 0.0353
+    },
+    "mia_auc": {
+      "mean": 0.7489,
+      "std": 0.0016
+    },
+    "elapsed_sec": {
+      "mean": 142.34,
+      "std": 8.7153
+    },
+    "sib_lvl_nll": [
+      2.266,
+      2.0092,
+      1.8524,
+      0.8788
+    ],
+    "forget_lvl_nll": [
+      2.4121,
+      2.0037,
+      0.8452,
+      0.2596
+    ]
+  },
+  "Retrain": {
+    "glob_r10": {
+      "mean": 0.0893,
+      "std": 0.0009
+    },
+    "glob_n10": {
+      "mean": 0.0488,
+      "std": 0.0013
+    },
+    "sib_r10": {
+      "mean": 0.1012,
+      "std": 0.0014
+    },
+    "sib_n10": {
+      "mean": 0.0516,
+      "std": 0.0025
+    },
+    "sib_nll": {
+      "mean": 6.9177,
+      "std": 0.0233
+    },
+    "forget_hit10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_ndcg10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_nll": {
+      "mean": 11.0713,
+      "std": 0.0758
+    },
+    "mia_auc": {
+      "mean": 0.0852,
+      "std": 0.0039
+    },
+    "elapsed_sec": {
+      "mean": 138.34,
+      "std": 9.0786
+    },
+    "sib_lvl_nll": [
+      2.2755,
+      2.1732,
+      1.7282,
+      0.7408
+    ],
+    "forget_lvl_nll": [
+      2.5297,
+      2.5874,
+      3.2748,
+      2.6794
+    ]
+  },
+  "GA": {
+    "glob_r10": {
+      "mean": 0.006,
+      "std": 0.002
+    },
+    "glob_n10": {
+      "mean": 0.003,
+      "std": 0.0011
+    },
+    "sib_r10": {
+      "mean": 0.0003,
+      "std": 0.0005
+    },
+    "sib_n10": {
+      "mean": 0.0001,
+      "std": 0.0002
+    },
+    "sib_nll": {
+      "mean": 82.7152,
+      "std": 3.0418
+    },
+    "sib_nll_gap": {
+      "mean": 75.7975,
+      "std": 3.0626
+    },
+    "forget_hit10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_ndcg10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_nll": {
+      "mean": 96.6841,
+      "std": 1.2517
+    },
+    "mia_auc": {
+      "mean": 0.1676,
+      "std": 0.02
+    },
+    "mia_gap": {
+      "mean": 0.0824,
+      "std": 0.0218
+    },
+    "oracle_gap": {
+      "mean": 0.1842,
+      "std": 0.0026
+    },
+    "sib_retention_vs_retrain": {
+      "mean": 0.0033,
+      "std": 0.0047
+    },
+    "glob_retention_vs_retrain": {
+      "mean": 0.067,
+      "std": 0.0223
+    },
+    "elapsed_sec": {
+      "mean": 5.0667,
+      "std": 0.7181
+    },
+    "speedup_vs_retrain": {
+      "mean": 27.6567,
+      "std": 2.5855
+    },
+    "sib_lvl_nll": [
+      18.7038,
+      21.7749,
+      21.0795,
+      21.157
+    ],
+    "forget_lvl_nll": [
+      18.3054,
+      22.3601,
+      26.5669,
+      29.4517
+    ]
+  },
+  "GradDiff": {
+    "glob_r10": {
+      "mean": 0.0572,
+      "std": 0.0031
+    },
+    "glob_n10": {
+      "mean": 0.0306,
+      "std": 0.0018
+    },
+    "sib_r10": {
+      "mean": 0.0228,
+      "std": 0.0048
+    },
+    "sib_n10": {
+      "mean": 0.0106,
+      "std": 0.0021
+    },
+    "sib_nll": {
+      "mean": 15.846,
+      "std": 0.0012
+    },
+    "sib_nll_gap": {
+      "mean": 8.9284,
+      "std": 0.0222
+    },
+    "forget_hit10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_ndcg10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_nll": {
+      "mean": 47.0701,
+      "std": 0.968
+    },
+    "mia_auc": {
+      "mean": 0.0021,
+      "std": 0.0001
+    },
+    "mia_gap": {
+      "mean": 0.0831,
+      "std": 0.0038
+    },
+    "oracle_gap": {
+      "mean": 0.1105,
+      "std": 0.0094
+    },
+    "sib_retention_vs_retrain": {
+      "mean": 0.2259,
+      "std": 0.0493
+    },
+    "glob_retention_vs_retrain": {
+      "mean": 0.6404,
+      "std": 0.0416
+    },
+    "elapsed_sec": {
+      "mean": 7.3633,
+      "std": 0.2901
+    },
+    "speedup_vs_retrain": {
+      "mean": 18.81,
+      "std": 1.3375
+    },
+    "sib_lvl_nll": [
+      2.6319,
+      4.7454,
+      5.7571,
+      2.7117
+    ],
+    "forget_lvl_nll": [
+      3.0554,
+      6.2961,
+      19.6578,
+      18.0609
+    ]
+  },
+  "NPO": {
+    "glob_r10": {
+      "mean": 0.076,
+      "std": 0.0015
+    },
+    "glob_n10": {
+      "mean": 0.0412,
+      "std": 0.0019
+    },
+    "sib_r10": {
+      "mean": 0.0799,
+      "std": 0.0036
+    },
+    "sib_n10": {
+      "mean": 0.0396,
+      "std": 0.0027
+    },
+    "sib_nll": {
+      "mean": 7.9865,
+      "std": 0.0222
+    },
+    "sib_nll_gap": {
+      "mean": 1.0688,
+      "std": 0.0318
+    },
+    "forget_hit10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_ndcg10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_nll": {
+      "mean": 18.2158,
+      "std": 0.4774
+    },
+    "mia_auc": {
+      "mean": 0.0117,
+      "std": 0.0031
+    },
+    "mia_gap": {
+      "mean": 0.0734,
+      "std": 0.0036
+    },
+    "oracle_gap": {
+      "mean": 0.0346,
+      "std": 0.0036
+    },
+    "sib_retention_vs_retrain": {
+      "mean": 0.7899,
+      "std": 0.0287
+    },
+    "glob_retention_vs_retrain": {
+      "mean": 0.8507,
+      "std": 0.0117
+    },
+    "elapsed_sec": {
+      "mean": 9.87,
+      "std": 4.1794
+    },
+    "speedup_vs_retrain": {
+      "mean": 16.0167,
+      "std": 4.7927
+    },
+    "sib_lvl_nll": [
+      2.3309,
+      2.4677,
+      2.1327,
+      1.0552
+    ],
+    "forget_lvl_nll": [
+      2.5678,
+      2.8612,
+      6.2224,
+      6.5644
+    ]
+  },
+  "NAU": {
+    "glob_r10": {
+      "mean": 0.0813,
+      "std": 0.0027
+    },
+    "glob_n10": {
+      "mean": 0.0441,
+      "std": 0.0026
+    },
+    "sib_r10": {
+      "mean": 0.0848,
+      "std": 0.0072
+    },
+    "sib_n10": {
+      "mean": 0.0429,
+      "std": 0.0044
+    },
+    "sib_nll": {
+      "mean": 7.3587,
+      "std": 0.0058
+    },
+    "sib_nll_gap": {
+      "mean": 0.441,
+      "std": 0.0205
+    },
+    "forget_hit10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_ndcg10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_nll": {
+      "mean": 11.846,
+      "std": 0.2575
+    },
+    "mia_auc": {
+      "mean": 0.0937,
+      "std": 0.0038
+    },
+    "mia_gap": {
+      "mean": 0.0085,
+      "std": 0.0043
+    },
+    "oracle_gap": {
+      "mean": 0.0244,
+      "std": 0.009
+    },
+    "sib_retention_vs_retrain": {
+      "mean": 0.8379,
+      "std": 0.0709
+    },
+    "glob_retention_vs_retrain": {
+      "mean": 0.9105,
+      "std": 0.0296
+    },
+    "elapsed_sec": {
+      "mean": 10.8033,
+      "std": 0.7221
+    },
+    "speedup_vs_retrain": {
+      "mean": 12.8067,
+      "std": 0.0403
+    },
+    "sib_lvl_nll": [
+      2.3165,
+      2.4387,
+      1.7835,
+      0.8201
+    ],
+    "forget_lvl_nll": [
+      2.5798,
+      2.9013,
+      2.3268,
+      4.0382
+    ]
+  },
+  "GlobalOrtho": {
+    "glob_r10": {
+      "mean": 0.0825,
+      "std": 0.0039
+    },
+    "glob_n10": {
+      "mean": 0.0437,
+      "std": 0.0032
+    },
+    "sib_r10": {
+      "mean": 0.0848,
+      "std": 0.0072
+    },
+    "sib_n10": {
+      "mean": 0.0407,
+      "std": 0.0049
+    },
+    "sib_nll": {
+      "mean": 7.8552,
+      "std": 0.0706
+    },
+    "sib_nll_gap": {
+      "mean": 0.9375,
+      "std": 0.0474
+    },
+    "forget_hit10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_ndcg10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_nll": {
+      "mean": 17.3689,
+      "std": 0.2757
+    },
+    "mia_auc": {
+      "mean": 0.0138,
+      "std": 0.0028
+    },
+    "mia_gap": {
+      "mean": 0.0713,
+      "std": 0.0036
+    },
+    "oracle_gap": {
+      "mean": 0.0232,
+      "std": 0.0105
+    },
+    "sib_retention_vs_retrain": {
+      "mean": 0.8379,
+      "std": 0.0709
+    },
+    "glob_retention_vs_retrain": {
+      "mean": 0.9237,
+      "std": 0.0453
+    },
+    "elapsed_sec": {
+      "mean": 12.3167,
+      "std": 3.1136
+    },
+    "speedup_vs_retrain": {
+      "mean": 11.76,
+      "std": 2.1902
+    },
+    "mean_cos_before": {
+      "mean": -0.2995,
+      "std": 0.0007
+    },
+    "mean_cos_after": {
+      "mean": 0.0262,
+      "std": 0.0019
+    },
+    "sib_lvl_nll": [
+      2.3199,
+      2.4582,
+      2.0909,
+      0.9863
+    ],
+    "forget_lvl_nll": [
+      2.5543,
+      2.841,
+      5.9293,
+      6.0444
+    ]
+  },
+  "SOGU": {
+    "glob_r10": {
+      "mean": 0.0828,
+      "std": 0.0031
+    },
+    "glob_n10": {
+      "mean": 0.0436,
+      "std": 0.0025
+    },
+    "sib_r10": {
+      "mean": 0.1121,
+      "std": 0.0032
+    },
+    "sib_n10": {
+      "mean": 0.0557,
+      "std": 0.0028
+    },
+    "sib_nll": {
+      "mean": 7.0049,
+      "std": 0.0089
+    },
+    "sib_nll_gap": {
+      "mean": 0.0872,
+      "std": 0.0271
+    },
+    "forget_hit10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_ndcg10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_nll": {
+      "mean": 11.03,
+      "std": 0.1148
+    },
+    "mia_auc": {
+      "mean": 0.0908,
+      "std": 0.0017
+    },
+    "mia_gap": {
+      "mean": 0.0056,
+      "std": 0.0021
+    },
+    "oracle_gap": {
+      "mean": 0.0174,
+      "std": 0.002
+    },
+    "sib_retention_vs_retrain": {
+      "mean": 1.1079,
+      "std": 0.0331
+    },
+    "glob_retention_vs_retrain": {
+      "mean": 0.9275,
+      "std": 0.0401
+    },
+    "elapsed_sec": {
+      "mean": 14.19,
+      "std": 0.6885
+    },
+    "speedup_vs_retrain": {
+      "mean": 9.8,
+      "std": 1.0821
+    },
+    "mean_cos_before": {
+      "mean": -0.3546,
+      "std": 0.0322
+    },
+    "mean_cos_after": {
+      "mean": 0.0224,
+      "std": 0.0091
+    },
+    "sib_lvl_nll": [
+      2.2759,
+      2.1773,
+      1.7621,
+      0.7896
+    ],
+    "forget_lvl_nll": [
+      2.4517,
+      2.3724,
+      2.4883,
+      3.7175
+    ]
+  },
+  "SOGU_noSuffix": {
+    "glob_r10": {
+      "mean": 0.0818,
+      "std": 0.0031
+    },
+    "glob_n10": {
+      "mean": 0.0435,
+      "std": 0.0025
+    },
+    "sib_r10": {
+      "mean": 0.1121,
+      "std": 0.0018
+    },
+    "sib_n10": {
+      "mean": 0.0586,
+      "std": 0.0015
+    },
+    "sib_nll": {
+      "mean": 7.0613,
+      "std": 0.0146
+    },
+    "sib_nll_gap": {
+      "mean": 0.1436,
+      "std": 0.0233
+    },
+    "forget_hit10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_ndcg10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_nll": {
+      "mean": 15.2622,
+      "std": 0.357
+    },
+    "mia_auc": {
+      "mean": 0.0232,
+      "std": 0.0027
+    },
+    "mia_gap": {
+      "mean": 0.062,
+      "std": 0.0039
+    },
+    "oracle_gap": {
+      "mean": 0.0184,
+      "std": 0.0041
+    },
+    "sib_retention_vs_retrain": {
+      "mean": 1.1081,
+      "std": 0.0282
+    },
+    "glob_retention_vs_retrain": {
+      "mean": 0.9163,
+      "std": 0.0392
+    },
+    "elapsed_sec": {
+      "mean": 16.5833,
+      "std": 2.2224
+    },
+    "speedup_vs_retrain": {
+      "mean": 8.42,
+      "std": 0.6082
+    },
+    "mean_cos_before": {
+      "mean": -0.4147,
+      "std": 0.0194
+    },
+    "mean_cos_after": {
+      "mean": 0.0131,
+      "std": 0.007
+    },
+    "sib_lvl_nll": [
+      2.2764,
+      2.1889,
+      1.7749,
+      0.8211
+    ],
+    "forget_lvl_nll": [
+      2.4991,
+      2.4518,
+      3.2826,
+      7.0288
+    ]
+  },
+  "SOGU_noOrtho": {
+    "glob_r10": {
+      "mean": 0.0818,
+      "std": 0.0012
+    },
+    "glob_n10": {
+      "mean": 0.044,
+      "std": 0.0012
+    },
+    "sib_r10": {
+      "mean": 0.0995,
+      "std": 0.002
+    },
+    "sib_n10": {
+      "mean": 0.0498,
+      "std": 0.0029
+    },
+    "sib_nll": {
+      "mean": 7.0836,
+      "std": 0.0159
+    },
+    "sib_nll_gap": {
+      "mean": 0.1659,
+      "std": 0.0327
+    },
+    "forget_hit10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_ndcg10": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "forget_nll": {
+      "mean": 11.0464,
+      "std": 0.1087
+    },
+    "mia_auc": {
+      "mean": 0.0888,
+      "std": 0.0052
+    },
+    "mia_gap": {
+      "mean": 0.0039,
+      "std": 0.0026
+    },
+    "oracle_gap": {
+      "mean": 0.0104,
+      "std": 0.0032
+    },
+    "sib_retention_vs_retrain": {
+      "mean": 0.9842,
+      "std": 0.031
+    },
+    "glob_retention_vs_retrain": {
+      "mean": 0.9161,
+      "std": 0.0118
+    },
+    "elapsed_sec": {
+      "mean": 11.3767,
+      "std": 1.8302
+    },
+    "speedup_vs_retrain": {
+      "mean": 12.6267,
+      "std": 2.9456
+    },
+    "sib_lvl_nll": [
+      2.2874,
+      2.2379,
+      1.7618,
+      0.7965
+    ],
+    "forget_lvl_nll": [
+      2.4615,
+      2.4292,
+      2.479,
+      3.6767
+    ]
+  },
+  "SOGU_noSibKL": {
+    "glob_r10": {
+      "mean": 0.0828,
+      "std": 0.0017
+    },
+    "glob_n10": {
+      "mean": 0.0437,
+      "std": 0.0011
+    },
+    "sib_r10": {
+      "mean": 0.1147,
+      "std": 0.0028
+    },
+    "sib_n10": {
+      "mean": 0.0595,
+      "std": 0.0021
+    },
+    "sib_nll": {
+      "mean": 7.1046,
+      "std": 0.0188
+    },
+    "sib_nll_gap": {
+      "mean": 0.187,
+      "std": 0.0056
+    },
+    "forget_hit10": {
+      "mean": 0.0007,
+      "std": 0.0009
+    },
+    "forget_ndcg10": {
+      "mean": 0.0002,
+      "std": 0.0003
+    },
+    "forget_nll": {
+      "mean": 11.3209,
+      "std": 0.1519
+    },
+    "mia_auc": {
+      "mean": 0.0919,
+      "std": 0.0112
+    },
+    "mia_gap": {
+      "mean": 0.012,
+      "std": 0.0032
+    },
+    "oracle_gap": {
+      "mean": 0.0207,
+      "std": 0.005
+    },
+    "sib_retention_vs_retrain": {
+      "mean": 1.1337,
+      "std": 0.035
+    },
+    "glob_retention_vs_retrain": {
+      "mean": 0.9275,
+      "std": 0.0269
+    },
+    "elapsed_sec": {
+      "mean": 10.5533,
+      "std": 0.9351
+    },
+    "speedup_vs_retrain": {
+      "mean": 13.2867,
+      "std": 2.0086
+    },
+    "mean_cos_before": {
+      "mean": -0.3501,
+      "std": 0.0436
+    },
+    "mean_cos_after": {
+      "mean": 0.0223,
+      "std": 0.0139
+    },
+    "sib_lvl_nll": [
+      2.2636,
+      2.1686,
+      1.837,
+      0.8355
+    ],
+    "forget_lvl_nll": [
+      2.4531,
+      2.4579,
+      3.1331,
+      3.2767
+    ]
+  }
+}

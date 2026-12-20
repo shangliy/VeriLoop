@@ -225,8 +225,43 @@ def derive(spec):
                 )
             )
 
+    ip_prov = spec.get("insightpro_provenance")
+    ip_clean = None
+    if ip_prov is not None:
+        if not isinstance(ip_prov, dict):
+            raise ValueError("insightpro_provenance must be an object when provided")
+        sha = _text(ip_prov, "packet_sha256")
+        if len(sha) != 64 or any(c not in "0123456789abcdefABCDEF" for c in sha):
+            findings.append(
+                dict(
+                    code="INVALID_INSIGHTPRO_SHA256",
+                    detail="insightpro_provenance.packet_sha256 must be a valid 64-hex SHA-256 digest.",
+                )
+            )
+        prob_ids = ip_prov.get("problem_ids") or []
+        ins_ids = ip_prov.get("insight_ids") or []
+        if not (isinstance(prob_ids, list) and prob_ids and all(isinstance(x, str) and x.strip() for x in prob_ids)):
+            findings.append(
+                dict(
+                    code="MISSING_INSIGHTPRO_PROBLEM_IDS",
+                    detail="insightpro_provenance.problem_ids must list at least one real InsightPro problem entry ID.",
+                )
+            )
+        if not (isinstance(ins_ids, list) and ins_ids and all(isinstance(x, str) and x.strip() for x in ins_ids)):
+            findings.append(
+                dict(
+                    code="MISSING_INSIGHTPRO_INSIGHT_IDS",
+                    detail="insightpro_provenance.insight_ids must list at least one real InsightPro insight entry ID.",
+                )
+            )
+        ip_clean = {
+            "packet_sha256": sha,
+            "problem_ids": [str(x).strip() for x in prob_ids if isinstance(x, str) and x.strip()],
+            "insight_ids": [str(x).strip() for x in ins_ids if isinstance(x, str) and x.strip()],
+        }
+
     status = "draft" if not findings else "inspect"
-    return dict(
+    out = dict(
         status=status,
         task=task,
         bottleneck_object=bottleneck,
@@ -247,3 +282,6 @@ def derive(spec):
             else "Resolve the listed findings before advancing to prior-neighbor check or pilot."
         ),
     )
+    if ip_clean is not None:
+        out["insightpro_provenance"] = ip_clean
+    return out

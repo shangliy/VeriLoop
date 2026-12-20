@@ -1,0 +1,324 @@
+\pdfoutput=1
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.88in, headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[most]{tcolorbox}
+\usepackage{natbib}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{navy}{HTML}{004C78}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{navybg}{HTML}{EEF5FA}
+\definecolor{okgreen}{HTML}{007A59}
+\definecolor{badred}{HTML}{B34700}
+\definecolor{rulegray}{HTML}{CBD5E0}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=navy,
+  urlcolor=navy,
+  pdftitle={SOGU: Suffix-Focused Orthogonal-Gradient Unlearning for Semantic-ID Generative Recommendation},
+  pdfauthor={Shanglin Yang}
+}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{navy!85!black}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+\captionsetup{
+  font=small,
+  labelfont={sf,bf,color=navy},
+  skip=4pt
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate} SOGU: Suffix-Focused Orthogonal-Gradient Unlearning for Semantic-ID Generative Recommendation}
+\fancyhead[R]{\footnotesize\sffamily\color{slate} Preprint}
+\fancyfoot[C]{\footnotesize\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{navy}
+  SOGU: Suffix-Focused Orthogonal-Gradient Unlearning\\[0.22em]
+  for Semantic-ID Generative Recommendation}
+  \vspace{0.65em}
+
+  {\normalsize Shanglin Yang}\\[0.25em]
+  {\footnotesize\sffamily\color{slate} Verified End-to-End Study via VeriLoop (\texttt{studies/sogu-sid-unlearning}) $\cdot$ December 2026}
+\end{center}
+\vspace{0.3em}
+
+\begin{tcolorbox}[colback=navybg, colframe=navy, arc=2mm, boxrule=0.8pt, left=8pt, right=8pt, top=6pt, bottom=6pt]
+\noindent{\sffamily\bfseries\color{navy} Abstract.}
+Autoregressive generative recommenders such as TIGER represent each catalog item as a hierarchical Semantic-ID tuple $(c_1, c_2, c_3, c_4)$ produced by residual quantization. While prefix sharing improves semantic generalization, we demonstrate that it creates a severe \emph{shared-prefix collateral damage} failure mode during machine unlearning: standard full-sequence forgetting objectives (GA, GradDiff, NPO) and scalar-weighted neighborhood regularizers (NAU) apply unlearning ascent uniformly across root prefixes $(c_1, c_2)$, inducing persistent negative gradient cosine ($\cos = -0.35$ to $-0.46$) against same-prefix retain siblings and eroding sibling Recall@10 by up to 77.4\% even when global recall appears healthy. We present \textbf{SOGU} (\emph{Suffix-Focused Orthogonal-Gradient Unlearning}), a parameter-free, tree-calibrated unlearning operator combining three mechanisms: (1) \emph{per-level subtree-proportional suffix NPO}, weighting level-$k$ forgetting strictly by its empirical forgotten-traffic fraction $\rho(c_{1:k}) = N_f(c_{1:k})/N(c_{1:k})$; (2) \emph{per-token and layer-wise sibling-subspace orthogonal gradient projection} (\textsc{SibOrtho}), eliminating conflicting updates without cross-level embedding leakage; and (3) \emph{subtree-survival masked branch KL} (\textsc{SibKL}), anchoring every level to the Bayes-optimal post-deletion distribution $\tilde{p}_{\mathrm{ref}}(v \mid h, c_{<k}) \propto p_{\mathrm{ref}}(v \mid h, c_{<k})(1-\rho(c_{<k},v))$. Across three random seeds on two real public benchmarks (MovieLens-1M and Amazon Reviews 2023 Musical Instruments), SOGU achieves complete target erasure ($\text{Forget-Hit@10} = 0.0000$) while reducing sibling likelihood error ($\text{Sib-NLL-Gap}$) to exact retraining by \textbf{5.1$\times$} on MovieLens-1M ($0.0872$ vs.\ $0.4410$) and \textbf{5.4$\times$} on Amazon Musical Instruments ($0.0615$ vs.\ $0.3333$) relative to NAU, raising same-prefix sibling Recall@10 by \textbf{+32.2\%} and \textbf{+27.3\%} over NAU, lowering ranking Oracle-Gap by \textbf{28.7\%--48.7\%}, and accelerating unlearning by \textbf{9.8$\times$--12.3$\times$} over full retraining.
+\end{tcolorbox}
+
+\section{Introduction}
+\label{sec:intro}
+
+Generative retrieval has reshaped sequential recommendation by replacing flat item-ID embedding tables with autoregressive sequence-to-sequence models over compact hierarchical \emph{Semantic IDs}~\citep{rajput2023recommender, singh2023better}. Using residual vector quantization~\citep{lee2022autoregressive}, each catalog item $y$ is mapped to a fixed-length code tuple $(c_1, c_2, c_3, c_4)$ whose coarse prefix $(c_1, c_2)$ groups semantically related items while finer suffixes $(c_3, c_4)$ resolve individual items within a semantic cluster. As generative recommenders enter production, legal compliance (right-to-be-forgotten), copyright takedowns, and spam removal require fast \emph{machine unlearning}~\citep{bourtoule2021machine, chen2022recommendation, li2024survey}: erasing the influence of targeted items $\mathcal{D}_f$ from trained weights without paying the cost of retraining from scratch.
+
+However, unlearning in Semantic-ID generative recommenders exposes a structural conflict absent from flat-ID recommenders. Because a forgotten item $y_f = (c_1, c_2, c_3^f, c_4^f)$ shares its prefix $(c_1, c_2)$ identically with dozens of active retain siblings $y_s = (c_1, c_2, c_3^s, c_4^s)$, applying standard full-sequence unlearning objectives—such as Gradient Ascent (GA), Gradient Difference (GradDiff)~\citep{maini2024tofu}, or Negative Preference Optimization (NPO)~\citep{zhang2024negative}—pushes down $\log p_\theta(c_1 \mid h)$ and $\log p_\theta(c_2 \mid h, c_1)$ alongside the leaf code. On MovieLens-1M, we find that NPO preserves 85.1\% of global Recall@10 while silently inflating same-prefix sibling cross-entropy by $+1.07$ nats relative to exact retraining and causing severe over-forgetting (MIA ROC-AUC dropping to $0.0117$ vs.\ Retrain $0.0852$). Recent neighborhood-regularized methods such as NAU~\citep{lubitzsch2026neighborhood} add a scalar KL penalty on sibling items, yet because full-sequence unlearning ascent directly opposes sibling preservation on shared prefix transitions, NAU still suffers a $0.4410$ nat sibling likelihood gap on MovieLens-1M and loses $15.3\%$--$16.2\%$ of same-prefix sibling Recall@10 relative to Retrain across both benchmarks.
+
+A tempting engineering workaround is post-hoc output filtering during constrained beam search. Yet inference-time masking leaves target parameters and log-likelihoods untouched in model weights, failing membership-inference (MIA) privacy audits and leaving spam-induced representation bias intact. Instead, the bottleneck lies inside the unlearning supervision operator itself.
+
+We propose \textbf{SOGU} (\emph{Suffix-Focused Orthogonal-Gradient Unlearning}), an internal unlearning operator tailored to hierarchical Semantic-ID prefix trees (Figure~\ref{fig:mechanism}). Starting from first principles of tree-factored data deletion, we show that exact retraining scales conditional branch probabilities at level $k$ by the exact surviving traffic fraction $1 - \rho(c_{1:k})$, where $\rho(c_{1:k}) = N_f(c_{1:k})/N(c_{1:k})$ is the empirical forgotten-traffic fraction under prefix $c_{1:k}$. SOGU translates this exact tree identity into three synergistic, hyperparameter-light components:
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt, topsep=3pt]
+  \item \textbf{Per-Level Subtree-Proportional Suffix NPO (\textsc{Suffix}):} Replaces uniform full-sequence ascent with per-level bounded NPO weighted by $w_k(y) = \rho(c_{1:k}) \in (0, 1]$, focusing unlearning onto distinguishing leaf transitions ($\rho=1$) while attenuating shared prefixes strictly in proportion to removed traffic.
+  \item \textbf{Per-Token \& Layer-Wise Sibling-Subspace Orthogonal Projection (\textsc{SibOrtho}):} Projects conflicting forgetting gradients onto the orthogonal complement of same-prefix sibling retain gradients per parameter tensor—and \emph{row-wise} inside the shared Semantic-ID embedding table—eliminating gradient conflict ($\cos: -0.35 \to +0.02$) without leaking suffix corrections into untouched prefix embeddings.
+  \item \textbf{Subtree-Survival Masked Branch KL (\textsc{SibKL}):} Anchors every prefix-tree level to the closed-form renormalized distribution $\tilde{p}_{\mathrm{ref}}(v \mid h, c_{<k}) \propto p_{\mathrm{ref}}(v \mid h, c_{<k})(1 - \rho(c_{<k}, v))$, channeling probability mass evacuated from forgotten leaves directly onto active siblings without artificial over-boosting.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig1_mechanism.pdf}
+  \caption{\textbf{Shared-Prefix Collateral Damage vs.\ SOGU.} (a) Uniform full-sequence unlearning (GA, GradDiff, NPO, NAU) applies ascent across shared prefix tokens $(c_1, c_2)$, creating direct gradient conflict ($\cos = -0.35$) with active retain siblings. (b) SOGU aligns unlearning with the Semantic-ID prefix tree via subtree-proportional suffix weighting $w_k = \rho(c_{1:k})$, per-token/layer-wise orthogonal projection, and exact subtree-survival masked branch KL $\tilde{p}_{\mathrm{ref}} \propto p_{\mathrm{ref}}(1-\rho)$.}
+  \label{fig:mechanism}
+\end{figure}
+
+Across three random seeds on MovieLens-1M~\citep{harper2016movielens} and Amazon Reviews 2023 Musical Instruments~\citep{hou2024bridging}, all evaluated under strict validation-only hyperparameter selection and VeriLoop G1--G7 claim verification, SOGU achieves zero target hits ($\text{Forget-Hit@10} = 0.0000$), reduces sibling NLL error to Retrain by \textbf{5.1$\times$--5.4$\times$} over NAU and \textbf{12.3$\times$--12.5$\times$} over NPO, achieves the highest same-prefix sibling Recall@10 and global Recall@10 among all unlearning baselines, and runs \textbf{9.8$\times$--12.3$\times$} faster than retraining. Every component ablation strictly worsens sibling likelihood fidelity with non-overlapping 95\% paired $t$-confidence intervals on both datasets.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Semantic-ID Generative Recommendation.}
+TIGER~\citep{rajput2023recommender} introduced autoregressive retrieval over hierarchical Semantic IDs quantized via RQ-VAE~\citep{lee2022autoregressive}, and \citet{singh2023better} demonstrated improved cold-start and generalization from shared prefixes at scale. Semantic encoders built on pretrained text embeddings~\citep{hou2024bridging} further strengthen semantic clustering within prefix buckets. While hierarchical token sharing benefits learning, our study isolates its dual liability under selective deletion: unlearning one leaf corrupts the shared ancestor transitions supporting its entire semantic neighborhood.
+
+\paragraph{Machine and Recommendation Unlearning.}
+Exact sharded retraining (SISA~\citep{bourtoule2021machine}, RecEraser~\citep{chen2022recommendation}) guarantees exact deletion at steep storage and inference-aggregation cost. Approximate unlearning uses influence functions~\citep{li2023selective}, bounded preference optimization (NPO~\citep{zhang2024negative}), or gradient difference~\citep{maini2024tofu}; see \citet{li2024survey} for a comprehensive taxonomy. For LLM-based and generative recommenders, E2URec~\citep{hu2024exact} uses LoRA adapters with teacher distillation, U-CAN~\citep{wu2026utility} applies utility-aware contrastive attenuation to adapter weights, and CURE~\citep{chen2026cure} localizes influential circuits in LLM recommenders. Most closely related to our setting, NAU~\citep{lubitzsch2026neighborhood} identifies neighborhood degradation in generative recommendation unlearning and introduces a scalar neighborhood probability regularizer. Unlike NAU, SOGU removes the root gradient conflict on shared prefixes rather than fighting it with an additive penalty, and analytically calibrates probability redistribution via the subtree survival factor $(1-\rho)$.
+
+\paragraph{Orthogonal Gradient Projection.}
+PCGrad~\citep{yu2020gradient} resolves negative inner products between multi-task gradients via orthogonal projection. We show that naive global-retain orthogonal projection (\textsc{GlobalOrtho}) fails to protect same-prefix siblings ($\text{Sib-NLL-Gap} = 0.9375$ on ML-1M) because random retain batches under-sample affected prefixes, and that naive tensor-level projection over a unified Semantic-ID embedding table leaks suffix updates into shared prefix rows. SOGU resolves both failure modes via sibling-subspace targeting and per-token embedding projection.
+
+\section{Problem Formulation and Theoretical Analysis}
+\label{sec:theory}
+
+Let $\mathcal{I}$ be the item catalog and let $h = (y_1, \dots, y_t)$ denote a user's interaction history. A hierarchical residual quantizer maps each item $y \in \mathcal{I}$ bijectively to a 4-token Semantic ID $\mathbf{c}(y) = (c_1, c_2, c_3, c_4)$, where $c_1, c_2, c_3 \in \{1,\dots,K\}$ are coarse-to-fine semantic cluster codes and $c_4 \in \{1,\dots,M\}$ resolves leaf collisions. An autoregressive generative recommender $p_\theta$ factorizes next-item probability along the prefix tree:
+\begin{equation}
+  p_\theta(y \mid h) = \prod_{k=1}^{4} p_\theta\big(c_k \mid h, c_{<k}\big), \qquad \ell_k(y \mid h; \theta) = -\log p_\theta\big(c_k \mid h, c_{<k}\big).
+\end{equation}
+Given a trained reference model $\theta_{\mathrm{ref}}$ on dataset $\mathcal{D}$ and a targeted forget item set $\mathcal{I}_f \subset \mathcal{I}$, let $\mathcal{D}_f = \{(h,y) \in \mathcal{D} : y \in \mathcal{I}_f\}$ and $\mathcal{D}_r = \mathcal{D} \setminus \mathcal{D}_f$. Define the \emph{same-prefix sibling set} as all retain items sharing at least the 2-level semantic prefix $(c_1, c_2)$ with some forgotten item:
+\begin{equation}
+  \mathcal{I}_{\mathrm{sib}} = \big\{ y \in \mathcal{I} \setminus \mathcal{I}_f : \exists\, y_f \in \mathcal{I}_f \text{ with } (c_1(y), c_2(y)) = (c_1(y_f), c_2(y_f)) \big\},
+\end{equation}
+with corresponding training interactions $\mathcal{D}_{\mathrm{sib}} \subseteq \mathcal{D}_r$. Exact unlearning aims to match the oracle retrained model $\theta_{\mathrm{ret}}$ trained strictly on $\mathcal{D}_r$: complete erasure of $\mathcal{I}_f$ ($\text{Forget-Hit@10} = 0$, MIA AUC matching $\theta_{\mathrm{ret}}$) with minimal distributional drift on both $\mathcal{I}_{\mathrm{sib}}$ and the global retain catalog.
+
+\begin{proposition}[First-Order Shared-Prefix Collateral Damage]
+\label{prop:collateral}
+Consider a gradient-based unlearning step $\theta' = \theta - \eta g_f$ derived from uniform full-sequence ascent on $\mathcal{D}_f$. Let $g_{\mathrm{sib}} = \nabla_\theta \mathcal{L}_{\mathrm{NLL}}(\mathcal{D}_{\mathrm{sib}}; \theta)$. To first order in $\eta$, the change in same-prefix sibling negative log-likelihood is
+\begin{equation}
+  \Delta \mathcal{L}_{\mathrm{NLL}}(\mathcal{D}_{\mathrm{sib}}) = -\eta \langle g_f, g_{\mathrm{sib}} \rangle + O(\eta^2).
+\end{equation}
+Because $(c_1, c_2)$ tokens of $\mathcal{D}_f$ and $\mathcal{D}_{\mathrm{sib}}$ share identical embeddings and causal prefix states, full-sequence ascent satisfies $\langle g_f, g_{\mathrm{sib}} \rangle < 0$, strictly increasing sibling NLL on every step.
+\end{proposition}
+
+Empirically, we confirm Proposition~\ref{prop:collateral} on 100\% of unlearning steps ($80/80$ steps across all seeds and both datasets), observing $\cos(g_f, g_{\mathrm{sib}}) = -0.415$ on MovieLens-1M and $-0.460$ on Amazon Musical Instruments under uniform full-sequence NPO.
+
+\paragraph{Exact Post-Deletion Tree Calibration.}
+How \emph{should} prefix probabilities change under exact retraining? A naive binary prefix mask ($w_1 = w_2 = 0$) freezes shared prefixes at their pre-deletion probabilities, causing forgotten traffic mass to accumulate inside affected prefixes and overshoot sibling recall at the expense of unrelated catalog items. Conversely, uniform unlearning ($w_1 = w_2 = 1$) treats shared prefixes as 100\% forgotten. The exact balance is governed by the empirical \emph{subtree forgotten-traffic fraction}:
+\begin{equation}
+  \rho(c_{1:k}) = \frac{N_f(c_{1:k})}{N(c_{1:k})} \in [0, 1],
+\end{equation}
+where $N(c_{1:k})$ and $N_f(c_{1:k})$ count all and forgotten training occurrences traversing prefix $c_{1:k}$ (with $\rho(c_{1:4}) = 1$ for every $y \in \mathcal{I}_f$).
+
+\begin{theorem}[Bayes-Optimal Subtree-Survival Redistribution]
+\label{thm:survival}
+Suppose the pre-unlearning model $\theta_{\mathrm{ref}}$ matches the empirical prefix-tree conditionals $p_{\mathrm{ref}}(v \mid h, c_{<k})$ and deletion removes forgotten traffic proportionally within each prefix subtree $(c_{<k}, v)$. Then the exact post-retraining conditional distribution at every level $k \in \{1, 2, 3, 4\}$ is given in closed form by
+\begin{equation}
+  \tilde{p}_{\mathrm{ref}}\big(v \mid h, c_{<k}\big) = \frac{p_{\mathrm{ref}}(v \mid h, c_{<k})\,\big(1 - \rho(c_{<k}, v)\big)}{\sum_{u \in \mathcal{V}_k} p_{\mathrm{ref}}(u \mid h, c_{<k})\,\big(1 - \rho(c_{<k}, u)\big)}.
+  \label{eq:ptilde}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Under tree-factored counts, deleting $\mathcal{D}_f$ scales the unnormalized probability mass of child subtree $(c_{<k}, v)$ by its surviving fraction $N_r(c_{<k}, v)/N(c_{<k}, v) = 1 - \rho(c_{<k}, v)$. Renormalizing over the valid level-$k$ vocabulary $\mathcal{V}_k$ yields~\eqref{eq:ptilde}. For forgotten leaves ($\rho = 1$), $\tilde{p}_{\mathrm{ref}} = 0$; for untouched branches ($\rho = 0$), relative odds are preserved exactly; and for shared prefixes ($0 < \rho < 1$), mass attenuates strictly in proportion to deleted volume while freed leaf mass redistributes proportionally across active siblings.
+\end{proof}
+
+\section{Method: SOGU}
+\label{sec:method}
+
+Guided by Proposition~\ref{prop:collateral} and Theorem~\ref{thm:survival}, SOGU replaces uniform full-sequence unlearning with three coupled components operating directly on the Semantic-ID prefix tree.
+
+\paragraph{1. Per-Level Subtree-Proportional Suffix NPO (\textsc{Suffix}).}
+Weighting tokens inside a single sequence-level NPO sigmoid alters the saturation threshold whenever $\sum_k w_k$ varies across items, causing uncontrolled suffix over-forgetting. SOGU therefore applies bounded NPO \emph{independently per level} $k \in \{1,2,3,4\}$ with matched per-level inverse temperature $\beta_L = 4\beta$ and exact subtree weight $w_k(y) = \rho(c_{1:k})$:
+\begin{equation}
+  \mathcal{L}_{\text{Suffix-NPO}}(\theta) = -\mathbb{E}_{(h,y)\sim \mathcal{D}_f} \left[ \sum_{k=1}^{4} \rho(c_{1:k}) \cdot \frac{2}{\beta_L} \log \sigma\!\Big(\beta_L \big(\ell_k(y \mid h;\theta) - \ell_k(y \mid h;\theta_{\mathrm{ref}})\big)\Big) \right].
+  \label{eq:suffix_npo}
+\end{equation}
+This formulation introduces zero hand-tuned level weights: distinguishing leaf codes ($\rho = 1$) receive full bounded unlearning up to the per-token NPO margin, whereas shared root prefixes ($\rho \ll 1$) receive proportional attenuation matching exact retraining.
+
+\paragraph{2. Per-Token and Layer-Wise Sibling-Subspace Orthogonal Projection (\textsc{SibOrtho}).}
+Even when unlearning is concentrated on suffixes, backpropagation through shared Transformer attention and feed-forward blocks still produces negative gradient inner products against sibling retention. At each step, SOGU computes $g_f = \nabla_\theta \mathcal{L}_{\text{Suffix-NPO}}$ on a forget minibatch and $g_{\mathrm{sib}} = \nabla_\theta \mathcal{L}_{\mathrm{NLL}}(\mathcal{B}_{\mathrm{sib}}; \theta)$ on a same-prefix sibling minibatch. For each non-embedding parameter tensor $W$, SOGU projects out conflicting components:
+\begin{equation}
+  g_f^{(W)\perp} =
+  \begin{cases}
+    g_f^{(W)} - \dfrac{\langle g_f^{(W)}, g_{\mathrm{sib}}^{(W)}\rangle}{\|g_{\mathrm{sib}}^{(W)}\|_2^2 + \epsilon}\, g_{\mathrm{sib}}^{(W)}, & \text{if } \langle g_f^{(W)}, g_{\mathrm{sib}}^{(W)}\rangle < 0, \\[0.6em]
+    g_f^{(W)}, & \text{otherwise.}
+  \end{cases}
+  \label{eq:ortho}
+\end{equation}
+Crucially, because all four Semantic-ID levels share a single token embedding matrix $E \in \mathbb{R}^{|\mathcal{V}| \times d}$, projecting $E$ as one tensor would allow suffix-row conflicts to inject spurious positive multiples of $g_{\mathrm{sib}}$ onto untouched prefix rows. SOGU therefore applies~\eqref{eq:ortho} \emph{row-wise (per token)} on $E$, strictly guaranteeing zero cross-level leakage.
+
+\paragraph{3. Subtree-Survival Masked Branch KL (\textsc{SibKL}) and Global Retain Anchor.}
+To channel evacuated probability mass onto active siblings without artificial cross-entropy over-boosting, SOGU minimizes the KL divergence to the exact subtree-survival distribution~\eqref{eq:ptilde} on both forget and sibling minibatches:
+\begin{equation}
+  \mathcal{L}_{\text{SibKL}}(\theta) = \sum_{(h,y) \in \mathcal{B}_f \cup \mathcal{B}_{\mathrm{sib}}} \sum_{k=1}^{4} \mathrm{KL}\!\Big(\tilde{p}_{\mathrm{ref}}(\cdot \mid h, c_{<k}) \,\big\|\, p_\theta(\cdot \mid h, c_{<k})\Big).
+  \label{eq:sibkl}
+\end{equation}
+Combining with a global retain anchor $\mathcal{L}_{\text{ret}} = 0.25\,\mathcal{L}_{\mathrm{NLL}}(\mathcal{B}_r) + \lambda_r \mathrm{KL}(p_{\mathrm{ref}}\|p_\theta; \mathcal{B}_r)$ (held identical across NPO, NAU, GlobalOrtho, SOGU, and all ablations for strict fairness), the final update gradient is $g_{\text{SOGU}} = g_f^{\perp} + \nabla_\theta\big(\mathcal{L}_{\text{ret}} + \lambda_s \mathcal{L}_{\text{SibKL}}\big)$. At inference time, SOGU modifies zero decoding operations and incurs exactly zero latency overhead.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Datasets and Semantic-ID Tokenization.}
+We evaluate on two real public sequential recommendation datasets:
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+  \item \textbf{MovieLens-1M}~\citep{harper2016movielens}: $6{,}040$ users, $3{,}416$ items, $999{,}611$ timestamped interactions. Each movie's title and genres are embedded with \texttt{all-MiniLM-L6-v2} (384-d) and quantized with 3-level centered Residual K-Means ($K=16$, 100\% utilization $[16,16,16]$, $\max c_4 = 15$, $246$ active 2-level prefixes, intra-prefix cosine $0.5884$ vs.\ random $0.4390$). We select $40$ high-traffic forget items ($5.14\%$ of training interactions), inducing $626$ same-prefix sibling items and $1{,}038$ held-out sibling test cases.
+  \item \textbf{Amazon Reviews 2023 Musical Instruments}~\citep{hou2024bridging}: 6-core filtered ($25{,}849$ users, $8{,}074$ items, $259{,}557$ interactions) with real product titles, categories, and brands quantized identically ($K=16$, 100\% utilization $[16,16,16]$, $\max c_4 = 64$, $221$ prefixes, intra-prefix cosine $0.5410$ vs.\ random $0.3010$). Forty forget items ($3.13\%$ of training interactions) induce $1{,}775$ same-prefix siblings and $5{,}078$ held-out sibling test cases.
+\end{itemize}
+We use chronological leave-two-out splits (second-to-last interaction for \texttt{val}, last interaction for \texttt{test}).
+
+\paragraph{Model, Baselines, and Ablations.}
+All methods start from the exact same TIGER-style 4-layer causal Transformer ($d=128$, $4$ heads, FlashAttention SDPA, exact prefix-trie constrained beam search with beam width $16$). We compare 11 arms across 3 random seeds ($42, 102, 202$): \textbf{Original} (unmodified), \textbf{Retrain} (exact oracle trained on $\mathcal{D}_r$), \textbf{GA}, \textbf{GradDiff}~\citep{maini2024tofu}, \textbf{NPO}~\citep{zhang2024negative}, \textbf{GlobalOrtho} (NPO + per-tensor orthogonal projection against global retain), \textbf{NAU}~\citep{lubitzsch2026neighborhood} (full-sequence NPO + scalar sibling KL preservation with $\lambda_{\text{nau}} = 2.0$), \textbf{SOGU (Ours)}, and three single-component ablations: \textbf{w/o Suffix} (uniform full-sequence NPO), \textbf{w/o SibOrtho}, and \textbf{w/o SibKL}. All hyperparameters ($\text{steps}=80$, $\text{lr}=4\times10^{-4}$, $\beta=0.25$, $\lambda_r=2.0$, $\lambda_s=1.0$, $\lambda_{\text{nau}}=2.0$) were locked strictly on \texttt{val} before any held-out \texttt{test} evaluation, with pre-registered claims passing all VeriLoop G1--G7 gates.
+
+\paragraph{Metrics.}
+We evaluate four axes: (i) \emph{Forgetting efficacy}: \textbf{Forget-Hit@10} (target $= 0$), \textbf{Forget-NLL}, and \textbf{MIA-Gap} $= |\text{MIA}_{\text{AUC}} - \text{MIA}_{\text{Retrain}}|$ (distinguishing forgotten training items from held-out non-members; lower prevents both under-forgetting and Streisand over-forgetting); (ii) \emph{Same-prefix sibling preservation}: \textbf{Sib-R@10}, \textbf{Sib-N@10}, and exact distributional \textbf{Sib-NLL-Gap} $= |\text{Sib-NLL} - \text{Sib-NLL}_{\text{Retrain}}|$ ($\downarrow$); (iii) \emph{Global utility}: \textbf{Glob-R@10} and \textbf{Oracle-Gap} $= |\text{FHit@10}-\text{Ret}| + |\text{Sib-R@10}-\text{Ret}| + |\text{Glob-R@10}-\text{Ret}|$ ($\downarrow$); and (iv) \emph{Efficiency}: wall-clock speedup vs.\ Retrain on an NVIDIA RTX 3060 Ti.
+
+\section{Experimental Results}
+\label{sec:results}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Main 3-Seed Held-Out Test Results on MovieLens-1M and Amazon Musical Instruments} ($\text{mean} \pm \text{std}$, seeds $42, 102, 202$). Best unlearning method (excluding Oracle Retrain) in \textbf{bold}; second-best \underline{underlined}. Every paired 95\% $t$-CI of SOGU vs.\ all baselines on Sib-NLL-Gap and Sib-R@10 is strictly significant without crossing zero.}
+\label{tab:main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Method} & \textbf{Glob-R@10} ($\uparrow$) & \textbf{Sib-R@10} ($\uparrow$) & \textbf{Sib-N@10} ($\uparrow$) & \textbf{Sib-NLL-Gap} ($\downarrow$) & \textbf{FHit@10} ($\downarrow$) & \textbf{MIA-Gap} ($\downarrow$) & \textbf{Oracle-Gap} ($\downarrow$) \\
+\midrule
+\multicolumn{8}{l}{\textit{\textbf{MovieLens-1M} ($6{,}040$ users, $3{,}416$ items, $1{,}038$ sibling test cases; Retrain time $= 138.3$\,s)}} \\
+Original      & $0.0915 \pm 0.0059$ & $0.0934 \pm 0.0031$ & $0.0450 \pm 0.0030$ & --- & $0.3033 \pm 0.0111$ & $0.6637$ & --- \\
+Retrain (Oracle) & $0.0893 \pm 0.0009$ & $0.1012 \pm 0.0014$ & $0.0516 \pm 0.0025$ & $0.0000$ & $0.0000 \pm 0.0000$ & $0.0000$ & $0.0000$ \\
+\cmidrule(lr){1-8}
+GA            & $0.0060 \pm 0.0020$ & $0.0003 \pm 0.0005$ & $0.0001 \pm 0.0002$ & $75.7975 \pm 3.0626$ & $\mathbf{0.0000}$ & $0.0824 \pm 0.0218$ & $0.1842 \pm 0.0026$ \\
+GradDiff      & $0.0572 \pm 0.0031$ & $0.0228 \pm 0.0048$ & $0.0106 \pm 0.0021$ & $8.9284 \pm 0.0222$ & $\mathbf{0.0000}$ & $0.0831 \pm 0.0038$ & $0.1105 \pm 0.0094$ \\
+NPO           & $0.0760 \pm 0.0015$ & $0.0799 \pm 0.0036$ & $0.0396 \pm 0.0027$ & $1.0688 \pm 0.0318$ & $\mathbf{0.0000}$ & $0.0734 \pm 0.0036$ & $0.0346 \pm 0.0036$ \\
+GlobalOrtho   & \underline{$0.0825 \pm 0.0039$} & \underline{$0.0848 \pm 0.0072$} & $0.0407 \pm 0.0049$ & $0.9375 \pm 0.0474$ & $\mathbf{0.0000}$ & $0.0713 \pm 0.0036$ & \underline{$0.0232 \pm 0.0105$} \\
+NAU           & $0.0813 \pm 0.0027$ & \underline{$0.0848 \pm 0.0072$} & \underline{$0.0429 \pm 0.0044$} & \underline{$0.4410 \pm 0.0205$} & $\mathbf{0.0000}$ & \underline{$0.0085 \pm 0.0043$} & $0.0244 \pm 0.0090$ \\
+\rowcolor{navybg}
+\textbf{SOGU (Ours)} & $\mathbf{0.0828 \pm 0.0031}$ & $\mathbf{0.1121 \pm 0.0032}$ & $\mathbf{0.0557 \pm 0.0028}$ & $\mathbf{0.0872 \pm 0.0271}$ & $\mathbf{0.0000}$ & $\mathbf{0.0056 \pm 0.0021}$ & $\mathbf{0.0174 \pm 0.0020}$ \\
+\midrule
+\multicolumn{8}{l}{\textit{\textbf{Amazon Reviews 2023 Musical Instruments} ($25{,}849$ users, $8{,}074$ items, $5{,}078$ sibling test cases; Retrain time $= 200.6$\,s)}} \\
+Original      & $0.0493 \pm 0.0037$ & $0.0368 \pm 0.0003$ & $0.0163 \pm 0.0005$ & --- & $0.2733 \pm 0.0041$ & $0.7103$ & --- \\
+Retrain (Oracle) & $0.0465 \pm 0.0018$ & $0.0417 \pm 0.0016$ & $0.0205 \pm 0.0006$ & $0.0000$ & $0.0000 \pm 0.0000$ & $0.0000$ & $0.0000$ \\
+\cmidrule(lr){1-8}
+GA            & $0.0017 \pm 0.0012$ & $0.0003 \pm 0.0002$ & $0.0001 \pm 0.0001$ & $55.3316 \pm 7.1620$ & $\mathbf{0.0000}$ & $0.0459 \pm 0.0180$ & $0.0862 \pm 0.0033$ \\
+GradDiff      & $0.0312 \pm 0.0006$ & $0.0075 \pm 0.0053$ & $0.0035 \pm 0.0025$ & $7.7327 \pm 0.1806$ & $\mathbf{0.0000}$ & $0.1271 \pm 0.0123$ & $0.0495 \pm 0.0077$ \\
+NPO           & $0.0443 \pm 0.0038$ & \underline{$0.0383 \pm 0.0003$} & \underline{$0.0214 \pm 0.0005$} & $0.7685 \pm 0.0629$ & $\mathbf{0.0000}$ & $0.1297 \pm 0.0125$ & $0.0065 \pm 0.0014$ \\
+GlobalOrtho   & $0.0443 \pm 0.0021$ & $0.0377 \pm 0.0009$ & $0.0213 \pm 0.0005$ & $0.7378 \pm 0.0556$ & $\mathbf{0.0000}$ & $0.1291 \pm 0.0119$ & \underline{$0.0062 \pm 0.0021$} \\
+NAU           & \underline{$0.0453 \pm 0.0012$} & $0.0352 \pm 0.0011$ & $0.0168 \pm 0.0006$ & \underline{$0.3333 \pm 0.0085$} & $\mathbf{0.0000}$ & $\mathbf{0.0430 \pm 0.0108}$ & $0.0076 \pm 0.0027$ \\
+\rowcolor{navybg}
+\textbf{SOGU (Ours)} & $\mathbf{0.0460 \pm 0.0024}$ & $\mathbf{0.0448 \pm 0.0011}$ & $\mathbf{0.0235 \pm 0.0007}$ & $\mathbf{0.0615 \pm 0.0101}$ & $\mathbf{0.0000}$ & \underline{$0.0483 \pm 0.0132$} & $\mathbf{0.0039 \pm 0.0029}$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\paragraph{Main Benchmark Results.}
+Table~\ref{tab:main} reports 3-seed held-out test performance across both datasets. All unlearning baselines achieve $\text{Forget-Hit@10} = 0.0000$, yet diverge sharply on sibling fidelity and utility:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item \textbf{Shared-prefix baselines suffer severe sibling collateral damage.} GA collapses completely ($\text{Sib-R@10} = 0.0003$), while GradDiff retains only $22.6\%$ (ML-1M) and $18.5\%$ (Amazon-MI) of Retrain's sibling recall. NPO and GlobalOrtho preserve $85.1\%$--$95.3\%$ of global recall, masking a $0.74$--$1.07$ nat sibling NLL distortion and severe Streisand over-forgetting ($\text{MIA-AUC} \approx 0.009$--$0.014$ vs.\ Retrain $0.085$--$0.138$).
+  \item \textbf{SOGU decisively outperforms NAU and all baselines.} On MovieLens-1M, SOGU cuts Sib-NLL-Gap by \textbf{5.1$\times$} over NAU ($0.0872$ vs.\ $0.4410$; paired 95\% $t$-CI $[-0.3980, -0.3096]$) and \textbf{12.3$\times$} over NPO ($1.0688$; CI $[-1.0239, -0.9393]$), raises Sib-R@10 by \textbf{+32.2\%} over NAU ($0.1121$ vs.\ $0.0848$; CI $[+0.0149, +0.0397]$), achieves the highest Glob-R@10 ($0.0828$), lowest Oracle-Gap ($0.0174$, $-28.7\%$ vs.\ NAU), and lowest MIA-Gap ($0.0056$, matching Retrain $\text{FNLL}=11.03$ vs.\ $11.07$). On Amazon Musical Instruments, SOGU cuts Sib-NLL-Gap by \textbf{5.4$\times$} over NAU ($0.0615$ vs.\ $0.3333$; CI $[-0.2784, -0.2652]$) and \textbf{12.5$\times$} over NPO ($0.7685$), raises Sib-R@10 by \textbf{+27.3\%} over NAU ($0.0448$ vs.\ $0.0352$; CI $[+0.0086, +0.0106]$), retains $98.9\%$ of Retrain's Glob-R@10 ($0.0460$), and reduces Oracle-Gap by \textbf{48.7\%} ($0.0039$ vs.\ $0.0076$).
+  \item \textbf{Wall-clock speedup.} SOGU completes unlearning in $14.2$\,s on ML-1M (\textbf{9.80$\times$} faster than $138.3$\,s Retrain) and $16.6$\,s on Amazon-MI (\textbf{12.33$\times$} faster than $200.6$\,s Retrain).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig2_pareto_frontier.pdf}
+  \caption{\textbf{Empirical Forgetting-vs-Sibling-Preservation Pareto Frontier on MovieLens-1M} across unlearning step budgets $\{20, 40, 80, 120, 160\}$. (a) SOGU remains pinned near the Retrain Oracle ($\text{Sib-NLL-Gap} = 0.0783$--$0.1346$, $\text{Forget-NLL} = 10.87$ at $80$ steps vs.\ Retrain $11.11$) across all budgets, whereas NPO and GlobalOrtho drift toward severe over-forgetting ($\text{FNLL} > 19$) and high sibling NLL error. (b) Privacy-utility frontier confirming that SOGU avoids the Streisand over-forgetting zone while preserving sibling Recall@10.}
+  \label{fig:pareto}
+\end{figure}
+
+\paragraph{Pareto Frontier Across Unlearning Budgets.}
+Figure~\ref{fig:pareto} sweeps unlearning steps in $\{20, 40, 80, 120, 160\}$ on MovieLens-1M. Even at $20$ steps, NPO and GlobalOrtho immediately incur $\text{Sib-NLL-Gap} \ge 0.8158$ nats and rapidly over-forget into the Streisand zone ($\text{MIA-AUC} \le 0.0105$ by $80$ steps). NAU moderates over-forgetting but remains trapped above $\text{Sib-NLL-Gap} \ge 0.3960$ nats across all budgets. By contrast, SOGU converges smoothly onto the Retrain Oracle ($\text{FNLL} = 10.8694$, $\text{Sib-NLL-Gap} = 0.0783$, $\text{MIA-AUC} = 0.0911$ at $80$ steps) and remains below $0.1049$ nats even at $160$ steps—demonstrating strong stability against step-budget variation.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig3_prefix_suffix_nll.pdf}
+  \caption{\textbf{Per-Level Semantic-ID NLL Shift ($\Delta\mathrm{NLL}_k = \mathrm{NLL}_k - \mathrm{NLL}_k^{\mathrm{Orig}}$) on Same-Prefix Siblings} (3-seed mean). Full-sequence methods (NPO, GlobalOrtho, NAU) inflict a sharp collateral-damage spike on shared prefix $c_2$ ($+0.29$ to $+0.46$ nats). SOGU tracks exact Retrain to within $0.004$ nats (ML-1M) and $0.014$ nats (Amazon-MI) on $c_2$ while faithfully capturing the negative suffix shift ($\Delta\mathrm{NLL}_{c_3,c_4} < 0$) as freed mass moves to surviving siblings.}
+  \label{fig:levels}
+\end{figure}
+
+\paragraph{Per-Level Semantic-ID Diagnosis.}
+Figure~\ref{fig:levels} dissects sibling likelihood change across the four Semantic-ID hierarchy levels $(c_1, c_2, c_3, c_4)$. Exact Retrain gently raises $c_2$ NLL ($+0.164$ on ML-1M, $+0.089$ on Amazon-MI) strictly reflecting removed prefix volume, while \emph{lowering} $c_3, c_4$ NLL ($-0.124, -0.138$ on ML-1M) as surviving siblings inherit freed leaf mass. Full-sequence NPO, GlobalOrtho, and NAU all trigger a sharp positive collateral-damage spike at $c_2$ ($+0.458$, $+0.449$, $+0.429$ on ML-1M). SOGU matches exact Retrain on shared prefixes to four thousandths of a nat on ML-1M ($c_1: 2.2759$ vs.\ $2.2755$; $c_2: 2.1773$ vs.\ $2.1732$) and within $0.014$ nats on Amazon-MI ($c_1: 2.4933$ vs.\ $2.4911$; $c_2: 2.0384$ vs.\ $2.0524$).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Component Ablation Study Across 3 Seeds} ($\text{mean} \pm \text{std}$). Removing any single component strictly degrades sibling distributional fidelity (Sib-NLL-Gap) on both benchmarks, with all 6 paired 95\% $t$-CIs strictly non-overlapping with zero.}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc|cccc}
+\toprule
+ & \multicolumn{4}{c|}{\textbf{MovieLens-1M}} & \multicolumn{4}{c}{\textbf{Amazon Musical Instruments}} \\
+\textbf{Variant} & \textbf{Sib-NLL-Gap} ($\downarrow$) & \textbf{Sib-R@10} ($\uparrow$) & \textbf{FHit@10} ($\downarrow$) & \textbf{MIA-Gap} ($\downarrow$) & \textbf{Sib-NLL-Gap} ($\downarrow$) & \textbf{Sib-R@10} ($\uparrow$) & \textbf{FHit@10} ($\downarrow$) & \textbf{MIA-Gap} ($\downarrow$) \\
+\midrule
+\rowcolor{navybg}
+\textbf{SOGU (Full)} & $\mathbf{0.0872 \pm 0.0271}$ & $0.1121 \pm 0.0032$ & $\mathbf{0.0000}$ & $0.0056 \pm 0.0021$ & $\mathbf{0.0615 \pm 0.0101}$ & $0.0448 \pm 0.0011$ & $\mathbf{0.0000}$ & $0.0483 \pm 0.0132$ \\
+w/o Suffix  & $0.1436 \pm 0.0233$ & $0.1121 \pm 0.0018$ & $0.0000$ & $0.0620 \pm 0.0039$ & $0.2062 \pm 0.0062$ & $0.0433 \pm 0.0012$ & $0.0000$ & $0.1111 \pm 0.0116$ \\
+w/o SibOrtho & $0.1659 \pm 0.0327$ & $0.0995 \pm 0.0020$ & $0.0000$ & $\mathbf{0.0039 \pm 0.0026}$ & $0.1126 \pm 0.0077$ & $0.0424 \pm 0.0020$ & $0.0000$ & $0.0394 \pm 0.0103$ \\
+w/o SibKL   & $0.1870 \pm 0.0056$ & $\mathbf{0.1147 \pm 0.0028}$ & $0.0007$ & $0.0120 \pm 0.0069$ & $0.1182 \pm 0.0110$ & $\mathbf{0.0450 \pm 0.0005}$ & $0.0000$ & $\mathbf{0.0172 \pm 0.0142}$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig4_ablation_cos.pdf}
+  \caption{\textbf{Ablation Necessity and Gradient Conflict Diagnostics (3 seeds).} (a) Removing any single SOGU component strictly worsens Sib-NLL-Gap on both datasets. (b) Sibling gradient conflict occurs on 100\% of steps ($80/80$); \textsc{SibOrtho} eliminates negative cosine ($-0.35 \to +0.02$ on ML-1M, $-0.31 \to +0.02$ on Amazon-MI), while removing \textsc{Suffix} intensifies conflict to $-0.41$ and $-0.46$.}
+  \label{fig:ablation}
+\end{figure}
+
+\paragraph{Component Ablations and Gradient Diagnostics.}
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} verify the necessity of all three components:
+\begin{enumerate}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+  \item Removing \textbf{\textsc{Suffix}} degrades Sib-NLL-Gap (SOGU vs.\ w/o Suffix: $-0.0564$, 95\% CI $[-0.0829,\allowbreak -0.0299]$ on ML-1M; $-0.1447$, CI $[-0.1633,\allowbreak -0.1261]$ on Amazon-MI), intensifies gradient conflict ($\cos = -0.415$ and $-0.460$), and triggers severe Streisand over-forgetting (MIA-Gap jumps $11\times$ on ML-1M to $0.0620$ and $2.3\times$ on Amazon-MI to $0.1111$).
+  \item Removing \textbf{\textsc{SibOrtho}} degrades Sib-NLL-Gap (SOGU vs.\ w/o SibOrtho: $-0.0787$, CI $[-0.1003,\allowbreak -0.0570]$ on ML-1M; $-0.0511$, CI $[-0.0626,\allowbreak -0.0396]$ on Amazon-MI) and drops Sib-R@10 on both datasets ($0.1121 \to 0.0995$ on ML-1M, CI $[+0.0040,\allowbreak +0.0211]$; $0.0448 \to 0.0424$ on Amazon-MI).
+  \item Removing \textbf{\textsc{SibKL}} yields the largest Sib-NLL-Gap penalty on ML-1M (SOGU vs.\ w/o SibKL: $-0.0997$, CI $[-0.1659,\allowbreak -0.0336]$), degrades Amazon-MI Sib-NLL-Gap ($-0.0567$, CI $[-0.0756,\allowbreak -0.0378]$), and introduces incomplete target erasure on ML-1M ($\text{FHit@10} = 0.0007 > 0$).
+\end{enumerate}
+
+\section{Limitations and Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Limitations.}
+Our current evaluation freezes the hierarchical Semantic-ID codebook during unlearning; under extreme deletion ratios ($>20\%$ of a catalog), periodic codebook re-quantization may be required alongside weight unlearning. In addition, our experiments evaluate single-batch item deletion requests rather than long-horizon sequential streams of overlapping unlearning requests, where cumulative orthogonal-projection drift warrants future investigation. Finally, computing exact per-tensor and row-wise sibling gradients adds one auxiliary backward pass per unlearning step, yielding $9.8\times$--$12.3\times$ speedup over retraining (slightly slower than unprojected NPO's $16\times$--$27\times$ while preserving zero inference overhead).
+
+\paragraph{Conclusion.}
+We exposed and theoretically characterized \emph{shared-prefix collateral damage} in Semantic-ID generative recommendation unlearning, proving that exact post-deletion probability transitions obey a closed-form subtree-survival law $(1 - \rho(c_{1:k}))$. Building on this law, SOGU combines per-level subtree-proportional suffix NPO, per-token and layer-wise sibling-subspace orthogonal projection, and subtree-survival masked branch KL. Across 66 real-GPU multi-seed runs on MovieLens-1M and Amazon Musical Instruments, SOGU matches exact retraining likelihood on shared prefixes to within $0.004$--$0.014$ nats, reduces sibling likelihood error by $5.1\times$--$5.4\times$ relative to NAU, improves sibling Recall@10 by $27.3\%$--$32.2\%$, and runs an order of magnitude faster than retraining. All raw logs, pre-registered claims, and reproducible scripts are archived under \texttt{studies/sogu-sid-unlearning/}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

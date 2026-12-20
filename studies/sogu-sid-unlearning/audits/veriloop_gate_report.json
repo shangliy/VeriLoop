@@ -1,0 +1,435 @@
+{
+  "workspace": "/home/shawnyang/Documents/VeriLoop/studies/sogu-sid-unlearning",
+  "metric_inputs": {},
+  "report": "/home/shawnyang/Documents/VeriLoop/studies/sogu-sid-unlearning/paper/main.tex",
+  "expanded_includes": [],
+  "manuscript_sha256": "455cc71b6936ca29",
+  "blocked": false,
+  "block_reasons": [],
+  "checks": {
+    "trace_numbers": {
+      "returncode": 0,
+      "summary": {
+        "report": "/home/shawnyang/Documents/VeriLoop/studies/sogu-sid-unlearning/paper/main.tex",
+        "log_files": 9,
+        "data_files": 0,
+        "skipped_large": [],
+        "traced": 358,
+        "untraced": [],
+        "sign_mismatches": [],
+        "wrong_logs": [],
+        "unpaired_pairs": [],
+        "mixed_rows": [],
+        "cited_stale": [],
+        "workspace_stale": [],
+        "common": 9
+      }
+    },
+    "audit_code": {
+      "returncode": 0,
+      "summary": {
+        "scripts_scanned": 5,
+        "counts": {
+          "HIGH": 0,
+          "MEDIUM": 0,
+          "INFO": 1
+        },
+        "findings": [
+          {
+            "severity": "INFO",
+            "code": "SCOPE_OVERCLAIM_WORD",
+            "file": "/home/shawnyang/Documents/VeriLoop/studies/sogu-sid-unlearning/paper/main.tex",
+            "line": 113,
+            "detail": "Strong scope word 'comprehensive' — verify matches registered scope: Exact sharded retraining (SISA~\\citep{bourtoule2021machine}, RecEraser~\\citep{chen2022recommendation}) guarantees exact deletion at steep st"
+          }
+        ]
+      }
+    },
+    "citation_audit": {
+      "returncode": 0,
+      "summary": {
+        "document": "/home/shawnyang/Documents/VeriLoop/studies/sogu-sid-unlearning/paper/main.tex",
+        "bib": "/home/shawnyang/Documents/VeriLoop/studies/sogu-sid-unlearning/paper/refs.bib",
+        "online_checked": false,
+        "claims_checked": false,
+        "pairs_count": 31,
+        "issues_count": 0,
+        "warnings_count": 0,
+        "issues": [],
+        "warnings": [],
+        "pairs": [
+          {
+            "line": 84,
+            "kind": "cite",
+            "key": "rajput2023recommender",
+            "sentence": "Generative retrieval has reshaped sequential recommendation by replacing flat item-ID embedding tables with autoregressive sequence-to-sequence models over compact hierarchical \\emph{Semantic IDs}~\\citep{rajput2023recommender, singh2023better}.",
+            "bib_title": "{Recommender Systems with Generative Retrieval}",
+            "bib_author": "Shashank Rajput and Nikhil Mehta and Anima Singh and Raghunandan H. Keshavan and Trung Vu and Lukasz Heldt and Lichan Hong and Yi Tay and Vinh Q. Tran and Jonah Samost",
+            "bib_year": "2023",
+            "arxiv_id": "2305.05065",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 84,
+            "kind": "cite",
+            "key": "singh2023better",
+            "sentence": "Generative retrieval has reshaped sequential recommendation by replacing flat item-ID embedding tables with autoregressive sequence-to-sequence models over compact hierarchical \\emph{Semantic IDs}~\\citep{rajput2023recommender, singh2023better}.",
+            "bib_title": "{Better Generalization with Semantic IDs: A Case Study in Ranking for Recommendations}",
+            "bib_author": "Anima Singh and Trung Vu and Raghunandan H. Keshavan and Nikhil Mehta and Xinyang Yi and Lichan Hong and Lukasz Heldt and Li Wei and Ed H. Chi and Maheswaran Sathiamoorthy",
+            "bib_year": "2023",
+            "arxiv_id": "2306.08121",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 84,
+            "kind": "cite",
+            "key": "lee2022autoregressive",
+            "sentence": "Using residual vector quantization~\\citep{lee2022autoregressive}, each catalog item $y$ is mapped to a fixed-length code tuple $(c_1, c_2, c_3, c_4)$ whose coarse prefix $(c_1, c_2)$ groups semantically related items while finer suffixes $(c_3, c_4)$ resolve individual items within a semantic cluste",
+            "bib_title": "{Autoregressive Image Generation using Residual Quantization}",
+            "bib_author": "Doyup Lee and Chiheon Kim and Saehoon Kim and Minsu Cho and Wook-Shin Han",
+            "bib_year": "2022",
+            "arxiv_id": "2203.01941",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 84,
+            "kind": "cite",
+            "key": "bourtoule2021machine",
+            "sentence": "As generative recommenders enter production, legal compliance (right-to-be-forgotten), copyright takedowns, and spam removal require fast \\emph{machine unlearning}~\\citep{bourtoule2021machine, chen2022recommendation, li2024survey}: erasing the influence of targeted items $\\mathcal{D}_f$ from trained",
+            "bib_title": "{Machine Unlearning}",
+            "bib_author": "Lucas Bourtoule and Varun Chandrasekaran and Christopher A. Choquette-Choo and Hengrui Jia and Adelin Travers and Baiwu Zhang and David Lie and Nicolas Papernot",
+            "bib_year": "2021",
+            "arxiv_id": "2021.00019",
+            "doi": "10.1109/SP40001.2021.00019",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 84,
+            "kind": "cite",
+            "key": "chen2022recommendation",
+            "sentence": "As generative recommenders enter production, legal compliance (right-to-be-forgotten), copyright takedowns, and spam removal require fast \\emph{machine unlearning}~\\citep{bourtoule2021machine, chen2022recommendation, li2024survey}: erasing the influence of targeted items $\\mathcal{D}_f$ from trained",
+            "bib_title": "{Recommendation Unlearning}",
+            "bib_author": "Chong Chen and Fei Sun and Min Zhang and Bolin Ding",
+            "bib_year": "2022",
+            "arxiv_id": "2201.06820",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 84,
+            "kind": "cite",
+            "key": "li2024survey",
+            "sentence": "As generative recommenders enter production, legal compliance (right-to-be-forgotten), copyright takedowns, and spam removal require fast \\emph{machine unlearning}~\\citep{bourtoule2021machine, chen2022recommendation, li2024survey}: erasing the influence of targeted items $\\mathcal{D}_f$ from trained",
+            "bib_title": "{A Survey on Recommendation Unlearning: Fundamentals, Taxonomy, Evaluation, and Open Questions}",
+            "bib_author": "Yuyuan Li and Xiaohua Feng and Chao-Jun Chen and Qiang Yang",
+            "bib_year": "2024",
+            "arxiv_id": "2412.12836",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 86,
+            "kind": "cite",
+            "key": "maini2024tofu",
+            "sentence": "Because a forgotten item $y_f = (c_1, c_2, c_3^f, c_4^f)$ shares its prefix $(c_1, c_2)$ identically with dozens of active retain siblings $y_s = (c_1, c_2, c_3^s, c_4^s)$, applying standard full-sequence unlearning objectives—such as Gradient Ascent (GA), Gradient Difference (GradDiff)~\\citep{maini",
+            "bib_title": "{TOFU: A Task of Fictitious Unlearning for LLMs}",
+            "bib_author": "Pratyush Maini and Zhili Feng and Avi Schwarzschild and Zachary Chase Lipton and J. Zico Kolter",
+            "bib_year": "2024",
+            "arxiv_id": "2401.06121",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 86,
+            "kind": "cite",
+            "key": "zhang2024negative",
+            "sentence": "Because a forgotten item $y_f = (c_1, c_2, c_3^f, c_4^f)$ shares its prefix $(c_1, c_2)$ identically with dozens of active retain siblings $y_s = (c_1, c_2, c_3^s, c_4^s)$, applying standard full-sequence unlearning objectives—such as Gradient Ascent (GA), Gradient Difference (GradDiff)~\\citep{maini",
+            "bib_title": "{Negative Preference Optimization: From Catastrophic Collapse to Effective Unlearning}",
+            "bib_author": "Ruiqi Zhang and Licong Lin and Yu Bai and Song Mei",
+            "bib_year": "2024",
+            "arxiv_id": "2404.05868",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 86,
+            "kind": "cite",
+            "key": "lubitzsch2026neighborhood",
+            "sentence": "Recent neighborhood-regularized methods such as NAU~\\citep{lubitzsch2026neighborhood} add a scalar KL penalty on sibling items, yet because full-sequence unlearning ascent directly opposes sibling preservation on shared prefix transitions, NAU still suffers a $0.4410$ nat sibling likelihood gap on M",
+            "bib_title": "{Neighborhood-Aware Unlearning for Generative Recommendation}",
+            "bib_author": "Pierre Lubitzsch and Yu-Bao Tang and Maarten de Rijke and Sebastian Schelter",
+            "bib_year": "2026",
+            "arxiv_id": "2610.27232",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 104,
+            "kind": "cite",
+            "key": "harper2016movielens",
+            "sentence": "Across three random seeds on MovieLens-1M~\\citep{harper2016movielens} and Amazon Reviews 2023 Musical Instruments~\\citep{hou2024bridging}, all evaluated under strict validation-only hyperparameter selection and VeriLoop G1--G7 claim verification, SOGU achieves zero target hits ($\\text{Forget-Hit@10}",
+            "bib_title": "{The MovieLens Datasets}",
+            "bib_author": "F. Maxwell Harper and Joseph A. Konstan",
+            "bib_year": "2016",
+            "doi": "10.1145/2827872",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 104,
+            "kind": "cite",
+            "key": "hou2024bridging",
+            "sentence": "Across three random seeds on MovieLens-1M~\\citep{harper2016movielens} and Amazon Reviews 2023 Musical Instruments~\\citep{hou2024bridging}, all evaluated under strict validation-only hyperparameter selection and VeriLoop G1--G7 claim verification, SOGU achieves zero target hits ($\\text{Forget-Hit@10}",
+            "bib_title": "{Bridging Language and Items for Retrieval and Recommendation: Benchmarking LLMs as Semantic Encoders}",
+            "bib_author": "Yupeng Hou and Jiacheng Li and Xiangjun Fu and Zhankui He and An Yan and Xiusi Chen and Julian McAuley",
+            "bib_year": "2024",
+            "arxiv_id": "2403.03952",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 110,
+            "kind": "cite",
+            "key": "rajput2023recommender",
+            "sentence": "TIGER~\\citep{rajput2023recommender} introduced autoregressive retrieval over hierarchical Semantic IDs quantized via RQ-VAE~\\citep{lee2022autoregressive}, and \\citet{singh2023better} demonstrated improved cold-start and generalization from shared prefixes at scale.",
+            "bib_title": "{Recommender Systems with Generative Retrieval}",
+            "bib_author": "Shashank Rajput and Nikhil Mehta and Anima Singh and Raghunandan H. Keshavan and Trung Vu and Lukasz Heldt and Lichan Hong and Yi Tay and Vinh Q. Tran and Jonah Samost",
+            "bib_year": "2023",
+            "arxiv_id": "2305.05065",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 110,
+            "kind": "cite",
+            "key": "lee2022autoregressive",
+            "sentence": "TIGER~\\citep{rajput2023recommender} introduced autoregressive retrieval over hierarchical Semantic IDs quantized via RQ-VAE~\\citep{lee2022autoregressive}, and \\citet{singh2023better} demonstrated improved cold-start and generalization from shared prefixes at scale.",
+            "bib_title": "{Autoregressive Image Generation using Residual Quantization}",
+            "bib_author": "Doyup Lee and Chiheon Kim and Saehoon Kim and Minsu Cho and Wook-Shin Han",
+            "bib_year": "2022",
+            "arxiv_id": "2203.01941",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 110,
+            "kind": "cite",
+            "key": "singh2023better",
+            "sentence": "TIGER~\\citep{rajput2023recommender} introduced autoregressive retrieval over hierarchical Semantic IDs quantized via RQ-VAE~\\citep{lee2022autoregressive}, and \\citet{singh2023better} demonstrated improved cold-start and generalization from shared prefixes at scale.",
+            "bib_title": "{Better Generalization with Semantic IDs: A Case Study in Ranking for Recommendations}",
+            "bib_author": "Anima Singh and Trung Vu and Raghunandan H. Keshavan and Nikhil Mehta and Xinyang Yi and Lichan Hong and Lukasz Heldt and Li Wei and Ed H. Chi and Maheswaran Sathiamoorthy",
+            "bib_year": "2023",
+            "arxiv_id": "2306.08121",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 110,
+            "kind": "cite",
+            "key": "hou2024bridging",
+            "sentence": "Semantic encoders built on pretrained text embeddings~\\citep{hou2024bridging} further strengthen semantic clustering within prefix buckets.",
+            "bib_title": "{Bridging Language and Items for Retrieval and Recommendation: Benchmarking LLMs as Semantic Encoders}",
+            "bib_author": "Yupeng Hou and Jiacheng Li and Xiangjun Fu and Zhankui He and An Yan and Xiusi Chen and Julian McAuley",
+            "bib_year": "2024",
+            "arxiv_id": "2403.03952",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 113,
+            "kind": "cite",
+            "key": "bourtoule2021machine",
+            "sentence": "Exact sharded retraining (SISA~\\citep{bourtoule2021machine}, RecEraser~\\citep{chen2022recommendation}) guarantees exact deletion at steep storage and inference-aggregation cost.",
+            "bib_title": "{Machine Unlearning}",
+            "bib_author": "Lucas Bourtoule and Varun Chandrasekaran and Christopher A. Choquette-Choo and Hengrui Jia and Adelin Travers and Baiwu Zhang and David Lie and Nicolas Papernot",
+            "bib_year": "2021",
+            "arxiv_id": "2021.00019",
+            "doi": "10.1109/SP40001.2021.00019",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 113,
+            "kind": "cite",
+            "key": "chen2022recommendation",
+            "sentence": "Exact sharded retraining (SISA~\\citep{bourtoule2021machine}, RecEraser~\\citep{chen2022recommendation}) guarantees exact deletion at steep storage and inference-aggregation cost.",
+            "bib_title": "{Recommendation Unlearning}",
+            "bib_author": "Chong Chen and Fei Sun and Min Zhang and Bolin Ding",
+            "bib_year": "2022",
+            "arxiv_id": "2201.06820",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 113,
+            "kind": "cite",
+            "key": "li2023selective",
+            "sentence": "Approximate unlearning uses influence functions~\\citep{li2023selective}, bounded preference optimization (NPO~\\citep{zhang2024negative}), or gradient difference~\\citep{maini2024tofu}; see \\citet{li2024survey} for a comprehensive taxonomy.",
+            "bib_title": "{Selective and Collaborative Influence Function for Efficient Recommendation Unlearning}",
+            "bib_author": "Yuyuan Li and Chaochao Chen and Xiaolin Zheng and Yizhao Zhang and Biao Gong and Jun Wang",
+            "bib_year": "2023",
+            "arxiv_id": "2304.10199",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 113,
+            "kind": "cite",
+            "key": "zhang2024negative",
+            "sentence": "Approximate unlearning uses influence functions~\\citep{li2023selective}, bounded preference optimization (NPO~\\citep{zhang2024negative}), or gradient difference~\\citep{maini2024tofu}; see \\citet{li2024survey} for a comprehensive taxonomy.",
+            "bib_title": "{Negative Preference Optimization: From Catastrophic Collapse to Effective Unlearning}",
+            "bib_author": "Ruiqi Zhang and Licong Lin and Yu Bai and Song Mei",
+            "bib_year": "2024",
+            "arxiv_id": "2404.05868",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 113,
+            "kind": "cite",
+            "key": "maini2024tofu",
+            "sentence": "Approximate unlearning uses influence functions~\\citep{li2023selective}, bounded preference optimization (NPO~\\citep{zhang2024negative}), or gradient difference~\\citep{maini2024tofu}; see \\citet{li2024survey} for a comprehensive taxonomy.",
+            "bib_title": "{TOFU: A Task of Fictitious Unlearning for LLMs}",
+            "bib_author": "Pratyush Maini and Zhili Feng and Avi Schwarzschild and Zachary Chase Lipton and J. Zico Kolter",
+            "bib_year": "2024",
+            "arxiv_id": "2401.06121",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 113,
+            "kind": "cite",
+            "key": "li2024survey",
+            "sentence": "Approximate unlearning uses influence functions~\\citep{li2023selective}, bounded preference optimization (NPO~\\citep{zhang2024negative}), or gradient difference~\\citep{maini2024tofu}; see \\citet{li2024survey} for a comprehensive taxonomy.",
+            "bib_title": "{A Survey on Recommendation Unlearning: Fundamentals, Taxonomy, Evaluation, and Open Questions}",
+            "bib_author": "Yuyuan Li and Xiaohua Feng and Chao-Jun Chen and Qiang Yang",
+            "bib_year": "2024",
+            "arxiv_id": "2412.12836",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 113,
+            "kind": "cite",
+            "key": "hu2024exact",
+            "sentence": "For LLM-based and generative recommenders, E2URec~\\citep{hu2024exact} uses LoRA adapters with teacher distillation, U-CAN~\\citep{wu2026utility} applies utility-aware contrastive attenuation to adapter weights, and CURE~\\citep{chen2026cure} localizes influential circuits in LLM recommenders.",
+            "bib_title": "{Exact and Efficient Unlearning for Large Language Model-Based Recommendation}",
+            "bib_author": "ZhiYu Hu and Yang Zhang and Min Xiao and Wenjie Wang and Fuli Feng and Xiangnan He",
+            "bib_year": "2024",
+            "arxiv_id": "2404.10327",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 113,
+            "kind": "cite",
+            "key": "wu2026utility",
+            "sentence": "For LLM-based and generative recommenders, E2URec~\\citep{hu2024exact} uses LoRA adapters with teacher distillation, U-CAN~\\citep{wu2026utility} applies utility-aware contrastive attenuation to adapter weights, and CURE~\\citep{chen2026cure} localizes influential circuits in LLM recommenders.",
+            "bib_title": "{U-CAN: Utility-Aware Contrastive Attenuation for Efficient Unlearning in Generative Recommendation}",
+            "bib_author": "Zezheng Wu and Rui Wang and Xinghe Cheng and Yang Shao and Qing Yang and Jiapu Wang and Jingwei Zhang",
+            "bib_year": "2026",
+            "arxiv_id": "2602.23400",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 113,
+            "kind": "cite",
+            "key": "chen2026cure",
+            "sentence": "For LLM-based and generative recommenders, E2URec~\\citep{hu2024exact} uses LoRA adapters with teacher distillation, U-CAN~\\citep{wu2026utility} applies utility-aware contrastive attenuation to adapter weights, and CURE~\\citep{chen2026cure} localizes influential circuits in LLM recommenders.",
+            "bib_title": "{CURE:Circuit-Aware Unlearning for LLM-based Recommendation}",
+            "bib_author": "Ziheng Chen and Jiali Cheng and Zezhong Fan and Hadi Amiri and Yunzhi Yao and Xiangguo Sun and Yang Zhang",
+            "bib_year": "2026",
+            "arxiv_id": "2604.04982",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 113,
+            "kind": "cite",
+            "key": "lubitzsch2026neighborhood",
+            "sentence": "Most closely related to our setting, NAU~\\citep{lubitzsch2026neighborhood} identifies neighborhood degradation in generative recommendation unlearning and introduces a scalar neighborhood probability regularizer.",
+            "bib_title": "{Neighborhood-Aware Unlearning for Generative Recommendation}",
+            "bib_author": "Pierre Lubitzsch and Yu-Bao Tang and Maarten de Rijke and Sebastian Schelter",
+            "bib_year": "2026",
+            "arxiv_id": "2610.27232",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 116,
+            "kind": "cite",
+            "key": "yu2020gradient",
+            "sentence": "PCGrad~\\citep{yu2020gradient} resolves negative inner products between multi-task gradients via orthogonal projection.",
+            "bib_title": "{Gradient Surgery for Multi-Task Learning}",
+            "bib_author": "Tianhe Yu and Saurabh Kumar and Abhishek Gupta and Sergey Levine and Karol Hausman and Chelsea Finn",
+            "bib_year": "2020",
+            "arxiv_id": "2001.06782",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 200,
+            "kind": "cite",
+            "key": "harper2016movielens",
+            "sentence": "\\item \\textbf{MovieLens-1M}~\\citep{harper2016movielens}: $6{,}040$ users, $3{,}416$ items, $999{,}611$ timestamped interactions.",
+            "bib_title": "{The MovieLens Datasets}",
+            "bib_author": "F. Maxwell Harper and Joseph A. Konstan",
+            "bib_year": "2016",
+            "doi": "10.1145/2827872",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 201,
+            "kind": "cite",
+            "key": "hou2024bridging",
+            "sentence": "\\item \\textbf{Amazon Reviews 2023 Musical Instruments}~\\citep{hou2024bridging}: 6-core filtered ($25{,}849$ users, $8{,}074$ items, $259{,}557$ interactions) with real product titles, categories, and brands quantized identically ($K=16$, 100\\% utilization $[16,16,16]$, $\\max c_4 = 64$, $221$ prefixe",
+            "bib_title": "{Bridging Language and Items for Retrieval and Recommendation: Benchmarking LLMs as Semantic Encoders}",
+            "bib_author": "Yupeng Hou and Jiacheng Li and Xiangjun Fu and Zhankui He and An Yan and Xiusi Chen and Julian McAuley",
+            "bib_year": "2024",
+            "arxiv_id": "2403.03952",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 206,
+            "kind": "cite",
+            "key": "maini2024tofu",
+            "sentence": "We compare 11 arms across 3 random seeds ($42, 102, 202$): \\textbf{Original} (unmodified), \\textbf{Retrain} (exact oracle trained on $\\mathcal{D}_r$), \\textbf{GA}, \\textbf{GradDiff}~\\citep{maini2024tofu}, \\textbf{NPO}~\\citep{zhang2024negative}, \\textbf{GlobalOrtho} (NPO + per-tensor orthogonal proje",
+            "bib_title": "{TOFU: A Task of Fictitious Unlearning for LLMs}",
+            "bib_author": "Pratyush Maini and Zhili Feng and Avi Schwarzschild and Zachary Chase Lipton and J. Zico Kolter",
+            "bib_year": "2024",
+            "arxiv_id": "2401.06121",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 206,
+            "kind": "cite",
+            "key": "zhang2024negative",
+            "sentence": "We compare 11 arms across 3 random seeds ($42, 102, 202$): \\textbf{Original} (unmodified), \\textbf{Retrain} (exact oracle trained on $\\mathcal{D}_r$), \\textbf{GA}, \\textbf{GradDiff}~\\citep{maini2024tofu}, \\textbf{NPO}~\\citep{zhang2024negative}, \\textbf{GlobalOrtho} (NPO + per-tensor orthogonal proje",
+            "bib_title": "{Negative Preference Optimization: From Catastrophic Collapse to Effective Unlearning}",
+            "bib_author": "Ruiqi Zhang and Licong Lin and Yu Bai and Song Mei",
+            "bib_year": "2024",
+            "arxiv_id": "2404.05868",
+            "status": "BIB_FOUND_OFFLINE"
+          },
+          {
+            "line": 206,
+            "kind": "cite",
+            "key": "lubitzsch2026neighborhood",
+            "sentence": "We compare 11 arms across 3 random seeds ($42, 102, 202$): \\textbf{Original} (unmodified), \\textbf{Retrain} (exact oracle trained on $\\mathcal{D}_r$), \\textbf{GA}, \\textbf{GradDiff}~\\citep{maini2024tofu}, \\textbf{NPO}~\\citep{zhang2024negative}, \\textbf{GlobalOrtho} (NPO + per-tensor orthogonal proje",
+            "bib_title": "{Neighborhood-Aware Unlearning for Generative Recommendation}",
+            "bib_author": "Pierre Lubitzsch and Yu-Bao Tang and Maarten de Rijke and Sebastian Schelter",
+            "bib_year": "2026",
+            "arxiv_id": "2610.27232",
+            "status": "BIB_FOUND_OFFLINE"
+          }
+        ]
+      }
+    },
+    "claims_ledger": {
+      "returncode": 0,
+      "entries": {
+        "C1_sibling_preservation": {
+          "status": "supported",
+          "flag": "ok",
+          "waived": false,
+          "passed": 7,
+          "total": 7,
+          "revisions": 0,
+          "failures": []
+        },
+        "C2_component_necessity": {
+          "status": "supported",
+          "flag": "ok",
+          "waived": false,
+          "passed": 7,
+          "total": 7,
+          "revisions": 0,
+          "failures": []
+        }
+      },
+      "stderr": ""
+    }
+  },
+  "report_sha256": "b46a8526c621477d7ab5cbfa31972366011de817b00796ed2d04a8557709c20d",
+  "claims_sha256": "92f83f834cdfaf9da6c0e6f0a5d108948a6c78230bc8a6e7b63c9e5bc1a8bd48",
+  "decision": "PASS"
+}
