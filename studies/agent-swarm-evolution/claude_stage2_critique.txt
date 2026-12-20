@@ -1,0 +1,103 @@
+I worked this out on paper only. I did not run `./veriloop ideate neighbors` or `derive`, and I wrote no files. The setup assumed throughout:
+
+- N=100 agents, each with a strategy vector θ_i ∈ ℝ^d and a heritable chance p_i of exploring.
+- Each generation, an agent either explores, paying c_e and making an innovation drawn from N(0, σ_e²I), or copies a demonstrator for c_c ≪ c_e.
+- The task regime r(t) shifts every K generations, and raw payoff is f_i = R(θ_i; r(t)) − cost_i.
+
+```json
+{
+  "setup_notation": {
+    "agents": "i=1..100, theta_i in R^d, explore-propensity p_i in [0,1] (heritable)",
+    "payoff": "f_i(t) = R(theta_i; r(t)) - [c_e * 1{explore_i} + c_c * 1{copy_i}], c_c << c_e",
+    "copy_graph": "G_t: edge j->i when j copies i; f_j^pre = payoff j would have had without copying (same generation, own pre-copy theta)",
+    "cheapest_rival": "theta' = theta + eps*N(0,I) with fixed eps; random size-k tournament on raw f"
+  },
+  "candidates": [
+    {
+      "id": "C1",
+      "name": "Global Niche-Crowding Fitness Sharing (FS-Niche)",
+      "selected_axis": "supervision_loss_rewrite",
+      "insight_ids": [],
+      "problem_ids": ["multi-agent-coordination-P0027"],
+      "equations": [
+        "d_ij = ||theta_i - theta_j||_2",
+        "sh(d) = 1 - (d/sigma_share)^alpha if d < sigma_share else 0",
+        "m_i = sum_j sh(d_ij)",
+        "F_i = f_i / m_i",
+        "P(select i) = exp(beta F_i) / sum_k exp(beta F_k); offspring theta = theta_parent + eps*N(0,I)"
+      ],
+      "mechanism_80w": "Divides each agent's raw payoff by its niche count. That count is the summed similarity kernel to every other agent within radius sigma_share. Crowded strategy regions lose selective value, so selection pressure is pushed toward sparse regions and the population holds several peaks at once. This is the classic Goldberg-Richardson niching operator. It acts only on the fitness the selector sees. It does not look at who innovated or who copied, and it uses no topology beyond a global distance kernel.",
+      "critique_weakness": "(1) It does not stop free riders. A copier and the explorer it copied share one niche and get the same divisor m_i, so the copier's lower cost still gives it the higher F_i. Inside each niche, copiers invade exactly as they do under cheapest_rival. Sharing only adds the m_i term, and the cost gap c_e - c_c is the same on both sides. (2) It breaks under regime shift. sigma_share is tuned to the peak spacing of the old regime. After a shift the old niches are all equally bad, and dividing them up just flattens fitness. That makes FS-Niche roughly random tournament selection plus epsilon-mutation at lower effective beta, which is cheapest_rival with extra O(N^2) cost. (3) It measures distance between genotypes, not behaviours. Copiers that add a tiny mutation (d_ij just above sigma_share) avoid the penalty completely.",
+      "loo_components": [
+        "-sharing (m_i := 1) -> reduces to softmax selection; tests whether crowding adds anything over temperature",
+        "temperature-matched control: cheapest_rival with beta tuned on val to match FS-Niche selection intensity",
+        "sigma_share swept on val only; report sensitivity across regime shifts"
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "Spectral Orthogonal-Complement Strategy Update (SOCU)",
+      "selected_axis": "representation_transform",
+      "insight_ids": [],
+      "problem_ids": ["multi-agent-coordination-P0027", "multi-agent-coordination-P0101"],
+      "equations": [
+        "Theta_c = Theta - 1*mean(Theta)^T ; C_t = Theta_c^T Theta_c / N = U Lambda U^T",
+        "P_k = U_k U_k^T (top-k occupied subspace, k chosen so cumulative var >= tau_v)",
+        "mutation: delta_i ~ N(0, sigma^2 I); delta_i <- (I - P_k) delta_i + gamma * P_k delta_i, gamma in [0,1)",
+        "spectral diversity term: F_i = f_i + lambda * d/d theta_i [ log det(K_Theta + eps I) ] . (theta_i - mean), K_ij = exp(-d_ij^2 / h)",
+        "theta_i' = theta_parent + delta_i"
+      ],
+      "mechanism_80w": "Each generation, PCA over the population finds the k-dimensional subspace that current strategies already fill. Mutations inside that subspace are shrunk by gamma, so exploration is pushed into its orthogonal complement. A DPP-style log-det bonus pays agents for raising the volume of the population kernel. Together these push the population's representation toward high rank and stop it collapsing onto a few directions through imitation.",
+      "critique_weakness": "(1) In high dimensions it is close to the rival. For d >> k, isotropic epsilon-mutation already puts a fraction (d-k)/d of its variance into the complement (concentration of measure). SOCU and cheapest_rival then differ only by an O(k/d) correction, and SOCU is worse whenever the payoff gradient lies inside span(U_k). (2) It ignores the task. After a regime shift, the new optimum direction is unrelated to the old occupied subspace. Orthogonalising against old structure is then just random search, and it actively damps mutations along directions that are still useful. (3) It ignores credit. Copying collapses rank, and SOCU spends its mutation budget re-inflating that rank every generation. Copiers still pay c_c and get the explorer's payoff, so free riders invade at the rival's rate, and the log-det bonus is even paid to copiers who drift to the edge of the cloud. (4) Agents can earn the diversity bonus by moving to useless, low-payoff corners of the space, so it can be gamed.",
+      "loo_components": [
+        "-projection (gamma=1) keep log-det bonus",
+        "-log-det (lambda=0) keep projection",
+        "random-subspace control: project against a random k-dim subspace (tests whether PCA directions matter)",
+        "d-sweep {8, 64, 512}: predicted SOCU-rival gap shrinks as O(k/d)"
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "Royalty-Lattice Evolution with Lock-in Annealing (RoLLA)",
+      "selected_axis": "problem_reduction_isomorphism",
+      "insight_ids": ["fl-data-heterogeneity-I0238", "cooperation-norms-I0062", "cooperation-norms-I0005", "fl-data-heterogeneity-I0070"],
+      "problem_ids": ["multi-agent-coordination-P0146", "multi-agent-coordination-P0027", "multi-agent-coordination-P0101"],
+      "reduction": "Explore-vs-copy is treated as a repeated public-goods game. An innovation is a contribution, a copy is consumption, and the copy graph G_t plays the role of the federated contribution ledger. Payments are budget-balanced marginal-contribution transfers, as in M^Shap/FACT (I0238), played on a clustered interaction graph (I0062). The transfer rate is annealed by a lock-in detector (I0005).",
+      "equations": [
+        "[A: lineage royalty, budget-balanced] gain_j = max(0, f_j - f_j^pre); T_i = rho_t * sum_{j: j->i in G_t} gain_j - rho_t * sum_{i': i->i'} gain_i ; sum_i T_i = 0",
+        "[A: free-rider penalty, quadratic] MC_i = EMA_W( sum_{j: j->i} gain_j + 1{explore_i} * max(0, f_i - f_i^pre) ); Pen_i = lambda * max(0, tau - MC_i / (|mean MC| + 1e-8))^2",
+        "[A: anti-laundering originality gate, I0070] innovation by i counts toward MC_i only if min_{k != i} ||theta_i - theta_k^{t-1}|| > d_min AND own-change gain > delta",
+        "[B: clustered lattice] agents on 10x10 torus; neighbourhood N_r(i) = Moore radius r; copy-demonstrator and tournament drawn only from N_r(i); with prob m migrate (swap) with uniform random agent",
+        "[C: lock-in index] L_t = 1 - H(cluster-assignment of theta via k-means_K) / log K ; shift statistic S_t = max(0, S_{t-1} + (mu_ref - mean f_t) - kappa)  (CUSUM)",
+        "[C: annealing] rho_t = rho_0 + (rho_max - rho_0) * sigmoid(a*(L_t - tau_L) + b*S_t) ; effective copy cost c_c,t = c_c + rho_t * E[gain]",
+        "[selection] F_i = f_i + T_i - Pen_i ; local tournament over N_r(i) on F ; offspring inherit (theta, p_i) with eps-mutation (same eps as rival)"
+      ],
+      "mechanism_80w": "Copiers pay a royalty, a fraction rho_t of the payoff they gain by copying, directly to the agent whose innovation they copied. Agents whose recent marginal contribution is near zero pay a quadratic penalty. Copying and selection happen only inside clustered torus neighbourhoods, so contributors' clusters resist exploitation from outside. When the population's strategies become low-entropy (imitation lock-in) or a CUSUM detects a drop in mean fitness, rho_t rises. That makes copying more expensive at exactly the moments when new exploration pays off, which breaks the norm lock-in.",
+      "critique_weakness": "WEAKEST ASSUMPTION: the counterfactual f_j^pre and the copy provenance (edges of G_t) are both observable and honest. All of component A depends on attributing payoff gain to a specific source. (a) Laundering: a free rider copies, adds a small mutation, and claims the result as its own innovation. This is the null/random-update feigning attack of I0070. The d_min/delta gate only moves the threshold, because an adversary just mutates by d_min + epsilon. (b) Credit is non-additive: with coupled interactions, leave-one-out gain is not Shapley value, and royalties can over- or under-pay. (c) Secondary: CUSUM has detection delay D. If the shift period K <= D, component C never fires in time and RoLLA reduces to A+B. NOVELTY RISK: on its own, component B is spatial reciprocity (Nowak & May 1992), and component A is close to the incentive schemes in the FL contribution literature. The paper's claim must be that the combination is necessary under regime shift, not any single part. Mapping LLM-MAS problem IDs onto a genotype simulator is also a stretch and must be stated as such.",
+      "loo_components": [
+        "FULL",
+        "-A (rho=0, lambda=0): tests whether credit is needed beyond spatial reciprocity",
+        "-A_specificity (royalty paid to a uniformly random agent, same total transfer): tests attribution vs a plain copy tax",
+        "-A_gate (no originality gate) + laundering adversary injected: tests robustness to the weakest assumption",
+        "-B (well-mixed, r=inf, m=1)",
+        "-B_clustering (random regular graph, same degree, clustering coeff ~0): separates clustering from locality",
+        "-C (rho_t := rho_0 fixed, rho_0 tuned on val)",
+        "-C_timing (rho bursts at random times, count matched to FULL's trigger count): tests whether trigger timing matters",
+        "C_oracle (triggers at true shift times): upper bound and diagnostic for detection delay",
+        "pairwise -A-B, -A-C, -B-C: detect redundancy / interaction",
+        "Necessity rule: a component is necessary iff its LOO is worse than FULL on primary metric (area under mean-F curve over T=60 + post-shift recovery gens to 90% of pre-shift) with paired bootstrap 95% CI excluding 0, Holm-corrected, >=5 seeds; plus free-rider invasion test (inject 10 pure copiers at t=30, report fraction at t=60)"
+      ]
+    }
+  ],
+  "predicted_pilot_ranking": {
+    "regime_shift_plus_free_rider_invasion": ["C3_RoLLA", "cheapest_rival", "C1_FS-Niche", "C2_SOCU"],
+    "stationary_multimodal_no_free_riders": ["C1_FS-Niche", "C3_RoLLA", "cheapest_rival", "C2_SOCU"],
+    "confidence": "low-moderate. Most likely failure: -B_clustering explains most of C3's gain, which would collapse the contribution to known spatial reciprocity. Second: -A_specificity matches FULL, meaning a blunt copy tax is enough and attribution does not matter. C2 is predicted to be statistically tied with cheapest_rival once d >= 64.",
+    "kill_criteria": "Drop C3 if FULL does not beat both cheapest_rival (val-tuned eps) and -B_clustering on post-shift recovery with CI excluding 0 in the micro-pilot."
+  }
+}
+```
+
+The candidate most likely to fail is RoLLA (Candidate 3). If its spatial-clustering part alone (component B) recovers most of the gain over the cheapest rival, the result is mostly known spatial reciprocity (Nowak & May 1992). If a royalty paid to a random agent (`-A_specificity`) does as well as the full method, the contribution credit isn't doing anything a simple copy tax wouldn't. These two checks should run first in the micro-pilot, before the full LOO grid.
+
+The harvested problem IDs (P0027, P0146, P0101) describe LLM multi-agent systems, not a simulator where strategies are parameter vectors. `insightpro_provenance` should say this mapping is an analogy, not a claim that the same problem is being solved. The next steps are writing `mechanism_spec.json`, running `neighbors --after` on the royalty-plus-lattice-plus-annealing operator, and then the `derive` gate.

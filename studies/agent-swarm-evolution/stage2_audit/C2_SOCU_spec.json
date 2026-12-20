@@ -1,0 +1,53 @@
+{
+  "task": "Prevent homogenization collapse and free-rider takeover in N=100 self-evolving agent populations under periodic task regime shifts.",
+  "deployment_regime": "training_free_whitebox",
+  "bottleneck_object": "representation",
+  "baseline_operator": "Global softmax winner-take-all imitation selection with isotropic strategy mutations.",
+  "first_order_rewrite": "Increase isotropic mutation variance across all strategy dimensions.",
+  "second_order_bottleneck": "Isotropic variance perturbs along already-crowded principal axes while failing to maintain full-rank behavioral representation.",
+  "anti_wrapper_counterexample": {
+    "setup": "100 agents evolve in R^16 under repeated regime shifts where imitation collapses population strategy covariance to rank 1-2.",
+    "baseline_failure": "Imitation aligns all agents along a single pre-shift axis, leaving zero variance along orthogonal directions needed after a shift.",
+    "wrapper_failure": "A post-hoc output reranker cannot restore collapsed internal strategy covariance once agents converge.",
+    "why_wrapper_fails": "Re-inflating diversity requires projecting updates directly into the orthogonal complement of the occupied population subspace."
+  },
+  "operator_moves": [
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Divide each agent's selection fitness by a global pairwise strategy-distance niche crowding count before softmax reproduction.",
+      "replaced_or_removed_step": "Replaces raw payoff softmax selection.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Project agent strategy innovations onto the orthogonal complement of the top-k population PCA subspace with a kernel diversity bonus.",
+      "replaced_or_removed_step": "Replaces isotropic exploration noise in strategy space.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "problem_reduction_isomorphism",
+      "internal_operator": "Reduce explore-vs-copy evolution to a budget-balanced lineage-royalty transfer over the directed copy graph and a clustered torus interaction graph with lock-in/CUSUM annealing.",
+      "replaced_or_removed_step": "Replaces unattributed global imitation selection with local lineage-royalty credit transfer over the copy graph and dynamic copy-cost annealing.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    }
+  ],
+  "selected_axis": "representation_transform",
+  "mechanism": "Compute population strategy covariance PCA each generation to identify the top-k occupied subspace, damp explorer updates inside that subspace while projecting innovations into its orthogonal complement, and add a kernel uniqueness reward during tournament selection without parameter training.",
+  "cheapest_rival": "Fixed epsilon-mutation with uniform random size-3 tournament selection.",
+  "distinguishing_prediction": "Preserves higher covariance rank than global softmax, though cross-critique predicts vulnerability to free-rider invasion and O(k/d) diminishing return vs isotropic mutation.",
+  "cost_justification": "16x16 eigendecomposition per generation costs <0.2ms for N=100.",
+  "insightpro_provenance": {
+    "packet_path": "../stage1_prepare/insightpro_packet.json",
+    "packet_sha256": "221f7a57748db5e814755343b2cebf5c04881ca6a92cdf7096ccfc6f06403927",
+    "problem_ids": [
+      "multi-agent-coordination-P0027",
+      "multi-agent-coordination-P0101"
+    ],
+    "insight_ids": [
+      "learning-to-equilibrium-I0024"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "task_name": "agent_swarm_evolution_gen2_T150",
+  "domain": "multi-agent-coordination",
+  "metric_name": "post_shift_welfare",
+  "direction": "higher",
+  "seeds": [
+    42,
+    102,
+    202,
+    302,
+    402
+  ],
+  "min_gain": 0.05,
+  "min_rival_gain": 0.05,
+  "max_cost_ratio": 2.5,
+  "cost_floor_sec": 0.2,
+  "probe_metric": "probe_coop_div",
+  "probe_direction": "higher",
+  "probe_ref": "cheapest_rival",
+  "min_probe_delta": 0.03,
+  "baseline": {
+    "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/agent-swarm-evolution/swarm_sim.py baseline --generations 150"
+  },
+  "cheapest_rival": {
+    "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/agent-swarm-evolution/swarm_sim.py cheapest_rival --generations 150"
+  },
+  "candidates": [
+    {
+      "id": "C3_v1_RoLLA",
+      "spec_path": "../stage2_audit/C3_RoLLA_spec.json",
+      "gate_path": "../stage2_audit/C3_RoLLA_gate.json",
+      "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/agent-swarm-evolution/swarm_sim.py c3_rolla --generations 150"
+    },
+    {
+      "id": "C3_v2_RoLLA",
+      "spec_path": "../stage2_audit/C3_v2_RoLLA_spec.json",
+      "gate_path": "../stage2_audit/C3_v2_RoLLA_gate.json",
+      "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/agent-swarm-evolution/swarm_sim.py c3_v2_rolla --generations 150"
+    }
+  ]
+}

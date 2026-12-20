@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "large scale multi agent population evolution emergent behavior homogenization collective intelligence",
+  "cross_query": "evolutionary game theory replicator dynamics niche diversity free rider suppression",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "multi-agent-coordination",
+      "name": "LLM multi-agent collaboration and failure attribution",
+      "score": 1.0,
+      "counts": {
+        "problems": 108,
+        "insights": 114,
+        "papers": 388,
+        "source_cards": 388
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "multi-agent-coordination-P0101",
+      "kind": "problem",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "LLM multi-agent systems depend on predefined members, roles, and connection structures, making it difficult to dynamically select members, adjust collaboration, or stop invocations as tasks progress and unresolved defects remain; roles, tools, and collaboration structures are mutually coupled, the combination space is large, and manual and one-dimensional exploration cannot cover it.",
+      "mechanism": "Heterogeneous components and connections jointly determine performance; task requirements and decomposition depth change at runtime, while fixed configurations and static acyclic edges cannot adjust synchronously, and unconstrained generation tends to produce infeasible structures.",
+      "scope": "Multi-agent structure generation and configuration for cross-task solving, recursive delegation, runtime communication routing, and automatic system design.",
+      "paper_count": 49,
+      "supporting_papers": [
+        5143,
+        38155,
+        62562,
+        66725,
+        67216,
+        67440,
+        68662,
+        69354
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-P0027",
+      "kind": "problem",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "When multiple language models perform text reasoning through discussion, debate, or self-reflection, additional interaction is difficult to convert consistently into gains in answer quality; shared biases, premature consensus, and insufficient uptake of criticism can preserve errors or overturn correct answers.",
+      "mechanism": "Feedback may repeat existing biases or introduce noise; discussion structure, history rewriting, and question drift suppress exploration, and even correct criticism may not be incorporated by subsequent candidates. Members may also jointly reinforce overconfidence.",
+      "scope": "Multi-agent discussion, debate, and reflection in text reasoning, question answering, code, planning, and fact verification.",
+      "paper_count": 44,
+      "supporting_papers": [
+        62269,
+        69061,
+        69983,
+        72563,
+        86141,
+        90578,
+        97999,
+        99141
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-P0001",
+      "kind": "problem",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "When multi-agent systems fail or exhibit anomalies, responsibility is difficult to locate and attribute; interdependence among components, insufficient local observations, and scattered failure records complicate fault localization, process evaluation, and explanations of responsibility.",
+      "mechanism": "Early errors propagate through communication and temporal dependencies, the same manifestation admits multiple candidate explanations, member outputs are overwritten or amplified by subsequent interactions, and outcome-level metrics lose process information.",
+      "scope": "Fault diagnosis, failure attribution, and collaboration process evaluation in centralized and distributed multi-agent systems based on LLMs or traditional methods.",
+      "paper_count": 36,
+      "supporting_papers": [
+        39042,
+        67590,
+        68470,
+        92731,
+        97466,
+        98560,
+        100251,
+        101967
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-P0007",
+      "kind": "problem",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "Messages and histories continuously accumulate in LLM multi-agent communication, increasing context, bandwidth, and memory costs; compression or paraphrasing loses fine-grained collaboration evidence, making it difficult to balance cost and information fidelity.",
+      "mechanism": "Dense interactions and hop-by-hop transmission amplify message volume, with redundancy in communication and memory copies; summarization loses details, full transmission increases overhead, and modality and granularity mismatches introduce noise.",
+      "scope": "Multi-agent communication in textual and multimodal debate, reasoning, coding tasks, and long-horizon social simulations.",
+      "paper_count": 25,
+      "supporting_papers": [
+        5303,
+        63151,
+        67255,
+        69002,
+        89945,
+        97705,
+        100948,
+        103924
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-P0035",
+      "kind": "problem",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "When LLM multi-agent systems execute decomposable tasks in dynamic environments, dependency constraints limit parallelism, while dynamic scheduling and synchronization overhead increase with scale, making it difficult to balance execution correctness and overall latency.",
+      "mechanism": "Spatial, causal, and temporal dependencies change with the state; logical dependencies limit concurrency, computation, transmission, and state changes increase scheduling complexity, and dependency violations can cascade.",
+      "scope": "Subtask scheduling and asynchronous execution in natural-language tasks and dynamic collaborative environments such as building and cooking.",
+      "paper_count": 19,
+      "supporting_papers": [
+        48378,
+        48584,
+        69475,
+        69495,
+        97549,
+        199833,
+        200655,
+        201165
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-P0146",
+      "kind": "problem",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "Reinforcement learning training for LLM multi-agent collaboration struggles to obtain accurate and stable updates; team contributions are difficult to distinguish, while coupled interaction trajectories, client task and environment heterogeneity, length bias, and differences in reward scales lead to imbalanced optimization.",
+      "mechanism": "The overall reward mixes the utilities of all members, allowing strong members to mask others' errors; changes in preceding policies alter the distribution of subsequent inputs and produce stale trajectories, while differences in normalization and reward scales distort advantage estimation.",
+      "scope": "LLM multi-agent reinforcement learning training with shared context, sequential turn-taking, or heterogeneous members.",
+      "paper_count": 15,
+      "supporting_papers": [
+        99961,
+        100445,
+        103147,
+        180940,
+        190338,
+        201673,
+        202753,
+        240615
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-P0077",
+      "kind": "problem",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "Latent representation communication among multi-agent language models struggles to preserve information completeness and interaction stability; text compresses continuous internal states into discrete tokens, cross-architecture conversion loses entities, and representation anisotropy interferes with attention.",
+      "mechanism": "Discrete text cannot fully express state changes; conversion across representation spaces loses entity identity; heterogeneous role representations compete for attention, causing irrelevant tokens to receive excessive weight.",
+      "scope": "Hidden-state and latent-space communication between homogeneous or heterogeneous foundation models.",
+      "paper_count": 10,
+      "supporting_papers": [
+        67150,
+        97688,
+        99029,
+        100391,
+        199722,
+        200230,
+        202340,
+        205378
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-P0037",
+      "kind": "problem",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "In tasks requiring multiple experts, LLM multi-agent systems struggle to convert member capabilities into reliable group performance; insufficient coordination among roles, information, and actions weakens complementary contributions.",
+      "mechanism": "Strong local capabilities do not guarantee correct role handoffs, information use, or joint actions.",
+      "scope": "Text, reasoning, programming, tool-use, and embodied AI tasks.",
+      "paper_count": 9,
+      "supporting_papers": [
+        69053,
+        69910,
+        99888,
+        202306,
+        232991,
+        244409,
+        248183,
+        250739
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "multi-agent-coordination-I0051",
+      "kind": "insight",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "In automated adaptation of multi-agent architectures, jointly configuring roles, communication topologies, and participants and revising them based on execution feedback can improve performance on complex tasks; the benefits depend on genuine division of labor, candidate coverage, and evaluation quality, while redundant expansion increases coordination burden.",
+      "mechanism": "Roles and collaboration structures are jointly searched conditional on the task, and architectures are selected, revised, and pruned through execution evaluation, failure feedback, or rewards.",
+      "scope": "Automated MAS design with architecture configuration representations and execution feedback; covers question answering, mathematics, science, code, and tool tasks, where newly added roles must provide genuine division of labor, context isolation, or parallelization benefits.",
+      "paper_count": 65,
+      "supporting_papers": [
+        1949,
+        2708,
+        5143,
+        38155,
+        66725,
+        67216,
+        67440,
+        68662
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-I0020",
+      "kind": "insight",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "In LLM multi-agent debate, moderate dissent, information gain, and reliable adjudication can improve judgment; however, homogeneous misunderstandings, conformity, and inappropriate verification can render debate ineffective or even introduce errors, and the benefits depend on the task, communication structure, and aggregation protocol.",
+      "mechanism": "Rebuttals expand reasoning paths, but social influence can also propagate errors; review, calibration, and stopping strategies regulate the benefits.",
+      "scope": "Textual reasoning, knowledge question answering, and answer evaluation; the original entry has aggregated differences in conditions, and this batch contains no separately identifiable member ids for the two sides.",
+      "paper_count": 56,
+      "supporting_papers": [
+        5303,
+        62269,
+        63151,
+        67255,
+        69061,
+        69659,
+        69983,
+        72563
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-I0009",
+      "kind": "insight",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "Fault diagnosis in LLM multi-agent systems requires distinguishing the diagnostic object, executing entity, and temporal properties, and organizing localization, attribution, verification, and prediction accordingly; mapping failure traces to design flaws and collaboration requirements can further support targeted repair of verifiable failures, but incurs monitoring and communication costs.",
+      "mechanism": "Model-driven diagnosis is organized by fault type, diagnostic centralization, and temporal properties; failure classification and validation against collaboration requirements can connect to targeted repair, forming a recovery loop.",
+      "scope": "Fault localization, attribution, and online recovery in multi-agent systems themselves; repair depends on verifiable failures and incurs additional costs; excludes GUI-agent state diagnosis and repair-priority assignment for machine learning pipeline components.",
+      "paper_count": 25,
+      "supporting_papers": [
+        92731,
+        98560,
+        100987,
+        190272,
+        198656,
+        198871,
+        199080,
+        200786
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-I0128",
+      "kind": "insight",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "In embodied multi-agent collaborative planning, predicting joint-action consequences, selecting high-value plans, maintaining real-time task dependencies, or training vision-language models for heterogeneous coordination through demonstrations and hierarchical rewards can all reduce local conflicts and improve multilevel coordination; gains depend on the reliability of world models, evaluators, dependency states, and reward design.",
+      "mechanism": "Explicitly represent action consequences, candidate values, subtask prerequisites, and coordination hierarchies, and update plans or policies based on environmental feedback.",
+      "scope": "Embodied collaborative environments (including visually driven heterogeneous embodied agents); world-model errors, inaccurate evaluations, and stale dependency states weaken gains, while training-based methods depend on high-quality demonstrations and computable rewards; excludes embodied question answering and data collection frameworks.",
+      "paper_count": 13,
+      "supporting_papers": [
+        69475,
+        69495,
+        99302,
+        99888,
+        190121,
+        199833,
+        229463,
+        234218
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-I0021",
+      "kind": "insight",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "Shared goals, complementary roles, explicit communication formats, and termination conditions can stably advance two-agent language tasks; combining historical states with preference training can reduce reliance on external prompts, but does not guarantee factual correctness or safety.",
+      "mechanism": "Role protocols constrain interaction boundaries and termination behavior, while historical states and preference training shape persistent collaboration strategies.",
+      "scope": "Language tasks with shared goals and sequential communication; addresses maintaining role interaction and advancing tasks, and is not equivalent to general estimation of collaborative strategy updates.",
+      "paper_count": 11,
+      "supporting_papers": [
+        100445,
+        186949,
+        190338,
+        196193,
+        233627,
+        234735,
+        240633,
+        250739
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-I0029",
+      "kind": "insight",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "In decomposable tasks, explicitly maintaining dependencies and asynchronously executing independent subtasks, together with selective sharing of relevant context, can reduce waiting and communication burden; the more parallel opportunities there are, the greater the efficiency gains.",
+      "mechanism": "A dynamic task graph maintains dependencies, asynchronous scheduling executes independent tasks, and semantic routing selectively shares context.",
+      "scope": "LLM execution tasks with independent subtasks and reliable communication; benefits are limited when parallel opportunities are scarce, with a focus on waiting and communication costs.",
+      "paper_count": 11,
+      "supporting_papers": [
+        48378,
+        48577,
+        48584,
+        97549,
+        100537,
+        201165,
+        201254,
+        205268
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-I0118",
+      "kind": "insight",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "The token overhead of LLM multi-agent communication can be reduced by compressing exchanged content: optimizing compact symbolic protocols and routing by query (CLSR, OPTiMACS), pruning redundant acknowledgment messages in batches (message-level functional analysis), or jointly compressing vocabulary and communication rules (EcoLANG); this requires preserving essential semantics, and excessive compression fails.",
+      "mechanism": "Compress or remove low-information portions of communication (symbolic protocols, redundant messages, redundant vocabulary), and use query-level routing or functional analysis to ensure essential information is retained.",
+      "scope": "Text communication cost optimization for LLM multi-agent systems, covering test-time inference, two-agent pruning experiments, and open-ended social simulations; depends on semantic preservation after compression and accurate protocol selection, with a vocabulary retention ratio of approximately 0.2 to 0.6; excessive compression may fail; excludes visual latent-memory sharing and protocol-level latency selection.",
+      "paper_count": 9,
+      "supporting_papers": [
+        69002,
+        89945,
+        103924,
+        190303,
+        198998,
+        205378,
+        241046,
+        254929
+      ]
+    },
+    {
+      "id": "multi-agent-coordination-I0064",
+      "kind": "insight",
+      "unit": "multi-agent-coordination",
+      "unit_name": "LLM multi-agent collaboration and failure attribution",
+      "statement": "In code generation and optimization, allowing complementary code models to distill experience from successes and failures and dynamically filter it by relevance and cross-agent application effectiveness can support continual code improvement.",
+      "mechanism": "Execution feedback drives experience distillation, cross-agent sharing, and experience-priority updates.",
+      "scope": "Multi-round code generation and optimization with code-execution feedback; not combined with general task execution or automated data-insight discovery.",
+      "paper_count": 8,
+      "supporting_papers": [
+        48606,
+        68573,
+        189822,
+        190153,
+        206653,
+        232757,
+        254387,
+        257963
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "learning-to-equilibrium-I0194",
+      "kind": "insight",
+      "unit": "learning-to-equilibrium",
+      "unit_name": "No-regret learning and equilibrium convergence in games",
+      "statement": "In stateless finite-action learning automata, experience-replay reward averaging and strategy revision protocols can make discrete learning approximate various evolutionary dynamics, but inheriting their convergence properties requires small step sizes, large buffers, and corresponding game conditions.",
+      "mechanism": "Reward averaging smooths sampling, while revision protocols make limiting probability flows correspond to specified continuous dynamics.",
+      "scope": "Stateless finite-action automata; the theory requires step sizes tending to zero and buffer sizes tending to infinity.",
+      "paper_count": 1,
+      "supporting_papers": [
+        456576
+      ]
+    },
+    {
+      "id": "fl-data-heterogeneity-I0238",
+      "kind": "insight",
+      "unit": "fl-data-heterogeneity",
+      "unit_name": "Federated optimization and personalization under data heterogeneity",
+      "statement": "In federated collaboration, allocating benefits by contribution (Shapley or sample size), penalizing free riding and constraining inflated cost reports, finding core-stable groups according to ordinal preferences, and scheduling tasks by backlog and reputation can make honest participation an equilibrium and improve social welfare (M^Shap, FACT, MMZD, Rank-Core-Fed).",
+      "mechanism": "Budget-balanced payments, quadratic contribution penalties and competitive rewards, zero-determinant strategies and evolutionary game replicator dynamics, and core stability analysis in cooperative games.",
+      "scope": "Federated learning incentives, model trading, public goods games, and task scheduling; assumes boundedly rational participants and observable contributions or costs.",
+      "paper_count": 28,
+      "supporting_papers": [
+        16712,
+        18866,
+        25911,
+        44278,
+        44762,
+        44786,
+        81519,
+        84767
+      ]
+    },
+    {
+      "id": "learning-to-equilibrium-I0011",
+      "kind": "insight",
+      "unit": "learning-to-equilibrium",
+      "unit_name": "No-regret learning and equilibrium convergence in games",
+      "statement": "In evolutionary-dynamics computation for extensive-form games, compact sequence-form representations can replace exponentially large strategy enumeration and, while preserving dynamic equivalence to specified normal-form or agent-form dynamics, reduce computation and space to polynomial scale.",
+      "mechanism": "Construct an evolutionary process equivalent to the original representation using sequence-form representations, avoiding enumeration of complete strategies.",
+      "scope": "Specified normal-form logit, agent-form replicator, and logit dynamics; addresses equivalent computation and provides no new convergence guarantee.",
+      "paper_count": 1,
+      "supporting_papers": [
+        417222
+      ]
+    },
+    {
+      "id": "ride-hailing-dispatch-I0063",
+      "kind": "insight",
+      "unit": "ride-hailing-dispatch",
+      "unit_name": "Ride-hailing order dispatch and fleet scheduling",
+      "statement": "In behavior modeling for self-interested taxi drivers, aggregating multi-agent interactions into a single-agent MDP and combining inverse reinforcement learning or simulated best response can approximate symmetric equilibria and identify rewards without enumerating joint policies, but depends on homogeneity, self-interest, and equilibrium assumptions (SEIRL, simulated best response + policy interpolation).",
+      "mechanism": "Using driver homogeneity and equilibrium conditions to aggregate interaction visit counts, and reducing computation through equilibrium value iteration, replicator dynamics, and policy interpolation.",
+      "scope": "Work-scheduling equilibrium, reward identification, and counterfactual simulation for large populations of self-interested drivers; unsuitable for heterogeneous preferences or nonequilibrium dynamics.",
+      "paper_count": 2,
+      "supporting_papers": [
+        374508,
+        457085
+      ]
+    },
+    {
+      "id": "learning-to-equilibrium-I0024",
+      "kind": "insight",
+      "unit": "learning-to-equilibrium",
+      "unit_name": "No-regret learning and equilibrium convergence in games",
+      "statement": "In no-regret learning dynamics for zero-sum and network games, average strategies approaching equilibrium does not imply trajectory stability: discrete MWU or FTRL volume expansion can cause chaos, whereas continuous-time dynamics exhibit recurrence due to conserved quantities and volume preservation; adding independent conservation laws can restrict the reachable region but is insufficient to rule out chaos (volume analysis, Hamiltonian reduction, harmonic game geometry, quantum replicator dynamics).",
+      "mechanism": "Discrete updates expand dual volume; continuous-time zero-sum or harmonic structures generate conserved quantities and volume-preserving flows, and the absence of dissipation causes nonconvergent recurrence or persistent motion.",
+      "scope": "FTRL or replicator dynamics in zero-sum, harmonic, network, quantum, and coevolutionary games; discrete- and continuous-time mechanisms differ, and conclusions depend on step size and equilibrium interiority.",
+      "paper_count": 17,
+      "supporting_papers": [
+        73697,
+        74002,
+        81529,
+        83971,
+        85802,
+        93507,
+        93508,
+        172112
+      ]
+    },
+    {
+      "id": "cooperation-norms-I0062",
+      "kind": "insight",
+      "unit": "cooperation-norms",
+      "unit_name": "Cooperation, norms and institutions in social dilemmas / LLM-agent-based socioeconomic simulation, and 3 more",
+      "statement": "In structured populations, network clustering can protect social and nonsocial guilt strategies from exploitation by defectors, allowing guilt strategies with different costs to coevolve and sustain cooperation.",
+      "mechanism": "Local cooperative clusters reduce invasion and exploitation by defectors.",
+      "scope": "Lattice and scale-free networks for the iterated prisoner's dilemma, focusing on the coevolution of guilt strategies.",
+      "paper_count": 1,
+      "supporting_papers": [
+        457434
+      ]
+    },
+    {
+      "id": "cooperation-norms-I0005",
+      "kind": "insight",
+      "unit": "cooperation-norms",
+      "unit_name": "Cooperation, norms and institutions in social dilemmas / LLM-agent-based socioeconomic simulation, and 3 more",
+      "statement": "The more strongly a society depends on action coordination, the more effectively existing norms maintain payoff advantages through coordination feedback and imitation, making it harder for populations to switch to new norms and reducing individual exploration of untested behaviors.",
+      "mechanism": "Coordination payoffs create multiple stable equilibria and suppress exploration.",
+      "scope": "Evolutionary games with binary norm choices and network imitation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        452674
+      ]
+    },
+    {
+      "id": "fl-data-heterogeneity-I0070",
+      "kind": "insight",
+      "unit": "fl-data-heterogeneity",
+      "unit_name": "Federated optimization and personalization under data heterogeneity",
+      "statement": "In federated learning with iterative parameter aggregation, participants contributing no data can feign participation by leaving local parameters unchanged or updating them randomly, and obtain final models close to those of honest participants.",
+      "mechanism": "Replace training on real data with null or random updates.",
+      "scope": "free-rider attacks in parameter aggregation frameworks such as FedAvg and FedProx.",
+      "paper_count": 1,
+      "supporting_papers": [
+        210994
+      ]
+    },
+    {
+      "id": "time-optimal-trajectory-generation-I0118",
+      "kind": "insight",
+      "unit": "time-optimal-trajectory-generation",
+      "unit_name": "Time-optimal trajectory generation under constraints / modeling and trajectory tracking of wheeled mobile robots",
+      "statement": "Micromobility vehicle dynamics can handle arbitrary wheel layouts, nonlinear slip forces, load transfer, and rider lean within a unified tire-level model, avoiding the need to derive dedicated dynamics equations for different chassis.",
+      "mechanism": "Tire interactions are computed in wheel coordinate frames, loads are updated according to rigid-body equilibrium, and effects of different layouts and rider lean are aggregated.",
+      "scope": "General dynamics simulation of micromobility vehicles at low to moderate speeds on flat roads, neglecting suspension and aerodynamic drag.",
+      "paper_count": 1,
+      "supporting_papers": [
+        478112
+      ]
+    },
+    {
+      "id": "llm-strategic-negotiation-I0051",
+      "kind": "insight",
+      "unit": "llm-strategic-negotiation",
+      "unit_name": "Strategic reasoning of LLMs and automated negotiation agents",
+      "statement": "In games where transparent strategy programs rather than direct actions are submitted, allowing opponents to inspect cooperation and retaliation code in advance can establish credible commitment and promote verifiable cooperation; applicability depends on program inspectability and repeated interaction.",
+      "mechanism": "Program transparency provides conditional commitments, while repeated interaction and replicator dynamics select for adaptive cooperative strategies.",
+      "scope": "Open-ended multi-agent games in which actions are represented by inspectable strategy programs; cooperation depends on opponents being able to inspect and execute the programs and is not equivalent to natural-language negotiation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        189652
+      ]
+    },
+    {
+      "id": "rlvr-reasoning-I0098",
+      "kind": "insight",
+      "unit": "rlvr-reasoning",
+      "unit_name": "Reinforcement learning with verifiable rewards (RL for LLM reasoning)",
+      "statement": "In RLVR with noisy verifiers, the long-term evolution of erroneous reasoning patterns depends on the verifier's Youden index: a positive index suppresses errors, a zero index is approximately neutral, and a negative index can only change convergence speed without guaranteeing error correction.",
+      "mechanism": "The difference between the verifier's true-positive and false-positive rates determines the replicator dynamics of erroneous patterns.",
+      "scope": "Reasoning tasks with verifiable outcomes but noisy verifiers; the dynamical conclusions depend on noise and mean-field modeling assumptions.",
+      "paper_count": 2,
+      "supporting_papers": [
+        102093,
+        198426
+      ]
+    },
+    {
+      "id": "task-trained-circuit-models-I0010",
+      "kind": "insight",
+      "unit": "task-trained-circuit-models",
+      "unit_name": "Normative theory of neural circuit computation and task-trained networks (including navigation cells)",
+      "statement": "Robot control networks inspired by biological circuits can reduce controller complexity by reusing communication structures, simplifying neuronal dynamics, or applying evolutionary optimization, and achieve robust performance in continuous control, with task-dependent advantages (NCAP, liquid time-constant networks, EDEN).",
+      "mechanism": "Structural priors and simplified dynamics compress the controller search space, while evolutionary search circumvents difficulties with spike gradients.",
+      "scope": "Mobile robots, robotic arms, autonomous driving simulations, and MuJoCo continuous motor control.",
+      "paper_count": 8,
+      "supporting_papers": [
+        92809,
+        92810,
+        181963,
+        200859,
+        201885,
+        435381,
+        463751,
+        466421
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "5143",
+      "title": "E vo A gent: Towards Automatic Multi-Agent Generation via Evolutionary Algorithms",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5143",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The rise of powerful large language models (LLMs) has spurred a new trend in building LLM-based autonomous agents for solving complex tasks, especially multi-agent systems. Despite the remarkable progress, we notice that existing works are heavily dependent on human-designed frameworks, which greatly limits the functional scope and scalability of agent systems. How to automatically extend the specialized agent to mul"
+    },
+    {
+      "paper_id": "38155",
+      "title": "AutoAgents: A Framework for Automatic Agent Generation",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/38155",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large language models (LLMs) have enabled remarkable advances in automated task-solving with multi-agent systems. However, most existing LLM-based multi-agent approaches rely on predefined agents to handle simple tasks, limiting the adaptability of multi-agent collaboration to different scenarios. Therefore, we introduce AutoAgents, an innovative framework that adaptively generates and coordinates multiple specialize"
+    },
+    {
+      "paper_id": "62562",
+      "title": "R e D el: A Toolkit for LLM -Powered Recursive Multi-Agent Systems",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/62562",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently, there has been increasing interest in using Large Language Models (LLMs) to construct complex multi-agent systems to perform tasks such as compiling literature reviews, drafting consumer reports, and planning vacations. Many tools and libraries exist for helping create such systems, however none support \\textitrecursive multi-agent systems---where the models themselves flexibly decide when to delegate tasks"
+    },
+    {
+      "paper_id": "66725",
+      "title": "S warm A gentic: Towards Fully Automated Agentic System Generation via Swarm Intelligence",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/66725",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The rapid progress of Large Language Models has advanced agentic systems in decision-making, coordination, and task execution. Yet, existing agentic system generation frameworks lack full autonomy, missing from-scratch agent generation, self-optimizing agent functionality, and collaboration, limiting adaptability and scalability. We propose \\textbfSwarmAgentic, the \\textitfirst framework that fully automates agentic "
+    },
+    {
+      "paper_id": "67216",
+      "title": "A ny MAC : Cascading Flexible Multi-Agent Collaboration via Next-Agent Prediction",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/67216",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent progress in large language model (LLM)-based multi-agent collaboration highlights the power of structured communication in enabling collective intelligence. However, existing methods largely rely on static or graph-based inter-agent topologies, lacking the potential adaptability and flexibility in communication. In this work, we propose a new framework that rethinks multi-agent coordination through a sequentia"
+    },
+    {
+      "paper_id": "67440",
+      "title": "R e S o: A Reward-driven Self-organizing LLM -based Multi-Agent System for Reasoning Tasks",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/67440",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Multi-agent systems have emerged as a promising approach for enhancing the reasoning capabilities of large language models in complex problem-solving. However, current MAS frameworks are limited by poor flexibility and scalability, with underdeveloped optimization strategies. To address these challenges, we propose ReSo, which integrates task graph generation with a reward-driven two-stage agent selection process. Th"
+    },
+    {
+      "paper_id": "68662",
+      "title": "AMAS : Adaptively Determining Communication Topology for LLM -based Multi-agent System",
+      "year": 2025,
+      "arxiv": "2510.01617",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/68662",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Although large language models (LLMs) have revolutionized natural language processing capabilities, their practical implementation as autonomous multi-agent systems (MAS) for industrial problem-solving encounters persistent barriers. Conventional MAS architectures are fundamentally restricted by inflexible, hand-crafted graph topologies that lack contextual responsiveness, resulting in diminished efficacy across vari"
+    },
+    {
+      "paper_id": "69354",
+      "title": "A gent I nit: Initializing LLM -based Multi-Agent Systems via Diversity and Expertise Orchestration for Effective and Efficient Collaboration",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/69354",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Proper initialization is crucial for any system, particularly in multi-agent systems (MAS), where it plays a pivotal role in determining both the system's efficiency and effectiveness. However, existing MAS initialization methods do not fully account for the collaborative needs of the generated agents in subsequent stages. Inspired by the principles of effective team composition, we propose , which aims to optimize t"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/multi-agent-coordination/overview?limit=8",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=evolutionary+game+theory+replicator+dynamics+niche+diversity+free+rider+suppression&kind=insight&mode=any&limit=24",
+      "status": 200,
+      "count": 24
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 8
+    }
+  ],
+  "packet_sha256": "221f7a57748db5e814755343b2cebf5c04881ca6a92cdf7096ccfc6f06403927",
+  "fetched_at": "2026-12-20T22:16:58.271527+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: large scale multi agent population evolution emergent behavior homogenization collective intelligence\n- Primary Domain(s): multi-agent-coordination (LLM multi-agent collaboration and failure attribution)\n- Packet SHA-256: 221f7a57748db5e814755343b2cebf5c04881ca6a92cdf7096ccfc6f06403927\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [multi-agent-coordination-P0101] (multi-agent-coordination, papers=49): LLM multi-agent systems depend on predefined members, roles, and connection structures, making it difficult to dynamically select members, adjust collaboration, or stop invocations as tasks progress and unresolved defects remain; roles, tools, and collaboration structures are mutually coupled, the combination space is large, and manual and one-dimensional exploration cannot cover it.\n  Obstacle/Mechanism: Heterogeneous components and connections jointly determine performance; task requirements and decomposition depth change at runtime, while fixed configurations and static acyclic edges cannot adjust synchronously, and unconstrained generation tends to produce infeasible structures.\n- [multi-agent-coordination-P0027] (multi-agent-coordination, papers=44): When multiple language models perform text reasoning through discussion, debate, or self-reflection, additional interaction is difficult to convert consistently into gains in answer quality; shared biases, premature consensus, and insufficient uptake of criticism can preserve errors or overturn correct answers.\n  Obstacle/Mechanism: Feedback may repeat existing biases or introduce noise; discussion structure, history rewriting, and question drift suppress exploration, and even correct criticism may not be incorporated by subsequent candidates. Members may also jointly reinforce overconfidence.\n- [multi-agent-coordination-P0001] (multi-agent-coordination, papers=36): When multi-agent systems fail or exhibit anomalies, responsibility is difficult to locate and attribute; interdependence among components, insufficient local observations, and scattered failure records complicate fault localization, process evaluation, and explanations of responsibility.\n  Obstacle/Mechanism: Early errors propagate through communication and temporal dependencies, the same manifestation admits multiple candidate explanations, member outputs are overwritten or amplified by subsequent interactions, and outcome-level metrics lose process information.\n- [multi-agent-coordination-P0007] (multi-agent-coordination, papers=25): Messages and histories continuously accumulate in LLM multi-agent communication, increasing context, bandwidth, and memory costs; compression or paraphrasing loses fine-grained collaboration evidence, making it difficult to balance cost and information fidelity.\n  Obstacle/Mechanism: Dense interactions and hop-by-hop transmission amplify message volume, with redundancy in communication and memory copies; summarization loses details, full transmission increases overhead, and modality and granularity mismatches introduce noise.\n- [multi-agent-coordination-P0035] (multi-agent-coordination, papers=19): When LLM multi-agent systems execute decomposable tasks in dynamic environments, dependency constraints limit parallelism, while dynamic scheduling and synchronization overhead increase with scale, making it difficult to balance execution correctness and overall latency.\n  Obstacle/Mechanism: Spatial, causal, and temporal dependencies change with the state; logical dependencies limit concurrency, computation, transmission, and state changes increase scheduling complexity, and dependency violations can cascade.\n- [multi-agent-coordination-P0146] (multi-agent-coordination, papers=15): Reinforcement learning training for LLM multi-agent collaboration struggles to obtain accurate and stable updates; team contributions are difficult to distinguish, while coupled interaction trajectories, client task and environment heterogeneity, length bias, and differences in reward scales lead to imbalanced optimization.\n  Obstacle/Mechanism: The overall reward mixes the utilities of all members, allowing strong members to mask others' errors; changes in preceding policies alter the distribution of subsequent inputs and produce stale trajectories, while differences in normalization and reward scales distort advantage estimation.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [learning-to-equilibrium-I0194] (from learning-to-equilibrium / No-regret learning and equilibrium convergence in games, papers=1): In stateless finite-action learning automata, experience-replay reward averaging and strategy revision protocols can make discrete learning approximate various evolutionary dynamics, but inheriting their convergence properties requires small step sizes, large buffers, and corresponding game conditions.\n  Transferable Mechanism: Reward averaging smooths sampling, while revision protocols make limiting probability flows correspond to specified continuous dynamics.\n- [fl-data-heterogeneity-I0238] (from fl-data-heterogeneity / Federated optimization and personalization under data heterogeneity, papers=28): In federated collaboration, allocating benefits by contribution (Shapley or sample size), penalizing free riding and constraining inflated cost reports, finding core-stable groups according to ordinal preferences, and scheduling tasks by backlog and reputation can make honest participation an equilibrium and improve social welfare (M^Shap, FACT, MMZD, Rank-Core-Fed).\n  Transferable Mechanism: Budget-balanced payments, quadratic contribution penalties and competitive rewards, zero-determinant strategies and evolutionary game replicator dynamics, and core stability analysis in cooperative games.\n- [learning-to-equilibrium-I0011] (from learning-to-equilibrium / No-regret learning and equilibrium convergence in games, papers=1): In evolutionary-dynamics computation for extensive-form games, compact sequence-form representations can replace exponentially large strategy enumeration and, while preserving dynamic equivalence to specified normal-form or agent-form dynamics, reduce computation and space to polynomial scale.\n  Transferable Mechanism: Construct an evolutionary process equivalent to the original representation using sequence-form representations, avoiding enumeration of complete strategies.\n- [ride-hailing-dispatch-I0063] (from ride-hailing-dispatch / Ride-hailing order dispatch and fleet scheduling, papers=2): In behavior modeling for self-interested taxi drivers, aggregating multi-agent interactions into a single-agent MDP and combining inverse reinforcement learning or simulated best response can approximate symmetric equilibria and identify rewards without enumerating joint policies, but depends on homogeneity, self-interest, and equilibrium assumptions (SEIRL, simulated best response + policy interpolation).\n  Transferable Mechanism: Using driver homogeneity and equilibrium conditions to aggregate interaction visit counts, and reducing computation through equilibrium value iteration, replicator dynamics, and policy interpolation.\n- [learning-to-equilibrium-I0024] (from learning-to-equilibrium / No-regret learning and equilibrium convergence in games, papers=17): In no-regret learning dynamics for zero-sum and network games, average strategies approaching equilibrium does not imply trajectory stability: discrete MWU or FTRL volume expansion can cause chaos, whereas continuous-time dynamics exhibit recurrence due to conserved quantities and volume preservation; adding independent conservation laws can restrict the reachable region but is insufficient to rule out chaos (volume analysis, Hamiltonian reduction, harmonic game geometry, quantum replicator dynamics).\n  Transferable Mechanism: Discrete updates expand dual volume; continuous-time zero-sum or harmonic structures generate conserved quantities and volume-preserving flows, and the absence of dissipation causes nonconvergent recurrence or persistent motion.\n- [cooperation-norms-I0062] (from cooperation-norms / Cooperation, norms and institutions in social dilemmas / LLM-agent-based socioeconomic simulation, and 3 more, papers=1): In structured populations, network clustering can protect social and nonsocial guilt strategies from exploitation by defectors, allowing guilt strategies with different costs to coevolve and sustain cooperation.\n  Transferable Mechanism: Local cooperative clusters reduce invasion and exploitation by defectors.\n- [cooperation-norms-I0005] (from cooperation-norms / Cooperation, norms and institutions in social dilemmas / LLM-agent-based socioeconomic simulation, and 3 more, papers=1): The more strongly a society depends on action coordination, the more effectively existing norms maintain payoff advantages through coordination feedback and imitation, making it harder for populations to switch to new norms and reducing individual exploration of untested behaviors.\n  Transferable Mechanism: Coordination payoffs create multiple stable equilibria and suppress exploration.\n- [fl-data-heterogeneity-I0070] (from fl-data-heterogeneity / Federated optimization and personalization under data heterogeneity, papers=1): In federated learning with iterative parameter aggregation, participants contributing no data can feign participation by leaving local parameters unchanged or updating them randomly, and obtain final models close to those of honest participants.\n  Transferable Mechanism: Replace training on real data with null or random updates.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

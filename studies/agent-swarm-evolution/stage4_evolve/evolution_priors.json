@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "ledger_episodes": 4,
+  "pilot_episodes": 4,
+  "promoted_total": 2,
+  "killed_or_revised_total": 2,
+  "min_failures_threshold": 1,
+  "max_rules": 12,
+  "failure_mode_counts": {
+    "probe_decoupled": 1,
+    "lost_to_baseline": 1
+  },
+  "axis_survival_table": [
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "representation",
+      "selected_axis": "representation_transform",
+      "trials": 1,
+      "promoted": 0,
+      "failed": 1,
+      "promote_rate": 0.0,
+      "laplace_score": 0.3333,
+      "mean_gain_vs_rival": 0.018691,
+      "failure_modes": {
+        "lost_to_baseline": 1
+      },
+      "sample_lesson": "Mean gain vs baseline (-0.019050) did not clear min_gain (+0.030000)"
+    },
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "supervision_loss",
+      "selected_axis": "problem_reduction_isomorphism",
+      "trials": 2,
+      "promoted": 2,
+      "failed": 0,
+      "promote_rate": 1.0,
+      "laplace_score": 0.75,
+      "mean_gain_vs_rival": 0.217378,
+      "failure_modes": {},
+      "sample_lesson": "Verdict=PROMOTE"
+    },
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "supervision_loss",
+      "selected_axis": "supervision_loss_rewrite",
+      "trials": 1,
+      "promoted": 0,
+      "failed": 1,
+      "promote_rate": 0.0,
+      "laplace_score": 0.3333,
+      "mean_gain_vs_rival": 0.049039,
+      "failure_modes": {
+        "probe_decoupled": 1
+      },
+      "sample_lesson": "Mean gain vs baseline (+0.011298) did not clear min_gain (+0.030000)"
+    }
+  ],
+  "blocked_axes": [
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "supervision_loss",
+      "selected_axis": "supervision_loss_rewrite",
+      "trials": 1,
+      "promoted": 0,
+      "failed": 1,
+      "promote_rate": 0.0,
+      "laplace_score": 0.3333,
+      "mean_gain_vs_rival": 0.049039,
+      "failure_modes": {
+        "probe_decoupled": 1
+      },
+      "sample_lesson": "Mean gain vs baseline (+0.011298) did not clear min_gain (+0.030000)"
+    },
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "representation",
+      "selected_axis": "representation_transform",
+      "trials": 1,
+      "promoted": 0,
+      "failed": 1,
+      "promote_rate": 0.0,
+      "laplace_score": 0.3333,
+      "mean_gain_vs_rival": 0.018691,
+      "failure_modes": {
+        "lost_to_baseline": 1
+      },
+      "sample_lesson": "Mean gain vs baseline (-0.019050) did not clear min_gain (+0.030000)"
+    }
+  ],
+  "promoted_axes": [
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "supervision_loss",
+      "selected_axis": "problem_reduction_isomorphism",
+      "trials": 2,
+      "promoted": 2,
+      "failed": 0,
+      "promote_rate": 1.0,
+      "laplace_score": 0.75,
+      "mean_gain_vs_rival": 0.217378,
+      "failure_modes": {},
+      "sample_lesson": "Verdict=PROMOTE"
+    }
+  ],
+  "blocked_insights": [
+    {
+      "insight_id": "learning-to-equilibrium-I0024",
+      "trials": 1,
+      "promoted": 0,
+      "failed": 1,
+      "failure_modes": {
+        "lost_to_baseline": 1
+      }
+    }
+  ],
+  "stagnation_guard": {
+    "window": 4,
+    "recent_pilot_count": 4,
+    "recent_promotions": 2,
+    "stagnation_detected": false,
+    "recommended_pivot_axes": [
+      "asymmetric_train_offline_bridge",
+      "compute_placement_shift",
+      "decoding_index_rewrite"
+    ]
+  },
+  "priors_sha256": "afe9452367d91bafda0375b88f5ac9152c9604ef9d41560b889649d385e5594b",
+  "consolidated_at": "2026-12-20T22:23:48.888742+00:00"
+}

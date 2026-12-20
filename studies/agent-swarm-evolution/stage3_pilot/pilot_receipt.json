@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "task_name": "agent_swarm_evolution_gen1",
+  "domain": "multi-agent-coordination",
+  "config_sha256": "19eed0f6ae1594cf3315aaac5dbf30e3e1356bdba067843224e5ebf94b9f0888",
+  "metric_name": "post_shift_welfare",
+  "direction": "higher",
+  "seeds": [
+    42,
+    102,
+    202,
+    302,
+    402
+  ],
+  "min_gain": 0.03,
+  "min_rival_gain": 0.03,
+  "min_win_seeds": 4,
+  "max_cost_ratio": 2.5,
+  "probe_metric": "probe_coop_div",
+  "probe_direction": "higher",
+  "baseline": {
+    "arm": "baseline",
+    "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/agent-swarm-evolution/swarm_sim.py baseline",
+    "all_ok": true,
+    "n_ok": 5,
+    "n_seeds": 5,
+    "mean_metric": 0.343339,
+    "mean_probe": 0.023242,
+    "mean_cost_sec": 0.2446,
+    "runs": [
+      {
+        "seed": 42,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.424704,
+        "probe": 0.039747,
+        "cost_sec": 0.2543,
+        "diagnostics": {
+          "mode": "baseline",
+          "seed": 42.0,
+          "n_agents": 100.0,
+          "shift_period": 15.0,
+          "explore_cost": 0.14,
+          "explorer_survival": 0.257556,
+          "effective_diversity": 0.154324,
+          "probe_coop_div": 0.039747,
+          "final_explorer_frac": 0.13,
+          "mean_recovery_gens": 9.5
+        }
+      },
+      {
+        "seed": 102,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.316417,
+        "probe": 0.008827,
+        "cost_sec": 0.2532,
+        "diagnostics": {
+          "mode": "baseline",
+          "seed": 102.0,
+          "n_agents": 100.0,
+          "shift_period": 15.0,
+          "explore_cost": 0.14,
+          "explorer_survival": 0.066889,
+          "effective_diversity": 0.131962,
+          "probe_coop_div": 0.008827,
+          "final_explorer_frac": 0.04,
+          "mean_recovery_gens": 15.0
+        }
+      },
+      {
+        "seed": 202,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.23063,
+        "probe": 0.017359,
+        "cost_sec": 0.2402,
+        "diagnostics": {
+          "mode": "baseline",
+          "seed": 202.0,
+          "n_agents": 100.0,
+          "shift_period": 15.0,
+          "explore_cost": 0.14,
+          "explorer_survival": 0.119778,
+          "effective_diversity": 0.144929,
+          "probe_coop_div": 0.017359,
+          "final_explorer_frac": 0.2,
+          "mean_recovery_gens": 15.0
+        }
+      },
+      {
+        "seed": 302,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.314009,
+        "probe": 0.030294,
+        "cost_sec": 0.2389,
+        "diagnostics": {
+          "mode": "baseline",
+          "seed": 302.0,
+          "n_agents": 100.0,
+          "shift_period": 15.0,
+          "explore_cost": 0.14,
+          "explorer_survival": 0.218222,
+          "effective_diversity": 0.138823,
+          "probe_coop_div": 0.030294,
+          "final_explorer_frac": 0.03,
+          "mean_recovery_gens": 10.0
+        }
+      },
+      {
+        "seed": 402,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.430934,
+        "probe": 0.019981,
+        "cost_sec": 0.2366,
+        "diagnostics": {
+          "mode": "baseline",
+          "seed": 402.0,
+          "n_agents": 100.0,
+          "shift_period": 15.0,
+          "explore_cost": 0.14,
+          "explorer_survival": 0.162,
+          "effective_diversity": 0.123336,
+          "probe_coop_div": 0.019981,
+          "final_explorer_frac": 0.02,
+          "mean_recovery_gens": 15.0
+        }
+      }
+    ]
+  },
+  "cheapest_rival": {
+    "arm": "cheapest_rival",
+    "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/agent-swarm-evolution/swarm_sim.py cheapest_rival",
+    "all_ok": true,
+    "n_ok": 5,
+    "n_seeds": 5,
+    "mean_metric": 0.305598,
+    "mean_probe": 0.013476,
+    "mean_cost_sec": 0.3225,
+    "runs": [
+      {
+        "seed": 42,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.291892,
+        "probe": 0.013466,
+        "cost_sec": 0.3235,
+        "diagnostics": {
+          "mode": "cheapest_rival",
+          "seed": 42.0,
+          "n_agents": 100.0,
+          "shift_period": 15.0,
+          "explore_cost": 0.14,
+          "explorer_survival": 0.102,
+          "effective_diversity": 0.132017,
+          "probe_coop_div": 0.013466,
+          "final_explorer_frac": 0.04,
+          "mean_recovery_gens": 15.0
+        }
+      },
+      {
+        "seed": 102,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.272957,
+        "probe": 0.017099,
+        "cost_sec": 0.326,
+        "diagnostics": {
+          "mode": "cheapest_rival",
+          "seed": 102.0,
+          "n_agents": 100.0,
+          "shift_period": 15.0,
+          "explore_cost": 0.14,
+          "explorer_survival": 0.123778,
+          "effective_diversity": 0.138143,
+          "probe_coop_div": 0.017099,
+          "final_explorer_frac": 0.25,
+          "mean_recovery_gens": 15.0
+        }
+      },
+      {
+        "seed": 202,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.200749,
+        "probe": 0.014174,
+        "cost_sec": 0.319,
+        "diagnostics": {
+          "mode": "cheapest_rival",
+          "seed": 202.0,
+          "n_agents": 100.0,
+          "shift_period": 15.0,
+          "explore_cost": 0.14,
+          "explorer_survival": 0.100889,
+          "effective_diversity": 0.140493,
+          "probe_coop_div": 0.014174,
+          "final_explorer_frac": 0.0,
+          "mean_recovery_gens": 15.0
+        }
+      },
+      {
+        "seed": 302,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.32476,
+        "probe": 0.01207,
+        "cost_sec": 0.3204,
+        "diagnostics": {
+          "mode": "cheapest_rival",
+          "seed": 302.0,
+          "n_agents": 100.0,
+          "shift_period": 15.0,
+          "explore_cost": 0.14,
+          "explorer_survival": 0.088,
+          "effective_diversity": 0.137162,
+          "probe_coop_div": 0.01207,
+          "final_explorer_frac": 0.05,
+          "mean_recovery_gens": 15.0
+        }
+      },
+      {
+        "seed": 402,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.437631,
+        "probe": 0.010573,
+        "cost_sec": 0.3235,
+        "diagnostics": {
+          "mode": "cheapest_rival",
+          "seed": 402.0,
+          "n_agents": 100.0,
+          "shift_period": 15.0,
+          "explore_cost": 0.14,
+          "explorer_survival": 0.085333,
+          "effective_diversity": 0.123898,
+          "probe_coop_div": 0.010573,
+          "final_explorer_frac": 0.01,
+          "mean_recovery_gens": 12.0
+        }
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "C1_FS_Niche",
+      "spec_path": "../stage2_audit/C1_FS_Niche_spec.json",
+      "gate_path": "../stage2_audit/C1_FS_Niche_gate.json",
+      "spec_sha256": "51a996f660c9289c3a8ec91b0b8e83c4c31a5fc13d7e6ee5cb5110890bd633a1",
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "supervision_loss",
+      "selected_axis": "supervision_loss_rewrite",
+      "insight_ids": [
+        "cooperation-norms-I0005"
+      ],
+      "verdict": "REVISE_THEORY",
+      "failure_mode": "probe_decoupled",
+      "reasons": [
+        "Mean gain vs baseline (+0.011298) did not clear min_gain (+0.030000)"
+      ],
+      "mean_metric": 0.354637,
+      "mean_gain_vs_baseline": 0.011298,
+      "mean_gain_vs_rival": 0.049039,
+      "paired_wins_vs_baseline": 3,
+      "paired_wins_vs_rival": 4,
+      "cost_ratio_vs_baseline": 1.7539,
+      "mean_probe": 0.996228,
+      "probe_delta_vs_baseline": 0.982752,
+      "probe_verified": true,
+      "runs": [
+        {
+          "seed": 42,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.368949,
+          "probe": 0.996444,
+          "cost_sec": 0.4153,
+          "diagnostics": {
+            "mode": "c1_fs_niche",
+            "seed": 42.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.996444,
+            "effective_diversity": 1.0,
+            "probe_coop_div": 0.996444,
+            "final_explorer_frac": 1.0,
+            "mean_recovery_gens": 15.0
+          }
+        },
+        {
+          "seed": 102,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.334686,
+          "probe": 0.995778,
+          "cost_sec": 0.4557,
+          "diagnostics": {
+            "mode": "c1_fs_niche",
+            "seed": 102.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.995778,
+            "effective_diversity": 1.0,
+            "probe_coop_div": 0.995778,
+            "final_explorer_frac": 1.0,
+            "mean_recovery_gens": 15.0
+          }
+        },
+        {
+          "seed": 202,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.369903,
+          "probe": 0.996444,
+          "cost_sec": 0.4382,
+          "diagnostics": {
+            "mode": "c1_fs_niche",
+            "seed": 202.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.996444,
+            "effective_diversity": 1.0,
+            "probe_coop_div": 0.996444,
+            "final_explorer_frac": 1.0,
+            "mean_recovery_gens": 15.0
+          }
+        },
+        {
+          "seed": 302,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.329787,
+          "probe": 0.996667,
+          "cost_sec": 0.4174,
+          "diagnostics": {
+            "mode": "c1_fs_niche",
+            "seed": 302.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.996667,
+            "effective_diversity": 1.0,
+            "probe_coop_div": 0.996667,
+            "final_explorer_frac": 1.0,
+            "mean_recovery_gens": 15.0
+          }
+        },
+        {
+          "seed": 402,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.369861,
+          "probe": 0.995809,
+          "cost_sec": 0.4182,
+          "diagnostics": {
+            "mode": "c1_fs_niche",
+            "seed": 402.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.996222,
+            "effective_diversity": 0.999585,
+            "probe_coop_div": 0.995809,
+            "final_explorer_frac": 1.0,
+            "mean_recovery_gens": 15.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2_SOCU",
+      "spec_path": "../stage2_audit/C2_SOCU_spec.json",
+      "gate_path": "../stage2_audit/C2_SOCU_gate.json",
+      "spec_sha256": "2d9601bc539d480357dbcebbeede5c98195ba89b42a1b33e711a78292953a912",
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "representation",
+      "selected_axis": "representation_transform",
+      "insight_ids": [
+        "learning-to-equilibrium-I0024"
+      ],
+      "verdict": "KILL",
+      "failure_mode": "lost_to_baseline",
+      "reasons": [
+        "Mean gain vs baseline (-0.019050) did not clear min_gain (+0.030000)"
+      ],
+      "mean_metric": 0.324289,
+      "mean_gain_vs_baseline": -0.01905,
+      "mean_gain_vs_rival": 0.018691,
+      "paired_wins_vs_baseline": 1,
+      "paired_wins_vs_rival": 3,
+      "cost_ratio_vs_baseline": 1.6153,
+      "mean_probe": 0.043182,
+      "probe_delta_vs_baseline": 0.029706,
+      "probe_verified": false,
+      "runs": [
+        {
+          "seed": 42,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.313146,
+          "probe": 0.025524,
+          "cost_sec": 0.3565,
+          "diagnostics": {
+            "mode": "c2_socu",
+            "seed": 42.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.165333,
+            "effective_diversity": 0.154377,
+            "probe_coop_div": 0.025524,
+            "final_explorer_frac": 0.2,
+            "mean_recovery_gens": 15.0
+          }
+        },
+        {
+          "seed": 102,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.284199,
+          "probe": 0.007515,
+          "cost_sec": 0.4177,
+          "diagnostics": {
+            "mode": "c2_socu",
+            "seed": 102.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.058,
+            "effective_diversity": 0.129562,
+            "probe_coop_div": 0.007515,
+            "final_explorer_frac": 0.08,
+            "mean_recovery_gens": 15.0
+          }
+        },
+        {
+          "seed": 202,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.384202,
+          "probe": 0.035341,
+          "cost_sec": 0.3896,
+          "diagnostics": {
+            "mode": "c2_socu",
+            "seed": 202.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.221778,
+            "effective_diversity": 0.159354,
+            "probe_coop_div": 0.035341,
+            "final_explorer_frac": 0.27,
+            "mean_recovery_gens": 15.0
+          }
+        },
+        {
+          "seed": 302,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.302613,
+          "probe": 0.115655,
+          "cost_sec": 0.4119,
+          "diagnostics": {
+            "mode": "c2_socu",
+            "seed": 302.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.369778,
+            "effective_diversity": 0.312768,
+            "probe_coop_div": 0.115655,
+            "final_explorer_frac": 1.0,
+            "mean_recovery_gens": 15.0
+          }
+        },
+        {
+          "seed": 402,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.337286,
+          "probe": 0.031873,
+          "cost_sec": 0.3998,
+          "diagnostics": {
+            "mode": "c2_socu",
+            "seed": 402.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.176444,
+            "effective_diversity": 0.180639,
+            "probe_coop_div": 0.031873,
+            "final_explorer_frac": 0.11,
+            "mean_recovery_gens": 15.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "C3_RoLLA",
+      "spec_path": "../stage2_audit/C3_RoLLA_spec.json",
+      "gate_path": "../stage2_audit/C3_RoLLA_gate.json",
+      "spec_sha256": "094715c80415d8bbffaccce74d2386fc5bf1f7e254168b6f2aa99562f1024fc1",
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "supervision_loss",
+      "selected_axis": "problem_reduction_isomorphism",
+      "insight_ids": [
+        "fl-data-heterogeneity-I0238",
+        "cooperation-norms-I0062",
+        "cooperation-norms-I0005",
+        "fl-data-heterogeneity-I0070"
+      ],
+      "verdict": "PROMOTE",
+      "failure_mode": "promoted",
+      "reasons": [],
+      "mean_metric": 0.453526,
+      "mean_gain_vs_baseline": 0.110187,
+      "mean_gain_vs_rival": 0.147928,
+      "paired_wins_vs_baseline": 5,
+      "paired_wins_vs_rival": 5,
+      "cost_ratio_vs_baseline": 1.5119,
+      "mean_probe": 0.085692,
+      "probe_delta_vs_baseline": 0.072216,
+      "probe_verified": true,
+      "runs": [
+        {
+          "seed": 42,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.563353,
+          "probe": 0.072975,
+          "cost_sec": 0.3602,
+          "diagnostics": {
+            "mode": "c3_rolla",
+            "seed": 42.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.173111,
+            "effective_diversity": 0.421549,
+            "probe_coop_div": 0.072975,
+            "final_explorer_frac": 0.21,
+            "mean_recovery_gens": 11.5
+          }
+        },
+        {
+          "seed": 102,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.359489,
+          "probe": 0.083595,
+          "cost_sec": 0.3741,
+          "diagnostics": {
+            "mode": "c3_rolla",
+            "seed": 102.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.137333,
+            "effective_diversity": 0.608701,
+            "probe_coop_div": 0.083595,
+            "final_explorer_frac": 0.01,
+            "mean_recovery_gens": 11.0
+          }
+        },
+        {
+          "seed": 202,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.387785,
+          "probe": 0.098283,
+          "cost_sec": 0.3781,
+          "diagnostics": {
+            "mode": "c3_rolla",
+            "seed": 202.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.189333,
+            "effective_diversity": 0.519098,
+            "probe_coop_div": 0.098283,
+            "final_explorer_frac": 0.0,
+            "mean_recovery_gens": 15.0
+          }
+        },
+        {
+          "seed": 302,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.406036,
+          "probe": 0.094598,
+          "cost_sec": 0.3696,
+          "diagnostics": {
+            "mode": "c3_rolla",
+            "seed": 302.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.175333,
+            "effective_diversity": 0.539533,
+            "probe_coop_div": 0.094598,
+            "final_explorer_frac": 0.11,
+            "mean_recovery_gens": 15.0
+          }
+        },
+        {
+          "seed": 402,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.550966,
+          "probe": 0.07901,
+          "cost_sec": 0.3669,
+          "diagnostics": {
+            "mode": "c3_rolla",
+            "seed": 402.0,
+            "n_agents": 100.0,
+            "shift_period": 15.0,
+            "explore_cost": 0.14,
+            "explorer_survival": 0.171556,
+            "effective_diversity": 0.460553,
+            "probe_coop_div": 0.07901,
+            "final_explorer_frac": 0.05,
+            "mean_recovery_gens": 10.0
+          }
+        }
+      ]
+    }
+  ],
+  "winner_id": "C3_RoLLA",
+  "status": "draft",
+  "receipt_sha256": "434beff4316eb481c01f7ba7516d352cae533942c36e37566364a00ce66d8fe9",
+  "created_at": "2026-12-20T22:22:07.762100+00:00"
+}

@@ -1,0 +1,162 @@
+{
+  "c3_rolla": {
+    "label": "FULL (RoLLA = A+B+C)",
+    "welfare_mean": 0.4535,
+    "welfare_std": 0.0961,
+    "welfare_per_seed": [
+      0.563353,
+      0.359489,
+      0.387785,
+      0.406036,
+      0.550966
+    ],
+    "explorer_mean": 0.1693,
+    "diversity_mean": 0.5099,
+    "probe_mean": 0.0857,
+    "recovery_gens_mean": 12.5
+  },
+  "c3_no_A": {
+    "label": "-A (no royalty/penalty, spatial only)",
+    "welfare_mean": 0.538,
+    "welfare_std": 0.1047,
+    "welfare_per_seed": [
+      0.664812,
+      0.458578,
+      0.53179,
+      0.415891,
+      0.618925
+    ],
+    "explorer_mean": 0.0928,
+    "diversity_mean": 0.4346,
+    "probe_mean": 0.0409,
+    "recovery_gens_mean": 9.6,
+    "delta_full_minus_arm": -0.0845,
+    "full_wins_seeds": 0
+  },
+  "c3_no_A_spec": {
+    "label": "-A_spec (random-recipient copy tax)",
+    "welfare_mean": 0.5061,
+    "welfare_std": 0.0815,
+    "welfare_per_seed": [
+      0.550929,
+      0.372518,
+      0.554884,
+      0.483921,
+      0.568321
+    ],
+    "explorer_mean": 0.0938,
+    "diversity_mean": 0.4361,
+    "probe_mean": 0.0414,
+    "recovery_gens_mean": 11.37,
+    "delta_full_minus_arm": -0.0526,
+    "full_wins_seeds": 1
+  },
+  "c3_no_A_gate": {
+    "label": "-A_gate (no originality gate)",
+    "welfare_mean": 0.4535,
+    "welfare_std": 0.0961,
+    "welfare_per_seed": [
+      0.563353,
+      0.359489,
+      0.387785,
+      0.406036,
+      0.550966
+    ],
+    "explorer_mean": 0.1693,
+    "diversity_mean": 0.5099,
+    "probe_mean": 0.0857,
+    "recovery_gens_mean": 12.5,
+    "delta_full_minus_arm": 0.0,
+    "full_wins_seeds": 0
+  },
+  "c3_no_B": {
+    "label": "-B (well-mixed, no lattice)",
+    "welfare_mean": 0.2453,
+    "welfare_std": 0.1289,
+    "welfare_per_seed": [
+      0.396723,
+      0.173874,
+      0.286707,
+      0.063521,
+      0.305748
+    ],
+    "explorer_mean": 0.1655,
+    "diversity_mean": 0.1683,
+    "probe_mean": 0.0294,
+    "recovery_gens_mean": 13.0,
+    "delta_full_minus_arm": 0.2082,
+    "full_wins_seeds": 5
+  },
+  "c3_no_B_clustering": {
+    "label": "-B_clustering (random regular deg=9)",
+    "welfare_mean": 0.464,
+    "welfare_std": 0.0631,
+    "welfare_per_seed": [
+      0.556348,
+      0.393199,
+      0.494386,
+      0.445752,
+      0.430531
+    ],
+    "explorer_mean": 0.1493,
+    "diversity_mean": 0.4418,
+    "probe_mean": 0.0662,
+    "recovery_gens_mean": 11.0,
+    "delta_full_minus_arm": -0.0105,
+    "full_wins_seeds": 2
+  },
+  "c3_no_C": {
+    "label": "-C (fixed rho=0.45, no annealing)",
+    "welfare_mean": 0.537,
+    "welfare_std": 0.0712,
+    "welfare_per_seed": [
+      0.659888,
+      0.498963,
+      0.502271,
+      0.486626,
+      0.53742
+    ],
+    "explorer_mean": 0.1406,
+    "diversity_mean": 0.4491,
+    "probe_mean": 0.0625,
+    "recovery_gens_mean": 9.87,
+    "delta_full_minus_arm": -0.0835,
+    "full_wins_seeds": 1
+  },
+  "cheapest_rival": {
+    "label": "cheapest_rival (tournament+eps)",
+    "welfare_mean": 0.3056,
+    "welfare_std": 0.0867,
+    "welfare_per_seed": [
+      0.291892,
+      0.272957,
+      0.200749,
+      0.32476,
+      0.437631
+    ],
+    "explorer_mean": 0.1,
+    "diversity_mean": 0.1343,
+    "probe_mean": 0.0135,
+    "recovery_gens_mean": 14.4,
+    "delta_full_minus_arm": 0.1479,
+    "full_wins_seeds": 5
+  },
+  "baseline": {
+    "label": "baseline (global softmax)",
+    "welfare_mean": 0.3433,
+    "welfare_std": 0.0845,
+    "welfare_per_seed": [
+      0.424704,
+      0.316417,
+      0.23063,
+      0.314009,
+      0.430934
+    ],
+    "explorer_mean": 0.1649,
+    "diversity_mean": 0.1387,
+    "probe_mean": 0.0232,
+    "recovery_gens_mean": 12.9,
+    "delta_full_minus_arm": 0.1102,
+    "full_wins_seeds": 5
+  }
+}

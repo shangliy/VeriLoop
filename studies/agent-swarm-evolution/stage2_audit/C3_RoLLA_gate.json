@@ -1,0 +1,65 @@
+{
+  "status": "draft",
+  "task": "Prevent homogenization collapse and free-rider takeover in N=100 self-evolving agent populations under periodic task regime shifts.",
+  "bottleneck_object": "supervision_loss",
+  "baseline_operator": "Global softmax winner-take-all imitation selection where copiers capture explorer innovations at cost c_c << c_e.",
+  "anti_wrapper_counterexample": {
+    "setup": "100 agents evolve under periodic regime shifts with explorer cost c_e=0.14 vs copier cost c_c=0.01 and a 15-agent pure-copier invasion at t=25.",
+    "baseline_failure": "Copiers out-compete explorers on net fitness, driving explorer survival to zero so the population cannot recover after regime shifts.",
+    "wrapper_failure": "A global post-hoc similarity penalty taxes both the innovator and its copier equally, leaving the copier's net cost advantage intact.",
+    "why_wrapper_fails": "Eliminating free-rider invasion requires attributing copying gain directly back to the source innovator while protecting contributor clusters from global exploitation."
+  },
+  "explored_axes": 3,
+  "operator_moves": [
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Divide each agent's selection fitness by a global pairwise strategy-distance niche crowding count before softmax reproduction.",
+      "replaced_or_removed_step": "Replaces raw payoff softmax selection.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Project agent strategy innovations onto the orthogonal complement of the top-k population PCA subspace with a kernel diversity bonus.",
+      "replaced_or_removed_step": "Replaces isotropic exploration noise in strategy space.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "problem_reduction_isomorphism",
+      "internal_operator": "Reduce explore-vs-copy evolution to a budget-balanced lineage-royalty transfer over the directed copy graph and a clustered torus interaction graph with lock-in/CUSUM annealing.",
+      "replaced_or_removed_step": "Replaces unattributed global imitation selection with local lineage-royalty credit transfer over the copy graph and dynamic copy-cost annealing.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    }
+  ],
+  "selected_axis": "problem_reduction_isomorphism",
+  "selected_operator_class": "internal_operator",
+  "deployment_regime": "training_free_whitebox",
+  "mechanism": "Rewrite the evolutionary selection loss and payoff operator via a problem reduction to a budget-balanced lineage-royalty public-goods game over the directed copy graph and a 10x10 clustered torus interaction graph: each copier transfers a dynamic fraction rho_t of its counterfactual copying gain directly to its demonstrator while chronic zero-contribution copiers incur a quadratic deficit penalty, local Moore neighborhoods shield explorer clusters from global invasion, and a lock-in entropy plus CUSUM regime-shift detector anneals rho_t upward whenever homogenization or fitness drops emerge.",
+  "cheapest_rival": "Fixed epsilon-mutation with uniform random size-3 tournament selection.",
+  "distinguishing_prediction": "Sustains both higher post-shift collective welfare and higher explorer-diversity product than cheapest_rival across >=4/5 seeds and resists 15-agent pure-copier invasion.",
+  "findings": [],
+  "next_step": "Run `./veriloop ideate neighbors --after TOPIC_JSON` keyed on the drafted internal operator to verify no prior work already uses it, then freeze before piloting.",
+  "insightpro_provenance": {
+    "packet_sha256": "221f7a57748db5e814755343b2cebf5c04881ca6a92cdf7096ccfc6f06403927",
+    "packet_path": "/home/shawnyang/Documents/VeriLoop/studies/agent-swarm-evolution/stage2_audit/../stage1_prepare/insightpro_packet.json",
+    "problem_ids": [
+      "multi-agent-coordination-P0146",
+      "multi-agent-coordination-P0027",
+      "multi-agent-coordination-P0101"
+    ],
+    "insight_ids": [
+      "fl-data-heterogeneity-I0238",
+      "cooperation-norms-I0062",
+      "cooperation-norms-I0005",
+      "fl-data-heterogeneity-I0070"
+    ],
+    "packet_verified": true
+  },
+  "spec_sha256": "094715c80415d8bbffaccce74d2386fc5bf1f7e254168b6f2aa99562f1024fc1",
+  "needs_repair": false
+}

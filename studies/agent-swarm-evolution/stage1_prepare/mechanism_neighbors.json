@@ -1,0 +1,75 @@
+{
+  "status": "inspect",
+  "query": "lineage royalty credit transfer clustered lattice evolutionary dynamics free rider regime shift",
+  "cutoff": "2024-12-31",
+  "phase": "mechanism",
+  "previous_sha256": "0057f45845efa2b498a0874bb22a27b1a285e5e072057a3f6ebd39d245b73ce1",
+  "excluded_ids": [
+    "2403.13433",
+    "2410.08948",
+    "2410.19718"
+  ],
+  "inputs": [
+    {
+      "name": "2022.jsonl",
+      "sha256": "07c59595fe23f61b2d3f498c15ce056d3418d5f42a223988d333f8d090fec53a"
+    },
+    {
+      "name": "2023.jsonl",
+      "sha256": "ce0e7d1908b3bc114047e648950917bbd93a52d8dcc56a84e54095d2a8545d20"
+    },
+    {
+      "name": "2024.jsonl",
+      "sha256": "2e09d3fa8346cd7675532a38c47ab4a0f367aa5c9280d7f12a77eb6cc0f48688"
+    }
+  ],
+  "candidates": 15460,
+  "skipped": {
+    "no_title_overlap": 272008,
+    "invalid_or_late": 916,
+    "excluded": 3
+  },
+  "sources": [
+    {
+      "arxiv_id": "2412.02282",
+      "publicationDate": "2024-12-03",
+      "title": "Exploring Evolutionary Spectral Clustering for Temporal-Smoothed Clustered Cell-Free Networking",
+      "abstract": "Clustered cell-free networking, which dynamically partitions the whole network into nonoverlapping subnetworks, has been recently proposed to mitigate the cell-edge problem in cellular networks. However, prior works only focused on optimizing clustered cell-free networking in static scenarios with fixed users. This could lead to a large number of handovers in the practical dynamic environment with moving users, seriously hindering the implementation of clustered cell-free networking in practice. This paper considers user mobility and aims to simultaneously maximize the sum rate and minimize the number of handovers. By transforming the multi-objective optimization problem into a time-varying graph partitioning problem and exploring evolutionary spectral clustering, a temporal-smoothed clustered cell-free networking algorithm is proposed, which is shown to be effective in smoothing network partitions over time and reducing handovers while maintaining similar sum rate.",
+      "score": 7.863719871599076,
+      "matched_terms": [
+        "clustered",
+        "dynamic",
+        "evolutionary",
+        "free"
+      ]
+    },
+    {
+      "arxiv_id": "2312.06646",
+      "publicationDate": "2023-12-11",
+      "title": "Computational Copyright: Towards A Royalty Model for Music Generative AI",
+      "abstract": "The rapid rise of generative AI has intensified copyright and economic tensions in creative industries, particularly in music. Current approaches addressing this challenge often focus on preventing infringement or establishing one-time licensing, which fail to provide the sustainable, recurring economic incentives necessary to maintain creative ecosystems. To address this gap, we propose Generative Content ID, a framework for scalable and faithful royalty attribution in music generative AI. Adapting the idea of YouTube's Content ID, it attributes the value of AI-generated music back to the specific training content that causally influenced its generation, a process we term as causal attribution. However, naively quantifying the causal influence requires counterfactually retraining the model on subsets of training data, which is infeasible. We address this challenge using efficient Training Data Attribution (TDA) methods to approximate causal attribution at scale. We further conduct empirical analysis of the framework on public and proprietary datasets. First, we demonstrate that the scalable TDA methods provide a faithful approximation of the\"gold-standard\"but costly retraining-based causal attribution, showing the feasibility of the proposed royalty framework. Second, we investigate the relationship between the perceived similarity employed by legal practices and our causal attribution reflecting the true AI training mechanics. We find that while perceived similarity can capture the most influential samples, it fails to account for the broader data contribution that drives model utility, suggesting similarity-based legal proxies are ill-suited for royalty distribution. Overall, this work provides a principled and operational foundation for royalty-based economic governance of music generative AI.",
+      "score": 7.39358812731328,
+      "matched_terms": [
+        "royalty"
+      ]
+    },
+    {
+      "arxiv_id": "2301.04849",
+      "publicationDate": "2023-01-12",
+      "title": "Exit options sustain altruistic punishment and decrease the second-order free-riders, but it is not a panacea",
+      "abstract": "Why do humans punish free riders at their own expense? This behavior represents an evolutionary puzzle in human societies. This study explores the role of exit strategies in fostering altruistic punishment within evolutionary game theory. We extend the traditional prisoner’s dilemma model by incorporating exiters, players who opt out for a small payoff while nullifying their opponent’s payoff, and altruistic punishers who cooperate and punish non-cooperators. Our findings indicate that in well-mixed populations, exiters destabilize defection but do not promote altruistic punishment. In social networks, however, exiters enable altruistic punishment via cyclic dominance among altruistic punishers, defectors, and exiters. Notably, this cyclic dominance is sensitive to exit payoffs; adjustments can lead to cyclic dominance of non-punishing cooperators, defectors, and exiters, or to a bi-stable state between these two types of cyclic dominance. These results highlight the nuanced impact of exiters on altruistic punishment, emphasizing the need for careful incentivization of exit behavior. While exiters can support altruistic punishment in networked populations, their effectiveness is not a panacea and is highly sensitive to exit payoffs, indicating limits to the voluntary participation mechanism.",
+      "score": 7.197827332642964,
+      "matched_terms": [
+        "evolutionary",
+        "free",
+        "rider"
+      ]
+    }
+  ],
+  "provenance": "Metadata dates only. Verify the original version and screen for target aliases before blind use.",
+  "questions": [
+    "Which decision and constraint did each prior method address?",
+    "On which concrete input would those approaches fail or disagree?",
+    "What new prediction distinguishes your change from applying the nearest method unchanged?"
+  ]
+}

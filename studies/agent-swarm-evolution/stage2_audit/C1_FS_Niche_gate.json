@@ -1,0 +1,60 @@
+{
+  "status": "draft",
+  "task": "Prevent homogenization collapse and free-rider takeover in N=100 self-evolving agent populations under periodic task regime shifts.",
+  "bottleneck_object": "supervision_loss",
+  "baseline_operator": "Global softmax winner-take-all imitation selection proportional to raw individual fitness.",
+  "anti_wrapper_counterexample": {
+    "setup": "100 agents evolve over 60 generations with regime shifts every 15 steps; explorers pay c_e=0.14 while copiers pay c_c=0.01.",
+    "baseline_failure": "Global softmax rapidly collapses the population onto one pre-shift peak and eliminates costly explorers.",
+    "wrapper_failure": "A post-hoc diversity filter on selected parents fails because selection logits still concentrate probability mass on crowded copiers.",
+    "why_wrapper_fails": "Post-hoc filtering cannot reshape the underlying replicator fitness gradient across strategy niches."
+  },
+  "explored_axes": 3,
+  "operator_moves": [
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Divide each agent's selection fitness by a global pairwise strategy-distance niche crowding count before softmax reproduction.",
+      "replaced_or_removed_step": "Replaces raw payoff softmax selection.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Project agent strategy innovations onto the orthogonal complement of the top-k population PCA subspace with a kernel diversity bonus.",
+      "replaced_or_removed_step": "Replaces isotropic exploration noise in strategy space.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "problem_reduction_isomorphism",
+      "internal_operator": "Reduce explore-vs-copy evolution to a budget-balanced lineage-royalty transfer over the directed copy graph and a clustered torus interaction graph with lock-in/CUSUM annealing.",
+      "replaced_or_removed_step": "Replaces unattributed global imitation selection with local lineage-royalty credit transfer over the copy graph and dynamic copy-cost annealing.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    }
+  ],
+  "selected_axis": "supervision_loss_rewrite",
+  "selected_operator_class": "internal_operator",
+  "deployment_regime": "training_free_whitebox",
+  "mechanism": "Divide each agent's raw payoff by its pairwise strategy-distance niche count within radius sigma_share before tournament reproduction so crowded strategy clusters lose selective advantage and multiple behavioral peaks coexist across generations without modifying agent weights.",
+  "cheapest_rival": "Fixed epsilon-mutation with uniform random size-3 tournament selection.",
+  "distinguishing_prediction": "Maintains higher behavioral spread than global softmax, though predicted by cross-critique to struggle against free-riders who share the same niche count as explorers.",
+  "findings": [],
+  "next_step": "Run `./veriloop ideate neighbors --after TOPIC_JSON` keyed on the drafted internal operator to verify no prior work already uses it, then freeze before piloting.",
+  "insightpro_provenance": {
+    "packet_sha256": "221f7a57748db5e814755343b2cebf5c04881ca6a92cdf7096ccfc6f06403927",
+    "packet_path": "/home/shawnyang/Documents/VeriLoop/studies/agent-swarm-evolution/stage2_audit/../stage1_prepare/insightpro_packet.json",
+    "problem_ids": [
+      "multi-agent-coordination-P0027"
+    ],
+    "insight_ids": [
+      "cooperation-norms-I0005"
+    ],
+    "packet_verified": true
+  },
+  "spec_sha256": "51a996f660c9289c3a8ec91b0b8e83c4c31a5fc13d7e6ee5cb5110890bd633a1",
+  "needs_repair": false
+}

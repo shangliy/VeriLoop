@@ -1,0 +1,91 @@
+{
+  "degree_phase_transition": [
+    {
+      "degree": 3,
+      "welfare_mean": 0.5663,
+      "welfare_std": 0.0334,
+      "div_mean": 0.4386,
+      "exp_mean": 0.1159
+    },
+    {
+      "degree": 5,
+      "welfare_mean": 0.5933,
+      "welfare_std": 0.0199,
+      "div_mean": 0.3783,
+      "exp_mean": 0.0735
+    },
+    {
+      "degree": 9,
+      "welfare_mean": 0.5488,
+      "welfare_std": 0.0477,
+      "div_mean": 0.3603,
+      "exp_mean": 0.072
+    },
+    {
+      "degree": 16,
+      "welfare_mean": 0.5229,
+      "welfare_std": 0.0376,
+      "div_mean": 0.3407,
+      "exp_mean": 0.0761
+    },
+    {
+      "degree": 32,
+      "welfare_mean": 0.493,
+      "welfare_std": 0.0277,
+      "div_mean": 0.3139,
+      "exp_mean": 0.0773
+    },
+    {
+      "degree": 64,
+      "welfare_mean": 0.4016,
+      "welfare_std": 0.0448,
+      "div_mean": 0.2192,
+      "exp_mean": 0.0807
+    },
+    {
+      "degree": 100,
+      "welfare_mean": 0.2655,
+      "welfare_std": 0.0534,
+      "div_mean": 0.1406,
+      "exp_mean": 0.0972
+    }
+  ],
+  "absorbing_extinction_test": {
+    "Well-mixed (d=100), NO royalty": {
+      "label": "Well-mixed (d=100), NO royalty",
+      "welfare_mean": 0.2337,
+      "welfare_std": 0.067,
+      "exp_mean": 0.0,
+      "final_exp_mean": 0.0,
+      "extinct_seeds": 5,
+      "div_mean": 0.0896
+    },
+    "Well-mixed (d=100), WITH cost-cap royalty": {
+      "label": "Well-mixed (d=100), WITH cost-cap royalty",
+      "welfare_mean": 0.266,
+      "welfare_std": 0.0474,
+      "exp_mean": 0.0,
+      "final_exp_mean": 0.0,
+      "extinct_seeds": 5,
+      "div_mean": 0.0896
+    },
+    "Sparse (d=9), NO royalty (spatial only)": {
+      "label": "Sparse (d=9), NO royalty (spatial only)",
+      "welfare_mean": 0.5744,
+      "welfare_std": 0.0264,
+      "exp_mean": 0.0,
+      "final_exp_mean": 0.0,
+      "extinct_seeds": 5,
+      "div_mean": 0.3276
+    },
+    "Sparse (d=9), WITH cost-cap royalty (RoLLA-v2)": {
+      "label": "Sparse (d=9), WITH cost-cap royalty (RoLLA-v2)",
+      "welfare_mean": 0.5501,
+      "welfare_std": 0.0308,
+      "exp_mean": 0.0,
+      "final_exp_mean": 0.0,
+      "extinct_seeds": 5,
+      "div_mean": 0.3379
+    }
+  }
+}

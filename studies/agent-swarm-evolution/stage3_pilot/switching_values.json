@@ -1,0 +1,74 @@
+{
+  "explore_cost": [
+    {
+      "explore_cost": 0.03,
+      "rolla": 0.548,
+      "rival": 0.5786,
+      "delta": -0.0306
+    },
+    {
+      "explore_cost": 0.08,
+      "rolla": 0.5223,
+      "rival": 0.368,
+      "delta": 0.1543
+    },
+    {
+      "explore_cost": 0.14,
+      "rolla": 0.4369,
+      "rival": 0.2552,
+      "delta": 0.1817
+    },
+    {
+      "explore_cost": 0.22,
+      "rolla": 0.4254,
+      "rival": 0.287,
+      "delta": 0.1384
+    }
+  ],
+  "shift_period": [
+    {
+      "shift_period": 8,
+      "rolla": 0.414,
+      "rival": 0.2929,
+      "delta": 0.121
+    },
+    {
+      "shift_period": 15,
+      "rolla": 0.4369,
+      "rival": 0.2552,
+      "delta": 0.1817
+    },
+    {
+      "shift_period": 30,
+      "rolla": 0.6013,
+      "rival": 0.3486,
+      "delta": 0.2527
+    },
+    {
+      "shift_period": 60,
+      "rolla": 0.842,
+      "rival": 0.5935,
+      "delta": 0.2485
+    }
+  ],
+  "population_size": [
+    {
+      "n_agents": 25,
+      "rolla": 0.3396,
+      "rival": 0.1686,
+      "delta": 0.171
+    },
+    {
+      "n_agents": 100,
+      "rolla": 0.4369,
+      "rival": 0.2552,
+      "delta": 0.1817
+    },
+    {
+      "n_agents": 225,
+      "rolla": 0.462,
+      "rival": 0.3567,
+      "delta": 0.1053
+    }
+  ]
+}

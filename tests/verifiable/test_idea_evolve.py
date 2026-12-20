@@ -398,3 +398,22 @@ def test_ideate_evolve_demo_archive_verified():
     assert p2["status"] == "draft"
     assert p2["winner_id"] == "G2_snr_precision_fusion"
 
+
+def test_agent_swarm_evolution_study_archive_verified():
+    study = ROOT / "studies/agent-swarm-evolution"
+    priors = idea_evolve.load_verified_priors(study / "stage4_evolve/evolution_priors.json")
+    assert priors["ledger_episodes"] == 4
+    assert priors["promoted_total"] == 2
+    assert priors["killed_or_revised_total"] == 2
+
+    p1 = idea_evolve._verify_pilot_receipt(study / "stage3_pilot/pilot_receipt.json")
+    p2 = idea_evolve._verify_pilot_receipt(study / "stage3_pilot/gen2_pilot_receipt.json")
+    assert p1["winner_id"] == "C3_RoLLA"
+    assert p2["winner_id"] == "C3_v2_RoLLA"
+
+    phase = json.loads((study / "stage3_pilot/phase_and_extinction.json").read_text(encoding="utf-8"))
+    by_d = {r["degree"]: r["welfare_mean"] for r in phase["degree_phase_transition"]}
+    assert by_d[5] > by_d[100] + 0.25
+    assert by_d[5] > by_d[3]
+
+
