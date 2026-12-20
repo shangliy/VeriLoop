@@ -39,6 +39,7 @@
   "cheapest_rival": "GradDiff and scalar-weighted Neighborhood-Aware Unlearning (NAU) over full semantic-ID sequences.",
   "distinguishing_prediction": "Across multi-seed real Semantic-ID generative recommenders, SOGU simultaneously achieves near-Retrain target forgetting and dramatically lower same-prefix sibling Recall@10/NDCG@10 degradation than GA, GradDiff, NPO, GlobalOrtho, and NAU-style scalar regularization.",
   "insightpro_provenance": {
+    "packet_path": "insightpro_packet.json",
     "packet_sha256": "593c6283addaa29d5cb192c92791d354871479b73c2f097791cd53d7d762a4ee",
     "problem_ids": ["generative-llm-rec-P0084"],
     "insight_ids": ["instruction-following-I0155"]

@@ -1,5 +1,8 @@
-"""Structured algorithmic mechanism derivation and anti-wrapper audit."""
+"""Structured algorithmic mechanism derivation, regime/anti-wrapper audit, and InsightPro provenance verification."""
 
+import hashlib
+import json
+from pathlib import Path
 import re
 
 BOTTLENECKS = (
@@ -29,32 +32,100 @@ REGIMES = (
 
 COST_DELTAS = ("lower", "equal", "higher")
 
+# Clause-level negation patterns stripped BEFORE regime checks so phrases like
+# "without fine-tuning or gradient updates" or "training-free" do not trigger false positives,
+# while subsequent affirmative clauses ("while fine-tuning with backpropagation") remain intact.
+_NEGATION_PATTERNS = (
+    re.compile(
+        r"\b(?:training|gradient|tuning|backprop|weight|parameter|finetun(?:e|ing))[- ]free\b",
+        re.I,
+    ),
+    re.compile(
+        r"\b(?:without|no|zero|never|avoid(?:s|ing)?|eliminat(?:e|es|ing)|forbid(?:s|ding)?|"
+        r"free\s+of|instead\s+of|rather\s+than|non[- ]?)\s+"
+        r"(?:(?!(?:[,;.:()\u2014]|\b(?:while|whereas|but|however|by|using|via|through|and\s+(?:then\s+)?(?:train|fine|updat|backprop|distill|optimiz)))).)+",
+        re.I,
+    ),
+    re.compile(
+        r"(?:无需|不做|免去|免训练|不依赖|不用|不进行|避免|冻结)[^，。；,.;()—]*(?=[，。；,.;()—]|而|但|仅|只|$)"
+    ),
+)
+
+# Full inflected word-family patterns (NEVER truncated stem + trailing \b).
 TRAINING_PATTERNS = (
-    re.compile(r"\b(fine[- ]?tun|lora|backprop|gradient|retrain|sft|rlhf|grpo|distill)\b", re.I),
-    re.compile(r"(微调|低秩适配|反向传播|反传|重训|强化学习|蒸馏训练|参数更新)"),
+    re.compile(
+        r"\b(?:fine[- ]?tun(?:e|ed|es|ing|er)|lora|qlora|"
+        r"backprop(?:agat(?:e|ed|es|ing|ion))?|"
+        r"gradients?(?:\s+(?:descent|ascent|updates?|steps?|projection|clipping))?|"
+        r"retrain(?:ed|ing|s)?|sft|rlhf|grpo|dpo|ppo|"
+        r"distill(?:ed|ing|ation|s)?|"
+        r"(?:parameter|weight)\s+updat(?:e|ed|es|ing)|"
+        r"train(?:ed|ing)?\s+(?:the\s+)?(?:model|adapter|encoder|decoder|backbone|weights|parameters))\b",
+        re.I,
+    ),
+    re.compile(r"(微调|低秩适配|反向传播|反传|重训|强化学习|蒸馏训练|参数更新|权重更新|梯度更新)"),
 )
 
 WHITEBOX_PATTERNS = (
-    re.compile(r"\b(hidden state|kv cache|attention head|logit|intermediate layer|probe)\b", re.I),
-    re.compile(r"(隐态|中间层|对数几率|logits|注意力头|键值缓存|探针)"),
+    re.compile(
+        r"\b(?:hidden[- ]?states?|kv[- ]?caches?|attention[- ]?(?:heads?|maps?|weights?|scores?|layers?)|"
+        r"logits?|intermediate[- ]?layers?|internal[- ]?(?:activations?|representations?|layers?)|"
+        r"linear[- ]?probes?|layer[- ]?activations?)\b",
+        re.I,
+    ),
+    re.compile(r"(隐态|中间层|对数几率|logits|注意力头|注意力权重|键值缓存|探针|内部激活)"),
 )
 
 WRAPPER_PATTERNS = (
-    re.compile(r"\b(post[- ]?hoc|wrapper|reweight|filter|gate|selector|router|threshold|stopping rule)\b", re.I),
-    re.compile(r"(外挂|过滤|筛选器|选择器|路由器|门控|重加权|早停阈值|后处理)"),
+    re.compile(
+        r"\b(?:post[- ]?hoc|wrappers?|reweight(?:ed|ing|er|ers|s)?|"
+        r"filter(?:s|ed|ing)?|gat(?:e|ed|es|ing)|selectors?|routers?|"
+        r"thresholds?|stopping[- ]?rules?|heuristics?|rerank(?:er|ers|ing|ed)?)\b",
+        re.I,
+    ),
+    re.compile(r"(外挂|过滤|筛选器|选择器|路由器|门控|重加权|早停阈值|后处理|启发式阈值)"),
+)
+
+# Passive output-object phrases (e.g., "filter ... on embedding outputs") should NOT be counted
+# as rewriting an internal operator when the wrapper only reads frozen outputs.
+_PASSIVE_OUTPUT_REF_PATTERN = re.compile(
+    r"\b(?:on|over|atop|after|above|to)\s+(?:frozen\s+|precomputed\s+|model\s+|the\s+)?"
+    r"(?:embedding|representation|logit|softmax|attention|layer|token|codebook|graph)s?\s+"
+    r"(?:outputs?|scores?|predictions?|candidates?|results?|vectors?)\b",
+    re.I,
 )
 
 INTERNAL_OPERATOR_PATTERNS = (
     re.compile(
-        r"\b(quantiz|codebook|fourier|frequency|hypercomplex|spectral|logit|softmax|normalization|loss|"
-        r"gradient|adapter|lora|layer|intermediate|early[- ]exit|meta[- ]matrix|lookup table|kernel|"
-        r"graph|partition|decode|decompression|tokeniz|attention|embedding|projection|factoriz|invariance)\b",
+        r"\b(?:quantiz(?:e|ed|es|ing|ation|er)|codebooks?|fourier|frequency|hypercomplex|spectral|"
+        r"logits?|softmax|normaliz(?:e|ed|es|ing|ation)|denominators?|losses?|loss\b|"
+        r"gradients?|adapters?|lora|qlora|layers?|intermediate|early[- ]?exit(?:s|ing)?|"
+        r"meta[- ]?matri(?:x|ces)|lookup[- ]?tables?|kernels?|graphs?|"
+        r"partition(?:s|ed|ing)?|decod(?:e|ed|es|ing|er)|decompress(?:ed|ing|ion)?|"
+        r"tokeniz(?:e|ed|es|ing|ation|er)|attention|embeddings?|projections?|"
+        r"factoriz(?:e|ed|es|ing|ation)|invariance|temperature[- ]?scal(?:e|ing)|"
+        r"subspaces?|kl[- ]?divergence|masked[- ]?kl|orthogonal)\b",
         re.I,
     ),
     re.compile(
         r"(码本|量化|频域|傅里叶|超复数|嵌入|表征|词元|损失|归一化|温度|梯度|对数几率|logits|"
-        r"适配器|中间层|层内|早退|元矩阵|查表|隐式解压|内核|归约|图卷积|分区|解码|投影|低秩|注意力)"
+        r"适配器|中间层|层内|早退|元矩阵|查表|隐式解压|内核|归约|图卷积|分区|解码|投影|低秩|注意力|正交)"
     ),
+)
+
+_INSIGHTPRO_CORE_KEYS = (
+    "schema_version",
+    "source",
+    "base_url",
+    "query",
+    "cross_query",
+    "lang",
+    "primary_domains",
+    "problems",
+    "in_domain_insights",
+    "cross_domain_insights",
+    "papers",
+    "search_log",
 )
 
 
@@ -69,9 +140,23 @@ def _has_any(text, patterns):
     return any(p.search(text) for p in patterns)
 
 
+def _strip_negated_clauses(text):
+    """Remove explicitly negated spans before running regime violation checks."""
+    cleaned = text
+    for pat in _NEGATION_PATTERNS:
+        cleaned = pat.sub(" ", cleaned)
+    return cleaned
+
+
+def _canon_sha256(obj):
+    raw = json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
 def classify_operator(text):
     """Distinguish internal algorithmic operator rewrites from external wrappers."""
-    internal = _has_any(text, INTERNAL_OPERATOR_PATTERNS)
+    scrubbed_for_internal = _PASSIVE_OUTPUT_REF_PATTERN.sub(" ", text)
+    internal = _has_any(scrubbed_for_internal, INTERNAL_OPERATOR_PATTERNS)
     wrapper = _has_any(text, WRAPPER_PATTERNS)
     if internal and not wrapper:
         return "internal_operator"
@@ -82,8 +167,124 @@ def classify_operator(text):
     return "unspecified"
 
 
-def derive(spec):
-    """Validate a 5-stage algorithmic mechanism derivation and run anti-wrapper checks."""
+def _resolve_packet_path(raw_path, base_dir):
+    p = Path(raw_path)
+    if p.is_absolute():
+        return p
+    if base_dir is not None:
+        cand = Path(base_dir) / p
+        if cand.exists():
+            return cand
+    return p
+
+
+def _verify_insightpro_provenance(ip_prov, findings, base_dir=None, packet_override=None):
+    if not isinstance(ip_prov, dict):
+        raise ValueError("insightpro_provenance must be an object when provided")
+    sha = _text(ip_prov, "packet_sha256")
+    if len(sha) != 64 or any(c not in "0123456789abcdefABCDEF" for c in sha):
+        findings.append(
+            dict(
+                code="INVALID_INSIGHTPRO_SHA256",
+                detail="insightpro_provenance.packet_sha256 must be a valid 64-hex SHA-256 digest.",
+            )
+        )
+    prob_ids = ip_prov.get("problem_ids") or []
+    ins_ids = ip_prov.get("insight_ids") or []
+    clean_probs = [str(x).strip() for x in prob_ids if isinstance(x, str) and x.strip()] if isinstance(prob_ids, list) else []
+    clean_ins = [str(x).strip() for x in ins_ids if isinstance(x, str) and x.strip()] if isinstance(ins_ids, list) else []
+    if not clean_probs:
+        findings.append(
+            dict(
+                code="MISSING_INSIGHTPRO_PROBLEM_IDS",
+                detail="insightpro_provenance.problem_ids must list at least one real InsightPro problem entry ID.",
+            )
+        )
+    if not clean_ins:
+        findings.append(
+            dict(
+                code="MISSING_INSIGHTPRO_INSIGHT_IDS",
+                detail="insightpro_provenance.insight_ids must list at least one real InsightPro insight entry ID.",
+            )
+        )
+
+    pkt_ref = packet_override if packet_override is not None else ip_prov.get("packet_path")
+    verified_packet = False
+    resolved_path_str = None
+    if not pkt_ref or not str(pkt_ref).strip():
+        findings.append(
+            dict(
+                code="UNVERIFIED_INSIGHTPRO_PACKET",
+                detail="insightpro_provenance requires a real local packet_path (or --insightpro-packet) so packet_sha256 and entry IDs can be cryptographically verified.",
+            )
+        )
+    else:
+        pkt_path = _resolve_packet_path(str(pkt_ref).strip(), base_dir)
+        resolved_path_str = str(pkt_path)
+        if not pkt_path.is_file():
+            findings.append(
+                dict(
+                    code="UNVERIFIED_INSIGHTPRO_PACKET",
+                    detail=f"InsightPro packet file not found: {pkt_path}",
+                )
+            )
+        else:
+            try:
+                pkt = json.loads(pkt_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as exc:
+                findings.append(
+                    dict(
+                        code="UNVERIFIED_INSIGHTPRO_PACKET",
+                        detail=f"Failed to read InsightPro packet JSON ({pkt_path}): {exc}",
+                    )
+                )
+                pkt = None
+
+            if isinstance(pkt, dict):
+                core = {k: pkt[k] for k in _INSIGHTPRO_CORE_KEYS if k in pkt}
+                recomputed = _canon_sha256(core)
+                declared_pkt_sha = str(pkt.get("packet_sha256") or "")
+                if recomputed != declared_pkt_sha or recomputed.lower() != sha.lower():
+                    findings.append(
+                        dict(
+                            code="INSIGHTPRO_SHA256_MISMATCH",
+                            detail=f"Claimed packet_sha256 ({sha[:12]}...) does not match recomputed packet digest ({recomputed[:12]}...).",
+                        )
+                    )
+                real_probs = {
+                    str(e.get("id", "")).strip()
+                    for e in (pkt.get("problems") or [])
+                    if isinstance(e, dict) and e.get("id")
+                }
+                real_ins = {
+                    str(e.get("id", "")).strip()
+                    for pool in (pkt.get("in_domain_insights") or [], pkt.get("cross_domain_insights") or [])
+                    for e in pool
+                    if isinstance(e, dict) and e.get("id")
+                }
+                missing_p = [pid for pid in clean_probs if pid not in real_probs]
+                missing_i = [iid for iid in clean_ins if iid not in real_ins]
+                if missing_p or missing_i:
+                    findings.append(
+                        dict(
+                            code="INSIGHTPRO_ID_NOT_IN_PACKET",
+                            detail=f"Entry ID(s) not found in local InsightPro packet: problems={missing_p}, insights={missing_i}",
+                        )
+                    )
+                if not missing_p and not missing_i and recomputed == declared_pkt_sha and recomputed.lower() == sha.lower():
+                    verified_packet = True
+
+    return {
+        "packet_sha256": sha,
+        "packet_path": resolved_path_str,
+        "problem_ids": clean_probs,
+        "insight_ids": clean_ins,
+        "packet_verified": verified_packet,
+    }
+
+
+def derive(spec, *, base_dir=None, insightpro_packet_path=None):
+    """Validate a 5-stage algorithmic mechanism derivation and run hardened anti-wrapper, regime, and provenance checks."""
     if not isinstance(spec, dict):
         raise ValueError("expected a JSON object")
 
@@ -146,16 +347,25 @@ def derive(spec):
     if mechanism == cheapest_rival:
         raise ValueError("mechanism must differ from cheapest_rival")
 
-    mech_class = classify_operator(mechanism + " " + chosen["internal_operator"])
+    combined_text = mechanism + " " + chosen["internal_operator"]
+    mech_class = classify_operator(combined_text)
     findings = []
 
+    # 1. Mandatory deployment_regime check (no silent opt-out) + negation-aware pattern check
     regime = spec.get("deployment_regime")
-    if regime is not None:
+    if regime is None or (isinstance(regime, str) and not regime.strip()):
+        findings.append(
+            dict(
+                code="MISSING_DEPLOYMENT_REGIME",
+                detail=f"deployment_regime must be explicitly declared ({list(REGIMES)}) to enforce deployment permissions.",
+            )
+        )
+    else:
         if regime not in REGIMES:
             raise ValueError(f"deployment_regime must be one of {list(REGIMES)}")
-        combined_text = mechanism + " " + chosen["internal_operator"]
+        affirmative_text = _strip_negated_clauses(combined_text)
         if regime in ("training_free_whitebox", "training_free_blackbox") and _has_any(
-            combined_text, TRAINING_PATTERNS
+            affirmative_text, TRAINING_PATTERNS
         ):
             findings.append(
                 dict(
@@ -163,7 +373,7 @@ def derive(spec):
                     detail=f"Task deployment_regime={regime} forbids training/fine-tuning/backprop operations.",
                 )
             )
-        if regime == "training_free_blackbox" and _has_any(combined_text, WHITEBOX_PATTERNS):
+        if regime == "training_free_blackbox" and _has_any(affirmative_text, WHITEBOX_PATTERNS):
             findings.append(
                 dict(
                     code="REGIME_WHITEBOX_VIOLATION",
@@ -171,19 +381,25 @@ def derive(spec):
                 )
             )
 
+    # 2. Mandatory first-order & second-order bottleneck check (no silent opt-out)
     first_order = spec.get("first_order_rewrite")
-    if first_order is not None:
-        if not isinstance(first_order, str) or not first_order.strip():
-            raise ValueError("first_order_rewrite must be a non-empty string when provided")
-        second_bottleneck = spec.get("second_order_bottleneck")
-        if not isinstance(second_bottleneck, str) or not second_bottleneck.strip():
-            findings.append(
-                dict(
-                    code="MISSING_SECOND_ORDER_BOTTLENECK",
-                    detail="first_order_rewrite declared without second_order_bottleneck explaining why the obvious rewrite still hits a ceiling.",
-                )
+    second_bottleneck = spec.get("second_order_bottleneck")
+    if not isinstance(first_order, str) or not first_order.strip():
+        findings.append(
+            dict(
+                code="MISSING_FIRST_ORDER_REWRITE",
+                detail="Declare first_order_rewrite (the most obvious baseline improvement) to verify second-order depth.",
             )
+        )
+    if not isinstance(second_bottleneck, str) or not second_bottleneck.strip():
+        findings.append(
+            dict(
+                code="MISSING_SECOND_ORDER_BOTTLENECK",
+                detail="Declare second_order_bottleneck explaining why first_order_rewrite still hits a structural ceiling.",
+            )
+        )
 
+    # 3. Anti-wrapper, hybrid-wrapper, and unspecified-operator checks
     if not chosen["breaks_counterexample"]:
         findings.append(
             dict(
@@ -199,7 +415,24 @@ def derive(spec):
                 detail="Selected mechanism only wraps the baseline externally without rewriting an internal operator, representation, loss, or compute stage.",
             )
         )
+    elif mech_class == "hybrid_operator":
+        w_just = spec.get("wrapper_component_justification")
+        if not isinstance(w_just, str) or not w_just.strip():
+            findings.append(
+                dict(
+                    code="HYBRID_WRAPPER_REQUIRES_JUSTIFICATION",
+                    detail="Selected mechanism mixes wrapper terms with internal terms; either absorb the wrapper into an internal operator or provide wrapper_component_justification.",
+                )
+            )
+    elif mech_class == "unspecified" and regime != "empirical_evaluation":
+        findings.append(
+            dict(
+                code="UNSPECIFIED_INTERNAL_OPERATOR",
+                detail="Selected mechanism names no concrete internal operator, representation, loss, or decoding rewrite.",
+            )
+        )
 
+    # 4. Online-cost dominance check
     cheaper_internal = [
         m
         for m in parsed_moves
@@ -225,40 +458,13 @@ def derive(spec):
                 )
             )
 
+    # 5. Cryptographic & entry-membership InsightPro provenance check
     ip_prov = spec.get("insightpro_provenance")
     ip_clean = None
     if ip_prov is not None:
-        if not isinstance(ip_prov, dict):
-            raise ValueError("insightpro_provenance must be an object when provided")
-        sha = _text(ip_prov, "packet_sha256")
-        if len(sha) != 64 or any(c not in "0123456789abcdefABCDEF" for c in sha):
-            findings.append(
-                dict(
-                    code="INVALID_INSIGHTPRO_SHA256",
-                    detail="insightpro_provenance.packet_sha256 must be a valid 64-hex SHA-256 digest.",
-                )
-            )
-        prob_ids = ip_prov.get("problem_ids") or []
-        ins_ids = ip_prov.get("insight_ids") or []
-        if not (isinstance(prob_ids, list) and prob_ids and all(isinstance(x, str) and x.strip() for x in prob_ids)):
-            findings.append(
-                dict(
-                    code="MISSING_INSIGHTPRO_PROBLEM_IDS",
-                    detail="insightpro_provenance.problem_ids must list at least one real InsightPro problem entry ID.",
-                )
-            )
-        if not (isinstance(ins_ids, list) and ins_ids and all(isinstance(x, str) and x.strip() for x in ins_ids)):
-            findings.append(
-                dict(
-                    code="MISSING_INSIGHTPRO_INSIGHT_IDS",
-                    detail="insightpro_provenance.insight_ids must list at least one real InsightPro insight entry ID.",
-                )
-            )
-        ip_clean = {
-            "packet_sha256": sha,
-            "problem_ids": [str(x).strip() for x in prob_ids if isinstance(x, str) and x.strip()],
-            "insight_ids": [str(x).strip() for x in ins_ids if isinstance(x, str) and x.strip()],
-        }
+        ip_clean = _verify_insightpro_provenance(
+            ip_prov, findings, base_dir=base_dir, packet_override=insightpro_packet_path
+        )
 
     status = "draft" if not findings else "inspect"
     out = dict(

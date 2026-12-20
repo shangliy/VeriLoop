@@ -46,12 +46,14 @@
   "next_step": "Run `./veriloop ideate neighbors --after TOPIC_JSON` keyed on the drafted internal operator to verify no prior work already uses it, then freeze before piloting.",
   "insightpro_provenance": {
     "packet_sha256": "593c6283addaa29d5cb192c92791d354871479b73c2f097791cd53d7d762a4ee",
+    "packet_path": "studies/sogu-sid-unlearning/insightpro_packet.json",
     "problem_ids": [
       "generative-llm-rec-P0084"
     ],
     "insight_ids": [
       "instruction-following-I0155"
-    ]
+    ],
+    "packet_verified": true
   },
-  "spec_sha256": "5021e928e69306c9abd733d9f807c6bab2bd74a135a00da4ea1edd62bdfc922b"
+  "spec_sha256": "6aa202067e00a7f4d6dc7a0208a0edc35744701407d846d80e89390d91843238"
 }

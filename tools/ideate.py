@@ -882,9 +882,15 @@ def main():
     insightpro_cmd.add_argument("--brief", type=Path, default=None, help="Optional path to write derive_v2 Markdown brief")
     derive_cmd = sub.add_parser(
         "derive",
-        help="Audit a 5-stage algorithmic mechanism derivation against anti-wrapper and orthogonal-axis checks",
+        help="Audit a 5-stage algorithmic mechanism derivation against anti-wrapper, regime, and provenance checks",
     )
     derive_cmd.add_argument("--spec", type=Path, required=True)
+    derive_cmd.add_argument(
+        "--insightpro-packet",
+        type=Path,
+        default=None,
+        help="Optional local InsightPro packet JSON to cryptographically verify insightpro_provenance",
+    )
     derive_cmd.add_argument("--output", type=Path, required=True)
     neighbors = sub.add_parser(
         "neighbors", help="Find background before a cutoff in local arXiv metadata"
@@ -1020,7 +1026,11 @@ def main():
     if a.action == "derive":
         raw = a.spec.read_bytes()
         spec = json.loads(raw.decode("utf8"), object_pairs_hook=rq._object)
-        result = idea_mechanism.derive(spec)
+        result = idea_mechanism.derive(
+            spec,
+            base_dir=a.spec.parent,
+            insightpro_packet_path=a.insightpro_packet,
+        )
         result["spec_sha256"] = hashlib.sha256(raw).hexdigest()
         put(a.output, result)
         return result

@@ -155,20 +155,63 @@ def test_harvest_cross_domain_and_determinism(tmp_path: Path):
     assert len(calls) == 8
 
 
-def test_derive_accepts_and_validates_insightpro_provenance():
+def test_derive_accepts_and_validates_insightpro_provenance(tmp_path: Path):
     base_spec = json.loads((ROOT / "examples" / "ideation" / "mechanism.json").read_text())
+    fetcher, _ = _make_mock_fetcher()
+    pkt = idea_insightpro.harvest(
+        "semantic id unlearning",
+        cross_query="orthogonal gradient projection",
+        fetcher=fetcher,
+    )
+    pkt_path = tmp_path / "insightpro_packet.json"
+    idea_insightpro.write_packet(pkt, pkt_path)
+
+    # 1. Valid real packet + matching SHA-256 + real entry IDs -> passes as draft with packet_verified=True
     good_spec = {
         **base_spec,
         "insightpro_provenance": {
-            "packet_sha256": "a" * 64,
+            "packet_path": str(pkt_path),
+            "packet_sha256": pkt["packet_sha256"],
             "problem_ids": ["generative-llm-rec-P0084"],
             "insight_ids": ["instruction-following-I0155"],
         },
     }
     res = idea_mechanism.derive(good_spec)
-    assert res["status"] == "draft"
-    assert res["insightpro_provenance"]["packet_sha256"] == "a" * 64
+    assert res["status"] == "draft", res["findings"]
+    assert res["insightpro_provenance"]["packet_verified"] is True
 
+    # 2. Adversarial Probe 5a: fabricated hash + fake IDs without packet_path -> BLOCKED
+    forged_no_pkt = {
+        **base_spec,
+        "insightpro_provenance": {
+            "packet_sha256": "a" * 64,
+            "problem_ids": ["fake-P9999"],
+            "insight_ids": ["fake-I9999"],
+        },
+    }
+    res_forged = idea_mechanism.derive(forged_no_pkt)
+    assert res_forged["status"] == "inspect"
+    assert "UNVERIFIED_INSIGHTPRO_PACKET" in {f["code"] for f in res_forged["findings"]}
+    assert res_forged["insightpro_provenance"]["packet_verified"] is False
+
+    # 3. Adversarial Probe 5b: real packet path but wrong SHA-256 and nonexistent entry IDs -> BLOCKED
+    forged_with_pkt = {
+        **base_spec,
+        "insightpro_provenance": {
+            "packet_path": str(pkt_path),
+            "packet_sha256": "a" * 64,
+            "problem_ids": ["fake-P9999"],
+            "insight_ids": ["fake-I9999"],
+        },
+    }
+    res_mismatch = idea_mechanism.derive(forged_with_pkt)
+    assert res_mismatch["status"] == "inspect"
+    codes_m = {f["code"] for f in res_mismatch["findings"]}
+    assert "INSIGHTPRO_SHA256_MISMATCH" in codes_m
+    assert "INSIGHTPRO_ID_NOT_IN_PACKET" in codes_m
+    assert res_mismatch["insightpro_provenance"]["packet_verified"] is False
+
+    # 4. Syntax-invalid hash and empty ID list -> BLOCKED
     bad_spec = {
         **base_spec,
         "insightpro_provenance": {
@@ -182,6 +225,7 @@ def test_derive_accepts_and_validates_insightpro_provenance():
     codes = {f["code"] for f in res_bad["findings"]}
     assert "INVALID_INSIGHTPRO_SHA256" in codes
     assert "MISSING_INSIGHTPRO_PROBLEM_IDS" in codes
+    assert "UNVERIFIED_INSIGHTPRO_PACKET" in codes
 
 
 def test_harvest_rejects_bad_inputs():

@@ -1,7 +1,10 @@
 {
   "task": "Fine-tune a generative language model for sequential recommendation without wasting gradient mass on non-existent catalog tokens.",
+  "deployment_regime": "trainable",
   "bottleneck_object": "supervision_loss",
   "baseline_operator": "Standard autoregressive cross-entropy over the full vocabulary softmax denominator.",
+  "first_order_rewrite": "Apply trie-constrained beam decoding at inference time to filter out invalid catalog strings.",
+  "second_order_bottleneck": "Inference-time decoding constraints never modify the training softmax denominator, leaving backpropagation dominated by invalid-token negatives on sparse prefixes.",
   "anti_wrapper_counterexample": {
     "setup": "Two valid catalog items share a prefix while 99.9% of vocabulary continuations are invalid item strings.",
     "baseline_failure": "Full-vocabulary softmax pushes probability mass away from invalid tokens rather than separating competing valid items.",

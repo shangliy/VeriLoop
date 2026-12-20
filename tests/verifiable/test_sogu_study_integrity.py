@@ -18,6 +18,7 @@ def test_sogu_gate_and_provenance():
     ip = gate["insightpro_provenance"]
     packet = json.loads((STUDY / "insightpro_packet.json").read_text())
     assert ip["packet_sha256"] == packet["packet_sha256"]
+    assert ip["packet_verified"] is True
     assert len(ip["problem_ids"]) >= 1
     assert len(ip["insight_ids"]) >= 1
 
