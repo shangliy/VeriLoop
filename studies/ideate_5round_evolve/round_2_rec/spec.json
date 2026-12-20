@@ -1,0 +1,74 @@
+{
+  "title": "Gradient-Space Control-Variate Shrinkage for Doubly Robust Neural Recommendation",
+  "task": "Eliminate imputation-induced gradient variance explosion and bias propagation across heterogeneous layers and item-popularity strata during doubly robust training of neural recommenders on MNAR feedback.",
+  "deployment_regime": "trainable",
+  "bottleneck_object": "supervision_loss",
+  "baseline_operator": "Standard pseudo-label Doubly Robust (DR) training that applies a fixed unit control-variate coefficient (alpha=1) uniformly to all parameter tensors and item-popularity strata.",
+  "first_order_rewrite": "Apply propensity clipping, scalar weight shrinkage (DRos), or global scalar interpolation between IPS and DR loss.",
+  "second_order_bottleneck": "Even with fixed propensities and imputation models, the correlation between observed IPS gradients g_IPS and imputed control-variate gradients g_CV differs sharply across parameter groups (head vs tail item embeddings and backbone vs scoring head); hard-coding alpha=1 strictly increases gradient variance over pure IPS whenever Corr(g_IPS, g_CV) > -0.5 * sqrt(Var(g_CV)/Var(g_IPS)).",
+  "anti_wrapper_counterexample": {
+    "setup": "Training LightGCN or MF on MNAR recommendation logs (Coat / Yahoo! R3 / KuaiRec) where an imputation network accurately predicts head items (high negative gradient correlation with g_IPS) but is noisy and popularity-biased on cold/tail items.",
+    "baseline_failure": "Standard DR (alpha=1) adds full unobserved imputation gradients to tail item embeddings, increasing gradient trace variance above pure IPS while injecting imputation bias when propensities are slightly miscalibrated.",
+    "wrapper_failure": "A post-hoc score reweighter or scalar propensity clipper cannot stop miscorrelated imputation gradients from corrupting tail embedding rows during backpropagation.",
+    "why_wrapper_fails": "Preventing gradient variance inflation requires shrinking the control-variate gradient component directly in parameter-gradient space per layer and item-popularity stratum using the closed-form optimal coefficient alpha_l*."
+  },
+  "operator_moves": [
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Decompose the doubly robust parameter gradient into g_IPS + alpha_g * g_CV per parameter group (backbone vs head, item-popularity strata) and set alpha_g* via split-batch cross-fitted covariance minimization -Cov(g_IPS, g_CV)/Var(g_CV) (clamped to [0,1]) directly inside backpropagation.",
+      "replaced_or_removed_step": "Replaces uniform alpha=1 pseudo-label DR backpropagation across all parameter groups.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Stop-gradient the unobserved imputation term on shared user/item embeddings while retaining full DR gradients only on the final linear scoring head.",
+      "replaced_or_removed_step": "Replaces joint end-to-end DR updates through the shared embedding table.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Precompute per-stratum gradient covariance statistics on split minibatches to adaptively schedule control-variate weights offline before each epoch.",
+      "replaced_or_removed_step": "Replaces manual global hyperparameter search over IPS-DR blending weights.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    }
+  ],
+  "selected_axis": "supervision_loss_rewrite",
+  "mechanism": "Decompose the doubly robust gradient for each neural parameter group l (layer and item-frequency stratum) into g_alpha^(l) = g_IPS^(l) + alpha_l * g_CV^(l), where g_CV^(l) is the zero-mean imputation control variate under exact propensities. Minimize exact gradient trace variance Tr(Cov(g_alpha^(l))) in closed form via alpha_l* = clip(-Tr(Cov(g_IPS^(l), g_CV^(l))) / Tr(Cov(g_CV^(l))), 0, 1) estimated with split-batch cross-fitting (preventing own-batch bias), with optional small-MCAR bias-aware MSE shrinkage when propensities are miscalibrated, at zero serving overhead.",
+  "cheapest_rival": "Global validation-tuned scalar interpolation alpha * L_DR + (1 - alpha) * L_IPS sharing one constant alpha across all layers and popularity strata.",
+  "distinguishing_prediction": "On Coat, Yahoo! R3, and KuaiRec MCAR test splits across MF, LightGCN, and SASRec, group-wise alpha_l* strictly reduces tail-item gradient variance and improves NDCG@K / Recall@K over IPS (alpha=0), DR (alpha=1), global scalar alpha, DRos (Su et al. 2020), and MRDR (Guo et al. 2021) when imputation quality is heterogeneous across head vs tail strata, while smoothly converging to alpha_l* -> 1 with zero degradation when imputation is uniformly accurate.",
+  "domain_physics_gap": {
+    "abstract_model_assumption": "Classical doubly robust OPE shrinkage (Su et al. ICML 2020) analyzes a single 1D scalar policy-value estimator with uniform scalar weight shrinkage.",
+    "target_system_physics": "Deep neural recommenders optimize high-dimensional sparse embedding tables and multi-layer encoders where 99.5% of pairs are unobserved and imputation quality varies drastically between power-law head items and sparse tail items.",
+    "why_mechanism_needs_target_physics": "Parameter-group-specific gradient-space control-variate shrinkage directly exploits heterogeneous (g_IPS, g_CV) gradient covariance across power-law popularity strata and network depth, which does not exist in 1D scalar OPE."
+  },
+  "prior_art_audit": {
+    "classic_foundations": [
+      "Wang et al. (ICML 2019): Doubly Robust Joint Learning (DR-JL) for recommendation",
+      "Su et al. (ICML 2020): Doubly Robust Off-Policy Evaluation with Shrinkage (DRos, scalar weight shrinkage for 1D OPE)",
+      "Guo et al. (SIGIR 2021): More Robust Doubly Robust (MRDR, training imputation model for scalar loss variance)",
+      "Owen (2013): Monte Carlo Theory, Methods and Examples (optimal scalar control-variate coefficient)"
+    ],
+    "frontier_2025_2026": [
+      "Li et al. (ICML 2023 / 2024): StableDR (SDR) and TDR for variance-stabilized doubly robust recommendation",
+      "Kiyohara et al. (WSDM 2022 / 2024): Cascade Doubly Robust OPE for ranking",
+      "Recent AutoDebias / Bi-level DR recommendation frameworks (2023-2025)"
+    ],
+    "explicit_differentiation": "Existing DR recommenders (DR-JL, MRDR, SDR, TDR) hard-code alpha=1 in parameter-gradient space and DRos shrinks scalar OPE importance weights; none derive the exact parameter-group gradient variance failure condition for alpha=1 or apply split-batch cross-fitted group-wise control-variate shrinkage alpha_l* across popularity strata and layers."
+  },
+  "matched_control_plan": "Strictly matched backbone (MF, LightGCN, SASRec), identical propensity model p_hat, identical imputation model y_hat, identical optimizer and wall-clock budget, compared directly against a validation-tuned global scalar alpha control and a random-group-assignment control (same parameter count as strata, random item partition).",
+  "insightpro_provenance": {
+    "packet_path": "stage1/insightpro_packet.json",
+    "packet_sha256": "6892f8745032ee1751168b6219c1c118341f09e2e6afef41b2a077ff511a7c51",
+    "problem_ids": [
+      "cross-domain-recommendation-P0002",
+      "cross-domain-recommendation-P0035"
+    ],
+    "insight_ids": [
+      "partial-feedback-bandits-I0522",
+      "bilevel-hypergradient-I0031"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "reviewer": "gemini-isolated",
+  "novelty": 4,
+  "soundness": 3,
+  "significance": 5,
+  "overall": 3,
+  "verdict": "Clear Reject",
+  "scoop_risk_pct": 55,
+  "failure_tags": [
+    "PHYSICS_WASHING",
+    "MISSING_MATCHED_CONTROL",
+    "WEAK_BENCHMARK_PLAN",
+    "SCOOPED_CLASSIC"
+  ],
+  "prior_art_overlap": "Classic foundations already establish the N/(1+(N-1)rho) effective-size ceiling at 1/rho_0 (Kish 1965; Breiman 2001; Kuncheva & Whitaker 2003) and show that optimal social-network connectivity reverses Lazer & Friedman (2007) depending on individual search correlation and social learning rules (Mason & Watts 2012; Barkoczi & Galesic 2016; Island-GA migration theory). On the 2024-2026 frontier, single-family LLM homogenization ceilings, correlated-error bounds in multi-LLM debate/ensembles (Estornell & Liu 2024; Padmakumar & He 2024; Brown et al. 2024; Mixture-of-Agents), and heterogeneous-model diversity gains over homogeneous scaling already cover the core empirical intuition.",
+  "fatal_flaws": [
+    "Mathematical category error and dropped physics: applying Kish's linear-mean ICC design effect N/(1+(N-1)rho) to extreme-value program discovery yields the empirically false claim that rho_0=0.40 caps single-family search at N_eff<=2.5 (contradicted by Best-of-N pass@k scaling), leaves rho_int(gamma,beta) and tau(gamma) as underived black boxes, ignores that high rho_0 also reduces the marginal value of fast breakthrough diffusion (since correlated agents independently find similar solutions), and silently drops the O(d*L) context-cost and modal-contraction terms that push d* downward.",
+    "Severe model-capability and metric confounds: mixing unequal-strength models (Qwen-2.5-Coder-14B, Llama-3.1-8B, Claude-Haiku) confounds lowering prior correlation rho_0 with asymmetric base pass-rates, while measuring rho_0 via cross-problem execution-error correlation plus AST/embedding similarity conflates problem-difficulty heterogeneity with conditional within-problem exploration correlation.",
+    "Broken non-stationary benchmark and impossible extrapolation: rotating orthogonal one-off coding domains (LiveCodeBench DP, SQL, regex) destroys solution carryover across shifts (prior Python code scores 0% immediately), collapsing continual non-stationary evolution into independent K-step episodes; furthermore, fitting on a single K=8 cannot extrapolate d*(K) to held-out K=16 without a derived K-dependent mixing law."
+  ],
+  "salvageable_core": "The dynamic random-d well-mixed tournament kill-test—which decouples persistent graph topology from selection-intensity throttling and context-token budget—is a sharp methodological contribution. Testing whether persistent sparse topologies actually beat matched dynamic sampling in evolutionary LLM search, and whether multi-model diversity unlocks persistent-topology gains, is practically valuable once properly modeled and controlled.",
+  "killer_control_required": "A strictly capability-matched multi-family control (pairing distinct model families verified to have matched standalone pass@1 on every regime, alongside every constituent 1-family baseline run alone) paired with a genuinely transferable drifting heuristic benchmark and the token-matched dynamic random-d baseline.",
+  "actionable_upgrade": "Replace Kish's mean-variance formula with a derived extreme-value / correlated-Bernoulli discovery model that explicitly incorporates O(d*L) context synthesis cost and conditional within-problem correlation (predicting exact regimes where d* increases vs. decreases), and evaluate on a continuously drifting optimization benchmark (e.g., evolving heuristics for scheduling/bin-packing/symbolic regression under smooth distribution shifts where prior solutions retain partial fitness) using strictly capability-matched model families."
+}

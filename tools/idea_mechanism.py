@@ -283,7 +283,102 @@ def _verify_insightpro_provenance(ip_prov, findings, base_dir=None, packet_overr
     }
 
 
-def derive(spec, *, base_dir=None, insightpro_packet_path=None):
+_PHYSICS_WASHING_RE = re.compile(
+    r"\b(?:phase\s+transition|scaling\s+law|universal\s+law|impossibility\s+theorem|exact\s+law)\b"
+    r"|(?:相变定律|相变|标度律|普适定律|不可能定理)",
+    re.I,
+)
+
+
+def _check_strict_novelty(spec: dict, findings: list[dict], *, strict_novelty: bool) -> dict | None:
+    """Enforce dual-channel prior-art audit, domain-physics gap, matched-control plan, and anti-physics-washing."""
+    combined_claim = " ".join(
+        str(spec.get(k) or "") for k in ("mechanism", "distinguishing_prediction", "title")
+    )
+    extrap = str(spec.get("extrapolation_prediction") or "").strip()
+    if _PHYSICS_WASHING_RE.search(combined_claim):
+        if len(extrap) < 24 or len(extrap.split()) < 5:
+            findings.append(
+                dict(
+                    code="UNVERIFIED_LAW_CLAIM",
+                    detail=(
+                        "Claim invokes grand-law terminology (phase transition / scaling law / universal law / theorem) "
+                        "without a concrete out-of-sample `extrapolation_prediction` (>=5 words) specifying what "
+                        "held-out (N, K, regime) test point would falsify it."
+                    ),
+                )
+            )
+
+    if not strict_novelty:
+        return None
+
+    # 1. Domain-physics gap (prevent toy-model -> LLM relabeling)
+    dpg = spec.get("domain_physics_gap")
+    if (
+        not isinstance(dpg, dict)
+        or not str(dpg.get("abstract_model_assumption") or "").strip()
+        or not str(dpg.get("target_system_physics") or "").strip()
+        or len(str(dpg.get("why_mechanism_needs_target_physics") or "").strip().split()) < 5
+    ):
+        findings.append(
+            dict(
+                code="MISSING_DOMAIN_PHYSICS_GAP",
+                detail=(
+                    "Strict novelty mode requires `domain_physics_gap` with `abstract_model_assumption`, "
+                    "`target_system_physics`, and `why_mechanism_needs_target_physics` (>=5 words) to prevent "
+                    "relabeling classic toy models onto LLM/real systems."
+                ),
+            )
+        )
+
+    # 2. Dual-channel prior-art audit (classic foundations + 2025-2026 frontier)
+    paa = spec.get("prior_art_audit")
+    classic = paa.get("classic_foundations") if isinstance(paa, dict) else None
+    frontier = paa.get("frontier_2025_2026") if isinstance(paa, dict) else None
+    diff_txt = str(paa.get("explicit_differentiation") or "").strip() if isinstance(paa, dict) else ""
+    if (
+        not isinstance(paa, dict)
+        or not isinstance(classic, list)
+        or not any(str(x).strip() for x in classic)
+        or not isinstance(frontier, list)
+        or not any(str(x).strip() for x in frontier)
+        or len(diff_txt) < 24
+        or len(diff_txt.split()) < 5
+    ):
+        findings.append(
+            dict(
+                code="MISSING_DUAL_CHANNEL_PRIOR_ART",
+                detail=(
+                    "Strict novelty mode requires `prior_art_audit` listing BOTH `classic_foundations` (pre-2020) "
+                    "and `frontier_2025_2026` papers plus `explicit_differentiation` (>=5 words)."
+                ),
+            )
+        )
+
+    # 3. Selection-intensity / compute-matched unstructured control plan
+    ctrl = str(spec.get("matched_control_plan") or "").strip()
+    if len(ctrl) < 20 or len(ctrl.split()) < 4:
+        findings.append(
+            dict(
+                code="MISSING_MATCHED_CONTROL_PLAN",
+                detail=(
+                    "Strict novelty mode requires `matched_control_plan` (>=4 words) naming the selection-intensity "
+                    "or compute-matched unstructured control that rules out trivial confounds."
+                ),
+            )
+        )
+
+    return dict(
+        strict_novelty=True,
+        has_domain_physics_gap=isinstance(dpg, dict),
+        classic_prior_count=len(classic) if isinstance(classic, list) else 0,
+        frontier_prior_count=len(frontier) if isinstance(frontier, list) else 0,
+        has_matched_control_plan=bool(ctrl),
+        has_extrapolation_prediction=bool(extrap),
+    )
+
+
+def derive(spec, *, base_dir=None, insightpro_packet_path=None, strict_novelty=False):
     """Validate a 5-stage algorithmic mechanism derivation and run hardened anti-wrapper, regime, and provenance checks."""
     if not isinstance(spec, dict):
         raise ValueError("expected a JSON object")
@@ -466,6 +561,9 @@ def derive(spec, *, base_dir=None, insightpro_packet_path=None):
             ip_prov, findings, base_dir=base_dir, packet_override=insightpro_packet_path
         )
 
+    # 6. Anti-physics-washing + strict dual-channel prior-art & domain-physics gap audit
+    nov_clean = _check_strict_novelty(spec, findings, strict_novelty=strict_novelty)
+
     status = "draft" if not findings else "inspect"
     out = dict(
         status=status,
@@ -483,11 +581,13 @@ def derive(spec, *, base_dir=None, insightpro_packet_path=None):
         distinguishing_prediction=prediction,
         findings=findings,
         next_step=(
-            "Run `./veriloop ideate neighbors --after TOPIC_JSON` keyed on the drafted internal operator to verify no prior work already uses it, then freeze before piloting."
+            "Run `./veriloop ideate workflow panel` for clean cold-start multi-model scoop & soundness review before piloting."
             if status == "draft"
-            else "Resolve the listed findings before advancing to prior-neighbor check or pilot."
+            else "Resolve the listed findings before advancing to panel review or pilot."
         ),
     )
     if ip_clean is not None:
         out["insightpro_provenance"] = ip_clean
+    if nov_clean is not None:
+        out["strict_novelty_audit"] = nov_clean
     return out

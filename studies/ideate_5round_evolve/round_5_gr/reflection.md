@@ -1,0 +1,22 @@
+# Round 5 Reflection & Post-Study Synthesis (`GR` #2: Overall 3.33/10, Novelty 3.67, Soundness 3.67, Significance 4.33)
+
+## 1. Panel Consensus (Gemini 4.0 BR, Claude 3.0 CR, Codex 3.0 CR — 1 Borderline Reject / 2 Clear Reject)
+- **What Worked**: Running a real pre-pitch diagnostic on actual RQ-VAE Semantic-ID bundles (`MovieLens-1M`, `Amazon-MI`, `Amazon-Pet K=64`) lifted Gemini's `Soundness` to `5/10` (highest single-reviewer soundness alongside Claude R3) and confirmed the zero-item-parameter cold-start leaf head is a genuinely salvageable direction for massive/streaming catalogs.
+- **Three Fatal Flaws Caught Independently by Cold-Start Area Chairs**:
+  1. **Algebraic Softmax Shift-Invariance Bug (Caught Independently by BOTH Claude & Gemini)**: Inside any colliding prefix bucket $B(p)$, the coarse prefix reconstruction $\sum_{\ell=1}^{L-1} q_\ell(c_\ell)$ is constant across all $y \in B(p)$. Therefore, in any unnormalized bucket-local softmax, $r(y)^\top U h = e(y)^\top U h - \text{const}(p)$ is **mathematically identical** to raw-embedding scoring (`RawLeaf`)! Furthermore, the diagnostic's cosine drop from `+0.9506` to `-0.2365` is an algebraic tautology of subtracting empirical bucket means ($\overline{\cos} \approx -1/(|B|-1)$ even for i.i.d. noise), and L2-normalizing $r(y)$ amplifies near-centroid items ($\|r(y)\| \to 0$) into random noise directions.
+  2. **Cross-Field & 2024–2025 Frontier Overlap (`SCOOPED_CLASSIC` + `SCOOPED_2025_2026`, 73.3%)**: Coarse prefix quantization + residual scoring mirrors classic **IVF-PQ / IVFADC** (Jégou et al., TPAMI 2011) and hierarchical leaf softmax (**TDM/JTM**); dense-plus-Semantic-ID leaf refinement directly overlaps **LIGER** (2024), **COBRA** (2025), **LETTER** Sinkhorn balancing, **LC-Rec** (ICDE 2024), **RPG** (KDD 2025), and **SEATER**.
+  3. **Inflated Collision Regime & Missing Frontier Controls**: Measuring collisions on starved codebooks ($K=16$ / $K=64$) inflates collision rates vs. standard $K=256$ with Sinkhorn balancing, and storing "0 bytes" for singleton buckets breaks streaming cold-start as soon as a new item collides with a former singleton.
+
+## 2. Core Meta-Lesson From All 5 Rounds (The 3.67/10 Cold-Start Single-Pass Pitch Ceiling)
+Across 5 full closed-loop rounds (15 independent cold-start Area Chair reviews + 3 Round-0 baseline reviews):
+- **Single-pass text reflection genuinely lifts baseline quality** (`2.50 -> 3.33–3.67`, `Significance 3.67 -> 5.33`, `Novelty 2.00 -> 4.00`, `Soundness 3.00 -> 4.00`, `Borderline Reject` rate `0/3 -> 2/3` in Rounds 3–4), proving VeriLoop's `--strict-novelty` gate + Stage-4 panel memory transfers across domains (`agent`, `recommendation`, `GR`).
+- **However, single-pass cold-start pitches hit a hard ceiling at `~3.7/10`**, for three structural reasons that text-only prompt evolution cannot overcome:
+  1. **Algebraic Invariance / Sign Bugs**: Models drafting in one pass miss subtle cancellations (R4 GRPO advantage sign; R5 softmax shift-invariance & mean-centering cosine tautology) that adversarial peer reviewers spot in 20 seconds.
+  2. **Isomorphic Cross-Field Scooping (`5/5` rounds)**: Keyword web search misses mathematically equivalent mechanisms under different names in adjacent subfields (`Kish 1965`, `Tan 2006`, `Mohri 2002 WFST`, `PATCH-SIM 2018`, `IVF-PQ 2011`, `COBRA 2025`).
+  3. **Zero Executed Comparative Evidence**: Top-venue Area Chairs will not award `>= 6/10` (`Accept`) to an unexecuted proposal without real comparative numbers against frontier controls.
+
+## 3. Architectural Upgrade Needed to Break Past 6.5+/10
+Instead of generating a brand-new 1-shot cold-start idea every round, the next evolution mode in VeriLoop should be **Same-Idea Multi-Round Adversarial Repair + Real Pilot Execution**:
+1. Run Stage-2.5 `workflow panel` as a **Pre-Commit Algebraic & Cross-Field Scoop Kill-Gate** *before* locking a pitch;
+2. Pick ONE surviving salvageable core (e.g., R4's cross-checkpoint SWE repair differential auditing or R5's norm-gated / bucket-conditioned collaborative+content leaf head at $K=256$ / 1M+ scale against COBRA/LIGER/LETTER);
+3. Iterate **2–3 repair rounds on the SAME idea** (fixing every algebraic bug & adding every killer control cited by the panel) + execute Stage-3 real comparative benchmarks (`sanity_null` + `matched_control` + `loo_ablations`), then re-submit the completed empirical paper/results to a fresh cold-start 3-model panel.

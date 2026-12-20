@@ -25,6 +25,7 @@ try:
     import idea_insightpro
     import idea_workflow
     import idea_evolve
+    import idea_panel
 except ImportError:
     from tools import research_question as rq
     from tools import (
@@ -40,6 +41,7 @@ except ImportError:
         idea_insightpro,
         idea_workflow,
         idea_evolve,
+        idea_panel,
     )
 
 
@@ -887,12 +889,22 @@ def main():
     wf_prep.add_argument("--memory", type=Path, default=None, help="Optional verified evolution_priors.json to inject into Stage 1")
     wf_prep.add_argument("-w", "--workspace", type=Path, required=True)
 
-    wf_audit = wf_sub.add_parser("audit", help="Run hardened 97cef50 mechanism gate (+ optional memory guards) and emit repair brief")
+    wf_audit = wf_sub.add_parser("audit", help="Run hardened 97cef50 mechanism gate (+ optional strict-novelty & memory guards) and emit repair brief")
     wf_audit.add_argument("--spec", type=Path, required=True)
     wf_audit.add_argument("--insightpro-packet", type=Path, default=None)
     wf_audit.add_argument("--memory", type=Path, default=None, help="Optional verified evolution_priors.json to block repeated dead ends")
+    wf_audit.add_argument("--strict-novelty", action="store_true", help="Require dual-channel prior-art audit, domain_physics_gap, and matched_control_plan")
     wf_audit.add_argument("--output", type=Path, required=True)
     wf_audit.add_argument("--repair-brief", type=Path, default=None)
+
+    wf_panel = wf_sub.add_parser("panel", help="Stage 2.5: Clean cold-start multi-model Area Chair review panel (Claude + Codex + optional extra JSON)")
+    wf_panel.add_argument("--pitch", type=Path, required=True)
+    wf_panel.add_argument("--output", type=Path, required=True)
+    wf_panel.add_argument("--reviewers", nargs="*", default=None, help="Built-in reviewers to run (default: claude codex)")
+    wf_panel.add_argument("--extra-review", type=Path, action="append", default=[], help="Optional external cold-start review JSON (e.g., isolated Gemini)")
+    wf_panel.add_argument("--domain", default="general")
+    wf_panel.add_argument("--title", default="")
+    wf_panel.add_argument("--accept-threshold", type=float, default=6.5)
 
     wf_pilot = wf_sub.add_parser("pilot", help="Stage 3: Run paired multi-seed executable micro-pilots with deterministic kill-switch")
     wf_pilot.add_argument("--config", type=Path, required=True)
@@ -905,6 +917,7 @@ def main():
     wf_rec.add_argument("--spec", type=Path, required=True)
     wf_rec.add_argument("--gate", type=Path, required=True)
     wf_rec.add_argument("--pilot", type=Path, default=None)
+    wf_rec.add_argument("--panel", type=Path, default=None)
     wf_rec.add_argument("--candidate-id", default=None)
     wf_rec.add_argument("--domain", default=None)
     wf_rec.add_argument("--lesson", default="")
@@ -1073,6 +1086,17 @@ def main():
                 insightpro_packet_path=a.insightpro_packet,
                 repair_brief_path=a.repair_brief,
                 memory_priors_path=a.memory,
+                strict_novelty=a.strict_novelty,
+            )
+        if a.wf_action == "panel":
+            return idea_panel.run_panel(
+                a.pitch,
+                output_path=a.output,
+                reviewers=a.reviewers,
+                extra_review_paths=a.extra_review,
+                domain=a.domain,
+                idea_title=a.title,
+                accept_threshold=a.accept_threshold,
             )
         if a.wf_action == "pilot":
             return idea_evolve.run_pilot(
@@ -1087,6 +1111,7 @@ def main():
                 spec_path=a.spec,
                 gate_path=a.gate,
                 pilot_path=a.pilot,
+                panel_path=a.panel,
                 candidate_id=a.candidate_id,
                 domain=a.domain,
                 lesson=a.lesson,

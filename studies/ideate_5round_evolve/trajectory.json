@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "study": "veriloop_ideate_5round_cold_start_evolution",
+  "domains_covered": [
+    "agent",
+    "recommendation",
+    "GR"
+  ],
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna",
+    "gemini-isolated"
+  ],
+  "evolution_priors_sha256": "59e2e478254a798eda7fcacc2b6c34f5016dd00dae207cabfe183fb014158147",
+  "ledger_episodes": 5,
+  "recurring_panel_failure_tags": {
+    "SCOOPED_CLASSIC": 5,
+    "MISSING_MATCHED_CONTROL": 5,
+    "WEAK_BENCHMARK_PLAN": 3,
+    "PHYSICS_WASHING": 3,
+    "SCOOPED_2025_2026": 2,
+    "UNFALSIFIABLE_CLAIM": 1
+  },
+  "summary_deltas": {
+    "baseline_overall": 2.5,
+    "best_round_overall": 3.67,
+    "best_round_id": "round_4_agent",
+    "r1_to_r5_mean_overall": 3.27,
+    "r1_to_r5_borderline_reject_votes": 6,
+    "r1_to_r5_total_votes": 15,
+    "r0_borderline_reject_votes": 0
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "id": "round_0_baseline",
+      "domain": "agent",
+      "idea_title": "Less Connection, More Collective Intelligence (Pre-Upgrade Baseline)",
+      "source_dir": "studies/agent-swarm-evolution/multi_model_eval",
+      "mean_scores": {
+        "novelty": 2.0,
+        "soundness": 3.0,
+        "significance": 3.67,
+        "overall": 2.5,
+        "scoop_risk_pct": null
+      },
+      "reviewer_overall": {
+        "claude-opus-5.5": 2.5,
+        "openai-codex-gpt-6-luna": 2.0,
+        "gemini-isolated": 3.0
+      },
+      "verdict_counts": {
+        "Clear Reject": 3
+      },
+      "consensus_failure_tags": [
+        "SCOOPED_CLASSIC",
+        "PHYSICS_WASHING",
+        "MISSING_MATCHED_CONTROL",
+        "TOY_TO_LLM_GAP",
+        "REDUNDANT_COMPONENTS"
+      ],
+      "optimization_applied": "Pre-upgrade baseline (no --strict-novelty, no Stage-2.5 panel memory, no sanity_null/matched_control/LOO pilot guards)."
+    },
+    {
+      "round": 1,
+      "id": "round_1_agent",
+      "domain": "agent",
+      "idea_title": "Shared-Prior Diversity Ceilings",
+      "panel_receipt_path": "studies/ideate_5round_evolve/round_1_agent/panel_receipt.json",
+      "panel_sha256": "ad8c9c38d26d0b853aaad65d2d7309b4e594c05371875e7217bd313c42562ed6",
+      "pitch_sha256": "27982a877c6675e84009538fa74695423c10184aab0c2f62482d964222b739dd",
+      "mean_scores": {
+        "novelty": 4.0,
+        "soundness": 3.33,
+        "significance": 5.0,
+        "overall": 3.33,
+        "scoop_risk_pct": 48.3
+      },
+      "reviewer_overall": {
+        "claude-opus-5.5": 4.0,
+        "gemini-isolated": 3.0,
+        "openai-codex-gpt-6-luna": 3.0
+      },
+      "verdict_counts": {
+        "Borderline Reject": 1,
+        "Clear Reject": 2
+      },
+      "consensus_failure_tags": [
+        "SCOOPED_CLASSIC",
+        "UNFALSIFIABLE_CLAIM",
+        "MISSING_MATCHED_CONTROL",
+        "WEAK_BENCHMARK_PLAN",
+        "PHYSICS_WASHING"
+      ],
+      "panel_decision": "REJECT_BEFORE_CODING",
+      "optimization_applied": "Upgrade from R0: --strict-novelty, explicit domain_physics_gap (rho_0>0), dual-channel prior art, matched_control_plan."
+    },
+    {
+      "round": 2,
+      "id": "round_2_rec",
+      "domain": "recommendation",
+      "idea_title": "Gradient-Space Control-Variate Shrinkage for DR Rec",
+      "panel_receipt_path": "studies/ideate_5round_evolve/round_2_rec/panel_receipt.json",
+      "panel_sha256": "489f8f70bd7619256a6bdca083c3860787e057650eda7c15a80dd24ade5f7f5e",
+      "pitch_sha256": "f57dc057c817e67ecc96f6b182e43de13d8b42d2a5ea976221afdbee929039f1",
+      "mean_scores": {
+        "novelty": 3.33,
+        "soundness": 3.0,
+        "significance": 3.67,
+        "overall": 2.67,
+        "scoop_risk_pct": 78.3
+      },
+      "reviewer_overall": {
+        "claude-opus-5.5": 3.0,
+        "gemini-isolated": 3.0,
+        "openai-codex-gpt-6-luna": 2.0
+      },
+      "verdict_counts": {
+        "Clear Reject": 3
+      },
+      "consensus_failure_tags": [
+        "SCOOPED_CLASSIC",
+        "PHYSICS_WASHING",
+        "COST_OR_SCALING_FLAW",
+        "WEAK_BENCHMARK_PLAN",
+        "MISSING_MATCHED_CONTROL"
+      ],
+      "panel_decision": "REJECT_BEFORE_CODING",
+      "optimization_applied": "Upgrade from R1: concrete closed-form gradient estimator, explicit matched controls, recsys domain transfer."
+    },
+    {
+      "round": 3,
+      "id": "round_3_gr",
+      "domain": "GR",
+      "idea_title": "SurvBeam: Exact Leaf-Consistent Subtree-Survival Decoding for Dynamic Semantic-ID GR",
+      "panel_receipt_path": "studies/ideate_5round_evolve/round_3_gr/panel_receipt.json",
+      "panel_sha256": "3fc67a92f5be98967f9a9e5f1496785e4b4e6b9b4d2aab62d781ff28e14a00f6",
+      "pitch_sha256": "0810bfd9622f220c39f074073baf342387c1926c1c20a19ab58e470ebd56b59f",
+      "mean_scores": {
+        "novelty": 3.0,
+        "soundness": 4.0,
+        "significance": 4.0,
+        "overall": 3.33,
+        "scoop_risk_pct": 75.0
+      },
+      "reviewer_overall": {
+        "claude-opus-5.5": 4.0,
+        "gemini-isolated": 4.0,
+        "openai-codex-gpt-6-luna": 2.0
+      },
+      "verdict_counts": {
+        "Borderline Reject": 2,
+        "Clear Reject": 1
+      },
+      "consensus_failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL"
+      ],
+      "panel_decision": "REJECT_BEFORE_CODING",
+      "optimization_applied": "Upgrade from R2: zero training/re-indexing O(B*L) exact operator native to Semantic-ID GR, explicit memory & complexity bounds."
+    },
+    {
+      "round": 4,
+      "id": "round_4_agent",
+      "domain": "agent",
+      "idea_title": "PSDA-GRPO: Oracle-Free Patch-Support Differential Auditing for Coding-Agent RLVR",
+      "panel_receipt_path": "studies/ideate_5round_evolve/round_4_agent/panel_receipt.json",
+      "panel_sha256": "0b54449010277d85d02b75d0dca7c1bf49556aadf380d8e9b87c21138af1e96c",
+      "pitch_sha256": "27b6f1d942faed074a366eae7eb8fabbd133031b4a818dd837144046a8086d6d",
+      "mean_scores": {
+        "novelty": 3.67,
+        "soundness": 3.33,
+        "significance": 5.33,
+        "overall": 3.67,
+        "scoop_risk_pct": 71.7
+      },
+      "reviewer_overall": {
+        "claude-opus-5.5": 4.0,
+        "gemini-isolated": 4.0,
+        "openai-codex-gpt-6-luna": 3.0
+      },
+      "verdict_counts": {
+        "Borderline Reject": 2,
+        "Clear Reject": 1
+      },
+      "consensus_failure_tags": [
+        "SCOOPED_CLASSIC",
+        "MISSING_MATCHED_CONTROL",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "panel_decision": "REJECT_BEFORE_CODING",
+      "optimization_applied": "Upgrade from R3: high-significance 2025-2026 coding-agent RLVR reward-hacking problem, zero physics-washing, concrete SWE benchmarks."
+    },
+    {
+      "round": 5,
+      "id": "round_5_gr",
+      "domain": "GR",
+      "idea_title": "ResLeaf-GR: Quantization-Residual Leaf Anchoring for Semantic-ID GR",
+      "panel_receipt_path": "studies/ideate_5round_evolve/round_5_gr/panel_receipt.json",
+      "panel_sha256": "4fc7d3119c901bfa91a26db93d43625985d7939862a3b2d0af3edbe336b561db",
+      "pitch_sha256": "7af1dfe93c022c77802afeb5a8d345b43dde7f67ec71289eb586712231a35c85",
+      "mean_scores": {
+        "novelty": 3.67,
+        "soundness": 3.67,
+        "significance": 4.33,
+        "overall": 3.33,
+        "scoop_risk_pct": 73.3
+      },
+      "reviewer_overall": {
+        "claude-opus-5.5": 3.0,
+        "openai-codex-gpt-6-luna": 3.0,
+        "gemini-isolated": 4.0
+      },
+      "verdict_counts": {
+        "Clear Reject": 2,
+        "Borderline Reject": 1
+      },
+      "consensus_failure_tags": [
+        "SCOOPED_2025_2026",
+        "PHYSICS_WASHING",
+        "MISSING_MATCHED_CONTROL",
+        "SCOOPED_CLASSIC"
+      ],
+      "panel_decision": "REJECT_BEFORE_CODING",
+      "optimization_applied": "Upgrade from R4: single architecture-native operator + real pre-pitch RQ-VAE diagnostic on MovieLens-1M/Amazon-MI/Amazon-Pet K=64."
+    }
+  ]
+}

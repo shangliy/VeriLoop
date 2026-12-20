@@ -1,0 +1,71 @@
+{
+  "status": "draft",
+  "task": "Eliminate imputation-induced gradient variance explosion and bias propagation across heterogeneous layers and item-popularity strata during doubly robust training of neural recommenders on MNAR feedback.",
+  "bottleneck_object": "supervision_loss",
+  "baseline_operator": "Standard pseudo-label Doubly Robust (DR) training that applies a fixed unit control-variate coefficient (alpha=1) uniformly to all parameter tensors and item-popularity strata.",
+  "anti_wrapper_counterexample": {
+    "setup": "Training LightGCN or MF on MNAR recommendation logs (Coat / Yahoo! R3 / KuaiRec) where an imputation network accurately predicts head items (high negative gradient correlation with g_IPS) but is noisy and popularity-biased on cold/tail items.",
+    "baseline_failure": "Standard DR (alpha=1) adds full unobserved imputation gradients to tail item embeddings, increasing gradient trace variance above pure IPS while injecting imputation bias when propensities are slightly miscalibrated.",
+    "wrapper_failure": "A post-hoc score reweighter or scalar propensity clipper cannot stop miscorrelated imputation gradients from corrupting tail embedding rows during backpropagation.",
+    "why_wrapper_fails": "Preventing gradient variance inflation requires shrinking the control-variate gradient component directly in parameter-gradient space per layer and item-popularity stratum using the closed-form optimal coefficient alpha_l*."
+  },
+  "explored_axes": 3,
+  "operator_moves": [
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Decompose the doubly robust parameter gradient into g_IPS + alpha_g * g_CV per parameter group (backbone vs head, item-popularity strata) and set alpha_g* via split-batch cross-fitted covariance minimization -Cov(g_IPS, g_CV)/Var(g_CV) (clamped to [0,1]) directly inside backpropagation.",
+      "replaced_or_removed_step": "Replaces uniform alpha=1 pseudo-label DR backpropagation across all parameter groups.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Stop-gradient the unobserved imputation term on shared user/item embeddings while retaining full DR gradients only on the final linear scoring head.",
+      "replaced_or_removed_step": "Replaces joint end-to-end DR updates through the shared embedding table.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Precompute per-stratum gradient covariance statistics on split minibatches to adaptively schedule control-variate weights offline before each epoch.",
+      "replaced_or_removed_step": "Replaces manual global hyperparameter search over IPS-DR blending weights.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    }
+  ],
+  "selected_axis": "supervision_loss_rewrite",
+  "selected_operator_class": "internal_operator",
+  "deployment_regime": "trainable",
+  "mechanism": "Decompose the doubly robust gradient for each neural parameter group l (layer and item-frequency stratum) into g_alpha^(l) = g_IPS^(l) + alpha_l * g_CV^(l), where g_CV^(l) is the zero-mean imputation control variate under exact propensities. Minimize exact gradient trace variance Tr(Cov(g_alpha^(l))) in closed form via alpha_l* = clip(-Tr(Cov(g_IPS^(l), g_CV^(l))) / Tr(Cov(g_CV^(l))), 0, 1) estimated with split-batch cross-fitting (preventing own-batch bias), with optional small-MCAR bias-aware MSE shrinkage when propensities are miscalibrated, at zero serving overhead.",
+  "cheapest_rival": "Global validation-tuned scalar interpolation alpha * L_DR + (1 - alpha) * L_IPS sharing one constant alpha across all layers and popularity strata.",
+  "distinguishing_prediction": "On Coat, Yahoo! R3, and KuaiRec MCAR test splits across MF, LightGCN, and SASRec, group-wise alpha_l* strictly reduces tail-item gradient variance and improves NDCG@K / Recall@K over IPS (alpha=0), DR (alpha=1), global scalar alpha, DRos (Su et al. 2020), and MRDR (Guo et al. 2021) when imputation quality is heterogeneous across head vs tail strata, while smoothly converging to alpha_l* -> 1 with zero degradation when imputation is uniformly accurate.",
+  "findings": [],
+  "next_step": "Run `./veriloop ideate workflow panel` for clean cold-start multi-model scoop & soundness review before piloting.",
+  "insightpro_provenance": {
+    "packet_sha256": "6892f8745032ee1751168b6219c1c118341f09e2e6afef41b2a077ff511a7c51",
+    "packet_path": "studies/ideate_5round_evolve/round_2_rec/stage1/insightpro_packet.json",
+    "problem_ids": [
+      "cross-domain-recommendation-P0002",
+      "cross-domain-recommendation-P0035"
+    ],
+    "insight_ids": [
+      "partial-feedback-bandits-I0522",
+      "bilevel-hypergradient-I0031"
+    ],
+    "packet_verified": true
+  },
+  "strict_novelty_audit": {
+    "strict_novelty": true,
+    "has_domain_physics_gap": true,
+    "classic_prior_count": 4,
+    "frontier_prior_count": 3,
+    "has_matched_control_plan": true,
+    "has_extrapolation_prediction": false
+  },
+  "evolution_priors_sha256": "8c9d6d254555d2a481ec32fec435afb6702781c00b2f50aa767572cadb8acd33",
+  "spec_sha256": "3f4ea26ac60c22aa9583e3849eefbef7418ff76d28fcb2b1095859e59d384ac7",
+  "needs_repair": false
+}

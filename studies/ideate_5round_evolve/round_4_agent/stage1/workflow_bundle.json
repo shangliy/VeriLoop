@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "query": "continual tool using LLM agent procedural skill memory stale preconditions negative transfer environment drift",
+  "cross_query": "design by contract precondition synthesis program verification counterexample guided refinement CEGAR",
+  "insightpro_packet_path": "insightpro_packet.json",
+  "insightpro_packet_sha256": "c48cb5aef418a581198a913ee0a642158ae3773b52a4a7c89e228258d1418a8e",
+  "primary_domain": "continual-learning",
+  "problem_ids": [
+    "continual-learning-P0192",
+    "continual-learning-P0535",
+    "continual-learning-P0457",
+    "continual-learning-P0054",
+    "continual-learning-P0341",
+    "continual-learning-P0442",
+    "continual-learning-P0132",
+    "continual-learning-P0196"
+  ],
+  "cross_domain_insight_ids": [
+    "constrained-learning-I0066",
+    "neural-formal-reasoning-I0101",
+    "formal-explanations-I0020",
+    "optimal-planning-heuristics-I0090",
+    "neural-formal-reasoning-I0032",
+    "game-equilibrium-computation-I0072",
+    "neural-formal-reasoning-I0099",
+    "neural-formal-reasoning-I0103",
+    "formal-argumentation-I0016",
+    "quantum-machine-learning-I0134",
+    "compositional-generalization-I0026",
+    "llm-code-generation-I0260"
+  ],
+  "topic_neighbors_path": null,
+  "cutoff": null,
+  "evolution_priors_sha256": "17675c8d1a127d676d4532b38185558a53b0804ccc6bec4d00eac84fbf238606",
+  "evolution_brief_path": "evolution_brief.md",
+  "stagnation_detected": false,
+  "bundle_sha256": "adadf3948a75860ee81937e2a7735fc1ad742812111e40898482c81699587976",
+  "created_at": "2026-12-20T22:59:25.099905+00:00"
+}

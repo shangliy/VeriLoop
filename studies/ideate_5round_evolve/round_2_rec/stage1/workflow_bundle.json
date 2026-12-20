@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "query": "multi stage cascade recommendation retrieval reranking objective misalignment selection bias",
+  "cross_query": "bilevel optimization importance sampling decision focused learning slate ranking",
+  "insightpro_packet_path": "insightpro_packet.json",
+  "insightpro_packet_sha256": "6892f8745032ee1751168b6219c1c118341f09e2e6afef41b2a077ff511a7c51",
+  "primary_domain": "cross-domain-recommendation",
+  "problem_ids": [
+    "cross-domain-recommendation-P0002",
+    "cross-domain-recommendation-P0017",
+    "cross-domain-recommendation-P0051",
+    "cross-domain-recommendation-P0067",
+    "cross-domain-recommendation-P0035",
+    "cross-domain-recommendation-P0071",
+    "cross-domain-recommendation-P0073",
+    "cross-domain-recommendation-P0061"
+  ],
+  "cross_domain_insight_ids": [
+    "graph-social-cf-I0069",
+    "partial-feedback-bandits-I0522",
+    "bilevel-hypergradient-I0041",
+    "partial-feedback-bandits-I0272",
+    "crowd-truth-inference-allocation-I0210",
+    "bilevel-hypergradient-I0031",
+    "equivariant-networks-I0061",
+    "rank-aggregation-I0091",
+    "vae-latent-space-I0078",
+    "ctr-prediction-I0206",
+    "off-policy-value-rl-I0170",
+    "retrieval-metric-hashing-I0173"
+  ],
+  "topic_neighbors_path": null,
+  "cutoff": null,
+  "evolution_priors_sha256": "8c9d6d254555d2a481ec32fec435afb6702781c00b2f50aa767572cadb8acd33",
+  "evolution_brief_path": "evolution_brief.md",
+  "stagnation_detected": false,
+  "bundle_sha256": "4941548989b10286564da1a80ebf223f254e9ba05d4c245e793f349d16606879",
+  "created_at": "2026-12-20T22:49:02.784926+00:00"
+}

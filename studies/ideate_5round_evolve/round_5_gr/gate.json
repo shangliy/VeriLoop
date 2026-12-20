@@ -1,0 +1,71 @@
+{
+  "status": "draft",
+  "task": "Eliminate cross-bucket embedding aliasing, enumeration-order sensitivity, and intra-bucket cold-start blindness caused by shared non-semantic disambiguation tokens (c_4) in Semantic-ID generative recommenders without introducing trainable per-item ID embedding tables.",
+  "bottleneck_object": "decoding_structure",
+  "baseline_operator": "TIGER/LETTER autoregressive Semantic-ID decoding appending a shared non-semantic integer collision counter c_L in {0..M_max-1} scored via a globally shared output embedding table W_col.",
+  "anti_wrapper_counterexample": {
+    "setup": "A Semantic-ID generative recommender (TIGER/LETTER) on Amazon Pet Supplies (15,203 items, K=64, 50.3% colliding items, raw intra-bucket cosine 0.9506) must disambiguate warm and newly onboarded cold-start items sharing the same 3-token prefix p=(c_1,c_2,c_3).",
+    "baseline_failure": "Shared c_4 classifier aliases item #k across 2,560 unrelated buckets (c_4=0 holds 66.6% of items) and assigns meaningless arbitrary counters to new cold-start items entering bucket p.",
+    "wrapper_failure": "A post-hoc reranker or popularity-sorted c_4 counter cannot provide zero-shot semantic discrimination for new items inside bucket p, while raw full-embedding dot products collapse siblings whose cosine similarity is 0.9506.",
+    "why_wrapper_fails": "Eliminating cross-bucket aliasing and intra-bucket anisotropy simultaneously requires replacing the shared c_4 softmax with bucket-local bilinear scoring over the already-computed, streaming-safe RQ-VAE quantization residual r(y) = e(y) - sum_{l=1}^{L-1} q_l(c_l)."
+  },
+  "explored_axes": 3,
+  "operator_moves": [
+    {
+      "axis": "decoding_index_rewrite",
+      "internal_operator": "Remove the shared non-semantic collision counter c_L and its classifier table W_col; at the leaf step l=L, score all items y in prefix bucket B(p) via bucket-local softmax over normalized frozen RQ-VAE quantization residuals r_hat(y)^T U h_{L-1} using a single learned projection matrix U in R^{d_r x d}.",
+      "replaced_or_removed_step": "Replaces the globally shared M_max-way collision-token output softmax W_col h_{L-1}.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Project each historical item's compressed quantization residual V r_hat(y_t) into the encoder input token stream in place of the non-semantic collision counter embedding E[c_L].",
+      "replaced_or_removed_step": "Replaces non-semantic collision-counter input embeddings in user history sequences.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Store low-dimensional fp16/int8 PCA-compressed quantization residuals r_hat(y) (d_r=32-64) strictly for colliding buckets (|B(p)| >= 2, zero bytes for singletons) with zero trainable per-item parameters or Adam optimizer state.",
+      "replaced_or_removed_step": "Replaces full-catalog trainable item-ID embedding tables and global MIPS search.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    }
+  ],
+  "selected_axis": "decoding_index_rewrite",
+  "selected_operator_class": "internal_operator",
+  "deployment_regime": "trainable",
+  "mechanism": "Replace the shared non-semantic collision-counter token c_L and its global softmax table W_col in Semantic-ID generative recommenders (TIGER/LETTER) with a single bucket-local Residual-Quantized Leaf Anchoring head (ResLeaf-GR). For every item y in a colliding prefix bucket B(p) (|B(p)|>=2), retain its frozen, streaming-safe RQ-VAE quantization residual r(y) = e(y) - sum_{l=1}^{L-1} q_l(c_l) (compressed to d_r=64 in fp16, zero trainable per-item parameters, zero bytes for singletons). At leaf decoding step L, score y in B(p) via P_theta(y|h,p) = softmax_B(p)(tau^{-1} r_hat(y)^T U h_{L-1}) and replace the history c_L token with V r_hat(y_t), achieving exact permutation invariance, zero cross-bucket aliasing, 3.28x higher measured intra-bucket effective rank than raw embeddings, and zero-shot cold-start disambiguation inside colliding buckets.",
+  "cheapest_rival": "Popularity-sorted c_4 collision counter, extra-level L=4 RQ-VAE codebook, and Bucket-Local Raw-Embedding Dot Product (using uncentered e(y) instead of quantization residual r(y) inside B(p)).",
+  "distinguishing_prediction": "On Amazon Reviews 2023 (Beauty, Sports, Toys, Electronics) and MovieLens-20M / KuaiRand under standard K=256 L=3+1 TIGER and LETTER backbones, ResLeaf-GR strictly outperforms arrival-order c_4, popularity-sorted c_4, extra-level L=4 RQ-VAE, random-orthogonal leaf anchors, and raw-embedding BucketDot on both Colliding-Bucket NDCG@10 and Cold-Start Intra-Bucket Recall@10 at equal or lower FLOPs and zero trainable per-item parameters.",
+  "findings": [],
+  "next_step": "Run `./veriloop ideate workflow panel` for clean cold-start multi-model scoop & soundness review before piloting.",
+  "insightpro_provenance": {
+    "packet_sha256": "407752b9839887c0ad20aac71e3b0fcd9c32421ea0fbbfdbbcfb787a0300d38f",
+    "packet_path": "studies/ideate_5round_evolve/round_5_gr/stage1/insightpro_packet.json",
+    "problem_ids": [
+      "generative-llm-rec-P0084",
+      "generative-llm-rec-P0032"
+    ],
+    "insight_ids": [
+      "entity-embedding-table-compression-I0016",
+      "neural-quantization-I0020"
+    ],
+    "packet_verified": true
+  },
+  "strict_novelty_audit": {
+    "strict_novelty": true,
+    "has_domain_physics_gap": true,
+    "classic_prior_count": 3,
+    "frontier_prior_count": 3,
+    "has_matched_control_plan": true,
+    "has_extrapolation_prediction": false
+  },
+  "evolution_priors_sha256": "6d14905b343f1185616f6bd617d38b10495d6d1c888087e8a79e4d1f31c2c4d4",
+  "spec_sha256": "cdf8b1c02ee13e57f0fac1c94a9101a07420cbccb680365d532210be94b4d459",
+  "needs_repair": false
+}

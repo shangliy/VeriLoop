@@ -1,0 +1,70 @@
+{
+  "status": "draft",
+  "task": "Suppress test-overfit reward hacking (hardcoded witness branches and specification gaming on visible unit tests) during multi-turn coding-agent RLVR (GRPO) without hidden test oracles or gameable LLM-as-a-judge critics.",
+  "bottleneck_object": "supervision_loss",
+  "baseline_operator": "Standard GRPO on coding agents assigning uniform binary reward R=1 to every rollout passing the visible test suite T_obs.",
+  "anti_wrapper_counterexample": {
+    "setup": "During GRPO training of a coding agent on MBPP/SWE tasks with a 3-test visible suite T_obs, rollout P_hack passes all 3 visible tests by inserting input-specific branches while rollout P_gen fixes the underlying algorithm and rollout P_edge adds a legitimate `if n == 0` guard.",
+    "baseline_failure": "Standard GRPO awards R=1 identically to P_hack and P_gen, reinforcing brittle test-overfit shortcuts that collapse on held-out EvalPlus/SWE hidden tests.",
+    "wrapper_failure": "A static post-hoc literal filter or singleton-branch ban either fails against obfuscated shortcuts (`hash(x)`) or falsely penalizes legitimate edge-case fix P_edge.",
+    "why_wrapper_fails": "Separating P_hack from both P_gen and P_edge without a hidden test oracle requires combining counterfactual AST branch-support ablation with cross-rollout differential behavioral agreement across GRPO's own passing rollouts on unlabeled type-preserving fuzzed inputs."
+  },
+  "explored_axes": 3,
+  "operator_moves": [
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Rewrite the GRPO group advantage reward for passing rollouts via conjunctive Patch-Support Differential Auditing: run counterfactual single-branch AST ablation on T_obs to flag singleton-supported branches and cross-execute GRPO's G_+ passing rollouts on unlabeled type-preserving fuzzed inputs U, down-weighting rollouts only when branch fragmentation or test-literal leakage coincides with differential behavioral disagreement.",
+      "replaced_or_removed_step": "Replaces uniform binary R=1 trajectory reward in coding-agent GRPO.",
+      "online_cost_delta": "higher",
+      "breaks_counterexample": true,
+      "operator_class": "unspecified"
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Move differential fuzzing and AST branch-support auditing into the existing asynchronous CPU sandbox verification worker so GPU policy rollout and gradient steps incur zero extra LLM forward passes.",
+      "replaced_or_removed_step": "Replaces GPU-heavy LLM-as-a-judge critics or extra LLM test-generation rollouts.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Extract internal activation probes for shortcut detection and project policy gradients orthogonal to deception directions.",
+      "replaced_or_removed_step": "Replaces unfiltered RLVR policy gradient updates.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": false,
+      "operator_class": "internal_operator"
+    }
+  ],
+  "selected_axis": "compute_placement_shift",
+  "selected_operator_class": "internal_operator",
+  "deployment_regime": "trainable",
+  "mechanism": "Embed oracle-free Patch-Support Differential Auditing (PSDA) inside the asynchronous CPU sandbox verifier of coding-agent GRPO (zero extra GPU/LLM forward passes). For each group of G rollouts where G_+ >= 2 pass visible tests T_obs, PSDA (1) performs counterfactual single-hunk AST branch ablation on each newly added guard in diff Delta P_i to measure its test-support set Supp(b_j) on T_obs, and (2) cross-executes the G_+ passing rollouts on unlabeled type-preserving fuzzed mutations U of T_obs inputs to compute median behavioral agreement MedAgree_U(P_i). Conjunctive GRPO reward shaping down-weights a passing rollout only when singleton branch support / test-literal leakage coincides with differential disagreement on U, eliminating false penalties on legitimate edge-case fixes while blocking both literal and obfuscated hacks.",
+  "cheapest_rival": "Static AST literal-overlap + diff-length penalty (zero extra sandbox executions) and CodeT-style majority voting over LLM-generated tests at matched compute budget.",
+  "distinguishing_prediction": "On Qwen-2.5-Coder-7B/14B trained with GRPO on EvalPlus (base tests T_obs -> 80x hidden EvalPlus T_hid), LiveCodeBench, and SWE-Gym, PSDA-GRPO cuts the visible-to-hidden pass@1 reward-hacking gap by >40% relative to standard GRPO, static AST literal penalties, and LLM-judge critics while preserving <2% false-positive penalty rate on verified legitimate edge-case fixes.",
+  "findings": [],
+  "next_step": "Run `./veriloop ideate workflow panel` for clean cold-start multi-model scoop & soundness review before piloting.",
+  "insightpro_provenance": {
+    "packet_sha256": "c48cb5aef418a581198a913ee0a642158ae3773b52a4a7c89e228258d1418a8e",
+    "packet_path": "studies/ideate_5round_evolve/round_4_agent/stage1/insightpro_packet.json",
+    "problem_ids": [
+      "continual-learning-P0192"
+    ],
+    "insight_ids": [
+      "formal-explanations-I0020",
+      "constrained-learning-I0066"
+    ],
+    "packet_verified": true
+  },
+  "strict_novelty_audit": {
+    "strict_novelty": true,
+    "has_domain_physics_gap": true,
+    "classic_prior_count": 3,
+    "frontier_prior_count": 4,
+    "has_matched_control_plan": true,
+    "has_extrapolation_prediction": false
+  },
+  "evolution_priors_sha256": "17675c8d1a127d676d4532b38185558a53b0804ccc6bec4d00eac84fbf238606",
+  "spec_sha256": "ac50c34700e0d037d93f40a71f42f079e492aca0c4cca6405f87bc6d6384417d",
+  "needs_repair": false
+}

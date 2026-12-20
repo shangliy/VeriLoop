@@ -1,0 +1,70 @@
+{
+  "status": "draft",
+  "task": "Eliminate both path-dependent ranking reversal (from local trie renormalization) and finite-beam dead-branch starvation (from unrenormalized beam search) when serving Semantic-ID generative recommenders under dynamic catalog filtering, stock-outs, and eligibility constraints.",
+  "bottleneck_object": "decoding_structure",
+  "baseline_operator": "Standard trie-constrained beam search using either local per-node logit renormalization (Mode B: mask invalid logits before log_softmax) or unrenormalized full-vocabulary log_softmax with post-hoc masking (Mode A).",
+  "anti_wrapper_counterexample": {
+    "setup": "A TIGER-style 4-level Semantic-ID recommender (K=256) trained on catalog trie T_train is served under a dynamic catalog filter T_serve subset T_train where prefix A loses 90% of its items to stock-out (q_2(A)=0.9) while prefix B retains 80% (q_2(B)=0.2).",
+    "baseline_failure": "Mode B locally renormalizes prefix A's surviving item by 10x, falsely reversing the ranking above higher-posterior items in B; Mode A keeps prefix A's full pre-filter mass at level 1, wasting finite beam slots B on heavily depleted subtrees while pruning viable prefixes.",
+    "wrapper_failure": "A post-hoc top-B reranker cannot recover high-posterior items already pruned at level 1-2 by finite beam search, nor can a static heuristic length penalty cancel path-dependent survival products.",
+    "why_wrapper_fails": "Recovering both exact catalog-conditioned leaf rankings and dead-branch-free beam expansion requires injecting a telescoping subtree-survival potential into intermediate beam scores that vanishes identically at every active leaf."
+  },
+  "explored_axes": 3,
+  "operator_moves": [
+    {
+      "axis": "decoding_index_rewrite",
+      "internal_operator": "Rewrite trie-constrained beam search decoding to score intermediate prefixes c_{1:l} (l<L) by unrenormalized log p_theta(c_{1:l}|h) + log S_bar(c_{1:l}) using a bottom-up trie survival table S_bar, while scoring leaves (l=L) with exact unrenormalized log p_theta(y|h) where log S_bar(c_{1:L})=0 identically.",
+      "replaced_or_removed_step": "Replaces both locally renormalized trie beam search (Mode B) and myopic unrenormalized beam search (Mode A).",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Train the decoder with trie-masked cross-entropy over T_train to eliminate static dead-branch leakage prior to serving.",
+      "replaced_or_removed_step": "Replaces unmasked full-vocabulary K-way cross-entropy during training.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": false,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Precompute the bottom-up marginal survival table S_bar across all trie nodes offline upon catalog refresh in O(|I|) time with optional O(|E_u|*L) per-query trie decrements for user-specific exclusions.",
+      "replaced_or_removed_step": "Replaces expensive widened beam decoding (2B-4B decoder forward passes) at serving time.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true,
+      "operator_class": "unspecified"
+    }
+  ],
+  "selected_axis": "decoding_index_rewrite",
+  "selected_operator_class": "internal_operator",
+  "deployment_regime": "training_free_whitebox",
+  "mechanism": "Rewrite trie-constrained Semantic-ID beam search decoding via a telescoping subtree-survival lookahead potential Phi(c_{1:l}) = log S_bar(c_{1:l}) precomputed in one O(|I|) bottom-up trie pass over the active catalog T_serve (plus O(|E_u|*L) decrements for per-user exclusions). Intermediate prefixes (l<L) are prioritized by unrenormalized log p_theta(c_{1:l}|h) + log S_bar(c_{1:l}), steering finite beam B away from depleted subtrees in exact expectation under history-independent depletion, while at every active leaf (l=L) Phi(c_{1:L})=0 identically so final leaf scores match the exact Bayes-optimal catalog-conditioned posterior log P*(y|h, y in T_serve) up to a user-only constant with zero retraining and zero extra decoder forward passes.",
+  "cheapest_rival": "Compute-matched widened unrenormalized beam search (Mode A at 2B beam width) and uniform-count subtree survival (S_unif counting surviving leaves without popularity prior weighting).",
+  "distinguishing_prediction": "Across Amazon Beauty, Sports, Toys, and MovieLens-1M with 4-level RQ-VAE Semantic IDs (TIGER and LETTER backbones) under 20%-60% clustered stock-out and user-exclusion filters, SurvBeam at beam width B strictly improves Exact-Top-K Oracle Recovery and NDCG@10 over Mode B (local renorm), Mode A (width B and compute-matched 2B), and uniform-count survival S_unif, with zero leaf ranking reversals relative to exhaustive catalog rescoring (B=|I|).",
+  "findings": [],
+  "next_step": "Run `./veriloop ideate workflow panel` for clean cold-start multi-model scoop & soundness review before piloting.",
+  "insightpro_provenance": {
+    "packet_sha256": "49341e1fccecb1afbf8995dc5efe7fd0d6fa3dced1b8e73a289a82ddd0358a00",
+    "packet_path": "studies/ideate_5round_evolve/round_3_gr/stage1/insightpro_packet.json",
+    "problem_ids": [
+      "generative-llm-rec-P0084",
+      "generative-llm-rec-P0006"
+    ],
+    "insight_ids": [
+      "decoding-objectives-I0061"
+    ],
+    "packet_verified": true
+  },
+  "strict_novelty_audit": {
+    "strict_novelty": true,
+    "has_domain_physics_gap": true,
+    "classic_prior_count": 3,
+    "frontier_prior_count": 3,
+    "has_matched_control_plan": true,
+    "has_extrapolation_prediction": false
+  },
+  "evolution_priors_sha256": "c4c6145ee7c0db927c8040f24556dab4f13b0f808fb2703075e09be26ad9da6d",
+  "spec_sha256": "77cd30f8c0204e49daa6fc535f80cb3bbbdba793640dddca40d60e942c5e105c",
+  "needs_repair": false
+}

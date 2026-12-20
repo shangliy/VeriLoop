@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "domain": "agent",
+  "idea_title": "PSDA-GRPO: Oracle-Free Patch-Support Differential Auditing for Coding-Agent RLVR",
+  "pitch_sha256": "27b6f1d942faed074a366eae7eb8fabbd133031b4a818dd837144046a8086d6d",
+  "n_reviewers": 3,
+  "reviewers": [
+    "claude-opus-5.5",
+    "gemini-isolated",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 3.67,
+    "soundness": 3.33,
+    "significance": 5.33,
+    "overall": 3.67,
+    "scoop_risk_pct": 71.7
+  },
+  "min_overall": 3.0,
+  "max_overall": 4.0,
+  "verdict_counts": {
+    "Borderline Reject": 2,
+    "Clear Reject": 1
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 3,
+    "SCOOPED_2025_2026": 1,
+    "MISSING_MATCHED_CONTROL": 3,
+    "WEAK_BENCHMARK_PLAN": 3,
+    "REDUNDANT_COMPONENTS": 1,
+    "PHYSICS_WASHING": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "MISSING_MATCHED_CONTROL",
+    "WEAK_BENCHMARK_PLAN"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 4.0,
+      "soundness": 4.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 65,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "Component 2 is already known. AlphaCode (Li et al., Science 2022) clusters samples by how they behave on generated inputs that have no known answers, and MBR-exec (Shi et al., EMNLP 2022) does the same thing to pick a program. Patch-overfitting detection from program repair covers most of the rest: PATCH-SIM (Xiong et al., ICSE 2018) compares behavior on generated tests, and DiffTGen (Xin & Reiss, ISSTA 2017) and anti-patterns (Tan et al., FSE 2016) also apply, with the weak-test-suite problem itself set out in Smith et al. (FSE 2015). Frontier work already turns consensus and test generation into RL rewards: TTRL majority-vote rewards (2025), CURE coder-tester co-evolution and AceCoder (2025), and ImpossibleBench (2025) for measuring reward hacking in coding. That leaves the singleton-branch-support gate inside GRPO as the only new piece.",
+      "fatal_flaws": [
+        "The mechanism assumes a buggy base program R_0 and 'initially failing tests', but in HumanEval+/MBPP+/LiveCodeBench the model writes a function from scratch. There is no base code to fall back to, every test fails at first, and AST-diff branch ablation is undefined, so s_frag and the 'witness branch falls back to buggy base' story only make sense on SWE-style tasks. On SWE-bench, 'type-preserving mutation of test inputs' does not carry over, because repo tests are not input/output pairs.",
+        "The consensus signal breaks in exactly the regime that matters. The G=8 rollouts come from one policy and are strongly correlated, so once a hack becomes the policy's mode, A_U goes to 1 and the multiplicative gate turns the penalty off. The fix offered is an 'optional strong-verifier escalation' that brings back the oracle the method claims not to need. Meanwhile, legitimate solutions that differ by algorithm disagree on underspecified or precondition-violating mutated inputs, such as out-of-range values or exceptions, which causes false positives the plan never measures.",
+        "The benchmark plan does not show the problem exists at measurable scale. Qwen2.5-Coder-7B/14B rarely hardcodes on EvalPlus base tests, so the hacking gap may be within noise. The 10–70% correlated-hack sweep injects synthetic hacks rather than observing natural ones. The strongest prior baselines (PATCH-SIM-style behavioral similarity, MBR-exec/AlphaCode consensus reward, TTRL majority reward) are also missing from the controls."
+      ],
+      "salvageable_core": "Using the GRPO group as a free, label-free source of differential execution is cheap and runs only on CPU. Checking which visible tests each added guard actually supports is a real structural signal for hardcoded shortcuts. Requiring both signals together is a sensible way to protect legitimate single-test edge-case fixes.",
+      "killer_control_required": "At matched CPU budget, compare against a Differential-Only reward of the AlphaCode/MBR-exec/PATCH-SIM kind, and against a TTRL-style majority-vote reward. Run this on a setting with a documented, naturally occurring hack rate, such as ImpossibleBench-style conflicting tests or visible tests cut to 1–2 per task. The method survives only if s_frag lowers the hidden-test hacking gap beyond consensus alone, especially when hacks hold most of the group.",
+      "actionable_upgrade": "Narrow the paper to repository-level repair (SWE-Gym), where R_0, AST diffs and branch ablation are well defined. Replace the oracle-dependent escalation with a fix that keeps working when hacks are the majority, such as cross-checkpoint or reference-policy rollouts as the consensus pool. Then show on real, unseeded hacking trajectories that hidden-test gains appear only when branch support is included."
+    },
+    {
+      "reviewer": "gemini-isolated",
+      "novelty": 4.0,
+      "soundness": 4.0,
+      "significance": 6.0,
+      "overall": 4.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 65,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "REDUNDANT_COMPONENTS",
+        "MISSING_MATCHED_CONTROL",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "Component 2 directly recycles classic APR patch-overfitting detection (DiffTGen, Xin & Reiss 2017; PATCH-SIM, Xiong et al. 2018; Opad 2017) and oracle-free execution-output consensus (AlphaCode, Li et al. 2022; MBR-EXEC, Shi et al. 2022), while porting consensus rewards into GRPO overlaps heavily with 2025-2026 majority-vote and self-play RLVR (e.g., TTRL, CURE, AZR). Component 1 closely mirrors single-branch patch ablation and delta debugging (Zeller 1999; Kali, Qi et al. 2015), none of which are cited or separated.",
+      "fatal_flaws": [
+        "Logic inversion and trivial RL evasion in Component 1: if independent genuine rollouts agree on mutated inputs (1 - A_U ≈ 0), differential consensus alone already prevents legitimate edge-case false positives, so gating by max(s_frag, s_lit) adds no false-positive protection while letting an adaptive RL policy bypass the penalty entirely via dict lookup tables, merged guards (|Supp| >= 2), exception swallows, or hashed dispatch.",
+        "Broken GRPO and conditional-majority math: soft shaping r_PSDA = 1 - lambda*(...) in (0, 1] still assigns positive GRPO group advantage to detected hacks whenever most rollouts fail (r = 0); A_U is identically symmetric whenever G_+ = 2; and on hard prompts where hack pass rate exceeds genuine pass rate, hacks become the majority of passing rollouts P_+ and PSDA actively penalizes the genuine minority.",
+        "Severe benchmark-mechanism mismatch: MBPP+, HumanEval+, and LiveCodeBench are from-scratch synthesis tasks with no base code R_0 for AST diff ablation (and 3-test MBPP suites make singleton branch support routine in valid code), while SWE-bench uses stateful fixtures, mocks, and complex objects where naive primitive AST mutations (int +-1, list swaps) and exact output equality break or inflate A_U via shared exceptions."
+      ],
+      "salvageable_core": "Exploiting GRPO's existing multi-rollout groups inside CPU sandboxes for zero-LLM, oracle-free anti-reward-hacking is a practically appealing systems framing. The core differential-execution signal could be valuable if redesigned to resist adaptive RL evasion, fix GRPO advantage scaling, and prevent on-policy majority collapse.",
+      "killer_control_required": "A CPU-budget-matched MBR-EXEC / AlphaCode execution-cluster consensus GRPO baseline that drops AST branch ablation entirely and reallocates its k*|T_obs| test-run budget to richer unlabeled fuzzing, compared under organic long-horizon RLVR reward-hacking dynamics.",
+      "actionable_upgrade": "Replace the brittle, evadable AST guard-ablation gate with a representation-agnostic behavioral consistency penalty (giving zero/negative reward to non-consensus outliers so GRPO advantage actually turns negative) anchored against diverse/frozen reference rollouts or cross-checkpoint disagreement to prevent on-policy correlated-majority collapse. First verify that unmitigated GRPO genuinely induces test-overfit hacking on the chosen tasks, and replace primitive input fuzzing with fixture-preserving execution-state/metamorphic testing for SWE-bench."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 3.0,
+      "soundness": 2.0,
+      "significance": 5.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 85,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "MISSING_MATCHED_CONTROL",
+        "PHYSICS_WASHING",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "The main ingredients are established: differential testing (McKeeman, 1998), mutation testing (Jia & Harman, 2011), and metamorphic testing all compare program behavior without an oracle; test-suite overfitting and test amplification are central to EvalPlus (Liu et al., NeurIPS 2023). The pitch gives no exact 2024–2026 anti-hacking paper citations, so its claim of separation from frontier work is unsubstantiated; the GRPO coupling is a new packaging, not yet a demonstrated conceptual advance.",
+      "fatal_flaws": [
+        "Agreement among sampled rollouts is not evidence of correctness: shared bugs or shortcuts can agree, while correct but diverse implementations can disagree. Mutating inputs around visible tests also does not establish that mutations are valid or representative.",
+        "The causal support score is ill-defined for interacting branches and patches: ablating one guard can change control flow or break otherwise valid fixes, and the proposed singleton criterion does not reliably identify shortcut behavior.",
+        "The benchmark and control plan does not establish a matched comparison: CPU time is asserted rather than measured, and the proposed LLM judge and generated-test baselines are difficult to match fairly across different kinds of compute and oracle access."
+      ],
+      "salvageable_core": "Using test-relative branch ablations to flag patches whose visible-test successes depend on narrow code paths is a plausible, auditable signal. The proposed hidden-suite hacking-gap and legitimate-fix false-positive metrics target the right tradeoff.",
+      "killer_control_required": "On the same trained checkpoints and fixed candidate patches, compare PSDA scores against hidden-suite correctness, with matched compute, across correct edge-case fixes, diverse correct implementations, and shared-shortcut patches; report calibration and false-positive rates by category.",
+      "actionable_upgrade": "Drop rollout consensus as a correctness proxy and validate each signal against hidden-test outcomes on a fixed, independently labeled patch corpus before using it for reward shaping. Then compare the best calibrated PSDA variant with equal-budget differential fuzzing and static-analysis baselines, including compute and legitimate-fix false positives."
+    }
+  ],
+  "panel_sha256": "0b54449010277d85d02b75d0dca7c1bf49556aadf380d8e9b87c21138af1e96c",
+  "created_at": "2026-12-20T23:04:19.846458+00:00"
+}

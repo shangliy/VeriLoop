@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "SurvBeam: Exact Leaf-Consistent Subtree-Survival Decoding for Dynamic Semantic-ID GR",
+  "pitch_sha256": "0810bfd9622f220c39f074073baf342387c1926c1c20a19ab58e470ebd56b59f",
+  "n_reviewers": 3,
+  "reviewers": [
+    "claude-opus-5.5",
+    "gemini-isolated",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 3.0,
+    "soundness": 4.0,
+    "significance": 4.0,
+    "overall": 3.33,
+    "scoop_risk_pct": 75.0
+  },
+  "min_overall": 2.0,
+  "max_overall": 4.0,
+  "verdict_counts": {
+    "Borderline Reject": 2,
+    "Clear Reject": 1
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 3,
+    "SCOOPED_2025_2026": 3,
+    "UNFALSIFIABLE_CLAIM": 1,
+    "MISSING_MATCHED_CONTROL": 3,
+    "WEAK_BENCHMARK_PLAN": 1,
+    "PHYSICS_WASHING": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "SCOOPED_2025_2026",
+    "MISSING_MATCHED_CONTROL"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 5.0,
+      "significance": 4.0,
+      "overall": 4.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 65,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "UNFALSIFIABLE_CLAIM",
+        "MISSING_MATCHED_CONTROL"
+      ],
+      "prior_art_overlap": "The core math is already established. Local renormalization under constraints is the label-bias problem (Lafferty et al. ICML 2001), and prefix scores corrected by expected future constraint satisfaction are A*-style lookahead (NeuroLogic A*esque, Lu et al. NAACL 2022; FUDGE, Yang & Klein NAACL 2021). The constraint-biased factorization p(prefix)*P(constraint satisfied | prefix) is exactly what Grammar-Aligned Decoding / ASAp (Park et al. NeurIPS 2024) and SMC constrained generation (Lew et al. 2023; Loula et al. ICLR 2025) formalize, so SurvBeam is a static, popularity-prior plug-in estimate of that known survival term, applied to Semantic-ID tries.",
+      "fatal_flaws": [
+        "The headline 'zero leaf-ranking distortion' guarantee is vacuous novelty. Mode A already has exactly this property, and SurvBeam only changes which prefixes survive pruning, so the claimed theoretical contribution reduces to 'Mode A is unbiased', which is trivially known.",
+        "The S̄ approximation replaces the query-conditional survival S_θ(c|h) with a population-popularity ratio. Proposition 2.2 requires both history-independent depletion AND p_θ(y|h,prefix) proportional to π(y) within each subtree, which contradicts the purpose of a personalized recommender. The 'exactness' therefore holds only in a regime where personalization is absent, and the heuristic is neither admissible nor bounded, so there is no search-optimality guarantee.",
+        "The practical magnitude of 'dead-branch starvation' is unestablished. With L=4 and B≥20, deep-trie GR beams rarely lose true positives at depth 1-2 unless depletion is extreme and clustered. The expected gains may be confined to the synthetic 40-60% clustered stock-out regime the authors themselves construct, which risks a benchmark tailored to the method.",
+        "The baseline set omits the obvious cheap competitors: (a) a query-conditional survival estimate from the model's own depth-ℓ marginals (one extra batched lookup), (b) Mode A with over-generation followed by filtering, and (c) SMC/ASAp-style reweighting. The compute-matched wider beam is the wrong axis, because SurvBeam costs nothing, so the real question is whether a smarter free heuristic beats a naive free one."
+      ],
+      "salvageable_core": "Clearly separating Mode A from Mode B in deployed GR serving, and documenting that the HuggingFace-default local renormalization inverts rankings under uneven catalog depletion, is a useful, reproducible, practitioner-relevant finding. The O(|E_u|·L) incremental survival table is genuinely deployable.",
+      "killer_control_required": "Swap S̄ for the oracle query-conditional survival S_θ(c_{1:ℓ}|h), computed exhaustively on the frozen checkpoint, and report the oracle-vs-S̄ gap together with the Mode-A-vs-oracle gap at B∈{10,20,50} under realistic (logged, not synthetic) stock-out traces. If Mode A at B=20 already recovers more than 98% of the exhaustive Top-10, the lookahead is unnecessary. If S̄ recovers little of the oracle's gain, the popularity proxy is the weak link.",
+      "actionable_upgrade": "Reframe the paper as an empirical audit of constrained-decoding bias in production GR, using real logged inventory and eligibility filters from a public or partner dataset rather than synthetic depletion. Then contribute a learned or amortized query-conditional survival estimator, for example reusing depth-ℓ logits aggregated over sibling subtrees, positioned explicitly against GAD/ASAp and SMC, with a bounded-error or admissibility result."
+    },
+    {
+      "reviewer": "gemini-isolated",
+      "novelty": 4.0,
+      "soundness": 4.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 65,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "Telescoping trie lookahead via bottom-up probability mass pushing is classic WFST log-semiring weight pushing and ASR language-model lookahead (Ortmanns et al., 1996; Mohri, 2002), while exact local-vs-global constrained decoding bias and telescoping prefix-survival potentials were formalized in Grammar-Aligned Decoding (Park et al., NeurIPS 2024) and Twisted SMC (Zhao et al., NeurIPS 2024; Loula et al., ICLR 2025). Within Semantic-ID generative recommendation, GRID (2025) and STATIC (2025-2026) already examine renormalized vs. unrenormalized trie decoding and vectorized dynamic catalog serving, leaving a thin novelty delta for a static unigram survival ratio.",
+      "fatal_flaws": [
+        "Conflates marginal-sum sampling with Top-K MAP retrieval and breaks admissibility: Proposition 2(2) treats the exact marginal survival sum p_theta(c_{1:l}|h) * S_theta(c_{1:l}|h) as optimal for Top-K beam search, whereas optimal pruning depends on the maximum surviving leaf; because static log S_bar(c_{1:l}) < 0 is history-blind and inadmissible, SurvBeam actively prunes a user's personalized #1 surviving item inside a heavily depleted cluster, contradicting the unrealistic history-independence assumption.",
+        "Algorithmic contribution is an incremental 2-line special case of classic WFST weight pushing and 2024-2025 survival-potential decoding: Proposition 1 is one line of Bayes' rule, Proposition 2(1) is the tautology log(1)=0, and using a static training-prior ratio fails to advance constrained decoding theory or GR modeling.",
+        "Per-user complexity and benchmark scale undermine the practical claims: O(|E_u|*L) ancestor decrements explode to O(|I|*L) per query under price-tier or attribute eligibility filters (breaking GPU-batched tries like STATIC and the <1% latency claim), while 3.7k-40k item catalogs (ML-1M, Amazon subsets) with K=256, L=4 yield sparse tries that barely stress dead-branch starvation and omit realistic popularity-correlated hot-item stock-outs."
+      ],
+      "salvageable_core": "Dynamic zero-retraining catalog filtering in Semantic-ID generative recommendation is a genuine production problem, and the diagnosis of Mode B's path-dependent rank inversions paired with an exact-oracle recovery benchmark is clean. Upgrading the static unigram heuristic to a query-conditioned, max-leaf-aware lookahead evaluated on dense million-scale tries could yield a strong applied-ML or RecSys contribution.",
+      "killer_control_required": "Zero-extra-forward-pass Mode B proposal (and alpha-interpolated Mode A/B proposal) followed by exact Mode A unrenormalized leaf rescoring, tested under realistic hot-item (popularity-correlated) stock-out and personalized brand-affinity depletion where a user's top item survives inside a 90%-depleted prefix.",
+      "actionable_upgrade": "Replace the static history-blind marginal sum S_bar with a query-conditioned max-leaf or calibrated survival-value lookahead (with explicit finite-beam Top-K regret or admissibility guarantees) that supports dynamic per-user predicates in GPU-batched tries without O(|E_u|*L) mutations. Benchmark on million-scale dense-trie catalogs (|I| >= 10^6, L >= 4-6) under hot-item and personalized-affinity stock-outs directly against Mode B + Mode A exact leaf rescoring."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 2.0,
+      "soundness": 3.0,
+      "significance": 3.0,
+      "overall": 2.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 95,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "PHYSICS_WASHING"
+      ],
+      "prior_art_overlap": "The core is exact conditional prefix mass: prefix probability times probability of eventual acceptance is the standard forward-backward/conditioning factorization, closely related to constrained decoding and label-bias corrections (Lafferty et al., 2001; De Cao et al., 2021, GENRE). The pitch gives no verifiable 2025–2026 citations, so its claimed frontier distinction is unsubstantiated; its empirical survival proxy also collapses to a static subtree-prior heuristic, not query-conditional survival.",
+      "fatal_flaws": [
+        "The claimed exactness is largely tautological: any prefix score adjustment that is zero at active leaves preserves completed-leaf scores, while the proposed survival estimate is not the query-conditional survival probability in Proposition 1.",
+        "No target-domain physics is modeled. Stock-outs and eligibility filters are catalog masks; calling subtree depletion a physics-native failure does not establish a physical mechanism.",
+        "The controls are not compute matched: width changes alter beam search work and candidate coverage, while comparisons against Mode B confound the scoring correction with the known ranking distortion. The setup also does not establish an oracle that is truly exhaustive over all active leaves under the stated decoder."
+      ],
+      "salvageable_core": "A cheap, leaf-neutral prefix heuristic for allocating finite beam capacity under dynamic catalog filtering is a sensible serving question. The uniform-depletion null case and explicit comparison to unrenormalized decoding provide useful falsification hooks.",
+      "killer_control_required": "On frozen models and identical filter instances, compare SurvBeam with Mode A using equal decoder-token evaluations and report exact active-catalog top-K recovery against exhaustive leaf scoring; include adversarial history-dependent removals to test whether the proxy helps beyond static subtree size or popularity.",
+      "actionable_upgrade": "Drop the exactness and physics framing, and present this as a finite-budget search heuristic with a clearly stated target: improved exact top-K recovery under dynamic masks. Establish gains over compute-matched Mode A and simple subtree-count/popularity heuristics across realistic, user-conditioned filters, then verify the effect on real serving traces."
+    }
+  ],
+  "panel_sha256": "3fc67a92f5be98967f9a9e5f1496785e4b4e6b9b4d2aab62d781ff28e14a00f6",
+  "created_at": "2026-12-20T22:58:42.859810+00:00"
+}

@@ -1,0 +1,679 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "continual tool using LLM agent procedural skill memory stale preconditions negative transfer environment drift",
+  "cross_query": "design by contract precondition synthesis program verification counterexample guided refinement CEGAR",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "continual-learning",
+      "name": "Continual learning and catastrophic forgetting",
+      "score": 1.001,
+      "counts": {
+        "problems": 196,
+        "insights": 246,
+        "papers": 1837,
+        "source_cards": 1837
+      }
+    },
+    {
+      "id": "agent-memory",
+      "name": "Agent memory and experience accumulation",
+      "score": 0.9386,
+      "counts": {
+        "problems": 72,
+        "insights": 85,
+        "papers": 375,
+        "source_cards": 375
+      }
+    },
+    {
+      "id": "tool-learning",
+      "name": "Learning tool use in LLMs",
+      "score": 0.896,
+      "counts": {
+        "problems": 34,
+        "insights": 22,
+        "papers": 203,
+        "source_cards": 203
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "continual-learning-P0192",
+      "kind": "problem",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "In continual classification, learning new knowledge and retaining old knowledge are coupled and constrained by shared parameter updates; task relations, network redundancy, and batch organization alter gradient interference, making forgetting dynamics difficult to control stably.",
+      "mechanism": "New and old tasks share parameters, task relations and network width alter representation overlap and available redundancy, and replay batches alter gradient proportions.",
+      "scope": "Continual classification with neural networks and its forgetting dynamics",
+      "paper_count": 254,
+      "supporting_papers": [
+        844,
+        5047,
+        13106,
+        16112,
+        19054,
+        25971,
+        26847,
+        27271
+      ]
+    },
+    {
+      "id": "continual-learning-P0535",
+      "kind": "problem",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "When historical validation data are unavailable and memory samples are limited, score scales for new and old classes in class-incremental classification are prone to imbalance; incomplete calibration signals may also cause the model to overfit old-class information.",
+      "mechanism": "Coverage of new and old validation data is insufficient, memory samples are correlated with the training process, and limited calibration signals are biased relative to the true class distribution.",
+      "scope": "Calibration for class-incremental image classification without old-class validation sets and with reliance on limited memory",
+      "paper_count": 199,
+      "supporting_papers": [
+        767,
+        15680,
+        16706,
+        17066,
+        17854,
+        19038,
+        25422,
+        25812
+      ]
+    },
+    {
+      "id": "continual-learning-P0457",
+      "kind": "problem",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "In replay-free class-incremental learning with vision Transformers, concatenating prompts with inputs causes attention sequences, prompt storage, and inference computation to grow with the number of tasks.",
+      "mechanism": "Additional prompt tokens enter the attention sequence, while prompt retrieval and composition overhead continually accumulates.",
+      "scope": "Replay-free class-incremental classification with vision Transformers.",
+      "paper_count": 128,
+      "supporting_papers": [
+        1553,
+        2489,
+        2762,
+        3654,
+        5074,
+        5869,
+        17382,
+        30494
+      ]
+    },
+    {
+      "id": "continual-learning-P0054",
+      "kind": "problem",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "In incremental medical image segmentation, new structures, new domains, or class refinements overwrite shared pixel representations, while limited historical supervision makes knowledge of old structures difficult to reuse.",
+      "mechanism": "Expansion of structures and domains induces representation updates, while spatial pixel relationships and label evolution cause conventional retention constraints to become mismatched.",
+      "scope": "Class-, structure-, and domain-incremental medical image segmentation.",
+      "paper_count": 72,
+      "supporting_papers": [
+        26748,
+        28343,
+        31988,
+        39377,
+        49246,
+        54563,
+        55962,
+        56262
+      ]
+    },
+    {
+      "id": "continual-learning-P0341",
+      "kind": "problem",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "In continual multi-domain visual question answering, distribution changes in new domains interfere with old-domain knowledge, making it difficult to balance model expansion and retention of old-domain capabilities.",
+      "mechanism": "New-domain updates change shared vision-language representations, while answering requirements and class distributions conflict across domains.",
+      "scope": "Visual question answering learned sequentially across multiple domains",
+      "paper_count": 69,
+      "supporting_papers": [
+        754,
+        2366,
+        3519,
+        3838,
+        15582,
+        17748,
+        18351,
+        19018
+      ]
+    },
+    {
+      "id": "continual-learning-P0442",
+      "kind": "problem",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "Online single-pass image classification struggles to establish stable representation geometry, and new-class features may be biased toward existing classes, causing representation underfitting, boundary confusion, and class imbalance.",
+      "mechanism": "Single-pass access impedes the formation of stable geometric structure, while class imbalance in streams biases feature updates toward existing classes.",
+      "scope": "Online continual image classification with limited episodic memory replay and prompt-based class-incremental classification.",
+      "paper_count": 60,
+      "supporting_papers": [
+        25542,
+        30540,
+        38608,
+        38775,
+        39076,
+        49902,
+        54055,
+        54422
+      ]
+    },
+    {
+      "id": "continual-learning-P0132",
+      "kind": "problem",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "Federated continual learning struggles to retain historical knowledge and control communication costs on dynamic heterogeneous data because updates conflict across clients and stages, and aggregation repeatedly overwrites the global model.",
+      "mechanism": "Gradient directions are inconsistent across clients and temporal stages, aggregation overwrites existing parameters, and communication budgets constrain coordination across clients.",
+      "scope": "Federated continual learning with non-IID data and tasks and data distributions that change over time",
+      "paper_count": 51,
+      "supporting_papers": [
+        32787,
+        39503,
+        44731,
+        53641,
+        53740,
+        54355,
+        55625,
+        65122
+      ]
+    },
+    {
+      "id": "continual-learning-P0196",
+      "kind": "problem",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "Semi-supervised continual language learning struggles to balance new-task learning and historical knowledge retention because limited annotations force models to rely on noisy pseudo-supervision, while the inability to revisit old texts leaves historical distributions unconstrained.",
+      "mechanism": "Pseudo-label errors contaminate current supervision, shared parameter updates alter old-task representations, and historical data cannot correct drift.",
+      "scope": "Semi-supervised continual language tasks with limited annotations and no ability to revisit historical texts",
+      "paper_count": 48,
+      "supporting_papers": [
+        1039,
+        3472,
+        5464,
+        26930,
+        58971,
+        59378,
+        61467,
+        63639
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "continual-learning-I0153",
+      "kind": "insight",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "In class-incremental image classification without task identifiers, explicitly handling task-assignment boundaries before making within-task class decisions is necessary for reliable global classification.",
+      "mechanism": "Decomposition into task-assignment prediction and conditional class prediction.",
+      "scope": "Class-incremental image classification without task identifiers at test time.",
+      "paper_count": 644,
+      "supporting_papers": [
+        3654,
+        5869,
+        13106,
+        15624,
+        15680,
+        16052,
+        16706,
+        16796
+      ]
+    },
+    {
+      "id": "continual-learning-I0155",
+      "kind": "insight",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "In continual adaptation of language models, cross-lingual forgetting constraints, language adapters, and task vectors can coordinate source-language fitting, knowledge retention, and low-resource transfer; effectiveness depends on language relatedness, resource scale, and adaptation quality.",
+      "mechanism": "Limiting losses in cross-lingual capabilities and combining parameters, adapters, prompts, or task vectors according to language relationships.",
+      "scope": "Continual adaptation and low-resource transfer for multilingual models and pretrained or instruction-fine-tuned language models.",
+      "paper_count": 170,
+      "supporting_papers": [
+        767,
+        844,
+        873,
+        1553,
+        1718,
+        1971,
+        2366,
+        2460
+      ]
+    },
+    {
+      "id": "continual-learning-I0335",
+      "kind": "insight",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "Diversity across successive training batches can help experience replay select more valuable samples, but effective replay also requires joint consideration of batch order, coverage, speed, and other statistical properties.",
+      "mechanism": "Memory selection based on diversity and informativeness.",
+      "scope": "Successive training batches and experience replay.",
+      "paper_count": 98,
+      "supporting_papers": [
+        16112,
+        25621,
+        26847,
+        37581,
+        38666,
+        55002,
+        55958,
+        56842
+      ]
+    },
+    {
+      "id": "continual-learning-I0464",
+      "kind": "insight",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "In continual semantic segmentation with class imbalance and unknown classes labeled as background, fair contrastive learning and visual grammar can simultaneously balance class features, discover unknown classes, and retain old classes.",
+      "mechanism": "Fair contrastive constraints and topological clustering assign unknown classes.",
+      "scope": "Continual semantic segmentation with class imbalance and multiple unknown classes uniformly labeled as background.",
+      "paper_count": 59,
+      "supporting_papers": [
+        26748,
+        28343,
+        39377,
+        49246,
+        54563,
+        55962,
+        56262,
+        57161
+      ]
+    },
+    {
+      "id": "continual-learning-I0431",
+      "kind": "insight",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "When federated continual learning encounters client heterogeneity and task drift, local memory, parameter isolation, drift-aware aggregation, and distillation at both ends can regulate adaptation to new tasks and historical retention.",
+      "mechanism": "Local memory, parameter decomposition, distillation at both ends, and drift-aware aggregation.",
+      "scope": "Federated class-incremental and domain-incremental learning, and federated continual learning of LLMs.",
+      "paper_count": 44,
+      "supporting_papers": [
+        32787,
+        39503,
+        44731,
+        53641,
+        53740,
+        54355,
+        55625,
+        65122
+      ]
+    },
+    {
+      "id": "continual-learning-I0463",
+      "kind": "insight",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "In incremental learning for multimodal models, freezing the shared vision-language backbone and configuring modality- or task-specific LoRA adapters, followed by restoring cross-modal alignment through replay, contrastive constraints, or weight reorganization, can expand modalities at low cost and reduce losses in foundational capabilities.",
+      "mechanism": "Freeze shared representations, use dedicated LoRA, and maintain alignment through replay or contrastive regularization.",
+      "scope": "Cross-modal incremental learning for LLaVA-style and biomedical vision-language models.",
+      "paper_count": 38,
+      "supporting_papers": [
+        5047,
+        5074,
+        54013,
+        55573,
+        61504,
+        67241,
+        67297,
+        69090
+      ]
+    },
+    {
+      "id": "continual-learning-I0500",
+      "kind": "insight",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "In low-rank continual adaptation of vision-language models, spectral energy concentration and conflicts with historical gradients exacerbate task interference; energy balancing, directional decoupling, and gradient orthogonality constraints can reduce forgetting.",
+      "mechanism": "Suppress spectral concentration in low-rank updates and reduce conflicts in gradient directions.",
+      "scope": "Sequential continual adaptation of vision-language models.",
+      "paper_count": 32,
+      "supporting_papers": [
+        16057,
+        17334,
+        17636,
+        56143,
+        85948,
+        95248,
+        95250,
+        98549
+      ]
+    },
+    {
+      "id": "continual-learning-I0010",
+      "kind": "insight",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "In image class-incremental object detection, preserving previous detection behavior and coordinating classification and localization of new classes can mitigate forgetting; teacher distillation is suitable when no old data are available, and proposal correction is suitable when few samples of new classes are available.",
+      "mechanism": "Supervision from historical behavior, teacher distillation, and region proposal classification correction.",
+      "scope": "Image class-incremental object detection and few-shot settings.",
+      "paper_count": 30,
+      "supporting_papers": [
+        16082,
+        17569,
+        19483,
+        25907,
+        26469,
+        42929,
+        50924,
+        52797
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "constrained-learning-I0066",
+      "kind": "insight",
+      "unit": "constrained-learning",
+      "unit_name": "Safe and constrained reinforcement learning and Lagrangian methods for constrained learning",
+      "statement": "For trained safety-critical DRL policies, formalizing behavioral properties and computing violation rates, followed by counterexample-guided repair or verification-feedback search, can identify and reduce dangerous behavior (ProVe, CEGAR, interval verification, CROP).",
+      "mechanism": "Check property violations using interval analysis, abstract reachability, search-based testing, or SMT, and feed counterexamples back into training or local repair.",
+      "scope": "Verification, evaluation, and repair of trained networks, including surgery and mapless navigation; results are limited by properties, input domains, and analysis methods and do not guarantee safety over the entire domain.",
+      "paper_count": 13,
+      "supporting_papers": [
+        39272,
+        173067,
+        177425,
+        355066,
+        372441,
+        372498,
+        423476,
+        428036
+      ]
+    },
+    {
+      "id": "neural-formal-reasoning-I0101",
+      "kind": "insight",
+      "unit": "neural-formal-reasoning",
+      "unit_name": "Neural theorem proving and formal verification",
+      "statement": "Distributed systems under formal specifications can be constructed through incremental joint synthesis of implementations and refinement proofs, using proofs, verification failures, and performance feedback to eliminate infeasible designs.",
+      "mechanism": "Retain proof obligations as intermediate states, trigger revisions upon local failures, and switch designs upon global failures.",
+      "scope": "Joint synthesis of formal distributed-system implementations, refinement proofs, and performance.",
+      "paper_count": 2,
+      "supporting_papers": [
+        41450,
+        204766
+      ]
+    },
+    {
+      "id": "formal-explanations-I0020",
+      "kind": "insight",
+      "unit": "formal-explanations",
+      "unit_name": "Formal minimal explanations and their computational complexity",
+      "statement": "Provable explanations for trees and tree ensembles diverge according to the target: minimum feature sets, maximum feature-interval coverage, reference-instance coverage, user preferences, or probabilistic sufficiency correspond respectively to MaxSAT/MIP and implicit hitting sets, CEGAR counterexample refinement, preference-majority reasons, and argumentation networks with sampling; coverage objectives are generally harder to solve than minimum-cardinality objectives.",
+      "mechanism": "Encode explanations over tree structures as optimization problems satisfying both prediction correctness and additional objectives, and solve and verify candidate explanations using MaxSAT/MIP, implicit hitting-set duality, counterexample-guided iteration, or Markov-network sampling.",
+      "scope": "Abductive and sufficient explanations for decision trees, random forests, boosting trees, and tree ensembles in classification and regression; coverage, preference, or probabilistic sufficiency is not equivalent to minimum-cardinality explanation; guarantees depend on the objective structure, counterexample generation, and sampling efficiency.",
+      "paper_count": 8,
+      "supporting_papers": [
+        38559,
+        39291,
+        42837,
+        44670,
+        214949,
+        357450,
+        422950,
+        428664
+      ]
+    },
+    {
+      "id": "optimal-planning-heuristics-I0090",
+      "kind": "insight",
+      "unit": "optimal-planning-heuristics",
+      "unit_name": "Optimal state-space planning: admissible heuristics and structured solving",
+      "statement": "When constructing pattern databases for probabilistic planning, adapting hill climbing and CEGAR pattern generation from classical planning into probabilistic pattern selection strategies, while satisfying properties such as convergence to the perfect value function in the limit, can outperform systematic enumeration and existing methods.",
+      "mechanism": "Generate probabilistic patterns through hill climbing or counterexample refinement to increase informativeness and establish convergence properties.",
+      "scope": "Pattern generation and selection for probabilistic PDB, rather than heuristic computation for a given pattern.",
+      "paper_count": 1,
+      "supporting_papers": [
+        372477
+      ]
+    },
+    {
+      "id": "neural-formal-reasoning-I0032",
+      "kind": "insight",
+      "unit": "neural-formal-reasoning",
+      "unit_name": "Neural theorem proving and formal verification",
+      "statement": "Candidates for loop invariants, termination bounds, and probabilistic expectation invariants can all be generated by LLMs or learned models and then filtered through formal verification, counterexamples, or bounded sampling; reranking candidates can prioritize verification of properties more likely to be correct, reducing verifier calls (iRank, CLN2INV, LIFT, Exist).",
+      "mechanism": "Learn representations associated with correctness or directly generate candidate properties, check them with formal verifiers, and iteratively revise candidates through counterexample-guided data augmentation and reranking.",
+      "scope": "Synthesis of loop invariants and termination bounds for deterministic programs and expectation invariants for probabilistic programs; bounded sampling does not guarantee completeness, and general function specification generation is excluded.",
+      "paper_count": 9,
+      "supporting_papers": [
+        45000,
+        72669,
+        100640,
+        100733,
+        180644,
+        181387,
+        184684,
+        251383
+      ]
+    },
+    {
+      "id": "game-equilibrium-computation-I0072",
+      "kind": "insight",
+      "unit": "game-equilibrium-computation",
+      "unit_name": "Computation and complexity of game equilibria",
+      "statement": "Finite-state generalized policies in restricted Golog can be transformed into winningness verification in the situation calculus, with counterexample-guided local search used to find proof invariants, but completeness is not guaranteed on complex instances.",
+      "mechanism": "Iteratively revise candidate invariants using counterexamples.",
+      "scope": "Automatic verification of given generalized policies, rather than policy synthesis from scratch.",
+      "paper_count": 1,
+      "supporting_papers": [
+        37439
+      ]
+    },
+    {
+      "id": "neural-formal-reasoning-I0099",
+      "kind": "insight",
+      "unit": "neural-formal-reasoning",
+      "unit_name": "Neural theorem proving and formal verification",
+      "statement": "Reactive hardware circuit synthesis can use reasoning models to generate candidate implementations and feed model-checking counterexample traces back to the models for iterative repair, with formal verification ultimately guaranteeing that checked instances satisfy their specifications.",
+      "mechanism": "Generate Verilog, drive repairs with model-checking counterexamples, and repeatedly verify.",
+      "scope": "Reactive hardware implementation from TLSF or natural-language requirements; the fidelity of natural-language specifications requires separate verification.",
+      "paper_count": 2,
+      "supporting_papers": [
+        188433,
+        204198
+      ]
+    },
+    {
+      "id": "neural-formal-reasoning-I0103",
+      "kind": "insight",
+      "unit": "neural-formal-reasoning",
+      "unit_name": "Neural theorem proving and formal verification",
+      "statement": "Reactive controller synthesis modulo theories can predict and verify theory tautologies in parameterized specifications in batches, reducing counterexample analysis and refinement iterations while preserving SMT-certified soundness.",
+      "mechanism": "Learn re-instantiable tautologies from specification templates and inject them into CEGRES after SMT verification.",
+      "scope": "CEGRES controller synthesis under LTLt specifications, excluding synthesis of Verilog reactive hardware implementations.",
+      "paper_count": 1,
+      "supporting_papers": [
+        206224
+      ]
+    },
+    {
+      "id": "formal-argumentation-I0016",
+      "kind": "insight",
+      "unit": "formal-argumentation",
+      "unit_name": "Formal argumentation",
+      "statement": "In frameworks where only partial attacks or partial arguments are given, conclusions can be provided at different levels of granularity: candidate-extension verification is Σ₂ᴾ-complete, single-argument acceptance can be decided through SAT counterexample-guided refinement or epistemic logic model checking, and the proportion of completions provides a finer quantitative characterization than existence or universality.",
+      "mechanism": "Formalizes structural uncertainty as quantification or counting over a set of completions, and solves it using counterexample-guided abstraction, SAT/model checking, and proportion statistics.",
+      "scope": "Extension verification and acceptance determination in incomplete AFs (iAFs and dependency-based iAFs); distinct from controllability in control frameworks and from numerical inference in probabilistic argumentation.",
+      "paper_count": 7,
+      "supporting_papers": [
+        35712,
+        38524,
+        43746,
+        311213,
+        311253,
+        415355,
+        420584
+      ]
+    },
+    {
+      "id": "quantum-machine-learning-I0134",
+      "kind": "insight",
+      "unit": "quantum-machine-learning",
+      "unit_name": "Trainability and hybrid architectures in quantum machine learning",
+      "statement": "Quantum program generation under strict physical and topological constraints should incorporate verification and structural constraints during generation to narrow the effective design space, but general benefits remain to be validated.",
+      "mechanism": "Verifiers, topology masks, and hierarchical constraints move semantic checks earlier.",
+      "scope": "Quantum program and circuit synthesis; limited by verifier quality and scalability.",
+      "paper_count": 1,
+      "supporting_papers": [
+        101743
+      ]
+    },
+    {
+      "id": "compositional-generalization-I0026",
+      "kind": "insight",
+      "unit": "compositional-generalization",
+      "unit_name": "Compositional generalization",
+      "statement": "In rule or concept induction from a small number of examples, an LLM can generate candidate hypotheses in natural language or program form and filter them through symbolic execution, cross-example validation, Bayesian weighting, or simplicity priors to recover generalizable rules; however, pretraining priors may override examples, and search and verification costs are high (Guess-and-Check, MoC, HypoGeniC).",
+      "mechanism": "Combine hypothesis generation with external verification or prior weighting to eliminate candidates that are inconsistent with examples or overly complex.",
+      "scope": "Few-shot program synthesis, instruction induction, symbolic concept learning, and real-world inductive reasoning; depends on a verifiable hypothesis space.",
+      "paper_count": 14,
+      "supporting_papers": [
+        5257,
+        59493,
+        67166,
+        171446,
+        178225,
+        192940,
+        194506,
+        202839
+      ]
+    },
+    {
+      "id": "llm-code-generation-I0260",
+      "kind": "insight",
+      "unit": "llm-code-generation",
+      "unit_name": "LLM code generation with execution/rendering feedback",
+      "statement": "In formally verified code generation, jointly planning programs and proofs, generating complete specifications from scratch, and using verifier-driven closed-loop self-improvement can improve solve rates and reduce the cost of alternating program and proof repairs (P³, StarVerus, PSV).",
+      "mechanism": "Shared planning, contract alignment, and proof repair, with reliable verifiers filtering examples and solve rates guiding difficulty adjustment.",
+      "scope": "Program and proof generation checkable by verifiers in Dafny, Verus, Lean, and similar systems.",
+      "paper_count": 6,
+      "supporting_papers": [
+        89578,
+        101956,
+        177965,
+        201950,
+        252543,
+        282838
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "844",
+      "title": "Lifelong Learning of Hate Speech Classification on Social Media",
+      "year": 2021,
+      "arxiv": "2106.02821",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/844",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Existing work on automated hate speech classification assumes that the dataset is fixed and the classes are pre-defined. However, the amount of data in social media increases every day, and the hot topics changes rapidly, requiring the classifiers to be able to continuously adapt to new data without forgetting the previously learned knowledge. This ability, referred to as lifelong learning, is crucial for the real-wo"
+    },
+    {
+      "paper_id": "5047",
+      "title": "Efficient Prompting for Continual Adaptation to Missing Modalities",
+      "year": 2025,
+      "arxiv": "2503.00528",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5047",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Missing modality issues are common in real-world applications, arising from factors such as equipment failures and privacy concerns. When fine-tuning pre-trained models on downstream datasets with missing modalities, performance can degrade significantly. Current methods often aggregate various missing cases to train recovery modules or align multimodal features, resulting in suboptimal performance, high computationa"
+    },
+    {
+      "paper_id": "13106",
+      "title": "Network Adaptation Strategies for Learning New Classes without Forgetting the Original Ones",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/13106",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We address the problem of adding new classes to an existing classifier without hurting the original classes, when no access is allowed to any sample from the original classes. This problem arises frequently since models are often shared without their training data, due to privacy and data ownership concerns. We propose an easy-to-use approach that modifies the original classifier by retraining a suitable subset of la"
+    },
+    {
+      "paper_id": "16112",
+      "title": "Learning a Low-Rank Feature Representation: Achieving Better Trade-Off\n  between Stability and Plasticity in Continual Learning",
+      "year": 2024,
+      "arxiv": "2312.08740",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/16112",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In continual learning, networks confront a trade-off between stability and plasticity when trained on a sequence of tasks. To bolster plasticity without sacrificing stability, we propose a novel training algorithm called LRFR. This approach optimizes network parameters in the null space of the past tasks' feature representation matrix to guarantee the stability. Concurrently, we judiciously select only a subset of ne"
+    },
+    {
+      "paper_id": "19054",
+      "title": "Online Continual Learning Using Enhanced Random Vector Functional Link Networks",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/19054",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We propose an online continual learning algorithm based on an enhanced Random Vector Functional Link Network (OCL-eRVFL), that learns a sequence of tasks continually, where each task is defined by streaming data with each sample arriving once and only once. As data for a new task in domain incremental or class incremental setting streams in, the output weights of an eRVFL is updated through Recursive least squares, s"
+    },
+    {
+      "paper_id": "25971",
+      "title": "Online Contrastive Continual Learning with Hard Negative Samples",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/25971",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Online continual learning (OCL) is a strict setting of continual learning (CL), where the OCL agent faces a never-ending data stream and encounters each new sample only once. An OCL agent suffers more serious catastrophic forgetting (i.e., forgetting previous knowledge of old classes) than a CL agent. Existing OCL methods leverage the contrastive-based losses to improve the classifier’s ability against forgetting. Ho"
+    },
+    {
+      "paper_id": "26847",
+      "title": "Less Over More: Interference Sample Gradient Purification For Parallel Continual Learning",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/26847",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The goal of Parallel Continual Learning (PCL) is to continually learn multi-task from new data stream and complete the corresponding tasks. Previous research on PCL ignored inter-task interference, which may hinder knowledge transfer and exacerbate catastrophic forgetting. Therefore, in this paper, we investigate the interference problem of PCL in dynamic multi-task scenarios. First, we construct Global Discriminatio"
+    },
+    {
+      "paper_id": "27271",
+      "title": "kNN-CL: Enhancing Continual Learning with Nearest Neighbor Retrieval",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/27271",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Continual learning aims to learn new tasks sequentially without forgetting previously acquired knowledge. However, catastrophic forgetting remains a significant challenge. In this paper, we introduce kNN-CL, a simple yet effective approach that harnesses k-nearest neighbors (kNN) to mitigate forgetting in continual learning. Specifically, kNN-CL identifies the k most similar instances (key-value pairs) from the previ"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=continual+tool+using+LLM+agent+procedural+skill+memory+stale+preconditions+negative+transfer+environment+drift&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/continual-learning/overview?limit=8",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=design+by+contract+precondition+synthesis+program+verification+counterexample+guided+refinement+CEGAR&kind=insight&mode=any&limit=24",
+      "status": 200,
+      "count": 24
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 8
+    }
+  ],
+  "packet_sha256": "c48cb5aef418a581198a913ee0a642158ae3773b52a4a7c89e228258d1418a8e",
+  "fetched_at": "2026-12-20T22:59:25.098149+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: continual tool using LLM agent procedural skill memory stale preconditions negative transfer environment drift\n- Primary Domain(s): continual-learning (Continual learning and catastrophic forgetting), agent-memory (Agent memory and experience accumulation), tool-learning (Learning tool use in LLMs)\n- Packet SHA-256: c48cb5aef418a581198a913ee0a642158ae3773b52a4a7c89e228258d1418a8e\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [continual-learning-P0192] (continual-learning, papers=254): In continual classification, learning new knowledge and retaining old knowledge are coupled and constrained by shared parameter updates; task relations, network redundancy, and batch organization alter gradient interference, making forgetting dynamics difficult to control stably.\n  Obstacle/Mechanism: New and old tasks share parameters, task relations and network width alter representation overlap and available redundancy, and replay batches alter gradient proportions.\n- [continual-learning-P0535] (continual-learning, papers=199): When historical validation data are unavailable and memory samples are limited, score scales for new and old classes in class-incremental classification are prone to imbalance; incomplete calibration signals may also cause the model to overfit old-class information.\n  Obstacle/Mechanism: Coverage of new and old validation data is insufficient, memory samples are correlated with the training process, and limited calibration signals are biased relative to the true class distribution.\n- [continual-learning-P0457] (continual-learning, papers=128): In replay-free class-incremental learning with vision Transformers, concatenating prompts with inputs causes attention sequences, prompt storage, and inference computation to grow with the number of tasks.\n  Obstacle/Mechanism: Additional prompt tokens enter the attention sequence, while prompt retrieval and composition overhead continually accumulates.\n- [continual-learning-P0054] (continual-learning, papers=72): In incremental medical image segmentation, new structures, new domains, or class refinements overwrite shared pixel representations, while limited historical supervision makes knowledge of old structures difficult to reuse.\n  Obstacle/Mechanism: Expansion of structures and domains induces representation updates, while spatial pixel relationships and label evolution cause conventional retention constraints to become mismatched.\n- [continual-learning-P0341] (continual-learning, papers=69): In continual multi-domain visual question answering, distribution changes in new domains interfere with old-domain knowledge, making it difficult to balance model expansion and retention of old-domain capabilities.\n  Obstacle/Mechanism: New-domain updates change shared vision-language representations, while answering requirements and class distributions conflict across domains.\n- [continual-learning-P0442] (continual-learning, papers=60): Online single-pass image classification struggles to establish stable representation geometry, and new-class features may be biased toward existing classes, causing representation underfitting, boundary confusion, and class imbalance.\n  Obstacle/Mechanism: Single-pass access impedes the formation of stable geometric structure, while class imbalance in streams biases feature updates toward existing classes.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [constrained-learning-I0066] (from constrained-learning / Safe and constrained reinforcement learning and Lagrangian methods for constrained learning, papers=13): For trained safety-critical DRL policies, formalizing behavioral properties and computing violation rates, followed by counterexample-guided repair or verification-feedback search, can identify and reduce dangerous behavior (ProVe, CEGAR, interval verification, CROP).\n  Transferable Mechanism: Check property violations using interval analysis, abstract reachability, search-based testing, or SMT, and feed counterexamples back into training or local repair.\n- [neural-formal-reasoning-I0101] (from neural-formal-reasoning / Neural theorem proving and formal verification, papers=2): Distributed systems under formal specifications can be constructed through incremental joint synthesis of implementations and refinement proofs, using proofs, verification failures, and performance feedback to eliminate infeasible designs.\n  Transferable Mechanism: Retain proof obligations as intermediate states, trigger revisions upon local failures, and switch designs upon global failures.\n- [formal-explanations-I0020] (from formal-explanations / Formal minimal explanations and their computational complexity, papers=8): Provable explanations for trees and tree ensembles diverge according to the target: minimum feature sets, maximum feature-interval coverage, reference-instance coverage, user preferences, or probabilistic sufficiency correspond respectively to MaxSAT/MIP and implicit hitting sets, CEGAR counterexample refinement, preference-majority reasons, and argumentation networks with sampling; coverage objectives are generally harder to solve than minimum-cardinality objectives.\n  Transferable Mechanism: Encode explanations over tree structures as optimization problems satisfying both prediction correctness and additional objectives, and solve and verify candidate explanations using MaxSAT/MIP, implicit hitting-set duality, counterexample-guided iteration, or Markov-network sampling.\n- [optimal-planning-heuristics-I0090] (from optimal-planning-heuristics / Optimal state-space planning: admissible heuristics and structured solving, papers=1): When constructing pattern databases for probabilistic planning, adapting hill climbing and CEGAR pattern generation from classical planning into probabilistic pattern selection strategies, while satisfying properties such as convergence to the perfect value function in the limit, can outperform systematic enumeration and existing methods.\n  Transferable Mechanism: Generate probabilistic patterns through hill climbing or counterexample refinement to increase informativeness and establish convergence properties.\n- [neural-formal-reasoning-I0032] (from neural-formal-reasoning / Neural theorem proving and formal verification, papers=9): Candidates for loop invariants, termination bounds, and probabilistic expectation invariants can all be generated by LLMs or learned models and then filtered through formal verification, counterexamples, or bounded sampling; reranking candidates can prioritize verification of properties more likely to be correct, reducing verifier calls (iRank, CLN2INV, LIFT, Exist).\n  Transferable Mechanism: Learn representations associated with correctness or directly generate candidate properties, check them with formal verifiers, and iteratively revise candidates through counterexample-guided data augmentation and reranking.\n- [game-equilibrium-computation-I0072] (from game-equilibrium-computation / Computation and complexity of game equilibria, papers=1): Finite-state generalized policies in restricted Golog can be transformed into winningness verification in the situation calculus, with counterexample-guided local search used to find proof invariants, but completeness is not guaranteed on complex instances.\n  Transferable Mechanism: Iteratively revise candidate invariants using counterexamples.\n- [neural-formal-reasoning-I0099] (from neural-formal-reasoning / Neural theorem proving and formal verification, papers=2): Reactive hardware circuit synthesis can use reasoning models to generate candidate implementations and feed model-checking counterexample traces back to the models for iterative repair, with formal verification ultimately guaranteeing that checked instances satisfy their specifications.\n  Transferable Mechanism: Generate Verilog, drive repairs with model-checking counterexamples, and repeatedly verify.\n- [neural-formal-reasoning-I0103] (from neural-formal-reasoning / Neural theorem proving and formal verification, papers=1): Reactive controller synthesis modulo theories can predict and verify theory tautologies in parameterized specifications in batches, reducing counterexample analysis and refinement iterations while preserving SMT-certified soundness.\n  Transferable Mechanism: Learn re-instantiable tautologies from specification templates and inject them into CEGRES after SMT verification.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

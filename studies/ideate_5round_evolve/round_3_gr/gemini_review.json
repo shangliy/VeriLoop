@@ -1,0 +1,24 @@
+{
+  "reviewer": "gemini-isolated",
+  "novelty": 4,
+  "soundness": 4,
+  "significance": 5,
+  "overall": 4,
+  "verdict": "Borderline Reject",
+  "scoop_risk_pct": 65,
+  "failure_tags": [
+    "SCOOPED_CLASSIC",
+    "SCOOPED_2025_2026",
+    "MISSING_MATCHED_CONTROL",
+    "WEAK_BENCHMARK_PLAN"
+  ],
+  "prior_art_overlap": "Telescoping trie lookahead via bottom-up probability mass pushing is classic WFST log-semiring weight pushing and ASR language-model lookahead (Ortmanns et al., 1996; Mohri, 2002), while exact local-vs-global constrained decoding bias and telescoping prefix-survival potentials were formalized in Grammar-Aligned Decoding (Park et al., NeurIPS 2024) and Twisted SMC (Zhao et al., NeurIPS 2024; Loula et al., ICLR 2025). Within Semantic-ID generative recommendation, GRID (2025) and STATIC (2025-2026) already examine renormalized vs. unrenormalized trie decoding and vectorized dynamic catalog serving, leaving a thin novelty delta for a static unigram survival ratio.",
+  "fatal_flaws": [
+    "Conflates marginal-sum sampling with Top-K MAP retrieval and breaks admissibility: Proposition 2(2) treats the exact marginal survival sum p_theta(c_{1:l}|h) * S_theta(c_{1:l}|h) as optimal for Top-K beam search, whereas optimal pruning depends on the maximum surviving leaf; because static log S_bar(c_{1:l}) < 0 is history-blind and inadmissible, SurvBeam actively prunes a user's personalized #1 surviving item inside a heavily depleted cluster, contradicting the unrealistic history-independence assumption.",
+    "Algorithmic contribution is an incremental 2-line special case of classic WFST weight pushing and 2024-2025 survival-potential decoding: Proposition 1 is one line of Bayes' rule, Proposition 2(1) is the tautology log(1)=0, and using a static training-prior ratio fails to advance constrained decoding theory or GR modeling.",
+    "Per-user complexity and benchmark scale undermine the practical claims: O(|E_u|*L) ancestor decrements explode to O(|I|*L) per query under price-tier or attribute eligibility filters (breaking GPU-batched tries like STATIC and the <1% latency claim), while 3.7k-40k item catalogs (ML-1M, Amazon subsets) with K=256, L=4 yield sparse tries that barely stress dead-branch starvation and omit realistic popularity-correlated hot-item stock-outs."
+  ],
+  "salvageable_core": "Dynamic zero-retraining catalog filtering in Semantic-ID generative recommendation is a genuine production problem, and the diagnosis of Mode B's path-dependent rank inversions paired with an exact-oracle recovery benchmark is clean. Upgrading the static unigram heuristic to a query-conditioned, max-leaf-aware lookahead evaluated on dense million-scale tries could yield a strong applied-ML or RecSys contribution.",
+  "killer_control_required": "Zero-extra-forward-pass Mode B proposal (and alpha-interpolated Mode A/B proposal) followed by exact Mode A unrenormalized leaf rescoring, tested under realistic hot-item (popularity-correlated) stock-out and personalized brand-affinity depletion where a user's top item survives inside a 90%-depleted prefix.",
+  "actionable_upgrade": "Replace the static history-blind marginal sum S_bar with a query-conditioned max-leaf or calibrated survival-value lookahead (with explicit finite-beam Top-K regret or admissibility guarantees) that supports dynamic per-user predicates in GPU-batched tries without O(|E_u|*L) mutations. Benchmark on million-scale dense-trie catalogs (|I| >= 10^6, L >= 4-6) under hot-item and personalized-affinity stock-outs directly against Mode B + Mode A exact leaf rescoring."
+}

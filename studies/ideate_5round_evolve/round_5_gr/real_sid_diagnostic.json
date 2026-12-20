@@ -1,0 +1,45 @@
+{
+  "ml1m_bundle.pt": {
+    "num_items": 3416,
+    "codebook_size": 16,
+    "max_c4": 15,
+    "num_3token_buckets": 1664,
+    "colliding_buckets": 812,
+    "colliding_items": 2564,
+    "colliding_item_frac": 0.7506,
+    "mean_colliding_bucket_size": 3.16,
+    "c4_eq_0_frac": 0.4871,
+    "c4_ge_5_frac": 0.0542
+  },
+  "amazon_mi_bundle.pt": {
+    "num_items": 8074,
+    "codebook_size": 16,
+    "max_c4": 64,
+    "num_3token_buckets": 1752,
+    "colliding_buckets": 1192,
+    "colliding_items": 7514,
+    "colliding_item_frac": 0.9306,
+    "mean_colliding_bucket_size": 6.3,
+    "c4_eq_0_frac": 0.217,
+    "c4_ge_5_frac": 0.3844
+  },
+  "amazon_pet_k64_bundle.pt": {
+    "num_items": 15203,
+    "codebook_size": 64,
+    "max_c4": 33,
+    "num_3token_buckets": 10122,
+    "colliding_buckets": 2560,
+    "colliding_items": 7641,
+    "colliding_item_frac": 0.5026,
+    "mean_colliding_bucket_size": 2.98,
+    "c4_eq_0_frac": 0.6658,
+    "c4_ge_5_frac": 0.0447
+  },
+  "amazon_pet_k64_geometry": {
+    "buckets_size_ge_4": 532,
+    "raw_intra_bucket_cosine_mean": 0.9506,
+    "residual_intra_bucket_cosine_mean": -0.2365,
+    "raw_effective_rank_mean": 1.24,
+    "residual_effective_rank_mean": 4.07
+  }
+}

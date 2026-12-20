@@ -1,0 +1,651 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "multi stage cascade recommendation retrieval reranking objective misalignment selection bias",
+  "cross_query": "bilevel optimization importance sampling decision focused learning slate ranking",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "cross-domain-recommendation",
+      "name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "score": 1.0024,
+      "counts": {
+        "problems": 74,
+        "insights": 62,
+        "papers": 391,
+        "source_cards": 391
+      }
+    },
+    {
+      "id": "neural-text-retrieval-representation",
+      "name": "Neural text retrieval, ranking and document representation",
+      "score": 0.929,
+      "counts": {
+        "problems": 266,
+        "insights": 239,
+        "papers": 1534,
+        "source_cards": 1532
+      }
+    },
+    {
+      "id": "rank-aggregation",
+      "name": "Rank aggregation and statistical modeling of ranking data",
+      "score": 0.9171,
+      "counts": {
+        "problems": 68,
+        "insights": 62,
+        "papers": 189,
+        "source_cards": 189
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "cross-domain-recommendation-P0002",
+      "kind": "problem",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "Cross-domain and multi-domain recommendation lack sufficient preference supervision when target interactions are sparse or absent, and feedback acquisition is constrained; auxiliary evidence such as cross-domain behavior and external knowledge also exhibits distributional and semantic differences and complementarity, making it difficult to fully exploit.",
+      "mechanism": "Limited target interactions cannot independently constrain preference and representation learning, and new entities further reduce available evidence; semantic and behavioral differences between source and target weaken the applicability of auxiliary-domain evidence.",
+      "scope": "Sparse cross-platform recommendation, user and item cold start, zero-shot target-domain recommendation, recommendation in emerging scenarios, and data sparsity and cold start in video recommendation.",
+      "paper_count": 54,
+      "supporting_papers": [
+        8366,
+        26819,
+        36750,
+        37775,
+        41192,
+        41224,
+        67418,
+        137850
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-P0017",
+      "kind": "problem",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "Cross-domain and multi-domain recommendation struggle to identify genuinely beneficial transferable preferences; shared interests, domain characteristics, and unstable details are intertwined, and indiscriminate sharing can harm target-domain performance.",
+      "mechanism": "Sparse observations and domain differences make shared and domain-specific preferences difficult to distinguish, allowing irrelevant details into user representations, while excessive invariance discards useful domain-specific information.",
+      "scope": "Preference transfer across and among domains, including video recommendation across multiple websites, recommendation with multi-behavior source domains, and generalization to unseen domains; redundant or perturbed item attributes exacerbate the problem.",
+      "paper_count": 53,
+      "supporting_papers": [
+        36324,
+        37390,
+        138204,
+        138737,
+        139838,
+        140016,
+        140279,
+        140296
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-P0051",
+      "kind": "problem",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "Target feedback in multi-behavior recommendation is sparse, and the semantics, direction, timing, and available evidence of auxiliary behaviors vary with context and candidate items, making uniform dependency or preference assumptions inadequate for accurate target preference estimation.",
+      "mechanism": "Heterogeneous behaviors share preferences while containing behavior-specific semantics, and their dependencies vary across users, items, time, and sessions, causing fixed aggregation to conflate evidence.",
+      "scope": "Multi-behavior e-commerce ranking, graph collaborative filtering, dynamic recommendation, and session-level target behavior prediction.",
+      "paper_count": 35,
+      "supporting_papers": [
+        37580,
+        39485,
+        42570,
+        99725,
+        139951,
+        142369,
+        142767,
+        143385
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-P0067",
+      "kind": "problem",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "Cross-domain recommendation lacks reliable correspondences among users, items, or contexts, including only partially overlapping users, resulting in insufficient alignment supervision, while source-target distribution differences become entangled in representations and limit fine-grained preference transfer.",
+      "mechanism": "Insufficient identity or instance correspondence evidence leaves mappings underconstrained, and non-overlapping entities lack anchors connecting the two domains; global alignment does not guarantee instance-level semantic consistency, and alternative cues may also carry domain differences.",
+      "scope": "Cross-domain and cross-platform recommendation and behavior prediction with insufficient or partially overlapping entity, user, or context correspondences, including cross-domain product representations in e-commerce search and recommendation.",
+      "paper_count": 32,
+      "supporting_papers": [
+        27536,
+        85936,
+        138140,
+        138729,
+        140155,
+        140648,
+        140744,
+        142836
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-P0035",
+      "kind": "problem",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "In multi-domain and multi-scenario recommendation, domain commonalities, domain-specific preferences, and supervision quantities are uneven; full sharing obscures patterns in small domains, while independent learning cannot exploit related evidence.",
+      "mechanism": "Domain relationships and differences are distributed across feature and label spaces, and sample imbalance results in insufficient updates for small domains; sharing and independent learning each leave information gaps, while differences in scenario inputs and behavioral distributions further constrain direct sharing.",
+      "scope": "Object ranking in related domains, multi-scenario ranking and retrieval, and multi-domain recommendation under long-tail supervision.",
+      "paper_count": 24,
+      "supporting_papers": [
+        139792,
+        139985,
+        140449,
+        142368,
+        142812,
+        143477,
+        143637,
+        143640
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-P0071",
+      "kind": "problem",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "In multi-task recommendation, task associations, field value, supervision strength, and update directions differ, making uniform inputs and shared capacity inadequate for accommodating both task commonalities and task-specific needs, resulting in interference from irrelevant information, imbalanced training opportunities, and insufficient benefits for data-scarce tasks.",
+      "mechanism": "Task relationships have hierarchical and subgroup structures, and gradient scales and directions also differ; when shared structures mismatch these differences, they omit useful associations and propagate inter-task interference and erroneous supervision.",
+      "scope": "Multi-task recommendation using shared-bottom architectures, sparsely shared subnetworks, or multidimensional hierarchical structures, involving inter-task sharing mismatch and negative transfer.",
+      "paper_count": 23,
+      "supporting_papers": [
+        139863,
+        140452,
+        143760,
+        144178,
+        169251,
+        169266,
+        278697,
+        280431
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-P0073",
+      "kind": "problem",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "Cross-domain sequential recommendation struggles to accurately extract long-term and cross-domain preferences: disconnected temporal and collaborative relationships, historical noise, and representation mismatch weaken interest estimation, while lengthy histories increase inference overhead.",
+      "mechanism": "Temporal modeling and transfer are disconnected, noisy histories dilute evidence of interests, and fully processing long histories increases computational costs.",
+      "scope": "Cross-domain sequential next-item recommendation and sequential click-through rate prediction; the original entry includes both preference modeling and long-history inference cost issues.",
+      "paper_count": 20,
+      "supporting_papers": [
+        39036,
+        140573,
+        142559,
+        166809,
+        168349,
+        168847,
+        170627,
+        264623
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-P0061",
+      "kind": "problem",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "Privacy-sensitive cross-domain recommendation struggles to use source-domain behaviors to supplement target feedback because raw data sharing is restricted and information loss from privacy protection weakens transferable preferences.",
+      "mechanism": "Sensitive behaviors cannot be accessed directly, and restricted sharing and perturbation further disrupt preference structure.",
+      "scope": "Cross-domain recommendation under privacy constraints, including federated settings and user cold start.",
+      "paper_count": 13,
+      "supporting_papers": [
+        38390,
+        140630,
+        144009,
+        166807,
+        178613,
+        190350,
+        266950,
+        376145
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "cross-domain-recommendation-I0002",
+      "kind": "insight",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "In cross-domain item recommendation with sparse interactions, sharing preferences while retaining domain-specific information can reduce sample dependence; shared users, item correspondences, review text, or content can support unidirectional or bidirectional transfer, but excessive domain differences and distorted bridging relationships introduce negative transfer (CoNet, DTCDR, BiTGCF, PPGN).",
+      "mechanism": "Connect within-domain interactions and cross-domain preferences through joint representation learning, mapping, or graph propagation, using shared users, item correspondences, or auxiliary information such as reviews and content as transfer bridges, and disentangle shared preferences from domain-specific noise.",
+      "scope": "Cross-domain item ranking and multi-source cross-network recommendation with sparse interactions, including dual-target recommendation with shared users, review text transfer without overlapping users, and multi-platform video recommendation; excludes user cold start, retrieval, defense, and privacy protection.",
+      "paper_count": 114,
+      "supporting_papers": [
+        8366,
+        36324,
+        36750,
+        37390,
+        37775,
+        38390,
+        41192,
+        41224
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-I0045",
+      "kind": "insight",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "In inductive cross-domain sequential recommendation, learning transferable local interaction structures or transition patterns can support prediction for unseen users and new domains; dynamic preference modeling, time-aware updates, and preference transport further adapt to preference evolution (RetaGNN, VQ-Rec, BST-CDSR).",
+      "mechanism": "Combine reusable interaction patterns with target context and dynamic preference evolution to avoid relying solely on fixed user or domain identities.",
+      "scope": "Cross-domain sequential recommendation requiring generalization to unseen users or new domains, or adaptation to dynamic preferences.",
+      "paper_count": 41,
+      "supporting_papers": [
+        27666,
+        41240,
+        67145,
+        67418,
+        140279,
+        140573,
+        140781,
+        142559
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-I0054",
+      "kind": "insight",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "In multi-task recommendation with task conflicts over shared parameters, distinguishing tasks' relative demands for parameters and representations and coordinating shared components through contribution allocation, disentanglement, or alternating updates can reduce mutual interference; promoting complementary specialization among MMoE experts or selecting input feature fields for each task are related approaches addressing expert degeneration and field interference, while overly strong constraints can still reduce the benefits of cross-task sharing (CSRec, MTKDN, BEnet, MultiSFS).",
+      "mechanism": "Identify different task demands for shared parameters, experts, or input fields, and reduce inter-task interference through contribution allocation, representation disentanglement, expert diversification, field selection, or update coordination.",
+      "scope": "Shared-parameter competition, representation disentanglement, MMoE expert polarization, and task-specific field selection in multi-task recommendation; requires balancing sharing and isolation.",
+      "paper_count": 37,
+      "supporting_papers": [
+        15636,
+        139858,
+        139863,
+        140452,
+        140466,
+        142343,
+        143477,
+        143720
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-I0030",
+      "kind": "insight",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "In multi-behavior recommendation, modeling different feedback types as a multi-relational network and jointly learning shared and behavior-specific representations, or compensating for sparse target feedback through cross-session transitions and auxiliary behaviors in session-based prediction, can exploit complementary multi-behavior signals; conflated behavior semantics or unreliable signals introduce noise (MGNN, KHGT, MGNN-SPred).",
+      "mechanism": "Share cross-behavior information through a multi-relational interaction graph while retaining behavior-specific semantics and integrating auxiliary behavior signals.",
+      "scope": "Multi-behavior recommendation and session-based multi-behavior target prediction; depends on behavior complementarity and relationship quality.",
+      "paper_count": 35,
+      "supporting_papers": [
+        37580,
+        39485,
+        42570,
+        99725,
+        139951,
+        142369,
+        142767,
+        143385
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-I0009",
+      "kind": "insight",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "For cross-domain user cold start, source-domain preferences can supplement representations of new target-domain users, with overlapping users, neighborhoods, and unlabeled information supporting transfer; under privacy constraints, centrally collecting multi-domain behavior increases risk; selection bias requires weighting or loss imputation, while source-domain irrelevance still diminishes gains (SSCDR, TMCDR, FedCDR).",
+      "mechanism": "Compensate for insufficient target feedback through cross-domain mapping, SSL, or neighborhood aggregation; improve estimation of transfer relationships through propensity correction and loss imputation.",
+      "scope": "Cross-domain recommendation with scarce or absent interactions for new target-domain users, including privacy-constrained settings; does not guarantee elimination of negative transfer caused by source-domain irrelevance.",
+      "paper_count": 23,
+      "supporting_papers": [
+        27536,
+        138947,
+        140630,
+        143336,
+        165548,
+        165968,
+        167027,
+        169015
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-I0071",
+      "kind": "insight",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "Shared networks in multi-scenario recommendation need to allocate effective capacity according to scenario information and data scale; scenario-conditioned low-rank generation, dynamic sparsification, or sparse expert routing can balance sharing and differences and expand total capacity without proportional growth in inference computation, whereas uniform static capacity causes insufficient expressiveness or excess capacity (MI-DPG, M2M, GRec, MoME).",
+      "mechanism": "Use scenario- or task-conditioning signals to modulate the effective contributions of low-rank components, neurons, parameters, or experts.",
+      "scope": "Capacity allocation in multi-scenario and multi-task recommendation; excessive compression loses scenario information, while routing errors and load imbalance diminish gains.",
+      "paper_count": 18,
+      "supporting_papers": [
+        139792,
+        139985,
+        140844,
+        142306,
+        142368,
+        142812,
+        143637,
+        144048
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-I0073",
+      "kind": "insight",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "In personalized modeling for e-commerce and multi-source personal data, jointly pretraining heterogeneous customer signals and multiple tasks, or integrating personal data from multiple sources into a unified knowledge graph, can learn reusable user representations and support cross-service understanding and downstream prediction (MCM, PKG, UUM).",
+      "mechanism": "Extract shared intentions and preferences from heterogeneous signals through multi-task pretraining or a unified graph connected by behavior.",
+      "scope": "E-commerce customer modeling and cross-service user modeling with multi-source personal data; gains may decline when task objectives conflict or user histories are sparse.",
+      "paper_count": 13,
+      "supporting_papers": [
+        140947,
+        142607,
+        143463,
+        167390,
+        168847,
+        280936,
+        297931,
+        298052
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-I0066",
+      "kind": "insight",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "In zero-shot cross-domain recommendation where the target domain lacks interactions altogether, shared interests should be distinguished from domain-specific information: propagate interests through knowledge graphs or shared semantics, favor high-level general representations on the user side, and retain low-level features on the item side; discrete item identifiers in cross-domain generative recommendation likewise need to balance shared semantics and domain differences (Tiger, K-CSA, UTGRec).",
+      "mechanism": "Propagate interests through shared knowledge graphs, semantics, or codebooks while retaining the domain-specific information required by users and items, respectively.",
+      "scope": "Domain-level zero-shot cross-domain recommendation and item encoding for cross-domain generative recommendation; depends on shared knowledge graphs or semantic connections.",
+      "paper_count": 10,
+      "supporting_papers": [
+        26819,
+        140782,
+        143864,
+        169413,
+        170600,
+        297703,
+        298225,
+        310168
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "graph-social-cf-I0069",
+      "kind": "insight",
+      "unit": "graph-social-cf",
+      "unit_name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "statement": "In personalized ranking with implicit feedback, adjusting the loss contributions of comparison samples according to list position or interest match can focus optimization on important ranking errors; batch approximations improve efficiency, but learned weights may degenerate.",
+      "mechanism": "Reallocate training emphasis through rank-sensitive objectives or adaptive sample weights.",
+      "scope": "Ranking loss design for implicit feedback; requires balancing accuracy, efficiency, and the risk of weight degeneration.",
+      "paper_count": 3,
+      "supporting_papers": [
+        140540,
+        356864,
+        415622
+      ]
+    },
+    {
+      "id": "partial-feedback-bandits-I0522",
+      "kind": "insight",
+      "unit": "partial-feedback-bandits",
+      "unit_name": "Partial-feedback bandits: regret minimization and winner identification",
+      "statement": "Online decision-focused learning with semi-bandit feedback can jointly exploit uncertainty-driven exploration and stable imputation while masking representation gradients from unobserved components to reduce the propagation of imputation bias.",
+      "mechanism": "The Bayesian final layer provides uncertainty and imputation, while masked updates prevent imputed components from propagating representation gradients.",
+      "scope": "Online optimization and decision-focused learning where only the cost of the selected component is observed in each round.",
+      "paper_count": 1,
+      "supporting_papers": [
+        199848
+      ]
+    },
+    {
+      "id": "bilevel-hypergradient-I0041",
+      "kind": "insight",
+      "unit": "bilevel-hypergradient",
+      "unit_name": "Bilevel optimization: hypergradient computation and convergence",
+      "statement": "In bilevel programming where the two levels are linked by binary variables, learning the lower-level optimal value rather than the full optimal decision and embedding the value-function network into mixed-integer constraints can construct a single-level approximate model, but accuracy depends on sampling coverage and subsequent verification.",
+      "mechanism": "Use supervised learning to fit the mapping from linking variables to the lower-level optimal value, linearize the ReLU network into mixed-integer constraints, and augment sampling.",
+      "scope": "Bilevel programming coupled through binary linking variables with accessible lower-level optimal-value labels; experiments involve linear or mixed-integer linear lower levels, and the resulting models are learned approximations.",
+      "paper_count": 1,
+      "supporting_papers": [
+        244858
+      ]
+    },
+    {
+      "id": "partial-feedback-bandits-I0272",
+      "kind": "insight",
+      "unit": "partial-feedback-bandits",
+      "unit_name": "Partial-feedback bandits: regret minimization and winner identification",
+      "statement": "Adversarial sequential decision-making and games on unknown decision trees can use interactive bandit regret minimization to coordinate path exploration and local learning, achieving high-probability sublinear regret.",
+      "mechanism": "Path sampling, node-local algorithms, and importance-sampling gradient updates.",
+      "scope": "Interactive sequential decision-making and multiplayer games with unknown tree structures and action payoffs.",
+      "paper_count": 1,
+      "supporting_papers": [
+        405671
+      ]
+    },
+    {
+      "id": "crowd-truth-inference-allocation-I0210",
+      "kind": "insight",
+      "unit": "crowd-truth-inference-allocation",
+      "unit_name": "Crowdsourcing truth inference and annotation task allocation",
+      "statement": "In dynamic human–machine consensus decision-making, jointly optimizing the integration of existing responses and the selection of subsequent questions can both increase confidence in correct answers and reduce required human labor costs.",
+      "mechanism": "Couple answer updates and adaptive querying through bilevel optimization so that information acquisition and consensus formation support each other.",
+      "scope": "Dynamic human–machine consensus decision-making where responses can be acquired iteratively and questions selected adaptively.",
+      "paper_count": 1,
+      "supporting_papers": [
+        425936
+      ]
+    },
+    {
+      "id": "bilevel-hypergradient-I0031",
+      "kind": "insight",
+      "unit": "bilevel-hypergradient",
+      "unit_name": "Bilevel optimization: hypergradient computation and convergence",
+      "statement": "In bilevel optimization where the data distribution at each level is affected by decisions at the other level, decision–distribution feedback must be explicitly addressed; under appropriate stability conditions, the existence of performatively stable solutions can be guaranteed, and stochastic iterations can be used to find them.",
+      "mechanism": "Formulate cross-level distributional feedback as a stable fixed point and approximate it through stochastic iterations.",
+      "scope": "Bilevel performative prediction with cross-level decision-dependent distributions; targets PS solutions, which are not equivalent to optima under static distributions.",
+      "paper_count": 2,
+      "supporting_papers": [
+        95138,
+        99438
+      ]
+    },
+    {
+      "id": "equivariant-networks-I0061",
+      "kind": "insight",
+      "unit": "equivariant-networks",
+      "unit_name": "Equivariant and symmetric neural networks",
+      "statement": "Pooling alone over item sets in recommendation loses element co-occurrence and hierarchical structure; explicitly modeling within-set co-occurrence, temporal dependencies across sets, and recursive statistics can improve next-basket prediction and collaborative filtering (DNNTSP, SNSRec, Recursive Slate Embedding).",
+      "mechanism": "Use co-occurrence graphs or bottom-up aggregation of means and cross-covariances within sets, and causal attention or gated fusion of global and user-specific information across sets.",
+      "scope": "Next-basket recommendation and collaborative filtering, classification, and ranking of hierarchical slates; concerns item sets in recommendation settings and is not equivalent to general unordered set prediction.",
+      "paper_count": 3,
+      "supporting_papers": [
+        139853,
+        281209,
+        297887
+      ]
+    },
+    {
+      "id": "rank-aggregation-I0091",
+      "kind": "insight",
+      "unit": "rank-aggregation",
+      "unit_name": "Rank aggregation and statistical modeling of ranking data",
+      "statement": "Jointly modeling dynamic spatiotemporal dependencies and optimizing global and local ranking objectives in urban event risk ranking can more accurately place the few high-risk locations at the top.",
+      "mechanism": "Combine spatiotemporal graph representations with global and local NDCG objectives and importance sampling to strengthen ranking signals for high-risk locations.",
+      "scope": "top-k risk prediction for urban grid events such as crime and traffic accidents.",
+      "paper_count": 1,
+      "supporting_papers": [
+        194362
+      ]
+    },
+    {
+      "id": "vae-latent-space-I0078",
+      "kind": "insight",
+      "unit": "vae-latent-space",
+      "unit_name": "Latent space utilization and geometry of variational autoencoders",
+      "statement": "In downstream decisions that depend on VAE posterior expectations, separating model selection from decision proposals and aggregating multiple proposal distributions that cover posterior tails can reduce importance sampling error and improve decision quality.",
+      "mechanism": "Overdispersed proposals improve tail coverage, and multiple importance sampling reduces error in estimating posterior expectations.",
+      "scope": "Downstream decisions driven by VAE posterior expectations, typically at increased computational cost.",
+      "paper_count": 1,
+      "supporting_papers": [
+        192458
+      ]
+    },
+    {
+      "id": "ctr-prediction-I0206",
+      "kind": "insight",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "In personalized list ranking, relationships among candidates can alter item value; explicit interactions, listwise rewards, or transfer of listwise knowledge during training can overcome the limitations of independent scoring, but are constrained by online costs, reward reliability, and context reconstruction errors, respectively.",
+      "mechanism": "Incorporate list context into representations, optimization objectives, or knowledge transfer from training to inference.",
+      "scope": "Personalized set reranking, list generation, and list-aware candidate generation.",
+      "paper_count": 3,
+      "supporting_papers": [
+        167120,
+        258742,
+        310851
+      ]
+    },
+    {
+      "id": "off-policy-value-rl-I0170",
+      "kind": "insight",
+      "unit": "off-policy-value-rl",
+      "unit_name": "Offline and off-policy value learning",
+      "statement": "In off-policy reinforcement learning, using the same replay data for both policy optimization and performance evaluation introduces Reuse Bias; limiting policy deviation from the replay distribution can reduce evaluation overestimation and stabilize learning.",
+      "mechanism": "Limit deviations in importance weights and excessive policy dependence on evaluation samples.",
+      "scope": "Settings that use the same replay data for optimization and importance-sampling evaluation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        44790
+      ]
+    },
+    {
+      "id": "retrieval-metric-hashing-I0173",
+      "kind": "insight",
+      "unit": "retrieval-metric-hashing",
+      "unit_name": "Retrieval embeddings: metric learning and hashing quantization",
+      "statement": "Recommendation candidate retrieval must incorporate random hashing uncertainty, interaction graph structure, and bit importance into code learning; under cold start, it must also fuse complementary content features and directly optimize binary representations to reduce mismatch between representation and indexing spaces (LSH-aware ranking, HashGNN, MFDCF).",
+      "mechanism": "Learn binary codes under graph/ranking objectives and explicitly model hashing randomness, or supplement missing interactions with content features.",
+      "scope": "Candidate hash retrieval and cold-start recommendation in user-item interaction recommendation; sparse interactions and missing content limit effectiveness.",
+      "paper_count": 7,
+      "supporting_papers": [
+        39515,
+        374584,
+        377490,
+        377565,
+        412739,
+        420273,
+        420913
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "8366",
+      "title": "Co-Capsule Networks Based Knowledge Transfer for Cross-Domain Recommendation",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/8366",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Cross-domain recommendation (CDR) technology is proved to be an effective way to tackle the difficulties encountered by traditional recommender technology (e.g. CF), such as data sparsity and cold-start. However, on account of the heterogeneity, it is difficult to enhance the representation of user preferences with the informative knowledge of shared user learned from auxiliary domain. In this paper, we propose a CDR"
+    },
+    {
+      "paper_id": "26819",
+      "title": "Knowledge Enhanced Multi-Domain Recommendations in an AI Assistant Application",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/26819",
+      "read_depth": "abstract",
+      "abstract_excerpt": "This work explores unifying knowledge enhanced recommendation with multi-domain recommendation systems in a conversational AI assistant application. Multi-domain recommendation leverages users’ interactions in previous domains to improve recommendations in a new one. Knowledge graph enhancement seeks to use external knowledge graphs to improve recommendations within a single domain. Both research threads incorporate "
+    },
+    {
+      "paper_id": "36750",
+      "title": "Cross-Domain Recommendation: An Embedding and Mapping Approach",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36750",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Data sparsity is one of the most challenging problems for recommender systems. One promising solution to this problem is cross-domain recommendation, i.e., leveraging feedbacks or ratings from multiple domains to improve recommendation performance in a collective manner. In this paper, we propose an Embedding and Mapping framework for Cross-Domain Recommendation, called EMCDR. The proposed EMCDR framework distinguish"
+    },
+    {
+      "paper_id": "37775",
+      "title": "DARec: Deep Domain Adaptation for Cross-Domain Recommendation via\n  Transferring Rating Patterns",
+      "year": 2019,
+      "arxiv": "1905.10760",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37775",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Cross-domain recommendation has long been one of the major topics in recommender systems. Recently, various deep models have been proposed to transfer the learned knowledge across domains, but most of them focus on extracting abstract transferable features from auxilliary contents, e.g., images and review texts, and the patterns in the rating matrix itself is rarely touched. In this work, inspired by the concept of d"
+    },
+    {
+      "paper_id": "41192",
+      "title": "Your Tweets Reveal What You Like: Introducing Cross-media Content Information into Multi-domain Recommendation",
+      "year": 2018,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/41192",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Cold start is a challenging problem in recommender systems. Many previous studies attempt to utilize extra information from other platforms to alleviate the problem. Most of the leveraged information is on-topic, directly related to users' preferences in the target domain. Thought to be unrelated, users' off-topic content information (such as user tweets) is usually omitted. However, the off-topic content information"
+    },
+    {
+      "paper_id": "41224",
+      "title": "A Deep Framework for Cross-Domain and Cross-System Recommendations",
+      "year": 2018,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/41224",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Cross-Domain Recommendation (CDR) and Cross-System Recommendations (CSR) are two of the promising solutions to address the long-standing data sparsity problem in recommender systems. They leverage the relatively richer information, e.g., ratings, from the source domain or system to improve the recommendation accuracy in the target domain or system. Therefore, finding an accurate mapping of the latent factors across d"
+    },
+    {
+      "paper_id": "67418",
+      "title": "R ec B ase: Generative Foundation Model Pretraining for Zero-Shot Recommendation",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/67418",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent advances in LLM-based recommendation have shown promise, yet their cross-domain generalization is hindered by a fundamental mismatch between language-centric pretraining and the recommendation task. Existing methods, relying on language-level knowledge, fail to capture dynamic, item-level user interests across domains. To bridge this gap, we propose RecBase, a domain-agnostic foundational model pretrained with"
+    },
+    {
+      "paper_id": "137850",
+      "title": "Low-dimensional Alignment for Cross-Domain Recommendation",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/137850",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Cold start problem is one of the most challenging and long-standing problems in recommender systems, and cross-domain recommendation (CDR) methods are effective for tackling it. Most cold-start related CDR methods require training a mapping function between high-dimensional embedding space using overlapping user data. However, the overlapping data is scarce in many recommendation tasks, which makes it difficult to tr"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=multi+stage+cascade+recommendation+retrieval+reranking+objective+misalignment+selection+bias&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/cross-domain-recommendation/overview?limit=8",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=bilevel+optimization+importance+sampling+decision+focused+learning+slate+ranking&kind=insight&mode=any&limit=24",
+      "status": 200,
+      "count": 24
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 8
+    }
+  ],
+  "packet_sha256": "6892f8745032ee1751168b6219c1c118341f09e2e6afef41b2a077ff511a7c51",
+  "fetched_at": "2026-12-20T22:49:02.783874+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: multi stage cascade recommendation retrieval reranking objective misalignment selection bias\n- Primary Domain(s): cross-domain-recommendation (Knowledge sharing in multi-domain and cross-domain recommendation), neural-text-retrieval-representation (Neural text retrieval, ranking and document representation), rank-aggregation (Rank aggregation and statistical modeling of ranking data)\n- Packet SHA-256: 6892f8745032ee1751168b6219c1c118341f09e2e6afef41b2a077ff511a7c51\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [cross-domain-recommendation-P0002] (cross-domain-recommendation, papers=54): Cross-domain and multi-domain recommendation lack sufficient preference supervision when target interactions are sparse or absent, and feedback acquisition is constrained; auxiliary evidence such as cross-domain behavior and external knowledge also exhibits distributional and semantic differences and complementarity, making it difficult to fully exploit.\n  Obstacle/Mechanism: Limited target interactions cannot independently constrain preference and representation learning, and new entities further reduce available evidence; semantic and behavioral differences between source and target weaken the applicability of auxiliary-domain evidence.\n- [cross-domain-recommendation-P0017] (cross-domain-recommendation, papers=53): Cross-domain and multi-domain recommendation struggle to identify genuinely beneficial transferable preferences; shared interests, domain characteristics, and unstable details are intertwined, and indiscriminate sharing can harm target-domain performance.\n  Obstacle/Mechanism: Sparse observations and domain differences make shared and domain-specific preferences difficult to distinguish, allowing irrelevant details into user representations, while excessive invariance discards useful domain-specific information.\n- [cross-domain-recommendation-P0051] (cross-domain-recommendation, papers=35): Target feedback in multi-behavior recommendation is sparse, and the semantics, direction, timing, and available evidence of auxiliary behaviors vary with context and candidate items, making uniform dependency or preference assumptions inadequate for accurate target preference estimation.\n  Obstacle/Mechanism: Heterogeneous behaviors share preferences while containing behavior-specific semantics, and their dependencies vary across users, items, time, and sessions, causing fixed aggregation to conflate evidence.\n- [cross-domain-recommendation-P0067] (cross-domain-recommendation, papers=32): Cross-domain recommendation lacks reliable correspondences among users, items, or contexts, including only partially overlapping users, resulting in insufficient alignment supervision, while source-target distribution differences become entangled in representations and limit fine-grained preference transfer.\n  Obstacle/Mechanism: Insufficient identity or instance correspondence evidence leaves mappings underconstrained, and non-overlapping entities lack anchors connecting the two domains; global alignment does not guarantee instance-level semantic consistency, and alternative cues may also carry domain differences.\n- [cross-domain-recommendation-P0035] (cross-domain-recommendation, papers=24): In multi-domain and multi-scenario recommendation, domain commonalities, domain-specific preferences, and supervision quantities are uneven; full sharing obscures patterns in small domains, while independent learning cannot exploit related evidence.\n  Obstacle/Mechanism: Domain relationships and differences are distributed across feature and label spaces, and sample imbalance results in insufficient updates for small domains; sharing and independent learning each leave information gaps, while differences in scenario inputs and behavioral distributions further constrain direct sharing.\n- [cross-domain-recommendation-P0071] (cross-domain-recommendation, papers=23): In multi-task recommendation, task associations, field value, supervision strength, and update directions differ, making uniform inputs and shared capacity inadequate for accommodating both task commonalities and task-specific needs, resulting in interference from irrelevant information, imbalanced training opportunities, and insufficient benefits for data-scarce tasks.\n  Obstacle/Mechanism: Task relationships have hierarchical and subgroup structures, and gradient scales and directions also differ; when shared structures mismatch these differences, they omit useful associations and propagate inter-task interference and erroneous supervision.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [graph-social-cf-I0069] (from graph-social-cf / Graph collaborative filtering and social/knowledge-relation-enhanced recommendation, papers=3): In personalized ranking with implicit feedback, adjusting the loss contributions of comparison samples according to list position or interest match can focus optimization on important ranking errors; batch approximations improve efficiency, but learned weights may degenerate.\n  Transferable Mechanism: Reallocate training emphasis through rank-sensitive objectives or adaptive sample weights.\n- [partial-feedback-bandits-I0522] (from partial-feedback-bandits / Partial-feedback bandits: regret minimization and winner identification, papers=1): Online decision-focused learning with semi-bandit feedback can jointly exploit uncertainty-driven exploration and stable imputation while masking representation gradients from unobserved components to reduce the propagation of imputation bias.\n  Transferable Mechanism: The Bayesian final layer provides uncertainty and imputation, while masked updates prevent imputed components from propagating representation gradients.\n- [bilevel-hypergradient-I0041] (from bilevel-hypergradient / Bilevel optimization: hypergradient computation and convergence, papers=1): In bilevel programming where the two levels are linked by binary variables, learning the lower-level optimal value rather than the full optimal decision and embedding the value-function network into mixed-integer constraints can construct a single-level approximate model, but accuracy depends on sampling coverage and subsequent verification.\n  Transferable Mechanism: Use supervised learning to fit the mapping from linking variables to the lower-level optimal value, linearize the ReLU network into mixed-integer constraints, and augment sampling.\n- [partial-feedback-bandits-I0272] (from partial-feedback-bandits / Partial-feedback bandits: regret minimization and winner identification, papers=1): Adversarial sequential decision-making and games on unknown decision trees can use interactive bandit regret minimization to coordinate path exploration and local learning, achieving high-probability sublinear regret.\n  Transferable Mechanism: Path sampling, node-local algorithms, and importance-sampling gradient updates.\n- [crowd-truth-inference-allocation-I0210] (from crowd-truth-inference-allocation / Crowdsourcing truth inference and annotation task allocation, papers=1): In dynamic human–machine consensus decision-making, jointly optimizing the integration of existing responses and the selection of subsequent questions can both increase confidence in correct answers and reduce required human labor costs.\n  Transferable Mechanism: Couple answer updates and adaptive querying through bilevel optimization so that information acquisition and consensus formation support each other.\n- [bilevel-hypergradient-I0031] (from bilevel-hypergradient / Bilevel optimization: hypergradient computation and convergence, papers=2): In bilevel optimization where the data distribution at each level is affected by decisions at the other level, decision–distribution feedback must be explicitly addressed; under appropriate stability conditions, the existence of performatively stable solutions can be guaranteed, and stochastic iterations can be used to find them.\n  Transferable Mechanism: Formulate cross-level distributional feedback as a stable fixed point and approximate it through stochastic iterations.\n- [equivariant-networks-I0061] (from equivariant-networks / Equivariant and symmetric neural networks, papers=3): Pooling alone over item sets in recommendation loses element co-occurrence and hierarchical structure; explicitly modeling within-set co-occurrence, temporal dependencies across sets, and recursive statistics can improve next-basket prediction and collaborative filtering (DNNTSP, SNSRec, Recursive Slate Embedding).\n  Transferable Mechanism: Use co-occurrence graphs or bottom-up aggregation of means and cross-covariances within sets, and causal attention or gated fusion of global and user-specific information across sets.\n- [rank-aggregation-I0091] (from rank-aggregation / Rank aggregation and statistical modeling of ranking data, papers=1): Jointly modeling dynamic spatiotemporal dependencies and optimizing global and local ranking objectives in urban event risk ranking can more accurately place the few high-risk locations at the top.\n  Transferable Mechanism: Combine spatiotemporal graph representations with global and local NDCG objectives and importance sampling to strengthen ranking signals for high-risk locations.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

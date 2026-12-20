@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "ledger_episodes": 5,
+  "pilot_episodes": 0,
+  "promoted_total": 0,
+  "killed_or_revised_total": 5,
+  "min_failures_threshold": 2,
+  "max_rules": 12,
+  "failure_mode_counts": {
+    "scooped_classic": 4,
+    "scooped_2025_2026": 1
+  },
+  "recurring_panel_failure_tags": {
+    "SCOOPED_CLASSIC": 5,
+    "MISSING_MATCHED_CONTROL": 5,
+    "WEAK_BENCHMARK_PLAN": 3,
+    "PHYSICS_WASHING": 3,
+    "SCOOPED_2025_2026": 2,
+    "UNFALSIFIABLE_CLAIM": 1
+  },
+  "axis_survival_table": [
+    {
+      "deployment_regime": "trainable",
+      "bottleneck_object": "decoding_structure",
+      "selected_axis": "decoding_index_rewrite",
+      "trials": 1,
+      "promoted": 0,
+      "failed": 1,
+      "promote_rate": 0.0,
+      "laplace_score": 0.3333,
+      "mean_gain_vs_rival": null,
+      "failure_modes": {
+        "scooped_2025_2026": 1
+      },
+      "sample_lesson": "Real pre-pitch RQ-VAE diagnostic raised Soundness to 3.67 (Gemini 5/10), but Claude+Gemini independently caught algebraic softmax shift-invariance of prefix-cen"
+    },
+    {
+      "deployment_regime": "trainable",
+      "bottleneck_object": "supervision_loss",
+      "selected_axis": "compute_placement_shift",
+      "trials": 1,
+      "promoted": 0,
+      "failed": 1,
+      "promote_rate": 0.0,
+      "laplace_score": 0.3333,
+      "mean_gain_vs_rival": null,
+      "failure_modes": {
+        "scooped_classic": 1
+      },
+      "sample_lesson": "Panel overall=3.67/10 (nov=3.67, snd=3.33), tags=['SCOOPED_CLASSIC', 'MISSING_MATCHED_CONTROL', 'WEAK_BENCHMARK_PLAN']"
+    },
+    {
+      "deployment_regime": "trainable",
+      "bottleneck_object": "supervision_loss",
+      "selected_axis": "supervision_loss_rewrite",
+      "trials": 1,
+      "promoted": 0,
+      "failed": 1,
+      "promote_rate": 0.0,
+      "laplace_score": 0.3333,
+      "mean_gain_vs_rival": null,
+      "failure_modes": {
+        "scooped_classic": 1
+      },
+      "sample_lesson": "Panel overall=2.67/10 (nov=3.33, snd=3.0), tags=['SCOOPED_CLASSIC', 'PHYSICS_WASHING', 'COST_OR_SCALING_FLAW', 'WEAK_BENCHMARK_PLAN', 'MISSING_MATCHED_CONTROL']"
+    },
+    {
+      "deployment_regime": "training_free_blackbox",
+      "bottleneck_object": "decoding_structure",
+      "selected_axis": "problem_reduction_isomorphism",
+      "trials": 1,
+      "promoted": 0,
+      "failed": 1,
+      "promote_rate": 0.0,
+      "laplace_score": 0.3333,
+      "mean_gain_vs_rival": null,
+      "failure_modes": {
+        "scooped_classic": 1
+      },
+      "sample_lesson": "Panel overall=3.33/10 (nov=4.0, snd=3.33), tags=['SCOOPED_CLASSIC', 'UNFALSIFIABLE_CLAIM', 'MISSING_MATCHED_CONTROL', 'WEAK_BENCHMARK_PLAN', 'PHYSICS_WASHING']"
+    },
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "decoding_structure",
+      "selected_axis": "decoding_index_rewrite",
+      "trials": 1,
+      "promoted": 0,
+      "failed": 1,
+      "promote_rate": 0.0,
+      "laplace_score": 0.3333,
+      "mean_gain_vs_rival": null,
+      "failure_modes": {
+        "scooped_classic": 1
+      },
+      "sample_lesson": "Panel overall=3.33/10 (nov=3.0, snd=4.0), tags=['SCOOPED_CLASSIC', 'SCOOPED_2025_2026', 'MISSING_MATCHED_CONTROL']"
+    }
+  ],
+  "blocked_axes": [],
+  "promoted_axes": [],
+  "blocked_insights": [],
+  "stagnation_guard": {
+    "window": 4,
+    "recent_pilot_count": 0,
+    "recent_promotions": 0,
+    "stagnation_detected": false,
+    "recommended_pivot_axes": [
+      "asymmetric_train_offline_bridge",
+      "compute_placement_shift",
+      "decoding_index_rewrite"
+    ]
+  },
+  "priors_sha256": "59e2e478254a798eda7fcacc2b6c34f5016dd00dae207cabfe183fb014158147",
+  "consolidated_at": "2026-12-20T23:09:57.732339+00:00"
+}

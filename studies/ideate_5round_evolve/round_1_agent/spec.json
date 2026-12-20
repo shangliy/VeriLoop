@@ -1,0 +1,75 @@
+{
+  "title": "Shared-Prior Diversity Ceilings: Why Optimal Interaction Degree Increases with Pretrained Correlation in Self-Evolving LLM Agent Populations",
+  "task": "Determine how shared pretrained prior correlation (rho_0) across LLM agents interacts with persistent communication topology spectral gap (gamma) and non-stationary task shifts (K) in verifiable program/skill evolution populations.",
+  "deployment_regime": "training_free_blackbox",
+  "bottleneck_object": "decoding_structure",
+  "baseline_operator": "Global top-K experience-pool retrieval (d=N) or fixed sparse island topology with uniform single-family LLM agents.",
+  "first_order_rewrite": "Replace global top-K experience pools with static sparse graphs or fixed islands (FunSearch/AlphaEvolve/Lazer-Friedman style) assuming agents are independent unless linked.",
+  "second_order_bottleneck": "Unlike independent agents in classic NK models (rho_0=0), LLM agents from one base family share pretrained prior correlation rho_0 > 0 even at zero connectivity, creating a hard effective-explorer ceiling where extreme sparsity cannot buy diversity and instead wastes exploitation speed.",
+  "anti_wrapper_counterexample": {
+    "setup": "N=32 LLM agents from a single base model family (empirical zero-link pairwise proposal correlation rho_0=0.55) evolve verifiable Python algorithms across a rotating stream of task families shifting every K=10 generations.",
+    "baseline_failure": "Global top-K pool (d=32) collapses onto one pre-shift template in 1-2 generations while burning O(N*L) peer-context tokens per agent.",
+    "wrapper_failure": "A post-hoc diversity prompt or static ultra-sparse graph (d=2) fails because zero-link proposals already correlate at rho_0=0.55, capping effective independent explorers N_eff <= 1/rho_0 ≈ 1.8 while slowing post-shift breakthrough adoption.",
+    "why_wrapper_fails": "Only jointly allocating cross-family prior decorrelation (lowering rho_0) and spectral-gap-matched peer inheritance (adapting degree d*(rho_0, K)) resolves both intrinsic prior collapse and interaction collapse."
+  },
+  "operator_moves": [
+    {
+      "axis": "problem_reduction_isomorphism",
+      "internal_operator": "Model verifiable LLM population evolution as correlated Markov-mixing proposal search over a d-regular interaction graph with spectral gap gamma=1-lambda_2 and baseline prior correlation rho_0, rewriting the peer-inheritance graph degree and model-family mix to maximize effective sample size N_eff.",
+      "replaced_or_removed_step": "Replaces fixed heuristic island counts and global top-K experience pools with closed-form (rho_0, gamma)-calibrated peer-inheritance scheduling.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Measure zero-link baseline prior correlation rho_0 offline on a calibration batch and allocate inference budget between model-family mixing and peer-graph spectral gap before online evolution.",
+      "replaced_or_removed_step": "Replaces blind online hyperparameter sweeps over island count and prompt temperature.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "decoding_index_rewrite",
+      "internal_operator": "Rewrite the candidate parent-archive index to sample parents via spectral-gap-controlled peer neighborhoods paired with cross-family proposal routing matched to empirical rho_0.",
+      "replaced_or_removed_step": "Replaces uniform global score-sorted parent retrieval.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true
+    }
+  ],
+  "selected_axis": "problem_reduction_isomorphism",
+  "mechanism": "Formulate verifiable self-evolving LLM agent populations as correlated proposal search over a persistent interaction graph with spectral gap gamma=1-lambda_2 and measurable zero-link pretrained prior correlation rho_0. Rewriting the parent-retrieval graph operator using effective sample size N_eff = N / (1 + (N-1)[rho_0 + (1-rho_0)rho_int(gamma)]) predicts and implements prior-calibrated peer inheritance: increasing degree d*(rho_0) when rho_0 is high to avoid futile sparsity, while trading model-family heterogeneity against graph sparsity at fixed token and verifier-call budget.",
+  "cheapest_rival": "Dynamic random-d tournament parent sampling resampled freshly from the global pool every generation (zero persistent graph edges, identical context tokens and selection intensity).",
+  "distinguishing_prediction": "In verifiable multi-domain code/algorithm evolution under periodic task shifts (K), (1) optimal degree d* increases monotonically with measured zero-link prior correlation rho_0 (reversing naive Lazer & Friedman 2007), (2) heterogeneous 3-family populations achieve strictly higher sparsity leverage than homogeneous 1-family populations at equal token/verifier budget, and (3) persistent low-conductance graphs strictly beat dynamic random-d well-mixed tournaments under non-stationary multi-modal task shifts.",
+  "extrapolation_prediction": "Measuring rho_0 on an isolated calibration set predicts the shift in optimal degree d*(rho_0, K) when moving from 1-family (high rho_0) to 3-family (low rho_0) LLM swarms and from K=8 to K=20 held-out shift periods.",
+  "domain_physics_gap": {
+    "abstract_model_assumption": "Classic NK/evolutionary-graph models (Lazer & Friedman 2007; Cellular EAs) assume agents are statistically independent when unlinked (rho_0 = 0), copy a single parent noiselessly, and pay zero context-window cost.",
+    "target_system_physics": "Real LLM agent populations exhibit strong zero-link shared-prior correlation (rho_0 > 0), synthesize multiple peer programs in-context at O(d*L) token cost with sycophantic modal contraction, and pay asymmetric verifier-rollout cost c_e >> c_c.",
+    "why_mechanism_needs_target_physics": "Our core reversal—that optimal degree d* increases with rho_0 and trades off quantitatively with cross-family heterogeneity—vanishes identically when rho_0 = 0 and only exists because of LLM shared pretrained priors."
+  },
+  "prior_art_audit": {
+    "classic_foundations": [
+      "Lazer & Friedman (2007) ASQ: inverted-U network connectedness on stationary NK landscapes with rho_0=0",
+      "Fang, Lee & Schilling (2010) Management Science: semi-isolated subgroups",
+      "Giacobini et al. (2005) IEEE TEVC & Cantu-Paz (1998): takeover-time scaling and island-model GAs",
+      "Rogers (1988) & Rendell et al. (2010) Evolution: social-learning cost asymmetry under changing environments"
+    ],
+    "frontier_2025_2026": [
+      "FunSearch (Nature 2024) & AlphaEvolve (2025): heuristic island archives for LLM program evolution",
+      "Chen et al. (arXiv:2604.18005, ACL 2026 Findings): dense-topology diversity collapse in open-ended LLM ideation",
+      "Patel (arXiv:2604.03809): representational collapse in LLM committees",
+      "DySCo (arXiv:2606.01828) & TopoPrior (arXiv:2605.17359): dynamic trust-aware sparse consensus and learned topology priors"
+    ],
+    "explicit_differentiation": "None of the classic (rho_0=0) or 2025-2026 LLM MAS papers model the interaction between zero-link shared-prior correlation rho_0 and persistent graph spectral gap, prove that optimal degree d* increases with rho_0, or separate persistent spectral-gap topology from dynamic random-d well-mixed tournament sampling under verifiable non-stationary program evolution."
+  },
+  "matched_control_plan": "Mandatory well-mixed dynamic random-d tournament (freshly sampling d peers from the global archive every generation with zero persistent topology) and temperature-matched global softmax matched by takeover time and total token/verifier budget.",
+  "insightpro_provenance": {
+    "packet_path": "stage1/insightpro_packet.json",
+    "packet_sha256": "64affd95f76f6f4e739d74e089d85bac36a02cc9c16861ef8d3d197c8563f842",
+    "problem_ids": [
+      "multi-agent-coordination-P0027",
+      "multi-agent-coordination-P0101"
+    ],
+    "insight_ids": [
+      "relaxed-assumption-convergence-I0075"
+    ]
+  }
+}

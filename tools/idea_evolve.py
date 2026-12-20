@@ -28,9 +28,10 @@ from typing import Any
 
 try:
     import idea_mechanism
+    import idea_panel
     import theory_exp_loop
 except ImportError:
-    from tools import idea_mechanism, theory_exp_loop
+    from tools import idea_mechanism, idea_panel, theory_exp_loop
 
 
 ALL_OPERATOR_AXES = tuple(sorted(idea_mechanism.AXES))
@@ -213,6 +214,8 @@ def run_pilot(
     timeout_sec = int(cfg.get("timeout_sec") or 120)
     min_gain = float(cfg.get("min_gain") if cfg.get("min_gain") is not None else 0.0)
     min_rival_gain = float(cfg.get("min_rival_gain") if cfg.get("min_rival_gain") is not None else 0.0)
+    min_control_gain = float(cfg.get("min_control_gain") if cfg.get("min_control_gain") is not None else 0.0)
+    min_loo_margin = float(cfg.get("min_loo_margin") if cfg.get("min_loo_margin") is not None else 0.0)
     max_cost_ratio = float(cfg["max_cost_ratio"]) if cfg.get("max_cost_ratio") is not None else None
     cost_floor_sec = float(cfg.get("cost_floor_sec") if cfg.get("cost_floor_sec") is not None else 0.05)
     probe_metric = str(cfg.get("probe_metric") or "").strip() or None
@@ -254,7 +257,51 @@ def run_pilot(
 
     cwd = (base_dir / str(cfg.get("cwd") or ".")).resolve()
 
-    # 1. Run baseline and cheapest_rival across all paired seeds
+    # 0. Optional Benchmark Sanity Null Check (catches leaking simulators / free hill-climbing!)
+    sanity_cfg = cfg.get("sanity_null")
+    sanity_res = None
+    if isinstance(sanity_cfg, dict) and str(sanity_cfg.get("cmd") or "").strip():
+        sanity_res = _run_arm(
+            "sanity_null",
+            str(sanity_cfg["cmd"]).strip(),
+            seeds=seeds,
+            metric_name=metric_name,
+            probe_metric=probe_metric,
+            cwd=cwd,
+            timeout_sec=timeout_sec,
+        )
+        max_allowed = sanity_cfg.get("max_allowed_metric")
+        if sanity_res["all_ok"] and max_allowed is not None:
+            leaked = (
+                sanity_res["mean_metric"] >= float(max_allowed)
+                if direction == "higher"
+                else sanity_res["mean_metric"] <= float(max_allowed)
+            )
+            if leaked:
+                core = {
+                    "schema_version": 1,
+                    "task_name": str(cfg.get("task_name") or config_path.stem),
+                    "domain": str(cfg.get("domain") or "general"),
+                    "config_sha256": hashlib.sha256(cfg_raw).hexdigest(),
+                    "metric_name": metric_name,
+                    "direction": direction,
+                    "seeds": seeds,
+                    "sanity_null": sanity_res,
+                    "sanity_max_allowed": float(max_allowed),
+                    "candidates": [],
+                    "winner_id": None,
+                    "status": "invalid_benchmark",
+                    "error": (
+                        f"SANITY_NULL_LEAKED: zero-mechanism sanity null scored {sanity_res['mean_metric']} "
+                        f"(limit={max_allowed}); fix simulator/benchmark shortcut before piloting."
+                    ),
+                }
+                receipt = {**core, "receipt_sha256": _canon_sha256(core), "created_at": _utc_now()}
+                output_path.parent.mkdir(parents=True, exist_ok=True)
+                output_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                return receipt
+
+    # 1. Run baseline, cheapest_rival, and optional matched_control across all paired seeds
     baseline_res = _run_arm(
         "baseline",
         baseline_cmd,
@@ -279,8 +326,24 @@ def run_pilot(
     if not rival_res["all_ok"]:
         raise ValueError(f"Cheapest-rival arm failed on one or more seeds: {rival_res['runs']}")
 
+    ctrl_cfg = cfg.get("matched_control")
+    control_res = None
+    if isinstance(ctrl_cfg, dict) and str(ctrl_cfg.get("cmd") or "").strip():
+        control_res = _run_arm(
+            str(ctrl_cfg.get("name") or "matched_control"),
+            str(ctrl_cfg["cmd"]).strip(),
+            seeds=seeds,
+            metric_name=metric_name,
+            probe_metric=probe_metric,
+            cwd=cwd,
+            timeout_sec=timeout_sec,
+        )
+        if not control_res["all_ok"]:
+            raise ValueError(f"Matched-control arm failed on one or more seeds: {control_res['runs']}")
+
     base_by_seed = {r["seed"]: r for r in baseline_res["runs"]}
     rival_by_seed = {r["seed"]: r for r in rival_res["runs"]}
+    ctrl_by_seed = {r["seed"]: r for r in control_res["runs"]} if control_res else None
 
     # 2. Run every Stage-2-verified candidate and apply deterministic kill-switch
     cand_results: list[dict[str, Any]] = []
@@ -302,13 +365,17 @@ def run_pilot(
         reasons: list[str] = []
         gain_vs_base = None
         gain_vs_rival = None
+        gain_vs_control = None
         wins_vs_base = 0
         wins_vs_rival = 0
+        wins_vs_control = 0
         cost_ratio = round(
             run_res["mean_cost_sec"] / max(baseline_res["mean_cost_sec"], cost_floor_sec), 4
         )
         probe_delta = None
         probe_verified: bool | None = None
+        loo_results: list[dict[str, Any]] = []
+        redundant_components: list[str] = []
 
         if not run_res["all_ok"]:
             verdict = "KILL"
@@ -321,12 +388,18 @@ def run_pilot(
             gain_vs_rival = round(
                 _signed_gain(run_res["mean_metric"], rival_res["mean_metric"], direction), 6
             )
+            if control_res is not None:
+                gain_vs_control = round(
+                    _signed_gain(run_res["mean_metric"], control_res["mean_metric"], direction), 6
+                )
             for r in run_res["runs"]:
                 s = r["seed"]
                 if _signed_gain(r["metric"], base_by_seed[s]["metric"], direction) > 0:
                     wins_vs_base += 1
                 if _signed_gain(r["metric"], rival_by_seed[s]["metric"], direction) > 0:
                     wins_vs_rival += 1
+                if ctrl_by_seed is not None and _signed_gain(r["metric"], ctrl_by_seed[s]["metric"], direction) > 0:
+                    wins_vs_control += 1
 
             # Theoretical mechanism probe check (if configured)
             if probe_metric:
@@ -347,7 +420,16 @@ def run_pilot(
 
             beats_base = gain_vs_base >= min_gain and (gain_vs_base > 0 if min_gain == 0.0 else True)
             beats_rival = gain_vs_rival >= min_rival_gain and (gain_vs_rival > 0 if min_rival_gain == 0.0 else True)
-            seed_stable = wins_vs_base >= min_win_seeds and wins_vs_rival >= min_win_seeds
+            beats_control = True
+            if control_res is not None:
+                beats_control = gain_vs_control >= min_control_gain and (
+                    gain_vs_control > 0 if min_control_gain == 0.0 else True
+                )
+            seed_stable = (
+                wins_vs_base >= min_win_seeds
+                and wins_vs_rival >= min_win_seeds
+                and (control_res is None or wins_vs_control >= min_win_seeds)
+            )
             within_cost = (max_cost_ratio is None) or (cost_ratio <= max_cost_ratio)
 
             if not beats_base:
@@ -362,12 +444,21 @@ def run_pilot(
                 reasons.append(
                     f"Mean gain vs cheapest_rival ({gain_vs_rival:+.6f}) did not clear min_rival_gain ({min_rival_gain:+.6f})"
                 )
+            elif not beats_control:
+                verdict = "KILL"
+                failure_mode = "lost_to_matched_control"
+                reasons.append(
+                    f"Mean gain vs matched_control `{control_res['arm']}` ({gain_vs_control:+.6f}) "
+                    f"did not clear min_control_gain ({min_control_gain:+.6f})"
+                )
             elif not seed_stable:
                 verdict = "KILL"
                 failure_mode = "seed_instability"
                 reasons.append(
                     f"Paired seed wins insufficient (vs baseline {wins_vs_base}/{len(seeds)}, "
-                    f"vs rival {wins_vs_rival}/{len(seeds)}; required >= {min_win_seeds}/{len(seeds)})"
+                    f"vs rival {wins_vs_rival}/{len(seeds)}"
+                    + (f", vs control {wins_vs_control}/{len(seeds)}" if control_res else "")
+                    + f"; required >= {min_win_seeds}/{len(seeds)})"
                 )
             elif not within_cost:
                 verdict = "KILL"
@@ -380,6 +471,47 @@ def run_pilot(
                     f"Primary metric improved but claimed mechanism probe `{probe_metric}` did not move as predicted "
                     f"(delta={probe_delta})"
                 )
+            else:
+                # Mandatory Leave-One-Out Component Necessity Gate (if configured on candidate)
+                for loo in entry.get("loo_ablations") or []:
+                    comp = str(loo.get("component") or "").strip()
+                    lcmd = str(loo.get("cmd") or "").strip()
+                    if not comp or not lcmd:
+                        continue
+                    lres = _run_arm(
+                        f"{cid}_minus_{comp}",
+                        lcmd,
+                        seeds=seeds,
+                        metric_name=metric_name,
+                        probe_metric=probe_metric,
+                        cwd=cwd,
+                        timeout_sec=timeout_sec,
+                    )
+                    if not lres["all_ok"]:
+                        loo_results.append({"component": comp, "all_ok": False, "delta_full_minus_loo": None})
+                        continue
+                    delta_loo = round(
+                        _signed_gain(run_res["mean_metric"], lres["mean_metric"], direction), 6
+                    )
+                    necessary = delta_loo > min_loo_margin if min_loo_margin == 0.0 else delta_loo >= min_loo_margin
+                    loo_results.append(
+                        {
+                            "component": comp,
+                            "all_ok": True,
+                            "loo_mean_metric": lres["mean_metric"],
+                            "delta_full_minus_loo": delta_loo,
+                            "necessary": necessary,
+                        }
+                    )
+                    if not necessary:
+                        redundant_components.append(comp)
+                if redundant_components:
+                    verdict = "REVISE_THEORY"
+                    failure_mode = "redundant_component"
+                    reasons.append(
+                        f"LOO component necessity failed: removing {redundant_components} matched or beat FULL "
+                        f"(min_loo_margin={min_loo_margin}); prune redundant components before promoting."
+                    )
 
         cand_results.append(
             {
@@ -397,12 +529,16 @@ def run_pilot(
                 "mean_metric": run_res["mean_metric"],
                 "mean_gain_vs_baseline": gain_vs_base,
                 "mean_gain_vs_rival": gain_vs_rival,
+                "mean_gain_vs_control": gain_vs_control,
                 "paired_wins_vs_baseline": wins_vs_base,
                 "paired_wins_vs_rival": wins_vs_rival,
+                "paired_wins_vs_control": wins_vs_control if control_res else None,
                 "cost_ratio_vs_baseline": cost_ratio,
                 "mean_probe": run_res["mean_probe"],
                 "probe_delta_vs_baseline": probe_delta,
                 "probe_verified": probe_verified,
+                "loo_ablations": loo_results,
+                "redundant_components": redundant_components,
                 "runs": run_res["runs"],
             }
         )
@@ -427,6 +563,8 @@ def run_pilot(
         "probe_direction": probe_direction if probe_metric else None,
         "baseline": baseline_res,
         "cheapest_rival": rival_res,
+        "matched_control": control_res,
+        "sanity_null": sanity_res,
         "candidates": cand_results,
         "winner_id": winner_id,
         "status": "draft" if winner_id else "killed",
@@ -486,11 +624,12 @@ def record_episode(
     spec_path: Path,
     gate_path: Path,
     pilot_path: Path | None = None,
+    panel_path: Path | None = None,
     candidate_id: str | None = None,
     domain: str | None = None,
     lesson: str = "",
 ) -> dict[str, Any]:
-    """Stage 4a: Cryptographically verify spec + gate + pilot receipts and append to `evolution_ledger.jsonl`."""
+    """Stage 4a: Cryptographically verify spec + gate + (pilot or panel) receipts and append to `evolution_ledger.jsonl`."""
     spec_sha = _file_sha256(spec_path)
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     gate = json.loads(gate_path.read_text(encoding="utf-8"))
@@ -504,11 +643,46 @@ def record_episode(
     insight_ids = list(prov.get("insight_ids") or [])
     problem_ids = list(prov.get("problem_ids") or [])
 
-    if pilot_path is None:
+    if panel_path is not None and pilot_path is None:
+        panel = idea_panel.verify_panel_receipt(panel_path)
+        scores = panel["mean_scores"]
+        panel_tags = list(panel.get("consensus_failure_tags") or [])
+        if not panel_tags:
+            panel_tags = list((panel.get("failure_tag_counts") or {}).keys())
+        verdict = "PROMOTE" if panel["panel_decision"] == "PASS_TO_PILOT" else (
+            "REVISE_THEORY" if panel["panel_decision"] == "PIVOT_REQUIRED" else "KILL"
+        )
+        fmode = "promoted" if verdict == "PROMOTE" else (panel_tags[0].lower() if panel_tags else "panel_rejected")
+        episode_core = {
+            "schema_version": 1,
+            "stage": "stage2_5_panel",
+            "domain": domain or panel.get("domain") or "general",
+            "idea_title": panel.get("idea_title"),
+            "candidate_id": candidate_id or spec_path.stem,
+            "spec_sha256": spec_sha,
+            "pilot_receipt_sha256": panel["panel_sha256"],
+            "deployment_regime": spec.get("deployment_regime"),
+            "bottleneck_object": spec.get("bottleneck_object"),
+            "selected_axis": spec.get("selected_axis"),
+            "insight_ids": insight_ids,
+            "problem_ids": problem_ids,
+            "gate_findings": [],
+            "panel_scores": scores,
+            "panel_failure_tags": panel_tags,
+            "verdict": verdict,
+            "failure_mode": fmode,
+            "mean_gain_vs_baseline": None,
+            "mean_gain_vs_rival": None,
+            "cost_ratio_vs_baseline": None,
+            "probe_verified": None,
+            "lesson": lesson.strip()
+            or f"Panel overall={scores['overall']}/10 (nov={scores['novelty']}, snd={scores['soundness']}), tags={panel_tags}",
+        }
+    elif pilot_path is None:
         # Allow recording verified Stage 2 gate rejections directly into failure memory
         if gate.get("status") == "draft":
             raise ValueError(
-                "A Stage-2-passing `draft` spec requires `--pilot` receipt before recording into evolution memory."
+                "A Stage-2-passing `draft` spec requires `--pilot` or `--panel` receipt before recording into evolution memory."
             )
         finding_codes = [f["code"] for f in (gate.get("findings") or [])]
         episode_core = {
@@ -643,6 +817,7 @@ def consolidate_memory(
     axis_groups: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
     insight_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     failure_counts: Counter[str] = Counter()
+    panel_tag_counts: Counter[str] = Counter()
 
     for ep in episodes:
         key = (
@@ -655,6 +830,8 @@ def consolidate_memory(
             insight_groups[str(iid)].append(ep)
         if ep.get("verdict") != "PROMOTE":
             failure_counts[str(ep.get("failure_mode") or "unknown")] += 1
+        for pt in ep.get("panel_failure_tags") or []:
+            panel_tag_counts[str(pt)] += 1
 
     axis_stats: list[dict[str, Any]] = []
     blocked_axes: list[dict[str, Any]] = []
@@ -735,6 +912,7 @@ def consolidate_memory(
         "min_failures_threshold": min_failures,
         "max_rules": max_rules,
         "failure_mode_counts": dict(failure_counts),
+        "recurring_panel_failure_tags": dict(panel_tag_counts.most_common(6)),
         "axis_survival_table": axis_stats,
         "blocked_axes": blocked_axes_capped,
         "promoted_axes": promoted_axes_capped,
@@ -798,6 +976,12 @@ def render_evolution_brief(priors: dict[str, Any], *, max_words: int = 450) -> s
         lines.append("## Repeatedly Failing Cross-Domain Transfers")
         for bi in priors["blocked_insights"]:
             lines.append(f"- AVOID InsightPro `{bi['insight_id']}` ({bi['failed']}/{bi['trials']} failed)")
+        lines.append("")
+
+    if priors.get("recurring_panel_failure_tags"):
+        lines.append("## Recurring Multi-Model Panel Failure Tags (Must Pre-empt in New Ideas)")
+        for tag, cnt in priors["recurring_panel_failure_tags"].items():
+            lines.append(f"- GUARD AGAINST `{tag}` (flagged in {cnt} cold-start review episode(s))")
         lines.append("")
 
     sg = priors["stagnation_guard"]

@@ -150,14 +150,16 @@ def audit_workflow(
     insightpro_packet_path: Path | None = None,
     repair_brief_path: Path | None = None,
     memory_priors_path: Path | None = None,
+    strict_novelty: bool = False,
 ) -> dict[str, Any]:
-    """Stage 2: Run hardened 97cef50 mechanism gate (+ optional evolution memory guards) and emit repair brief."""
+    """Stage 2: Run hardened 97cef50 mechanism gate (+ optional strict-novelty & memory guards) and emit repair brief."""
     raw = spec_path.read_bytes()
     spec = json.loads(raw.decode("utf-8"))
     gate = idea_mechanism.derive(
         spec,
         base_dir=spec_path.parent,
         insightpro_packet_path=insightpro_packet_path,
+        strict_novelty=strict_novelty,
     )
     if memory_priors_path is not None:
         priors = idea_evolve.load_verified_priors(memory_priors_path)

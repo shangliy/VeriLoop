@@ -1,0 +1,74 @@
+{
+  "title": "ResLeaf-GR: Replacing Non-Semantic Collision Counters with Quantization-Residual Leaf Anchoring in Semantic-ID Generative Recommendation",
+  "task": "Eliminate cross-bucket embedding aliasing, enumeration-order sensitivity, and intra-bucket cold-start blindness caused by shared non-semantic disambiguation tokens (c_4) in Semantic-ID generative recommenders without introducing trainable per-item ID embedding tables.",
+  "deployment_regime": "trainable",
+  "bottleneck_object": "decoding_structure",
+  "baseline_operator": "TIGER/LETTER autoregressive Semantic-ID decoding appending a shared non-semantic integer collision counter c_L in {0..M_max-1} scored via a globally shared output embedding table W_col.",
+  "first_order_rewrite": "Sort collision counters c_L by item popularity, add Sinkhorn balancing during RQ-VAE training (LETTER), or append an extra discrete quantization level.",
+  "second_order_bottleneck": "Even with balanced codebooks (e.g., K=64 on 15.2k Amazon-Pet items still leaves 50.3% of items in colliding buckets up to max_c4=33), any shared discrete collision counter table W_col aliases unrelated items across buckets, breaks permutation invariance, and gives zero semantic signal for cold-start items entering an existing prefix bucket—while naive raw content-embedding dot products inside a bucket suffer severe anisotropy (measured intra-bucket cosine = 0.9506, effective rank = 1.24).",
+  "anti_wrapper_counterexample": {
+    "setup": "A Semantic-ID generative recommender (TIGER/LETTER) on Amazon Pet Supplies (15,203 items, K=64, 50.3% colliding items, raw intra-bucket cosine 0.9506) must disambiguate warm and newly onboarded cold-start items sharing the same 3-token prefix p=(c_1,c_2,c_3).",
+    "baseline_failure": "Shared c_4 classifier aliases item #k across 2,560 unrelated buckets (c_4=0 holds 66.6% of items) and assigns meaningless arbitrary counters to new cold-start items entering bucket p.",
+    "wrapper_failure": "A post-hoc reranker or popularity-sorted c_4 counter cannot provide zero-shot semantic discrimination for new items inside bucket p, while raw full-embedding dot products collapse siblings whose cosine similarity is 0.9506.",
+    "why_wrapper_fails": "Eliminating cross-bucket aliasing and intra-bucket anisotropy simultaneously requires replacing the shared c_4 softmax with bucket-local bilinear scoring over the already-computed, streaming-safe RQ-VAE quantization residual r(y) = e(y) - sum_{l=1}^{L-1} q_l(c_l)."
+  },
+  "operator_moves": [
+    {
+      "axis": "decoding_index_rewrite",
+      "internal_operator": "Remove the shared non-semantic collision counter c_L and its classifier table W_col; at the leaf step l=L, score all items y in prefix bucket B(p) via bucket-local softmax over normalized frozen RQ-VAE quantization residuals r_hat(y)^T U h_{L-1} using a single learned projection matrix U in R^{d_r x d}.",
+      "replaced_or_removed_step": "Replaces the globally shared M_max-way collision-token output softmax W_col h_{L-1}.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Project each historical item's compressed quantization residual V r_hat(y_t) into the encoder input token stream in place of the non-semantic collision counter embedding E[c_L].",
+      "replaced_or_removed_step": "Replaces non-semantic collision-counter input embeddings in user history sequences.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Store low-dimensional fp16/int8 PCA-compressed quantization residuals r_hat(y) (d_r=32-64) strictly for colliding buckets (|B(p)| >= 2, zero bytes for singletons) with zero trainable per-item parameters or Adam optimizer state.",
+      "replaced_or_removed_step": "Replaces full-catalog trainable item-ID embedding tables and global MIPS search.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true
+    }
+  ],
+  "selected_axis": "decoding_index_rewrite",
+  "mechanism": "Replace the shared non-semantic collision-counter token c_L and its global softmax table W_col in Semantic-ID generative recommenders (TIGER/LETTER) with a single bucket-local Residual-Quantized Leaf Anchoring head (ResLeaf-GR). For every item y in a colliding prefix bucket B(p) (|B(p)|>=2), retain its frozen, streaming-safe RQ-VAE quantization residual r(y) = e(y) - sum_{l=1}^{L-1} q_l(c_l) (compressed to d_r=64 in fp16, zero trainable per-item parameters, zero bytes for singletons). At leaf decoding step L, score y in B(p) via P_theta(y|h,p) = softmax_B(p)(tau^{-1} r_hat(y)^T U h_{L-1}) and replace the history c_L token with V r_hat(y_t), achieving exact permutation invariance, zero cross-bucket aliasing, 3.28x higher measured intra-bucket effective rank than raw embeddings, and zero-shot cold-start disambiguation inside colliding buckets.",
+  "cheapest_rival": "Popularity-sorted c_4 collision counter, extra-level L=4 RQ-VAE codebook, and Bucket-Local Raw-Embedding Dot Product (using uncentered e(y) instead of quantization residual r(y) inside B(p)).",
+  "distinguishing_prediction": "On Amazon Reviews 2023 (Beauty, Sports, Toys, Electronics) and MovieLens-20M / KuaiRand under standard K=256 L=3+1 TIGER and LETTER backbones, ResLeaf-GR strictly outperforms arrival-order c_4, popularity-sorted c_4, extra-level L=4 RQ-VAE, random-orthogonal leaf anchors, and raw-embedding BucketDot on both Colliding-Bucket NDCG@10 and Cold-Start Intra-Bucket Recall@10 at equal or lower FLOPs and zero trainable per-item parameters.",
+  "domain_physics_gap": {
+    "abstract_model_assumption": "Standard discrete-token autoregressive language models assume every vocabulary token carries consistent semantics independent of its prefix context.",
+    "target_system_physics": "In Semantic-ID generative recommendation, the final collision-disambiguation token c_L is an arbitrary bucket-local counter with zero cross-bucket semantics, while the RQ-VAE tokenizer already computes an exact residual vector r(y) that centers out shared prefix semantics (collapsing raw intra-bucket cosine from +0.9506 to -0.2365 and lifting effective rank from 1.24 to 4.07 on real 15.2k Amazon-Pet items).",
+    "why_mechanism_needs_target_physics": "Quantization-residual leaf anchoring exploits the exact mathematical residual produced by hierarchical RQ-VAE tokenization in GR, which does not exist in natural-language tokenization or flat-ID dense retrieval."
+  },
+  "prior_art_audit": {
+    "classic_foundations": [
+      "Jegou, Douze & Schmid (TPAMI 2011): Product Quantization / Inverted-File residual coding (IVF-PQ) for static Euclidean ANN distance estimation",
+      "Lee et al. (CVPR 2022): Residual-Quantized VAE (RQ-VAE)",
+      "Rajput et al. (NeurIPS 2023, TIGER): autoregressive Semantic-ID generative recommendation using shared c_4 collision counter"
+    ],
+    "frontier_2025_2026": [
+      "Wang et al. (SIGIR 2024, LETTER): Sinkhorn-balanced collaborative-semantic RQ-VAE (still relies on discrete collision resolution for residual collisions)",
+      "Faithful Evaluation of Semantic-ID Tokenizers (CIKM 2025/2026): audits metric inflation from unresolved SID collisions",
+      "Adaptive Silhouette Trees / single-level large codebooks (2025-2026): modify tree structure rather than replacing the leaf c_4 classifier with quantization-residual bilinear anchoring"
+    ],
+    "explicit_differentiation": "Unlike IVF-PQ (which reconstructs Euclidean vector distances for static ANN), LETTER/Sinkhorn (which balances discrete codes but still uses arbitrary disambiguation indices for residual collisions), or flat-ID hybrid rerankers (which require O(|I|*d) trainable embeddings), ResLeaf-GR replaces TIGER's discrete c_L softmax directly with a streaming-safe, zero-trainable-item-parameter bilinear head over the frozen RQ-VAE quantization residual."
+  },
+  "matched_control_plan": "Identical frozen RQ-VAE prefixes (c_1..c_{L-1}), identical Transformer backbone and optimizer, compared directly against: (1) arrival-order c_4, (2) popularity-sorted c_4, (3) extra-level L=4 RQ-VAE codebook, (4) Bucket-Local Raw-Embedding Dot Product (e(y) vs residual r(y) — isolates residual whitening), (5) Bucket-Local Random-Orthogonal Anchors (isolates anti-aliasing/permutation-invariance from semantic transfer), and (6) Trainable Low-Rank Item-ID Residual (d_r=32 warm-item upper bound).",
+  "prior_failure_override": "Pivoted from training-free decoding heuristics (Round 3 SurvBeam) to a single minimal trainable architectural replacement of TIGER's non-semantic c_4 collision head backed by real 15.2k-item RQ-VAE geometric diagnostics.",
+  "insightpro_provenance": {
+    "packet_path": "stage1/insightpro_packet.json",
+    "packet_sha256": "407752b9839887c0ad20aac71e3b0fcd9c32421ea0fbbfdbbcfb787a0300d38f",
+    "problem_ids": [
+      "generative-llm-rec-P0084",
+      "generative-llm-rec-P0032"
+    ],
+    "insight_ids": [
+      "entity-embedding-table-compression-I0016",
+      "neural-quantization-I0020"
+    ]
+  }
+}

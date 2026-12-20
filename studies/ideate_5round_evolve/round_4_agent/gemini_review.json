@@ -1,0 +1,24 @@
+{
+  "reviewer": "gemini-isolated",
+  "novelty": 4,
+  "soundness": 4,
+  "significance": 6,
+  "overall": 4,
+  "verdict": "Borderline Reject",
+  "scoop_risk_pct": 65,
+  "failure_tags": [
+    "SCOOPED_CLASSIC",
+    "REDUNDANT_COMPONENTS",
+    "MISSING_MATCHED_CONTROL",
+    "WEAK_BENCHMARK_PLAN"
+  ],
+  "prior_art_overlap": "Component 2 directly recycles classic APR patch-overfitting detection (DiffTGen, Xin & Reiss 2017; PATCH-SIM, Xiong et al. 2018; Opad 2017) and oracle-free execution-output consensus (AlphaCode, Li et al. 2022; MBR-EXEC, Shi et al. 2022), while porting consensus rewards into GRPO overlaps heavily with 2025-2026 majority-vote and self-play RLVR (e.g., TTRL, CURE, AZR). Component 1 closely mirrors single-branch patch ablation and delta debugging (Zeller 1999; Kali, Qi et al. 2015), none of which are cited or separated.",
+  "fatal_flaws": [
+    "Logic inversion and trivial RL evasion in Component 1: if independent genuine rollouts agree on mutated inputs (1 - A_U ≈ 0), differential consensus alone already prevents legitimate edge-case false positives, so gating by max(s_frag, s_lit) adds no false-positive protection while letting an adaptive RL policy bypass the penalty entirely via dict lookup tables, merged guards (|Supp| >= 2), exception swallows, or hashed dispatch.",
+    "Broken GRPO and conditional-majority math: soft shaping r_PSDA = 1 - lambda*(...) in (0, 1] still assigns positive GRPO group advantage to detected hacks whenever most rollouts fail (r = 0); A_U is identically symmetric whenever G_+ = 2; and on hard prompts where hack pass rate exceeds genuine pass rate, hacks become the majority of passing rollouts P_+ and PSDA actively penalizes the genuine minority.",
+    "Severe benchmark-mechanism mismatch: MBPP+, HumanEval+, and LiveCodeBench are from-scratch synthesis tasks with no base code R_0 for AST diff ablation (and 3-test MBPP suites make singleton branch support routine in valid code), while SWE-bench uses stateful fixtures, mocks, and complex objects where naive primitive AST mutations (int +-1, list swaps) and exact output equality break or inflate A_U via shared exceptions."
+  ],
+  "salvageable_core": "Exploiting GRPO's existing multi-rollout groups inside CPU sandboxes for zero-LLM, oracle-free anti-reward-hacking is a practically appealing systems framing. The core differential-execution signal could be valuable if redesigned to resist adaptive RL evasion, fix GRPO advantage scaling, and prevent on-policy majority collapse.",
+  "killer_control_required": "A CPU-budget-matched MBR-EXEC / AlphaCode execution-cluster consensus GRPO baseline that drops AST branch ablation entirely and reallocates its k*|T_obs| test-run budget to richer unlabeled fuzzing, compared under organic long-horizon RLVR reward-hacking dynamics.",
+  "actionable_upgrade": "Replace the brittle, evadable AST guard-ablation gate with a representation-agnostic behavioral consistency penalty (giving zero/negative reward to non-consensus outliers so GRPO advantage actually turns negative) anchored against diverse/frozen reference rollouts or cross-checkpoint disagreement to prevent on-policy correlated-majority collapse. First verify that unmitigated GRPO genuinely induces test-overfit hacking on the chosen tasks, and replace primitive input fuzzing with fixture-preserving execution-state/metamorphic testing for SWE-bench."
+}

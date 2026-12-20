@@ -1,0 +1,24 @@
+{
+  "reviewer": "gemini-isolated",
+  "novelty": 4,
+  "soundness": 5,
+  "significance": 5,
+  "overall": 4,
+  "verdict": "Borderline Reject",
+  "scoop_risk_pct": 65,
+  "failure_tags": [
+    "SCOOPED_CLASSIC",
+    "SCOOPED_2025_2026",
+    "MISSING_MATCHED_CONTROL",
+    "WEAK_BENCHMARK_PLAN"
+  ],
+  "prior_art_overlap": "Coarse prefix quantization plus residual bucket scoring directly echoes classic IVF-PQ (Jegou et al. 2011) and hierarchical tree/cluster leaf-embedding softmax (TDM/JTM), while hybridizing discrete Semantic IDs with dense continuous item embeddings for collision and cold-start disambiguation heavily overlaps 2024-2025 generative-dense systems such as LIGER and COBRA as well as collision-eliminating tokenizers (LETTER Sinkhorn, SEATER).",
+  "fatal_flaws": [
+    "Algebraic softmax shift-invariance invalidates the core residual-whitening narrative: because the prefix reconstruction sum_l q_l(c_l) is constant across y in B(p), subtracting it cancels identically in any unnormalized bucket-local softmax over e(y). Meanwhile, the diagnostic's +0.9506 to -0.2365 cosine drop is a tautology of subtracting empirical bucket means (which forces average pairwise cosine to roughly -1/(|B|-1) even for noise), and L2-normalizing r(y) after subtraction dangerously amplifies near-centroid items (||r(y)|| -> 0) into random unit-sphere directions.",
+    "Severe missing controls and frontier baselines: the plan omits (a) an unnormalized full-dimensional DenseLeaf head e(y)^T U h_{L-1} (zero per-item params, automatic prefix cancellation, no PCA bottleneck), (b) unnormalized ResLeaf (isolating L2-norm noise amplification), (c) Sinkhorn-balanced RQ-VAE / SEATER collision-free tokenizers, and (d) LIGER/COBRA dense-leaf reranking.",
+    "Inflated collision regime and singleton cold-start contradiction: the diagnostic uses artificially starved codebooks (K=16 on 8k items, K=64 on 15k items) rather than standard K=256 (16.8M prefix slots), where 15k-160k catalogs with Sinkhorn balancing have tiny collision rates that limit overall NDCG headroom and starve U of training gradients. Moreover, storing '0 bytes' for singleton buckets breaks streaming cold-start the moment a new item collides with a previously singleton item."
+  ],
+  "salvageable_core": "A zero-item-parameter, permutation-invariant continuous leaf head over colliding Semantic-ID buckets is genuinely useful for streaming cold-start and giant-catalog (10M+ item) regimes where fixed-capacity codebooks inevitably saturate, provided the residual compression is rigorously justified on memory-accuracy Pareto frontiers rather than flawed collinearity arguments.",
+  "killer_control_required": "Compare ResLeaf-GR against (1) unnormalized full-embedding DenseLeaf (e(y)^T U h_{L-1} with learned U in R^{d_e x d}) and unnormalized ResLeaf (testing whether PCA-on-residuals + L2-norm actually helps or hurts vs. shift-invariant dense scoring), and (2) Sinkhorn-balanced RQ-VAE (LETTER) + LIGER-style dense reranking at standard K=256.",
+  "actionable_upgrade": "Fix the math by replacing unit-norm residual projection with an unnormalized or norm-gated learned residual bottleneck (or prove a strict memory-vs-accuracy Pareto win over full-d_e DenseLeaf via residual PCA compression), and move the primary benchmark to true high-collision scale (1M+ items or constrained-bit-budget industrial catalogs) against Sinkhorn/SEATER and LIGER/COBRA baselines."
+}

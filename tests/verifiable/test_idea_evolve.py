@@ -14,6 +14,8 @@ if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 
 import idea_evolve  # noqa: E402
+import idea_mechanism  # noqa: E402
+import idea_panel  # noqa: E402
 import idea_workflow  # noqa: E402
 from tests.verifiable.test_idea_insightpro import _make_mock_fetcher  # noqa: E402
 
@@ -415,5 +417,185 @@ def test_agent_swarm_evolution_study_archive_verified():
     by_d = {r["degree"]: r["welfare_mean"] for r in phase["degree_phase_transition"]}
     assert by_d[5] > by_d[100] + 0.25
     assert by_d[5] > by_d[3]
+
+
+def test_strict_novelty_and_physics_washing_guards(tmp_path: Path):
+    base = json.loads((ROOT / "examples/ideation/mechanism.json").read_text(encoding="utf-8"))
+    law_spec = {
+        **base,
+        "distinguishing_prediction": "Exhibits a sharp phase transition and universal scaling law across N.",
+    }
+    res_pw = idea_mechanism.derive(law_spec, strict_novelty=True)
+    codes = {f["code"] for f in res_pw["findings"]}
+    assert res_pw["status"] == "inspect"
+    assert "UNVERIFIED_LAW_CLAIM" in codes
+    assert "MISSING_DOMAIN_PHYSICS_GAP" in codes
+    assert "MISSING_DUAL_CHANNEL_PRIOR_ART" in codes
+    assert "MISSING_MATCHED_CONTROL_PLAN" in codes
+
+    clean_spec = {
+        **law_spec,
+        "extrapolation_prediction": "Predicts optimal d* shifts from 5 at N=100 to 8 at N=400 and K=30 within 10% error.",
+        "domain_physics_gap": {
+            "abstract_model_assumption": "Independent zero-correlation Gaussian searchers.",
+            "target_system_physics": "Shared pretrained LLM prior correlation rho_0 > 0 and O(d*L) context window cost.",
+            "why_mechanism_needs_target_physics": "Exploits cross-family prior decorrelation that does not exist in independent Gaussian toy models.",
+        },
+        "prior_art_audit": {
+            "classic_foundations": ["Lazer & Friedman (2007) ASQ", "Giacobini et al. (2005) IEEE TEVC"],
+            "frontier_2025_2026": ["Chen et al. (arXiv:2604.18005) ACL 2026 Findings"],
+            "explicit_differentiation": "Models shared-prior correlation rho_0 > 0 and proves d* increases with rho_0, reversing Lazer 2007.",
+        },
+        "matched_control_plan": "Dynamic random-d tournament resampled every step with zero persistent graph edges.",
+    }
+    res_ok = idea_mechanism.derive(clean_spec, strict_novelty=True)
+    assert res_ok["status"] == "draft", res_ok["findings"]
+    assert res_ok["strict_novelty_audit"]["classic_prior_count"] == 2
+    assert res_ok["strict_novelty_audit"]["frontier_prior_count"] == 1
+
+
+def test_pilot_sanity_null_matched_control_and_loo_gate(tmp_path: Path):
+    sp, gp = _make_valid_spec(tmp_path, "loo_cand")
+
+    # 1. Sanity null leak aborts benchmark immediately
+    leak_cfg = tmp_path / "leak.json"
+    leak_cfg.write_text(
+        json.dumps(
+            {
+                "task_name": "leaky_sim",
+                "metric_name": "score",
+                "direction": "higher",
+                "seeds": [1, 2, 3],
+                "sanity_null": {"cmd": f"{sys.executable} -c \"print('score=0.58')\"", "max_allowed_metric": 0.40},
+                "baseline": {"cmd": f"{sys.executable} -c \"print('score=0.30')\""},
+                "cheapest_rival": {"cmd": f"{sys.executable} -c \"print('score=0.35')\""},
+                "candidates": [{"id": "C1", "spec_path": sp.name, "gate_path": gp.name, "cmd": f"{sys.executable} -c \"print('score=0.60')\""}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    leak_rec = idea_evolve.run_pilot(leak_cfg, output_path=tmp_path / "leak_rec.json")
+    assert leak_rec["status"] == "invalid_benchmark"
+    assert "SANITY_NULL_LEAKED" in leak_rec["error"]
+
+    # 2. Matched control kills candidate that beats baseline & rival but loses to matched control
+    mc_cfg = tmp_path / "mc.json"
+    mc_cfg.write_text(
+        json.dumps(
+            {
+                "task_name": "mc_test",
+                "metric_name": "score",
+                "direction": "higher",
+                "seeds": [1, 2, 3],
+                "baseline": {"cmd": f"{sys.executable} -c \"print('score=0.30')\""},
+                "cheapest_rival": {"cmd": f"{sys.executable} -c \"print('score=0.35')\""},
+                "matched_control": {"name": "dynamic_rand_d", "cmd": f"{sys.executable} -c \"print('score=0.59')\""},
+                "candidates": [{"id": "C1", "spec_path": sp.name, "gate_path": gp.name, "cmd": f"{sys.executable} -c \"print('score=0.55')\""}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    mc_rec = idea_evolve.run_pilot(mc_cfg, output_path=tmp_path / "mc_rec.json")
+    assert mc_rec["status"] == "killed"
+    assert mc_rec["candidates"][0]["failure_mode"] == "lost_to_matched_control"
+
+    # 3. LOO ablation gate catches redundant component (removing comp_A beats FULL -> REVISE_THEORY)
+    loo_cfg = tmp_path / "loo.json"
+    loo_cfg.write_text(
+        json.dumps(
+            {
+                "task_name": "loo_test",
+                "metric_name": "score",
+                "direction": "higher",
+                "seeds": [1, 2, 3],
+                "min_loo_margin": 0.01,
+                "baseline": {"cmd": f"{sys.executable} -c \"print('score=0.30')\""},
+                "cheapest_rival": {"cmd": f"{sys.executable} -c \"print('score=0.35')\""},
+                "matched_control": {"name": "dynamic_rand_d", "cmd": f"{sys.executable} -c \"print('score=0.40')\""},
+                "candidates": [
+                    {
+                        "id": "C_bloated",
+                        "spec_path": sp.name,
+                        "gate_path": gp.name,
+                        "cmd": f"{sys.executable} -c \"print('score=0.52')\"",
+                        "loo_ablations": [
+                            {"component": "royalty_A", "cmd": f"{sys.executable} -c \"print('score=0.56')\""},
+                            {"component": "sparse_B", "cmd": f"{sys.executable} -c \"print('score=0.30')\""},
+                        ],
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    loo_rec = idea_evolve.run_pilot(loo_cfg, output_path=tmp_path / "loo_rec.json")
+    assert loo_rec["status"] == "killed"
+    c0 = loo_rec["candidates"][0]
+    assert c0["verdict"] == "REVISE_THEORY"
+    assert c0["failure_mode"] == "redundant_component"
+    assert c0["redundant_components"] == ["royalty_A"]
+
+
+def test_panel_aggregation_and_stage4_memory_ingestion(tmp_path: Path):
+    sp, gp = _make_valid_spec(tmp_path, "panel_cand")
+    r1 = idea_panel.normalize_review(
+        {
+            "novelty": 3, "soundness": 4, "significance": 4, "overall": 3,
+            "verdict": "Clear Reject", "scoop_risk_pct": 80,
+            "failure_tags": ["SCOOPED_CLASSIC", "MISSING_MATCHED_CONTROL"],
+            "prior_art_overlap": "Covered by Lazer 2007.",
+            "fatal_flaws": ["Missing dynamic random-d control"],
+            "salvageable_core": "LOO falsification.",
+            "killer_control_required": "Dynamic random-d tournament.",
+            "actionable_upgrade": "Model shared prior rho_0.",
+        },
+        "claude-opus-5.5",
+    )
+    r2 = idea_panel.normalize_review(
+        {
+            "novelty": 2, "soundness": 3, "significance": 4, "overall": 2,
+            "verdict": "Clear Reject", "scoop_risk_pct": 85,
+            "failure_tags": ["SCOOPED_CLASSIC", "TOY_TO_LLM_GAP"],
+            "prior_art_overlap": "Lazer 2007 + Chen 2026.",
+            "fatal_flaws": ["No LLM runs"],
+            "salvageable_core": "Cost boundary.",
+            "killer_control_required": "Temperature-matched well-mixed.",
+            "actionable_upgrade": "Run real LLM agents.",
+        },
+        "openai-codex-gpt-6-luna",
+    )
+    panel_rec = idea_panel.aggregate_panel([r1, r2], pitch_sha256="a" * 64, domain="agent", idea_title="Test Idea")
+    assert panel_rec["panel_decision"] == "REJECT_BEFORE_CODING"
+    assert "SCOOPED_CLASSIC" in panel_rec["consensus_failure_tags"]
+    panel_p = tmp_path / "panel_receipt.json"
+    panel_p.write_text(json.dumps(panel_rec, indent=2), encoding="utf-8")
+
+    ledger_p = tmp_path / "ledger.jsonl"
+    ep = idea_evolve.record_episode(ledger_path=ledger_p, spec_path=sp, gate_path=gp, panel_path=panel_p, domain="agent")
+    assert ep["stage"] == "stage2_5_panel"
+    assert ep["verdict"] == "KILL"
+    priors = idea_evolve.consolidate_memory(
+        ledger_p, output_path=tmp_path / "priors.json", brief_path=tmp_path / "brief.md", min_failures=1
+    )
+    assert priors["recurring_panel_failure_tags"]["SCOOPED_CLASSIC"] == 1
+    assert "SCOOPED_CLASSIC" in (tmp_path / "brief.md").read_text(encoding="utf-8")
+
+
+def test_ideate_5round_evolve_archive_verified():
+    study = ROOT / "studies/ideate_5round_evolve"
+    priors = idea_evolve.load_verified_priors(study / "memory/evolution_priors.json")
+    assert priors["ledger_episodes"] == 5
+    assert priors["recurring_panel_failure_tags"]["SCOOPED_CLASSIC"] == 5
+    assert priors["recurring_panel_failure_tags"]["MISSING_MATCHED_CONTROL"] == 5
+
+    traj = json.loads((study / "trajectory.json").read_text(encoding="utf-8"))
+    assert traj["evolution_priors_sha256"] == priors["priors_sha256"]
+    assert len(traj["rounds"]) == 6  # Round 0 baseline + 5 evolved rounds
+    for r in traj["rounds"][1:]:
+        p = idea_panel.verify_panel_receipt(ROOT / r["panel_receipt_path"])
+        assert p["panel_sha256"] == r["panel_sha256"]
+        assert p["n_reviewers"] == 3
+
+
 
 

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "query": "generative recommendation semantic id trie constrained beam search probability leakage branching factor",
+  "cross_query": "hierarchical softmax tree structured prediction prefix tree beam search calibration",
+  "insightpro_packet_path": "insightpro_packet.json",
+  "insightpro_packet_sha256": "49341e1fccecb1afbf8995dc5efe7fd0d6fa3dced1b8e73a289a82ddd0358a00",
+  "primary_domain": "generative-llm-rec",
+  "problem_ids": [
+    "generative-llm-rec-P0032",
+    "generative-llm-rec-P0084",
+    "generative-llm-rec-P0006",
+    "generative-llm-rec-P0095",
+    "generative-llm-rec-P0096",
+    "generative-llm-rec-P0014",
+    "generative-llm-rec-P0063",
+    "generative-llm-rec-P0118"
+  ],
+  "cross_domain_insight_ids": [
+    "decoding-objectives-I0063",
+    "multi-label-classification-I0243",
+    "decoding-objectives-I0061",
+    "process-verification-search-I0010",
+    "decoding-objectives-I0004",
+    "decoding-objectives-I0033",
+    "graph-social-cf-I0196",
+    "e2e-asr-backbone-I0176",
+    "ngram-neural-lm-I0014",
+    "llm-code-generation-I0014",
+    "neural-architecture-search-I0027",
+    "fine-grained-recognition-I0075"
+  ],
+  "topic_neighbors_path": null,
+  "cutoff": null,
+  "evolution_priors_sha256": "c4c6145ee7c0db927c8040f24556dab4f13b0f808fb2703075e09be26ad9da6d",
+  "evolution_brief_path": "evolution_brief.md",
+  "stagnation_detected": false,
+  "bundle_sha256": "d26a3fa08ead7e2fc95df3ff347b9c06df30946c1501ce936cebf41c4c70105a",
+  "created_at": "2026-12-20T22:54:02.316158+00:00"
+}

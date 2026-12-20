@@ -1,0 +1,69 @@
+{
+  "status": "draft",
+  "task": "Determine how shared pretrained prior correlation (rho_0) across LLM agents interacts with persistent communication topology spectral gap (gamma) and non-stationary task shifts (K) in verifiable program/skill evolution populations.",
+  "bottleneck_object": "decoding_structure",
+  "baseline_operator": "Global top-K experience-pool retrieval (d=N) or fixed sparse island topology with uniform single-family LLM agents.",
+  "anti_wrapper_counterexample": {
+    "setup": "N=32 LLM agents from a single base model family (empirical zero-link pairwise proposal correlation rho_0=0.55) evolve verifiable Python algorithms across a rotating stream of task families shifting every K=10 generations.",
+    "baseline_failure": "Global top-K pool (d=32) collapses onto one pre-shift template in 1-2 generations while burning O(N*L) peer-context tokens per agent.",
+    "wrapper_failure": "A post-hoc diversity prompt or static ultra-sparse graph (d=2) fails because zero-link proposals already correlate at rho_0=0.55, capping effective independent explorers N_eff <= 1/rho_0 ≈ 1.8 while slowing post-shift breakthrough adoption.",
+    "why_wrapper_fails": "Only jointly allocating cross-family prior decorrelation (lowering rho_0) and spectral-gap-matched peer inheritance (adapting degree d*(rho_0, K)) resolves both intrinsic prior collapse and interaction collapse."
+  },
+  "explored_axes": 3,
+  "operator_moves": [
+    {
+      "axis": "problem_reduction_isomorphism",
+      "internal_operator": "Model verifiable LLM population evolution as correlated Markov-mixing proposal search over a d-regular interaction graph with spectral gap gamma=1-lambda_2 and baseline prior correlation rho_0, rewriting the peer-inheritance graph degree and model-family mix to maximize effective sample size N_eff.",
+      "replaced_or_removed_step": "Replaces fixed heuristic island counts and global top-K experience pools with closed-form (rho_0, gamma)-calibrated peer-inheritance scheduling.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Measure zero-link baseline prior correlation rho_0 offline on a calibration batch and allocate inference budget between model-family mixing and peer-graph spectral gap before online evolution.",
+      "replaced_or_removed_step": "Replaces blind online hyperparameter sweeps over island count and prompt temperature.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "decoding_index_rewrite",
+      "internal_operator": "Rewrite the candidate parent-archive index to sample parents via spectral-gap-controlled peer neighborhoods paired with cross-family proposal routing matched to empirical rho_0.",
+      "replaced_or_removed_step": "Replaces uniform global score-sorted parent retrieval.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    }
+  ],
+  "selected_axis": "problem_reduction_isomorphism",
+  "selected_operator_class": "internal_operator",
+  "deployment_regime": "training_free_blackbox",
+  "mechanism": "Formulate verifiable self-evolving LLM agent populations as correlated proposal search over a persistent interaction graph with spectral gap gamma=1-lambda_2 and measurable zero-link pretrained prior correlation rho_0. Rewriting the parent-retrieval graph operator using effective sample size N_eff = N / (1 + (N-1)[rho_0 + (1-rho_0)rho_int(gamma)]) predicts and implements prior-calibrated peer inheritance: increasing degree d*(rho_0) when rho_0 is high to avoid futile sparsity, while trading model-family heterogeneity against graph sparsity at fixed token and verifier-call budget.",
+  "cheapest_rival": "Dynamic random-d tournament parent sampling resampled freshly from the global pool every generation (zero persistent graph edges, identical context tokens and selection intensity).",
+  "distinguishing_prediction": "In verifiable multi-domain code/algorithm evolution under periodic task shifts (K), (1) optimal degree d* increases monotonically with measured zero-link prior correlation rho_0 (reversing naive Lazer & Friedman 2007), (2) heterogeneous 3-family populations achieve strictly higher sparsity leverage than homogeneous 1-family populations at equal token/verifier budget, and (3) persistent low-conductance graphs strictly beat dynamic random-d well-mixed tournaments under non-stationary multi-modal task shifts.",
+  "findings": [],
+  "next_step": "Run `./veriloop ideate workflow panel` for clean cold-start multi-model scoop & soundness review before piloting.",
+  "insightpro_provenance": {
+    "packet_sha256": "64affd95f76f6f4e739d74e089d85bac36a02cc9c16861ef8d3d197c8563f842",
+    "packet_path": "studies/ideate_5round_evolve/round_1_agent/stage1/insightpro_packet.json",
+    "problem_ids": [
+      "multi-agent-coordination-P0027",
+      "multi-agent-coordination-P0101"
+    ],
+    "insight_ids": [
+      "relaxed-assumption-convergence-I0075"
+    ],
+    "packet_verified": true
+  },
+  "strict_novelty_audit": {
+    "strict_novelty": true,
+    "has_domain_physics_gap": true,
+    "classic_prior_count": 4,
+    "frontier_prior_count": 4,
+    "has_matched_control_plan": true,
+    "has_extrapolation_prediction": true
+  },
+  "spec_sha256": "6310ea3565eb514c43a53aa952b7d3622be85ef0bbfa70652317b6e127a8a023",
+  "needs_repair": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "domain": "recommendation",
+  "idea_title": "Gradient-Space Control-Variate Shrinkage for DR Rec",
+  "pitch_sha256": "f57dc057c817e67ecc96f6b182e43de13d8b42d2a5ea976221afdbee929039f1",
+  "n_reviewers": 2,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 3.0,
+    "soundness": 3.0,
+    "significance": 3.0,
+    "overall": 2.5,
+    "scoop_risk_pct": 80.0
+  },
+  "min_overall": 2.0,
+  "max_overall": 3.0,
+  "verdict_counts": {
+    "Clear Reject": 2
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "PHYSICS_WASHING": 2,
+    "COST_OR_SCALING_FLAW": 2,
+    "WEAK_BENCHMARK_PLAN": 1,
+    "MISSING_MATCHED_CONTROL": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "PHYSICS_WASHING",
+    "COST_OR_SCALING_FLAW"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 4.0,
+      "significance": 3.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 75,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "PHYSICS_WASHING",
+        "COST_OR_SCALING_FLAW",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "The variance-optimal control-variate coefficient alpha* = -Cov/Var, including per-parameter-component versions for stochastic gradients, is textbook. See Weaver & Tao 2001, Greensmith, Bartlett & Baxter JMLR 2004 (optimal baselines), Peters & Schaal 2008 (per-component optimal baselines for policy gradients), Owen 2013, Farajtabar et al. ICML 2018 (MRDR) and Vlassis et al. ICML 2019 (optimally scaled control variates in DR). Gupta et al. RecSys 2024 (Optimal Baseline Corrections for Off-Policy Contextual Bandits) already derives variance-optimal control-variate corrections for off-policy learning gradients in recommendation, so the only delta here is grouping alpha by popularity stratum.",
+      "fatal_flaws": [
+        "The pitch's 'Exact First-Principles Derivation' does not go beyond the classic control-variate result. Prop 1 is the standard scalar CV quadratic applied to trace covariance. The Prop 3 'DR increases variance' condition follows from it in one line. Prop 2's alpha_MSE needs b_IPS and b_imp, which depend on the unknown true gradient and true propensities. So the 'double protection' claim cannot be implemented. The algorithm actually substitutes alpha_hat clipped to [0,1], which is neither alpha* (which can be negative or greater than 1) nor alpha_MSE.",
+        "The 'domain physics' is asserted, not derived. Nothing shows that power-law skew produces opposite-sign gradient covariance across embedding strata. Sparse embedding rows also make per-stratum covariance estimates from half-minibatches with K=4 micro-batches extremely noisy for tail strata, which is exactly where the claimed gain lives. Adam's per-parameter second-moment normalization may additionally absorb most of the per-group rescaling. The pitch treats gradient unbiasedness as the goal, but MCAR ranking quality in nonconvex training does not follow from gradient trace variance.",
+        "The overhead claim of at most 1.15x is inconsistent with the method, which needs separate IPS and CV backward passes plus micro-batch covariance estimation per group. That is realistically 1.6-2.5x per step, or it requires stale every-10-step alphas, which breaks the finite-sample independence argument. The benchmark plan is also weak. Coat (290x300) and Yahoo R3 are too small for stable 4-quantile tail-NDCG@10 estimates over 5 seeds. SASRec is ill-posed on Coat and Yahoo R3, which have no meaningful sequential order. KuaiRec's fully observed submatrix is small and not power-law-representative."
+      ],
+      "salvageable_core": "Framing DR training as a gradient-level control-variate problem with cross-fitted coefficients is clean and gives a principled, falsifiable account of when DR hurts relative to IPS. The random-stratum and global-scalar controls are the right instinct.",
+      "killer_control_required": "Run the closed-form per-stratum alpha_g against an oracle per-stratum alpha_g grid-searched directly on MCAR validation performance. Do this under both Adam and SGD, with a matched hyperparameter budget, and report the correlation between measured gradient-variance reduction and MCAR NDCG gain. If grid-searched alphas match or beat the closed form, or if variance reduction does not predict test gain, the theory adds nothing beyond more hyperparameters.",
+      "actionable_upgrade": "Drop the single-stratum CV rederivation and make the contribution a consistent, estimable bias-aware coefficient, for example using a small MCAR calibration set or a double-robust estimate of b_imp. Prove a convergence or excess-risk bound (not just gradient variance) showing a stratified-alpha advantage under power-law imputation heterogeneity. Validate on large semi-synthetic MNAR built from ML-20M/KuaiRand, with tail strata large enough for powered tail-metric comparisons."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 3.0,
+      "soundness": 2.0,
+      "significance": 3.0,
+      "overall": 2.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 85,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "MISSING_MATCHED_CONTROL",
+        "PHYSICS_WASHING",
+        "COST_OR_SCALING_FLAW"
+      ],
+      "prior_art_overlap": "The core is classical regression control variates: choosing a coefficient to minimize variance is the standard covariance-over-variance formula (e.g., Owen, Monte Carlo Theory, Methods and Examples, 2013), applied here to vector gradients with a trace objective. The stated frontier search did not establish a direct 2024–2026 recommendation-paper scoop, but recent work such as Jeha et al. (2024), “Variance reduction of diffusion model’s gradients with Taylor approximation-based control variate,” already applies control variates directly to neural training gradients; the pitch’s novelty is therefore narrow domain application and grouping.",
+      "fatal_flaws": [
+        "The claimed exact unbiasedness is not established for adaptive coefficients: cross-fitting helps only under explicit independence and sampling assumptions, and the displayed minibatch coefficient estimator is noisy, clipped, and potentially trained from batches sharing users/items or evolving parameters. More fundamentally, the DR risk’s pseudo-label correction is unbiased only under the relevant observation model; propensity correctness alone does not validate the stated gradient target under MNAR feedback.",
+        "The claimed behavior that accurate head imputation makes the optimum approach alpha=1 is not implied by the variance formula. The optimum depends on gradient covariance, and can be negative or far from one even when imputation is accurate. Clipping alpha to [0,1] also discards the asserted exact optimum.",
+        "This is generic gradient control-variate shrinkage assigned popularity groups, not a demonstrated use of recommendation-domain physics. Popularity quantiles are a heuristic partition; no model or evidence connects them to the covariance structure, and user/item embedding gradients overlap across groups in ways that undermine clean groupwise interpretation."
+      ],
+      "salvageable_core": "Estimating whether the DR correction reduces or increases gradient variance by item-frequency stratum is a concrete, testable diagnostic. The semi-synthetic head/tail error sweep and global-scalar and random-stratum comparisons could support a useful empirical finding if the estimator and controls are repaired.",
+      "killer_control_required": "Compare against a globally tuned scalar alpha and a per-stratum alpha learned on an independent calibration split, with identical minibatches, compute, and tuning budget; report held-out gradient MSE against the dense-test oracle as well as ranking metrics. If stratification does not beat the global scalar, the central contribution collapses.",
+      "actionable_upgrade": "First replace the unsupported alpha-to-one claim with a theorem that states the sampling, dependence, and propensity conditions and validates the adaptive estimator’s finite-sample bias. Then establish a real stratification effect using an independent calibration split and matched global, random-group, and compute-matched controls before scaling to multiple backbones."
+    }
+  ],
+  "panel_sha256": "4b3c4cbfa5153a3737f84a89bf8e6e57d13faf8d6b71aeb973638e9f20cea4ed",
+  "created_at": "2026-12-20T22:52:04.370128+00:00"
+}

@@ -1,0 +1,634 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "semantic id generative recommendation collision token disambiguation suffix embedding interference",
+  "cross_query": "compositional embedding hashing quotient remainder product quantization collision resolution",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "generative-llm-rec",
+      "name": "Generative recommendation and LLM-based recommendation",
+      "score": 1.0,
+      "counts": {
+        "problems": 82,
+        "insights": 79,
+        "papers": 286,
+        "source_cards": 284
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "generative-llm-rec-P0032",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Language model recommendation struggles to fully integrate content semantics and collaborative signals: representation spaces and training objectives are inconsistent, while representation conversion and compression may lose semantic or behavioral evidence.",
+      "mechanism": "Text struggles to express higher-order collaborative relationships, semantic and behavioral objectives are misaligned, and tokenization, compression, and alignment may lose information or introduce spurious similarities.",
+      "scope": "Direct, sequential, and cold-start cascaded recommendation with pretrained language models; some models are also affected by temporal attention bias.",
+      "paper_count": 61,
+      "supporting_papers": [
+        2663,
+        17128,
+        61930,
+        67526,
+        68659,
+        69256,
+        139778,
+        139839
+      ]
+    },
+    {
+      "id": "generative-llm-rec-P0084",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Discrete semantic ID recommendation struggles to fully preserve content details, item relationships, and user preferences during compression, quantization, and cross-modal fusion; the tree structure and shared prefixes of hierarchical tokens are also insufficiently incorporated into prediction, making similar items difficult to distinguish and distorting preference discrimination.",
+      "mechanism": "Quantization and compression cause semantic collisions and loss of neighborhood relationships; hierarchical encodings are treated as one-dimensional sequences, and shared tokens change meaning with hierarchy level and path; encoding objectives are misaligned with next-item discrimination requirements and lack prediction-oriented constraints.",
+      "scope": "Generative recommendation using quantized or compact semantic IDs for next-item prediction and candidate discrimination; interaction fidelity issues specific to multimodal settings are considered separately.",
+      "paper_count": 34,
+      "supporting_papers": [
+        90864,
+        139812,
+        143004,
+        166640,
+        168427,
+        168491,
+        170152,
+        170418
+      ]
+    },
+    {
+      "id": "generative-llm-rec-P0006",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Streaming online recommendation struggles to maintain predictive accuracy promptly amid continuous change: limited storage constrains historical data reuse, while preference drift, new users and items, and delayed feedback gradually render existing knowledge and rankings outdated.",
+      "mechanism": "Historical data cannot be retained in full, while distribution drift and entity expansion continually weaken the applicability of old models.",
+      "scope": "Online recommendation that continuously receives interaction streams and encounters preference changes, new users, and new items.",
+      "paper_count": 10,
+      "supporting_papers": [
+        140378,
+        170457,
+        227764,
+        234869,
+        280382,
+        282819,
+        296788,
+        297527
+      ]
+    },
+    {
+      "id": "generative-llm-rec-P0095",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Reasoning-based recommendation lacks a stable intermediate interest structure between behavior and outcomes: explicit expression incurs semantic conversion losses, implicit expression is difficult to control, and reasoning steps can deviate from the actual catalog and accumulate intermediate errors.",
+      "mechanism": "Intermediate reasoning lacks item evidence and process feedback, and the language generation space extends beyond the actual catalog; explicit steps cause information loss, implicit steps lack interpretable and controllable constraints, and early deviations propagate to final recommendations.",
+      "scope": "Generative recommendation that produces recommendations through language models or multistep reasoning, focusing on the consistency of intermediate interest representations with user preferences and the actual catalog.",
+      "paper_count": 9,
+      "supporting_papers": [
+        168648,
+        170207,
+        170439,
+        170611,
+        239915,
+        282083,
+        282407,
+        311164
+      ]
+    },
+    {
+      "id": "generative-llm-rec-P0096",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Language-profile-based recommendation struggles to construct complete user representations from behavior, text, or natural language preferences that can be verified against catalog evidence; mixed information, insufficient behavioral supervision, semantic-collaborative misalignment, and inadequate preference-to-item mapping limit profile utility.",
+      "mechanism": "Behavior and reviews mix preferences, personality, and item attributes, while profile generation lacks downstream objective constraints, causing information omissions, noise, and a disconnect between descriptions and predictive features.",
+      "scope": "User modeling driven by natural language profiles, latent profiles, and review rationales in search and recommendation, focusing on preference expression and predictive suitability of profiles.",
+      "paper_count": 9,
+      "supporting_papers": [
+        28145,
+        142849,
+        143049,
+        170395,
+        205829,
+        228339,
+        282141,
+        297972
+      ]
+    },
+    {
+      "id": "generative-llm-rec-P0014",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Recommender systems struggle to reuse knowledge across tasks and services: differences in data structures, output formats, and objective functions fragment knowledge, while task differences cause shared representations to interfere rather than complement one another under unified modeling.",
+      "mechanism": "Task-specific pipelines lack shared representations and unified interfaces, hindering the transfer of existing knowledge; during joint updates, different objectives and supervision strengths compete for shared parameters, coupling knowledge transfer with cross-task interference.",
+      "scope": "Multitask settings including rating prediction, sequential recommendation, explanation and review text generation, as well as generative modeling that combines search and recommendation.",
+      "paper_count": 8,
+      "supporting_papers": [
+        170164,
+        170168,
+        282803,
+        296889,
+        297051,
+        297101,
+        297700,
+        297755
+      ]
+    },
+    {
+      "id": "generative-llm-rec-P0063",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Design choices in generative and language model recommendation lack a unified basis for comparison: architectures, learning paradigms, item and action encodings, functional directions, and evaluation metrics evolve independently, while aggregate metrics conflate distinct capabilities such as memorization and generalization, making conclusions difficult to attribute and reproduce.",
+      "mechanism": "Task settings, performance metrics, and computational costs lack common standards, implementation and evaluation are not standardized, and component contributions are confounded with configuration differences; aggregating instances with different capability requirements obscures the sources of capabilities.",
+      "scope": "Comparisons of capabilities, costs, and reproducibility for components such as item identifiers and ranking paradigms in generative and language model recommendation.",
+      "paper_count": 8,
+      "supporting_papers": [
+        142929,
+        143086,
+        166966,
+        168818,
+        170386,
+        186569,
+        282699,
+        298014
+      ]
+    },
+    {
+      "id": "generative-llm-rec-P0118",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Generative and language model recommendation struggle to align training rewards with actual ranking quality during preference optimization: sparse positive feedback, insufficient negative examples, uneven credit assignment between overall outcomes and token-level signals, and conflicting scales across multiple objectives make training prone to stagnation, diversity loss, or reward hacking.",
+      "mechanism": "Sequence-level or global rewards are misaligned with ranking requirements near target positions, rare positive advantages contribute insufficiently, and heterogeneous rewards conflict in direction; unreliable preference signals and unsampled negatives leave room for exploitation, while policy concentration further reduces exploration.",
+      "scope": "Post-training alignment of generative recommendation, including industrial scenarios with cold starts, dominant negative feedback, and multiple concurrent business objectives.",
+      "paper_count": 8,
+      "supporting_papers": [
+        100911,
+        170606,
+        188785,
+        204698,
+        205116,
+        282727,
+        282831,
+        298193
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "generative-llm-rec-I0043",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In warm/cold-start recommendation, collaborative signals provide personalization, while content or semantic representations support generalization to new items; collaborative alignment, semantic–collaborative fusion, user-anchored metric learning, and imagined user sequences all bridge these two spaces to mitigate interaction sparsity, but imbalanced injection strength can weaken personalization (CARec, beeFormer, USIM).",
+      "mechanism": "Content or audio representations are aligned with the user behavior space, or user anchors and imagined behavior guide new-item representations, giving items without interactions representations comparable in collaborative terms.",
+      "scope": "New items with sparse interactions, OOV items, and warm/cold-start scenarios; requires available content representations and user behavior embeddings; benefits diminish when semantic and collaborative injection strengths are imbalanced.",
+      "paper_count": 49,
+      "supporting_papers": [
+        4904,
+        8886,
+        61930,
+        67526,
+        68659,
+        69164,
+        139778,
+        139839
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0034",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In semantic ID generative recommendation, the absence of collaborative information during tokenization and semantic loss from re-embedding during generation create cross-stage information bottlenecks; jointly modeling hierarchical semantics, collaborative relationships, and code-assignment diversity, while enabling upstream semantics to propagate, can improve encoding and generation quality (LETTER, RQ-VAE, IDGenRec).",
+      "mechanism": "Contrastive alignment and diversity constraints preserve discriminative semantics during quantization, ID order and hierarchical structure are incorporated into training, and the generation stage retains semantic information from tokenization.",
+      "scope": "Semantic ID learning, quantized identifier training, and two-stage tokenization–generation systems; benefits depend on codebooks, data budgets, and model families, with discrete representation capacity and encoding errors imposing upper bounds.",
+      "paper_count": 44,
+      "supporting_papers": [
+        69695,
+        89545,
+        90864,
+        139812,
+        142652,
+        143004,
+        166640,
+        168427
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0014",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In LLM personalized recommendation, rating, sequential recommendation, and explanation tasks are reformulated as personalized text prompts, and few-shot examples, multitask pretraining, two-stage instruction fine-tuning, or instance-level low-rank expert adaptation bridge the pretraining–recommendation gap; multitask sharing facilitates transfer, while instance gating mitigates gradient conflicts across heterogeneous sequences.",
+      "mechanism": "Personalized templates unify task inputs under a shared language modeling objective, first learning instruction following and then aligning with recommendation objectives, or gating update directions through low-rank experts according to user sequences.",
+      "scope": "Rating, sequential recommendation, and explanation tasks that can be textualized; few-shot binary preference classification and heterogeneous user sequences; benefits are limited when tasks cannot be textualized, experts are excessive, or overfitting occurs.",
+      "paper_count": 13,
+      "supporting_papers": [
+        2663,
+        28145,
+        170164,
+        180136,
+        228339,
+        228362,
+        234869,
+        297101
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0041",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In LLM sequential recommendation, aligning user feedback through preference optimization can strengthen hard-negative and ranking signals: DPO-style multiple-negative objectives are used when paired comparisons are available, and KTO when only unpaired positive and negative feedback is available; both are constrained by comparison granularity, feedback quality, and invocation costs (S-DPO, KTO).",
+      "mechanism": "Candidate comparisons or positive and negative feedback are converted into preference objectives to directly optimize ranking rather than merely fit the next item; multiple negatives and listwise comparisons improve discrimination, while unpaired objectives convert sustained engagement and silent disengagement into preference signals.",
+      "scope": "Item-title-driven LLM sequential recommendation and candidate reranking; benefits depend on comparison granularity, ordering, and history quality; the quality of unpaired feedback and objective definitions determine KTO benefits.",
+      "paper_count": 11,
+      "supporting_papers": [
+        70050,
+        100911,
+        142361,
+        168479,
+        170606,
+        177407,
+        200180,
+        205116
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0061",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In LLM personalized recommendation, first distilling raw behavior into high-level knowledge about preferences and items and then using it for reasoning or task adaptation can mitigate information fragmentation from direct concatenation; effectiveness depends on knowledge fidelity.",
+      "mechanism": "An explicit knowledge analysis layer is established between raw behavior and recommendation decisions.",
+      "scope": "Behavioral knowledge distillation and use in LLM personalized recommendation, without requiring an independent user profile.",
+      "paper_count": 9,
+      "supporting_papers": [
+        168648,
+        170207,
+        170557,
+        282831,
+        298045,
+        311164,
+        378323,
+        425706
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0007",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In exploration and exploitation for personalized recommendation, counterfactual training, simulation-based reasoning, or independent exploration can reduce constraints imposed by click bias, but benefits depend on feedback quality, long-term objectives, and user simulation credibility.",
+      "mechanism": "Exploration-exploitation policies discover latent preferences, and policy value is estimated using counterfactuals or feedback.",
+      "scope": "Homepage, e-commerce, and open-set generative recommendation; some evidence comes from offline simulation.",
+      "paper_count": 8,
+      "supporting_papers": [
+        142864,
+        170170,
+        227764,
+        234095,
+        296708,
+        296958,
+        298242,
+        378369
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0040",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Research syntheses on LLMs and generative recommendation organize the design space along axes such as architecture, learning paradigm, action representation (item IDs, text, semantic IDs), and multimodal context, clarifying technical evolution and open problems; these taxonomies do not themselves constitute performance evidence (LLM4Rec survey, tri-decoupled perspective, multimodal agenda).",
+      "mechanism": "With action token representation as the primary axis, architecture and optimization dimensions are added to map methods, evaluation, and open problems into a unified taxonomy.",
+      "scope": "Surveys, tutorials, and research agendas; does not provide direct evidence of model effectiveness or reproducible evaluation.",
+      "paper_count": 8,
+      "supporting_papers": [
+        142929,
+        166966,
+        168818,
+        280459,
+        281033,
+        282216,
+        296654,
+        311184
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0050",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In unified search–recommendation systems, jointly modeling search content signals, recommendation collaborative signals, and shared context allows cross-task signals to mutually constrain representations and ranking; benefits depend on task complementarity and coordination of samples and losses, with unclear boundaries when tasks are not complementary (UniGRF, UNIQUE, UniCoRn).",
+      "mechanism": "A shared backbone and unified context encoding use coordinated losses or gradient-adaptive weighting to let search, retrieval, and ranking signals jointly constrain representations and popularity estimates.",
+      "scope": "Unified generative search–recommendation or retrieval–ranking, and deep search and recommendation with standardized multitask context; depends on task complementarity, sample organization, and loss coordination.",
+      "paper_count": 7,
+      "supporting_papers": [
+        168455,
+        296889,
+        297051,
+        297700,
+        297755,
+        298369,
+        298384
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "entity-embedding-table-compression-I0016",
+      "kind": "insight",
+      "unit": "entity-embedding-table-compression",
+      "unit_name": "Entity embedding table compression (recommendation feature fields and large vocabularies)",
+      "statement": "Sparse categorical/item embedding tables in recommendation models can be compressed through nonuniform capacity allocation, hash sharing, quantization, codebooks or low-rank compositions, and binarization; preserving the discriminability of important features according to frequency or importance is a common key, extreme compression degrades predictions, and compression itself does not guarantee faster retrieval (ROBE, TT-Rec, CERP/LightRec, DFM).",
+      "mechanism": "Reduce independent parameters across categories, allocate vocabulary coverage and dimensions by importance or frequency, or reuse capacity through shared indices, codebook compositions, and discrete encodings.",
+      "scope": "Recommendation retrieval/ranking, factorization machines, social recommendation, graph recommendation, and embedding tables requiring dynamic updates; gains depend on frequency estimation, hash collisions, encoding sparsity, and budget accounting, and do not cover streaming ID allocation, representation collapse mitigation, or joint model resource optimization.",
+      "paper_count": 35,
+      "supporting_papers": [
+        41187,
+        48193,
+        48316,
+        48330,
+        137778,
+        137843,
+        142726,
+        143844
+      ]
+    },
+    {
+      "id": "keyword-spotting-I0076",
+      "kind": "insight",
+      "unit": "keyword-spotting",
+      "unit_name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "statement": "In audio-event retrieval with limited labels, partial supervision can constrain low-dimensional hash codes for weak audio embeddings, reduce quantization loss, and outperform unsupervised hashing.",
+      "mechanism": "Use limited labels to preserve similarity structure.",
+      "scope": "Efficient audio-event retrieval with limited labels.",
+      "paper_count": 1,
+      "supporting_papers": [
+        29278
+      ]
+    },
+    {
+      "id": "approximate-nearest-neighbor-search-I0018",
+      "kind": "insight",
+      "unit": "approximate-nearest-neighbor-search",
+      "unit_name": "Approximate nearest neighbor vector search",
+      "statement": "In LSH similarity estimation for sparse sets and binary data, bias and variance arise from hash randomness, sparsity-induced empty buckets, and the overhead of multiple independent hashes; replacing independent randomization with structured hashing, permutation reuse, empty-bucket densification, or rejection sampling can preserve collision probabilities and estimation accuracy at low cost (Mixed Tabulation, C-MinHash, Densified WTA, red-green mapping rejection sampling).",
+      "mechanism": "Keep actual hash collision probabilities aligned with the target similarity while reusing random permutations, redistributing information from sparse positions to empty buckets, or directly encoding the target sampling distribution through rejection sampling to reduce variance and randomization computation.",
+      "scope": "MinHash/Jaccard estimation, weighted MinHash, WTA binary retrieval, and underlying constructions for LSH/feature hashing; benefits depend on redundancy relationships, subspace stability, or randomness assumptions, and do not concern vector quantization, graph indexes, or distance concentration.",
+      "paper_count": 6,
+      "supporting_papers": [
+        82656,
+        87004,
+        174321,
+        186017,
+        355499,
+        356405
+      ]
+    },
+    {
+      "id": "tokenization-and-vocabulary-I0215",
+      "kind": "insight",
+      "unit": "tokenization-and-vocabulary",
+      "unit_name": "Tokenization, tokenization-free modeling and rare word representation / representation learning of Chinese character glyphs and radicals",
+      "statement": "Combining a frozen language model with a functional FST enables structured probabilistic marginalization over multiple source-string preimages at inference time, adapting to new deterministic output formats without retraining.",
+      "mechanism": "Finite-state frontiers, probability factorization, caching, and pruning are used to aggregate target-prefix probabilities.",
+      "scope": "Deterministic string transformations and regular output formats; not applicable to stochastic or context-free transformations.",
+      "paper_count": 1,
+      "supporting_papers": [
+        257524
+      ]
+    },
+    {
+      "id": "scalable-guaranteed-clustering-I0400",
+      "kind": "insight",
+      "unit": "scalable-guaranteed-clustering",
+      "unit_name": "Scalable clustering with approximation guarantees",
+      "statement": "Multi-view graph hashing requires first propagating topology and learning cross-view consensus, then compressing continuous representations into balanced binary codes; stronger quantization increases code compactness but may reduce representational accuracy.",
+      "mechanism": "Graph filtering, cross-view contrastive learning, quantization loss, and bit-balance constraints.",
+      "scope": "Multi-view graph node hashing and Hamming-distance retrieval with a shared node set.",
+      "paper_count": 1,
+      "supporting_papers": [
+        142706
+      ]
+    },
+    {
+      "id": "graph-social-cf-I0048",
+      "kind": "insight",
+      "unit": "graph-social-cf",
+      "unit_name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "statement": "In binary/hash coding for recommendation retrieval, directly optimizing discrete codes can avoid quantization loss caused by relaxation, while relation-aware LSH organizes multi-hop associations into retrievable blocks; both preserve similarity with shorter codes and reduce retrieval costs.",
+      "mechanism": "Jointly optimize similarity preservation and code balance in discrete space, or partition neighborhoods using relation-aware hashing.",
+      "scope": "Binary coding for collaborative filtering and large-scale similarity retrieval over HIN.",
+      "paper_count": 8,
+      "supporting_papers": [
+        37379,
+        37854,
+        39500,
+        140985,
+        166116,
+        168133,
+        279771,
+        406894
+      ]
+    },
+    {
+      "id": "knowledge-distillation-I0080",
+      "kind": "insight",
+      "unit": "knowledge-distillation",
+      "unit_name": "Knowledge distillation and compact student model construction",
+      "statement": "If on-device word-embedding compression optimizes only generic reconstruction, limited capacity will retain task-irrelevant information; jointly training codebook compression and downstream tasks end to end can prioritize preserving task-relevant representations.",
+      "mechanism": "Use the downstream task loss to jointly drive encoding, quantization, and reconstruction.",
+      "scope": "Word-embedding compression on resource-constrained devices.",
+      "paper_count": 2,
+      "supporting_papers": [
+        237565,
+        308399
+      ]
+    },
+    {
+      "id": "manifold-embedding-intrinsic-dim-I0114",
+      "kind": "insight",
+      "unit": "manifold-embedding-intrinsic-dim",
+      "unit_name": "Manifold learning, dimensionality reduction and intrinsic dimension",
+      "statement": "For data manifolds with symmetry group actions, learning representations in a latent space isometrically isomorphic to the quotient space can remove the effects of symmetry transformations without supervision while preserving nonsymmetric geometric structure.",
+      "mechanism": "Use an isometry-constrained VAE to separate group directions and learn quotient-space geometry.",
+      "scope": "Invariant representation learning for group-symmetric data; the objective is to eliminate symmetry directions rather than preserve complete product factors.",
+      "paper_count": 1,
+      "supporting_papers": [
+        195627
+      ]
+    },
+    {
+      "id": "neural-quantization-I0020",
+      "kind": "insight",
+      "unit": "neural-quantization",
+      "unit_name": "Neural network quantization",
+      "statement": "In unsupervised visual binary descriptors and deep hashing, jointly learning quantization parameters, binary transformations, and retrieval objectives adapts better to data distributions and preserves matching discriminability better than fixed binarization.",
+      "mechanism": "Jointly optimizes binary codes, quantization transformations, and retrieval losses.",
+      "scope": "Image patch retrieval, matching, and retrieval; the objects are representations rather than network weights.",
+      "paper_count": 5,
+      "supporting_papers": [
+        37333,
+        335518,
+        344185,
+        345403,
+        351153
+      ]
+    },
+    {
+      "id": "domain-shift-adaptation-I0987",
+      "kind": "insight",
+      "unit": "domain-shift-adaptation",
+      "unit_name": "Domain adaptation, domain generalization and test-time adaptation under distribution shift",
+      "statement": "Cross-domain hashing retrieval can estimate sample reliability from prediction set size and weight domain alignment, quantization, and retrieval distances by sample and hash-bit confidence to suppress noise and improve retrieval robustness.",
+      "mechanism": "Conformal prediction sets and hash-bit stability weighting.",
+      "scope": "Cross-domain hashing retrieval.",
+      "paper_count": 2,
+      "supporting_papers": [
+        257035,
+        425732
+      ]
+    },
+    {
+      "id": "vision-backbone-design-I0173",
+      "kind": "insight",
+      "unit": "vision-backbone-design",
+      "unit_name": "Vision backbone design: ViT, large-receptive-field convolution and attention modules",
+      "statement": "In deep hashing for image retrieval, jointly incorporating multiscale feature interactions, code quantization constraints, and discriminative distribution learning can improve hash representations and retrieval performance.",
+      "mechanism": "Cross-scale representations, quantization from continuous features to discrete codes, and similarity distributions are jointly optimized.",
+      "scope": "Deep hashing for image retrieval, with discrete code quality as a core issue.",
+      "paper_count": 1,
+      "supporting_papers": [
+        28135
+      ]
+    },
+    {
+      "id": "approximate-nearest-neighbor-search-I0059",
+      "kind": "insight",
+      "unit": "approximate-nearest-neighbor-search",
+      "unit_name": "Approximate nearest neighbor vector search",
+      "statement": "In neighborhood counting and radius retrieval with random-hyperplane LSH, differences in bucket sizes and overlap across buckets cause naive sampling to deviate from the target distribution; allocating budgets by bucket size, importance sampling by collision probability, and correcting through inverse probabilities or rejection sampling can reduce estimation bias and variance without increasing access volume (LSH Count, Multi-Probe Count, Fair LSH).",
+      "mechanism": "Align bucket access and probing probabilities with the target sampling distribution, then eliminate bias caused by bucket sizes and overlap through inverse-probability weighting or rejection sampling based on cross-bucket degrees.",
+      "scope": "Angular/cosine neighborhood counting and radius retrieval with random-hyperplane LSH; requires computable collision probabilities and bucket statistics, and excludes inner-product threshold sampling and graph ANN traversal.",
+      "paper_count": 2,
+      "supporting_papers": [
+        88692,
+        175401
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "2663",
+      "title": "Aligning Large Language Models with Recommendation Knowledge",
+      "year": 2024,
+      "arxiv": "2404.00245",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2663",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large language models (LLMs) have recently been used as backbones for recommender systems. However, their performance often lags behind conventional methods in standard tasks like retrieval. We attribute this to a mismatch between LLMs' knowledge and the knowledge crucial for effective recommendations. While LLMs excel at natural language reasoning, they cannot model complex user-item interactions inherent in recomme"
+    },
+    {
+      "paper_id": "17128",
+      "title": "Large Language Models Augmented Rating Prediction in Recommender System",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/17128",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently, large language models (LLMs) have demonstrated impressive capabilities and gained widespread applications. However, their direct application to recommendation tasks (e.g., rating prediction task) often falls short of optimal results due to a lack of understanding of collaborative information in recommendations. In this paper, we propose Large lAnguage Model Augmented Recommendation (LAMAR) framework to addr"
+    },
+    {
+      "paper_id": "61930",
+      "title": "Enhancing High-order Interaction Awareness in LLM -based Recommender Model",
+      "year": 2024,
+      "arxiv": "2409.19979",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/61930",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large language models (LLMs) have demonstrated prominent reasoning capabilities in recommendation tasks by transforming them into text-generation tasks. However, existing approaches either disregard or ineffectively model the user-item high-order interactions. To this end, this paper presents an enhanced LLM-based recommender (ELMRec). We enhance whole-word embeddings to substantially enhance LLMs' interpretation of "
+    },
+    {
+      "paper_id": "67526",
+      "title": "E asy R ec: Simple yet Effective Language Models for Recommendation",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/67526",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Deep neural networks have emerged as a powerful technique for learning representations from user-item interaction data in collaborative filtering (CF) for recommender systems. However, many existing methods heavily rely on unique user and item IDs, which restricts their performance in zero-shot learning scenarios. Inspired by the success of language models (LMs) and their robust generalization capabilities, we pose t"
+    },
+    {
+      "paper_id": "68659",
+      "title": "LLMI nit: A Free Lunch from Large Language Models for Selective Initialization of Recommendation",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/68659",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Collaborative filtering (CF) is widely adopted in industrial recommender systems (RecSys) for modeling user-item interactions across numerous applications, but often struggles with cold-start and data-sparse scenarios. Recent advancements in pre-trained large language models (LLMs) with rich semantic knowledge, offer promising solutions to these challenges. However, deploying LLMs at scale is hindered by their signif"
+    },
+    {
+      "paper_id": "69256",
+      "title": "SOLAR : Serendipity Optimized Language Model Aligned for Recommendation",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/69256",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently, Large Language Models (LLMs) have shown strong potential in recommendation tasks due to their broad world knowledge and reasoning capabilities. However, applying them to serendipity-oriented recommendation remains challenging, mainly due to a domain gap of LLMs in modeling personalized user behavior and the scarcity of labeled serendipitous interactions. In this paper, we introduce \\textbfSOLAR (\\textbfSere"
+    },
+    {
+      "paper_id": "139778",
+      "title": "Collaborative Alignment for Recommendation",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/139778",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Traditional recommender systems have primarily relied on identity representations (IDs) to model users and items. Recently, the integration of pre-trained language models (PLMs) has enhanced the capability to capture semantic descriptions of items. However, while PLMs excel in few-shot, zero-shot, and unified modeling scenarios, they often overlook the crucial signals from collaborative filtering (CF), resulting in s"
+    },
+    {
+      "paper_id": "139839",
+      "title": "Collaborative Cross-modal Fusion with Large Language Model for Recommendation",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/139839",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Despite the success of conventional collaborative filtering (CF) approaches for recommendation systems, they exhibit limitations in leveraging semantic knowledge within the textual attributes of users and items. Recent focus on the application of large language models for recommendation (LLM4Rec) has highlighted their capability for effective semantic knowledge capture. However, these methods often overlook the colla"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/generative-llm-rec/overview?limit=8",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=compositional+embedding+hashing+quotient+remainder+product+quantization+collision+resolution&kind=insight&mode=any&limit=24",
+      "status": 200,
+      "count": 24
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 8
+    }
+  ],
+  "packet_sha256": "407752b9839887c0ad20aac71e3b0fcd9c32421ea0fbbfdbbcfb787a0300d38f",
+  "fetched_at": "2026-12-20T23:04:42.227607+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: semantic id generative recommendation collision token disambiguation suffix embedding interference\n- Primary Domain(s): generative-llm-rec (Generative recommendation and LLM-based recommendation)\n- Packet SHA-256: 407752b9839887c0ad20aac71e3b0fcd9c32421ea0fbbfdbbcfb787a0300d38f\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [generative-llm-rec-P0032] (generative-llm-rec, papers=61): Language model recommendation struggles to fully integrate content semantics and collaborative signals: representation spaces and training objectives are inconsistent, while representation conversion and compression may lose semantic or behavioral evidence.\n  Obstacle/Mechanism: Text struggles to express higher-order collaborative relationships, semantic and behavioral objectives are misaligned, and tokenization, compression, and alignment may lose information or introduce spurious similarities.\n- [generative-llm-rec-P0084] (generative-llm-rec, papers=34): Discrete semantic ID recommendation struggles to fully preserve content details, item relationships, and user preferences during compression, quantization, and cross-modal fusion; the tree structure and shared prefixes of hierarchical tokens are also insufficiently incorporated into prediction, making similar items difficult to distinguish and distorting preference discrimination.\n  Obstacle/Mechanism: Quantization and compression cause semantic collisions and loss of neighborhood relationships; hierarchical encodings are treated as one-dimensional sequences, and shared tokens change meaning with hierarchy level and path; encoding objectives are misaligned with next-item discrimination requirements and lack prediction-oriented constraints.\n- [generative-llm-rec-P0006] (generative-llm-rec, papers=10): Streaming online recommendation struggles to maintain predictive accuracy promptly amid continuous change: limited storage constrains historical data reuse, while preference drift, new users and items, and delayed feedback gradually render existing knowledge and rankings outdated.\n  Obstacle/Mechanism: Historical data cannot be retained in full, while distribution drift and entity expansion continually weaken the applicability of old models.\n- [generative-llm-rec-P0095] (generative-llm-rec, papers=9): Reasoning-based recommendation lacks a stable intermediate interest structure between behavior and outcomes: explicit expression incurs semantic conversion losses, implicit expression is difficult to control, and reasoning steps can deviate from the actual catalog and accumulate intermediate errors.\n  Obstacle/Mechanism: Intermediate reasoning lacks item evidence and process feedback, and the language generation space extends beyond the actual catalog; explicit steps cause information loss, implicit steps lack interpretable and controllable constraints, and early deviations propagate to final recommendations.\n- [generative-llm-rec-P0096] (generative-llm-rec, papers=9): Language-profile-based recommendation struggles to construct complete user representations from behavior, text, or natural language preferences that can be verified against catalog evidence; mixed information, insufficient behavioral supervision, semantic-collaborative misalignment, and inadequate preference-to-item mapping limit profile utility.\n  Obstacle/Mechanism: Behavior and reviews mix preferences, personality, and item attributes, while profile generation lacks downstream objective constraints, causing information omissions, noise, and a disconnect between descriptions and predictive features.\n- [generative-llm-rec-P0014] (generative-llm-rec, papers=8): Recommender systems struggle to reuse knowledge across tasks and services: differences in data structures, output formats, and objective functions fragment knowledge, while task differences cause shared representations to interfere rather than complement one another under unified modeling.\n  Obstacle/Mechanism: Task-specific pipelines lack shared representations and unified interfaces, hindering the transfer of existing knowledge; during joint updates, different objectives and supervision strengths compete for shared parameters, coupling knowledge transfer with cross-task interference.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [entity-embedding-table-compression-I0016] (from entity-embedding-table-compression / Entity embedding table compression (recommendation feature fields and large vocabularies), papers=35): Sparse categorical/item embedding tables in recommendation models can be compressed through nonuniform capacity allocation, hash sharing, quantization, codebooks or low-rank compositions, and binarization; preserving the discriminability of important features according to frequency or importance is a common key, extreme compression degrades predictions, and compression itself does not guarantee faster retrieval (ROBE, TT-Rec, CERP/LightRec, DFM).\n  Transferable Mechanism: Reduce independent parameters across categories, allocate vocabulary coverage and dimensions by importance or frequency, or reuse capacity through shared indices, codebook compositions, and discrete encodings.\n- [keyword-spotting-I0076] (from keyword-spotting / Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings, papers=1): In audio-event retrieval with limited labels, partial supervision can constrain low-dimensional hash codes for weak audio embeddings, reduce quantization loss, and outperform unsupervised hashing.\n  Transferable Mechanism: Use limited labels to preserve similarity structure.\n- [approximate-nearest-neighbor-search-I0018] (from approximate-nearest-neighbor-search / Approximate nearest neighbor vector search, papers=6): In LSH similarity estimation for sparse sets and binary data, bias and variance arise from hash randomness, sparsity-induced empty buckets, and the overhead of multiple independent hashes; replacing independent randomization with structured hashing, permutation reuse, empty-bucket densification, or rejection sampling can preserve collision probabilities and estimation accuracy at low cost (Mixed Tabulation, C-MinHash, Densified WTA, red-green mapping rejection sampling).\n  Transferable Mechanism: Keep actual hash collision probabilities aligned with the target similarity while reusing random permutations, redistributing information from sparse positions to empty buckets, or directly encoding the target sampling distribution through rejection sampling to reduce variance and randomization computation.\n- [tokenization-and-vocabulary-I0215] (from tokenization-and-vocabulary / Tokenization, tokenization-free modeling and rare word representation / representation learning of Chinese character glyphs and radicals, papers=1): Combining a frozen language model with a functional FST enables structured probabilistic marginalization over multiple source-string preimages at inference time, adapting to new deterministic output formats without retraining.\n  Transferable Mechanism: Finite-state frontiers, probability factorization, caching, and pruning are used to aggregate target-prefix probabilities.\n- [scalable-guaranteed-clustering-I0400] (from scalable-guaranteed-clustering / Scalable clustering with approximation guarantees, papers=1): Multi-view graph hashing requires first propagating topology and learning cross-view consensus, then compressing continuous representations into balanced binary codes; stronger quantization increases code compactness but may reduce representational accuracy.\n  Transferable Mechanism: Graph filtering, cross-view contrastive learning, quantization loss, and bit-balance constraints.\n- [graph-social-cf-I0048] (from graph-social-cf / Graph collaborative filtering and social/knowledge-relation-enhanced recommendation, papers=8): In binary/hash coding for recommendation retrieval, directly optimizing discrete codes can avoid quantization loss caused by relaxation, while relation-aware LSH organizes multi-hop associations into retrievable blocks; both preserve similarity with shorter codes and reduce retrieval costs.\n  Transferable Mechanism: Jointly optimize similarity preservation and code balance in discrete space, or partition neighborhoods using relation-aware hashing.\n- [knowledge-distillation-I0080] (from knowledge-distillation / Knowledge distillation and compact student model construction, papers=2): If on-device word-embedding compression optimizes only generic reconstruction, limited capacity will retain task-irrelevant information; jointly training codebook compression and downstream tasks end to end can prioritize preserving task-relevant representations.\n  Transferable Mechanism: Use the downstream task loss to jointly drive encoding, quantization, and reconstruction.\n- [manifold-embedding-intrinsic-dim-I0114] (from manifold-embedding-intrinsic-dim / Manifold learning, dimensionality reduction and intrinsic dimension, papers=1): For data manifolds with symmetry group actions, learning representations in a latent space isometrically isomorphic to the quotient space can remove the effects of symmetry transformations without supervision while preserving nonsymmetric geometric structure.\n  Transferable Mechanism: Use an isometry-constrained VAE to separate group directions and learn quotient-space geometry.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

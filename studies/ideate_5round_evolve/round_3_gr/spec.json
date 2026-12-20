@@ -1,0 +1,72 @@
+{
+  "title": "SurvBeam: Exact Leaf-Consistent Subtree-Survival Decoding for Dynamic Semantic-ID Generative Recommendation",
+  "task": "Eliminate both path-dependent ranking reversal (from local trie renormalization) and finite-beam dead-branch starvation (from unrenormalized beam search) when serving Semantic-ID generative recommenders under dynamic catalog filtering, stock-outs, and eligibility constraints.",
+  "deployment_regime": "training_free_whitebox",
+  "bottleneck_object": "decoding_structure",
+  "baseline_operator": "Standard trie-constrained beam search using either local per-node logit renormalization (Mode B: mask invalid logits before log_softmax) or unrenormalized full-vocabulary log_softmax with post-hoc masking (Mode A).",
+  "first_order_rewrite": "Switch from local trie renormalization (Mode B) to unrenormalized full-vocabulary log_softmax with invalid-token masking (Mode A) or widen beam width B.",
+  "second_order_bottleneck": "Mode B divides every leaf score by a path-dependent survival product prod_l (1 - q_l(h, c_{<l})), reversing true catalog-conditioned item rankings under uneven catalog depletion; Mode A fixes leaf scoring only at infinite beam width B=|I| but suffers finite-beam dead-branch starvation at early decoding levels l<L where prefix log-probabilities still include probability mass of out-of-stock or invalid descendants.",
+  "anti_wrapper_counterexample": {
+    "setup": "A TIGER-style 4-level Semantic-ID recommender (K=256) trained on catalog trie T_train is served under a dynamic catalog filter T_serve subset T_train where prefix A loses 90% of its items to stock-out (q_2(A)=0.9) while prefix B retains 80% (q_2(B)=0.2).",
+    "baseline_failure": "Mode B locally renormalizes prefix A's surviving item by 10x, falsely reversing the ranking above higher-posterior items in B; Mode A keeps prefix A's full pre-filter mass at level 1, wasting finite beam slots B on heavily depleted subtrees while pruning viable prefixes.",
+    "wrapper_failure": "A post-hoc top-B reranker cannot recover high-posterior items already pruned at level 1-2 by finite beam search, nor can a static heuristic length penalty cancel path-dependent survival products.",
+    "why_wrapper_fails": "Recovering both exact catalog-conditioned leaf rankings and dead-branch-free beam expansion requires injecting a telescoping subtree-survival potential into intermediate beam scores that vanishes identically at every active leaf."
+  },
+  "operator_moves": [
+    {
+      "axis": "decoding_index_rewrite",
+      "internal_operator": "Rewrite trie-constrained beam search decoding to score intermediate prefixes c_{1:l} (l<L) by unrenormalized log p_theta(c_{1:l}|h) + log S_bar(c_{1:l}) using a bottom-up trie survival table S_bar, while scoring leaves (l=L) with exact unrenormalized log p_theta(y|h) where log S_bar(c_{1:L})=0 identically.",
+      "replaced_or_removed_step": "Replaces both locally renormalized trie beam search (Mode B) and myopic unrenormalized beam search (Mode A).",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Train the decoder with trie-masked cross-entropy over T_train to eliminate static dead-branch leakage prior to serving.",
+      "replaced_or_removed_step": "Replaces unmasked full-vocabulary K-way cross-entropy during training.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": false
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Precompute the bottom-up marginal survival table S_bar across all trie nodes offline upon catalog refresh in O(|I|) time with optional O(|E_u|*L) per-query trie decrements for user-specific exclusions.",
+      "replaced_or_removed_step": "Replaces expensive widened beam decoding (2B-4B decoder forward passes) at serving time.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true
+    }
+  ],
+  "selected_axis": "decoding_index_rewrite",
+  "mechanism": "Rewrite trie-constrained Semantic-ID beam search decoding via a telescoping subtree-survival lookahead potential Phi(c_{1:l}) = log S_bar(c_{1:l}) precomputed in one O(|I|) bottom-up trie pass over the active catalog T_serve (plus O(|E_u|*L) decrements for per-user exclusions). Intermediate prefixes (l<L) are prioritized by unrenormalized log p_theta(c_{1:l}|h) + log S_bar(c_{1:l}), steering finite beam B away from depleted subtrees in exact expectation under history-independent depletion, while at every active leaf (l=L) Phi(c_{1:L})=0 identically so final leaf scores match the exact Bayes-optimal catalog-conditioned posterior log P*(y|h, y in T_serve) up to a user-only constant with zero retraining and zero extra decoder forward passes.",
+  "cheapest_rival": "Compute-matched widened unrenormalized beam search (Mode A at 2B beam width) and uniform-count subtree survival (S_unif counting surviving leaves without popularity prior weighting).",
+  "distinguishing_prediction": "Across Amazon Beauty, Sports, Toys, and MovieLens-1M with 4-level RQ-VAE Semantic IDs (TIGER and LETTER backbones) under 20%-60% clustered stock-out and user-exclusion filters, SurvBeam at beam width B strictly improves Exact-Top-K Oracle Recovery and NDCG@10 over Mode B (local renorm), Mode A (width B and compute-matched 2B), and uniform-count survival S_unif, with zero leaf ranking reversals relative to exhaustive catalog rescoring (B=|I|).",
+  "domain_physics_gap": {
+    "abstract_model_assumption": "Standard autoregressive beam search over open natural-language vocabularies assumes all token prefixes remain valid continuations without a dynamically filtered finite catalog trie.",
+    "target_system_physics": "Semantic-ID generative recommenders map finite dynamic item catalogs into fixed-depth K^L tries where >99.9% of paths are invalid and production serving filters (stock-outs, regional availability, seen-item deduplication) unevenly deplete specific semantic subtrees without retraining.",
+    "why_mechanism_needs_target_physics": "Path-dependent survival distortion (Mode B) and finite-beam dead-branch starvation (Mode A) arise exclusively from serving fixed-depth discrete Semantic-ID tries under uneven dynamic catalog masks, where bottom-up trie marginalization is exact in O(|I|) time."
+  },
+  "prior_art_audit": {
+    "classic_foundations": [
+      "Lafferty, McCallum & Pereira (ICML 2001): label bias in locally normalized sequence models",
+      "Rajput et al. (NeurIPS 2023, TIGER): autoregressive Semantic-ID generative recommendation with trie-constrained beam search",
+      "De Cao et al. (ICLR 2021, GENRE): prefix-trie constrained autoregressive entity retrieval"
+    ],
+    "frontier_2025_2026": [
+      "Wang et al. (SIGIR 2024, LETTER) & GRID (2025): RQ-VAE Semantic-ID generative recommendation frameworks noting local vs unrenormalized decoding differences",
+      "STATIC (2026): GPU-vectorized sparse transition matrix acceleration for trie-constrained decoding (hardware speed only, unchanged scoring math)",
+      "PAG / Planning Ahead in Generative Retrieval (2024-2025): learned lookahead/prefix-value models requiring extra training and forward passes"
+    ],
+    "explicit_differentiation": "Prior GR works either accelerate standard trie masking on hardware (STATIC), retrain codebooks/lookahead networks (PAG, SCOPE), or treat Mode A vs Mode B as an implementation detail; none prove the exact Bayes-optimal leaf-vs-beam dichotomy under dynamic catalog filtering or introduce a zero-retraining, zero-extra-forward-pass telescoping survival potential that preserves exact leaf posterior ranking while fixing finite-beam depletion."
+  },
+  "matched_control_plan": "Identical frozen TIGER/LETTER checkpoints evaluated across Mode B (local renorm, width B), Mode A (unrenormalized, width B and compute-matched 2B/4B), uniform leaf-count survival S_unif (LOO isolating popularity weighting pi), and exhaustive active-catalog exact rescoring oracle (B=|I|).",
+  "insightpro_provenance": {
+    "packet_path": "stage1/insightpro_packet.json",
+    "packet_sha256": "49341e1fccecb1afbf8995dc5efe7fd0d6fa3dced1b8e73a289a82ddd0358a00",
+    "problem_ids": [
+      "generative-llm-rec-P0084",
+      "generative-llm-rec-P0006"
+    ],
+    "insight_ids": [
+      "decoding-objectives-I0061"
+    ]
+  }
+}

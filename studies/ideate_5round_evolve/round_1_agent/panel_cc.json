@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "domain": "agent",
+  "idea_title": "Shared-Prior Diversity Ceilings",
+  "pitch_sha256": "27982a877c6675e84009538fa74695423c10184aab0c2f62482d964222b739dd",
+  "n_reviewers": 2,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 4.0,
+    "soundness": 3.5,
+    "significance": 5.0,
+    "overall": 3.5,
+    "scoop_risk_pct": 45.0
+  },
+  "min_overall": 3.0,
+  "max_overall": 4.0,
+  "verdict_counts": {
+    "Borderline Reject": 1,
+    "Clear Reject": 1
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "UNFALSIFIABLE_CLAIM": 2,
+    "MISSING_MATCHED_CONTROL": 2,
+    "WEAK_BENCHMARK_PLAN": 1,
+    "PHYSICS_WASHING": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "UNFALSIFIABLE_CLAIM",
+    "MISSING_MATCHED_CONTROL"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 4.0,
+      "soundness": 4.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 55,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "UNFALSIFIABLE_CLAIM",
+        "MISSING_MATCHED_CONTROL",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "The N_eff formula and the 1/ρ0 ceiling are the textbook design-effect result for equicorrelated samples. They appear in Kish (1965) and Breiman (2001), where random-forest variance is ρσ² + (1−ρ)σ²/N, and correlated voting was studied by Ladha (1992), Hong & Page (2004) and Kleinberg & Raghavan (2021) on algorithmic monoculture. Correlated LLM errors (Kim et al., ICML 2025, 'Correlated Errors in LLMs') and diversity from mixing model families (Mixture-of-Agents, Wang et al. 2024; heterogeneous multi-agent debate, 2024–25) already cover the empirical premise. Only the pairing with topology and the claim that d* rises with ρ0 might be new, and I can't verify the cited 2026 arXiv IDs, so they don't support the claim of distinctness.",
+      "fatal_flaws": [
+        "The central reversal (d* increases with ρ0) is asserted, not derived. ρ_int(γ,β) is never defined, so the model can fit almost any degree curve after the fact, and the 'sharp prediction' is not falsifiable as stated.",
+        "There is a category error. The 1/ρ0 ceiling bounds the variance of a mean estimator, but evolutionary search depends on tail and coverage behaviour (the chance that someone finds the post-shift solution). That depends on the full joint distribution of proposals, not on a scalar pairwise correlation, so the 'hard diversity ceiling' may not hold for search at all. The operational ρ0, a mix of AST, embedding and error-correlation measures, is also not the ρ in the formula.",
+        "ρ0 is confounded with capability and cost. 1-, 2- and 3-family mixes (a 14B coder vs Llama-8B vs Claude-Haiku) change pass rates, context handling and verbosity along with correlation. ρ0 can also be tuned freely through temperature, persona prompts and seeds, so it isn't fixed domain physics. With only 3 ρ0 levels, N=32, an unstated number of seeds, and out-of-sample testing on just 2 cells, the plan can't detect a shift in d*."
+      ],
+      "salvageable_core": "Real LLM populations break the ρ0=0 independence assumption behind Lazer & Friedman-style sparsity advice, and the dynamic random-d well-mixed kill test is a well-designed control that separates persistent topology from selection intensity.",
+      "killer_control_required": "Sweep ρ0 inside one capability-matched model family (vary temperature, persona/prompt diversity and seeds, measuring ρ0 and solo pass@1 each time). Check that d* moves as pre-registered while the solo pass rate stays fixed, and that mixing families matches this sweep at equal ρ0 and equal capability. Run it against the dynamic random-d control with at least 10 seeds per cell.",
+      "actionable_upgrade": "Derive ρ_int(γ,β) explicitly, for example from voter-model or coalescence times on G under selection intensity β, and replace the variance-based N_eff with a quantity that matters for search, such as the probability of covering the post-shift optimum or an extreme-value bound. That would yield a closed-form d*(ρ0, K, c_e/c_c) you can pre-register. Then validate it on a fine, capability-controlled ρ0 grid instead of 3 confounded model-family mixes."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 4.0,
+      "soundness": 3.0,
+      "significance": 5.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 35,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "PHYSICS_WASHING",
+        "MISSING_MATCHED_CONTROL",
+        "UNFALSIFIABLE_CLAIM"
+      ],
+      "prior_art_overlap": "Lazer and Friedman (2007), “The Network Structure of Exploration and Exploitation,” already study the exploration–diffusion tradeoff and how network structure affects collective search; the pitch’s reversal is a plausible extension, not a new foundation. Recent LLM population work such as “Emergent social conventions and collective bias in LLM populations” (2025) establishes convergence and collective-bias dynamics, though I cannot verify the listed 2026 citations; the central claimed equation and degree reversal are not established by the cited evidence.",
+      "fatal_flaws": [
+        "The effective-sample-size formula is asserted, not derived: a single scalar spectral gap cannot determine pairwise proposal correlation under arbitrary graphs, selection, archive dynamics, and regime shifts.",
+        "The claimed ceiling and degree reversal do not follow from the displayed equation unless the interaction term and objective are specified; higher intrinsic correlation can make communication less useful, but does not by itself imply that optimal degree rises.",
+        "The proposed controls do not isolate persistent topology cleanly: dynamic random-peer sampling changes exposure history and information paths, while model-family comparisons change capability and error structure despite nominally matched inference cost."
+      ],
+      "salvageable_core": "Measuring zero-link error correlation in LLM program-evolution populations and testing whether it moderates the value of communication topology is a concrete, potentially useful empirical question. The fixed-budget, non-stationary verifiable-task setting could make this compelling if the theory is replaced by a clearly derived and falsifiable model.",
+      "killer_control_required": "Compare persistent graphs with a dynamic rewiring condition that preserves each agent’s per-generation peer count, peer-degree distribution, archive access, token budget, selection rule, and takeover time; randomize only edge persistence.",
+      "actionable_upgrade": "Derive the correlation and recovery model from an explicit population-update process, then preregister its quantitative predictions and test them on one tightly controlled program-evolution benchmark. Treat model-family mixture as a separate factor with capability-matched models and report task-level uncertainty, rather than claiming a universal degree reversal from the current identity."
+    }
+  ],
+  "panel_sha256": "60b8843a8ee463fe935272a47d9cddd7a7e77743860736d0f9032d200df81596",
+  "created_at": "2026-12-20T22:47:13.088546+00:00"
+}

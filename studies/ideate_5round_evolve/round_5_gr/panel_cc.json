@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "ResLeaf-GR: Quantization-Residual Leaf Anchoring for Semantic-ID GR",
+  "pitch_sha256": "7af1dfe93c022c77802afeb5a8d345b43dde7f67ec71289eb586712231a35c85",
+  "n_reviewers": 2,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 3.5,
+    "soundness": 3.0,
+    "significance": 4.0,
+    "overall": 3.0,
+    "scoop_risk_pct": 77.5
+  },
+  "min_overall": 3.0,
+  "max_overall": 3.0,
+  "verdict_counts": {
+    "Clear Reject": 2
+  },
+  "failure_tag_counts": {
+    "SCOOPED_2025_2026": 2,
+    "PHYSICS_WASHING": 2,
+    "REDUNDANT_COMPONENTS": 1,
+    "MISSING_MATCHED_CONTROL": 2,
+    "SCOOPED_CLASSIC": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_2025_2026",
+    "PHYSICS_WASHING",
+    "MISSING_MATCHED_CONTROL"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 3.0,
+      "significance": 4.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 70,
+      "failure_tags": [
+        "SCOOPED_2025_2026",
+        "PHYSICS_WASHING",
+        "REDUNDANT_COMPONENTS",
+        "MISSING_MATCHED_CONTROL"
+      ],
+      "prior_art_overlap": "Using continuous content embeddings to refine a coarse discrete ID is already published as sparse-then-dense cascaded generation (COBRA, Yang et al. 2025), dense-plus-generative hybrid ranking with cold-start (LIGER, Yang et al. 2024), and collision-free or order-agnostic tokenizers (LC-Rec uniform mapping, ICDE 2024; RPG, Hou et al. KDD 2025; SETRec, SIGIR 2025). The classic root is IVFADC coarse-cell-then-residual scoring (Jegou et al. TPAMI 2011) and hierarchical/class-factored softmax (Morin & Bengio 2005), with DSI/NCI-style counter docids as the strawman.",
+      "fatal_flaws": [
+        "The 'residual' is mathematically redundant: within a bucket, sum_l q_l(c_l) is a constant shared by every candidate, so r(y)^T U h = e(y)^T U h - const_p and the bucket-local softmax is shift-invariant. ResLeaf therefore equals RawLeaf up to only L2-normalization and PCA, so the headline 'RQ-VAE residual whitening' mechanism and the designated killer control (RawLeaf) are near-degenerate.",
+        "The diagnostic is an arithmetic artifact rather than evidence. Centering n vectors forces mean pairwise cosine toward -1/(n-1) (about -0.24 at n of roughly 5), and the effective-rank gain is what mean-subtraction of near-collinear vectors trivially produces. Bucket-mean centering is also explicitly not the RQ reconstruction the method uses.",
+        "50% collisions under 64^3 slots for 15k items signals codebook collapse or a weak tokenizer, so the real competitor is a better tokenizer (Sinkhorn/k-means RQ, LC-Rec uniform mapping, RPG/OPQ long IDs) plus dense in-beam reranking (LIGER/COBRA). Neither is in the control set, so the gain may be bounded by fixing an avoidable tokenizer pathology. At standard K=256 the colliding mass and the achievable uplift (collision share times intra-bucket error) may be small."
+      ],
+      "salvageable_core": "Replacing the globally shared, order-dependent collision-counter row with a permutation-invariant, bucket-local content-scored leaf is a clean, cheap engineering fix. It gives a legitimate zero-shot path for cold-start items that land in occupied prefixes.",
+      "killer_control_required": "Compare under matched compute and the same frozen prefixes: (a) RawLeaf with identical PCA+L2 normalization on uncentered e(y), which should be score-equivalent if the shift-invariance argument holds, and (b) a COBRA/LIGER-style dense rerank of beam outputs and a collision-free tokenizer (Sinkhorn or uniform-mapping RQ). Report colliding-bucket and cold-start NDCG for each.",
+      "actionable_upgrade": "Drop the residual-physics framing and reposition the work as a calibrated joint prefix-and-leaf beam score that genuinely mixes collaborative and content signal per leaf, for example by learning a bucket-conditioned metric rather than a shift-invariant dot product. Then show it beats COBRA/LIGER and collision-free tokenizers at K=256 on 100k+ item catalogs with a large cold-start gain."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 4.0,
+      "soundness": 3.0,
+      "significance": 4.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 85,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "PHYSICS_WASHING"
+      ],
+      "prior_art_overlap": "The central operation—using a residual from vector quantization as a continuous representation for similarity scoring—substantially overlaps classic residual-quantization and IVF-PQ work (Jégou et al., 2011), while the conditional leaf scorer is a standard candidate-set softmax with content features. The pitch names no 2025–2026 frontier papers, and I cannot verify that frontier coverage from the pitch alone; its claim of separation from recent generative-recommendation work is therefore unsupported.",
+      "fatal_flaws": [
+        "The residual is a deterministic transform of the same content embedding already available to RawLeaf; centering by a shared prefix reconstruction does not establish new semantic information or a genuine target-domain physics mechanism.",
+        "The proposed controls do not fully match the information and compute available to each method: adding a fourth quantizer level, using raw embeddings, and using random anchors differ in representation capacity, training signal, and sometimes inference path. The claimed cold-start benefit also depends on how held-out items receive prefixes and anchors.",
+        "Replacing the leaf token with residual features changes both decoder prediction and history encoding. The plan does not isolate whether any gain comes from the residual geometry, the bucket-local classifier, the encoder change, or simply removing arbitrary counter labels."
+      ],
+      "salvageable_core": "A bucket-local, permutation-invariant leaf scorer is a clean way to expose and measure the cost of arbitrary collision-counter assignments. The proposed residual-versus-raw comparison could be useful if prefixes, candidate sets, training, and compute are tightly matched and cold-start items are assigned anchors without fitting on held-out data.",
+      "killer_control_required": "Compare residual anchors against raw-embedding anchors under the identical bucket-local softmax, with the same frozen prefix assignments, projection dimension, training data, optimizer steps, and inference FLOPs; evaluate held-out items whose anchors are computed strictly from frozen tokenizer parameters.",
+      "actionable_upgrade": "Narrow the claim to a controlled study of leaf disambiguation, and establish that residual centering beats raw content under matched capacity and compute across both content-only and collaborative-content tokenizers. Add a genuinely out-of-catalog evaluation protocol that specifies how a new item's prefix and residual are computed without using held-out interactions or refitting the projection."
+    }
+  ],
+  "panel_sha256": "9bab228ec4f0de7e4c8be377583d796fca3bdbf0495c40aee549f442d0c57e48",
+  "created_at": "2026-12-20T23:08:08.524802+00:00"
+}
