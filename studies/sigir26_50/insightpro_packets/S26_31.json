@@ -1,0 +1,511 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Modern pretrained text encoders significantly surpass older language backbones in dense retrieval, yet unexpectedly lag behind aging baselines when fine-tuned for learned sparse re",
+  "cross_query": "Modern pretrained text encoders significantly surpass older language backbones in dense retrieval, yet unexpectedly lag behind aging baselines when fine-tuned for learned sparse re",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "pretraining-objectives",
+      "name": "Language model pretraining objectives",
+      "score": 1.0003,
+      "counts": {
+        "problems": 60,
+        "insights": 82,
+        "papers": 206,
+        "source_cards": 206
+      }
+    },
+    {
+      "id": "retrieval-augmented-generation",
+      "name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "score": 0.9532,
+      "counts": {
+        "problems": 200,
+        "insights": 159,
+        "papers": 1273,
+        "source_cards": 1273
+      }
+    },
+    {
+      "id": "neural-text-retrieval-representation",
+      "name": "Neural text retrieval, ranking and document representation",
+      "score": 0.9285,
+      "counts": {
+        "problems": 266,
+        "insights": 239,
+        "papers": 1534,
+        "source_cards": 1532
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "pretraining-objectives-P0009",
+      "kind": "problem",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "Masking and replacement-based self-supervision for bidirectional text encoders can be misconfigured in position selection, negative-example difficulty, and sample contribution: the discriminative objective may be solvable using only shallow cues, or key semantics may be removed so that prediction lacks sufficient evidence, making limited supervision ineffective at improving transferable representations.",
+      "mechanism": "Mask positions, replacement difficulty, and instance weights are not allocated according to learning value; judging correctness by lexical-form consistency treats semantically correct expressions as negatives, while simple replacements and local cues suffice for discrimination. Task simplification further weakens the supervision signal, ultimately producing weak or misdirected gradients.",
+      "scope": "Masking and replacement pretraining of BERT- and ELECTRA-like text encoders, including small-data settings, domain adaptation, and low-resource transfer.",
+      "paper_count": 25,
+      "supporting_papers": [
+        18251,
+        31135,
+        32610,
+        59138,
+        64223,
+        64601,
+        70461,
+        70560
+      ]
+    },
+    {
+      "id": "pretraining-objectives-P0012",
+      "kind": "problem",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "The computational benefits of pretraining bidirectional text encoders are limited because deep networks and vocabulary prediction are expensive, sparse supervision wastes computation at positions, and artificial placeholders cause downstream input mismatch.",
+      "mechanism": "The network and output classifier consume computation, but only a small number of positions directly contribute supervision; pretraining-specific placeholders further reduce the transfer of learning signals to actual inputs.",
+      "scope": "Computational utilization and transfer in self-supervised pretraining of BERT-like text encoders, including understanding fine-tuning and speech recognition rescoring; excludes parameter storage and synchronization bandwidth.",
+      "paper_count": 24,
+      "supporting_papers": [
+        1070,
+        2547,
+        58653,
+        58670,
+        59252,
+        59424,
+        64330,
+        64875
+      ]
+    },
+    {
+      "id": "pretraining-objectives-P0021",
+      "kind": "problem",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "Text pretrained language models struggle to incorporate explicit knowledge such as dictionary definitions, semantic roles, sentiment polarity, and knowledge graphs because distributed objectives do not constrain these relations, leaving knowledge and representations disconnected.",
+      "mechanism": "Contextual token prediction fits only co-occurrence statistics and does not require preservation of relational structures in external knowledge; dictionaries, semantic roles, sentiment lexicons, and knowledge graphs also provide different forms of supervision, while separate encoding or simple concatenation makes joint optimization with distributed representations difficult.",
+      "scope": "Use of expert dictionaries, semantic role labeling, sentiment knowledge, and knowledge-graph relations by English and Chinese text pretrained models, covering classification, question answering, named entity recognition, and lexical reasoning.",
+      "paper_count": 20,
+      "supporting_papers": [
+        3727,
+        59516,
+        64160,
+        64761,
+        70642,
+        225023,
+        229840,
+        233876
+      ]
+    },
+    {
+      "id": "pretraining-objectives-P0020",
+      "kind": "problem",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "Pretrained models that jointly support understanding and generation struggle to coordinate the two objectives: separate-side training of encoding and decoding leads to insufficient cross-interaction, while the requirements of bidirectional and sequential visibility conflict, and parameter sharing easily causes information leakage and objective interference.",
+      "mechanism": "Separate-side training of encoding and decoding, or copying shortcuts, weakens the learning of cross-attention; autoencoding and autoregressive objectives impose different attention-visibility requirements, producing conflicts, information leakage, and redundant computation when parameters and inputs are shared.",
+      "scope": "Unified Transformer pretraining for natural language understanding and generation, and encoder-decoder pretraining for translation, summarization, dialogue, correction, and low-resource text generation.",
+      "paper_count": 14,
+      "supporting_papers": [
+        60779,
+        83230,
+        94852,
+        164920,
+        176628,
+        193582,
+        229726,
+        230142
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "pretraining-objectives-I0036",
+      "kind": "insight",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "The benefits of masking in MLM depend on the joint design of masked content, granularity, and ratio: masking related spans in their entirety can reduce local shortcuts, while increasing the ratio adds supervision but disrupts context; optimal configurations vary with model capacity, tasks, and corpora.",
+      "mechanism": "Adjust conditional information, prediction difficulty, and effective gradients to alter the range of dependencies learned by the model.",
+      "scope": "Text MLM masking strategies; higher masking rates are not universally better, and task feedback and linguistic characteristics determine applicable configurations.",
+      "paper_count": 19,
+      "supporting_papers": [
+        31135,
+        32610,
+        59138,
+        64223,
+        64330,
+        70560,
+        70904,
+        72936
+      ]
+    },
+    {
+      "id": "pretraining-objectives-I0001",
+      "kind": "insight",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "BERT-family models can reduce pretraining computation by reusing shallow-layer knowledge, compressing structures, or improving supervision utilization, while maintaining downstream performance with appropriate capacity and configurations; however, the applicability conditions and benefits differ across these approaches.",
+      "mechanism": "Reduce redundant representation learning, structural redundancy, or inefficient supervision to concentrate computation on effective parameter updates.",
+      "scope": "Pretraining efficiency optimization for BERT-family models, with specific mechanisms and benefits bounded by evidence from individual members.",
+      "paper_count": 16,
+      "supporting_papers": [
+        2547,
+        59252,
+        59424,
+        64875,
+        68436,
+        83031,
+        95280,
+        164592
+      ]
+    },
+    {
+      "id": "pretraining-objectives-I0003",
+      "kind": "insight",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "General-purpose text encoders can learn transferable semantics through bidirectional reconstruction, permutation prediction, inter-sentence relations, or contrastive supervision; predicting complete word identities is not necessary, but supervision information content and context organization must match downstream requirements.",
+      "mechanism": "Construct local and global self-supervised signals from text to learn contextual dependencies.",
+      "scope": "Semantic pretraining and transfer to understanding tasks for general-purpose encoders such as BERT, XLNet, and MPNet.",
+      "paper_count": 14,
+      "supporting_papers": [
+        797,
+        1762,
+        3850,
+        58559,
+        60905,
+        70461,
+        175981,
+        193445
+      ]
+    },
+    {
+      "id": "pretraining-objectives-I0007",
+      "kind": "insight",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "In encoder-decoder denoising pretraining, the noise form determines the source-side dependencies learned: masked span reconstruction, full-passage denoising reconstruction, and adversarial hardest masking strengthen context utilization and robustness in different ways, with benefits varying by noise form and data resources (BART, MARGE, adversarial masking pretraining).",
+      "mechanism": "Corrupt source inputs and require the model to reconstruct complete text or missing spans, forcing the encoder to preserve recoverable source-side semantics; adversarial masking further concentrates training on the hardest positions to reconstruct.",
+      "scope": "Sequence-to-sequence generation, including translation, summarization, dialogue, and grammatical error correction; copying shortcuts, noise ratios, and resource levels determine the relative benefits of different noise forms.",
+      "paper_count": 12,
+      "supporting_papers": [
+        3691,
+        18251,
+        58466,
+        60779,
+        65265,
+        83230,
+        193582,
+        225188
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "gradient-model-inversion-I0046",
+      "kind": "insight",
+      "unit": "gradient-model-inversion",
+      "unit_name": "Model inversion and gradient inversion",
+      "statement": "Even when self-supervised pretrained speech encoders have not seen transcriptions, noise-masking attacks after ASR fine-tuning may still extract sensitive text memorized during pretraining.",
+      "mechanism": "ASR fine-tuning maps speech memories to text, and masked completion with consistency filtering across multiple noises extracts sensitive segments.",
+      "scope": "Models first pretrained through self-supervision on sensitive speech and then fine-tuned for ASR; the target is text corresponding to the pretraining speech.",
+      "paper_count": 1,
+      "supporting_papers": [
+        17380
+      ]
+    },
+    {
+      "id": "medical-llm-evaluation-I0076",
+      "kind": "insight",
+      "unit": "medical-llm-evaluation",
+      "unit_name": "Medical (multimodal) large language models and evaluation",
+      "statement": "During fine-tuning of medical vision-language models, domain specialization may impair existing biomedical knowledge and reliance on visual evidence; weight interpolation and training example selection based on visual necessity can balance domain adaptation and knowledge retention (Micro-Bench weight interpolation, ViCoR).",
+      "mechanism": "Combines fine-tuned and pretrained weights through interpolation, or estimates visual necessity using counterfactual residuals and selects compatible and diverse training subsets.",
+      "scope": "Microscopy images and medical image-text fine-tuning; evidence comes from a limited set of backbones and external benchmarks.",
+      "paper_count": 2,
+      "supporting_papers": [
+        177509,
+        199755
+      ]
+    },
+    {
+      "id": "low-light-enhancement-I0129",
+      "kind": "insight",
+      "unit": "low-light-enhancement",
+      "unit_name": "Low-light image and video enhancement / downstream visual perception under degradation",
+      "statement": "To evaluate model robustness in object identity recognition under real physical damage, retrieval between intact objects and their damaged counterparts in unpaired scenes can exclude spatial alignment and temporal continuity shortcuts; this evaluation shows that existing models still substantially lag behind human experts.",
+      "mechanism": "Isolate the ability to preserve identity after appearance changes through cross-scene retrieval from intact to damaged objects.",
+      "scope": "Zero-shot fire-damaged object retrieval in 360-degree firefighting training videos from a single institution; does not represent tracking or fine-tuned performance.",
+      "paper_count": 1,
+      "supporting_papers": [
+        187140
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-I0372",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Abstract plot queries with low lexical overlap require models to locate evidence through summarization, inference, and reflection, while existing lexical, sparse, dense, and cross-encoder methods still lag substantially behind humans.",
+      "mechanism": "Measure matching ability across abstraction levels using low-lexical-overlap abstract query-plot pairs.",
+      "scope": "Retrieval from abstract queries to specific plot passages in books.",
+      "paper_count": 1,
+      "supporting_papers": [
+        228492
+      ]
+    },
+    {
+      "id": "music-transcription-understanding-I0184",
+      "kind": "insight",
+      "unit": "music-transcription-understanding",
+      "unit_name": "Music transcription, alignment and music understanding",
+      "statement": "A direct transformation of pretrained music embeddings controlled by a tempo factor can be learned to approximate target-tempo representations without re-encoding tempo-modified audio, supporting tempo-conditioned retrieval and embedding-level augmentation.",
+      "mechanism": "Pairs of embeddings before and after tempo modification train a tempo-conditioned mapping.",
+      "scope": "Embedding transformation for a fixed MULE encoder; other encoders, extreme tempos, and attribute preservation remain unvalidated.",
+      "paper_count": 1,
+      "supporting_papers": [
+        17483
+      ]
+    },
+    {
+      "id": "domain-shift-adaptation-I0303",
+      "kind": "insight",
+      "unit": "domain-shift-adaptation",
+      "unit_name": "Domain adaptation, domain generalization and test-time adaptation under distribution shift",
+      "statement": "When target retrieval lacks human-authored queries or relevance labels, synthetic domain queries and pseudo-relevance supervision can be generated to train dense retrievers, combined with sparse retrieval or domain-invariant representations; synthetic-query bias can misguide retrieval.",
+      "mechanism": "Synthetic queries, pseudo-relevance supervision, and hybrid retrieval.",
+      "scope": "Cross-domain retrieval with incomplete target-domain annotations.",
+      "paper_count": 26,
+      "supporting_papers": [
+        2347,
+        2360,
+        3289,
+        5099,
+        5162,
+        5867,
+        28018,
+        69102
+      ]
+    },
+    {
+      "id": "predictive-uncertainty-dl-I0220",
+      "kind": "insight",
+      "unit": "predictive-uncertainty-dl",
+      "unit_name": "Estimation, representation and decomposition of predictive uncertainty in deep learning",
+      "statement": "Implicit shape reconstruction under sparse or corrupted observations can share a pretrained prior and independently adapt multiple subnetworks, using disagreement among members to represent reconstruction uncertainty and achieving accuracy and calibration close to those of independent deep ensembles while reducing prior training costs.",
+      "mechanism": "Pretrained subnetworks are sampled and independently fine-tuned, using EWC to retain the prior and aggregating predictions.",
+      "scope": "Implicit shape reconstruction with dense prior data; member fine-tuning is still required.",
+      "paper_count": 1,
+      "supporting_papers": [
+        248854
+      ]
+    },
+    {
+      "id": "clinical-document-generation-I0032",
+      "kind": "insight",
+      "unit": "clinical-document-generation",
+      "unit_name": "Automatic generation of radiology reports and clinical documents",
+      "statement": "When adapting medical vision–language models for report generation, parameter-efficient tuning and text synthesis for image-only data can reduce training costs and supplement adaptation signals when paired text is limited; specific gains depend on the data and baselines.",
+      "mechanism": "Reduce trainable parameters or synthesize text for image-only data to provide domain adaptation signals at lower resource cost.",
+      "scope": "Efficient adaptation of pretrained vision–language models to medical report generation; gains depend on the amount of paired text, synthesis quality, and comparison baselines.",
+      "paper_count": 2,
+      "supporting_papers": [
+        143880,
+        412064
+      ]
+    },
+    {
+      "id": "computational-historical-linguistics-I0017",
+      "kind": "insight",
+      "unit": "computational-historical-linguistics",
+      "unit_name": "Computational historical linguistics: cognates, loanwords and proto-language reconstruction",
+      "statement": "Sparse historical text annotations and diachronic distribution shift can be mitigated through contextual representations and transfer: continued pretraining on target historical corpora, alignment of word embeddings across periods, multitask shared encoders, or propagation of modern annotations supports lemmatization, disambiguation, translation, and summarization (Continued Pretraining, VecMap, H2KE). Benefits diminish when auxiliary corpora differ excessively from the target.",
+      "mechanism": "Character-level or subword contextual modeling learns representations of historical word forms, while continued domain pretraining, alignment across periods and languages, multitask sharing, or annotation propagation transfers supervision from modern and auxiliary languages to low-resource historical text tasks.",
+      "scope": "Token- or sequence-level tasks for historical languages, including spelling normalization, lemmatization, word sense disambiguation, summarization, and translation, covering Latin, German, Classical Chinese, and others; transfer fails when auxiliary resources are insufficient or differ excessively from the target distribution, and benchmark scores do not indicate that resource and distribution problems have been resolved.",
+      "paper_count": 12,
+      "supporting_papers": [
+        978,
+        1493,
+        2811,
+        3715,
+        3799,
+        64860,
+        163087,
+        304023
+      ]
+    },
+    {
+      "id": "cross-modal-retrieval-I0114",
+      "kind": "insight",
+      "unit": "cross-modal-retrieval",
+      "unit_name": "Cross-modal retrieval (image-text and text-video)",
+      "statement": "In video–text retrieval, pairwise local cross-modal matching benefits fine-grained accuracy but makes it difficult to precompute independent representations for database entries; coarse-to-fine representations, learned sampling, and token sparsification can reduce inference costs over the full database.",
+      "mechanism": "Local interactions improve accuracy, while dual encoders, frame sampling, and sparse interactions reduce computation over the full database.",
+      "scope": "The accuracy–inference efficiency tradeoff in video–text retrieval.",
+      "paper_count": 18,
+      "supporting_papers": [
+        48356,
+        53173,
+        72510,
+        167084,
+        240699,
+        249669,
+        261288,
+        267164
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "18251",
+      "title": "Adversarial Mask Transformer for Sequential Learning",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/18251",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Mask language model has been successfully developed to build a transformer for robust language understanding. The transformer-based language model has achieved excellent results in various downstream applications. However, typical mask language model is trained by predicting the randomly masked words and is used to transfer the knowledge from rich-resource pre-training task to low-resource downstream tasks. This stud"
+    },
+    {
+      "paper_id": "31135",
+      "title": "Heuristic Masking for Text Representation Pretraining",
+      "year": 2023,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/31135",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Masked language model pretraining provides a standardized way to learn contextualized semantic representations, which reconstructs corrupted text sequences by estimating the conditional probabilities of randomly masked tokens given the context. We attempt to exploit language knowledge from the model itself to boost its pretraining in a lightweight and on-the-fly fashion. In this paper, a heuristic token masking schem"
+    },
+    {
+      "paper_id": "32610",
+      "title": "Weighted Sampling for Masked Language Modeling",
+      "year": 2023,
+      "arxiv": "2302.14225",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/32610",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Masked Language Modeling (MLM) is widely used to pretrain language models. The standard random masking strategy in MLM causes the pre-trained language models (PLMs) to be biased toward high-frequency tokens. Representation learning of rare tokens is poor and PLMs have limited performance on downstream tasks. To alleviate this frequency bias issue, we propose two simple and effective Weighted Sampling strategies for m"
+    },
+    {
+      "paper_id": "59138",
+      "title": "NB - MLM : Efficient Domain Adaptation of Masked Language Models for Sentiment Analysis",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/59138",
+      "read_depth": "abstract",
+      "abstract_excerpt": "While Masked Language Models (MLM) are pre-trained on massive datasets, the additional training with the MLM objective on domain or task-specific data before fine-tuning for the final task is known to improve the final performance. This is usually referred to as the domain or task adaptation step. However, unlike the initial pre-training, this step is performed for each domain or task individually and is still rather"
+    },
+    {
+      "paper_id": "64223",
+      "title": "I nfor M ask: Unsupervised Informative Masking for Language Model Pretraining",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/64223",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Masked language modeling is widely used for pretraining large language models for natural language understanding (NLU). However, random masking is suboptimal, allocating an equal masking rate for all tokens. In this paper, we propose InforMask, a new unsupervised masking strategy for training masked language models. InforMask exploits Pointwise Mutual Information (PMI) to select the most informative tokens to mask. W"
+    },
+    {
+      "paper_id": "64601",
+      "title": "Instance Regularization for Discriminative Language Model Pre-training",
+      "year": 2022,
+      "arxiv": "2210.05471",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/64601",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Discriminative pre-trained language models (PrLMs) can be generalized as denoising auto-encoders that work with two procedures, ennoising and denoising. First, an ennoising process corrupts texts with arbitrary noising functions to construct training instances. Then, a denoising language model is trained to restore the corrupted tokens. Existing studies have made progress by optimizing independent strategies of eithe"
+    },
+    {
+      "paper_id": "70461",
+      "title": "{O}n {L}osses for {M}odern {L}anguage {M}odels",
+      "year": 2020,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/70461",
+      "read_depth": "abstract",
+      "abstract_excerpt": "BERT set many state-of-the-art results over varied NLU benchmarks by pre-training over two tasks: masked language modelling (MLM) and next sentence prediction (NSP), the latter of which has been highly criticized. In this paper, we 1) clarify NSP's effect on BERT pre-training, 2) explore fourteen possible auxiliary pre-training tasks, of which seven are novel to modern language models, and 3) investigate different wa"
+    },
+    {
+      "paper_id": "70560",
+      "title": "Neural Mask Generator: Learning to Generate Adaptive Word Maskings for Language Model Adaptation",
+      "year": 2020,
+      "arxiv": "2010.02705",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/70560",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We propose a method to automatically generate a domain- and task-adaptive maskings of the given text for self-supervised pre-training, such that we can effectively adapt the language model to a particular target task (e.g. question answering). Specifically, we present a novel reinforcement learning-based framework which learns the masking policy, such that using the generated masks for further pre-training of the tar"
+    },
+    {
+      "paper_id": "1070",
+      "title": "SCRIPT : Self-Critic P re T raining of Transformers",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1070",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We introduce Self-CRItic Pretraining Transformers (SCRIPT) for representation learning of text. The popular masked language modeling (MLM) pretraining methods like BERT replace some tokens with [MASK] and an encoder is trained to recover them, while ELECTRA trains a discriminator to detect replaced tokens proposed by a generator. In contrast, we train a language model as in MLM and further derive a discriminator or c"
+    },
+    {
+      "paper_id": "2547",
+      "title": "H ybrid BERT - Making BERT Pretraining More Efficient Through Hybrid Mixture of Attention Mechanisms",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2547",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Pretrained transformer-based language models have produced state-of-the-art performance in most natural language understanding tasks. These models undergo two stages of training: pretraining on a huge corpus of data and fine-tuning on a specific downstream task. The pretraining phase is extremely compute-intensive and requires several high-performance computing devices like GPUs and several days or even months of tra"
+    },
+    {
+      "paper_id": "58653",
+      "title": "Rethinking Denoised Auto-Encoding in Language Pre-Training",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/58653",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Pre-trained self-supervised models such as BERT have achieved striking success in learning sequence representations, especially for natural language processing. These models typically corrupt the given sequences with certain types of noise, such as masking, shuffling, or substitution, and then try to recover the original input. However, such pre-training approaches are prone to learning representations that are covar"
+    },
+    {
+      "paper_id": "58670",
+      "title": "Frustratingly Simple Pretraining Alternatives to Masked Language Modeling",
+      "year": 2021,
+      "arxiv": "2109.01819",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/58670",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Masked language modeling (MLM), a self-supervised pretraining objective, is widely used in natural language processing for learning text representations. MLM trains a model to predict a random sample of input tokens that have been replaced by a [MASK] placeholder in a multi-class setting over the entire vocabulary. When pretraining, it is common to use alongside MLM other auxiliary objectives on the token or sequence"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Modern+pretrained+text+encoders+significantly+surpass+older+language+backbones+in+dense+retrieval%2C+yet+unexpectedly+lag+behind+aging+baselines+when+fine-tuned+for+learned+sparse+re&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/pretraining-objectives/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Modern+pretrained+text+encoders+significantly+surpass+older+language+backbones+in+dense+retrieval%2C+yet+unexpectedly+lag+behind+aging+baselines+when+fine-tuned+for+learned+sparse+re&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "a52198bbcb1d607ad85858504df2b5dac54253904b703f87bae7e4ed7fe57e33",
+  "fetched_at": "2026-12-20T05:26:48.460791+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Modern pretrained text encoders significantly surpass older language backbones in dense retrieval, yet unexpectedly lag behind aging baselines when fine-tuned for learned sparse re\n- Primary Domain(s): pretraining-objectives (Language model pretraining objectives), retrieval-augmented-generation (Retrieval-augmented generation and retrieval-augmented language models), neural-text-retrieval-representation (Neural text retrieval, ranking and document representation)\n- Packet SHA-256: a52198bbcb1d607ad85858504df2b5dac54253904b703f87bae7e4ed7fe57e33\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [pretraining-objectives-P0009] (pretraining-objectives, papers=25): Masking and replacement-based self-supervision for bidirectional text encoders can be misconfigured in position selection, negative-example difficulty, and sample contribution: the discriminative objective may be solvable using only shallow cues, or key semantics may be removed so that prediction lacks sufficient evidence, making limited supervision ineffective at improving transferable representations.\n  Obstacle/Mechanism: Mask positions, replacement difficulty, and instance weights are not allocated according to learning value; judging correctness by lexical-form consistency treats semantically correct expressions as negatives, while simple replacements and local cues suffice for discrimination. Task simplification further weakens the supervision signal, ultimately producing weak or misdirected gradients.\n- [pretraining-objectives-P0012] (pretraining-objectives, papers=24): The computational benefits of pretraining bidirectional text encoders are limited because deep networks and vocabulary prediction are expensive, sparse supervision wastes computation at positions, and artificial placeholders cause downstream input mismatch.\n  Obstacle/Mechanism: The network and output classifier consume computation, but only a small number of positions directly contribute supervision; pretraining-specific placeholders further reduce the transfer of learning signals to actual inputs.\n- [pretraining-objectives-P0021] (pretraining-objectives, papers=20): Text pretrained language models struggle to incorporate explicit knowledge such as dictionary definitions, semantic roles, sentiment polarity, and knowledge graphs because distributed objectives do not constrain these relations, leaving knowledge and representations disconnected.\n  Obstacle/Mechanism: Contextual token prediction fits only co-occurrence statistics and does not require preservation of relational structures in external knowledge; dictionaries, semantic roles, sentiment lexicons, and knowledge graphs also provide different forms of supervision, while separate encoding or simple concatenation makes joint optimization with distributed representations difficult.\n- [pretraining-objectives-P0020] (pretraining-objectives, papers=14): Pretrained models that jointly support understanding and generation struggle to coordinate the two objectives: separate-side training of encoding and decoding leads to insufficient cross-interaction, while the requirements of bidirectional and sequential visibility conflict, and parameter sharing easily causes information leakage and objective interference.\n  Obstacle/Mechanism: Separate-side training of encoding and decoding, or copying shortcuts, weakens the learning of cross-attention; autoencoding and autoregressive objectives impose different attention-visibility requirements, producing conflicts, information leakage, and redundant computation when parameters and inputs are shared.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [gradient-model-inversion-I0046] (from gradient-model-inversion / Model inversion and gradient inversion, papers=1): Even when self-supervised pretrained speech encoders have not seen transcriptions, noise-masking attacks after ASR fine-tuning may still extract sensitive text memorized during pretraining.\n  Transferable Mechanism: ASR fine-tuning maps speech memories to text, and masked completion with consistency filtering across multiple noises extracts sensitive segments.\n- [medical-llm-evaluation-I0076] (from medical-llm-evaluation / Medical (multimodal) large language models and evaluation, papers=2): During fine-tuning of medical vision-language models, domain specialization may impair existing biomedical knowledge and reliance on visual evidence; weight interpolation and training example selection based on visual necessity can balance domain adaptation and knowledge retention (Micro-Bench weight interpolation, ViCoR).\n  Transferable Mechanism: Combines fine-tuned and pretrained weights through interpolation, or estimates visual necessity using counterfactual residuals and selects compatible and diverse training subsets.\n- [low-light-enhancement-I0129] (from low-light-enhancement / Low-light image and video enhancement / downstream visual perception under degradation, papers=1): To evaluate model robustness in object identity recognition under real physical damage, retrieval between intact objects and their damaged counterparts in unpaired scenes can exclude spatial alignment and temporal continuity shortcuts; this evaluation shows that existing models still substantially lag behind human experts.\n  Transferable Mechanism: Isolate the ability to preserve identity after appearance changes through cross-scene retrieval from intact to damaged objects.\n- [neural-text-retrieval-representation-I0372] (from neural-text-retrieval-representation / Neural text retrieval, ranking and document representation, papers=1): Abstract plot queries with low lexical overlap require models to locate evidence through summarization, inference, and reflection, while existing lexical, sparse, dense, and cross-encoder methods still lag substantially behind humans.\n  Transferable Mechanism: Measure matching ability across abstraction levels using low-lexical-overlap abstract query-plot pairs.\n- [music-transcription-understanding-I0184] (from music-transcription-understanding / Music transcription, alignment and music understanding, papers=1): A direct transformation of pretrained music embeddings controlled by a tempo factor can be learned to approximate target-tempo representations without re-encoding tempo-modified audio, supporting tempo-conditioned retrieval and embedding-level augmentation.\n  Transferable Mechanism: Pairs of embeddings before and after tempo modification train a tempo-conditioned mapping.\n- [domain-shift-adaptation-I0303] (from domain-shift-adaptation / Domain adaptation, domain generalization and test-time adaptation under distribution shift, papers=26): When target retrieval lacks human-authored queries or relevance labels, synthetic domain queries and pseudo-relevance supervision can be generated to train dense retrievers, combined with sparse retrieval or domain-invariant representations; synthetic-query bias can misguide retrieval.\n  Transferable Mechanism: Synthetic queries, pseudo-relevance supervision, and hybrid retrieval.\n- [predictive-uncertainty-dl-I0220] (from predictive-uncertainty-dl / Estimation, representation and decomposition of predictive uncertainty in deep learning, papers=1): Implicit shape reconstruction under sparse or corrupted observations can share a pretrained prior and independently adapt multiple subnetworks, using disagreement among members to represent reconstruction uncertainty and achieving accuracy and calibration close to those of independent deep ensembles while reducing prior training costs.\n  Transferable Mechanism: Pretrained subnetworks are sampled and independently fine-tuned, using EWC to retain the prior and aggregating predictions.\n- [clinical-document-generation-I0032] (from clinical-document-generation / Automatic generation of radiology reports and clinical documents, papers=2): When adapting medical vision–language models for report generation, parameter-efficient tuning and text synthesis for image-only data can reduce training costs and supplement adaptation signals when paired text is limited; specific gains depend on the data and baselines.\n  Transferable Mechanism: Reduce trainable parameters or synthesize text for image-only data to provide domain adaptation signals at lower resource cost.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

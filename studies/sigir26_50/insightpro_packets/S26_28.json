@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Neural sparse retrieval models built on large language model backbones achieve strong semantic relevance via term expansion, yet large vocabulary spaces cause existing sparsificati",
+  "cross_query": "Neural sparse retrieval models built on large language model backbones achieve strong semantic relevance via term expansion, yet large vocabulary spaces cause existing sparsificati",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "neural-text-retrieval-representation",
+      "name": "Neural text retrieval, ranking and document representation",
+      "score": 1.0002,
+      "counts": {
+        "problems": 266,
+        "insights": 239,
+        "papers": 1534,
+        "source_cards": 1532
+      }
+    },
+    {
+      "id": "lm-linguistic-competence-eval",
+      "name": "Evaluation of grammatical, semantic and pragmatic competence of language models / perceptually grounded word meaning acquisition and representation, and 3 more",
+      "score": 0.81,
+      "counts": {
+        "problems": 137,
+        "insights": 167,
+        "papers": 422,
+        "source_cards": 422
+      }
+    },
+    {
+      "id": "pretraining-objectives",
+      "name": "Language model pretraining objectives",
+      "score": 0.7487,
+      "counts": {
+        "problems": 60,
+        "insights": 82,
+        "papers": 206,
+        "source_cards": 206
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "neural-text-retrieval-representation-P0180",
+      "kind": "problem",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Neural sequence matching struggles to balance fine-grained interaction with low inference cost because complete pairwise interaction limits representation reuse, while independent encoding loses dynamic matching.",
+      "mechanism": "Pairwise context improves expressiveness but increases scoring and access costs.",
+      "scope": "Sequence scoring, text ranking, and late-interaction search.",
+      "paper_count": 79,
+      "supporting_papers": [
+        689,
+        1981,
+        2437,
+        3656,
+        58864,
+        59514,
+        62519,
+        63968
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-P0314",
+      "kind": "problem",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Question-answering evidence retrieval struggles to find all and locate the content that truly supports answers, including content needed to generate responses, because semantic gaps exist between user expressions and document terminology, topical similarity does not guarantee answer support, and document granularity is difficult to adapt to local evidence.",
+      "mechanism": "Lexical and semantic mismatches cause missed retrieval, relevance is not equivalent to answer support, and holistic representations of multi-answer long documents obscure the locations of target evidence.",
+      "scope": "Open-domain question answering, retrieval-augmented generation, long-text and specified-aspect evidence localization, including answer-passage retrieval from public legal knowledge webpages.",
+      "paper_count": 77,
+      "supporting_papers": [
+        2486,
+        5892,
+        37945,
+        43338,
+        58710,
+        58718,
+        59335,
+        60719
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-P0018",
+      "kind": "problem",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Large-scale candidate retrieval struggles to balance semantic coverage with fast response because vocabulary mismatch causes missed retrievals, expanding the search increases computation, and approximate indexes introduce result errors.",
+      "mechanism": "Exact semantic search is expensive, while approximation and low-precision representations perturb candidate quality.",
+      "scope": "Large-scale candidate retrieval and approximate nearest-neighbor indexing.",
+      "paper_count": 71,
+      "supporting_papers": [
+        708,
+        902,
+        953,
+        992,
+        1177,
+        1569,
+        2600,
+        58499
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-P0379",
+      "kind": "problem",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Neural text retrieval and ranking struggle to maintain stable performance under distribution shifts, query perturbations, and adversarial inputs, including malicious prompts within documents, because training coverage is limited, feature effectiveness changes, and the boundary between untrusted content and ranking instructions is easily confused.",
+      "mechanism": "Anomalous supervision is insufficient, changed feature contributions no longer match existing representations, and robustness competes for resources with conventional performance.",
+      "scope": "Cross-domain, noisy, and adversarial robustness of neural retrieval and reranking.",
+      "paper_count": 44,
+      "supporting_papers": [
+        3738,
+        26197,
+        26531,
+        39475,
+        62569,
+        62623,
+        63923,
+        66848
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "neural-text-retrieval-representation-I0170",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Dense text retrieval can shape the query-document space through contrastive supervision, LLM relevance knowledge, and embedding calibration; both model training and nonparametric adjustments can improve matching, but depend on supervision quality, semantic fidelity, and scaling costs.",
+      "mechanism": "Align vector relationships between queries and relevant documents with relevance objectives.",
+      "scope": "General query-passage dense retrieval and dense retrieval for open-domain question answering.",
+      "paper_count": 133,
+      "supporting_papers": [
+        708,
+        953,
+        992,
+        1127,
+        2371,
+        2486,
+        3314,
+        3347
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-I0369",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Relevance ranking in ad hoc text retrieval can be improved jointly through term matching, document semantics, probabilistic priors, and candidate interactions; these signals are complementary, but their practical gains are constrained by query form, candidate coverage, and representation quality.",
+      "mechanism": "Convert term statistics, semantic representations, relevance probabilities, and candidate relationships into complementary ranking signals.",
+      "scope": "General query-document relevance ranking.",
+      "paper_count": 133,
+      "supporting_papers": [
+        902,
+        1089,
+        1569,
+        2437,
+        2499,
+        3738,
+        26197,
+        39475
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-I0005",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Query expansion, query reduction, and relevance feedback should select information according to the task and feedback quality: expansion increases semantic coverage, while reduction suppresses noise; erroneous or overly strong feedback causes query drift.",
+      "mechanism": "Update query representations using statistical, structural, semantic, and feedback signals.",
+      "scope": "Query expansion, pseudo-relevance feedback, and query reduction.",
+      "paper_count": 86,
+      "supporting_papers": [
+        2072,
+        14068,
+        62246,
+        62827,
+        64429,
+        64442,
+        66107,
+        67389
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-I0184",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Large-scale embedding retrieval can reduce computational and storage costs through sparse activation, dimensionality reduction, and quantization, but stronger compression makes the tradeoff between resource gains and losses in representation accuracy and retrieval quality more pronounced.",
+      "mechanism": "Reduce vector activations, dimensionality, or numerical precision to remove representational redundancy.",
+      "scope": "Embedding retrieval compression in visual search, recommendation, identity recognition, and open-domain question answering.",
+      "paper_count": 54,
+      "supporting_papers": [
+        3393,
+        58499,
+        58648,
+        58864,
+        61322,
+        61527,
+        61853,
+        62670
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "g2p-and-alignment-I0032",
+      "kind": "insight",
+      "unit": "g2p-and-alignment",
+      "unit_name": "Grapheme-to-phoneme conversion and speech-text alignment",
+      "statement": "In large-scale spoken term detection, graphemic word and subword models can achieve retrieval performance comparable to phoneme models without G2P conversion or pronunciation lexicons.",
+      "mechanism": "Retrieval models are built directly using graphemic word or subword representations, bypassing pronunciation generation for query terms and lexicon dependencies.",
+      "scope": "Term detection in large-scale speech archives, with performance compared using ATWV; this does not imply that pronunciation representations can be omitted in all cross-lingual or zero-shot retrieval settings.",
+      "paper_count": 1,
+      "supporting_papers": [
+        21594
+      ]
+    },
+    {
+      "id": "keyphrase-extraction-I0020",
+      "kind": "insight",
+      "unit": "keyphrase-extraction",
+      "unit_name": "Keyphrase extraction and generation",
+      "statement": "In term-matching document retrieval, the benefits of keyphrase expansion depend on whether words absent from the source document are added, rather than whether the phrase as a whole appears; a small number of genuinely new terms can contribute most retrieval gains.",
+      "mechanism": "New terms expand the index vocabulary and bridge lexical mismatches between queries and documents; merely rearranging existing words does not expand the set of indexed terms.",
+      "scope": "Keyphrase-based index expansion and term-matching retrieval for scientific documents; equivalent effects in semantic retrieval cannot be inferred from this finding.",
+      "paper_count": 1,
+      "supporting_papers": [
+        991
+      ]
+    },
+    {
+      "id": "list-diversification-I0051",
+      "kind": "insight",
+      "unit": "list-diversification",
+      "unit_name": "Diversification and list-wise optimization",
+      "statement": "Large-scale Top-k retrieval can be decomposed into binary query-item selection, combining semantic relevance with novelty rewards relative to a base model; this low-dimensional policy optimization can improve result novelty while largely maintaining recall (PG-Ret).",
+      "mechanism": "Reduce the action space through binary selection and jointly reward the policy for semantic relevance and differences from base results.",
+      "scope": "Retrieval or recommendation with large candidate pools, existing supervised retrieval models, and relevance oracles; targets novelty optimization at the retrieval stage rather than final-stage reranking.",
+      "paper_count": 1,
+      "supporting_papers": [
+        278644
+      ]
+    },
+    {
+      "id": "bayesian-filtering-I0145",
+      "kind": "insight",
+      "unit": "bayesian-filtering",
+      "unit_name": "Filtering and smoothing for state-space models / adaptive filtering and system identification",
+      "statement": "Word-level HMM language models can control computation in large state spaces through candidate-state restriction, neural parameter sharing, and state dropping, while also improving generalization.",
+      "mechanism": "Reduce the marginalization range through block emissions, compress parameters through neural sharing, and constrain fitting through state dropping.",
+      "scope": "Word-level HMM language models with a fixed vocabulary.",
+      "paper_count": 2,
+      "supporting_papers": [
+        6161,
+        70129
+      ]
+    },
+    {
+      "id": "domain-shift-adaptation-I0303",
+      "kind": "insight",
+      "unit": "domain-shift-adaptation",
+      "unit_name": "Domain adaptation, domain generalization and test-time adaptation under distribution shift",
+      "statement": "When target retrieval lacks human-authored queries or relevance labels, synthetic domain queries and pseudo-relevance supervision can be generated to train dense retrievers, combined with sparse retrieval or domain-invariant representations; synthetic-query bias can misguide retrieval.",
+      "mechanism": "Synthetic queries, pseudo-relevance supervision, and hybrid retrieval.",
+      "scope": "Cross-domain retrieval with incomplete target-domain annotations.",
+      "paper_count": 26,
+      "supporting_papers": [
+        2347,
+        2360,
+        3289,
+        5099,
+        5162,
+        5867,
+        28018,
+        69102
+      ]
+    },
+    {
+      "id": "nlp-toolkits-infrastructure-I0017",
+      "kind": "insight",
+      "unit": "nlp-toolkits-infrastructure",
+      "unit_name": "NLP toolkits and language resource infrastructure",
+      "statement": "Language data infrastructure must support resource sharing, interoperability, sustained operation, and governance compliance simultaneously; data spaces, unified platforms, Linked Data, and standardized datasets strengthen collaboration, service expansion, linked queries, and long-term reuse, respectively, but require sustained organizational and governance investment.",
+      "mechanism": "Data space governance coordinates resources and participants, platforms and catalogs provide ongoing services, Linked Data supports large-scale linked queries, and standardized representations such as CLDF and OntoLex-FrAC improve interoperability.",
+      "scope": "Covers data spaces, platform operation, Linked Data, FAIR datasets, and lexical resource standards for European and cross-lingual language resources; does not cover specific NLP model training itself.",
+      "paper_count": 5,
+      "supporting_papers": [
+        303909,
+        303945,
+        304154,
+        304253,
+        305498
+      ]
+    },
+    {
+      "id": "visual-token-generation-I0033",
+      "kind": "insight",
+      "unit": "visual-token-generation",
+      "unit_name": "Autoregressive and masked visual token generation",
+      "statement": "When reusing pretrained language models for visual generation, full fine-tuning is costly and can damage existing language capabilities; establishing cross-modal interfaces with adapters/LoRA, or separating modality paths and freezing language experts, can enable image-text generation with few additional parameters while suppressing negative transfer (LaVi-Bridge, MARS, SemVIE).",
+      "mechanism": "The original language and vision backbones are frozen, and only new adapters, LoRA, or modality routing are trained, allowing cross-modal conditioning interfaces to align representations with few parameters and isolating the language distribution from disturbances caused by visual training.",
+      "scope": "Combinations of pretrained language models with diffusion or discrete autoregressive image generators; adapter approaches require compatible representation interfaces on both sides, and evidence of negative transfer from modality isolation primarily comes from open_lm-1b and SBER-MoVQGAN settings, without implying that all shared models fail.",
+      "paper_count": 3,
+      "supporting_papers": [
+        61352,
+        318732,
+        418922
+      ]
+    },
+    {
+      "id": "approximate-nearest-neighbor-search-I0058",
+      "kind": "insight",
+      "unit": "approximate-nearest-neighbor-search",
+      "unit_name": "Approximate nearest neighbor vector search",
+      "statement": "Large-scale recommendation candidate retrieval requires coordinated design of representations, indexes, and computational resources, with navigation geometry aligned to complex scoring, to achieve both relevance and efficiency; benefits are limited by coverage, maintenance costs, and latency.",
+      "mechanism": "Jointly adapt representations, routing, hardware, and scoring functions.",
+      "scope": "Static large-scale recommendation candidate retrieval; excludes trend drift.",
+      "paper_count": 10,
+      "supporting_papers": [
+        138545,
+        138963,
+        140411,
+        167047,
+        170634,
+        174906,
+        183857,
+        213607
+      ]
+    },
+    {
+      "id": "unified-domain-ie-I0246",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "Textual product attribute value extraction can use attribute trees to unify closed and open settings, cache computationally intensive context to improve efficiency, and incorporate existing attribute tables to correct erroneous values and add new ones (AtTGen, EAVE, CAVE).",
+      "mechanism": "Unified generative representations, sparse interactions, and question-answering-based correction.",
+      "scope": "Product attribute value extraction and correction with text inputs.",
+      "paper_count": 24,
+      "supporting_papers": [
+        1216,
+        62804,
+        64713,
+        68536,
+        68665,
+        72034,
+        72597,
+        140432
+      ]
+    },
+    {
+      "id": "novel-input-and-3d-interaction-I0107",
+      "kind": "insight",
+      "unit": "novel-input-and-3d-interaction",
+      "unit_name": "Novel input sensing and immersive interaction technologies / virtual reality locomotion and motion sickness",
+      "statement": "Pinyin-to-Chinese-character/expression conversion can expand vocabulary coverage through generative neural models, information retrieval completion, or online vocabulary expansion using user selections, alleviating the limitations of fixed vocabularies on unseen and personal word usage.",
+      "mechanism": "Neural generation and retrieval/online vocabulary adaptation complement each other, expanding candidate expressions and adapting to personal word usage.",
+      "scope": "Candidate generation and personalization for Chinese Pinyin input methods, including noisy keystroke scenarios.",
+      "paper_count": 2,
+      "supporting_papers": [
+        226599,
+        231560
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "689",
+      "title": "Augmented SBERT : Data Augmentation Method for Improving Bi-Encoders for Pairwise Sentence Scoring Tasks",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/689",
+      "read_depth": "abstract",
+      "abstract_excerpt": "There are two approaches for pairwise sentence scoring: Cross-encoders, which perform full-attention over the input pair, and Bi-encoders, which map each input independently to a dense vector space. While cross-encoders often achieve higher performance, they are too slow for many practical use cases. Bi-encoders, on the other hand, require substantial training data and fine-tuning over the target task to achieve comp"
+    },
+    {
+      "paper_id": "1981",
+      "title": "Dial- MAE : C on T extual Masked Auto-Encoder for Retrieval-based Dialogue Systems",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1981",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Dialogue response selection aims to select an appropriate response from several candidates based on a given user and system utterance history. Most existing works primarily focus on post-training and fine-tuning tailored for cross-encoders. However, there are no post-training methods tailored for dense encoders in dialogue response selection. We argue that when the current language model, based on dense dialogue syst"
+    },
+    {
+      "paper_id": "2437",
+      "title": "CELI : Simple yet Effective Approach to Enhance Out-of-Domain Generalization of Cross-Encoders.",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2437",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In text ranking, it is generally believed that the cross-encoders already gather sufficient token interaction information via the attention mechanism in the hidden layers. However, our results show that the cross-encoders can consistently benefit from additional token interaction in the similarity computation at the last layer. We introduce CELI (Cross-Encoder with Late Interaction), which incorporates a late interac"
+    },
+    {
+      "paper_id": "3656",
+      "title": "Fast and Light-Weight Answer Text Retrieval in Dialogue Systems",
+      "year": 2022,
+      "arxiv": "2205.14226",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3656",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Dialogue systems can benefit from being able to search through a corpus of text to find information relevant to user requests, especially when encountering a request for which no manually curated response is available. The state-of-the-art technology for neural dense retrieval or re-ranking involves deep learning models with hundreds of millions of parameters. However, it is difficult and expensive to get such models"
+    },
+    {
+      "paper_id": "58864",
+      "title": "Multi-Vector Attention Models for Deep Re-ranking",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/58864",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large-scale document retrieval systems often utilize two styles of neural network models which live at two different ends of the joint computation vs. accuracy spectrum. The first style is dual encoder (or two-tower) models, where the query and document representations are computed completely independently and combined with a simple dot product operation. The second style is cross-attention models, where the query an"
+    },
+    {
+      "paper_id": "59514",
+      "title": "Enhancing Dual- E ncoders with Question and Answer Cross- E mbeddings for Answer Retrieval",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/59514",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Dual-Encoders is a promising mechanism for answer retrieval in question answering (QA) systems. Currently most conventional Dual-Encoders learn the semantic representations of questions and answers merely through matching score. Researchers proposed to introduce the QA interaction features in scoring function but at the cost of low efficiency in inference stage. To keep independent encoding of questions and answers d"
+    },
+    {
+      "paper_id": "62519",
+      "title": "Comparing Neighbors Together Makes it Easy: Jointly Comparing Multiple Candidates for Efficient and Effective Retrieval",
+      "year": 2024,
+      "arxiv": "2405.12801",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/62519",
+      "read_depth": "abstract",
+      "abstract_excerpt": "A common retrieve-and-rerank paradigm involves retrieving a broad set of relevant candidates using a scalable bi-encoder, followed by expensive but more accurate cross-encoders to a limited candidate set. However, this small subset often leads to error propagation from the bi-encoders, thereby restricting the performance of the overall pipeline. To address these issues, we propose the Comparing Multiple Candidates (C"
+    },
+    {
+      "paper_id": "63968",
+      "title": "Efficient Nearest Neighbor Search for Cross-Encoder Models using Matrix Factorization",
+      "year": 2022,
+      "arxiv": "2210.12579",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/63968",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Efficient k-nearest neighbor search is a fundamental task, foundational for many problems in NLP. When the similarity is measured by dot-product between dual-encoder vectors or $\\ell_2$-distance, there already exist many scalable and efficient search methods. But not so when similarity is measured by more accurate and expensive black-box neural similarity models, such as cross-encoders, which jointly encode the query"
+    },
+    {
+      "paper_id": "2486",
+      "title": "Unveiling the Magic: Investigating Attention Distillation in Retrieval-Augmented Generation",
+      "year": 2024,
+      "arxiv": "2402.11794",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2486",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Retrieval-augmented generation framework can address the limitations of large language models by enabling real-time knowledge updates for more accurate answers. An efficient way in the training phase of retrieval-augmented models is attention distillation, which uses attention scores as a supervision signal instead of manually annotated query-document pairs. Despite its growing popularity, the detailed mechanisms beh"
+    },
+    {
+      "paper_id": "5892",
+      "title": "ASR ank: Zero-Shot Re-Ranking with Answer Scent for Document Retrieval",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5892",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Retrieval-Augmented Generation (RAG) models have drawn considerable attention in modern open-domain question answering. The effectiveness of RAG depends on the quality of the top retrieved documents. However, conventional retrieval methods sometimes fail to rank the most relevant documents at the top. In this paper, we introduce ASRANK, a new re-ranking method based on scoring retrieved documents using zero-shot answ"
+    },
+    {
+      "paper_id": "37945",
+      "title": "RLTM: An Efficient Neural IR Framework for Long Documents",
+      "year": 2019,
+      "arxiv": "1906.09404",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37945",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Deep neural networks have achieved significant improvements in information retrieval (IR). However, most existing models are computational costly and can not efficiently scale to long documents. This paper proposes a novel End-to-End neural ranking framework called Reinforced Long Text Matching (RLTM) which matches a query with long documents efficiently and effectively. The core idea behind the framework can be anal"
+    },
+    {
+      "paper_id": "43338",
+      "title": "QBR – A Question-Bank-Based Approach to Fine-Grained Legal Knowledge Retrieval for the General Public",
+      "year": 2025,
+      "arxiv": "2505.04883",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/43338",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Retrieval of legal knowledge by the general public is a challenging problem due to the technicality of the professional knowledge and the lack of fundamental understanding by laypersons on the subject. Traditional information retrieval techniques assume that users are capable of formulating succinct and precise queries for effective document retrieval. In practice, however, the wide gap between the highly technical c"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Neural+sparse+retrieval+models+built+on+large+language+model+backbones+achieve+strong+semantic+relevance+via+term+expansion%2C+yet+large+vocabulary+spaces+cause+existing+sparsificati&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/neural-text-retrieval-representation/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Neural+sparse+retrieval+models+built+on+large+language+model+backbones+achieve+strong+semantic+relevance+via+term+expansion%2C+yet+large+vocabulary+spaces+cause+existing+sparsificati&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "441be4ce8aa49895195994e5f7facab26220d0d6ec6783ebf73f5458906f7c17",
+  "fetched_at": "2026-12-20T05:26:45.309427+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Neural sparse retrieval models built on large language model backbones achieve strong semantic relevance via term expansion, yet large vocabulary spaces cause existing sparsificati\n- Primary Domain(s): neural-text-retrieval-representation (Neural text retrieval, ranking and document representation), lm-linguistic-competence-eval (Evaluation of grammatical, semantic and pragmatic competence of language models / perceptually grounded word meaning acquisition and representation, and 3 more), pretraining-objectives (Language model pretraining objectives)\n- Packet SHA-256: 441be4ce8aa49895195994e5f7facab26220d0d6ec6783ebf73f5458906f7c17\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [neural-text-retrieval-representation-P0180] (neural-text-retrieval-representation, papers=79): Neural sequence matching struggles to balance fine-grained interaction with low inference cost because complete pairwise interaction limits representation reuse, while independent encoding loses dynamic matching.\n  Obstacle/Mechanism: Pairwise context improves expressiveness but increases scoring and access costs.\n- [neural-text-retrieval-representation-P0314] (neural-text-retrieval-representation, papers=77): Question-answering evidence retrieval struggles to find all and locate the content that truly supports answers, including content needed to generate responses, because semantic gaps exist between user expressions and document terminology, topical similarity does not guarantee answer support, and document granularity is difficult to adapt to local evidence.\n  Obstacle/Mechanism: Lexical and semantic mismatches cause missed retrieval, relevance is not equivalent to answer support, and holistic representations of multi-answer long documents obscure the locations of target evidence.\n- [neural-text-retrieval-representation-P0018] (neural-text-retrieval-representation, papers=71): Large-scale candidate retrieval struggles to balance semantic coverage with fast response because vocabulary mismatch causes missed retrievals, expanding the search increases computation, and approximate indexes introduce result errors.\n  Obstacle/Mechanism: Exact semantic search is expensive, while approximation and low-precision representations perturb candidate quality.\n- [neural-text-retrieval-representation-P0379] (neural-text-retrieval-representation, papers=44): Neural text retrieval and ranking struggle to maintain stable performance under distribution shifts, query perturbations, and adversarial inputs, including malicious prompts within documents, because training coverage is limited, feature effectiveness changes, and the boundary between untrusted content and ranking instructions is easily confused.\n  Obstacle/Mechanism: Anomalous supervision is insufficient, changed feature contributions no longer match existing representations, and robustness competes for resources with conventional performance.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [g2p-and-alignment-I0032] (from g2p-and-alignment / Grapheme-to-phoneme conversion and speech-text alignment, papers=1): In large-scale spoken term detection, graphemic word and subword models can achieve retrieval performance comparable to phoneme models without G2P conversion or pronunciation lexicons.\n  Transferable Mechanism: Retrieval models are built directly using graphemic word or subword representations, bypassing pronunciation generation for query terms and lexicon dependencies.\n- [keyphrase-extraction-I0020] (from keyphrase-extraction / Keyphrase extraction and generation, papers=1): In term-matching document retrieval, the benefits of keyphrase expansion depend on whether words absent from the source document are added, rather than whether the phrase as a whole appears; a small number of genuinely new terms can contribute most retrieval gains.\n  Transferable Mechanism: New terms expand the index vocabulary and bridge lexical mismatches between queries and documents; merely rearranging existing words does not expand the set of indexed terms.\n- [list-diversification-I0051] (from list-diversification / Diversification and list-wise optimization, papers=1): Large-scale Top-k retrieval can be decomposed into binary query-item selection, combining semantic relevance with novelty rewards relative to a base model; this low-dimensional policy optimization can improve result novelty while largely maintaining recall (PG-Ret).\n  Transferable Mechanism: Reduce the action space through binary selection and jointly reward the policy for semantic relevance and differences from base results.\n- [bayesian-filtering-I0145] (from bayesian-filtering / Filtering and smoothing for state-space models / adaptive filtering and system identification, papers=2): Word-level HMM language models can control computation in large state spaces through candidate-state restriction, neural parameter sharing, and state dropping, while also improving generalization.\n  Transferable Mechanism: Reduce the marginalization range through block emissions, compress parameters through neural sharing, and constrain fitting through state dropping.\n- [domain-shift-adaptation-I0303] (from domain-shift-adaptation / Domain adaptation, domain generalization and test-time adaptation under distribution shift, papers=26): When target retrieval lacks human-authored queries or relevance labels, synthetic domain queries and pseudo-relevance supervision can be generated to train dense retrievers, combined with sparse retrieval or domain-invariant representations; synthetic-query bias can misguide retrieval.\n  Transferable Mechanism: Synthetic queries, pseudo-relevance supervision, and hybrid retrieval.\n- [nlp-toolkits-infrastructure-I0017] (from nlp-toolkits-infrastructure / NLP toolkits and language resource infrastructure, papers=5): Language data infrastructure must support resource sharing, interoperability, sustained operation, and governance compliance simultaneously; data spaces, unified platforms, Linked Data, and standardized datasets strengthen collaboration, service expansion, linked queries, and long-term reuse, respectively, but require sustained organizational and governance investment.\n  Transferable Mechanism: Data space governance coordinates resources and participants, platforms and catalogs provide ongoing services, Linked Data supports large-scale linked queries, and standardized representations such as CLDF and OntoLex-FrAC improve interoperability.\n- [visual-token-generation-I0033] (from visual-token-generation / Autoregressive and masked visual token generation, papers=3): When reusing pretrained language models for visual generation, full fine-tuning is costly and can damage existing language capabilities; establishing cross-modal interfaces with adapters/LoRA, or separating modality paths and freezing language experts, can enable image-text generation with few additional parameters while suppressing negative transfer (LaVi-Bridge, MARS, SemVIE).\n  Transferable Mechanism: The original language and vision backbones are frozen, and only new adapters, LoRA, or modality routing are trained, allowing cross-modal conditioning interfaces to align representations with few parameters and isolating the language distribution from disturbances caused by visual training.\n- [approximate-nearest-neighbor-search-I0058] (from approximate-nearest-neighbor-search / Approximate nearest neighbor vector search, papers=10): Large-scale recommendation candidate retrieval requires coordinated design of representations, indexes, and computational resources, with navigation geometry aligned to complex scoring, to achieve both relevance and efficiency; benefits are limited by coverage, maintenance costs, and latency.\n  Transferable Mechanism: Jointly adapt representations, routing, hardware, and scoring functions.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

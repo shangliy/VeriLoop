@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Decoder-only large language models used for listwise recommendation reranking exhibit severe candidate-order sensitivity because sequence-based causal processing conflicts with the",
+  "cross_query": "Decoder-only large language models used for listwise recommendation reranking exhibit severe candidate-order sensitivity because sequence-based causal processing conflicts with the",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "generative-llm-rec",
+      "name": "Generative recommendation and LLM-based recommendation",
+      "score": 1.0003,
+      "counts": {
+        "problems": 82,
+        "insights": 79,
+        "papers": 286,
+        "source_cards": 284
+      }
+    },
+    {
+      "id": "sequential-user-modeling",
+      "name": "Sequential recommendation and user behavior representation learning",
+      "score": 0.9778,
+      "counts": {
+        "problems": 95,
+        "insights": 146,
+        "papers": 750,
+        "source_cards": 749
+      }
+    },
+    {
+      "id": "speculative-decoding",
+      "name": "Speculative decoding and LLM decoding acceleration",
+      "score": 0.8789,
+      "counts": {
+        "problems": 35,
+        "insights": 25,
+        "papers": 261,
+        "source_cards": 261
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "generative-llm-rec-P0032",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Language model recommendation struggles to fully integrate content semantics and collaborative signals: representation spaces and training objectives are inconsistent, while representation conversion and compression may lose semantic or behavioral evidence.",
+      "mechanism": "Text struggles to express higher-order collaborative relationships, semantic and behavioral objectives are misaligned, and tokenization, compression, and alignment may lose information or introduce spurious similarities.",
+      "scope": "Direct, sequential, and cold-start cascaded recommendation with pretrained language models; some models are also affected by temporal attention bias.",
+      "paper_count": 61,
+      "supporting_papers": [
+        2663,
+        17128,
+        61930,
+        67526,
+        68659,
+        69256,
+        139778,
+        139839
+      ]
+    },
+    {
+      "id": "generative-llm-rec-P0084",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Discrete semantic ID recommendation struggles to fully preserve content details, item relationships, and user preferences during compression, quantization, and cross-modal fusion; the tree structure and shared prefixes of hierarchical tokens are also insufficiently incorporated into prediction, making similar items difficult to distinguish and distorting preference discrimination.",
+      "mechanism": "Quantization and compression cause semantic collisions and loss of neighborhood relationships; hierarchical encodings are treated as one-dimensional sequences, and shared tokens change meaning with hierarchy level and path; encoding objectives are misaligned with next-item discrimination requirements and lack prediction-oriented constraints.",
+      "scope": "Generative recommendation using quantized or compact semantic IDs for next-item prediction and candidate discrimination; interaction fidelity issues specific to multimodal settings are considered separately.",
+      "paper_count": 34,
+      "supporting_papers": [
+        90864,
+        139812,
+        143004,
+        166640,
+        168427,
+        168491,
+        170152,
+        170418
+      ]
+    },
+    {
+      "id": "generative-llm-rec-P0006",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Streaming online recommendation struggles to maintain predictive accuracy promptly amid continuous change: limited storage constrains historical data reuse, while preference drift, new users and items, and delayed feedback gradually render existing knowledge and rankings outdated.",
+      "mechanism": "Historical data cannot be retained in full, while distribution drift and entity expansion continually weaken the applicability of old models.",
+      "scope": "Online recommendation that continuously receives interaction streams and encounters preference changes, new users, and new items.",
+      "paper_count": 10,
+      "supporting_papers": [
+        140378,
+        170457,
+        227764,
+        234869,
+        280382,
+        282819,
+        296788,
+        297527
+      ]
+    },
+    {
+      "id": "generative-llm-rec-P0095",
+      "kind": "problem",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "Reasoning-based recommendation lacks a stable intermediate interest structure between behavior and outcomes: explicit expression incurs semantic conversion losses, implicit expression is difficult to control, and reasoning steps can deviate from the actual catalog and accumulate intermediate errors.",
+      "mechanism": "Intermediate reasoning lacks item evidence and process feedback, and the language generation space extends beyond the actual catalog; explicit steps cause information loss, implicit steps lack interpretable and controllable constraints, and early deviations propagate to final recommendations.",
+      "scope": "Generative recommendation that produces recommendations through language models or multistep reasoning, focusing on the consistency of intermediate interest representations with user preferences and the actual catalog.",
+      "paper_count": 9,
+      "supporting_papers": [
+        168648,
+        170207,
+        170439,
+        170611,
+        239915,
+        282083,
+        282407,
+        311164
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "generative-llm-rec-I0043",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In warm/cold-start recommendation, collaborative signals provide personalization, while content or semantic representations support generalization to new items; collaborative alignment, semantic–collaborative fusion, user-anchored metric learning, and imagined user sequences all bridge these two spaces to mitigate interaction sparsity, but imbalanced injection strength can weaken personalization (CARec, beeFormer, USIM).",
+      "mechanism": "Content or audio representations are aligned with the user behavior space, or user anchors and imagined behavior guide new-item representations, giving items without interactions representations comparable in collaborative terms.",
+      "scope": "New items with sparse interactions, OOV items, and warm/cold-start scenarios; requires available content representations and user behavior embeddings; benefits diminish when semantic and collaborative injection strengths are imbalanced.",
+      "paper_count": 49,
+      "supporting_papers": [
+        4904,
+        8886,
+        61930,
+        67526,
+        68659,
+        69164,
+        139778,
+        139839
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0034",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In semantic ID generative recommendation, the absence of collaborative information during tokenization and semantic loss from re-embedding during generation create cross-stage information bottlenecks; jointly modeling hierarchical semantics, collaborative relationships, and code-assignment diversity, while enabling upstream semantics to propagate, can improve encoding and generation quality (LETTER, RQ-VAE, IDGenRec).",
+      "mechanism": "Contrastive alignment and diversity constraints preserve discriminative semantics during quantization, ID order and hierarchical structure are incorporated into training, and the generation stage retains semantic information from tokenization.",
+      "scope": "Semantic ID learning, quantized identifier training, and two-stage tokenization–generation systems; benefits depend on codebooks, data budgets, and model families, with discrete representation capacity and encoding errors imposing upper bounds.",
+      "paper_count": 44,
+      "supporting_papers": [
+        69695,
+        89545,
+        90864,
+        139812,
+        142652,
+        143004,
+        166640,
+        168427
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0014",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In LLM personalized recommendation, rating, sequential recommendation, and explanation tasks are reformulated as personalized text prompts, and few-shot examples, multitask pretraining, two-stage instruction fine-tuning, or instance-level low-rank expert adaptation bridge the pretraining–recommendation gap; multitask sharing facilitates transfer, while instance gating mitigates gradient conflicts across heterogeneous sequences.",
+      "mechanism": "Personalized templates unify task inputs under a shared language modeling objective, first learning instruction following and then aligning with recommendation objectives, or gating update directions through low-rank experts according to user sequences.",
+      "scope": "Rating, sequential recommendation, and explanation tasks that can be textualized; few-shot binary preference classification and heterogeneous user sequences; benefits are limited when tasks cannot be textualized, experts are excessive, or overfitting occurs.",
+      "paper_count": 13,
+      "supporting_papers": [
+        2663,
+        28145,
+        170164,
+        180136,
+        228339,
+        228362,
+        234869,
+        297101
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0041",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In LLM sequential recommendation, aligning user feedback through preference optimization can strengthen hard-negative and ranking signals: DPO-style multiple-negative objectives are used when paired comparisons are available, and KTO when only unpaired positive and negative feedback is available; both are constrained by comparison granularity, feedback quality, and invocation costs (S-DPO, KTO).",
+      "mechanism": "Candidate comparisons or positive and negative feedback are converted into preference objectives to directly optimize ranking rather than merely fit the next item; multiple negatives and listwise comparisons improve discrimination, while unpaired objectives convert sustained engagement and silent disengagement into preference signals.",
+      "scope": "Item-title-driven LLM sequential recommendation and candidate reranking; benefits depend on comparison granularity, ordering, and history quality; the quality of unpaired feedback and objective definitions determine KTO benefits.",
+      "paper_count": 11,
+      "supporting_papers": [
+        70050,
+        100911,
+        142361,
+        168479,
+        170606,
+        177407,
+        200180,
+        205116
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "speculative-decoding-I0030",
+      "kind": "insight",
+      "unit": "speculative-decoding",
+      "unit_name": "Speculative decoding and LLM decoding acceleration",
+      "statement": "LLM reranking of candidate lists can shorten the generation path through sequence-level training and multi-token prediction, or approximate ranking through multiple rounds of revision and target verification; the former requires training a reranking model, while the latter can freeze the base model and control latency through a call budget.",
+      "mechanism": "List-level evaluation information is used either by absorbing ranking signals during training or by reusing verification feedback during inference, reducing the serial cost of position-wise ranking.",
+      "scope": "Reranking recommendation candidate lists and LLM ranking of fixed candidate sets; inference-based approximation is limited by the effectiveness of verification within a finite number of rounds and by cross-domain transfer capability.",
+      "paper_count": 2,
+      "supporting_papers": [
+        143015,
+        282075
+      ]
+    },
+    {
+      "id": "pretraining-objectives-I0087",
+      "kind": "insight",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "In instruction fine-tuning and question answering with decoder-only LLMs, introducing bidirectional attention during prompt processing can enhance information exchange within prompts, improving downstream reasoning and language understanding performance.",
+      "mechanism": "Allow bidirectional interactions within prompts to alleviate the constraints of causal attention on input representations.",
+      "scope": "Prompt processing, instruction fine-tuning, and question answering in decoder-only models; this is distinct from full-input encoding for sequence labeling and does not address prediction stability in prefix-based incremental NLU.",
+      "paper_count": 1,
+      "supporting_papers": [
+        67113
+      ]
+    },
+    {
+      "id": "retrieval-augmented-generation-I0350",
+      "kind": "insight",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "In listwise passage reranking, compressing candidates into embeddings and constraining decoding to select only unranked candidates can reduce processing and decoding overhead while maintaining competitive ranking performance.",
+      "mechanism": "Passage embedding projection and dynamically constrained decoding.",
+      "scope": "LLM reranking that outputs a permutation of candidates.",
+      "paper_count": 1,
+      "supporting_papers": [
+        376816
+      ]
+    },
+    {
+      "id": "pretraining-objectives-I0080",
+      "kind": "insight",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "In sequence labeling fine-tuning of decoder-only LLMs, introducing right context can improve labeling performance, and selectively adjusting information flow in layer groups can match or exceed making all layers bidirectional, but gains depend on the task and model scale.",
+      "mechanism": "Supplement the right-side information missing from causal encoding through attention unmasking, sequence repetition, or combinations of forward and backward representations.",
+      "scope": "Supervised sequence labeling with decoder-only models such as Llama2 and Mistral; aspect-based sentiment analysis may degrade, and this is distinct from bidirectional processing within prompts in instruction fine-tuning and question answering.",
+      "paper_count": 3,
+      "supporting_papers": [
+        164999,
+        229342,
+        307017
+      ]
+    },
+    {
+      "id": "ctr-prediction-I0206",
+      "kind": "insight",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "In personalized list ranking, relationships among candidates can alter item value; explicit interactions, listwise rewards, or transfer of listwise knowledge during training can overcome the limitations of independent scoring, but are constrained by online costs, reward reliability, and context reconstruction errors, respectively.",
+      "mechanism": "Incorporate list context into representations, optimization objectives, or knowledge transfer from training to inference.",
+      "scope": "Personalized set reranking, list generation, and list-aware candidate generation.",
+      "paper_count": 3,
+      "supporting_papers": [
+        167120,
+        258742,
+        310851
+      ]
+    },
+    {
+      "id": "conversational-elicitation-I0115",
+      "kind": "insight",
+      "unit": "conversational-elicitation",
+      "unit_name": "Conversational recommendation and interactive preference elicitation",
+      "statement": "In LLM-based interactive recommendation with large candidate sets, first filtering candidates with external recommendation tools and then letting the language model make fine-grained selections can reduce the burden of processing the full set, but results are constrained by initial retrieval recall.",
+      "mechanism": "External recommendation tools reduce the candidate set so that the LLM processes only a small set of candidates.",
+      "scope": "Interactive recommendation through collaboration between external tools and LLMs; missed candidates in initial retrieval limit final performance.",
+      "paper_count": 2,
+      "supporting_papers": [
+        168323,
+        377163
+      ]
+    },
+    {
+      "id": "brain-model-alignment-I0154",
+      "kind": "insight",
+      "unit": "brain-model-alignment",
+      "unit_name": "Alignment, reconstruction and interpretation of brain signals and pretrained model representations",
+      "statement": "During natural language listening, increasing causal language model scale and extending input context can strengthen the correspondence between model layer depth and the peak timing of alignment with brain responses, bringing model computation order closer to the temporal sequence of human language processing.",
+      "mechanism": "Linearly readable information is compared across model layers and MEG time points, and temporal correspondence is measured by the correlation between layer depth and peak timing.",
+      "scope": "Natural audiobook MEG and causal language models; the issue is temporal correspondence in processing order.",
+      "paper_count": 1,
+      "supporting_papers": [
+        187945
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-I0348",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Candidate question retrieval and reranking in question answering can combine distillation from foundational retrieval models with relevance-ranking pretraining, using existing model knowledge and unsupervised order signals to improve matching.",
+      "mechanism": "Distilling a foundational retriever and constructing pretraining objectives from the relevance order of candidate questions.",
+      "scope": "Candidate question retrieval and reranking in question answering.",
+      "paper_count": 1,
+      "supporting_papers": [
+        163894
+      ]
+    },
+    {
+      "id": "ngram-neural-lm-I0016",
+      "kind": "insight",
+      "unit": "ngram-neural-lm",
+      "unit_name": "Statistical and neural language modeling",
+      "statement": "Extending language models from word-by-word conditional probabilities to whole sentences enables direct modeling of global word order: recurrent models assign joint probabilities to complete sequences and use NCE for normalization-free training, while Transformer separates bidirectional context from target-word prediction and computes conditional probabilities in parallel (whole-sentence RNN LM, Transcormer), making them suitable for sentence-level scoring and candidate reranking, respectively.",
+      "mechanism": "Whole-sentence joint probabilities or bidirectional conditional probabilities incorporate global context into scoring; NCE replaces explicit normalization with contrasts between real/noise sentences, while masked attention blocks target-word leakage to estimate conditional probabilities at all positions in parallel.",
+      "scope": "Sentence-level language models and MT/ASR candidate reranking; NCE training stability is constrained by noise design, while Transcormer has primarily been validated on English base models and remains more computationally expensive than standard causal models.",
+      "paper_count": 2,
+      "supporting_papers": [
+        21556,
+        181848
+      ]
+    },
+    {
+      "id": "speculative-decoding-I0024",
+      "kind": "insight",
+      "unit": "speculative-decoding",
+      "unit_name": "Speculative decoding and LLM decoding acceleration",
+      "statement": "LLM generative item recommendation can bypass language decoding through latent-representation matching, or reduce serial steps by aligning and verifying draft lists; the former depends on historical representations of candidate items, while the latter must trade off top-K constraints and distributional error.",
+      "mechanism": "The structure of the candidate-item space is exploited, using latent-representation matching or recommendation-sequence drafts in place of token-by-token serial generation.",
+      "scope": "Item recommendation and top-K list generation, excluding reranking of a fixed candidate set; latent matching does not cover complete cold starts, and exact and relaxed verification provide different distributional guarantees.",
+      "paper_count": 3,
+      "supporting_papers": [
+        69119,
+        250779,
+        280588
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "2663",
+      "title": "Aligning Large Language Models with Recommendation Knowledge",
+      "year": 2024,
+      "arxiv": "2404.00245",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2663",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large language models (LLMs) have recently been used as backbones for recommender systems. However, their performance often lags behind conventional methods in standard tasks like retrieval. We attribute this to a mismatch between LLMs' knowledge and the knowledge crucial for effective recommendations. While LLMs excel at natural language reasoning, they cannot model complex user-item interactions inherent in recomme"
+    },
+    {
+      "paper_id": "17128",
+      "title": "Large Language Models Augmented Rating Prediction in Recommender System",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/17128",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently, large language models (LLMs) have demonstrated impressive capabilities and gained widespread applications. However, their direct application to recommendation tasks (e.g., rating prediction task) often falls short of optimal results due to a lack of understanding of collaborative information in recommendations. In this paper, we propose Large lAnguage Model Augmented Recommendation (LAMAR) framework to addr"
+    },
+    {
+      "paper_id": "61930",
+      "title": "Enhancing High-order Interaction Awareness in LLM -based Recommender Model",
+      "year": 2024,
+      "arxiv": "2409.19979",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/61930",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large language models (LLMs) have demonstrated prominent reasoning capabilities in recommendation tasks by transforming them into text-generation tasks. However, existing approaches either disregard or ineffectively model the user-item high-order interactions. To this end, this paper presents an enhanced LLM-based recommender (ELMRec). We enhance whole-word embeddings to substantially enhance LLMs' interpretation of "
+    },
+    {
+      "paper_id": "67526",
+      "title": "E asy R ec: Simple yet Effective Language Models for Recommendation",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/67526",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Deep neural networks have emerged as a powerful technique for learning representations from user-item interaction data in collaborative filtering (CF) for recommender systems. However, many existing methods heavily rely on unique user and item IDs, which restricts their performance in zero-shot learning scenarios. Inspired by the success of language models (LMs) and their robust generalization capabilities, we pose t"
+    },
+    {
+      "paper_id": "68659",
+      "title": "LLMI nit: A Free Lunch from Large Language Models for Selective Initialization of Recommendation",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/68659",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Collaborative filtering (CF) is widely adopted in industrial recommender systems (RecSys) for modeling user-item interactions across numerous applications, but often struggles with cold-start and data-sparse scenarios. Recent advancements in pre-trained large language models (LLMs) with rich semantic knowledge, offer promising solutions to these challenges. However, deploying LLMs at scale is hindered by their signif"
+    },
+    {
+      "paper_id": "69256",
+      "title": "SOLAR : Serendipity Optimized Language Model Aligned for Recommendation",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/69256",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently, Large Language Models (LLMs) have shown strong potential in recommendation tasks due to their broad world knowledge and reasoning capabilities. However, applying them to serendipity-oriented recommendation remains challenging, mainly due to a domain gap of LLMs in modeling personalized user behavior and the scarcity of labeled serendipitous interactions. In this paper, we introduce \\textbfSOLAR (\\textbfSere"
+    },
+    {
+      "paper_id": "139778",
+      "title": "Collaborative Alignment for Recommendation",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/139778",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Traditional recommender systems have primarily relied on identity representations (IDs) to model users and items. Recently, the integration of pre-trained language models (PLMs) has enhanced the capability to capture semantic descriptions of items. However, while PLMs excel in few-shot, zero-shot, and unified modeling scenarios, they often overlook the crucial signals from collaborative filtering (CF), resulting in s"
+    },
+    {
+      "paper_id": "139839",
+      "title": "Collaborative Cross-modal Fusion with Large Language Model for Recommendation",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/139839",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Despite the success of conventional collaborative filtering (CF) approaches for recommendation systems, they exhibit limitations in leveraging semantic knowledge within the textual attributes of users and items. Recent focus on the application of large language models for recommendation (LLM4Rec) has highlighted their capability for effective semantic knowledge capture. However, these methods often overlook the colla"
+    },
+    {
+      "paper_id": "90864",
+      "title": "Improving LLMs for Recommendation with Out-Of-Vocabulary Tokens",
+      "year": 2025,
+      "arxiv": "2406.08477",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/90864",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Characterizing users and items through vector representations is crucial for various tasks in recommender systems. Recent approaches attempt to apply Large Language Models (LLMs) in recommendation through a question and answer format, where real users and items (e.g., Item No.2024) are represented with in-vocabulary tokens (e.g., \"item\", \"20\", \"24\"). However, since LLMs are typically pretrained on natural language ta"
+    },
+    {
+      "paper_id": "139812",
+      "title": "Learnable Item Tokenization for Generative Recommendation",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/139812",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Utilizing powerful Large Language Models (LLMs) for generative recommendation has attracted much attention. Nevertheless, a crucial challenge is transforming recommendation data into the language space of LLMs through effective item tokenization. Current approaches, such as ID, textual, and codebook-based identifiers, exhibit shortcomings in encoding semantic information, incorporating collaborative signals, or handl"
+    },
+    {
+      "paper_id": "143004",
+      "title": "DAS: Dual-Aligned Semantic IDs Empowered Industrial Recommender System",
+      "year": 2025,
+      "arxiv": "2508.10584",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/143004",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Semantic IDs are discrete identifiers generated by quantizing the Multi-modal Large Language Models (MLLMs) embeddings, enabling efficient multi-modal content integration in recommendation systems. However, their lack of collaborative signals results in a misalignment with downstream discriminative and generative recommendation objectives. Recent studies have introduced various alignment mechanisms to address this pr"
+    },
+    {
+      "paper_id": "166640",
+      "title": "IDGenRec: LLM-RecSys Alignment with Textual ID Learning",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/166640",
+      "read_depth": "abstract",
+      "abstract_excerpt": "LLM-based Generative recommendation has attracted significant attention. However, in contrast to standard NLP tasks that inherently operate on human vocabulary, current generative recommendation approaches struggle to effectively encode items within the text-to-text framework. Due to this issue, the true potential of LLM-based generative recommendation remains largely unexplored. To better align LLMs with recommendat"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Decoder-only+large+language+models+used+for+listwise+recommendation+reranking+exhibit+severe+candidate-order+sensitivity+because+sequence-based+causal+processing+conflicts+with+the&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/generative-llm-rec/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Decoder-only+large+language+models+used+for+listwise+recommendation+reranking+exhibit+severe+candidate-order+sensitivity+because+sequence-based+causal+processing+conflicts+with+the&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "82829f5e08756d704ee3ef7d3c0ce2faacad6525861854e80e7102c461dd150b",
+  "fetched_at": "2026-12-20T05:26:39.607351+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Decoder-only large language models used for listwise recommendation reranking exhibit severe candidate-order sensitivity because sequence-based causal processing conflicts with the\n- Primary Domain(s): generative-llm-rec (Generative recommendation and LLM-based recommendation), sequential-user-modeling (Sequential recommendation and user behavior representation learning), speculative-decoding (Speculative decoding and LLM decoding acceleration)\n- Packet SHA-256: 82829f5e08756d704ee3ef7d3c0ce2faacad6525861854e80e7102c461dd150b\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [generative-llm-rec-P0032] (generative-llm-rec, papers=61): Language model recommendation struggles to fully integrate content semantics and collaborative signals: representation spaces and training objectives are inconsistent, while representation conversion and compression may lose semantic or behavioral evidence.\n  Obstacle/Mechanism: Text struggles to express higher-order collaborative relationships, semantic and behavioral objectives are misaligned, and tokenization, compression, and alignment may lose information or introduce spurious similarities.\n- [generative-llm-rec-P0084] (generative-llm-rec, papers=34): Discrete semantic ID recommendation struggles to fully preserve content details, item relationships, and user preferences during compression, quantization, and cross-modal fusion; the tree structure and shared prefixes of hierarchical tokens are also insufficiently incorporated into prediction, making similar items difficult to distinguish and distorting preference discrimination.\n  Obstacle/Mechanism: Quantization and compression cause semantic collisions and loss of neighborhood relationships; hierarchical encodings are treated as one-dimensional sequences, and shared tokens change meaning with hierarchy level and path; encoding objectives are misaligned with next-item discrimination requirements and lack prediction-oriented constraints.\n- [generative-llm-rec-P0006] (generative-llm-rec, papers=10): Streaming online recommendation struggles to maintain predictive accuracy promptly amid continuous change: limited storage constrains historical data reuse, while preference drift, new users and items, and delayed feedback gradually render existing knowledge and rankings outdated.\n  Obstacle/Mechanism: Historical data cannot be retained in full, while distribution drift and entity expansion continually weaken the applicability of old models.\n- [generative-llm-rec-P0095] (generative-llm-rec, papers=9): Reasoning-based recommendation lacks a stable intermediate interest structure between behavior and outcomes: explicit expression incurs semantic conversion losses, implicit expression is difficult to control, and reasoning steps can deviate from the actual catalog and accumulate intermediate errors.\n  Obstacle/Mechanism: Intermediate reasoning lacks item evidence and process feedback, and the language generation space extends beyond the actual catalog; explicit steps cause information loss, implicit steps lack interpretable and controllable constraints, and early deviations propagate to final recommendations.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [speculative-decoding-I0030] (from speculative-decoding / Speculative decoding and LLM decoding acceleration, papers=2): LLM reranking of candidate lists can shorten the generation path through sequence-level training and multi-token prediction, or approximate ranking through multiple rounds of revision and target verification; the former requires training a reranking model, while the latter can freeze the base model and control latency through a call budget.\n  Transferable Mechanism: List-level evaluation information is used either by absorbing ranking signals during training or by reusing verification feedback during inference, reducing the serial cost of position-wise ranking.\n- [pretraining-objectives-I0087] (from pretraining-objectives / Language model pretraining objectives, papers=1): In instruction fine-tuning and question answering with decoder-only LLMs, introducing bidirectional attention during prompt processing can enhance information exchange within prompts, improving downstream reasoning and language understanding performance.\n  Transferable Mechanism: Allow bidirectional interactions within prompts to alleviate the constraints of causal attention on input representations.\n- [retrieval-augmented-generation-I0350] (from retrieval-augmented-generation / Retrieval-augmented generation and retrieval-augmented language models, papers=1): In listwise passage reranking, compressing candidates into embeddings and constraining decoding to select only unranked candidates can reduce processing and decoding overhead while maintaining competitive ranking performance.\n  Transferable Mechanism: Passage embedding projection and dynamically constrained decoding.\n- [pretraining-objectives-I0080] (from pretraining-objectives / Language model pretraining objectives, papers=3): In sequence labeling fine-tuning of decoder-only LLMs, introducing right context can improve labeling performance, and selectively adjusting information flow in layer groups can match or exceed making all layers bidirectional, but gains depend on the task and model scale.\n  Transferable Mechanism: Supplement the right-side information missing from causal encoding through attention unmasking, sequence repetition, or combinations of forward and backward representations.\n- [ctr-prediction-I0206] (from ctr-prediction / Click-through and conversion rate prediction: feature interaction and target interest modeling, papers=3): In personalized list ranking, relationships among candidates can alter item value; explicit interactions, listwise rewards, or transfer of listwise knowledge during training can overcome the limitations of independent scoring, but are constrained by online costs, reward reliability, and context reconstruction errors, respectively.\n  Transferable Mechanism: Incorporate list context into representations, optimization objectives, or knowledge transfer from training to inference.\n- [conversational-elicitation-I0115] (from conversational-elicitation / Conversational recommendation and interactive preference elicitation, papers=2): In LLM-based interactive recommendation with large candidate sets, first filtering candidates with external recommendation tools and then letting the language model make fine-grained selections can reduce the burden of processing the full set, but results are constrained by initial retrieval recall.\n  Transferable Mechanism: External recommendation tools reduce the candidate set so that the LLM processes only a small set of candidates.\n- [brain-model-alignment-I0154] (from brain-model-alignment / Alignment, reconstruction and interpretation of brain signals and pretrained model representations, papers=1): During natural language listening, increasing causal language model scale and extending input context can strengthen the correspondence between model layer depth and the peak timing of alignment with brain responses, bringing model computation order closer to the temporal sequence of human language processing.\n  Transferable Mechanism: Linearly readable information is compared across model layers and MEG time points, and temporal correspondence is measured by the correlation between layer depth and peak timing.\n- [neural-text-retrieval-representation-I0348] (from neural-text-retrieval-representation / Neural text retrieval, ranking and document representation, papers=1): Candidate question retrieval and reranking in question answering can combine distillation from foundational retrieval models with relevance-ranking pretraining, using existing model knowledge and unsupervised order signals to improve matching.\n  Transferable Mechanism: Distilling a foundational retriever and constructing pretraining objectives from the relevance order of candidate questions.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

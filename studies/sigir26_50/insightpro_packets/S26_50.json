@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Established information retrieval test collections enable longitudinal tracking of system progress, yet past meta-analyses warned that weak or outdated baselines can mask whether g",
+  "cross_query": "Established information retrieval test collections enable longitudinal tracking of system progress, yet past meta-analyses warned that weak or outdated baselines can mask whether g",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "ir-evaluation-reproducibility",
+      "name": "Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval",
+      "score": 1.0002,
+      "counts": {
+        "problems": 5,
+        "insights": 14,
+        "papers": 143,
+        "source_cards": 142
+      }
+    },
+    {
+      "id": "benchmark-validity",
+      "name": "Validity and measurement methodology of benchmark evaluation",
+      "score": 0.9567,
+      "counts": {
+        "problems": 63,
+        "insights": 64,
+        "papers": 476,
+        "source_cards": 476
+      }
+    },
+    {
+      "id": "retrieval-augmented-generation",
+      "name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "score": 0.9513,
+      "counts": {
+        "problems": 200,
+        "insights": 159,
+        "papers": 1273,
+        "source_cards": 1273
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "ir-evaluation-reproducibility-P0010",
+      "kind": "problem",
+      "unit": "ir-evaluation-reproducibility",
+      "unit_name": "Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval",
+      "statement": "Relevance judgments and evaluation data are affected by review context, sampling methods, candidate pools, and query filtering; limited annotation coverage and high judgment costs make offline evaluation scores, process effort, and method gains difficult to interpret and compare reliably.",
+      "mechanism": "Document samples and review contexts change the probability of relevance judgments, while query formulation, filtering, and full-text verification accumulate time costs; candidate pools inherit the preferences of the initial retrieval system, and filtering queries according to whether an answer is found within the pool treats retrieval failure as unanswerability; limited annotations and query-difficulty distributions further distort system comparison.",
+      "scope": "Laboratory relevance annotation, test-collection construction, e-discovery, systematic reviews, and technology-assisted review; static or continuously evolving retrieval benchmarks such as TREC, MS MARCO, and Web search, as well as training and evaluation data that depend on candidate-pool construction, answer discovery, or query filtering.",
+      "paper_count": 48,
+      "supporting_papers": [
+        60718,
+        61448,
+        72226,
+        98587,
+        138126,
+        138647,
+        138765,
+        140494
+      ]
+    },
+    {
+      "id": "ir-evaluation-reproducibility-P0033",
+      "kind": "problem",
+      "unit": "ir-evaluation-reproducibility",
+      "unit_name": "Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval",
+      "statement": "Retrieval-evaluation metrics and statistical inference cannot fully express quality beyond relevance, result structure, and user value, nor reliably distinguish random variation from true system differences, making system superiority, cost, and ranking difficult to compare.",
+      "mechanism": "A single relevance or ranking score compresses dimensions such as stance proportions, negative relevance, subtopic coverage, comprehensibility, credibility, and efficiency cost, while differences in metric scales and implementations weaken comparability; insufficient sample sizes, mismatched test assumptions, evaluation error, and topic and document sampling introduce uncertainty, making power, significance, and ranking reliability difficult to determine.",
+      "scope": "Evaluation of ranked lists, complex information needs, subjective quality, stance fairness, sensitivity, deployment efficiency, and multidimensional relevance; sample-size planning, significance testing, power analysis, equivalence and noninferiority judgments, ranking reliability, and risk inference in NLP and information retrieval experiments.",
+      "paper_count": 37,
+      "supporting_papers": [
+        3481,
+        71338,
+        137812,
+        139021,
+        141382,
+        141534,
+        142322,
+        143275
+      ]
+    },
+    {
+      "id": "ir-evaluation-reproducibility-P0026",
+      "kind": "problem",
+      "unit": "ir-evaluation-reproducibility",
+      "unit_name": "Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval",
+      "statement": "Documents, indexes, models, and evaluation workflows in information retrieval experiments lack unified, reusable infrastructure, while incompatible interfaces and environments impose a high engineering burden for construction, sharing, and reproduction.",
+      "mechanism": "Retrieval engines, deep-learning frameworks, and text-analysis frameworks differ in language, interfaces, formats, and runtime environments; intermediate artifacts and metadata lack unified registration and encapsulation standards, resulting in repeated adaptation and environment maintenance.",
+      "scope": "Large-scale retrieval experiments, neural matching models, integration of retrieval and analysis frameworks, pipeline construction, artifact sharing, and reproducible experimental environments.",
+      "paper_count": 30,
+      "supporting_papers": [
+        39083,
+        71939,
+        137731,
+        143539,
+        165565,
+        165584,
+        165848,
+        165919
+      ]
+    },
+    {
+      "id": "ir-evaluation-reproducibility-P0018",
+      "kind": "problem",
+      "unit": "ir-evaluation-reproducibility",
+      "unit_name": "Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval",
+      "statement": "Public test collections on which information retrieval research depends are constrained by platform distribution terms, content deletion, and interface permissions, while resources required for new tasks are insufficient in scale, content granularity, and real-query coverage, making collection acquisition, long-term maintenance, and experimental reproduction difficult to sustain.",
+      "mechanism": "Platforms prohibit direct redistribution of tweet content; ID-based retrieval depends on interface permissions and cannot recover deleted content; hosted access depends on continued service operation, causing collection coverage and accessibility to decline over time. Task-specific logs lack manual judgments, document-level collections are difficult to align with paragraphs or structured content, and constructing real queries and multidimensional judgments is costly; insufficient coverage by existing resources consequently limits evaluation of new tasks.",
+      "scope": "Publication, bulk acquisition, and long-term access to collections such as tweets; construction and reproduction of test resources for task-oriented search, session retrieval, expert search, conversational search, dataset-content retrieval, personal-information retrieval, paragraph retrieval, and RAG evaluation.",
+      "paper_count": 13,
+      "supporting_papers": [
+        137717,
+        138715,
+        140995,
+        165865,
+        166045,
+        166896,
+        167347,
+        167349
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "ir-evaluation-reproducibility-I0002",
+      "kind": "insight",
+      "unit": "ir-evaluation-reproducibility",
+      "unit_name": "Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval",
+      "statement": "Retrieval test collections and relevance judgments are limited and noisy resources: pooling must control selection bias in query and document-pool choice and fill coverage gaps; reusing or synthesizing judgments can reduce expansion costs, but migrated labels require independent validation; variation among assessors and automatic labeling must be propagated to ranking conclusions; when judgments are scarce, probability-calibrated sampling estimation can be used instead (Dynamic Sampling, REANIMATOR, Horvitz-Thompson).",
+      "mechanism": "Use adaptive sampling, structural stratification, and interactive pooling to improve coverage and identify selection bias; reduce construction costs by recombining existing documents and judgments and adding new fine-grained instances; and incorporate judgment sources and label error into the evaluation observation process.",
+      "scope": "Pooling-based test collections, structurally heterogeneous or relevance-dense corpora, and test collections for new tasks such as literature, paragraph, table, and complex-query retrieval, as well as low-resource and multidimensional evaluation; agreement between synthetic labels and rankings does not guarantee per-judgment quality or generalization across collections.",
+      "paper_count": 36,
+      "supporting_papers": [
+        61448,
+        71338,
+        98587,
+        137812,
+        138647,
+        138715,
+        139021,
+        141017
+      ]
+    },
+    {
+      "id": "ir-evaluation-reproducibility-I0020",
+      "kind": "insight",
+      "unit": "ir-evaluation-reproducibility",
+      "unit_name": "Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval",
+      "statement": "Reproducibility and reuse of information retrieval experiments depend on uniformly describing experimental conditions, organizing execution, and sharing artifacts; modular tools, metadata standards, and controlled platforms respectively support local composition, cross-environment migration, and shared evaluation, but are constrained by interface coverage and resource permissions.",
+      "mechanism": "Represent experimental components, execution dependencies, environmental conditions, and artifacts as standardized objects, and reduce implicit dependencies through unified interfaces, metadata, and controlled execution.",
+      "scope": "Information retrieval experiment tools, experimental metadata, research-artifact sharing, and online controlled evaluation; format support, metadata completeness, computational resources, and privacy permissions determine the scope of reuse and do not guarantee inherent comparability across different tasks.",
+      "paper_count": 28,
+      "supporting_papers": [
+        39083,
+        71939,
+        137731,
+        143539,
+        165565,
+        165584,
+        165848,
+        165919
+      ]
+    },
+    {
+      "id": "ir-evaluation-reproducibility-I0023",
+      "kind": "insight",
+      "unit": "ir-evaluation-reproducibility",
+      "unit_name": "Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval",
+      "statement": "In comparisons of retrieval systems, whether a difference is credible depends on whether the test assumptions match the score distribution, whether nonsignificant results can be judged equivalent or noninferior using a prespecified no-difference interval, and whether gains are built on a strong baseline; weak baselines and treating nonsignificance as equivalence overestimate progress (Copula simulation, equivalence testing, strong-baseline reranking).",
+      "mechanism": "Judge differences using reference distributions that match the data distribution and null hypothesis, prespecified no-difference intervals, and strong-baseline replication, distinguishing true effects, sampling error, and spurious gains caused by weak baselines.",
+      "scope": "System-effectiveness comparison, component attribution, and ranking reliability in information retrieval and related NLP experiments; complete experimental designs, prespecified intervals, and baseline coverage are required, while exact permutation computation is limited to bounded integer contributions and equally probable paired swaps, and a nonsignificant difference test cannot replace evidence of equivalence.",
+      "paper_count": 20,
+      "supporting_papers": [
+        3481,
+        143275,
+        164883,
+        165872,
+        166046,
+        166249,
+        166329,
+        166355
+      ]
+    },
+    {
+      "id": "ir-evaluation-reproducibility-I0004",
+      "kind": "insight",
+      "unit": "ir-evaluation-reproducibility",
+      "unit_name": "Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval",
+      "statement": "High-recall review must reach a recall target under limited costs and therefore requires jointly deciding when to stop and how to reduce the cost of each judgment: statistically guaranteed stopping rules provide probabilistic commitments, while net-utility rules decide whether to continue reviewing according to the information value; short excerpts and prioritization increase discoveries per unit time, but insufficient excerpt information or missed items sacrifices reliability (Poisson stopping, EVPI, CAL).",
+      "mechanism": "Use stopping rules to control the probability of reaching the recall target or weigh the information value of continuing review against its additional cost, while compressing reading content and arranging the review order according to predicted value to increase throughput.",
+      "scope": "TAR, patent examination, medical surveys, and large-scale sensitive reviews; low prevalence increases the cost of statistical guarantees, retrospective evaluation at a fixed recall rate may make actual workload difficult to interpret, and the benefit of excerpts depends on how much judgmental information they retain.",
+      "paper_count": 14,
+      "supporting_papers": [
+        60718,
+        72226,
+        138126,
+        140494,
+        141579,
+        166009,
+        166179,
+        166888
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "benchmark-validity-I0016",
+      "kind": "insight",
+      "unit": "benchmark-validity",
+      "unit_name": "Validity and measurement methodology of benchmark evaluation",
+      "statement": "Information retrieval evaluation cannot optimize only average gains: test collection reusability is constrained by the original participating systems and interaction processes, while system performance varies with topics and reference baselines; multiple baselines, per-topic risk, and overall effectiveness should be assessed jointly.",
+      "mechanism": "Estimate per-topic risk relative to multiple baselines and incorporate it into ranking optimization; use leave-one-out analysis to examine test collection representativeness for new systems.",
+      "scope": "Information retrieval test collections and risk-sensitive ranking evaluation; conclusions depend on the representativeness of baselines and topic partitions.",
+      "paper_count": 2,
+      "supporting_papers": [
+        165842,
+        168142
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-I0076",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Constructing test collections from survey topics, research literature, and relevance judgments can provide shared training and comparison materials for systematic review retrieval, but their value depends on coverage and annotation consistency.",
+      "mechanism": "Establish correspondences among topics, candidate studies, and relevance annotations.",
+      "scope": "Construction of test collections for literature retrieval in systematic reviews.",
+      "paper_count": 3,
+      "supporting_papers": [
+        165905,
+        166267,
+        167365
+      ]
+    },
+    {
+      "id": "paralinguistic-traits-states-I0130",
+      "kind": "insight",
+      "unit": "paralinguistic-traits-states",
+      "unit_name": "Recognition of paralinguistic traits, states and non-verbal vocalizations",
+      "statement": "In defensive communication recognition, audio and text each contain learnable cues, and pretrained representations can establish automatic classification baselines, but an advantage of multimodal fusion has not yet been established.",
+      "mechanism": "Representations are extracted separately from audio and text to learn defensive communication categories.",
+      "scope": "Four-class defensive communication classification on DefComm-DB; failure to establish a fusion advantage does not demonstrate that fusion is ineffective.",
+      "paper_count": 1,
+      "supporting_papers": [
+        161436
+      ]
+    },
+    {
+      "id": "keyword-spotting-I0036",
+      "kind": "insight",
+      "unit": "keyword-spotting",
+      "unit_name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "statement": "When real zero-resource spoken term discovery results are unavailable, text simulation can reuse existing information-retrieval test collections and provide controllable substitute inputs for early retrieval technology development.",
+      "mechanism": "Simulate term-discovery outputs with text and control the errors.",
+      "scope": "Early development of zero-resource spoken term discovery; it cannot replace validation with real speech.",
+      "paper_count": 1,
+      "supporting_papers": [
+        138790
+      ]
+    },
+    {
+      "id": "figurative-language-I0199",
+      "kind": "insight",
+      "unit": "figurative-language",
+      "unit_name": "Non-literal language: metaphor, sarcasm and humor",
+      "statement": "Refining the compound relations of a German rhetorical ontology into queryable attributes, together with attribute filtering and retrieval-augmented question answering, can provide interactive recognition and annotation support, but whether it improves accuracy has not yet been established.",
+      "mechanism": "After converting relations into attributes, use SPARQL to filter candidates and inject ontology definitions into the language model.",
+      "scope": "GRhOOT-assisted German rhetorical recognition and annotation; tool usability does not imply improved accuracy.",
+      "paper_count": 1,
+      "supporting_papers": [
+        307488
+      ]
+    },
+    {
+      "id": "causal-identification-I0127",
+      "kind": "insight",
+      "unit": "causal-identification",
+      "unit_name": "Identifiability and partial identification of causal effects",
+      "statement": "In continuous-time longitudinal data with uncountably many treatment times and confounding feedback, discrete-time formulas cannot be applied directly; extensions using stochastic processes and measure theory can establish continuous-time identification formulas that incorporate death and censoring.",
+      "mechanism": "Extend g-computation, inverse probability weighting, and doubly robust formulas to continuous time.",
+      "scope": "Continuous-time functional longitudinal data with time-varying treatment, confounding feedback, death, and censoring.",
+      "paper_count": 1,
+      "supporting_papers": [
+        250028
+      ]
+    },
+    {
+      "id": "agent-env-benchmark-I0111",
+      "kind": "insight",
+      "unit": "agent-env-benchmark",
+      "unit_name": "Realistic-environment evaluation of LLM agents",
+      "statement": "General instruction-following performance does not represent domain guideline adherence; only conditions involving diverse rules, rule updates, and knowledge conflicts can test whether models truly adopt current external guidelines.",
+      "mechanism": "Control guideline explicitness and rule changes to test whether models can suppress outdated knowledge and adopt current rules.",
+      "scope": "Predominantly Chinese-language tasks involving multidomain guideline adherence and knowledge conflicts.",
+      "paper_count": 1,
+      "supporting_papers": [
+        232725
+      ]
+    },
+    {
+      "id": "network-expressivity-I0102",
+      "kind": "insight",
+      "unit": "network-expressivity",
+      "unit_name": "Expressive power of neural networks and Transformers / looped (weight-shared depth) Transformers",
+      "statement": "In linear Transformers and fast-weight models, feedback from past outputs or self-modifying weights can overcome some discrete-state tracking limitations of the base models and enable length generalization on tasks such as Parity.",
+      "mechanism": "State updates depend on past outputs or updated parameters, overwriting and maintaining memory through the delta-rule.",
+      "scope": "Finite-precision real-time linear Transformers and fast-weight models; restricted to specified formal-language tasks.",
+      "paper_count": 2,
+      "supporting_papers": [
+        2425,
+        71462
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-I0150",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Constructing patent test collections across institutions, domains, and languages can address insufficient coverage from a single source and support comprehensive evaluation, but requires control of sources and annotation standards.",
+      "mechanism": "Pool patent resources from different institutions, languages, and modalities.",
+      "scope": "Construction of patent retrieval test collections.",
+      "paper_count": 1,
+      "supporting_papers": [
+        166255
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-I0400",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Multilingual retrieval benchmarks need to expand query scale, topic coverage, and regional representation; automatically collected queries combined with encyclopedia documents can cover language variants, but automatic labels introduce domain bias.",
+      "mechanism": "Construct test collections by combining automatic query collection, encyclopedia documents, and relevance annotations.",
+      "scope": "Construction of retrieval datasets across multiple regions, languages, and low-resource languages.",
+      "paper_count": 7,
+      "supporting_papers": [
+        68044,
+        70392,
+        168190,
+        169570,
+        169586,
+        170277,
+        305241
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "60718",
+      "title": "Modelling Stopping Criteria for Search Results using {P}oisson Processes",
+      "year": 2019,
+      "arxiv": "1909.06239",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/60718",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Text retrieval systems often return large sets of documents, particularly when applied to large collections. Stopping criteria can reduce the number of these documents that need to be manually evaluated for relevance by predicting when a suitable level of recall has been achieved. In this work, a novel method for determining a stopping criterion is proposed that models the rate at which relevant documents occur using"
+    },
+    {
+      "paper_id": "61448",
+      "title": "Evaluating D - MERIT of Partial-annotation on Information Retrieval",
+      "year": 2024,
+      "arxiv": "2406.16048",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/61448",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Retrieval models are often evaluated on partially-annotated datasets. Each query is mapped to a few relevant texts and the remaining corpus is assumed to be irrelevant. As a result, models that successfully retrieve false negatives are punished in evaluation. Unfortunately, completely annotating all texts for every query is not resource efficient. In this work, we show that using partially-annotated datasets in evalu"
+    },
+    {
+      "paper_id": "72226",
+      "title": "Combining Counting Processes and Classification Improves a Stopping Rule for Technology Assisted Review",
+      "year": 2023,
+      "arxiv": "2312.03171",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/72226",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Technology Assisted Review (TAR) stopping rules aim to reduce the cost of manually assessing documents for relevance by minimising the number of documents that need to be examined to ensure a desired level of recall. This paper extends an effective stopping rule using information derived from a text classifier that can be trained without the need for any additional annotation. Experiments on multiple data sets (CLEF "
+    },
+    {
+      "paper_id": "98587",
+      "title": "Coverage, Not Averages: Semantic Stratification for Trustworthy Retrieval Evaluation",
+      "year": 2026,
+      "arxiv": "2604.20763",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/98587",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Retrieval quality is the primary bottleneck for accuracy and robustness in retrieval-augmented generation (RAG). Current evaluation relies on heuristically constructed query sets, which introduce a hidden intrinsic bias. We formalize retrieval evaluation as a statistical estimation problem, showing that metric reliability is fundamentally limited by the evaluation-set construction. We further introduce \\emph{semantic"
+    },
+    {
+      "paper_id": "138126",
+      "title": "Certifying One-Phase Technology-Assisted Reviews",
+      "year": 2021,
+      "arxiv": "2108.12746",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/138126",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Technology-assisted review (TAR) workflows based on iterative active learning are widely used in document review applications. Most stopping rules for one-phase TAR workflows lack valid statistical guarantees, which has discouraged their use in some legal contexts. Drawing on the theory of quantile estimation, we provide the first broadly applicable and statistically valid sample-based stopping rules for one-phase TA"
+    },
+    {
+      "paper_id": "138647",
+      "title": "Active Sampling for Large-scale Information Retrieval Evaluation",
+      "year": 2017,
+      "arxiv": "1709.01709",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/138647",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Evaluation is crucial in Information Retrieval. The development of models, tools and methods has significantly benefited from the availability of reusable test collections formed through a standardized and thoroughly tested methodology, known as the Cranfield paradigm. Constructing these collections requires obtaining relevance judgments for a pool of documents, retrieved by systems participating in an evaluation tas"
+    },
+    {
+      "paper_id": "138765",
+      "title": "Algorithmic Bias",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/138765",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Algorithmic bias presents a difficult challenge within Information Retrieval. Long has it been known that certain algorithms favour particular documents due to attributes of these documents that are not directly related to relevance. The evaluation of bias has recently been made possible through the use of retrievability, a quantifiable measure of bias. While evaluating bias is relatively novel, the evaluation of per"
+    },
+    {
+      "paper_id": "140494",
+      "title": "Sensitivity Review of Large Collections by Identifying and Prioritising Coherent Documents Groups",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/140494",
+      "read_depth": "abstract",
+      "abstract_excerpt": "With the massive increase in the volume of digitally produced documents, government departments face a logistical issue when conducting the manual sensitivity review of documents that should be opened to the public. When reviewing a document, sensitivity reviewers often need to quickly access related information from other documents in the collection. For example, documents that mention the same topic or event can pr"
+    },
+    {
+      "paper_id": "3481",
+      "title": "Exact Paired-Permutation Testing for Structured Test Statistics",
+      "year": 2022,
+      "arxiv": "2205.01416",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3481",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Significance testing -- especially the paired-permutation test -- has played a vital role in developing NLP systems to provide confidence that the difference in performance between two systems (i.e., the test statistic) is not due to luck. However, practitioners rely on Monte Carlo approximation to perform this test due to a lack of a suitable exact algorithm. In this paper, we provide an efficient exact algorithm fo"
+    },
+    {
+      "paper_id": "71338",
+      "title": "Faithful Model Evaluation for Model-Based Metrics",
+      "year": 2023,
+      "arxiv": "2312.17254",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/71338",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Statistical significance testing is used in natural language processing (NLP) to determine whether the results of a study or experiment are likely to be due to chance or if they reflect a genuine relationship. A key step in significance testing is the estimation of confidence interval which is a function of sample variance. Sample variance calculation is straightforward when evaluating against ground truth. However, "
+    },
+    {
+      "paper_id": "137812",
+      "title": "Evaluating Fairness in Argument Retrieval",
+      "year": 2021,
+      "arxiv": "2108.10442",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/137812",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Existing commercial search engines often struggle to represent different perspectives of a search query. Argument retrieval systems address this limitation of search engines and provide both positive (PRO) and negative (CON) perspectives about a user's information need on a controversial topic (e.g., climate change). The effectiveness of such argument retrieval systems is typically evaluated based on topical relevanc"
+    },
+    {
+      "paper_id": "139021",
+      "title": "On Transforming Relevance Scales",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/139021",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Information Retrieval (IR) researchers have often used existing IR evaluation collections and transformed the relevance scale in which judgments have been collected, e.g., to use metrics that assume binary judgments like Mean Average Precision. Such scale transformations are often arbitrary (e.g., 0,1 mapped to 0 and 2,3 mapped to 1) and it is assumed that they have no impact on the results of IR evaluation. Moreover"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Established+information+retrieval+test+collections+enable+longitudinal+tracking+of+system+progress%2C+yet+past+meta-analyses+warned+that+weak+or+outdated+baselines+can+mask+whether+g&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/ir-evaluation-reproducibility/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Established+information+retrieval+test+collections+enable+longitudinal+tracking+of+system+progress%2C+yet+past+meta-analyses+warned+that+weak+or+outdated+baselines+can+mask+whether+g&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "7e68a73ba7e76b36b8d1819e6352e91cc3b745a4d311cd243ee7b528d7e951c1",
+  "fetched_at": "2026-12-20T05:27:09.372376+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Established information retrieval test collections enable longitudinal tracking of system progress, yet past meta-analyses warned that weak or outdated baselines can mask whether g\n- Primary Domain(s): ir-evaluation-reproducibility (Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval), benchmark-validity (Validity and measurement methodology of benchmark evaluation), retrieval-augmented-generation (Retrieval-augmented generation and retrieval-augmented language models)\n- Packet SHA-256: 7e68a73ba7e76b36b8d1819e6352e91cc3b745a4d311cd243ee7b528d7e951c1\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [ir-evaluation-reproducibility-P0010] (ir-evaluation-reproducibility, papers=48): Relevance judgments and evaluation data are affected by review context, sampling methods, candidate pools, and query filtering; limited annotation coverage and high judgment costs make offline evaluation scores, process effort, and method gains difficult to interpret and compare reliably.\n  Obstacle/Mechanism: Document samples and review contexts change the probability of relevance judgments, while query formulation, filtering, and full-text verification accumulate time costs; candidate pools inherit the preferences of the initial retrieval system, and filtering queries according to whether an answer is found within the pool treats retrieval failure as unanswerability; limited annotations and query-difficulty distributions further distort system comparison.\n- [ir-evaluation-reproducibility-P0033] (ir-evaluation-reproducibility, papers=37): Retrieval-evaluation metrics and statistical inference cannot fully express quality beyond relevance, result structure, and user value, nor reliably distinguish random variation from true system differences, making system superiority, cost, and ranking difficult to compare.\n  Obstacle/Mechanism: A single relevance or ranking score compresses dimensions such as stance proportions, negative relevance, subtopic coverage, comprehensibility, credibility, and efficiency cost, while differences in metric scales and implementations weaken comparability; insufficient sample sizes, mismatched test assumptions, evaluation error, and topic and document sampling introduce uncertainty, making power, significance, and ranking reliability difficult to determine.\n- [ir-evaluation-reproducibility-P0026] (ir-evaluation-reproducibility, papers=30): Documents, indexes, models, and evaluation workflows in information retrieval experiments lack unified, reusable infrastructure, while incompatible interfaces and environments impose a high engineering burden for construction, sharing, and reproduction.\n  Obstacle/Mechanism: Retrieval engines, deep-learning frameworks, and text-analysis frameworks differ in language, interfaces, formats, and runtime environments; intermediate artifacts and metadata lack unified registration and encapsulation standards, resulting in repeated adaptation and environment maintenance.\n- [ir-evaluation-reproducibility-P0018] (ir-evaluation-reproducibility, papers=13): Public test collections on which information retrieval research depends are constrained by platform distribution terms, content deletion, and interface permissions, while resources required for new tasks are insufficient in scale, content granularity, and real-query coverage, making collection acquisition, long-term maintenance, and experimental reproduction difficult to sustain.\n  Obstacle/Mechanism: Platforms prohibit direct redistribution of tweet content; ID-based retrieval depends on interface permissions and cannot recover deleted content; hosted access depends on continued service operation, causing collection coverage and accessibility to decline over time. Task-specific logs lack manual judgments, document-level collections are difficult to align with paragraphs or structured content, and constructing real queries and multidimensional judgments is costly; insufficient coverage by existing resources consequently limits evaluation of new tasks.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [benchmark-validity-I0016] (from benchmark-validity / Validity and measurement methodology of benchmark evaluation, papers=2): Information retrieval evaluation cannot optimize only average gains: test collection reusability is constrained by the original participating systems and interaction processes, while system performance varies with topics and reference baselines; multiple baselines, per-topic risk, and overall effectiveness should be assessed jointly.\n  Transferable Mechanism: Estimate per-topic risk relative to multiple baselines and incorporate it into ranking optimization; use leave-one-out analysis to examine test collection representativeness for new systems.\n- [neural-text-retrieval-representation-I0076] (from neural-text-retrieval-representation / Neural text retrieval, ranking and document representation, papers=3): Constructing test collections from survey topics, research literature, and relevance judgments can provide shared training and comparison materials for systematic review retrieval, but their value depends on coverage and annotation consistency.\n  Transferable Mechanism: Establish correspondences among topics, candidate studies, and relevance annotations.\n- [paralinguistic-traits-states-I0130] (from paralinguistic-traits-states / Recognition of paralinguistic traits, states and non-verbal vocalizations, papers=1): In defensive communication recognition, audio and text each contain learnable cues, and pretrained representations can establish automatic classification baselines, but an advantage of multimodal fusion has not yet been established.\n  Transferable Mechanism: Representations are extracted separately from audio and text to learn defensive communication categories.\n- [keyword-spotting-I0036] (from keyword-spotting / Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings, papers=1): When real zero-resource spoken term discovery results are unavailable, text simulation can reuse existing information-retrieval test collections and provide controllable substitute inputs for early retrieval technology development.\n  Transferable Mechanism: Simulate term-discovery outputs with text and control the errors.\n- [figurative-language-I0199] (from figurative-language / Non-literal language: metaphor, sarcasm and humor, papers=1): Refining the compound relations of a German rhetorical ontology into queryable attributes, together with attribute filtering and retrieval-augmented question answering, can provide interactive recognition and annotation support, but whether it improves accuracy has not yet been established.\n  Transferable Mechanism: After converting relations into attributes, use SPARQL to filter candidates and inject ontology definitions into the language model.\n- [causal-identification-I0127] (from causal-identification / Identifiability and partial identification of causal effects, papers=1): In continuous-time longitudinal data with uncountably many treatment times and confounding feedback, discrete-time formulas cannot be applied directly; extensions using stochastic processes and measure theory can establish continuous-time identification formulas that incorporate death and censoring.\n  Transferable Mechanism: Extend g-computation, inverse probability weighting, and doubly robust formulas to continuous time.\n- [agent-env-benchmark-I0111] (from agent-env-benchmark / Realistic-environment evaluation of LLM agents, papers=1): General instruction-following performance does not represent domain guideline adherence; only conditions involving diverse rules, rule updates, and knowledge conflicts can test whether models truly adopt current external guidelines.\n  Transferable Mechanism: Control guideline explicitness and rule changes to test whether models can suppress outdated knowledge and adopt current rules.\n- [network-expressivity-I0102] (from network-expressivity / Expressive power of neural networks and Transformers / looped (weight-shared depth) Transformers, papers=2): In linear Transformers and fast-weight models, feedback from past outputs or self-modifying weights can overcome some discrete-state tracking limitations of the base models and enable length generalization on tasks such as Parity.\n  Transferable Mechanism: State updates depend on past outputs or updated parameters, overwriting and maintaining memory through the delta-rule.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

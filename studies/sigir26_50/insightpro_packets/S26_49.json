@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Sub-sequence splitting is widely used during data loading in sequential recommendation to augment sparse user histories into multiple training prefixes, yet papers frequently omit",
+  "cross_query": "Sub-sequence splitting is widely used during data loading in sequential recommendation to augment sparse user histories into multiple training prefixes, yet papers frequently omit",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "sequential-user-modeling",
+      "name": "Sequential recommendation and user behavior representation learning",
+      "score": 1.001,
+      "counts": {
+        "problems": 95,
+        "insights": 146,
+        "papers": 750,
+        "source_cards": 749
+      }
+    },
+    {
+      "id": "spiking-nn-training",
+      "name": "Training of spiking neural networks",
+      "score": 0.7734,
+      "counts": {
+        "problems": 138,
+        "insights": 130,
+        "papers": 503,
+        "source_cards": 503
+      }
+    },
+    {
+      "id": "graph-social-cf",
+      "name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "score": 0.7278,
+      "counts": {
+        "problems": 130,
+        "insights": 116,
+        "papers": 476,
+        "source_cards": 476
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "sequential-user-modeling-P0033",
+      "kind": "problem",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "Personalized recommendation has difficulty accurately matching current user needs: long-term preferences, short-term states, external context, and item states change jointly, while user-profile templates and static summaries constrain evidence selection and confuse their applicable conditions, and changing needs are difficult to correct in time.",
+      "mechanism": "User preferences and item states evolve at different rates, context changes the effect of preferences, and static aggregation introduces outdated or conditionally inapplicable evidence.",
+      "scope": "Dynamic personalized recommendation affected by temporal evolution and external context.",
+      "paper_count": 135,
+      "supporting_papers": [
+        27060,
+        35882,
+        36911,
+        36918,
+        37378,
+        37585,
+        37773,
+        41173
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-P0008",
+      "kind": "problem",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "Personalized recommendation has difficulty reliably representing and matching user preferences under limited interaction: sparse behavior reveals only part of the interests, evidence coverage is especially insufficient for some users and scenarios, representation compression and constrained scoring expressions further blur interest boundaries, and additional supervision introduces adaptation and computational burdens.",
+      "mechanism": "Insufficient behavioral coverage makes preference parameters difficult to identify, sequential structure increases estimation burden, and the design and tuning cost of additional supervision limits its usable gains.",
+      "scope": "New users, cold start, insufficient feedback at the target site, and recommendation based on sparse implicit interaction matrices or bipartite graphs.",
+      "paper_count": 63,
+      "supporting_papers": [
+        36142,
+        36611,
+        98221,
+        137858,
+        138009,
+        139145,
+        140045,
+        140202
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-P0106",
+      "kind": "problem",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "Sequential recommendation that integrates side information struggles to represent preferences fully and accurately because behavioral, content, semantic, and relational evidence have different structures; ignoring cross-source associations or directly mixing the sources can both damage useful information.",
+      "mechanism": "Different sources are complementary but structurally inconsistent. Omitting associations loses evidence, while direct injection may disrupt collaborative representations.",
+      "scope": "Sequential recommendation using content, attribute, knowledge, or provider-relation side information.",
+      "paper_count": 45,
+      "supporting_papers": [
+        37788,
+        39497,
+        42609,
+        63459,
+        137969,
+        140278,
+        143059,
+        144153
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-P0013",
+      "kind": "problem",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "Next-item recommendation relying mainly on a single session has difficulty accurately inferring immediate choices: limited behavior mixes multiple intents and lacks a reliable user profile, while unified aggregation, representation compression, and scoring expressions further lose evidence.",
+      "mechanism": "The lack of a long-term profile increases the evidence burden on the current session, while mixed intents and the encoding-to-scoring mapping further weaken prediction.",
+      "scope": "Next-item prediction, ranking, or reranking based mainly on the current session.",
+      "paper_count": 42,
+      "supporting_papers": [
+        15531,
+        30130,
+        30554,
+        32692,
+        37701,
+        37711,
+        37986,
+        38419
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "sequential-user-modeling-I0015",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "In anonymous session recommendation, current sessions alone struggle to characterize intent; supplementing short-term preferences with cross-user collaboration, neighboring sessions, or shared proxies is more robust than using only within-session clicks, but gains diminish with shorter sessions and weaker collaboration (CoSAN, ProxySR, ReDA).",
+      "mechanism": "Extract short-term intent from the current session while using similar sessions, cross-sequence graphs, shared proxies, or global collaborative representations to provide missing long-term and group-level signals, then fuse them to predict the next item.",
+      "scope": "Next-item recommendation for anonymous sessions, cold-start users, or settings without stable user IDs; excludes personalized session recommendation with user identities and cross-session histories.",
+      "paper_count": 92,
+      "supporting_papers": [
+        15531,
+        25258,
+        27911,
+        30130,
+        30554,
+        30786,
+        32692,
+        37711
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-I0017-s1",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "In unimodal next-item recommendation with user identities and cross-session interaction histories, combining long-term preferences with current behavior generally outperforms relying solely on local sequences; attention, memory, convolution, graph structures, or intent decomposition can extract interests at multiple scales, but effectiveness depends on historical relevance, sequence sparsity, and the degree of preference drift (SASRec, Caser, HGN, CLSR).",
+      "mechanism": "Extract stable preferences, recent interests, or intents at multiple granularities from user histories, then fuse them through attention, gating, memory, convolution, graph propagation, contrastive learning, or generative modeling to predict the next item.",
+      "scope": "Personalized next-item recommendation with user identifiers, primarily using item IDs and interaction sequences; covers long-term and short-term interests, multiple interests, intent, collaborative relationships, sequence structure, and efficient modeling. Specialized settings involving anonymous sessions, explicit multimodal content, substantial time-interval modeling, or explicit session boundaries are not a primary focus.",
+      "paper_count": 84,
+      "supporting_papers": [
+        16242,
+        37773,
+        41219,
+        41254,
+        41442,
+        43773,
+        43866,
+        44558
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-I0017-s4",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "In next-item recommendation with sparse user histories or cold starts, introducing auxiliary signals such as attributes, text, reviews, knowledge graphs, social information, and queries, or supplementing personal logs through auxiliary supervision, cross-user transfer, and synthetic priors, can provide additional preference evidence; gains depend on the alignment and reliability of auxiliary information relative to item sequences and on prior coverage, while noise or modality mismatch weakens gains, and uncertainty representations help preserve indications of insufficient evidence.",
+      "mechanism": "Encode item IDs and auxiliary views separately, forming candidate-dependent user interest representations through cross-attention, graph propagation, contrastive learning, or gated fusion.",
+      "scope": "Personalized sequential recommendation using explicit side information or multimodal content; excludes entries primarily studying time intervals or anonymous sessions.",
+      "paper_count": 63,
+      "supporting_papers": [
+        27060,
+        36142,
+        36611,
+        37585,
+        37788,
+        39497,
+        63459,
+        98221
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-I0062",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "In next-item recommendation, hierarchically selecting relevant items from historical sequences and extracting relevant features within items can learn fine-grained user preferences and improve recommendation performance.",
+      "mechanism": "Retain behaviors and features relevant to prediction through attention, denoising, or relevance-guided augmentation.",
+      "scope": "Next-item recommendation with historical behavior and item features, addressing interference from irrelevant behaviors and features in input histories.",
+      "paper_count": 33,
+      "supporting_papers": [
+        25414,
+        35905,
+        37701,
+        42579,
+        42632,
+        69599,
+        139897,
+        140627
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "efficient-long-context-attention-I0051",
+      "kind": "insight",
+      "unit": "efficient-long-context-attention",
+      "unit_name": "Efficient long-context attention: sparse retention, linearization and provable approximation",
+      "statement": "Long-sequence sequential recommendation can approximate causal attention using codewords, sparse memory, or prefix statistics, reducing interaction costs to linear complexity; personalization degrades when compression or sampling disrupts item interaction structure.",
+      "mechanism": "Reduce exhaustive interactions in behavioral histories through quantization, sparse access, or prefix statistics.",
+      "scope": "Long-sequence sequential recommendation.",
+      "paper_count": 13,
+      "supporting_papers": [
+        42631,
+        139959,
+        140408,
+        144264,
+        169246,
+        170241,
+        204684,
+        254770
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0071",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In LLM recommendation with long histories and limited context, multigranular session and item aggregation can compress behavior sequences while preserving temporal salience, enabling the use of longer histories and reducing processing costs.",
+      "mechanism": "Compress histories through hierarchical aggregation of text and item representations, then learn from aggregated inputs and learn temporal importance.",
+      "scope": "Long-history recommendation dependent on item text and effective session aggregation.",
+      "paper_count": 5,
+      "supporting_papers": [
+        143934,
+        168480,
+        254797,
+        298313,
+        311161
+      ]
+    },
+    {
+      "id": "cold-start-I0028",
+      "kind": "insight",
+      "unit": "cold-start",
+      "unit_name": "Cold-start recommendation",
+      "statement": "Item cold-start sequential recommendation can learn matches between user histories and candidate items from a few example interaction sequences for each candidate, improving recommendation even without additional auxiliary information.",
+      "mechanism": "Aggregate candidate-item support examples and adapt user-sequence-to-candidate matching through cross-task few-shot learning.",
+      "scope": "Sequential recommendation where candidate items already have a few interaction examples; does not cover fully zero-interaction conditions.",
+      "paper_count": 3,
+      "supporting_papers": [
+        140414,
+        296916,
+        405499
+      ]
+    },
+    {
+      "id": "adaptive-compute-termination-I0062",
+      "kind": "insight",
+      "unit": "adaptive-compute-termination",
+      "unit_name": "Input-adaptive computation termination and dynamic inference",
+      "statement": "Sequential recommendation models can jointly allocate embedding dimensions, hidden dimensions, and network depth according to user histories, allowing different users to use shared submodels of different capacities and reducing computation while maintaining accuracy; gains depend on differences in users' capacity requirements.",
+      "mechanism": "Route weight slices of a shared supernetwork using user histories and skip unnecessary computation.",
+      "scope": "User-level sequential recommendation with SASRec; suitable for settings with pronounced differences in users' capacity requirements.",
+      "paper_count": 1,
+      "supporting_papers": [
+        430548
+      ]
+    },
+    {
+      "id": "explainable-rec-I0017",
+      "kind": "insight",
+      "unit": "explainable-rec",
+      "unit_name": "Explainable recommendation",
+      "statement": "In explainable sequential recommendation driven by interaction histories, jointly modeling dynamic preferences and reviews, explanation records, or knowledge graph paths can support both next-item prediction and explanation generation; temporal relevance selection and consistency constraints mitigate outdated preferences and disconnection between predictions and explanations, respectively.",
+      "mechanism": "Interaction sequences characterize current preferences, while text, explanation records, or relational paths connect predictions and explanations.",
+      "scope": "General explainable recommendation driven by interaction sequences; constituent methods depend on different review, explanation record, and knowledge graph resources, excluding next-POI and serendipitous recommendation tasks.",
+      "paper_count": 5,
+      "supporting_papers": [
+        166707,
+        260544,
+        297974,
+        378358,
+        408307
+      ]
+    },
+    {
+      "id": "rl-sample-complexity-I0167",
+      "kind": "insight",
+      "unit": "rl-sample-complexity",
+      "unit_name": "Sample complexity theory of reinforcement learning",
+      "statement": "Uniformly continuous infinite-sequence RL objectives can be reduced to finite-horizon PAC learning through uniform finite-prefix truncation and lifting histories into states; when the objective is computable, the truncation length and approximate objective can also be obtained algorithmically.",
+      "mechanism": "Control objective error using finite prefixes, lift histories into states, and construct an approximate terminal-step reward.",
+      "scope": "Uniformly continuous infinite-sequence or history-dependent objectives; algorithmic implementation additionally depends on computability.",
+      "paper_count": 1,
+      "supporting_papers": [
+        423091
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-I0034",
+      "kind": "insight",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "In continuous multi-scenario recommendation, sharing user histories, retaining scenario-specific policies, and learning behavior transition probabilities can connect decisions across scenarios into complete sessions and jointly optimize long-term returns; gains depend on reliable estimation of consecutive visitation relationships and behavior transitions from logs.",
+      "mechanism": "Connect scenario-specific policies and subsequent rewards through cross-scenario transitions to jointly optimize long-term returns over complete sessions.",
+      "scope": "Sequential decision-making where users consecutively visit multiple recommendation scenarios; requires logs that support reliable estimation of behavior transitions.",
+      "paper_count": 1,
+      "supporting_papers": [
+        143320
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-I0111",
+      "kind": "insight",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "In federated cross-domain sequential recommendation without user alignment, reducing model differences across platforms and augmenting cross-domain sequences within platforms can address the dual heterogeneity of data patterns across platforms and user preferences within platforms, improving cross-domain knowledge utilization.",
+      "mechanism": "Use model contrastive learning and customized sequence augmentation to coordinate heterogeneity across and within platforms, respectively.",
+      "scope": "Federated cross-domain sequential recommendation without requiring user alignment across platforms.",
+      "paper_count": 2,
+      "supporting_papers": [
+        282126,
+        307482
+      ]
+    },
+    {
+      "id": "scholarly-mining-I0048",
+      "kind": "insight",
+      "unit": "scholarly-mining",
+      "unit_name": "Scholarly literature mining: citation analysis and scientific discovery",
+      "statement": "In paper reading and survey exploration, connecting citations to historical contexts familiar to users and highlighting relevant citations they have not yet encountered can improve discovery efficiency and tracking of the exploration process.",
+      "mechanism": "Use users' publication, reading, and saving histories to establish familiarity representations and personalized citation highlighting.",
+      "scope": "Scientific paper reading and citation exploration with user behavioral histories; distinct from term definition assistance and recommendation email explanations.",
+      "paper_count": 1,
+      "supporting_papers": [
+        294479
+      ]
+    },
+    {
+      "id": "ctr-prediction-I0097",
+      "kind": "insight",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "User fatigue in recommendation feeds includes both global and session-level states and repetition aversion at the category or content level, and may first appear as short-term dissatisfaction before leading to churn; jointly modeling fatigue at multiple granularities and adjusting personalized recommendation or ad loading accordingly can balance immediate revenue and long-term retention",
+      "mechanism": "Fuse fatigue states at multiple granularities and predict dissatisfaction before churn to drive recommendation or ad-loading interventions.",
+      "scope": "Fatigue-aware recommendation and long-term retention in feeds; interventions need to control revenue loss.",
+      "paper_count": 2,
+      "supporting_papers": [
+        140954,
+        169491
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "27060",
+      "title": "Dynamic Graph Multi-granularity Attribute Scene Evolution Sequence Recommendation",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/27060",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The recommendation based on dynamic graph sequences aims to reveal complex evolutionary patterns in user-item interactions. Existing methods make predictions by encoding attribute contents through similarity but lack dynamic modeling of fine-grained attribute scenarios, resulting in a deviation in user interest representation. To address above issues, we propose a novel Dynamic Graph multi-granularity Attribute Scene"
+    },
+    {
+      "paper_id": "35882",
+      "title": "Exploring Periodicity and Interactivity in Multi-Interest Framework for Sequential Recommendation",
+      "year": 2021,
+      "arxiv": "2106.04415",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/35882",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Sequential recommendation systems alleviate the problem of information overload, and have attracted increasing attention in the literature. Most prior works usually obtain an overall representation based on the user's behavior sequence, which can not sufficiently reflect the multiple interests of the user. To this end, we propose a novel method called PIMI to mitigate this issue. PIMI can model the user's multi-inter"
+    },
+    {
+      "paper_id": "36911",
+      "title": "What to Do Next: Modeling User Behaviors by Time-LSTM",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36911",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently, Recurrent Neural Network (RNN) solutions for recommender systems (RS) are becoming increasingly popular. The insight is that, there exist some intrinsic patterns in the sequence of users' actions, and RNN has been proved to perform excellently when modeling sequential data. In traditional tasks such as language modeling, RNN solutions usually only consider the sequential order of objects without the notion "
+    },
+    {
+      "paper_id": "36918",
+      "title": "Exploiting Music Play Sequence for Music Recommendation",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36918",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Users leave digital footprints when interacting with various music streaming services. Music play sequence, which contains rich information about personal music preference and song similarity, has been largely ignored in previous music recommender systems. In this paper, we explore the effects of music play sequence on developing effective personalized music recommender systems. Towards the goal, we propose to use wo"
+    },
+    {
+      "paper_id": "37378",
+      "title": "Dynamic Item Block and Prediction Enhancing Block for Sequential Recommendation",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37378",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Sequential recommendation systems have become a research hotpot recently to suggest users with the next item of interest (to interact with). However, existing approaches suffer from two limitations: (1) The representation of an item is relatively static and fixed for all users. We argue that even a same item should be represented distinctively with respect to different users and time steps. (2) The generation of a pr"
+    },
+    {
+      "paper_id": "37585",
+      "title": "A Review-Driven Neural Model for Sequential Recommendation",
+      "year": 2019,
+      "arxiv": "1907.00590",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37585",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Writing review for a purchased item is a unique channel to express a user's opinion in E-Commerce. Recently, many deep learning based solutions have been proposed by exploiting user reviews for rating prediction. In contrast, there has been few attempt to enlist the semantic signals covered by user reviews for the task of collaborative filtering. In this paper, we propose a novel review-driven neural sequential recom"
+    },
+    {
+      "paper_id": "37773",
+      "title": "Adaptive User Modeling with Long and Short-Term Preferences for Personalized Recommendation",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37773",
+      "read_depth": "abstract",
+      "abstract_excerpt": "User modeling is an essential task for online recommender systems. In the past few decades, collaborative filtering (CF) techniques have been well studied to model users' long term preferences. Recently, recurrent neural networks (RNN) have shown a great advantage in modeling users' short term preference. A natural way to improve the recommender is to combine both long-term and short-term modeling. Previous approache"
+    },
+    {
+      "paper_id": "41173",
+      "title": "Recurrent Collaborative Filtering for Unifying General and Sequential Recommender",
+      "year": 2018,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/41173",
+      "read_depth": "abstract",
+      "abstract_excerpt": "General recommender and sequential recommender are two commonly applied modeling paradigms for recommendation tasks. General recommender focuses on modeling the general user preferences, ignoring the sequential patterns in user behaviors; whereas sequential recommender focuses on exploring the item-to-item sequential relations, failing to model the global user preferences. In addition, better recommendation performan"
+    },
+    {
+      "paper_id": "36142",
+      "title": "Improving Sequential Recommendation Consistency with Self-Supervised Imitation",
+      "year": 2021,
+      "arxiv": "2106.14031",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36142",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Most sequential recommendation models capture the features of consecutive items in a user-item interaction history. Though effective, their representation expressiveness is still hindered by the sparse learning signals. As a result, the sequential recommender is prone to make inconsistent predictions. In this paper, we propose a model, SSI, to improve sequential recommendation consistency with Self-Supervised Imitati"
+    },
+    {
+      "paper_id": "36611",
+      "title": "SPMC: Socially-Aware Personalized Markov Chains for Sparse Sequential Recommendation",
+      "year": 2017,
+      "arxiv": "1708.04497",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36611",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Dealing with sparse, long-tailed datasets, and cold-start problems is always a challenge for recommender systems. These issues can partly be dealt with by making predictions not in isolation, but by leveraging information from related events; such information could include signals from social relationships or from the sequence of recent activities. Both types of additional information can be used to improve the perfo"
+    },
+    {
+      "paper_id": "98221",
+      "title": "Can Recommender Systems Teach Themselves? A Recursive Self-Improving Framework with Fidelity Control",
+      "year": 2026,
+      "arxiv": "2602.15659",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/98221",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The scarcity of high-quality training data presents a fundamental bottleneck to scaling machine learning models. This challenge is particularly acute in recommendation systems, where extreme sparsity in user interactions leads to rugged optimization landscapes and poor generalization. We propose the Recursive Self-Improving Recommendation (RSIR) framework, a paradigm in which a model bootstraps its own performance wi"
+    },
+    {
+      "paper_id": "137858",
+      "title": "Modeling Sequences as Distributions with Uncertainty for Sequential Recommendation",
+      "year": 2021,
+      "arxiv": "2106.06165",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/137858",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The sequential patterns within the user interactions are pivotal for representing the user's preference and capturing latent relationships among items. The recent advancements of sequence modeling by Transformers advocate the community to devise more effective encoders for the sequential recommendation. Most existing sequential methods assume users are deterministic. However, item-item transitions might fluctuate sig"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Sub-sequence+splitting+is+widely+used+during+data+loading+in+sequential+recommendation+to+augment+sparse+user+histories+into+multiple+training+prefixes%2C+yet+papers+frequently+omit&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/sequential-user-modeling/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Sub-sequence+splitting+is+widely+used+during+data+loading+in+sequential+recommendation+to+augment+sparse+user+histories+into+multiple+training+prefixes%2C+yet+papers+frequently+omit&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "7b0c2081ef4f05e2f80d0314d4c4ef4177c824acd63987a1a1ac0cada5fbf0ff",
+  "fetched_at": "2026-12-20T05:27:08.180936+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Sub-sequence splitting is widely used during data loading in sequential recommendation to augment sparse user histories into multiple training prefixes, yet papers frequently omit\n- Primary Domain(s): sequential-user-modeling (Sequential recommendation and user behavior representation learning), spiking-nn-training (Training of spiking neural networks), graph-social-cf (Graph collaborative filtering and social/knowledge-relation-enhanced recommendation)\n- Packet SHA-256: 7b0c2081ef4f05e2f80d0314d4c4ef4177c824acd63987a1a1ac0cada5fbf0ff\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [sequential-user-modeling-P0033] (sequential-user-modeling, papers=135): Personalized recommendation has difficulty accurately matching current user needs: long-term preferences, short-term states, external context, and item states change jointly, while user-profile templates and static summaries constrain evidence selection and confuse their applicable conditions, and changing needs are difficult to correct in time.\n  Obstacle/Mechanism: User preferences and item states evolve at different rates, context changes the effect of preferences, and static aggregation introduces outdated or conditionally inapplicable evidence.\n- [sequential-user-modeling-P0008] (sequential-user-modeling, papers=63): Personalized recommendation has difficulty reliably representing and matching user preferences under limited interaction: sparse behavior reveals only part of the interests, evidence coverage is especially insufficient for some users and scenarios, representation compression and constrained scoring expressions further blur interest boundaries, and additional supervision introduces adaptation and computational burdens.\n  Obstacle/Mechanism: Insufficient behavioral coverage makes preference parameters difficult to identify, sequential structure increases estimation burden, and the design and tuning cost of additional supervision limits its usable gains.\n- [sequential-user-modeling-P0106] (sequential-user-modeling, papers=45): Sequential recommendation that integrates side information struggles to represent preferences fully and accurately because behavioral, content, semantic, and relational evidence have different structures; ignoring cross-source associations or directly mixing the sources can both damage useful information.\n  Obstacle/Mechanism: Different sources are complementary but structurally inconsistent. Omitting associations loses evidence, while direct injection may disrupt collaborative representations.\n- [sequential-user-modeling-P0013] (sequential-user-modeling, papers=42): Next-item recommendation relying mainly on a single session has difficulty accurately inferring immediate choices: limited behavior mixes multiple intents and lacks a reliable user profile, while unified aggregation, representation compression, and scoring expressions further lose evidence.\n  Obstacle/Mechanism: The lack of a long-term profile increases the evidence burden on the current session, while mixed intents and the encoding-to-scoring mapping further weaken prediction.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [efficient-long-context-attention-I0051] (from efficient-long-context-attention / Efficient long-context attention: sparse retention, linearization and provable approximation, papers=13): Long-sequence sequential recommendation can approximate causal attention using codewords, sparse memory, or prefix statistics, reducing interaction costs to linear complexity; personalization degrades when compression or sampling disrupts item interaction structure.\n  Transferable Mechanism: Reduce exhaustive interactions in behavioral histories through quantization, sparse access, or prefix statistics.\n- [generative-llm-rec-I0071] (from generative-llm-rec / Generative recommendation and LLM-based recommendation, papers=5): In LLM recommendation with long histories and limited context, multigranular session and item aggregation can compress behavior sequences while preserving temporal salience, enabling the use of longer histories and reducing processing costs.\n  Transferable Mechanism: Compress histories through hierarchical aggregation of text and item representations, then learn from aggregated inputs and learn temporal importance.\n- [cold-start-I0028] (from cold-start / Cold-start recommendation, papers=3): Item cold-start sequential recommendation can learn matches between user histories and candidate items from a few example interaction sequences for each candidate, improving recommendation even without additional auxiliary information.\n  Transferable Mechanism: Aggregate candidate-item support examples and adapt user-sequence-to-candidate matching through cross-task few-shot learning.\n- [adaptive-compute-termination-I0062] (from adaptive-compute-termination / Input-adaptive computation termination and dynamic inference, papers=1): Sequential recommendation models can jointly allocate embedding dimensions, hidden dimensions, and network depth according to user histories, allowing different users to use shared submodels of different capacities and reducing computation while maintaining accuracy; gains depend on differences in users' capacity requirements.\n  Transferable Mechanism: Route weight slices of a shared supernetwork using user histories and skip unnecessary computation.\n- [explainable-rec-I0017] (from explainable-rec / Explainable recommendation, papers=5): In explainable sequential recommendation driven by interaction histories, jointly modeling dynamic preferences and reviews, explanation records, or knowledge graph paths can support both next-item prediction and explanation generation; temporal relevance selection and consistency constraints mitigate outdated preferences and disconnection between predictions and explanations, respectively.\n  Transferable Mechanism: Interaction sequences characterize current preferences, while text, explanation records, or relational paths connect predictions and explanations.\n- [rl-sample-complexity-I0167] (from rl-sample-complexity / Sample complexity theory of reinforcement learning, papers=1): Uniformly continuous infinite-sequence RL objectives can be reduced to finite-horizon PAC learning through uniform finite-prefix truncation and lifting histories into states; when the objective is computable, the truncation length and approximate objective can also be obtained algorithmically.\n  Transferable Mechanism: Control objective error using finite prefixes, lift histories into states, and construct an approximate terminal-step reward.\n- [cross-domain-recommendation-I0034] (from cross-domain-recommendation / Knowledge sharing in multi-domain and cross-domain recommendation, papers=1): In continuous multi-scenario recommendation, sharing user histories, retaining scenario-specific policies, and learning behavior transition probabilities can connect decisions across scenarios into complete sessions and jointly optimize long-term returns; gains depend on reliable estimation of consecutive visitation relationships and behavior transitions from logs.\n  Transferable Mechanism: Connect scenario-specific policies and subsequent rewards through cross-scenario transitions to jointly optimize long-term returns over complete sessions.\n- [cross-domain-recommendation-I0111] (from cross-domain-recommendation / Knowledge sharing in multi-domain and cross-domain recommendation, papers=2): In federated cross-domain sequential recommendation without user alignment, reducing model differences across platforms and augmenting cross-domain sequences within platforms can address the dual heterogeneity of data patterns across platforms and user preferences within platforms, improving cross-domain knowledge utilization.\n  Transferable Mechanism: Use model contrastive learning and customized sequence augmentation to coordinate heterogeneity across and within platforms, respectively.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

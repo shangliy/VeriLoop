@@ -1,0 +1,1754 @@
+[
+  {
+    "case_id": "S26_01",
+    "packet_path": "insightpro_packets/S26_01.json",
+    "packet_sha256": "ea44efa9acbf13db132a7a86f7c96d8464310edeb88f39b1d9a046c5ac648496",
+    "primary_domain": "keyword-spotting",
+    "problem_ids": [
+      "keyword-spotting-P0038",
+      "keyword-spotting-P0002"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "tabular-deep-learning-foundation-models-I0095",
+        "unit": "tabular-deep-learning-foundation-models",
+        "unit_name": "Deep learning for tabular data and tabular foundation models",
+        "statement": "Tree models typically outperform deep networks in medium-scale, general-purpose tabular prediction; however, in e-commerce learning to rank under the OTTO distribution, a simple DNN trained to production standards and evaluated through online A/B tests on clic",
+        "mechanism": "Tree models better handle small samples, uninformative features, and irregular functions, whereas large-scale interaction data, task structure, and end-to-end optimization in e-commerce ranking enable DNN to better learn",
+        "verified_max_year": null
+      },
+      {
+        "id": "unified-domain-ie-I0115",
+        "unit": "unified-domain-ie",
+        "unit_name": "Unified information extraction and domain document mining",
+        "statement": "In e-commerce search query entity recognition and attribute value normalization, strong annotation signals can correct weak labels from behavioral data and learn mappings from surface forms to canonical attribute values, thereby reducing supervision costs.",
+        "mechanism": "A teacher network denoises pseudo-labels, while a student combines strong annotations and behavioral data to learn normalization.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_02",
+    "packet_path": "insightpro_packets/S26_02.json",
+    "packet_sha256": "9dbe2a7f04f6f82269031b36f675f1c5981c2e5ba8dd516a1002bf9f69c110bd",
+    "primary_domain": "neural-text-retrieval-representation",
+    "problem_ids": [
+      "neural-text-retrieval-representation-P0180",
+      "neural-text-retrieval-representation-P0314"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "adversarial-examples-I0397",
+        "unit": "adversarial-examples",
+        "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+        "statement": "Malicious perturbations to item images in visual recommender systems can be removed by a denoiser that jointly optimizes visual denoising and recommendation ranking objectives, restoring image content while maintaining recommendation performance.",
+        "mechanism": "The denoiser jointly constrains visual differences and the recommendation objective.",
+        "verified_max_year": null
+      },
+      {
+        "id": "learning-auctions-pricing-I0262",
+        "unit": "learning-auctions-pricing",
+        "unit_name": "Learning in auctions, pricing and network diffusion mechanisms",
+        "statement": "In two-stage auctions over massive ad inventories, candidate retrieval determines the feasible space for ranking, pricing, and incentives, so filtering and subsequent auctions must be jointly designed and incorporate revenue objectives.",
+        "mechanism": "The candidate set formed by retrieval changes subsequent competition, allocation, and payments.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_03",
+    "packet_path": "insightpro_packets/S26_03.json",
+    "packet_sha256": "62304bc4eb1813a557b79e6415ae1b594fe2d04458d4dde923367adefa87263c",
+    "primary_domain": "generative-llm-rec",
+    "problem_ids": [
+      "generative-llm-rec-P0032",
+      "generative-llm-rec-P0084"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "student-modeling-performance-prediction-I0012",
+        "unit": "student-modeling-performance-prediction",
+        "unit_name": "Student modeling: knowledge tracing, cognitive diagnosis and academic performance prediction",
+        "statement": "In open online communities, representing user expertise as a latent stochastic process evolving over time and using changes in community ratings enables joint inference of learning rates, forgetting rates, and knowledge item values.",
+        "mechanism": "Use a generative model of ratings to separate off-site learning, on-site knowledge gains, and forgetting processes.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_04",
+    "packet_path": "insightpro_packets/S26_04.json",
+    "packet_sha256": "d9e9f39bfefe6827b500c2f41a83b649400c72be301ce7f4e70ef6f5b637abc1",
+    "primary_domain": "graph-social-cf",
+    "problem_ids": [
+      "graph-social-cf-P0143",
+      "graph-social-cf-P0026"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "hypergraph-learning-I0059",
+        "unit": "hypergraph-learning",
+        "unit_name": "Hypergraph neural networks and higher-order relational learning",
+        "statement": "In hypergraph recommender systems, aligning higher-order relational and textual semantic knowledge from HGNN and language model teachers and distilling it into a lightweight GCN student can substantially reduce inference complexity while maintaining competitiv",
+        "mechanism": "Interaction and textual semantics are aligned and then jointly distilled into a shallow graph model.",
+        "verified_max_year": null
+      },
+      {
+        "id": "kg-grounded-qa-I0115",
+        "unit": "kg-grounded-qa",
+        "unit_name": "Knowledge graph question answering and knowledge-graph-enhanced language models",
+        "statement": "In LLM explanation generation, organizing structured evidence with knowledge graphs and combining it with multidimensional quality scoring has the potential to improve explanation grounding and reduce hallucinations, but existing evidence remains insufficient ",
+        "mechanism": "Organize evidence using graphs and graph attention, generate reasons for selection and exclusion, and analyze quality.",
+        "verified_max_year": null
+      },
+      {
+        "id": "multimodal-alignment-fusion-transfer-I0299",
+        "unit": "multimodal-alignment-fusion-transfer",
+        "unit_name": "Multimodal shared-space alignment, fusion and cross-modal transfer",
+        "statement": "Multimodal recommendation based on user–item graphs is affected by interaction sparsity, noise, and oversmoothing; freezing content relation graphs, denoising sampling, signed interactions, virtual interactions, frequency-domain allocation, and self-supervised",
+        "mechanism": "Denoising, balancing, augmentation, or self-supervised constraints on graph structures, interaction signals, and modality features.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_05",
+    "packet_path": "insightpro_packets/S26_05.json",
+    "packet_sha256": "2ffd31c4a5cf8b9d4f6331e3ff99af270f6bac5ae64d77334f747509db4ec447",
+    "primary_domain": "retrieval-augmented-generation",
+    "problem_ids": [
+      "retrieval-augmented-generation-P0001",
+      "retrieval-augmented-generation-P0072"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "llm-code-generation-I0329",
+        "unit": "llm-code-generation",
+        "unit_name": "LLM code generation with execution/rendering feedback",
+        "statement": "Cross-language retrieval-augmented code generation can facilitate knowledge transfer, but gains are asymmetric across languages and are primarily influenced by programming language similarity and model pretraining diversity rather than natural language comment",
+        "mechanism": "Retrieves source-language code as external knowledge for target-language generation, with transferability affected by language relationships and pretraining coverage.",
+        "verified_max_year": null
+      },
+      {
+        "id": "llm-safety-alignment-jailbreak-I0192",
+        "unit": "llm-safety-alignment-jailbreak",
+        "unit_name": "LLM safety alignment and jailbreak attacks and defenses",
+        "statement": "The safety of biological generative outputs must be evaluated along cross-level causal chains that may produce consequences, rather than determined solely by the generation modality or a single model score.",
+        "mechanism": "Evaluate across levels including transcription, translation, folding, binding, pathways, off-target effects, and host interactions.",
+        "verified_max_year": null
+      },
+      {
+        "id": "social-bias-measurement-debiasing-I0280",
+        "unit": "social-bias-measurement-debiasing",
+        "unit_name": "Measurement and debiasing of social bias (language models and text-to-image models)",
+        "statement": "Gender associations in language should be measured as gendered style perceived by readers rather than authors' gender identities; annotators' demographic characteristics and subjective differences are themselves important signals for understanding this concept",
+        "mechanism": "Collect ratings from feminine to masculine and analyze textual features, annotator differences, and rating agreement.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_06",
+    "packet_path": "insightpro_packets/S26_06.json",
+    "packet_sha256": "e5d784514cba8390898e2a2680c9fdbbcc24b7ff4258192f7efcc92ce7f94e81",
+    "primary_domain": "generative-llm-rec",
+    "problem_ids": [
+      "generative-llm-rec-P0032",
+      "generative-llm-rec-P0084"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "list-diversification-I0052",
+        "unit": "list-diversification",
+        "unit_name": "Diversification and list-wise optimization",
+        "statement": "In recommendation candidate retrieval, separately modeling user preferences for historically interacted items and associations from historical items to target items, then aggregating multiple two-hop paths, can preserve multiple sources of user interest while ",
+        "mechanism": "Aggregate contributions from paths from users through historical items to target items, separating offline indexing of item associations from online personalized triggering.",
+        "verified_max_year": null
+      },
+      {
+        "id": "trajectory-prediction-sim-I0108",
+        "unit": "trajectory-prediction-sim",
+        "unit_name": "Trajectory prediction of traffic participants and multi-agent behavior simulation",
+        "statement": "Long term crowd flow prediction in large environments requires wide field of view, high resolution trajectory data and modeling with egocentric visibility and multiscale interaction positional attention; data coverage and modeling scale jointly determine scala",
+        "mechanism": "Support training with wide area fine grained datasets, encode individual visible regions, and decode with multiscale interaction positional attention.",
+        "verified_max_year": null
+      },
+      {
+        "id": "agent-memory-I0041",
+        "unit": "agent-memory",
+        "unit_name": "Agent memory and experience accumulation",
+        "statement": "Attaching a smaller memory encoder to a decoder-only language model and prepending encoded history to the decoding input can provide an interaction memory architecture that substitutes for full-history input; available materials do not yet establish effectiven",
+        "mechanism": "Encode interaction history separately and use its representation as a decoding condition.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_07",
+    "packet_path": "insightpro_packets/S26_07.json",
+    "packet_sha256": "421c32312037bcc041c527e58902629848caff2e0174ac8341a38234a963db1f",
+    "primary_domain": "label-imbalance",
+    "problem_ids": [
+      "label-imbalance-P0001",
+      "label-imbalance-P0021"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "parametric-knowledge-editing-I0127",
+        "unit": "parametric-knowledge-editing",
+        "unit_name": "Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge",
+        "statement": "Possessing broad medical knowledge does not guarantee timeliness in large language models; systematic literature evaluation shows that models still retain some medical conclusions that are already outdated.",
+        "mechanism": "Parametric memory does not necessarily update in sync with medical evidence and clinical recommendations.",
+        "verified_max_year": null
+      },
+      {
+        "id": "transferability-and-pretraining-I0322",
+        "unit": "transferability-and-pretraining",
+        "unit_name": "Transferability estimation and transfer from pretraining to downstream tasks",
+        "statement": "Longer language model pretraining does not always improve downstream adaptation; although extended training improves base capabilities, it may increase feature sensitivity to parameter modifications, eventually degrading fine-tuning performance.",
+        "mechanism": "Gains in base knowledge and parameter fragility jointly determine fine-tuning gains.",
+        "verified_max_year": null
+      },
+      {
+        "id": "contrastive-vlp-compositionality-I0098",
+        "unit": "contrastive-vlp-compositionality",
+        "unit_name": "Contrastive image-text pretraining and compositional alignment",
+        "statement": "Non-English image-text pretraining requires jointly addressing data, sampling, and capacity: balancing added data according to language-specific concept distributions, maintaining exposure to the original language, and providing sufficient capacity can enable ",
+        "mechanism": "Language matching, dynamic sampling, exposure control, capacity expansion, and ranking/distillation objectives jointly maintain a multilingual shared space.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_08",
+    "packet_path": "insightpro_packets/S26_08.json",
+    "packet_sha256": "cfe68cbfb1dc070989edd4c127936fdf69dbb3b533ed2cc80f09edb3110dbd72",
+    "primary_domain": "multilingual-cultural-eval",
+    "problem_ids": [
+      "multilingual-cultural-eval-P0006",
+      "multilingual-cultural-eval-P0136"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "segmental-phonetics-I0008",
+        "unit": "segmental-phonetics",
+        "unit_name": "Articulation, acoustics and variation of segments (vowels and consonants)",
+        "statement": "/r/ realizations across languages exhibit substantial within-speaker variation, but certain dialects or regions develop stable variant preferences and shared duration and HNR characteristics.",
+        "mechanism": "Different coordination of tongue-tip, tongue-dorsum, or lip gestures produces surface variants.",
+        "verified_max_year": null
+      },
+      {
+        "id": "segmental-phonetics-I0092",
+        "unit": "segmental-phonetics",
+        "unit_name": "Articulation, acoustics and variation of segments (vowels and consonants)",
+        "statement": "The er suffix in Southwestern Mandarin is realized by appending the rhotic vowel [ɚ]: non-high-vowel finals are replaced entirely, and only high-vowel components are retained; rhoticity is expressed primarily through tongue-body arching, with a limited contrib",
+        "mechanism": "Vowel height constrains final fusion, and tongue-body arching primarily implements rhoticity.",
+        "verified_max_year": null
+      },
+      {
+        "id": "segmental-phonetics-I0088",
+        "unit": "segmental-phonetics",
+        "unit_name": "Articulation, acoustics and variation of segments (vowels and consonants)",
+        "statement": "English GOOSE fronting among German–English bilinguals in London is jointly modulated by gender, age, and length of residence in the UK, with the strongest fronting among women who are younger and have lived in the UK longer, although age and residence effects",
+        "mechanism": "Social experience is associated with tongue fronting, reflected in F2 changes.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_09",
+    "packet_path": "insightpro_packets/S26_09.json",
+    "packet_sha256": "8a4d3ff2e3886635bf258ea645f03f9302f14b4a9492bcd905869322a98a20ac",
+    "primary_domain": "preference-reward-alignment",
+    "problem_ids": [
+      "preference-reward-alignment-P0011",
+      "preference-reward-alignment-P0037"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "text-rewriting-control-I0212",
+        "unit": "text-rewriting-control",
+        "unit_name": "Controllable rewriting: style transfer, paraphrasing and lexical substitution",
+        "statement": "Zero-shot reasoning can generate candidates from different prompting perspectives and select high-confidence candidates using the average logit gap, exploiting the complementarity of zero-shot and role-play prompts to improve accuracy.",
+        "mechanism": "Generate candidates with multiple prompts and use logit gap as a proxy for reliability.",
+        "verified_max_year": null
+      },
+      {
+        "id": "confidence-calibration-I0120",
+        "unit": "confidence-calibration",
+        "unit_name": "Confidence calibration of neural networks",
+        "statement": "Confidence in CLIP-like vision-language models can be addressed through logit range constraints, text-feature dispersion optimization, or sample-specific temperature adjustments for misclassification detection; standard calibration may impair discrimination be",
+        "mechanism": "Scale outputs or adjust text-feature geometry, or redesign confidence objectives to optimize error detection.",
+        "verified_max_year": null
+      },
+      {
+        "id": "visual-token-generation-I0014",
+        "unit": "visual-token-generation",
+        "unit_name": "Autoregressive and masked visual token generation",
+        "statement": "On large-scale image-text data, compressing images into discrete tokens and jointly modeling them autoregressively with text can learn text-conditioned image distributions, enabling high-quality zero-shot text-to-image generation without additional fine-tuning",
+        "mechanism": "A dVAE shortens image sequences, and a decoder-only Transformer learns image-text conditional relationships within a unified sequence.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_10",
+    "packet_path": "insightpro_packets/S26_10.json",
+    "packet_sha256": "2b4f6d704ca99c2e20293052e66c8627c984ff95477095c293ca8343acb59aa0",
+    "primary_domain": "off-policy-value-rl",
+    "problem_ids": [
+      "off-policy-value-rl-P0040",
+      "off-policy-value-rl-P0327"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "off-policy-evaluation-I0003",
+        "unit": "off-policy-evaluation",
+        "unit_name": "Off-policy evaluation",
+        "statement": "Logged feedback in recommender systems is jointly determined by content preferences and presentation structure: interface layouts, list slots, two-sided participation, and sequential preferences all change the feedback-generating mechanism. Counterfactual eval",
+        "mechanism": "Correct selection bias induced by logging policies and interface, slot, and matching structures, and optimize policies using long-term rewards, intermediate engagement signals, or preference priors.",
+        "verified_max_year": null
+      },
+      {
+        "id": "adaptive-rl-I0093",
+        "unit": "adaptive-rl",
+        "unit_name": "Meta-reinforcement learning and non-stationary adaptation / loss of plasticity in neural networks",
+        "statement": "In collaborative natural-language instruction following, attributing real-time binary user feedback to actions and correcting bias in off-policy data can reduce reliance on dense demonstrations and improve execution through interaction.",
+        "mechanism": "Attribute and propagate feedback temporally, using clipped inverse propensity scores to correct data from old policies.",
+        "verified_max_year": null
+      },
+      {
+        "id": "user-profiling-personality-I0028",
+        "unit": "user-profiling-personality",
+        "unit_name": "User profiling and personality inference",
+        "statement": "User profiling in advertising and recommendation scenarios must learn compact, completable audience representations from sparse high-dimensional data and validate their gains through bias-corrected offline evaluation; embedding compression, attribute-inference",
+        "mechanism": "Use compact embeddings to alleviate the constraints of sparse high-dimensional features, infer attribute co-occurrences and use self-distillation to complete missing profiles, and then use inverse propensity weighting (I",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_11",
+    "packet_path": "insightpro_packets/S26_11.json",
+    "packet_sha256": "c13cc161aa30ddff153e84b715470aadb72325f3a198d60e9651288dbe218259",
+    "primary_domain": "ctr-prediction",
+    "problem_ids": [
+      "ctr-prediction-P0032",
+      "ctr-prediction-P0026"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "trajectory-mobility-modeling-I0038",
+        "unit": "trajectory-mobility-modeling",
+        "unit_name": "Trajectory and human mobility modeling",
+        "statement": "In user spatiotemporal behavior prediction, placing users, locations, behaviors, and time in a unified representation space and jointly modeling location functions, individual preferences, and periodic regularities can improve behavior prediction.",
+        "mechanism": "Entity representations are jointly learned to infer location functions and model personal preferences and periodic patterns.",
+        "verified_max_year": null
+      },
+      {
+        "id": "object-6d-pose-I0183",
+        "unit": "object-6d-pose",
+        "unit_name": "Object 6D pose estimation (including surgical instrument pose tracking)",
+        "statement": "The phase and frequency of periodic patterns can encode precise six-degree-of-freedom poses and, combined with interpolated Fourier analysis, enable nanometer-level translation and microradian-level rotation measurements.",
+        "mechanism": "Extract the phase and frequency of periodic patterns and establish their mathematical mapping to pose.",
+        "verified_max_year": null
+      },
+      {
+        "id": "dp-private-learning-inference-I0227",
+        "unit": "dp-private-learning-inference",
+        "unit_name": "Differential privacy mechanism design and private learning and inference (estimation, testing, Bayesian methods and deep model training)",
+        "statement": "When complete individual labels are unavailable for ad prediction, noisy aggregate label statistics can be combined with a small number of individual samples; aggregate features provide population-level patterns, while gradient decomposition helps calibrate in",
+        "mechanism": "Enhancing aggregate click-through-rate features or decomposing aggregate logistic-regression gradients.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_12",
+    "packet_path": "insightpro_packets/S26_12.json",
+    "packet_sha256": "6c276f55947420b3a0d834da38b7200d4e9a505d58a3dfbfb8d886bb098e17a0",
+    "primary_domain": "neural-text-retrieval-representation",
+    "problem_ids": [
+      "neural-text-retrieval-representation-P0180",
+      "neural-text-retrieval-representation-P0314"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "fault-root-cause-diagnosis-I0080",
+        "unit": "fault-root-cause-diagnosis",
+        "unit_name": "System fault diagnosis and root-cause localization / industrial equipment fault diagnosis",
+        "statement": "The top-k performance of root-cause analysis should be decomposed into candidate retrieval and candidate reranking to distinguish failures to retrieve true root causes from ranking errors within candidates, preventing aggregate metrics from obscuring pipeline ",
+        "mechanism": "Measure candidate recall and within-candidate ranking separately to identify distinct failure modes.",
+        "verified_max_year": null
+      },
+      {
+        "id": "abstractive-summarization-I0382",
+        "unit": "abstractive-summarization",
+        "unit_name": "Abstractive summarization",
+        "statement": "Code summarization quality is affected by both representation redundancy and candidate selection; removing irrelevant tokens and reranking candidates can improve generation, while inconsistent dataset construction protocols directly alter measured performance ",
+        "mechanism": "Redundancy elimination compresses input representations, a reranking model selects candidates by quality, and unified filtering and splitting ensure comparability.",
+        "verified_max_year": null
+      },
+      {
+        "id": "augmentation-soft-targets-I0180",
+        "unit": "augmentation-soft-targets",
+        "unit_name": "Data augmentation and soft-target regularization",
+        "statement": "In conversational and question-answering retrieval, when relevance supervision is scarce or class-imbalanced, one can rewrite queries and documents bilaterally and filter by semantic diversity and utility (ConvMix), use an ensemble retriever to filter pseudo-p",
+        "mechanism": "Expand candidates around existing relevance pairs, then use clustering-based deduplication, cross-encoder filtering, or contextual-substitutability tests to ensure the validity of newly added supervision.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_13",
+    "packet_path": "insightpro_packets/S26_13.json",
+    "packet_sha256": "28ec8cc00d90804b652558fd5fdb0224988eff3e8f580d32416ebcfb141c6969",
+    "primary_domain": "kg-embedding-completion",
+    "problem_ids": [
+      "kg-embedding-completion-P0024",
+      "kg-embedding-completion-P0015"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "scalable-guaranteed-clustering-I0230",
+        "unit": "scalable-guaranteed-clustering",
+        "unit_name": "Scalable clustering with approximation guarantees",
+        "statement": "Sequentially arriving, related unsupervised spectral clustering tasks can share knowledge bases of cluster centers, orthogonal bases, and feature embeddings to continually learn new tasks without revisiting historical raw data.",
+        "mechanism": "Running statistics, shared representations, task encoding, and alternating optimization.",
+        "verified_max_year": null
+      },
+      {
+        "id": "entity-alignment-integration-I0071",
+        "unit": "entity-alignment-integration",
+        "unit_name": "Entity alignment and heterogeneous data integration",
+        "statement": "The same entity across data sources can be represented uniformly by creating a fused entity while preserving the original data, allowing entity fusion to support both unified access and data provenance.",
+        "mechanism": "Use newly created fused entities to hold unified results while retaining original entities and provenance relations.",
+        "verified_max_year": null
+      },
+      {
+        "id": "unpaired-timbre-transfer-I0081",
+        "unit": "unpaired-timbre-transfer",
+        "unit_name": "Timbre and style transfer without paired data (voice conversion and musical timbre transfer)",
+        "statement": "In voice conversion systems with limited data, replaying old or pseudo samples during fine-tuning for newly added target speakers after pretraining can continuously expand the target-speaker set while preserving conversion performance for existing targets.",
+        "mechanism": "Learn target-identity injection during pretraining and suppress forgetting of old target knowledge through replay during continual fine-tuning.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_14",
+    "packet_path": "insightpro_packets/S26_14.json",
+    "packet_sha256": "cea300444ca7aea1708a7f8d24956ccc75769489dda49eff5a6572f3698e4d42",
+    "primary_domain": "generative-llm-rec",
+    "problem_ids": [
+      "generative-llm-rec-P0032",
+      "generative-llm-rec-P0084"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "ssl-speech-units-I0152",
+        "unit": "ssl-speech-units",
+        "unit_name": "Self-supervised speech representations and discrete unit discovery",
+        "statement": "In decoding for self-supervised Transformer speech recognition, fusing intermediate-layer and top-layer predictions can mitigate premature candidate pruning caused by top-layer overconfidence and improve beam search without additional training.",
+        "mechanism": "Aggregate and interpolate intermediate-layer and top-layer logits to broaden the predictive distribution and retain complementary candidates that top-layer overconfidence might exclude.",
+        "verified_max_year": null
+      },
+      {
+        "id": "change-point-detection-I0106",
+        "unit": "change-point-detection",
+        "unit_name": "Change-point detection",
+        "statement": "In interactive multigranularity time-series segmentation, encoding sparse labels and boundary cues as prompts and interacting them with sequence representations can allow a single model to adapt to different segmentation granularities and new patterns without ",
+        "mechanism": "Use prompt encoding, bidirectional cross-attention, and iterative supervised training so that boundary decisions at inference time adjust to user prompts.",
+        "verified_max_year": null
+      },
+      {
+        "id": "control-barrier-safe-control-I0112",
+        "unit": "control-barrier-safe-control",
+        "unit_name": "Control barrier functions and provably safe control",
+        "statement": "Safety in large pretrained models can be improved without modifying base weights by correcting hidden states with barrier constraints, or by fine-tuning action policies through constrained reinforcement learning to reduce hazardous behavior; however, safety at",
+        "mechanism": "Applying minimal corrections to hidden states at inference time, or using Lagrangian constraints during training to convert safety predicates into cumulative costs for joint optimization with task objectives.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_15",
+    "packet_path": "insightpro_packets/S26_15.json",
+    "packet_sha256": "73f3559b3dca05e12fa0534b40f28ee42d993f34658483987fbdf11dd3fe6922",
+    "primary_domain": "neural-text-retrieval-representation",
+    "problem_ids": [
+      "neural-text-retrieval-representation-P0180",
+      "neural-text-retrieval-representation-P0314"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "unified-domain-ie-I0095",
+        "unit": "unified-domain-ie",
+        "unit_name": "Unified information extraction and domain document mining",
+        "statement": "Information extraction across text, web pages, tables, and semi-structured forms requires integrating textual semantics, layout structure, and visual cues to recover entities and their relations in a unified manner.",
+        "mechanism": "Fuse multimodal representations and align different document formats.",
+        "verified_max_year": null
+      },
+      {
+        "id": "training-data-selection-scheduling-I0103",
+        "unit": "training-data-selection-scheduling",
+        "unit_name": "Training data selection and scheduling (pruning, coresets, curriculum learning)",
+        "statement": "English web quality and language identification filters differentially select topics, creator roles, and geographic regions, so filtering scores cannot be directly interpreted as pure quality or language judgments.",
+        "mechanism": "Identify group and content preferences in filtering scores through website information and content audits.",
+        "verified_max_year": null
+      },
+      {
+        "id": "topic-models-I0109",
+        "unit": "topic-models",
+        "unit_name": "Topic models",
+        "statement": "In personalized topic modeling for social media, incorporating both user topic preferences and document context into the topic generation process can discover personalized topics and characterize user preferences.",
+        "mechanism": "Combine user embeddings with Transformer contextual encodings to generate topics.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_16",
+    "packet_path": "insightpro_packets/S26_16.json",
+    "packet_sha256": "98e8fb99ec88adfa801d0e5713a3cbdcc1c6b45cfe2de2103a93ffd96e215fdd",
+    "primary_domain": "graph-social-cf",
+    "problem_ids": [
+      "graph-social-cf-P0143",
+      "graph-social-cf-P0026"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "dp-private-learning-inference-I0056",
+        "unit": "dp-private-learning-inference",
+        "unit_name": "Differential privacy mechanism design and private learning and inference (estimation, testing, Bayesian methods and deep model training)",
+        "statement": "User-level DP collaborative filtering adds noise only to cross-user statistics or gradients: on the central side, low-rank and sparse structure can provide utility guarantees for matrix completion, while on the federated side, randomized response, proxy anonym",
+        "mechanism": "Private Frank-Wolfe and Oja, nuclear-norm constraints and row-norm clipping, gradient randomized binary response, proxy anonymization, and report shuffling.",
+        "verified_max_year": null
+      },
+      {
+        "id": "cascade-popularity-prediction-I0015",
+        "unit": "cascade-popularity-prediction",
+        "unit_name": "Information cascades and popularity prediction",
+        "statement": "User-level reposting of social messages depends on personal preferences, message attributes, and social influence, and jointly modeling these signals typically improves personalized prediction; when only positive examples are available, unobserved behavior mus",
+        "mechanism": "Jointly encode users, authors, messages, and social relationships to estimate user–message compatibility.",
+        "verified_max_year": null
+      },
+      {
+        "id": "latent-reasoning-I0043",
+        "unit": "latent-reasoning",
+        "unit_name": "Continuous reasoning in latent space",
+        "statement": "In collaborative reasoning between large and small language models, compressing the large model's high-level planning into latent guidance vectors and delegating explicit reasoning-chain generation to the small model can reduce executor-side computation and st",
+        "mechanism": "Transmit planning information through latent vectors, preserve strategic content through reasoning-chain reconstruction constraints, and let the small model perform linguistic realization.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_17",
+    "packet_path": "insightpro_packets/S26_17.json",
+    "packet_sha256": "c7c87f5d7acfdbfc7a329127758db2d5f73b426cb5ee63bff2e0b750b2d22bf7",
+    "primary_domain": "neural-text-retrieval-representation",
+    "problem_ids": [
+      "neural-text-retrieval-representation-P0180",
+      "neural-text-retrieval-representation-P0314"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "sparse-mixture-of-experts-I0131",
+        "unit": "sparse-mixture-of-experts",
+        "unit_name": "Sparse mixture of experts",
+        "statement": "After refining language MoE experts to the vector level, candidate retrieval cost must be reduced and execution order reorganized simultaneously to balance capacity, accuracy, and latency; decomposition indexing and expert-center scheduling can transform scatt",
+        "mechanism": "Reduce candidate retrieval complexity with Cartesian-product indexing and aggregate fine-grained computation through expert-center scheduling.",
+        "verified_max_year": null
+      },
+      {
+        "id": "predictive-uncertainty-dl-I0271",
+        "unit": "predictive-uncertainty-dl",
+        "unit_name": "Estimation, representation and decomposition of predictive uncertainty in deep learning",
+        "statement": "Retrieval fusion for multiple text embedding models can explicitly represent each model's input-dependent uncertainty, adaptively allocate fusion weights accordingly, and preserve uncertainty in query-document similarity to improve robustness.",
+        "mechanism": "Construct probabilistic embeddings with a post-hoc diagonal Laplace approximation, fuse them by inverse variance, and rank using a probit approximation to the Gaussian dot product.",
+        "verified_max_year": null
+      },
+      {
+        "id": "entity-linking-I0017",
+        "unit": "entity-linking",
+        "unit_name": "Entity linking and disambiguation",
+        "statement": "Linking entity mentions to hierarchical knowledge resources and incorporating them into an annotation index can unify text content, annotation information, and knowledge structure within querying, supporting complex knowledge retrieval beyond keyword matching.",
+        "mechanism": "Establish mention links to hierarchical vocabularies and cross-document references, and use an annotation index to support query expansion along targets and their hierarchical relations.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_18",
+    "packet_path": "insightpro_packets/S26_18.json",
+    "packet_sha256": "b606ff66d03929d9c9c2827d3921f9df279fea63992b4b59f4c900e363bc48e7",
+    "primary_domain": "neural-text-retrieval-representation",
+    "problem_ids": [
+      "neural-text-retrieval-representation-P0180",
+      "neural-text-retrieval-representation-P0314"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "topic-models-I0017",
+        "unit": "topic-models",
+        "unit_name": "Topic models",
+        "statement": "Post hoc semantic descriptions of topic models can be obtained through two routes: use word-level and document-level embeddings to generate-and-rank label candidates, or compose composite explanatory units from existing topics; neither changes training, but bo",
+        "mechanism": "Construct and rank readable descriptions on top of trained topics using embedding similarity or topic composition, without retraining the model.",
+        "verified_max_year": null
+      },
+      {
+        "id": "llm-uncertainty-calibration-I0144",
+        "unit": "llm-uncertainty-calibration",
+        "unit_name": "LLM uncertainty quantification, calibration and knowledge boundaries",
+        "statement": "In multimodal large-model object detection, treating confidence as a target for learning, ranking, and post-hoc calibration can simultaneously improve detection quality and confidence reliability.",
+        "mechanism": "Supervise confidence tokens, use joint rewards for detection quality, and apply condition-aware calibration.",
+        "verified_max_year": null
+      },
+      {
+        "id": "visual-tokenizer-I0027",
+        "unit": "visual-tokenizer",
+        "unit_name": "Discrete visual tokenizers",
+        "statement": "Pre-encoding images into discrete tokens and storing them with variable-length and entropy coding can substantially reduce data storage costs for visual classification training while maintaining high accuracy; gains depend on tokenizer quality and the classifi",
+        "mechanism": "Replacing pixel storage with compressed discrete indices and supporting classification training through input adaptation and token augmentation.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_19",
+    "packet_path": "insightpro_packets/S26_19.json",
+    "packet_sha256": "e0473b3bf5f5951f6453a36d1a12c7b4474c008eb4c14c995964282cf16f9324",
+    "primary_domain": "neural-text-retrieval-representation",
+    "problem_ids": [
+      "neural-text-retrieval-representation-P0180",
+      "neural-text-retrieval-representation-P0314"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "graph-foundation-llm-I0076",
+        "unit": "graph-foundation-llm",
+        "unit_name": "Graph foundation models and large language models for graphs",
+        "statement": "In molecular graph property prediction, aligning graph representations with language model vocabulary semantics and compressing them into graph tokens can support few-shot classification and regression with a frozen language model backbone, but effectiveness d",
+        "mechanism": "Compress graph tokens through graph-text contrastive learning, vocabulary semantic retrieval, and cross-attention.",
+        "verified_max_year": null
+      },
+      {
+        "id": "text-sentiment-and-lexicons-I0090",
+        "unit": "text-sentiment-and-lexicons",
+        "unit_name": "Text sentiment classification and sentiment lexicons",
+        "statement": "In noisy, lexically sparse informal Bengali texts, handcrafted lexical features may outperform neural networks and pretrained language models.",
+        "mechanism": "Handcrafted features may directly capture stable sentiment cues, but this explanation has not received independent causal validation.",
+        "verified_max_year": null
+      },
+      {
+        "id": "mechanistic-interpretability-I0062",
+        "unit": "mechanistic-interpretability",
+        "unit_name": "Mechanistic interpretability: features, circuits and formal model extraction",
+        "statement": "Projecting Transformer parameter interactions into shared vocabulary embedding coordinates can explain lexical associations without propagating specific inputs and enable comparisons between models with a shared vocabulary.",
+        "mechanism": "Map into a common vocabulary space through the embedding matrix and its transpose.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_20",
+    "packet_path": "insightpro_packets/S26_20.json",
+    "packet_sha256": "2c2c7cff1b919ba9ccbba0f5dd0eff4b132c89d1400d0fbedc80166169cee6c0",
+    "primary_domain": "sequential-user-modeling",
+    "problem_ids": [
+      "sequential-user-modeling-P0033",
+      "sequential-user-modeling-P0008"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "machine-unlearning-I0007",
+        "unit": "machine-unlearning",
+        "unit_name": "Machine unlearning",
+        "statement": "Unlearning in recommender systems must address collaborative information propagated through user interactions; jointly modeling user, item, and preference representations is necessary to remove target contributions and control their effects on other results th",
+        "mechanism": "Jointly eliminate target preferences and their effects on representations propagated through collaborative relations.",
+        "verified_max_year": null
+      },
+      {
+        "id": "eeg-decoding-bci-I0159",
+        "unit": "eeg-decoding-bci",
+        "unit_name": "EEG decoding and brain-computer interfaces",
+        "statement": "User preferences inferred by BCI can supplement behavioral or self-reported preferences for collaborative filtering, but their recommendation value depends on preference decoding stability and the specific context.",
+        "mechanism": "Use preferences decoded from brain signals as inputs to neural collaborative filtering.",
+        "verified_max_year": null
+      },
+      {
+        "id": "off-policy-value-rl-I0050",
+        "unit": "off-policy-value-rl",
+        "unit_name": "Offline and off-policy value learning",
+        "statement": "Log-based offline recommendation policy learning is constrained by insufficient exposure and state coverage, and IPS correction cannot compensate for unexposed actions. Restricting policy improvement to the vicinity of existing online behavior, conservatively ",
+        "mechanism": "Apply critic-guided residual adjustments to candidate actions from the behavior policy; use conservative Q or ensemble disagreement to attenuate unreliable future values; simulate interactions with generative user models",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_21",
+    "packet_path": "insightpro_packets/S26_21.json",
+    "packet_sha256": "53fd6954b9fa13d7df95e5484776e62cc0cc79fc15322b5aa276b56b2dd7b1ec",
+    "primary_domain": "neural-text-retrieval-representation",
+    "problem_ids": [
+      "neural-text-retrieval-representation-P0180",
+      "neural-text-retrieval-representation-P0314"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "network-pruning-I0304",
+        "unit": "network-pruning",
+        "unit_name": "Network pruning and sparsification",
+        "statement": "Deep hashing image retrieval networks can use topological structure embeddings to guide channel pruning search and select compressed structures based on retrieval performance, preserving retrieval performance while reducing model size.",
+        "mechanism": "Encode pruning topology using graph convolutions and contrastive learning, and search for candidate subnetworks in the structure space.",
+        "verified_max_year": null
+      },
+      {
+        "id": "static-word-embeddings-I0022",
+        "unit": "static-word-embeddings",
+        "unit_name": "Theory of static word embeddings and semantic specialization",
+        "statement": "When selecting pretrained static word embeddings for a target corpus, prioritizing retrieval by similarity between candidate embeddings and the target corpus can reduce the cost of evaluating candidates individually and improve document classification.",
+        "mechanism": "Candidate resources are ranked by corpus–embedding similarity.",
+        "verified_max_year": null
+      },
+      {
+        "id": "off-policy-value-rl-I0150",
+        "unit": "off-policy-value-rl",
+        "unit_name": "Offline and off-policy value learning",
+        "statement": "Large-scale sequential decision-making data can lower storage and access barriers through trajectory compression, metadata indexing, and on-demand streaming decoding, supporting offline reinforcement learning and imitation learning research.",
+        "mechanism": "Store compressed trajectories, index metadata, and sequentially decompress and reconstruct them during training.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_22",
+    "packet_path": "insightpro_packets/S26_22.json",
+    "packet_sha256": "31b6709761510d76ffee8aa9942594ccb2ce6ee3d43a06792be8815eb36c59a7",
+    "primary_domain": "generative-llm-rec",
+    "problem_ids": [
+      "generative-llm-rec-P0032",
+      "generative-llm-rec-P0084"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "multilingual-cultural-eval-I0115",
+        "unit": "multilingual-cultural-eval",
+        "unit_name": "Non-English-language and multicultural evaluation benchmarks",
+        "statement": "Integrating native and translated corpora and unifying explicit and implicit dialogue attributes enables multidimensional evaluation of Korean everyday dialogue understanding and response selection, but does not directly measure open-ended generation.",
+        "mechanism": "Construct multiple-choice questions from dialogue-attribute metadata and score them by candidate log-likelihood.",
+        "verified_max_year": null
+      },
+      {
+        "id": "sim-platform-twin-evaluation-I0085",
+        "unit": "sim-platform-twin-evaluation",
+        "unit_name": "Simulation platforms, digital twins and policy evaluation",
+        "statement": "For implicit-query segmentation in operating-room videos, decoupling visual perception from logical reasoning and preserving object semantics, spatial information, and masks in a structured digital twin enables segmentation through multistep spatial-semantic r",
+        "mechanism": "Visual models construct an object-attribute database, language-based reasoning decomposes queries, and instance masks are synthesized after retrieval.",
+        "verified_max_year": null
+      },
+      {
+        "id": "interactive-language-grounding-I0144",
+        "unit": "interactive-language-grounding",
+        "unit_name": "Interactive language grounding and human-machine communication",
+        "statement": "Converting GUI interaction histories into explicit user requirements and combining them with implicit preference judgments enables recommendations in digital environments to incorporate personalized constraints and better fit users' navigation behavior.",
+        "mechanism": "Extract textual constraints from navigation actions and infer user preferences using screenshots.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_23",
+    "packet_path": "insightpro_packets/S26_23.json",
+    "packet_sha256": "82829f5e08756d704ee3ef7d3c0ce2faacad6525861854e80e7102c461dd150b",
+    "primary_domain": "generative-llm-rec",
+    "problem_ids": [
+      "generative-llm-rec-P0032",
+      "generative-llm-rec-P0084"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "speculative-decoding-I0030",
+        "unit": "speculative-decoding",
+        "unit_name": "Speculative decoding and LLM decoding acceleration",
+        "statement": "LLM reranking of candidate lists can shorten the generation path through sequence-level training and multi-token prediction, or approximate ranking through multiple rounds of revision and target verification; the former requires training a reranking model, whi",
+        "mechanism": "List-level evaluation information is used either by absorbing ranking signals during training or by reusing verification feedback during inference, reducing the serial cost of position-wise ranking.",
+        "verified_max_year": null
+      },
+      {
+        "id": "pretraining-objectives-I0087",
+        "unit": "pretraining-objectives",
+        "unit_name": "Language model pretraining objectives",
+        "statement": "In instruction fine-tuning and question answering with decoder-only LLMs, introducing bidirectional attention during prompt processing can enhance information exchange within prompts, improving downstream reasoning and language understanding performance.",
+        "mechanism": "Allow bidirectional interactions within prompts to alleviate the constraints of causal attention on input representations.",
+        "verified_max_year": null
+      },
+      {
+        "id": "pretraining-objectives-I0080",
+        "unit": "pretraining-objectives",
+        "unit_name": "Language model pretraining objectives",
+        "statement": "In sequence labeling fine-tuning of decoder-only LLMs, introducing right context can improve labeling performance, and selectively adjusting information flow in layer groups can match or exceed making all layers bidirectional, but gains depend on the task and ",
+        "mechanism": "Supplement the right-side information missing from causal encoding through attention unmasking, sequence repetition, or combinations of forward and backward representations.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_24",
+    "packet_path": "insightpro_packets/S26_24.json",
+    "packet_sha256": "50ba9ce4497631ec0bcdb453e662337a52bcfcf67f5218e8e1749d11cb2881d5",
+    "primary_domain": "ontology-rule-query-answering",
+    "problem_ids": [
+      "ontology-rule-query-answering-P0153",
+      "ontology-rule-query-answering-P0054"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "table-reasoning-understanding-I0006",
+        "unit": "table-reasoning-understanding",
+        "unit_name": "Table understanding, structure encoding and multi-step reasoning",
+        "statement": "In surveys of web tables and LLM research on tables, organizing methods by task dependencies or underlying techniques can connect extraction, interpretation, retrieval, question answering, and augmentation, revealing how upstream capabilities support applicati",
+        "mechanism": "Task input-output relationships and technical taxonomies are used to establish a research map.",
+        "verified_max_year": null
+      },
+      {
+        "id": "agent-env-benchmark-I0081",
+        "unit": "agent-env-benchmark",
+        "unit_name": "Realistic-environment evaluation of LLM agents",
+        "statement": "Open-web research agents must be evaluated through retrieval and synthesis of real evidence from multiple sources: recent events, cross-source consistency, and verifiable source attribution can rule out parametric memory and single-source shortcuts, while exha",
+        "mechanism": "Use questions outside the training data or with a fixed temporal cutoff to require external retrieval, construct cross-source dependencies, and verify evidence attribution, source conflicts, timeliness, and numerical tol",
+        "verified_max_year": null
+      },
+      {
+        "id": "latent-model-generalization-I0314",
+        "unit": "latent-model-generalization",
+        "unit_name": "Behavior-equivalent latent model representations, latent-space planning and zero-shot generalization",
+        "statement": "In reinforcement learning for research agents using web tools, concentrating update weights on highly uncertain planning steps and complex, efficient successful trajectories can improve long-horizon planning, but gains depend on identifying planning tokens and",
+        "mechanism": "Augment advantages using planning token entropy, upweight complex and efficient successful trajectories, and constrain updates through advantage clipping.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_25",
+    "packet_path": "insightpro_packets/S26_25.json",
+    "packet_sha256": "b4d8aae2ba29f4ae253e10683f670799fde069ec8518251373fbd9f06a02379b",
+    "primary_domain": "parametric-knowledge-editing",
+    "problem_ids": [
+      "parametric-knowledge-editing-P0046",
+      "parametric-knowledge-editing-P0035"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "dialogue-understanding-I0128",
+        "unit": "dialogue-understanding",
+        "unit_name": "Dialogue understanding, structure analysis and evaluation / social signal analysis of multi-party interaction",
+        "statement": "For zero-shot dialogue understanding, pretraining by reconstructing fragmented dialogues into coherent narratives can learn cross-turn integration, paraphrasing, and implicit context inference and transfer to multiple tasks; benefits are limited by noise, doma",
+        "mechanism": "Narrative reconstruction forces the model to recover discourse relations and draw on commonsense knowledge.",
+        "verified_max_year": null
+      },
+      {
+        "id": "static-word-embeddings-I0082",
+        "unit": "static-word-embeddings",
+        "unit_name": "Theory of static word embeddings and semantic specialization",
+        "statement": "Across multiple spoken language understanding benchmarks, static word embeddings trained on large out-of-domain corpora typically outperform embeddings trained on small task-related corpora, and this benefit does not vary noticeably with benchmark corpus diffi",
+        "mechanism": "Comparisons of training corpus size and domain source reveal empirical benefits; a causal mechanism has not yet been established.",
+        "verified_max_year": null
+      },
+      {
+        "id": "abstractive-summarization-I0272",
+        "unit": "abstractive-summarization",
+        "unit_name": "Abstractive summarization",
+        "statement": "Low-resource title generation can transfer knowledge from large models and corpora through pretraining, knowledge distillation, and task fine-tuning to improve generation performance when model size and external data are constrained.",
+        "mechanism": "Acquire general knowledge through pretraining and perform task transfer through distillation and fine-tuning.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_26",
+    "packet_path": "insightpro_packets/S26_26.json",
+    "packet_sha256": "215d48b41333392a479096ff2fe7c10b151aea66debb27cee03aae73439ba40c",
+    "primary_domain": "adversarial-examples",
+    "problem_ids": [
+      "adversarial-examples-P0156",
+      "adversarial-examples-P0069"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "noisy-label-learning-I0078",
+        "unit": "noisy-label-learning",
+        "unit_name": "Learning with noisy labels",
+        "statement": "In advertising image moderation with scarce and noisy data, self-labeling to complete latent moderation subtasks can improve sample utilization, reduce label bias, and recover the fine-grained structure of merged violation categories.",
+        "mechanism": "Use moderation models to complete supervision for fine-grained subtasks.",
+        "verified_max_year": null
+      },
+      {
+        "id": "dialogue-understanding-I0111",
+        "unit": "dialogue-understanding",
+        "unit_name": "Dialogue understanding, structure analysis and evaluation / social signal analysis of multi-party interaction",
+        "statement": "For multitask understanding of e-commerce dialogues, dialogue-specific self-supervised pretraining and explicit encoding of turn, role, word, and positional structures can jointly improve intent, emotion, and entity recognition.",
+        "mechanism": "Multiple dialogue self-supervised tasks and structural encoding learn transferable cross-turn representations.",
+        "verified_max_year": null
+      },
+      {
+        "id": "neural-collapse-I0024",
+        "unit": "neural-collapse",
+        "unit_name": "Neural collapse",
+        "statement": "In synthetic language classification, LayerNorm can eliminate word embedding magnitude differences caused by nonuniform word frequencies, producing similar local representations for functionally equivalent inputs and improving generalization under frequency im",
+        "mechanism": "Per-word normalization removes frequency-induced differences in embedding magnitudes, making local representations depend more on latent conceptual function than on occurrence frequency.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_27",
+    "packet_path": "insightpro_packets/S26_27.json",
+    "packet_sha256": "b57b1f1b42838d04fbfa3a66b972de1a7ddefc334c18e65fb75d68e3737534c7",
+    "primary_domain": "cascade-popularity-prediction",
+    "problem_ids": [
+      "cascade-popularity-prediction-P0012",
+      "cascade-popularity-prediction-P0101"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "pareto-set-learning-I0055",
+        "unit": "pareto-set-learning",
+        "unit_name": "Multi-objective reinforcement learning and Pareto set learning",
+        "statement": "In multi-objective reinforcement learning recommendation, jointly optimizing accuracy, diversity, and novelty changes the recommendation distribution and systematically affects item popularity and category bias; the direction and magnitude depend on the metric",
+        "mechanism": "Multi-objective rewards and their weights alter the recommendation policy, thereby changing the exposure probabilities of items from different categories and popularity levels.",
+        "verified_max_year": null
+      },
+      {
+        "id": "causal-effect-estimation-I0102",
+        "unit": "causal-effect-estimation",
+        "unit_name": "Treatment effect estimation and causal mediation decomposition",
+        "statement": "Jointly modeling explicit and implicit interactions in user retention modeling and correcting self-selection using IPW can reduce selection bias in return-rate estimation.",
+        "mechanism": "Joint interaction modeling and IPW correction.",
+        "verified_max_year": null
+      },
+      {
+        "id": "off-policy-value-rl-I0050",
+        "unit": "off-policy-value-rl",
+        "unit_name": "Offline and off-policy value learning",
+        "statement": "Log-based offline recommendation policy learning is constrained by insufficient exposure and state coverage, and IPS correction cannot compensate for unexposed actions. Restricting policy improvement to the vicinity of existing online behavior, conservatively ",
+        "mechanism": "Apply critic-guided residual adjustments to candidate actions from the behavior policy; use conservative Q or ensemble disagreement to attenuate unreliable future values; simulate interactions with generative user models",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_28",
+    "packet_path": "insightpro_packets/S26_28.json",
+    "packet_sha256": "441be4ce8aa49895195994e5f7facab26220d0d6ec6783ebf73f5458906f7c17",
+    "primary_domain": "neural-text-retrieval-representation",
+    "problem_ids": [
+      "neural-text-retrieval-representation-P0180",
+      "neural-text-retrieval-representation-P0314"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "g2p-and-alignment-I0032",
+        "unit": "g2p-and-alignment",
+        "unit_name": "Grapheme-to-phoneme conversion and speech-text alignment",
+        "statement": "In large-scale spoken term detection, graphemic word and subword models can achieve retrieval performance comparable to phoneme models without G2P conversion or pronunciation lexicons.",
+        "mechanism": "Retrieval models are built directly using graphemic word or subword representations, bypassing pronunciation generation for query terms and lexicon dependencies.",
+        "verified_max_year": null
+      },
+      {
+        "id": "keyphrase-extraction-I0020",
+        "unit": "keyphrase-extraction",
+        "unit_name": "Keyphrase extraction and generation",
+        "statement": "In term-matching document retrieval, the benefits of keyphrase expansion depend on whether words absent from the source document are added, rather than whether the phrase as a whole appears; a small number of genuinely new terms can contribute most retrieval g",
+        "mechanism": "New terms expand the index vocabulary and bridge lexical mismatches between queries and documents; merely rearranging existing words does not expand the set of indexed terms.",
+        "verified_max_year": null
+      },
+      {
+        "id": "list-diversification-I0051",
+        "unit": "list-diversification",
+        "unit_name": "Diversification and list-wise optimization",
+        "statement": "Large-scale Top-k retrieval can be decomposed into binary query-item selection, combining semantic relevance with novelty rewards relative to a base model; this low-dimensional policy optimization can improve result novelty while largely maintaining recall (PG",
+        "mechanism": "Reduce the action space through binary selection and jointly reward the policy for semantic relevance and differences from base results.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_29",
+    "packet_path": "insightpro_packets/S26_29.json",
+    "packet_sha256": "c4edbfdbe07044ec4e8d2f868f9af6c6d4edf5bb849ccc9804bd1b0007429a1a",
+    "primary_domain": "machine-reading-comprehension",
+    "problem_ids": [
+      "machine-reading-comprehension-P0027",
+      "machine-reading-comprehension-P0039"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "human-ai-cocreation-I0131",
+        "unit": "human-ai-cocreation",
+        "unit_name": "Human-generative AI co-creation (design, art, writing, programming)",
+        "statement": "Generative AI in documentary photography can expand expression and community participation while raising concerns about authenticity, trust, decontextualization, and the representation of lived experience; tools should therefore enhance collaboration and trans",
+        "mechanism": "Generative uncertainty and missing context threaten the integrity of documentary narratives.",
+        "verified_max_year": null
+      },
+      {
+        "id": "social-robot-nonverbal-I0046",
+        "unit": "social-robot-nonverbal",
+        "unit_name": "Social perception and nonverbal affective interaction of social robots",
+        "statement": "Having robots relay questions submitted online during classroom lectures can lower barriers to asking questions, encourage broader audience participation, and increase students' perceived information gain from the speaker compared with traditional hand-raising",
+        "mechanism": "Online submission reduces the cost of asking questions, and the robot asks on users' behalf after assessing interruptibility.",
+        "verified_max_year": null
+      },
+      {
+        "id": "question-generation-I0093",
+        "unit": "question-generation",
+        "unit_name": "Automatic question generation / educational exam item generation and difficulty estimation",
+        "statement": "In active-reading question generation for textbooks or scientific articles, jointly modeling question content, insertion positions, answer keywords, and question roles can simulate how authors organize information and facilitate reader understanding.",
+        "mechanism": "Jointly generate questions and their positions, roles, and answer keywords in passage order.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_30",
+    "packet_path": "insightpro_packets/S26_30.json",
+    "packet_sha256": "475198e4ac5a01c5d2c18be260ab5a823b176c64ef08f1837fb441fe2caa0864",
+    "primary_domain": "benchmark-validity",
+    "problem_ids": [
+      "benchmark-validity-P0058",
+      "benchmark-validity-P0043"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "tabular-feature-selection-I0100",
+        "unit": "tabular-feature-selection",
+        "unit_name": "Tabular feature selection and feature engineering",
+        "statement": "Global feature importance in tabular black-box models must be testable: conditional permutation preserves covariate correlation structure to avoid spurious importance for null variables, while perturbation along a feature hierarchy with hierarchical FDR contro",
+        "mechanism": "Perturb features while preserving covariate correlation structure or decomposing along a hierarchy, measure contributions using loss changes and Wald/signed-rank tests, and control multiple comparisons through hierarchic",
+        "verified_max_year": null
+      },
+      {
+        "id": "online-community-governance-moderation-I0043",
+        "unit": "online-community-governance-moderation",
+        "unit_name": "Online community participation, governance and content moderation",
+        "statement": "Individual sponsorship on GitHub is highly long-tailed, with social visibility predicting sponsorship volume better than technical output; sponsorship produces slight and short-lived increases in development activity without sustained growth.",
+        "mechanism": "Sponsorship allocation depends more on social standing and visibility, while the effects of financial support on development activity primarily manifest as short-term changes.",
+        "verified_max_year": null
+      },
+      {
+        "id": "dp-private-learning-inference-I0232",
+        "unit": "dp-private-learning-inference",
+        "unit_name": "Differential privacy mechanism design and private learning and inference (estimation, testing, Bayesian methods and deep model training)",
+        "statement": "A belief function that allows outputting a subset of answers or “I don't know” can establish local privacy guarantees under both randomized-coding and imprecise-probability semantics, while explicitly characterizing the effects of nonresponse on privacy and es",
+        "mechanism": "Assigning mass to subsets and establishing belief-function privacy through likelihood-ratio constraints.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_31",
+    "packet_path": "insightpro_packets/S26_31.json",
+    "packet_sha256": "a52198bbcb1d607ad85858504df2b5dac54253904b703f87bae7e4ed7fe57e33",
+    "primary_domain": "pretraining-objectives",
+    "problem_ids": [
+      "pretraining-objectives-P0009",
+      "pretraining-objectives-P0012"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "gradient-model-inversion-I0046",
+        "unit": "gradient-model-inversion",
+        "unit_name": "Model inversion and gradient inversion",
+        "statement": "Even when self-supervised pretrained speech encoders have not seen transcriptions, noise-masking attacks after ASR fine-tuning may still extract sensitive text memorized during pretraining.",
+        "mechanism": "ASR fine-tuning maps speech memories to text, and masked completion with consistency filtering across multiple noises extracts sensitive segments.",
+        "verified_max_year": null
+      },
+      {
+        "id": "medical-llm-evaluation-I0076",
+        "unit": "medical-llm-evaluation",
+        "unit_name": "Medical (multimodal) large language models and evaluation",
+        "statement": "During fine-tuning of medical vision-language models, domain specialization may impair existing biomedical knowledge and reliance on visual evidence; weight interpolation and training example selection based on visual necessity can balance domain adaptation an",
+        "mechanism": "Combines fine-tuned and pretrained weights through interpolation, or estimates visual necessity using counterfactual residuals and selects compatible and diverse training subsets.",
+        "verified_max_year": null
+      },
+      {
+        "id": "low-light-enhancement-I0129",
+        "unit": "low-light-enhancement",
+        "unit_name": "Low-light image and video enhancement / downstream visual perception under degradation",
+        "statement": "To evaluate model robustness in object identity recognition under real physical damage, retrieval between intact objects and their damaged counterparts in unpaired scenes can exclude spatial alignment and temporal continuity shortcuts; this evaluation shows th",
+        "mechanism": "Isolate the ability to preserve identity after appearance changes through cross-scene retrieval from intact to damaged objects.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_32",
+    "packet_path": "insightpro_packets/S26_32.json",
+    "packet_sha256": "6a45a53b944e0c45b9a365ccbff8fb64f55ef6d3af1b278e3b5b0a676d4da83e",
+    "primary_domain": "agent-env-benchmark",
+    "problem_ids": [
+      "agent-env-benchmark-P0012",
+      "agent-env-benchmark-P0071"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "mllm-benchmarking-I0204",
+        "unit": "mllm-benchmarking",
+        "unit_name": "Benchmarks and methodology for evaluating multimodal large models",
+        "statement": "Large-scale evaluation of multimodal benchmarks requires unified execution workflows, representative compression, and continuous updates, together with perturbations that preserve semantics while altering memorization cues to diagnose contamination; otherwise,",
+        "mechanism": "Unified execution controls comparison errors, representative sampling reduces costs, and dynamic data and black-box perturbations detect contamination.",
+        "verified_max_year": null
+      },
+      {
+        "id": "web-tracking-measurement-I0005",
+        "unit": "web-tracking-measurement",
+        "unit_name": "Web tracking and web privacy measurement",
+        "statement": "Web measurement results depend heavily on crawler state, interactions, and implementation tradeoffs: more realistic state management and interactions can improve representativeness but increase costs and reduce reproducibility.",
+        "mechanism": "State, browsing history, interaction conditions, and resource investment alter the triggering of page behaviors and collection coverage, propagating tool differences into final inferences.",
+        "verified_max_year": null
+      },
+      {
+        "id": "financial-nlp-llm-I0029",
+        "unit": "financial-nlp-llm",
+        "unit_name": "Financial text understanding and financial large models",
+        "statement": "The capabilities of financial large models cannot be represented by general benchmark scores or performance on a single question answering task: general LLM performance is highly task-dependent, and multimodal and multistep workflow evaluations further expose ",
+        "mechanism": "Conduct comparative evaluations across tasks, data, and model types, stratify by expert tasks and business difficulty, incorporate realistic perturbations, visual verification, and hallucination penalties, and examine th",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_33",
+    "packet_path": "insightpro_packets/S26_33.json",
+    "packet_sha256": "6cc9c5dba9817c8e64065e17244cfa9b44ff28f4c6f19c7780fa3372494584ff",
+    "primary_domain": "unified-understanding-generation",
+    "problem_ids": [
+      "unified-understanding-generation-P0015",
+      "unified-understanding-generation-P0010"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "multimodal-alignment-fusion-transfer-I0547",
+        "unit": "multimodal-alignment-fusion-transfer",
+        "unit_name": "Multimodal shared-space alignment, fusion and cross-modal transfer",
+        "statement": "Continuous collaborative preferences learned from user interaction graphs can be quantized into discrete preference token representations and injected into text and image generators, followed by joint optimization with personalization and cross-modal consisten",
+        "mechanism": "Interaction graph preference learning, discrete token injection, and personalized reward optimization.",
+        "verified_max_year": null
+      },
+      {
+        "id": "music-sound-generation-I0108",
+        "unit": "music-sound-generation",
+        "unit_name": "Conditional generation of music, sound effects and lyrics",
+        "statement": "Personalized music systems infer preferences from limited user interaction: single-song-driven playlist recommendation learns prefix–subsequent-song associations, karaoke key selection jointly uses song notes and historical user ratings to predict ability comp",
+        "mechanism": "Predict preferences through sequential/collaborative representations or user ability models, and update representations or parameters using interactive feedback.",
+        "verified_max_year": null
+      },
+      {
+        "id": "public-cultural-space-interaction-I0047",
+        "unit": "public-cultural-space-interaction",
+        "unit_name": "Interaction in public spaces and cultural heritage sites",
+        "statement": "Transforming user queries into diverse guidance-seeking scenarios and organizing multimodal interaction accordingly can support personalized communication and knowledge assistance in virtual museums, improving participatory virtual tour experiences.",
+        "mechanism": "A domain-oriented LLM reformulates user queries, organizing multimodal communication and knowledge assistance according to guidance needs.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_34",
+    "packet_path": "insightpro_packets/S26_34.json",
+    "packet_sha256": "56db30f23578beccf2a966b23c551cf0003ca35b1059ace146d3a83bfaee0eeb",
+    "primary_domain": "ctr-prediction",
+    "problem_ids": [
+      "ctr-prediction-P0032",
+      "ctr-prediction-P0026"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "knowledge-distillation-I0145",
+        "unit": "knowledge-distillation",
+        "unit_name": "Knowledge distillation and compact student model construction",
+        "statement": "When teachers do not require backpropagation, interleaving teacher and student computations can reduce synchronization waits; delayed teacher updates balance parallel throughput and supervision freshness (TSPipe, FKD).",
+        "mechanism": "Schedule pipelines using dependency differences between teacher forward passes and student backward passes, and adjust teacher update delays.",
+        "verified_max_year": null
+      },
+      {
+        "id": "mi-estimation-I0064",
+        "unit": "mi-estimation",
+        "unit_name": "Mutual information and divergence estimation",
+        "statement": "In high-dimensional linear Gaussian regression, there is a fundamental trade-off between residual information encoding training noise and related information encoding the true parameters, which can be used to quantify overfitting and compare randomized estimat",
+        "mechanism": "Construct a bottleneck objective between related information and residual information and analyze the trade-off using Gaussian formulas.",
+        "verified_max_year": null
+      },
+      {
+        "id": "adversarial-online-learning-I0021",
+        "unit": "adversarial-online-learning",
+        "unit_name": "Adversarial online learning and adaptive regret",
+        "statement": "For specific martingale processes, pathwise regret bounds can be converted into high-probability and expectation tail bounds for cumulative deviations, and vice versa.",
+        "mechanism": "It establishes conversions between the bounds through sequential symmetrization, martingale reduction, tail integration, and minimax arguments.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_35",
+    "packet_path": "insightpro_packets/S26_35.json",
+    "packet_sha256": "642e0247401140c096ef1e541e230bc2553adea9b95ffaabc12a3f126531b6ab",
+    "primary_domain": "generative-synthetic-data",
+    "problem_ids": [
+      "generative-synthetic-data-P0312",
+      "generative-synthetic-data-P0143"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "egocentric-procedural-video-I0022",
+        "unit": "egocentric-procedural-video",
+        "unit_name": "Egocentric and procedural activity video understanding",
+        "statement": "SSL that jointly uses labeled third-person data, limited labeled egocentric data, and unlabeled data can transfer key cross-view spatiotemporal information and generate egocentric video summaries.",
+        "mechanism": "Share summary-relevant cross-view spatiotemporal representations, jointly using source-domain supervision and labeled and unlabeled target-domain data.",
+        "verified_max_year": null
+      },
+      {
+        "id": "pretraining-objectives-I0055",
+        "unit": "pretraining-objectives",
+        "unit_name": "Language model pretraining objectives",
+        "statement": "Generating class-conditional synthetic text using the decision boundaries of a pretrained classifier can alleviate annotation scarcity in low-resource domain text classification and achieve a practical balance between quality and diversity.",
+        "mechanism": "Generate latent text through class activation maximization to supplement supervised training examples.",
+        "verified_max_year": null
+      },
+      {
+        "id": "panoramic-vision-I0051",
+        "unit": "panoramic-vision",
+        "unit_name": "Spherical perception and generation for panoramic and fisheye images",
+        "statement": "Person location annotations for panoramic robots can be generated automatically through calibration and data association between panoramic images and 2D LiDAR, reducing manual annotation costs and supporting training.",
+        "mechanism": "Cross-sensor geometric calibration and data association automatically produce person location labels.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_36",
+    "packet_path": "insightpro_packets/S26_36.json",
+    "packet_sha256": "3dddd9cae8fd15628efcbb227f915c034c0c9d6b26e8ddcee82a2368c94bbc72",
+    "primary_domain": "generative-llm-rec",
+    "problem_ids": [
+      "generative-llm-rec-P0032",
+      "generative-llm-rec-P0084"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "concept-prototype-interpretability-I0152",
+        "unit": "concept-prototype-interpretability",
+        "unit_name": "Concept- and prototype-based interpretability",
+        "statement": "In concept extraction from pretrained recommendation models, jointly constraining reconstruction of user and item embeddings and their interaction scores allows sparse concepts to support both semantic interpretability and fidelity to recommendation behavior, ",
+        "mechanism": "Combine embedding reconstruction, interaction score reconstruction using a frozen scoring function, and sparsity constraints.",
+        "verified_max_year": null
+      },
+      {
+        "id": "list-diversification-I0008",
+        "unit": "list-diversification",
+        "unit_name": "Diversification and list-wise optimization",
+        "statement": "Item recommendation and user-generated list recommendation can provide complementary supervision through joint modeling of interactions, list preferences, and within-list co-occurrence relationships; this approach suits scenarios with both individual-item beha",
+        "mechanism": "Use the topics, co-occurrence relationships, and preferences associated with user-created lists to provide complementary supervision for item and list representations.",
+        "verified_max_year": null
+      },
+      {
+        "id": "review-text-I0011",
+        "unit": "review-text",
+        "unit_name": "Modeling and quality of review text",
+        "statement": "Text-driven item recommendation can extract preference and content signals from reviews or item documents to alleviate interaction sparsity and improve rating prediction or ranking; collaborative fusion is suitable when interactions are available, while sparse",
+        "mechanism": "Text is converted into semantic, aspect-level, or word-level representations for user–item matching, supplementing recommendation evidence through collaborative learning, sequence reconstruction, conditioned attention, o",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_37",
+    "packet_path": "insightpro_packets/S26_37.json",
+    "packet_sha256": "d439e3c565f8cf890facc9b6cdb65f11a05f981472c69f79d7e2276cbd3f9f34",
+    "primary_domain": "map-based-global-localization",
+    "problem_ids": [
+      "map-based-global-localization-P0044",
+      "map-based-global-localization-P0138"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "remote-sensing-foundation-I0122",
+        "unit": "remote-sensing-foundation",
+        "unit_name": "Remote sensing foundation models, data and vision-language models",
+        "statement": "Pairing RGB and thermal infrared UAV videos with per-frame georeferencing and cross-modal annotation transfer can establish a joint training and evaluation data foundation for image-space and geospatial perception of forest wildlife.",
+        "mechanism": "Thermal infrared labels are transferred to RGB, and per-frame global coordinates connect visual observations to geographic trajectories.",
+        "verified_max_year": null
+      },
+      {
+        "id": "variational-inference-I0108",
+        "unit": "variational-inference",
+        "unit_name": "Variational inference: approximating families, objectives and gradient estimation",
+        "statement": "Image VAEs can use a mixture of training-sample latent distributions as a data-driven prior and control mixture computation through nearest-neighbor retrieval, combining sample retrieval with generation and improving the evaluated classification data augmentat",
+        "mechanism": "Construct a mixture prior from sample encodings and truncate mixture computation through nearest-neighbor retrieval.",
+        "verified_max_year": null
+      },
+      {
+        "id": "implicit-neural-representation-I0054",
+        "unit": "implicit-neural-representation",
+        "unit_name": "Spectral bias and encoding architectures of implicit neural representations",
+        "statement": "INRs for arbitrary-scale image super-resolution require explicit modeling of interactions among neighboring coordinates; diffusion-style iterations, dictionary cross-attention, and position-aware embeddings can compensate for the missing context in independent",
+        "mechanism": "Iterative propagation and attention establish local and global relationships among coordinates.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_38",
+    "packet_path": "insightpro_packets/S26_38.json",
+    "packet_sha256": "8e4de1b90635dd833865ec77b7c0a4a2126575820791aaa7cfdde3cdf47687c9",
+    "primary_domain": "neural-text-retrieval-representation",
+    "problem_ids": [
+      "neural-text-retrieval-representation-P0180",
+      "neural-text-retrieval-representation-P0314"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "long-video-temporal-structuring-I0005",
+        "unit": "long-video-temporal-structuring",
+        "unit_name": "Long-video temporal segmentation, chapter structuring and navigation",
+        "statement": "Structural categories of printed book pages can be formulated as sequence labels, combining rich page features with bidirectional context to enable automatic segmentation and annotation on large-scale page data.",
+        "mechanism": "Fuse page features and context using a bidirectional LSTM to predict structural categories.",
+        "verified_max_year": null
+      },
+      {
+        "id": "digital-legacy-I0014",
+        "unit": "digital-legacy",
+        "unit_name": "Personal digital memory and digital legacy",
+        "statement": "A sense of possession of digital objects depends on visible materiality and traceable lifecycles: the visibility of printed books strengthens cherishing and reuse, whereas ebooks weaken them; possessable audiovisual decorations can exist independently of utili",
+        "mechanism": "Physical visibility, decorative possession, and traceability of provenance–dissemination histories give digital entities the status of possessions that can be cherished, reused, and understood.",
+        "verified_max_year": null
+      },
+      {
+        "id": "stance-detection-I0009",
+        "unit": "stance-detection",
+        "unit_name": "Stance detection and controversy analysis",
+        "statement": "Controversy identification for web pages and Wikipedia pages can use document text and page associations; controversy homophily among related pages provides neighborhood evidence for individual-page judgments, but neighbor quality and network construction subs",
+        "mechanism": "Unify text detectors under a document-level probabilistic objective, and provide neighborhood/external evidence through controversy homophily among related pages or public discussion structures.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_39",
+    "packet_path": "insightpro_packets/S26_39.json",
+    "packet_sha256": "1d36781c970ae4a66b65a9634b299b43421aa264bedbf7ffb3cead6c0b59a04e",
+    "primary_domain": "retrieval-augmented-generation",
+    "problem_ids": [
+      "retrieval-augmented-generation-P0001",
+      "retrieval-augmented-generation-P0072"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "speech-text-crossmodal-I0282",
+        "unit": "speech-text-crossmodal",
+        "unit_name": "Connecting speech to text and language models (speech translation, spoken language understanding and speech large models)",
+        "statement": "Text retrieval with spoken queries degrades as noise increases, with different systems exhibiting different degrees of degradation; unified evaluation across multiple conditions can reveal these robustness differences.",
+        "mechanism": "Retrieval performance degradation is compared across query types, speakers, and signal-to-noise ratios.",
+        "verified_max_year": null
+      },
+      {
+        "id": "text-to-sql-I0100",
+        "unit": "text-to-sql",
+        "unit_name": "Text-to-SQL",
+        "statement": "Natural language schema routing for extremely large databases depends on semantic alignment between queries and schemas; bidirectional description augmentation and synthetic queries approaching real-world complexity can improve candidate retrieval, but ambiguo",
+        "mechanism": "Enrich query and schema semantics, and improve candidate schema retrieval through representative synthetic data and contrastive learning.",
+        "verified_max_year": null
+      },
+      {
+        "id": "contrastive-vlp-compositionality-I0094",
+        "unit": "contrastive-vlp-compositionality",
+        "unit_name": "Contrastive image-text pretraining and compositional alignment",
+        "statement": "Advantages of image or image-text embeddings on individual tasks do not represent general capabilities across tasks; unified evaluation covering multiple task types is needed to reveal capability trade-offs among models, and typically no method dominates acros",
+        "mechanism": "Measure frozen-embedding performance across multiple task types in a unified manner.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_40",
+    "packet_path": "insightpro_packets/S26_40.json",
+    "packet_sha256": "aa4d64e1de40e408bf237836d4a16677b19d68c7d32bae7be8fac8fa1aa8039c",
+    "primary_domain": "retrieval-augmented-generation",
+    "problem_ids": [
+      "retrieval-augmented-generation-P0001",
+      "retrieval-augmented-generation-P0072"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "cyber-threat-crime-analysis-I0098",
+        "unit": "cyber-threat-crime-analysis",
+        "unit_name": "Analysis of cybersecurity threats and the cybercrime ecosystem",
+        "statement": "In malicious package detection in open-source package repositories, metadata features are highly discriminative but easily manipulated, whereas code behavior and intelligence-based reasoning are harder to forge but depend on knowledge bases; these signals requ",
+        "mechanism": "Combine easily and less easily manipulated features in layers, or retrieve structured malicious examples to determine whether code behavior matches expected functionality, maintaining accuracy while resisting metadata ma",
+        "verified_max_year": null
+      },
+      {
+        "id": "adversarial-examples-I0227",
+        "unit": "adversarial-examples",
+        "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+        "statement": "Back-translation training data can be constructed as asymmetric sentence pairs in which entity-associated poison is absent on the source side but retained on the target side, causing neural machine translation models to insert malicious words when translating ",
+        "mechanism": "Poison monolingual corpora and produce malicious parallel data through back-translation.",
+        "verified_max_year": null
+      },
+      {
+        "id": "speech-text-crossmodal-I0229",
+        "unit": "speech-text-crossmodal",
+        "unit_name": "Connecting speech to text and language models (speech translation, spoken language understanding and speech large models)",
+        "statement": "Knowledge-intensive audio understanding can link audio entities to external knowledge bases and inject retrieved facts into prompts or prediction processes to compensate for insufficient internal model knowledge; gains depend on entity linking and knowledge ba",
+        "mechanism": "Audio entities are identified and linked, external facts are retrieved, and joint inference is performed with the audio and task inputs.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_41",
+    "packet_path": "insightpro_packets/S26_41.json",
+    "packet_sha256": "ec6da5787cbe367d051a53f0956519e34f0c85b0708a62494a0e33f983c24298",
+    "primary_domain": "deep-active-learning",
+    "problem_ids": [
+      "deep-active-learning-P0063",
+      "deep-active-learning-P0218"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "unified-domain-ie-I0310",
+        "unit": "unified-domain-ie",
+        "unit_name": "Unified information extraction and domain document mining",
+        "statement": "In patent examination, prior-art retrieval and evidence localization capabilities do not imply the ability to judge novelty or non-obviousness; claim-level stepwise evaluation can reveal this gap.",
+        "mechanism": "Separate evaluation of retrieval, evidence localization, and classification under legal standards.",
+        "verified_max_year": null
+      },
+      {
+        "id": "unified-domain-ie-I0285",
+        "unit": "unified-domain-ie",
+        "unit_name": "Unified information extraction and domain document mining",
+        "statement": "Patent application grant prediction can establish supervision by linking application text with examination metadata and improve judgments using claim structure and prior patent evidence; effectiveness requires separate evaluation by jurisdiction, time, and tec",
+        "mechanism": "Integration of application semantics, claim structure, examination metadata, and relationships with prior patents.",
+        "verified_max_year": null
+      },
+      {
+        "id": "unified-domain-ie-I0196",
+        "unit": "unified-domain-ie",
+        "unit_name": "Unified information extraction and domain document mining",
+        "statement": "For patent similarity and prior art retrieval, relations between patent components can be represented as graphs with examiner citations as supervision; alternatively, technical features, domains, and claim scope can be modeled separately and dynamically weight",
+        "mechanism": "Graph representations with citation supervision or multidimensional similarity decomposition incorporate patent content and citation topology into similarity assessment.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_42",
+    "packet_path": "insightpro_packets/S26_42.json",
+    "packet_sha256": "ea1e3f6c14ae2216cde32c9d3792ddc1ef7a59dbbc99607bc610b3a25f492819",
+    "primary_domain": "neural-text-retrieval-representation",
+    "problem_ids": [
+      "neural-text-retrieval-representation-P0180",
+      "neural-text-retrieval-representation-P0314"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "knowledge-distillation-I0116",
+        "unit": "knowledge-distillation",
+        "unit_name": "Knowledge distillation and compact student model construction",
+        "statement": "In text retrieval model distillation, transferring BERT retrieval knowledge to a structurally simple fully connected student can yield order-of-magnitude speedups; multiturn dialogue retrieval additionally requires joint distribution distillation, contrastive ",
+        "mechanism": "Soft supervision transfers similarity, contrastive learning strengthens ranking, and sparsity regularization reduces retrieval costs.",
+        "verified_max_year": null
+      },
+      {
+        "id": "grounded-open-dialogue-I0016",
+        "unit": "grounded-open-dialogue",
+        "unit_name": "Open-domain and multimodal dialogue response generation",
+        "statement": "In candidate response selection for open-domain text dialogue, fine-grained message matching and history-relevance modeling can improve ranking. Organizing single-turn base ranking, multi-turn context ranking, and candidate filtering in stages, and using high-",
+        "mechanism": "Convert contextual evidence into candidate relevance through interaction encoding, history aggregation, and staged ranking.",
+        "verified_max_year": null
+      },
+      {
+        "id": "predictive-uncertainty-dl-I0271",
+        "unit": "predictive-uncertainty-dl",
+        "unit_name": "Estimation, representation and decomposition of predictive uncertainty in deep learning",
+        "statement": "Retrieval fusion for multiple text embedding models can explicitly represent each model's input-dependent uncertainty, adaptively allocate fusion weights accordingly, and preserve uncertainty in query-document similarity to improve robustness.",
+        "mechanism": "Construct probabilistic embeddings with a post-hoc diagonal Laplace approximation, fuse them by inverse variance, and rank using a probit approximation to the Gaussian dot product.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_43",
+    "packet_path": "insightpro_packets/S26_43.json",
+    "packet_sha256": "7143ba420a0b4988e47c3f6911c09370b7b7092423b690c514f671fdeffbf977",
+    "primary_domain": "entity-recognition-typing",
+    "problem_ids": [
+      "entity-recognition-typing-P0031",
+      "entity-recognition-typing-P0013"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "cross-lingual-transfer-I0409",
+        "unit": "cross-lingual-transfer",
+        "unit_name": "Cross-lingual representation alignment and zero-shot capability transfer",
+        "statement": "Multilingual LLMs combined with machine translation, retrieval-based query augmentation, and multiple rounds of self-distillation can improve e-commerce query-product matching during cold starts without relevance annotations for the target market and yield onl",
+        "mechanism": "Translation activates cross-lingual transfer, retrieval supplements domain knowledge, and self-distillation reduces the impact of incorrect labels.",
+        "verified_max_year": null
+      },
+      {
+        "id": "unified-domain-ie-I0337",
+        "unit": "unified-domain-ie",
+        "unit_name": "Unified information extraction and domain document mining",
+        "statement": "Constructing e-commerce product schemas and attribute knowledge graphs can assign specialized agents to generate candidates, validate them, and write through constrained entry points, improving throughput and consistency at scale (AutoPKG, AttributeForge).",
+        "mechanism": "Multi-agent generation, validation, and unified writing.",
+        "verified_max_year": null
+      },
+      {
+        "id": "kg-construction-I0060",
+        "unit": "kg-construction",
+        "unit_name": "Knowledge graph construction and scholarly knowledge services / concept structure induction: taxonomy expansion and prerequisite relations",
+        "statement": "Product catalogs and customer behavior logs can generate weak supervision signals that, combined with type hierarchies and multitask models, automatically expand, clean, and organize product knowledge, reducing the cost of manual modeling for each category.",
+        "mechanism": "Distant supervision, hierarchical constraints, and MTL jointly support product knowledge classification, cleaning, and synonym discovery.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_44",
+    "packet_path": "insightpro_packets/S26_44.json",
+    "packet_sha256": "5ec951f9305196a1f3c0b0182d4fae2ed46c24f0fd5abecd3caee8854a9bc899",
+    "primary_domain": "entity-embedding-table-compression",
+    "problem_ids": [
+      "entity-embedding-table-compression-P0002",
+      "entity-embedding-table-compression-P0004"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "neural-scaling-laws-I0054",
+        "unit": "neural-scaling-laws",
+        "unit_name": "Neural scaling laws",
+        "statement": "Recommendation systems with abundant samples, where parameters are not the primary bottleneck and millisecond-level responses are required, should prioritize controlling FLOPs over parameter count; language model resource laws cannot be directly applied.",
+        "mechanism": "Samples support capacity expansion, while training compute and online latency are directly constrained by FLOPs.",
+        "verified_max_year": null
+      },
+      {
+        "id": "machine-unlearning-I0007",
+        "unit": "machine-unlearning",
+        "unit_name": "Machine unlearning",
+        "statement": "Unlearning in recommender systems must address collaborative information propagated through user interactions; jointly modeling user, item, and preference representations is necessary to remove target contributions and control their effects on other results th",
+        "mechanism": "Jointly eliminate target preferences and their effects on representations propagated through collaborative relations.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_45",
+    "packet_path": "insightpro_packets/S26_45.json",
+    "packet_sha256": "9153618901d465a1deb482e4863e7845aecc991c480e40e8b1f0a82e1112b093",
+    "primary_domain": "hard-negative-sampling-denoising",
+    "problem_ids": [
+      "hard-negative-sampling-denoising-P0066",
+      "hard-negative-sampling-denoising-P0052"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "self-supervised-visual-representation-I0153",
+        "unit": "self-supervised-visual-representation",
+        "unit_name": "Self-supervised visual representation learning (including dense video correspondence)",
+        "statement": "In contrastive learning for sentence embeddings and code retrieval, modeling global batch selection as sample permutation optimization and solving it approximately can increase the informativeness of training batches, providing a low-overhead alternative to ha",
+        "mechanism": "Optimize sample permutations to construct informative contrastive batches.",
+        "verified_max_year": null
+      },
+      {
+        "id": "deep-active-learning-I0227",
+        "unit": "deep-active-learning",
+        "unit_name": "Deep active learning",
+        "statement": "Under a limited incentive budget for explainable recommendation, prioritizing explanations of user behavior that can both reduce model uncertainty and potentially change recommendation outcomes is more effective than simply collecting more behavior labels.",
+        "mechanism": "Selecting explanations jointly based on uncertainty and influence.",
+        "verified_max_year": null
+      },
+      {
+        "id": "machine-unlearning-I0007",
+        "unit": "machine-unlearning",
+        "unit_name": "Machine unlearning",
+        "statement": "Unlearning in recommender systems must address collaborative information propagated through user interactions; jointly modeling user, item, and preference representations is necessary to remove target contributions and control their effects on other results th",
+        "mechanism": "Jointly eliminate target preferences and their effects on representations propagated through collaborative relations.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_46",
+    "packet_path": "insightpro_packets/S26_46.json",
+    "packet_sha256": "76e7f144be18b720280f94550bd11dcddd8f3391a18ffe65aa43838486cbff71",
+    "primary_domain": "table-reasoning-understanding",
+    "problem_ids": [
+      "table-reasoning-understanding-P0098",
+      "table-reasoning-understanding-P0047"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "text-to-sql-I0100",
+        "unit": "text-to-sql",
+        "unit_name": "Text-to-SQL",
+        "statement": "Natural language schema routing for extremely large databases depends on semantic alignment between queries and schemas; bidirectional description augmentation and synthetic queries approaching real-world complexity can improve candidate retrieval, but ambiguo",
+        "mechanism": "Enrich query and schema semantics, and improve candidate schema retrieval through representative synthetic data and contrastive learning.",
+        "verified_max_year": null
+      },
+      {
+        "id": "crowd-truth-inference-allocation-I0202",
+        "unit": "crowd-truth-inference-allocation",
+        "unit_name": "Crowdsourcing truth inference and annotation task allocation",
+        "statement": "In annotating complex image documents, forming a feedback loop of initial model processing, human correction, structured output, and model retraining can progressively improve performance and reduce subsequent human workload.",
+        "mechanism": "Fine-tune models using human-validated structured annotations to progressively reduce errors and human intervention.",
+        "verified_max_year": null
+      },
+      {
+        "id": "tabular-synthesis-I0029",
+        "unit": "tabular-synthesis",
+        "unit_name": "Tabular data synthesis",
+        "statement": "In heterogeneous tabular generation, cross-table pretraining through shared representations and schema conditioning can transfer knowledge from different tables to a target table with few samples, improving generation quality and downstream utility; this trans",
+        "mechanism": "Map different schema to a shared representation, condition the generative model on metadata and schema embeddings, and decode according to target-column semantics.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_47",
+    "packet_path": "insightpro_packets/S26_47.json",
+    "packet_sha256": "50d5ff6a8b892591bb178c6bea036f957c5d498d9f09f1a7567dbc69dcbae939",
+    "primary_domain": "generative-llm-rec",
+    "problem_ids": [
+      "generative-llm-rec-P0032",
+      "generative-llm-rec-P0084"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "point-cloud-representation-I0074",
+        "unit": "point-cloud-representation",
+        "unit_name": "Point cloud representation learning (static, temporal and few-shot)",
+        "statement": "Point cloud semantic segmentation in oil and gas industrial scenes faces bottlenecks from large variations in object size, pronounced concavity, and insufficient annotations, which can be addressed through synthetic data, adaptive downsampling, and context sha",
+        "mechanism": "Synthetic data supplement supervision, while scale-adaptive sampling and context sharing address complex geometry.",
+        "verified_max_year": null
+      },
+      {
+        "id": "machine-unlearning-I0166",
+        "unit": "machine-unlearning",
+        "unit_name": "Machine unlearning",
+        "statement": "Concept unlearning in generative recommendation can reassign the shared semantic IDs of target items and protect retained-item semantics through consistency regularization, reducing the influence of target concepts while maintaining recommendation utility.",
+        "mechanism": "Remaps target tokens to break shared-identifier associations and uses consistency regularization to maintain retained semantics.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_48",
+    "packet_path": "insightpro_packets/S26_48.json",
+    "packet_sha256": "c8a5a3b91ae273182fe201f0e54383f0a34316274da1944d1262882a0d999546",
+    "primary_domain": "sequential-user-modeling",
+    "problem_ids": [
+      "sequential-user-modeling-P0033",
+      "sequential-user-modeling-P0008"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "long-term-value-I0054",
+        "unit": "long-term-value",
+        "unit_name": "Long-term value: prediction and optimization of retention and value",
+        "statement": "In responsible recommendation, recommending a specific action and justified non-action should be treated as parallel decisions; when an action may be inappropriate or harmful, abstention, an alternative response, or no response can reduce risks to user interes",
+        "mechanism": "Identify risks concerning the safety, appropriateness, and user interests of recommendation actions, replace the intended recommendation with abstention or an alternative action when risks exceed acceptable levels, and c",
+        "verified_max_year": null
+      },
+      {
+        "id": "financial-nlp-llm-I0042",
+        "unit": "financial-nlp-llm",
+        "unit_name": "Financial text understanding and financial large models",
+        "statement": "NLP can lower barriers to accessing and discerning financial information by simplifying financial text, extracting key information, supporting understanding of sustainable investment, and identifying misinformation, thereby promoting financial literacy and fin",
+        "mechanism": "Improve the readability and accessibility of financial information and the ability to assess its credibility.",
+        "verified_max_year": null
+      },
+      {
+        "id": "ml-metascience-reproducibility-I0135",
+        "unit": "ml-metascience-reproducibility",
+        "unit_name": "Machine learning meta-science and reproducibility",
+        "statement": "The tasks, validity criteria, and metrics of AI benchmarks are not value-neutral, nor is their authority inherent; it is gradually constructed and naturalized through data sharing, standardization projects, and competition objectives. Documenting value assumpt",
+        "mechanism": "Making value choices in benchmark design explicit and tracing the social processes through which their authority forms makes implicit assumptions open to discussion and revision.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_49",
+    "packet_path": "insightpro_packets/S26_49.json",
+    "packet_sha256": "7b0c2081ef4f05e2f80d0314d4c4ef4177c824acd63987a1a1ac0cada5fbf0ff",
+    "primary_domain": "sequential-user-modeling",
+    "problem_ids": [
+      "sequential-user-modeling-P0033",
+      "sequential-user-modeling-P0008"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "efficient-long-context-attention-I0051",
+        "unit": "efficient-long-context-attention",
+        "unit_name": "Efficient long-context attention: sparse retention, linearization and provable approximation",
+        "statement": "Long-sequence sequential recommendation can approximate causal attention using codewords, sparse memory, or prefix statistics, reducing interaction costs to linear complexity; personalization degrades when compression or sampling disrupts item interaction stru",
+        "mechanism": "Reduce exhaustive interactions in behavioral histories through quantization, sparse access, or prefix statistics.",
+        "verified_max_year": null
+      },
+      {
+        "id": "adaptive-compute-termination-I0062",
+        "unit": "adaptive-compute-termination",
+        "unit_name": "Input-adaptive computation termination and dynamic inference",
+        "statement": "Sequential recommendation models can jointly allocate embedding dimensions, hidden dimensions, and network depth according to user histories, allowing different users to use shared submodels of different capacities and reducing computation while maintaining ac",
+        "mechanism": "Route weight slices of a shared supernetwork using user histories and skip unnecessary computation.",
+        "verified_max_year": null
+      },
+      {
+        "id": "rl-sample-complexity-I0167",
+        "unit": "rl-sample-complexity",
+        "unit_name": "Sample complexity theory of reinforcement learning",
+        "statement": "Uniformly continuous infinite-sequence RL objectives can be reduced to finite-horizon PAC learning through uniform finite-prefix truncation and lifting histories into states; when the objective is computable, the truncation length and approximate objective can",
+        "mechanism": "Control objective error using finite prefixes, lift histories into states, and construct an approximate terminal-step reward.",
+        "verified_max_year": null
+      }
+    ]
+  },
+  {
+    "case_id": "S26_50",
+    "packet_path": "insightpro_packets/S26_50.json",
+    "packet_sha256": "7e68a73ba7e76b36b8d1819e6352e91cc3b745a4d311cd243ee7b528d7e951c1",
+    "primary_domain": "ir-evaluation-reproducibility",
+    "problem_ids": [
+      "ir-evaluation-reproducibility-P0010",
+      "ir-evaluation-reproducibility-P0033"
+    ],
+    "safe_cross_insights": [
+      {
+        "id": "benchmark-validity-I0016",
+        "unit": "benchmark-validity",
+        "unit_name": "Validity and measurement methodology of benchmark evaluation",
+        "statement": "Information retrieval evaluation cannot optimize only average gains: test collection reusability is constrained by the original participating systems and interaction processes, while system performance varies with topics and reference baselines; multiple basel",
+        "mechanism": "Estimate per-topic risk relative to multiple baselines and incorporate it into ranking optimization; use leave-one-out analysis to examine test collection representativeness for new systems.",
+        "verified_max_year": null
+      },
+      {
+        "id": "figurative-language-I0199",
+        "unit": "figurative-language",
+        "unit_name": "Non-literal language: metaphor, sarcasm and humor",
+        "statement": "Refining the compound relations of a German rhetorical ontology into queryable attributes, together with attribute filtering and retrieval-augmented question answering, can provide interactive recognition and annotation support, but whether it improves accurac",
+        "mechanism": "After converting relations into attributes, use SPARQL to filter candidates and inject ontology definitions into the language model.",
+        "verified_max_year": null
+      },
+      {
+        "id": "causal-identification-I0127",
+        "unit": "causal-identification",
+        "unit_name": "Identifiability and partial identification of causal effects",
+        "statement": "In continuous-time longitudinal data with uncountably many treatment times and confounding feedback, discrete-time formulas cannot be applied directly; extensions using stochastic processes and measure theory can establish continuous-time identification formul",
+        "mechanism": "Extend g-computation, inverse probability weighting, and doubly robust formulas to continuous time.",
+        "verified_max_year": null
+      }
+    ]
+  }
+]

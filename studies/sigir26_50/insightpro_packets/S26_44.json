@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Large-scale deep recommender systems assign dense embedding vectors to every user and item, causing embedding tables to dominate parameter count, memory footprint, and compute over",
+  "cross_query": "Large-scale deep recommender systems assign dense embedding vectors to every user and item, causing embedding tables to dominate parameter count, memory footprint, and compute over",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "entity-embedding-table-compression",
+      "name": "Entity embedding table compression (recommendation feature fields and large vocabularies)",
+      "score": 1.0019,
+      "counts": {
+        "problems": 17,
+        "insights": 23,
+        "papers": 124,
+        "source_cards": 124
+      }
+    },
+    {
+      "id": "sequential-user-modeling",
+      "name": "Sequential recommendation and user behavior representation learning",
+      "score": 0.8295,
+      "counts": {
+        "problems": 95,
+        "insights": 146,
+        "papers": 750,
+        "source_cards": 749
+      }
+    },
+    {
+      "id": "efficient-model-compression",
+      "name": "Deep model compression and efficient training and inference",
+      "score": 0.6801,
+      "counts": {
+        "problems": 107,
+        "insights": 105,
+        "papers": 607,
+        "source_cards": 607
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "entity-embedding-table-compression-P0002",
+      "kind": "problem",
+      "unit": "entity-embedding-table-compression",
+      "unit_name": "Entity embedding table compression (recommendation feature fields and large vocabularies)",
+      "statement": "Storage for sparse feature embeddings in recommendation models grows continuously with the number of entities; under fixed budgets, compression, discretization, or merging categorical values loses label information, while embedding structures fixed during training struggle to adapt to changing deployment budgets, making resource constraints and prediction quality difficult to reconcile.",
+      "mechanism": "Entity count and vector dimensionality jointly determine parameter size, and new streaming entities cause storage to accumulate continuously; compression, discretization, and category merging introduce representation errors and reduce mutual information between categories and labels, while grouping search costs rise with the number of categories; embedding capacity determined under a fixed training budget creates a mismatch between representational capacity and device resources when deployment budgets change.",
+      "scope": "Recommendation and CTR models based on sparse feature embeddings and interactions, including factorization machines, streaming recommendation with continually growing entities under fixed memory budgets, on-device deployment under multiple memory budgets, and feature vocabulary compression for binary classification with millions to tens of millions of categorical values.",
+      "paper_count": 39,
+      "supporting_papers": [
+        41187,
+        48193,
+        48316,
+        48330,
+        82909,
+        137778,
+        137843,
+        139880
+      ]
+    },
+    {
+      "id": "entity-embedding-table-compression-P0004",
+      "kind": "problem",
+      "unit": "entity-embedding-table-compression",
+      "unit_name": "Entity embedding table compression (recommendation feature fields and large vocabularies)",
+      "statement": "When compressing vocabularies, embedding dimensions, or sequence encodings in language models and word/sentence representations, parameters and storage grow with vocabulary size, while capacity reduction loses semantics, word order, and syntax, and open vocabularies require additional subword storage, making compactness difficult to reconcile with coverage and downstream quality.",
+      "mechanism": "Input and output layers maintain large numbers of parameters indexed by vocabulary, and capacity reduction limits the information retained; structural differences between compositional subword inputs and whole-word outputs limit parameter reuse, while insufficient samples for low-frequency words reduce representation reliability; simple aggregation removes sequential relationships, and open vocabularies additionally require separate storage of subword vectors and composition information.",
+      "scope": "Neural language models with discrete vocabularies and full-word outputs, open-vocabulary word representation models combining word-level and subword-level representations, word and sentence embedding compression, and fixed-length encoding of variable-length word vector sequences, covering tasks such as language modeling, similarity, entity resolution, syntactic probing, and classification.",
+      "paper_count": 37,
+      "supporting_papers": [
+        884,
+        1692,
+        4209,
+        13935,
+        37665,
+        59472,
+        59688,
+        60747
+      ]
+    },
+    {
+      "id": "entity-embedding-table-compression-P0013",
+      "kind": "problem",
+      "unit": "entity-embedding-table-compression",
+      "unit_name": "Entity embedding table compression (recommendation feature fields and large vocabularies)",
+      "statement": "Multi-table embedding lookups in online recommendation primarily involve random accesses to short vectors and are constrained by read startup costs, channel concurrency, and block-read amplification, making it difficult to consistently meet low-latency requirements in small-batch real-time serving.",
+      "mechanism": "Random reads incur memory-row or storage-block startup overhead, limited channels constrain parallel access, batching increases waiting time, and inappropriate layouts and caching cause unnecessary reads and cache pollution.",
+      "scope": "Online recommendation and CTR inference that performs sparse feature lookups before executing dense networks, including environments with NVM storage and limited DRAM caches.",
+      "paper_count": 10,
+      "supporting_papers": [
+        48216,
+        48268,
+        143844,
+        170211,
+        242467,
+        297046,
+        297070,
+        307748
+      ]
+    },
+    {
+      "id": "entity-embedding-table-compression-P0015",
+      "kind": "problem",
+      "unit": "entity-embedding-table-compression",
+      "unit_name": "Entity embedding table compression (recommendation feature fields and large vocabularies)",
+      "statement": "Distributed recommendation training is constrained by the storage distribution of massive embedding tables, cross-device communication, and repeated feature/sequence processing; device load and synchronization waits are coupled, while dynamically growing entities and variable-length sequences exacerbate imbalance, limiting overall training throughput and scaling.",
+      "mechanism": "Insufficient GPU memory forces embedding parameters to be distributed across CPUs or multiple GPUs, and table placement changes joint execution costs and communication loads; repeated features in sessions and sequences repeatedly consume resources during preprocessing, lookup, pooling, and transfer; new entities disrupt static capacity allocations, and batching by sample count cannot balance the total number of sequence elements, ultimately making the critical path and slowest device the throughput bottlenecks.",
+      "scope": "Distributed training for recommendation, CTR, DLRM, and generative recommendation dominated by embedding parameters, including CPU-hosted massive embedding tables, whole-table sharding across multiple GPUs, model-parallel sparse embeddings with data-parallel dense networks, and synchronous training with multiple samples from the same session or variable-length sequences.",
+      "paper_count": 10,
+      "supporting_papers": [
+        48460,
+        48500,
+        165289,
+        182142,
+        279207,
+        282172,
+        296898,
+        297067
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "entity-embedding-table-compression-I0016",
+      "kind": "insight",
+      "unit": "entity-embedding-table-compression",
+      "unit_name": "Entity embedding table compression (recommendation feature fields and large vocabularies)",
+      "statement": "Sparse categorical/item embedding tables in recommendation models can be compressed through nonuniform capacity allocation, hash sharing, quantization, codebooks or low-rank compositions, and binarization; preserving the discriminability of important features according to frequency or importance is a common key, extreme compression degrades predictions, and compression itself does not guarantee faster retrieval (ROBE, TT-Rec, CERP/LightRec, DFM).",
+      "mechanism": "Reduce independent parameters across categories, allocate vocabulary coverage and dimensions by importance or frequency, or reuse capacity through shared indices, codebook compositions, and discrete encodings.",
+      "scope": "Recommendation retrieval/ranking, factorization machines, social recommendation, graph recommendation, and embedding tables requiring dynamic updates; gains depend on frequency estimation, hash collisions, encoding sparsity, and budget accounting, and do not cover streaming ID allocation, representation collapse mitigation, or joint model resource optimization.",
+      "paper_count": 35,
+      "supporting_papers": [
+        41187,
+        48193,
+        48316,
+        48330,
+        137778,
+        137843,
+        142726,
+        143844
+      ]
+    },
+    {
+      "id": "entity-embedding-table-compression-I0008",
+      "kind": "insight",
+      "unit": "entity-embedding-table-compression",
+      "unit_name": "Entity embedding table compression (recommendation feature fields and large vocabularies)",
+      "statement": "Word-level embedding parameters (static word vectors, language model input/output matrices, vocabularies) can be compressed through shared subwords, codebooks or low-rank compositions, quantization, distillation, and vocabulary pruning based on task contributions; allocating capacity by word frequency or contribution while retaining compositional structure is necessary to reduce parameters without degrading downstream performance (Subword reconstruction, ALONE/WEST, IIQ, Shapley vocabulary selection).",
+      "mechanism": "Shared structures, discrete or low-rank encodings, and vocabulary pruning reduce independent semantic parameters, while reconstruction, task supervision, or ICL preserves useful information.",
+      "scope": "Word-level embedding/output layers in static word representations and neural language models, suitable for large vocabularies and power-law word frequencies; vocabulary pruning depends on task objectives and contribution estimation quality, different approaches do not share the same out-of-vocabulary generalization capabilities, and excessive sharing or pruning degrades downstream performance.",
+      "paper_count": 34,
+      "supporting_papers": [
+        884,
+        1692,
+        4209,
+        13935,
+        37665,
+        59472,
+        59688,
+        62494
+      ]
+    },
+    {
+      "id": "entity-embedding-table-compression-I0022",
+      "kind": "insight",
+      "unit": "entity-embedding-table-compression",
+      "unit_name": "Entity embedding table compression (recommendation feature fields and large vocabularies)",
+      "statement": "In recommendation training dominated by embedding tables, keeping full tables on the CPU and caching active vectors according to a power law, optimizing table-to-device placement, deduplicating across stages, sharing parameters, or improving production compilation can reduce host transfers, synchronization, and memory access overhead; gains depend on access distributions, interconnect bandwidth, and implementation maturity (ScaleFreeCTR, DreamShard, RecD, PSS).",
+      "mechanism": "Reduce the amount of data actually moved and stored, and overlap parameter loading and synchronization with computation.",
+      "scope": "Recommendation training in distributed/multi-GPU and production environments, suitable for power-law accesses, highly repeated features within sessions, and high concurrency; distinct from read-only inference caching, and training speedups cannot be inferred from compression ratios alone.",
+      "paper_count": 11,
+      "supporting_papers": [
+        48460,
+        48500,
+        165289,
+        182142,
+        183498,
+        279207,
+        282172,
+        282826
+      ]
+    },
+    {
+      "id": "entity-embedding-table-compression-I0010",
+      "kind": "insight",
+      "unit": "entity-embedding-table-compression",
+      "unit_name": "Entity embedding table compression (recommendation feature fields and large vocabularies)",
+      "statement": "In online recommendation inference, arranging embeddings by co-access relationships and controlling prefetching, pre-merging small tables with multichannel pipelining, skipping hidden layers by user, eliminating padding with variable-length operators, or dynamically configuring execution streams can reduce latency and increase throughput; gains depend on access predictability, hardware parallelism, and input length distributions (Bandana, MicroRec, SkipRec, RecStream).",
+      "mechanism": "Reduce unnecessary memory accesses and computation, and reduce resource contention between requests.",
+      "scope": "Read-only recommendation inference and online serving, dependent on historical access patterns, FPGA/GPU parallelism, and concurrency levels; distinct from training-side caching or model compilation.",
+      "paper_count": 7,
+      "supporting_papers": [
+        48216,
+        48268,
+        170211,
+        297046,
+        297070,
+        307748,
+        405571
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "neural-scaling-laws-I0054",
+      "kind": "insight",
+      "unit": "neural-scaling-laws",
+      "unit_name": "Neural scaling laws",
+      "statement": "Recommendation systems with abundant samples, where parameters are not the primary bottleneck and millisecond-level responses are required, should prioritize controlling FLOPs over parameter count; language model resource laws cannot be directly applied.",
+      "mechanism": "Samples support capacity expansion, while training compute and online latency are directly constrained by FLOPs.",
+      "scope": "Large-scale, low-latency online recommendation systems.",
+      "paper_count": 1,
+      "supporting_papers": [
+        142501
+      ]
+    },
+    {
+      "id": "memorization-membership-leakage-I0170",
+      "kind": "insight",
+      "unit": "memorization-membership-leakage",
+      "unit_name": "Memorization, membership inference and extraction of training and retrieval data",
+      "statement": "When system prompts contain users' historical interactions, ICL recommender systems expose prompt-structure signals indicating whether user information is present; prompt extraction defenses struggle to eliminate this contextual membership risk.",
+      "mechanism": "Historical item-interaction encodings and ICL recommendation prompt structures are used to determine membership.",
+      "scope": "User-history contextual membership inference in LLM recommender systems, excluding membership inference for parameter training.",
+      "paper_count": 1,
+      "supporting_papers": [
+        298181
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0032",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In dynamic recommender systems, formalizing psychological effects such as exposure, reinforcement, and hedonic adaptation as composable preference-update rules enables simulation-based examination of the behavioral plausibility of preference trajectories and system metrics.",
+      "mechanism": "Psychological effects are expressed as updates to latent user vectors to simulate how feedback shapes preferences.",
+      "scope": "Synthetic item vectors and simulated environments; no real-world deployment validation yet.",
+      "paper_count": 1,
+      "supporting_papers": [
+        297107
+      ]
+    },
+    {
+      "id": "shift-estimation-monitoring-I0087",
+      "kind": "insight",
+      "unit": "shift-estimation-monitoring",
+      "unit_name": "Label-free estimation, correction and monitoring of distribution shift",
+      "statement": "Without retraining, a recommender system can align the user-conditional marginal distribution of specified item attributes with the target by adjusting internal label shifts, while preserving user preferences and engagement as much as possible.",
+      "mechanism": "Modifying the conditional item distribution in hierarchical classification.",
+      "scope": "Normative item attribute distribution alignment for existing recommender models.",
+      "paper_count": 1,
+      "supporting_papers": [
+        297764
+      ]
+    },
+    {
+      "id": "cold-start-I0058",
+      "kind": "insight",
+      "unit": "cold-start",
+      "unit_name": "Cold-start recommendation",
+      "statement": "Item retrieval during cold start in large-scale systems can organize the entire item collection into a tree and let an LLM progressively retrieve candidates along the hierarchy, reducing token consumption and computational overhead.",
+      "mechanism": "Replace processing of all text with hierarchical search over an item tree.",
+      "scope": "Efficiency optimization for LLM cold-start retrieval over large-scale item corpora.",
+      "paper_count": 1,
+      "supporting_papers": [
+        306960
+      ]
+    },
+    {
+      "id": "graph-social-cf-I0074",
+      "kind": "insight",
+      "unit": "graph-social-cf",
+      "unit_name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "statement": "In item-association-enhanced recommendation, jointly estimating item dependencies and user preferences can supplement direct interactions, but full similarity matrices are difficult to scale; localized or sparse approximations and interpreting linear autoencoder weights as continuous item similarities can control complexity while maintaining performance.",
+      "mechanism": "Supplement user preferences with co-occurrence and similarity structure, and avoid full similarity estimation through local neighborhoods, direct prediction, or sparse representations.",
+      "scope": "Item-correlation-enhanced Top-N recommendation and large-scale linear collaborative filtering; more beneficial when association evidence is stable, but does not represent causal preferences.",
+      "paper_count": 29,
+      "supporting_papers": [
+        41078,
+        41170,
+        102259,
+        138713,
+        138925,
+        140382,
+        140394,
+        140700
+      ]
+    },
+    {
+      "id": "counterfactual-recourse-I0025",
+      "kind": "insight",
+      "unit": "counterfactual-recourse",
+      "unit_name": "Counterfactual explanations and algorithmic recourse",
+      "statement": "Counterfactual explanations for recommender systems must explain ranking changes on the user or item side: sparse item-attribute perturbations can remove an item from Top-K, user-side historical candidates can be filtered to mitigate popularity bias, and explanation metrics themselves vary with recommender performance (CountER, PRINCE, ACCENT).",
+      "mechanism": "Freeze the scoring model and remove/perturb a small number of attributes and interactions according to contribution differences or preference profiles until rankings flip, controlling for recommender performance during evaluation.",
+      "scope": "Item-side and user-side counterfactuals for Top-K recommendation and graph recommendation; requires perturbable attributes or removable behavioral edges, and evaluation conclusions depend on recommender quality and the data's popularity distribution.",
+      "paper_count": 5,
+      "supporting_papers": [
+        138131,
+        296991,
+        297785,
+        301861,
+        310806
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-I0125",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "In defenses against replacement-based user profile pollution in sequential recommendation, constructing local item perturbations or worst-case embedding combinations can improve model stability against adversarial replacements at test time, but attack strength and the limits of gains remain unclear.",
+      "mechanism": "Generate replacement perturbations through neighborhood embedding sampling or gradient search for robust training.",
+      "scope": "Defense against replacement-based user profile pollution at test time; does not extend to arbitrary attacks, random perturbations, or privacy protection.",
+      "paper_count": 1,
+      "supporting_papers": [
+        297079
+      ]
+    },
+    {
+      "id": "machine-unlearning-I0007",
+      "kind": "insight",
+      "unit": "machine-unlearning",
+      "unit_name": "Machine unlearning",
+      "statement": "Unlearning in recommender systems must address collaborative information propagated through user interactions; jointly modeling user, item, and preference representations is necessary to remove target contributions and control their effects on other results through collaborative relations.",
+      "mechanism": "Jointly eliminate target preferences and their effects on representations propagated through collaborative relations.",
+      "scope": "Data or user unlearning in centralized and federated recommendation models, excluding concept-level and sensitive-attribute-level unlearning.",
+      "paper_count": 13,
+      "supporting_papers": [
+        139879,
+        168498,
+        170340,
+        179687,
+        194482,
+        197832,
+        200288,
+        203954
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-I0055",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "At the matching stage of recommendation, representing historical user behavior with multiple interest vectors rather than a single vector can reduce mixing of information from different interests and improve large-scale candidate retrieval; gains depend on the number of representations and routing quality.",
+      "mechanism": "Assign history to multiple interest representations and retrieve candidates through target-guided learning or multi-vector matching.",
+      "scope": "Large-scale candidate retrieval with diverse interests; gains are affected by the configured number of interests and routing errors.",
+      "paper_count": 24,
+      "supporting_papers": [
+        35882,
+        95483,
+        138009,
+        138847,
+        140427,
+        140774,
+        140977,
+        167119
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "41187",
+      "title": "Discrete Factorization Machines for Fast Feature-based Recommendation",
+      "year": 2018,
+      "arxiv": "1805.02232",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/41187",
+      "read_depth": "abstract",
+      "abstract_excerpt": "User and item features of side information are crucial for accurate recommendation. However, the large number of feature dimensions, e.g., usually larger than 10^7, results in expensive storage and computational cost. This prohibits fast recommendation especially on mobile applications where the computational resource is very limited. In this paper, we develop a generic feature-based recommendation model, called Disc"
+    },
+    {
+      "paper_id": "48193",
+      "title": "TT-Rec: Tensor Train Compression for Deep Learning Recommendation Models",
+      "year": 2021,
+      "arxiv": "2101.11714",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/48193",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The memory capacity of embedding tables in deep learning recommendation models (DLRMs) is increasing dramatically from tens of GBs to TBs across the industry. Given the fast growth in DLRMs, novel solutions are urgently needed, in order to enable fast and efficient DLRM innovations. At the same time, this must be done without having to exponentially increase infrastructure capacity demands. In this paper, we demonstr"
+    },
+    {
+      "paper_id": "48316",
+      "title": "Random Offset Block Embedding (ROBE) for compressed embedding tables in deep learning recommendation systems",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/48316",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Deep learning for recommendation data is one of the most pervasive and challenging AI workload in recent times. State-of-the-art recommendation models are one of the largest models matching the likes of GPT-3 and Switch Transformer. Challenges in deep learning recommendation models (DLRM) stem from learning dense embeddings for each of the categorical tokens. These embedding tables in industrial scale models can be a"
+    },
+    {
+      "paper_id": "48330",
+      "title": "Learning Compressed Embeddings for On-Device Inference",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/48330",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In deep learning, embeddings are widely used to represent categorical entities such as words, apps, and movies. An embedding layer maps each entity to a unique vector, causing the layer’s memory requirement to be proportional to the number of entities. In the recommendation domain, a given category can have hundreds of thousands of entities, and its embedding layer can take gigabytes of memory. The scale of these net"
+    },
+    {
+      "paper_id": "82909",
+      "title": "Categorical Feature Compression via Submodular Optimization",
+      "year": 2019,
+      "arxiv": "1904.13389",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/82909",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In the era of big data, learning from categorical features with very large vocabularies (e.g., 28 million for the Criteo click prediction dataset) has become a practical challenge for machine learning researchers and practitioners. We design a highly-scalable vocabulary compression algorithm that seeks to maximize the mutual information between the compressed categorical feature and the target binary labels and we fu"
+    },
+    {
+      "paper_id": "137778",
+      "title": "Binary Code based Hash Embedding for Web-scale Applications",
+      "year": 2021,
+      "arxiv": "2109.02471",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/137778",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Nowadays, deep learning models are widely adopted in web-scale applications such as recommender systems, and online advertising. In these applications, embedding learning of categorical features is crucial to the success of deep learning models. In these models, a standard method is that each categorical feature value is assigned a unique embedding vector which can be learned and optimized. Although this method can w"
+    },
+    {
+      "paper_id": "137843",
+      "title": "Learning Effective and Efficient Embedding via an Adaptively-Masked Twins-based Layer",
+      "year": 2021,
+      "arxiv": "2108.11513",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/137843",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Embedding learning for categorical features is crucial for the deep learning-based recommendation models (DLRMs). Each feature value is mapped to an embedding vector via an embedding learning process. Conventional methods configure a fixed and uniform embedding size to all feature values from the same feature field. However, such a configuration is not only sub-optimal for embedding learning but also memory costly. E"
+    },
+    {
+      "paper_id": "139880",
+      "title": "Scalable Dynamic Embedding Size Search for Streaming Recommendation",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/139880",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recommender systems typically represent users and items by learning their embeddings, which are usually set to uniform dimensions and dominate the model parameters. However, real-world recommender systems often operate in streaming recommendation scenarios, where the number of users and items continues to grow, leading to substantial storage resource consumption for these embeddings. Although a few methods attempt to"
+    },
+    {
+      "paper_id": "884",
+      "title": "Game-theoretic Vocabulary Selection via the Shapley Value and Banzhaf Index",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/884",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The input vocabulary and the representations learned are crucial to the performance of neural NLP models. Using the full vocabulary results in less explainable and more memory intensive models, with the embedding layer often constituting the majority of model parameters. It is thus common to use a smaller vocabulary to lower memory requirements and construct more interpertable models. We propose a vocabulary selectio"
+    },
+    {
+      "paper_id": "1692",
+      "title": "{S}ubword-based {C}ompact {R}econstruction of {W}ord {E}mbeddings",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1692",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The idea of subword-based word embeddings has been proposed in the literature, mainly for solving the out-of-vocabulary (OOV) word problem observed in standard word-based word embeddings. In this paper, we propose a method of reconstructing pre-trained word embeddings using subword information that can effectively represent a large number of subword embeddings in a considerably small fixed space. The key techniques o"
+    },
+    {
+      "paper_id": "4209",
+      "title": "Reusing Weights in Subword-Aware Neural Language Models",
+      "year": 2018,
+      "arxiv": "1802.08375",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/4209",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We propose several ways of reusing subword embeddings and other weights in subword-aware neural language models. The proposed techniques do not benefit a competitive character-aware model, but some of them improve the performance of syllable- and morpheme-aware models while showing significant reductions in model sizes. We discover a simple hands-on principle: in a multi-layer input embedding model, layers should be "
+    },
+    {
+      "paper_id": "13935",
+      "title": "West: Word Encoded Sequence Transducers",
+      "year": 2019,
+      "arxiv": "1811.08417",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/13935",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Most of the parameters in large vocabulary models are used in embedding layer to map categorical features to vectors and in softmax layer for classification weights. This is a bottle-neck in memory constraint on-device training applications like federated learning and on-device inference applications like automatic speech recognition (ASR). One way of compressing the embedding and softmax layers is to substitute larg"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Large-scale+deep+recommender+systems+assign+dense+embedding+vectors+to+every+user+and+item%2C+causing+embedding+tables+to+dominate+parameter+count%2C+memory+footprint%2C+and+compute+over&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/entity-embedding-table-compression/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Large-scale+deep+recommender+systems+assign+dense+embedding+vectors+to+every+user+and+item%2C+causing+embedding+tables+to+dominate+parameter+count%2C+memory+footprint%2C+and+compute+over&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "5ec951f9305196a1f3c0b0182d4fae2ed46c24f0fd5abecd3caee8854a9bc899",
+  "fetched_at": "2026-12-20T05:27:02.261610+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Large-scale deep recommender systems assign dense embedding vectors to every user and item, causing embedding tables to dominate parameter count, memory footprint, and compute over\n- Primary Domain(s): entity-embedding-table-compression (Entity embedding table compression (recommendation feature fields and large vocabularies)), sequential-user-modeling (Sequential recommendation and user behavior representation learning), efficient-model-compression (Deep model compression and efficient training and inference)\n- Packet SHA-256: 5ec951f9305196a1f3c0b0182d4fae2ed46c24f0fd5abecd3caee8854a9bc899\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [entity-embedding-table-compression-P0002] (entity-embedding-table-compression, papers=39): Storage for sparse feature embeddings in recommendation models grows continuously with the number of entities; under fixed budgets, compression, discretization, or merging categorical values loses label information, while embedding structures fixed during training struggle to adapt to changing deployment budgets, making resource constraints and prediction quality difficult to reconcile.\n  Obstacle/Mechanism: Entity count and vector dimensionality jointly determine parameter size, and new streaming entities cause storage to accumulate continuously; compression, discretization, and category merging introduce representation errors and reduce mutual information between categories and labels, while grouping search costs rise with the number of categories; embedding capacity determined under a fixed training budget creates a mismatch between representational capacity and device resources when deployment budgets change.\n- [entity-embedding-table-compression-P0004] (entity-embedding-table-compression, papers=37): When compressing vocabularies, embedding dimensions, or sequence encodings in language models and word/sentence representations, parameters and storage grow with vocabulary size, while capacity reduction loses semantics, word order, and syntax, and open vocabularies require additional subword storage, making compactness difficult to reconcile with coverage and downstream quality.\n  Obstacle/Mechanism: Input and output layers maintain large numbers of parameters indexed by vocabulary, and capacity reduction limits the information retained; structural differences between compositional subword inputs and whole-word outputs limit parameter reuse, while insufficient samples for low-frequency words reduce representation reliability; simple aggregation removes sequential relationships, and open vocabularies additionally require separate storage of subword vectors and composition information.\n- [entity-embedding-table-compression-P0013] (entity-embedding-table-compression, papers=10): Multi-table embedding lookups in online recommendation primarily involve random accesses to short vectors and are constrained by read startup costs, channel concurrency, and block-read amplification, making it difficult to consistently meet low-latency requirements in small-batch real-time serving.\n  Obstacle/Mechanism: Random reads incur memory-row or storage-block startup overhead, limited channels constrain parallel access, batching increases waiting time, and inappropriate layouts and caching cause unnecessary reads and cache pollution.\n- [entity-embedding-table-compression-P0015] (entity-embedding-table-compression, papers=10): Distributed recommendation training is constrained by the storage distribution of massive embedding tables, cross-device communication, and repeated feature/sequence processing; device load and synchronization waits are coupled, while dynamically growing entities and variable-length sequences exacerbate imbalance, limiting overall training throughput and scaling.\n  Obstacle/Mechanism: Insufficient GPU memory forces embedding parameters to be distributed across CPUs or multiple GPUs, and table placement changes joint execution costs and communication loads; repeated features in sessions and sequences repeatedly consume resources during preprocessing, lookup, pooling, and transfer; new entities disrupt static capacity allocations, and batching by sample count cannot balance the total number of sequence elements, ultimately making the critical path and slowest device the throughput bottlenecks.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [neural-scaling-laws-I0054] (from neural-scaling-laws / Neural scaling laws, papers=1): Recommendation systems with abundant samples, where parameters are not the primary bottleneck and millisecond-level responses are required, should prioritize controlling FLOPs over parameter count; language model resource laws cannot be directly applied.\n  Transferable Mechanism: Samples support capacity expansion, while training compute and online latency are directly constrained by FLOPs.\n- [memorization-membership-leakage-I0170] (from memorization-membership-leakage / Memorization, membership inference and extraction of training and retrieval data, papers=1): When system prompts contain users' historical interactions, ICL recommender systems expose prompt-structure signals indicating whether user information is present; prompt extraction defenses struggle to eliminate this contextual membership risk.\n  Transferable Mechanism: Historical item-interaction encodings and ICL recommendation prompt structures are used to determine membership.\n- [generative-llm-rec-I0032] (from generative-llm-rec / Generative recommendation and LLM-based recommendation, papers=1): In dynamic recommender systems, formalizing psychological effects such as exposure, reinforcement, and hedonic adaptation as composable preference-update rules enables simulation-based examination of the behavioral plausibility of preference trajectories and system metrics.\n  Transferable Mechanism: Psychological effects are expressed as updates to latent user vectors to simulate how feedback shapes preferences.\n- [shift-estimation-monitoring-I0087] (from shift-estimation-monitoring / Label-free estimation, correction and monitoring of distribution shift, papers=1): Without retraining, a recommender system can align the user-conditional marginal distribution of specified item attributes with the target by adjusting internal label shifts, while preserving user preferences and engagement as much as possible.\n  Transferable Mechanism: Modifying the conditional item distribution in hierarchical classification.\n- [cold-start-I0058] (from cold-start / Cold-start recommendation, papers=1): Item retrieval during cold start in large-scale systems can organize the entire item collection into a tree and let an LLM progressively retrieve candidates along the hierarchy, reducing token consumption and computational overhead.\n  Transferable Mechanism: Replace processing of all text with hierarchical search over an item tree.\n- [graph-social-cf-I0074] (from graph-social-cf / Graph collaborative filtering and social/knowledge-relation-enhanced recommendation, papers=29): In item-association-enhanced recommendation, jointly estimating item dependencies and user preferences can supplement direct interactions, but full similarity matrices are difficult to scale; localized or sparse approximations and interpreting linear autoencoder weights as continuous item similarities can control complexity while maintaining performance.\n  Transferable Mechanism: Supplement user preferences with co-occurrence and similarity structure, and avoid full similarity estimation through local neighborhoods, direct prediction, or sparse representations.\n- [counterfactual-recourse-I0025] (from counterfactual-recourse / Counterfactual explanations and algorithmic recourse, papers=5): Counterfactual explanations for recommender systems must explain ranking changes on the user or item side: sparse item-attribute perturbations can remove an item from Top-K, user-side historical candidates can be filtered to mitigate popularity bias, and explanation metrics themselves vary with recommender performance (CountER, PRINCE, ACCENT).\n  Transferable Mechanism: Freeze the scoring model and remove/perturb a small number of attributes and interactions according to contribution differences or preference profiles until rankings flip, controlling for recommender performance during evaluation.\n- [sequential-user-modeling-I0125] (from sequential-user-modeling / Sequential recommendation and user behavior representation learning, papers=1): In defenses against replacement-based user profile pollution in sequential recommendation, constructing local item perturbations or worst-case embedding combinations can improve model stability against adversarial replacements at test time, but attack strength and the limits of gains remain unclear.\n  Transferable Mechanism: Generate replacement perturbations through neighborhood embedding sampling or gradient search for robust training.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

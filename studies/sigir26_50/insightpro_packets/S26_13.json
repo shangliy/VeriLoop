@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Continual knowledge graph embedding aims to learn representations for newly arriving entities and relations while preserving prior knowledge for lifelong link prediction. Existing",
+  "cross_query": "Continual knowledge graph embedding aims to learn representations for newly arriving entities and relations while preserving prior knowledge for lifelong link prediction. Existing",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "kg-embedding-completion",
+      "name": "Knowledge graph embedding and completion",
+      "score": 1.0015,
+      "counts": {
+        "problems": 80,
+        "insights": 91,
+        "papers": 660,
+        "source_cards": 660
+      }
+    },
+    {
+      "id": "temporal-graph-forecasting",
+      "name": "Evolution modeling of dynamic graphs and temporal knowledge graphs",
+      "score": 0.6638,
+      "counts": {
+        "problems": 95,
+        "insights": 77,
+        "papers": 373,
+        "source_cards": 373
+      }
+    },
+    {
+      "id": "continual-learning",
+      "name": "Continual learning and catastrophic forgetting",
+      "score": 0.6532,
+      "counts": {
+        "problems": 196,
+        "insights": 246,
+        "papers": 1837,
+        "source_cards": 1837
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "kg-embedding-completion-P0024",
+      "kind": "problem",
+      "unit": "kg-embedding-completion",
+      "unit_name": "Knowledge graph embedding and completion",
+      "statement": "Knowledge graph embedding and fact inference struggle to balance accuracy and resource costs because compressed representations and simplified interactions omit structural and query evidence, whereas greater expressiveness increases parameter and computational overhead.",
+      "mechanism": "Low dimensionality, simplified scoring, or limited anchors cannot fully capture entity dependencies, relation directionality, and hierarchical structure, and approximation errors may spread through propagation; complex interactions and structural encoding increase resource costs.",
+      "scope": "Quality-resource trade-offs in multi-relational knowledge graph embedding, link prediction, and fact inference, including large-scale anchor-based representations and transductive and inductive scenarios.",
+      "paper_count": 89,
+      "supporting_papers": [
+        1443,
+        1566,
+        2602,
+        4340,
+        38410,
+        38540,
+        39514,
+        41304
+      ]
+    },
+    {
+      "id": "kg-embedding-completion-P0015",
+      "kind": "problem",
+      "unit": "kg-embedding-completion",
+      "unit_name": "Knowledge graph embedding and completion",
+      "statement": "Knowledge graph completion struggles to generalize to entities and relations unseen during training because fixed entity and relation parameter tables cannot cover new elements, while evidence for transfer is scattered and insufficient.",
+      "mechanism": "Training-time lookup tables cover only seen objects, leaving new entities or relations without representations that can be scored; structural, textual, ontological, and support-set evidence struggles to support both forms of extrapolation simultaneously, while pairwise structural information can collapse topologically similar but semantically different relations into identical representations.",
+      "scope": "Knowledge graph link prediction involving unseen entities, unseen relations, or both under inductive, zero-shot, and few-shot settings.",
+      "paper_count": 62,
+      "supporting_papers": [
+        2117,
+        3705,
+        32175,
+        36657,
+        38388,
+        39525,
+        45025,
+        62247
+      ]
+    },
+    {
+      "id": "kg-embedding-completion-P0027",
+      "kind": "problem",
+      "unit": "kg-embedding-completion",
+      "unit_name": "Knowledge graph embedding and completion",
+      "statement": "Sparse knowledge graph embeddings struggle to learn reliable entity and relation representations because low connectivity and insufficient relation observations leave parameters underconstrained, while distributing supervision across multiple relations further dilutes effective evidence.",
+      "mechanism": "Limited facts are insufficient to determine entity semantics and relational patterns, and increasing the number of relation types further reduces the supervision available to each parameter group.",
+      "scope": "Representation and completion of multi-relational knowledge graphs with sparse connectivity, missing facts, or insufficient relation observations.",
+      "paper_count": 44,
+      "supporting_papers": [
+        26643,
+        26814,
+        36590,
+        39518,
+        42741,
+        60391,
+        60798,
+        62196
+      ]
+    },
+    {
+      "id": "kg-embedding-completion-P0125",
+      "kind": "problem",
+      "unit": "kg-embedding-completion",
+      "unit_name": "Knowledge graph embedding and completion",
+      "statement": "Multimodal knowledge graph link prediction struggles to reliably fuse complementary structural, image, and text evidence and to scale to newly added modalities at low complexity because modality quality and semantics are inconsistent.",
+      "mechanism": "Gaps between modality representations and differences in reliability make contributions difficult to assess, allowing noise and conflicts to contaminate prediction; increasing the number of modalities expands fusion interactions and parameter design, while fixed architectures limit extensibility.",
+      "scope": "Multimodal knowledge graph completion and link prediction with entity images, text, and structural information.",
+      "paper_count": 35,
+      "supporting_papers": [
+        6078,
+        16837,
+        27714,
+        28292,
+        36845,
+        38811,
+        64547,
+        69815
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "kg-embedding-completion-I0015",
+      "kind": "insight",
+      "unit": "kg-embedding-completion",
+      "unit_name": "Knowledge graph embedding and completion",
+      "statement": "In binary knowledge graph completion, enhanced representations and scoring, adapted training constraints, or the introduction of logical evidence can all improve fact discrimination; local margin mismatch can be alleviated by adaptive constraints, and rule supervision can help supplement evidence under structural sparsity, but the benefit is limited by evidence quality.",
+      "mechanism": "Enhance entity-relation interactions and contextual representations, while matching training constraints to fact structure to improve the separability of positive and negative facts.",
+      "scope": "Binary knowledge graph link prediction and fact judgment; rule supervision requires trustworthy and instantiable rules, and increased expressive power does not automatically guarantee prediction gains.",
+      "paper_count": 149,
+      "supporting_papers": [
+        662,
+        1443,
+        1444,
+        1566,
+        2027,
+        2602,
+        4246,
+        4340
+      ]
+    },
+    {
+      "id": "kg-embedding-completion-I0037",
+      "kind": "insight",
+      "unit": "kg-embedding-completion",
+      "unit_name": "Knowledge graph embedding and completion",
+      "statement": "In knowledge graph completion with textual or visual evidence, fusing auxiliary modalities with structure and adopting structure-aware contrastive training can enhance candidate discrimination; the benefit depends on evidence matching and sample quality, while subgraph batches can also alleviate unequal entity frequencies.",
+      "mechanism": "Convert auxiliary observations and relational context into evidence for fact scoring, and strengthen the discrimination of difficult candidates through structure-aware sampling and contrastive supervision.",
+      "scope": "Link prediction and triple classification with textual or visual evidence; missing modalities, evidence mismatch, and false-negative samples limit performance.",
+      "paper_count": 87,
+      "supporting_papers": [
+        882,
+        929,
+        2613,
+        3330,
+        3705,
+        4149,
+        5049,
+        6078
+      ]
+    },
+    {
+      "id": "kg-embedding-completion-I0009",
+      "kind": "insight",
+      "unit": "kg-embedding-completion",
+      "unit_name": "Knowledge graph embedding and completion",
+      "statement": "Knowledge graph completion for unseen entities during training, including long-tail unseen entities in semi-inductive settings, can use adjacency structure, textual descriptions, or shared local patterns in place of entity-specific embeddings; the benefit depends on the test evidence, the connectivity conditions between the training and test graphs, and the connectivity sparsity, structural context, and amount of textual information of unseen entities.",
+      "mechanism": "Reuse neighbor aggregation, description mapping, local rules, or graph encoding to reduce prediction dependence on fixed entity-identity parameters.",
+      "scope": "Open-world and inductive completion for unseen entities; performance is limited when relations are also unseen, the graph is disconnected, or local structure is insufficient, and this is distinct from tasks in which both entities and relations are unseen.",
+      "paper_count": 49,
+      "supporting_papers": [
+        19518,
+        32175,
+        36657,
+        39525,
+        39930,
+        64114,
+        67140,
+        68015
+      ]
+    },
+    {
+      "id": "kg-embedding-completion-I0034",
+      "kind": "insight",
+      "unit": "kg-embedding-completion",
+      "unit_name": "Knowledge graph embedding and completion",
+      "statement": "Knowledge graph completion for unseen relations during training can transfer knowledge from support facts, relation semantics, or entity-pair paths; few-shot performance depends on the actual contribution of support examples, while zero-shot performance depends on available and matching structural or semantic evidence.",
+      "mechanism": "Use support-example matching, relation adaptation, or semantic and path transfer to replace sufficient training supervision for the target relation.",
+      "scope": "Few-shot new-relation and zero-shot relation prediction; semantic mismatch, insufficient path coverage, noise, and entity sparsity limit performance.",
+      "paper_count": 39,
+      "supporting_papers": [
+        2117,
+        38388,
+        42741,
+        45025,
+        59351,
+        60391,
+        60701,
+        60798
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "scalable-guaranteed-clustering-I0230",
+      "kind": "insight",
+      "unit": "scalable-guaranteed-clustering",
+      "unit_name": "Scalable clustering with approximation guarantees",
+      "statement": "Sequentially arriving, related unsupervised spectral clustering tasks can share knowledge bases of cluster centers, orthogonal bases, and feature embeddings to continually learn new tasks without revisiting historical raw data.",
+      "mechanism": "Running statistics, shared representations, task encoding, and alternating optimization.",
+      "scope": "Lifelong spectral clustering with sequentially arriving tasks that share latent structure.",
+      "paper_count": 2,
+      "supporting_papers": [
+        44676,
+        420789
+      ]
+    },
+    {
+      "id": "entity-alignment-integration-I0071",
+      "kind": "insight",
+      "unit": "entity-alignment-integration",
+      "unit_name": "Entity alignment and heterogeneous data integration",
+      "statement": "The same entity across data sources can be represented uniformly by creating a fused entity while preserving the original data, allowing entity fusion to support both unified access and data provenance.",
+      "mechanism": "Use newly created fused entities to hold unified results while retaining original entities and provenance relations.",
+      "scope": "Cross-source entity fusion, provenance, and multimodal knowledge graph fusion, focusing on post-fusion representations and preservation of sources.",
+      "paper_count": 1,
+      "supporting_papers": [
+        430530
+      ]
+    },
+    {
+      "id": "unpaired-timbre-transfer-I0081",
+      "kind": "insight",
+      "unit": "unpaired-timbre-transfer",
+      "unit_name": "Timbre and style transfer without paired data (voice conversion and musical timbre transfer)",
+      "statement": "In voice conversion systems with limited data, replaying old or pseudo samples during fine-tuning for newly added target speakers after pretraining can continuously expand the target-speaker set while preserving conversion performance for existing targets.",
+      "mechanism": "Learn target-identity injection during pretraining and suppress forgetting of old target knowledge through replay during continual fine-tuning.",
+      "scope": "The core issue is catastrophic forgetting when expanding the target-speaker set.",
+      "paper_count": 1,
+      "supporting_papers": [
+        149439
+      ]
+    },
+    {
+      "id": "kg-construction-I0001",
+      "kind": "insight",
+      "unit": "kg-construction",
+      "unit_name": "Knowledge graph construction and scholarly knowledge services / concept structure induction: taxonomy expansion and prerequisite relations",
+      "statement": "In concept classification supported by an existing category hierarchy, jointly learning shared representations of entities and categories and using ancestor relations can improve concept classification and dataless hierarchical classification.",
+      "mechanism": "Incorporate entities, categories, and hierarchically weighted ancestor information into context prediction.",
+      "scope": "Knowledge base concept classification with a category DAG, entity annotations, and document context.",
+      "paper_count": 1,
+      "supporting_papers": [
+        306750
+      ]
+    },
+    {
+      "id": "kg-grounded-qa-I0138",
+      "kind": "insight",
+      "unit": "kg-grounded-qa",
+      "unit_name": "Knowledge graph question answering and knowledge-graph-enhanced language models",
+      "statement": "In continual reasoning over heterogeneous structured knowledge, decoupling shared schema filtering from task-specific query construction and replaying schema and query structure knowledge can promote cross-task transfer and mitigate catastrophic forgetting with a fixed number of tunable parameters.",
+      "mechanism": "Decouple schema filtering and query construction, preserving prior knowledge through dual-view replay and structural pseudo-data.",
+      "scope": "Continually arriving heterogeneous structured query tasks; depends on shared structural representations and replay coverage.",
+      "paper_count": 1,
+      "supporting_papers": [
+        191033
+      ]
+    },
+    {
+      "id": "temporal-graph-forecasting-I0127",
+      "kind": "insight",
+      "unit": "temporal-graph-forecasting",
+      "unit_name": "Evolution modeling of dynamic graphs and temporal knowledge graphs",
+      "statement": "Drifting entities in dynamic knowledge graphs can be completed by incrementally generating embeddings and predicting their links to existing entities, thereby avoiding retraining the entire knowledge graph.",
+      "mechanism": "Generate and incorporate embeddings for drifting entities, then perform incremental link prediction.",
+      "scope": "Dynamic knowledge graphs with entity drift; no predefined drift time or rule is required.",
+      "paper_count": 1,
+      "supporting_papers": [
+        431969
+      ]
+    },
+    {
+      "id": "private-data-release-I0125",
+      "kind": "insight",
+      "unit": "private-data-release",
+      "unit_name": "Private data release: synthetic data generation and release of queries, streams and graph statistics",
+      "statement": "Large language model pretraining on encrypted-entity synthetic data can preserve entity consistency and relational knowledge, enabling the model to learn ciphertext relations and authorized users to recover sensitive outputs.",
+      "mechanism": "Use deterministic entity encryption and entity-graph-guided relational question-answer generation.",
+      "scope": "Encrypted-entity synthetic question answering and domain continual pretraining; distinct from removing sensitive entities.",
+      "paper_count": 1,
+      "supporting_papers": [
+        164681
+      ]
+    },
+    {
+      "id": "fl-data-heterogeneity-I0055",
+      "kind": "insight",
+      "unit": "fl-data-heterogeneity",
+      "unit_name": "Federated optimization and personalization under data heterogeneity",
+      "statement": "Federated knowledge graph embedding can align entity and relation representations for collaboration; aggregating only relation embeddings while retaining entity embeddings can further reduce entity privacy exposure and communication volume.",
+      "mechanism": "Share relation embeddings for cross-graph alignment, and use set intersection and secure aggregation to hide membership and updates.",
+      "scope": "Decentralized link prediction and triple classification for private knowledge graphs from different domains or clients.",
+      "paper_count": 4,
+      "supporting_papers": [
+        64812,
+        137965,
+        377795,
+        432338
+      ]
+    },
+    {
+      "id": "continual-learning-I0070",
+      "kind": "insight",
+      "unit": "continual-learning",
+      "unit_name": "Continual learning and catastrophic forgetting",
+      "statement": "In continual graph representation learning, protecting semantic components or topological contributions and restricting updates to relevant representations and parameters can reduce interference from unrelated new knowledge with old graph knowledge.",
+      "mechanism": "Limiting interference of new knowledge updates with historical representations through semantic disentanglement, conditional attention, gradient masks, or topology-aware parameter protection.",
+      "scope": "Continual graph representation learning for knowledge graph link prediction and information network node classification; this does not support extension to user-item recommendation or open temporal graph class evolution.",
+      "paper_count": 9,
+      "supporting_papers": [
+        39637,
+        70277,
+        96678,
+        98231,
+        169276,
+        169438,
+        282687,
+        376129
+      ]
+    },
+    {
+      "id": "kg-grounded-qa-I0090",
+      "kind": "insight",
+      "unit": "kg-grounded-qa",
+      "unit_name": "Knowledge graph question answering and knowledge-graph-enhanced language models",
+      "statement": "In interpreting pretrained language model representations, knowledge graphs can help identify semantic regions in BERT's contextual embedding space that correspond to explicit ontology concepts, thereby providing concept-level attribution for latent representations.",
+      "mechanism": "Discover vector regions through link prediction, then learn their correspondence with ontology concepts.",
+      "scope": "Latent-space attribution and ontology-based conceptual interpretation of BERT contextual word embeddings; not equivalent to faithfulness of explanations for question-answering decisions.",
+      "paper_count": 1,
+      "supporting_papers": [
+        140920
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "1443",
+      "title": "Adaptive Convolution for Multi-Relational Learning",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1443",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We consider the problem of learning distributed representations for entities and relations of multi-relational data so as to predict missing links therein. Convolutional neural networks have recently shown their superiority for this problem, bringing increased model expressiveness while remaining parameter efficient. Despite the success, previous convolution designs fail to model full interactions between input entit"
+    },
+    {
+      "paper_id": "1566",
+      "title": "A Capsule Network-based Embedding Model for Knowledge Graph Completion and Search Personalization",
+      "year": 2019,
+      "arxiv": "1808.04122",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1566",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In this paper, we introduce an embedding model, named CapsE, exploring a capsule network to model relationship triples (subject, relation, object). Our CapsE represents each triple as a 3-column matrix where each column vector represents the embedding of an element in the triple. This 3-column matrix is then fed to a convolution layer where multiple filters are operated to generate different feature maps. These featu"
+    },
+    {
+      "paper_id": "2602",
+      "title": "S peed E : E uclidean Geometric Knowledge Graph Embedding Strikes Back",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2602",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Geometric knowledge graph embedding models (gKGEs) have shown great potential for knowledge graph completion (KGC), i.e., automatically predicting missing triples. However, contemporary gKGEs require high embedding dimensionalities or complex embedding spaces for good KGC performance, drastically limiting their space and time efficiency. Facing these challenges, we propose SpeedE, a lightweight Euclidean gKGE that (1"
+    },
+    {
+      "paper_id": "4340",
+      "title": "A Novel Embedding Model for Knowledge Base Completion Based on Convolutional Neural Network",
+      "year": 2018,
+      "arxiv": "1712.02121",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/4340",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In this paper, we propose a novel embedding model, named ConvKB, for knowledge base completion. Our model ConvKB advances state-of-the-art models by employing a convolutional neural network, so that it can capture global relationships and transitional characteristics between entities and relations in knowledge bases. In ConvKB, each triple (head entity, relation, tail entity) is represented as a 3-column matrix where"
+    },
+    {
+      "paper_id": "38410",
+      "title": "Learning Multi-Granularity and Adaptive Representation for Knowledge Graph Reasoning",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/38410",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Knowledge graph reasoning (KGR) aims to infer new factual triples from existing knowledge graphs (KGs). Recently, a new category of methods, possessing both transductive and inductive reasoning capabilities, has been proposed to tackle this task via learning entity-independent representations from local neighboring structures. However, these methods are plagued by inefficiency issues and they exclusively capture evid"
+    },
+    {
+      "paper_id": "38540",
+      "title": "CPa-WAC: Constellation Partitioning-based Scalable Weighted Aggregation Composition for Knowledge Graph Embedding",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/38540",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Scalability and training time are crucial for any graph neural network model processing a knowledge graph (KG). While partitioning knowledge graphs helps reduce the training time, the prediction accuracy reduces significantly compared to training the model on the whole graph. In this paper, we propose CPa-WAC: a lightweight architecture that incorporates graph convolutional networks and modularity maximization-based "
+    },
+    {
+      "paper_id": "39514",
+      "title": "MEIM: Multi-partition Embedding Interaction Beyond Block Term Format for Efficient and Expressive Link Prediction",
+      "year": 2022,
+      "arxiv": "2209.15597",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/39514",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Knowledge graph embedding aims to predict the missing relations between entities in knowledge graphs. Tensor-decomposition-based models, such as ComplEx, provide a good trade-off between efficiency and expressiveness, that is crucial because of the large size of real world knowledge graphs. The recent multi-partition embedding interaction (MEI) model subsumes these models by using the block term tensor format and pro"
+    },
+    {
+      "paper_id": "41304",
+      "title": "Translating Embeddings for Knowledge Graph Completion with Relation Attention Mechanism",
+      "year": 2018,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/41304",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Knowledge graph embedding is an essential problem in knowledge extraction. Recently, translation based embedding models (e.g., TransE) have received increasingly attentions. These methods try to interpret the relations among entities as translations from head entity to tail entity and achieve promising performance on knowledge graph completion. Previous researchers attempt to transform the entity embedding concerning"
+    },
+    {
+      "paper_id": "2117",
+      "title": "Few-shot Knowledge Graph Relational Reasoning via Subgraph Adaptation",
+      "year": 2024,
+      "arxiv": "2406.15507",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2117",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Few-shot Knowledge Graph (KG) Relational Reasoning aims to predict unseen triplets (i.e., query triplets) for rare relations in KGs, given only several triplets of these relations as references (i.e., support triplets). This task has gained significant traction due to the widespread use of knowledge graphs in various natural language processing applications. Previous approaches have utilized meta-training methods and"
+    },
+    {
+      "paper_id": "3705",
+      "title": "S t ATIK : Structure and Text for Inductive Knowledge Graph Completion",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3705",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Knowledge graphs (KGs) often represent knowledge bases that are incomplete. Machine learning models can alleviate this by helping automate graph completion. Recently, there has been growing interest in completing knowledge bases that are dynamic, where previously unseen entities may be added to the KG with many missing links. In this paper, we present \\textbfStATIK--\\textbfStructure \\textbfAnd \\textbfText for \\textbf"
+    },
+    {
+      "paper_id": "32175",
+      "title": "Inductive Relation Prediction from Relational Paths and Context with Hierarchical Transformers",
+      "year": 2023,
+      "arxiv": "2304.00215",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/32175",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Relation prediction on knowledge graphs (KGs) is a key research topic. Dominant embedding-based methods mainly focus on the transductive setting and lack the inductive ability to generalize to new entities for inference. Existing methods for inductive reasoning mostly mine the connections between entities, i.e., relational paths, without considering the nature of head and tail entities contained in the relational con"
+    },
+    {
+      "paper_id": "36657",
+      "title": "Knowledge Transfer for Out-of-Knowledge-Base Entities : A Graph Neural Network Approach",
+      "year": 2017,
+      "arxiv": "1706.05674",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36657",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Knowledge base completion (KBC) aims to predict missing information in a knowledge base.In this paper, we address the out-of-knowledge-base (OOKB) entity problem in KBC:how to answer queries concerning test entities not observed at training time. Existing embedding-based KBC models assume that all test entities are available at training time, making it unclear how to obtain embeddings for new entities without costly "
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Continual+knowledge+graph+embedding+aims+to+learn+representations+for+newly+arriving+entities+and+relations+while+preserving+prior+knowledge+for+lifelong+link+prediction.+Existing&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/kg-embedding-completion/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Continual+knowledge+graph+embedding+aims+to+learn+representations+for+newly+arriving+entities+and+relations+while+preserving+prior+knowledge+for+lifelong+link+prediction.+Existing&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "28ec8cc00d90804b652558fd5fdb0224988eff3e8f580d32416ebcfb141c6969",
+  "fetched_at": "2026-12-20T05:26:27.913160+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Continual knowledge graph embedding aims to learn representations for newly arriving entities and relations while preserving prior knowledge for lifelong link prediction. Existing\n- Primary Domain(s): kg-embedding-completion (Knowledge graph embedding and completion), temporal-graph-forecasting (Evolution modeling of dynamic graphs and temporal knowledge graphs), continual-learning (Continual learning and catastrophic forgetting)\n- Packet SHA-256: 28ec8cc00d90804b652558fd5fdb0224988eff3e8f580d32416ebcfb141c6969\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [kg-embedding-completion-P0024] (kg-embedding-completion, papers=89): Knowledge graph embedding and fact inference struggle to balance accuracy and resource costs because compressed representations and simplified interactions omit structural and query evidence, whereas greater expressiveness increases parameter and computational overhead.\n  Obstacle/Mechanism: Low dimensionality, simplified scoring, or limited anchors cannot fully capture entity dependencies, relation directionality, and hierarchical structure, and approximation errors may spread through propagation; complex interactions and structural encoding increase resource costs.\n- [kg-embedding-completion-P0015] (kg-embedding-completion, papers=62): Knowledge graph completion struggles to generalize to entities and relations unseen during training because fixed entity and relation parameter tables cannot cover new elements, while evidence for transfer is scattered and insufficient.\n  Obstacle/Mechanism: Training-time lookup tables cover only seen objects, leaving new entities or relations without representations that can be scored; structural, textual, ontological, and support-set evidence struggles to support both forms of extrapolation simultaneously, while pairwise structural information can collapse topologically similar but semantically different relations into identical representations.\n- [kg-embedding-completion-P0027] (kg-embedding-completion, papers=44): Sparse knowledge graph embeddings struggle to learn reliable entity and relation representations because low connectivity and insufficient relation observations leave parameters underconstrained, while distributing supervision across multiple relations further dilutes effective evidence.\n  Obstacle/Mechanism: Limited facts are insufficient to determine entity semantics and relational patterns, and increasing the number of relation types further reduces the supervision available to each parameter group.\n- [kg-embedding-completion-P0125] (kg-embedding-completion, papers=35): Multimodal knowledge graph link prediction struggles to reliably fuse complementary structural, image, and text evidence and to scale to newly added modalities at low complexity because modality quality and semantics are inconsistent.\n  Obstacle/Mechanism: Gaps between modality representations and differences in reliability make contributions difficult to assess, allowing noise and conflicts to contaminate prediction; increasing the number of modalities expands fusion interactions and parameter design, while fixed architectures limit extensibility.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [scalable-guaranteed-clustering-I0230] (from scalable-guaranteed-clustering / Scalable clustering with approximation guarantees, papers=2): Sequentially arriving, related unsupervised spectral clustering tasks can share knowledge bases of cluster centers, orthogonal bases, and feature embeddings to continually learn new tasks without revisiting historical raw data.\n  Transferable Mechanism: Running statistics, shared representations, task encoding, and alternating optimization.\n- [entity-alignment-integration-I0071] (from entity-alignment-integration / Entity alignment and heterogeneous data integration, papers=1): The same entity across data sources can be represented uniformly by creating a fused entity while preserving the original data, allowing entity fusion to support both unified access and data provenance.\n  Transferable Mechanism: Use newly created fused entities to hold unified results while retaining original entities and provenance relations.\n- [unpaired-timbre-transfer-I0081] (from unpaired-timbre-transfer / Timbre and style transfer without paired data (voice conversion and musical timbre transfer), papers=1): In voice conversion systems with limited data, replaying old or pseudo samples during fine-tuning for newly added target speakers after pretraining can continuously expand the target-speaker set while preserving conversion performance for existing targets.\n  Transferable Mechanism: Learn target-identity injection during pretraining and suppress forgetting of old target knowledge through replay during continual fine-tuning.\n- [kg-construction-I0001] (from kg-construction / Knowledge graph construction and scholarly knowledge services / concept structure induction: taxonomy expansion and prerequisite relations, papers=1): In concept classification supported by an existing category hierarchy, jointly learning shared representations of entities and categories and using ancestor relations can improve concept classification and dataless hierarchical classification.\n  Transferable Mechanism: Incorporate entities, categories, and hierarchically weighted ancestor information into context prediction.\n- [kg-grounded-qa-I0138] (from kg-grounded-qa / Knowledge graph question answering and knowledge-graph-enhanced language models, papers=1): In continual reasoning over heterogeneous structured knowledge, decoupling shared schema filtering from task-specific query construction and replaying schema and query structure knowledge can promote cross-task transfer and mitigate catastrophic forgetting with a fixed number of tunable parameters.\n  Transferable Mechanism: Decouple schema filtering and query construction, preserving prior knowledge through dual-view replay and structural pseudo-data.\n- [temporal-graph-forecasting-I0127] (from temporal-graph-forecasting / Evolution modeling of dynamic graphs and temporal knowledge graphs, papers=1): Drifting entities in dynamic knowledge graphs can be completed by incrementally generating embeddings and predicting their links to existing entities, thereby avoiding retraining the entire knowledge graph.\n  Transferable Mechanism: Generate and incorporate embeddings for drifting entities, then perform incremental link prediction.\n- [private-data-release-I0125] (from private-data-release / Private data release: synthetic data generation and release of queries, streams and graph statistics, papers=1): Large language model pretraining on encrypted-entity synthetic data can preserve entity consistency and relational knowledge, enabling the model to learn ciphertext relations and authorized users to recover sensitive outputs.\n  Transferable Mechanism: Use deterministic entity encryption and entity-graph-guided relational question-answer generation.\n- [fl-data-heterogeneity-I0055] (from fl-data-heterogeneity / Federated optimization and personalization under data heterogeneity, papers=4): Federated knowledge graph embedding can align entity and relation representations for collaboration; aggregating only relation embeddings while retaining entity embeddings can further reduce entity privacy exposure and communication volume.\n  Transferable Mechanism: Share relation embeddings for cross-graph alignment, and use set intersection and secure aggregation to hide membership and updates.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Off-policy evaluation enables ranking and recommendation systems to be assessed from logged bandit feedback without costly online experiments. Self-normalised inverse propensity sc",
+  "cross_query": "Off-policy evaluation enables ranking and recommendation systems to be assessed from logged bandit feedback without costly online experiments. Self-normalised inverse propensity sc",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "off-policy-value-rl",
+      "name": "Offline and off-policy value learning",
+      "score": 1.001,
+      "counts": {
+        "problems": 182,
+        "insights": 198,
+        "papers": 988,
+        "source_cards": 988
+      }
+    },
+    {
+      "id": "off-policy-evaluation",
+      "name": "Off-policy evaluation",
+      "score": 0.9707,
+      "counts": {
+        "problems": 36,
+        "insights": 21,
+        "papers": 265,
+        "source_cards": 265
+      }
+    },
+    {
+      "id": "partial-feedback-bandits",
+      "name": "Partial-feedback bandits: regret minimization and winner identification",
+      "score": 0.8167,
+      "counts": {
+        "problems": 150,
+        "insights": 170,
+        "papers": 1159,
+        "source_cards": 1159
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "off-policy-value-rl-P0040",
+      "kind": "problem",
+      "unit": "off-policy-value-rl",
+      "unit_name": "Offline and off-policy value learning",
+      "statement": "Offline value learning on fixed data produces extrapolative overestimation for actions outside data coverage. Collapse of differences among ensemble members also miscalibrates uncertainty estimates, and errors propagated through bootstrapping lead to degraded policy performance or learning failure.",
+      "mechanism": "The policy and data distributions are mismatched, actions outside data coverage lack supervision, and value bootstrapping repeatedly amplifies estimation errors. Shared pessimistic targets suppress ensemble members' errors and differences, leaving ensemble variance uncalibrated while values outside data coverage remain overly optimistic.",
+      "scope": "Offline value estimation and pessimistic policy optimization on fixed transition data, including uncertainty estimation with Q-function ensembles.",
+      "paper_count": 161,
+      "supporting_papers": [
+        16426,
+        17513,
+        19911,
+        28291,
+        36177,
+        42871,
+        44802,
+        74388
+      ]
+    },
+    {
+      "id": "off-policy-value-rl-P0327",
+      "kind": "problem",
+      "unit": "off-policy-value-rl",
+      "unit_name": "Offline and off-policy value learning",
+      "statement": "Deep value networks exhibit unstable training under continually changing bootstrapped targets: errors are amplified by bootstrapping and maximization, target switches cause loss landscape mismatch, and similar states receive updates in inconsistent directions, leading to fluctuations, slow convergence, poor generalization, reduced plasticity, and limited sample efficiency.",
+      "mechanism": "Function approximation errors propagate through bootstrapping and are amplified by maximization, while random minibatches produce high-variance updates. Nonstationary targets change the loss landscape, and gradient scales and Hessian condition numbers fluctuate during training. After periodic target network switches, momentum and second moments accumulated under old targets become mismatched. Target updates that are too slow cause staleness, whereas overly fast updates weaken bootstrapping stability, and parameter-level consistency constraints are stronger than required for functional equivalence.",
+      "scope": "DQL and off-policy actor-critic critics using bootstrapped targets, experience replay, or target networks, covering discrete and continuous control and proprioceptive and visual inputs.",
+      "paper_count": 50,
+      "supporting_papers": [
+        36050,
+        37567,
+        80906,
+        81266,
+        81766,
+        81788,
+        82400,
+        84175
+      ]
+    },
+    {
+      "id": "off-policy-value-rl-P0036",
+      "kind": "problem",
+      "unit": "off-policy-value-rl",
+      "unit_name": "Offline and off-policy value learning",
+      "statement": "The sampling distribution of off-policy experience replay struggles to match learning needs as the current policy and value estimates change: sample utility continually changes, and historical behavior distributions deviate from the current policy, causing wasted updates, distorted gradients, and unstable training.",
+      "mechanism": "Sample utility changes with the training state, making fixed sampling rules difficult to adapt, while buffer size and reward nonstationarity further complicate assessment. Behavior policies change over time, and the replay distribution gradually becomes unrepresentative of the current policy.",
+      "scope": "Off-policy DRL using buffers of historical transitions, including updates to parameterized policies.",
+      "paper_count": 47,
+      "supporting_papers": [
+        27441,
+        37777,
+        38785,
+        43017,
+        83396,
+        85525,
+        85527,
+        85647
+      ]
+    },
+    {
+      "id": "off-policy-value-rl-P0092",
+      "kind": "problem",
+      "unit": "off-policy-value-rl",
+      "unit_name": "Offline and off-policy value learning",
+      "statement": "Policy error and sample complexity guarantees for offline and hybrid reinforcement learning struggle to adapt to data coverage, instance structure, and function approximation assumptions: uniform worst-case bounds obscure fast learning enabled by gaps, local coverage, and a small number of relevant states, while maintaining guarantees and characterizing information lower bounds remain difficult under missing coverage, average rewards, or general function approximation.",
+      "mechanism": "Regions required by the target policy may contain no samples, while online density ratio learning requires obtaining coverage first. Average value errors do not distinguish whether greedy actions change, and uniform concentrability and coverage bounds ignore differences in visitation distributions and local errors.",
+      "scope": "Theory of batch, online, and hybrid reinforcement learning under uncertain coverage conditions, including discounted MDPs with independent samples generated by a fixed behavior policy.",
+      "paper_count": 38,
+      "supporting_papers": [
+        43900,
+        44778,
+        73765,
+        83411,
+        86926,
+        87050,
+        87697,
+        95792
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "off-policy-value-rl-I0104-s6",
+      "kind": "insight",
+      "unit": "off-policy-value-rl",
+      "unit_name": "Offline and off-policy value learning",
+      "statement": "In standard offline control with fixed data, there are three approaches to suppressing out-of-distribution bootstrapping errors: constraining policies to remain close to behavior support, pessimistically lowering unreliable values, and using uncertainty models or dynamics priors for reliable local generalization. Stronger constraints improve safety but make it harder to outperform the behavior policy (BEAR, CRR, RAMBO, HJB derivative constraints).",
+      "mechanism": "Restrict extrapolation at the levels of policy generation, value backups, or model rollout. Model-free approaches rely on support constraints, behavior regularization, pessimistic or conservative values, and in-data updates. Model-based approaches align model training with policy objectives and then constrain dynamics and values using uncertainty penalties, adversarial models, model losses weighted by state-action distribution ratios, or continuous-time HJB derivative consistency, preventing error accumulation through bootstrapping.",
+      "scope": "Offline policy optimization and model-based offline policy evaluation with no additional interaction and standard state inputs, primarily continuous control, including model-free and model-based approaches and explicit and implicit policies. Excludes separately listed settings such as vision, language, medicine, recommendation, preference feedback, observation perturbations, and multiple deployments. Model-based gains depend on models and data coverage; HJB constraints require credible continuous-time dynamics priors; overly strong constraints sacrifice policy improvement.",
+      "paper_count": 137,
+      "supporting_papers": [
+        16426,
+        17513,
+        36177,
+        38579,
+        38697,
+        39715,
+        42871,
+        43900
+      ]
+    },
+    {
+      "id": "off-policy-value-rl-I0014",
+      "kind": "insight",
+      "unit": "off-policy-value-rl",
+      "unit_name": "Offline and off-policy value learning",
+      "statement": "Stable improvement in continuous-action off-policy Actor-Critic requires jointly controlling replay correlations, target drift, bootstrapping overestimation, and policy changes; replay, target networks, double Q, delayed updates, and maximum-entropy objectives can be combined, but stability, exploration, and improvement speed involve tradeoffs.",
+      "mechanism": "Reduce sample correlations, target drift, bootstrapping overestimation, and policy update magnitudes.",
+      "scope": "model-free deep off-policy Actor-Critic with continuous states and actions; the effects of specific combinations depend on the task and hyperparameters.",
+      "paper_count": 95,
+      "supporting_papers": [
+        3702,
+        17614,
+        27441,
+        36890,
+        37567,
+        37777,
+        38699,
+        38785
+      ]
+    },
+    {
+      "id": "off-policy-value-rl-I0204",
+      "kind": "insight",
+      "unit": "off-policy-value-rl",
+      "unit_name": "Offline and off-policy value learning",
+      "statement": "In distributional reinforcement learning, the parameterization of the return distribution determines learning quality. Categorical support projection, quantile functions over continuous probability levels, and estimating statistics such as expectiles before reconstructing the distribution can all provide richer bootstrapping signals than expectations, provided that the projections or statistics satisfy Bellman closure and estimation is stable (C51, IQN/FQF, EDRL).",
+      "mechanism": "Perform Bellman backups at the distribution level through reward shifts and discount scaling. There are three specific approaches: categorical projection; quantile regression with probability levels as inputs; and statistic estimation followed by consistent distribution imputation, where statistics must be closed under Bellman recursion for lossless propagation. Quantile sampling and aggregation can also adjust risk preferences and attenuate noisy tails.",
+      "scope": "Distributional value learning for discrete and continuous control, including return targets learnable through meta-gradients and gradient TD variants. Benefits decline when distribution estimation is unstable, samples are insufficient, or statistics lack closure.",
+      "paper_count": 43,
+      "supporting_papers": [
+        17115,
+        36161,
+        81187,
+        82357,
+        83284,
+        83458,
+        84571,
+        85422
+      ]
+    },
+    {
+      "id": "off-policy-value-rl-I0328",
+      "kind": "insight",
+      "unit": "off-policy-value-rl",
+      "unit_name": "Offline and off-policy value learning",
+      "statement": "Offline-to-online reinforcement learning should preserve policy adaptability under a limited online budget: behavior cloning initialization, controlled fine-tuning such as trust regions, statewise comparison and selection of offline or online actions, value smoothing, and model-imagined data can all reduce extrapolation risks and use new experience to correct offline biases; gains depend on the online budget and offline priors.",
+      "mechanism": "Combine offline priors with controlled exploration, value correction, and high-quality experience selection.",
+      "scope": "Policy learning that continues with online interaction and updates after offline training.",
+      "paper_count": 35,
+      "supporting_papers": [
+        38767,
+        83396,
+        84677,
+        85525,
+        91445,
+        91527,
+        95023,
+        95440
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "sequential-user-modeling-I0258",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "In online video recommendation experiments, behavioral outcomes need to correspond to the recommendation conditions that produced them; binding the policy and ranking position when events are logged can directly preserve the experimental association between playback and subsequent behavior.",
+      "mechanism": "Recommendation policy and ranking-position metadata are bound to playback and subsequent events.",
+      "scope": "Online video experiments with policy configurations and event metadata; this does not solve offline reconstruction of candidate sets.",
+      "paper_count": 1,
+      "supporting_papers": [
+        298306
+      ]
+    },
+    {
+      "id": "off-policy-evaluation-I0003",
+      "kind": "insight",
+      "unit": "off-policy-evaluation",
+      "unit_name": "Off-policy evaluation",
+      "statement": "Logged feedback in recommender systems is jointly determined by content preferences and presentation structure: interface layouts, list slots, two-sided participation, and sequential preferences all change the feedback-generating mechanism. Counterfactual evaluation and policy optimization are credible only when these structures are explicitly modeled.",
+      "mechanism": "Correct selection bias induced by logging policies and interface, slot, and matching structures, and optimize policies using long-term rewards, intermediate engagement signals, or preference priors.",
+      "scope": "Search, recommendation, and advertising logs, including carousel layouts, offline ranking, sequential recommendation, and two-sided matching; correction does not guarantee reliability when coverage is insufficient or structure cannot be modeled.",
+      "paper_count": 8,
+      "supporting_papers": [
+        166254,
+        168291,
+        297134,
+        297613,
+        298385,
+        310453,
+        310647,
+        413827
+      ]
+    },
+    {
+      "id": "adaptive-rl-I0093",
+      "kind": "insight",
+      "unit": "adaptive-rl",
+      "unit_name": "Meta-reinforcement learning and non-stationary adaptation / loss of plasticity in neural networks",
+      "statement": "In collaborative natural-language instruction following, attributing real-time binary user feedback to actions and correcting bias in off-policy data can reduce reliance on dense demonstrations and improve execution through interaction.",
+      "mechanism": "Attribute and propagate feedback temporally, using clipped inverse propensity scores to correct data from old policies.",
+      "scope": "Discrete actions in language-vision collaboration in CerealBar; depends on temporal alignment of feedback.",
+      "paper_count": 1,
+      "supporting_papers": [
+        195333
+      ]
+    },
+    {
+      "id": "user-profiling-personality-I0028",
+      "kind": "insight",
+      "unit": "user-profiling-personality",
+      "unit_name": "User profiling and personality inference",
+      "statement": "User profiling in advertising and recommendation scenarios must learn compact, completable audience representations from sparse high-dimensional data and validate their gains through bias-corrected offline evaluation; embedding compression, attribute-inference completion, and propensity-weighted evaluation respectively improve representation, coverage, and credibility, but are limited by data sparsity and policy mismatch in the logs.",
+      "mechanism": "Use compact embeddings to alleviate the constraints of sparse high-dimensional features, infer attribute co-occurrences and use self-distillation to complete missing profiles, and then use inverse propensity weighting (IPW) and weight clipping to correct differences in logging policies; sparsity and policy mismatch determine performance and the bias-variance trade-off in evaluation.",
+      "scope": "Representation and offline evaluation of similar audiences in advertising, and user attribute completion in sparse recommendation; it does not cover privacy attacks against end users, personality-preference association analysis, or activity recommendation targeting well-being.",
+      "paper_count": 6,
+      "supporting_papers": [
+        138840,
+        140303,
+        166960,
+        169652,
+        298372,
+        310009
+      ]
+    },
+    {
+      "id": "off-policy-evaluation-I0002",
+      "kind": "insight",
+      "unit": "off-policy-evaluation",
+      "unit_name": "Off-policy evaluation",
+      "statement": "Evaluation from contextual bandit logs primarily combines propensity correction with outcome models; insufficient coverage requires cross-domain transfer, structural constraints, or weighted conformal calibration. Point values, confidence sets, individual predictions, and optimal values require progressively stronger identification conditions (SWITCH, CADR, DRCS, COPP).",
+      "mechanism": "Connect logged and target distributions through behavior-policy propensities, combining outcome regression, structural sharing, and robust weighting to reduce variance; obtain intervals for uncertainty and individual predictions by inverting weighted moment constraints or applying weighted conformal calibration.",
+      "scope": "Contextual bandit logs from single domains, multiple domains, adaptive collection, or delayed feedback; covers specified policy means, confidence sets, optimal values, and individual outcome predictions. All depend on coverage or transferability; only bounds are available when support is missing.",
+      "paper_count": 45,
+      "supporting_papers": [
+        81478,
+        81542,
+        82655,
+        82905,
+        83303,
+        85518,
+        87603,
+        91174
+      ]
+    },
+    {
+      "id": "task-oriented-dialogue-I0160",
+      "kind": "insight",
+      "unit": "task-oriented-dialogue",
+      "unit_name": "Task-oriented dialogue (understanding, state tracking, data and grounding)",
+      "statement": "In self-learning skill routing for large-scale dialogue systems, constraining the reward policy's deviation from existing behavior by intent and evaluating it offline using historical logs can support frequent updates that balance satisfaction and behavioral stability, but depends on log coverage and reliable rewards.",
+      "mechanism": "Mix imitation and reward policies by intent and use logged propensity scores to estimate deployment rewards.",
+      "scope": "Skill routing updates that limit abrupt behavioral changes; depends on propensity scores, reward quality, log coverage, and reasonable thresholds.",
+      "paper_count": 1,
+      "supporting_papers": [
+        3620
+      ]
+    },
+    {
+      "id": "pareto-set-learning-I0068",
+      "kind": "insight",
+      "unit": "pareto-set-learning",
+      "unit_name": "Multi-objective reinforcement learning and Pareto set learning",
+      "statement": "In multi-objective offline policy optimization, maximizing pessimistic hypervolume using lower confidence bounds of each objective value can concentrate error on uncertainty in the optimal policy set and improve robustness under sparse logged-data coverage.",
+      "mechanism": "Construct clipped IPS lower bounds with uncertainty penalties and substitute them into the hypervolume objective.",
+      "scope": "Contextual bandit logs, multi-objective offline policies, and non-uniform logging policies.",
+      "paper_count": 3,
+      "supporting_papers": [
+        203716,
+        212382,
+        428058
+      ]
+    },
+    {
+      "id": "off-policy-evaluation-I0011",
+      "kind": "insight",
+      "unit": "off-policy-evaluation",
+      "unit_name": "Off-policy evaluation",
+      "statement": "Offline policy learning in contextual bandits must trade off using logs against limiting policy deviation: importance correction, pessimism or variance constraints, representation balancing, and regret weighted by value-prediction difficulty provide guarantees of different strengths under full coverage, partial coverage, and fixed samples, respectively.",
+      "mechanism": "Correct selection bias in logs and control extrapolation error through importance-weight clipping, pessimistic lower bounds, monotonicity and representation balancing, or minimax criteria weighted by value-prediction difficulty.",
+      "scope": "Offline policy optimization from historical bandit feedback, including budget-constrained incentive allocation, piecewise nonstationary logs, and fixed samples with finitely many arms; guarantees under full and partial support are not interchangeable.",
+      "paper_count": 18,
+      "supporting_papers": [
+        81508,
+        82879,
+        88938,
+        89277,
+        101212,
+        197153,
+        210947,
+        211066
+      ]
+    },
+    {
+      "id": "conformal-prediction-I0071",
+      "kind": "insight",
+      "unit": "conformal-prediction",
+      "unit_name": "Conformal prediction / prediction-powered inference and budget-constrained sampling estimation",
+      "statement": "The label budget for conformal calibration can be reduced through adaptive querying, inverse-propensity correction, or online stopping rules, trading off annotation costs against prediction set size under coverage guarantees.",
+      "mechanism": "Adaptively select samples for annotation and maintain valid calibration through inverse-probability correction or stopping rules.",
+      "scope": "Prediction set calibration for online data streams with individually queryable labels or limited budgets; guarantees depend on the corresponding sequential validity conditions.",
+      "paper_count": 5,
+      "supporting_papers": [
+        92288,
+        101983,
+        178463,
+        200346,
+        255080
+      ]
+    },
+    {
+      "id": "partial-feedback-bandits-I0151",
+      "kind": "insight",
+      "unit": "partial-feedback-bandits",
+      "unit_name": "Partial-feedback bandits: regret minimization and winner identification",
+      "statement": "With only logged bandit feedback, offline policy evaluation and learning must jointly control bias, variance, and insufficient coverage: surrogate propensities, selective or marginalized importance sampling reduce variance, while pessimistic lower confidence bounds and decomposed distributionally robust objectives suppress out-of-distribution decisions (MLIPS, OPCB, BanditNet, HierOPO).",
+      "mechanism": "IPS/DR and their surrogate, marginalized, or treatment-proximity-kernel weighted variants, variance-regularized counterfactual risk minimization, pessimistic value estimation, and decomposed DRO.",
+      "scope": "Offline contextual, combinatorial, and continuous-treatment bandits, as well as contextual linear optimization with only decision costs observed; common support is required, and unstable target actions or inappropriate bandwidths can amplify errors.",
+      "paper_count": 18,
+      "supporting_papers": [
+        74905,
+        81479,
+        84194,
+        96002,
+        96200,
+        177391,
+        181642,
+        182562
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "16426",
+      "title": "Offline Reinforcement Learning Based on Next State Supervision",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/16426",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Offline reinforcement learning aims to maximize the use of static offline datasets to train agents without interacting with the environment. For the problem of distribution shifts, most approaches avoid out-of-distribution actions through strong constraints, and do not consider generalization and learning within these domains. Based on this problem, we propose a novel method offline reinforcement learning based on ne"
+    },
+    {
+      "paper_id": "17513",
+      "title": "Offline Reinforcement Learning with Policy Guidance and Uncertainty Estimation",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/17513",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Offline reinforcement learning is an approach for transforming static datasets into powerful decision engines. It cannot interact with the environment online, which leads to distribution shifts. Previous approaches addressed this problem by making the current policy as close as possible to the behavior policy. However, this type of approach severely limits the generalization ability of Q-functions. To address the abo"
+    },
+    {
+      "paper_id": "19911",
+      "title": "POPO: Pessimistic Offline Policy Optimization",
+      "year": 2022,
+      "arxiv": "2012.13682",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/19911",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Offline reinforcement learning (RL), also known as batch RL, aims to optimize policy from a large pre-recorded dataset without interaction with the environment. This setting offers the promise of utilizing diverse, pre-collected datasets to obtain policies without costly, risky, active exploration. However, commonly used off-policy algorithms based on Q-learning or actor-critic perform poorly when learning from a sta"
+    },
+    {
+      "paper_id": "28291",
+      "title": "Improved Techniques for Offline Reinforcement Learning: Advantage Value Estimation and Layernorm",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/28291",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Offline reinforcement learning, which aims to learn an optimal policy from a previously collected static datasets. Due to the overestimation caused by extrapolation error, offline algorithms adopt overly pessimistic approaches, which compromise the generalization ability of the learned policy. To address these issues, we propose a method that adopts a mild constraint learning approach, comprising two components: adva"
+    },
+    {
+      "paper_id": "36177",
+      "title": "Boosting Offline Reinforcement Learning with Residual Generative Modeling",
+      "year": 2021,
+      "arxiv": "2106.10411",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36177",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Offline reinforcement learning (RL) tries to learn the near-optimal policy with recorded offline experience without online exploration. Current offline RL research includes: 1) generative modeling, i.e., approximating a policy using fixed data; and 2) learning the state-action value function. While most research focuses on the state-action function part through reducing the bootstrapping error in value function appro"
+    },
+    {
+      "paper_id": "42871",
+      "title": "Imagination-Limited Q-Learning for Offline Reinforcement Learning",
+      "year": 2025,
+      "arxiv": "2505.12211",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/42871",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Offline reinforcement learning seeks to derive improved policies entirely from historical data but often struggles with over-optimistic value estimates for out-of-distribution (OOD) actions. This issue is typically mitigated via policy constraint or conservative value regularization methods. However, these approaches may impose overly constraints or biased value estimates, potentially limiting performance improvement"
+    },
+    {
+      "paper_id": "44802",
+      "title": "Adaptive Reward Shifting Based on Behavior Proximity for Offline Reinforcement Learning",
+      "year": 2023,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/44802",
+      "read_depth": "abstract",
+      "abstract_excerpt": "One of the major challenges of the current offline reinforcement learning research is to deal with the distribution shift problem due to the change in state-action visitations for the new policy. To address this issue, we present a novel reward shifting-based method. Specifically, to regularize the behavior of the new policy at each state, we modify the reward to be received by the new policy by shifting it adaptivel"
+    },
+    {
+      "paper_id": "74388",
+      "title": "Offline Reinforcement Learning with Realizability and Single-policy Concentrability",
+      "year": 2022,
+      "arxiv": "2202.04634",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/74388",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Sample-efficiency guarantees for offline reinforcement learning (RL) often rely on strong assumptions on both the function classes (e.g., Bellman-completeness) and the data coverage (e.g., all-policy concentrability). Despite the recent efforts on relaxing these assumptions, existing works are only able to relax one of the two factors, leaving the strong assumption on the other factor intact. As an important open pro"
+    },
+    {
+      "paper_id": "36050",
+      "title": "Solving Continuous Control with Episodic Memory",
+      "year": 2021,
+      "arxiv": "2106.08832",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36050",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Episodic memory lets reinforcement learning algorithms remember and exploit promising experience from the past to improve agent performance. Previous works on memory mechanisms show benefits of using episodic-based data structures for discrete action problems in terms of sample-efficiency. The application of episodic memory for continuous control with a large action space is not trivial. Our study aims to answer the "
+    },
+    {
+      "paper_id": "37567",
+      "title": "DeepMellow: Removing the Need for a Target Network in Deep Q-Learning",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37567",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Deep Q-Network (DQN) is an algorithm that achieves human-level performance in complex domains like Atari games. One of the important elements of DQN is its use of a target network, which is necessary to stabilize learning. We argue that using a target network is incompatible with online reinforcement learning, and it is possible to achieve faster and more stable learning without a target network when we use Mellowmax"
+    },
+    {
+      "paper_id": "80906",
+      "title": "Breaking the Deadly Triad with a Target Network",
+      "year": 2021,
+      "arxiv": "2101.08862",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/80906",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The deadly triad refers to the instability of a reinforcement learning algorithm when it employs off-policy learning, function approximation, and bootstrapping simultaneously. In this paper, we investigate the target network as a tool for breaking the deadly triad, providing theoretical support for the conventional wisdom that a target network stabilizes training. We first propose and analyze a novel target network u"
+    },
+    {
+      "paper_id": "81266",
+      "title": "Instabilities of Offline RL with Pre-Trained Neural Representation",
+      "year": 2021,
+      "arxiv": "2103.04947",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/81266",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In offline reinforcement learning (RL), we seek to utilize offline data to evaluate (or learn) policies in scenarios where the data are collected from a distribution that substantially differs from that of the target policy to be evaluated. Recent theoretical advances have shown that such sample-efficient offline RL is indeed possible provided certain strong representational conditions hold, else there are lower boun"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Off-policy+evaluation+enables+ranking+and+recommendation+systems+to+be+assessed+from+logged+bandit+feedback+without+costly+online+experiments.+Self-normalised+inverse+propensity+sc&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/off-policy-value-rl/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Off-policy+evaluation+enables+ranking+and+recommendation+systems+to+be+assessed+from+logged+bandit+feedback+without+costly+online+experiments.+Self-normalised+inverse+propensity+sc&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "2b4f6d704ca99c2e20293052e66c8627c984ff95477095c293ca8343acb59aa0",
+  "fetched_at": "2026-12-20T05:26:23.876356+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Off-policy evaluation enables ranking and recommendation systems to be assessed from logged bandit feedback without costly online experiments. Self-normalised inverse propensity sc\n- Primary Domain(s): off-policy-value-rl (Offline and off-policy value learning), off-policy-evaluation (Off-policy evaluation), partial-feedback-bandits (Partial-feedback bandits: regret minimization and winner identification)\n- Packet SHA-256: 2b4f6d704ca99c2e20293052e66c8627c984ff95477095c293ca8343acb59aa0\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [off-policy-value-rl-P0040] (off-policy-value-rl, papers=161): Offline value learning on fixed data produces extrapolative overestimation for actions outside data coverage. Collapse of differences among ensemble members also miscalibrates uncertainty estimates, and errors propagated through bootstrapping lead to degraded policy performance or learning failure.\n  Obstacle/Mechanism: The policy and data distributions are mismatched, actions outside data coverage lack supervision, and value bootstrapping repeatedly amplifies estimation errors. Shared pessimistic targets suppress ensemble members' errors and differences, leaving ensemble variance uncalibrated while values outside data coverage remain overly optimistic.\n- [off-policy-value-rl-P0327] (off-policy-value-rl, papers=50): Deep value networks exhibit unstable training under continually changing bootstrapped targets: errors are amplified by bootstrapping and maximization, target switches cause loss landscape mismatch, and similar states receive updates in inconsistent directions, leading to fluctuations, slow convergence, poor generalization, reduced plasticity, and limited sample efficiency.\n  Obstacle/Mechanism: Function approximation errors propagate through bootstrapping and are amplified by maximization, while random minibatches produce high-variance updates. Nonstationary targets change the loss landscape, and gradient scales and Hessian condition numbers fluctuate during training. After periodic target network switches, momentum and second moments accumulated under old targets become mismatched. Target updates that are too slow cause staleness, whereas overly fast updates weaken bootstrapping stability, and parameter-level consistency constraints are stronger than required for functional equivalence.\n- [off-policy-value-rl-P0036] (off-policy-value-rl, papers=47): The sampling distribution of off-policy experience replay struggles to match learning needs as the current policy and value estimates change: sample utility continually changes, and historical behavior distributions deviate from the current policy, causing wasted updates, distorted gradients, and unstable training.\n  Obstacle/Mechanism: Sample utility changes with the training state, making fixed sampling rules difficult to adapt, while buffer size and reward nonstationarity further complicate assessment. Behavior policies change over time, and the replay distribution gradually becomes unrepresentative of the current policy.\n- [off-policy-value-rl-P0092] (off-policy-value-rl, papers=38): Policy error and sample complexity guarantees for offline and hybrid reinforcement learning struggle to adapt to data coverage, instance structure, and function approximation assumptions: uniform worst-case bounds obscure fast learning enabled by gaps, local coverage, and a small number of relevant states, while maintaining guarantees and characterizing information lower bounds remain difficult under missing coverage, average rewards, or general function approximation.\n  Obstacle/Mechanism: Regions required by the target policy may contain no samples, while online density ratio learning requires obtaining coverage first. Average value errors do not distinguish whether greedy actions change, and uniform concentrability and coverage bounds ignore differences in visitation distributions and local errors.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [sequential-user-modeling-I0258] (from sequential-user-modeling / Sequential recommendation and user behavior representation learning, papers=1): In online video recommendation experiments, behavioral outcomes need to correspond to the recommendation conditions that produced them; binding the policy and ranking position when events are logged can directly preserve the experimental association between playback and subsequent behavior.\n  Transferable Mechanism: Recommendation policy and ranking-position metadata are bound to playback and subsequent events.\n- [off-policy-evaluation-I0003] (from off-policy-evaluation / Off-policy evaluation, papers=8): Logged feedback in recommender systems is jointly determined by content preferences and presentation structure: interface layouts, list slots, two-sided participation, and sequential preferences all change the feedback-generating mechanism. Counterfactual evaluation and policy optimization are credible only when these structures are explicitly modeled.\n  Transferable Mechanism: Correct selection bias induced by logging policies and interface, slot, and matching structures, and optimize policies using long-term rewards, intermediate engagement signals, or preference priors.\n- [adaptive-rl-I0093] (from adaptive-rl / Meta-reinforcement learning and non-stationary adaptation / loss of plasticity in neural networks, papers=1): In collaborative natural-language instruction following, attributing real-time binary user feedback to actions and correcting bias in off-policy data can reduce reliance on dense demonstrations and improve execution through interaction.\n  Transferable Mechanism: Attribute and propagate feedback temporally, using clipped inverse propensity scores to correct data from old policies.\n- [user-profiling-personality-I0028] (from user-profiling-personality / User profiling and personality inference, papers=6): User profiling in advertising and recommendation scenarios must learn compact, completable audience representations from sparse high-dimensional data and validate their gains through bias-corrected offline evaluation; embedding compression, attribute-inference completion, and propensity-weighted evaluation respectively improve representation, coverage, and credibility, but are limited by data sparsity and policy mismatch in the logs.\n  Transferable Mechanism: Use compact embeddings to alleviate the constraints of sparse high-dimensional features, infer attribute co-occurrences and use self-distillation to complete missing profiles, and then use inverse propensity weighting (IPW) and weight clipping to correct differences in logging policies; sparsity and policy mismatch determine performance and the bias-variance trade-off in evaluation.\n- [off-policy-evaluation-I0002] (from off-policy-evaluation / Off-policy evaluation, papers=45): Evaluation from contextual bandit logs primarily combines propensity correction with outcome models; insufficient coverage requires cross-domain transfer, structural constraints, or weighted conformal calibration. Point values, confidence sets, individual predictions, and optimal values require progressively stronger identification conditions (SWITCH, CADR, DRCS, COPP).\n  Transferable Mechanism: Connect logged and target distributions through behavior-policy propensities, combining outcome regression, structural sharing, and robust weighting to reduce variance; obtain intervals for uncertainty and individual predictions by inverting weighted moment constraints or applying weighted conformal calibration.\n- [task-oriented-dialogue-I0160] (from task-oriented-dialogue / Task-oriented dialogue (understanding, state tracking, data and grounding), papers=1): In self-learning skill routing for large-scale dialogue systems, constraining the reward policy's deviation from existing behavior by intent and evaluating it offline using historical logs can support frequent updates that balance satisfaction and behavioral stability, but depends on log coverage and reliable rewards.\n  Transferable Mechanism: Mix imitation and reward policies by intent and use logged propensity scores to estimate deployment rewards.\n- [pareto-set-learning-I0068] (from pareto-set-learning / Multi-objective reinforcement learning and Pareto set learning, papers=3): In multi-objective offline policy optimization, maximizing pessimistic hypervolume using lower confidence bounds of each objective value can concentrate error on uncertainty in the optimal policy set and improve robustness under sparse logged-data coverage.\n  Transferable Mechanism: Construct clipped IPS lower bounds with uncertainty penalties and substitute them into the hypervolume objective.\n- [off-policy-evaluation-I0011] (from off-policy-evaluation / Off-policy evaluation, papers=18): Offline policy learning in contextual bandits must trade off using logs against limiting policy deviation: importance correction, pessimism or variance constraints, representation balancing, and regret weighted by value-prediction difficulty provide guarantees of different strengths under full coverage, partial coverage, and fixed samples, respectively.\n  Transferable Mechanism: Correct selection bias in logs and control extrapolation error through importance-weight clipping, pessimistic lower bounds, monotonicity and representation balancing, or minimax criteria weighted by value-prediction difficulty.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

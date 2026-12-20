@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "In information retrieval system benchmarking, the Wilcoxon signed-rank test is routinely preferred over the paired t-test on the belief that non-normal evaluation metric distributi",
+  "cross_query": "In information retrieval system benchmarking, the Wilcoxon signed-rank test is routinely preferred over the paired t-test on the belief that non-normal evaluation metric distributi",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "benchmark-validity",
+      "name": "Validity and measurement methodology of benchmark evaluation",
+      "score": 1.0007,
+      "counts": {
+        "problems": 63,
+        "insights": 64,
+        "papers": 476,
+        "source_cards": 476
+      }
+    },
+    {
+      "id": "ir-evaluation-reproducibility",
+      "name": "Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval",
+      "score": 0.8248,
+      "counts": {
+        "problems": 5,
+        "insights": 14,
+        "papers": 143,
+        "source_cards": 142
+      }
+    },
+    {
+      "id": "kernel-hypothesis-testing",
+      "name": "Kernel and nonparametric hypothesis testing",
+      "score": 0.7945,
+      "counts": {
+        "problems": 39,
+        "insights": 37,
+        "papers": 159,
+        "source_cards": 159
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "benchmark-validity-P0058",
+      "kind": "problem",
+      "unit": "benchmark-validity",
+      "unit_name": "Validity and measurement methodology of benchmark evaluation",
+      "statement": "Scores on language model and natural language understanding benchmarks are difficult to attribute exclusively to target capabilities: mismatches between constructs and task operationalization, memorization, surface cues, and item generation preferences provide alternative routes to high scores.",
+      "mechanism": "Capability definitions may diverge from data, tasks, and metrics; training exposure, spurious features, and generator preferences allow non-target factors to drive scores, while direct correspondence between answers and source passages reduces the need to combine evidence across positions, thereby distorting rankings and capability claims.",
+      "scope": "Benchmarks for text language models and natural language understanding, knowledge, question answering, mathematics, commonsense reasoning, safety, and authorship verification, including evaluations with model-generated or rewritten items.",
+      "paper_count": 139,
+      "supporting_papers": [
+        1586,
+        2061,
+        2416,
+        2516,
+        2649,
+        6023,
+        6199,
+        60237
+      ]
+    },
+    {
+      "id": "benchmark-validity-P0043",
+      "kind": "problem",
+      "unit": "benchmark-validity",
+      "unit_name": "Validity and measurement methodology of benchmark evaluation",
+      "statement": "Aggregate model benchmark scores struggle to reveal capability structure and deployment utility: averages erase instance conditions, error types, and multidimensional attributes, and similar scores may correspond to entirely different failure pathways.",
+      "mechanism": "Summary metrics discard difficulty, discrimination, instance features, and error types; the scales and uncertainties of raw metrics across tasks are incomparable, while deployment attributes such as efficiency, fairness, and robustness are compressed into a single accuracy score.",
+      "scope": "Benchmark aggregation, leaderboards, and deployment utility evaluation for general AI, NLP, and quantized instruction models.",
+      "paper_count": 55,
+      "supporting_papers": [
+        3355,
+        3361,
+        5145,
+        5710,
+        39592,
+        61369,
+        62496,
+        63121
+      ]
+    },
+    {
+      "id": "benchmark-validity-P0056",
+      "kind": "problem",
+      "unit": "benchmark-validity",
+      "unit_name": "Validity and measurement methodology of benchmark evaluation",
+      "statement": "Limited evaluation budgets make it difficult to reliably cover high-dimensional configuration, concept, and sample spaces: combinations of models, tasks, languages, and prompts proliferate, testing requirements depend on prior experience, and information is unevenly distributed across instances, causing limited observations to miss critical failures, interactions, and true rankings.",
+      "mechanism": "The numbers of candidate systems, comparison pairs, and environments increase invocation and annotation costs, while the cost of complete per-instance prediction records grows with the product of model and sample counts; instance redundancy and uneven difficulty and discrimination amplify statistical uncertainty under limited observations and cause subset selection to deviate from overall performance.",
+      "scope": "Configuration-level performance prediction in NLP, system selection, generative model evaluation, judge configuration search, and environment or sample subset selection in reinforcement learning and dynamic image benchmarks.",
+      "paper_count": 50,
+      "supporting_papers": [
+        2073,
+        2209,
+        5445,
+        5623,
+        61427,
+        67348,
+        67780,
+        68166
+      ]
+    },
+    {
+      "id": "benchmark-validity-P0001",
+      "kind": "problem",
+      "unit": "benchmark-validity",
+      "unit_name": "Validity and measurement methodology of benchmark evaluation",
+      "statement": "Fixed or finite item sets struggle to sustain capability discrimination after repeated use: memorization, contamination, and difficulty ceilings cause saturation, while insufficient task coverage and training–test overlap miscount memorization as generalization.",
+      "mechanism": "Long-fixed items allow models to memorize or reach the ceiling; event resolution, knowledge updates, and community drift make old items obsolete, while finite and similar task sets and insufficient separation between meta-training and testing allow prior experience to enter scores directly, and the absence of independent controls from the same distribution prevents confirmation of overfitting.",
+      "scope": "Fixed or semi-dynamic benchmarks for general language understanding, structured reasoning, sentiment and values, jailbreak safety, future event prediction, online game question answering, medical question answering, and algorithm discovery.",
+      "paper_count": 34,
+      "supporting_papers": [
+        985,
+        1046,
+        3334,
+        27670,
+        69260,
+        70084,
+        91844,
+        91877
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "benchmark-validity-I0014",
+      "kind": "insight",
+      "unit": "benchmark-validity",
+      "unit_name": "Validity and measurement methodology of benchmark evaluation",
+      "statement": "Random splits in NLP model evaluation can overestimate generalization to new samples because of train–test similarity; splits across sources, time, or domains with controlled data budgets are needed to estimate out-of-distribution performance more realistically, and domain discrepancy metrics can help predict performance drops.",
+      "mechanism": "Increase differences in source, time, and linguistic features between test and training data to reduce similarity shortcuts; use domain discrepancy measures and budget controls to separate generalization gaps from data volume effects.",
+      "scope": "Supervised NLP learning and cross-domain performance prediction; split differences must match the target deployment, and discrepancy metrics are predictive only under covariate shift assumptions.",
+      "paper_count": 39,
+      "supporting_papers": [
+        808,
+        2020,
+        2416,
+        62267,
+        62731,
+        62754,
+        62821,
+        63256
+      ]
+    },
+    {
+      "id": "benchmark-validity-I0043",
+      "kind": "insight",
+      "unit": "benchmark-validity",
+      "unit_name": "Validity and measurement methodology of benchmark evaluation",
+      "statement": "Under a fixed budget, instance difficulty, similarity in model behavior, or low-rank structure in performance matrices can be used to select representative subsets, predict unevaluated combinations, or allocate queries through active sampling, preserving system rankings with fewer evaluations; gains depend on difficulty estimation and transferability across models.",
+      "mechanism": "Estimate instance informativeness and shared structure across systems from historical predictions or model behavior, prioritize highly discriminative samples, and extrapolate missing results.",
+      "scope": "Cost-constrained evaluation of NLP/LLM benchmarks, ALE environments, and API selection; rankings may be inaccurate when reference coverage is insufficient or subsets do not transfer.",
+      "paper_count": 38,
+      "supporting_papers": [
+        2073,
+        61427,
+        67348,
+        67780,
+        69429,
+        72558,
+        86348,
+        89548
+      ]
+    },
+    {
+      "id": "benchmark-validity-I0013",
+      "kind": "insight",
+      "unit": "benchmark-validity",
+      "unit_name": "Validity and measurement methodology of benchmark evaluation",
+      "statement": "Language benchmark scores may reflect memorization of training corpora rather than the target ability; train–test semantic overlap, semantically equivalent paraphrases, item reconstruction, and psychometric stratification can all provide leakage signals, and detection should be combined with task semantics preservation and auditing of contamination sources.",
+      "mechanism": "Use semantic overlap, equivalent variants, structural reconstruction, or stratified probes to construct references from the model itself, and compare performance between original and controlled versions to identify the contribution of memorization.",
+      "scope": "Contamination/memorization detection and paraphrase-based mitigation for textual language benchmarks; paraphrases must preserve semantics and answer validity, and detection results depend on overlap metrics and reference construction.",
+      "paper_count": 32,
+      "supporting_papers": [
+        2649,
+        6023,
+        67959,
+        68906,
+        71182,
+        71759,
+        84616,
+        91631
+      ]
+    },
+    {
+      "id": "benchmark-validity-I0034",
+      "kind": "insight",
+      "unit": "benchmark-validity",
+      "unit_name": "Validity and measurement methodology of benchmark evaluation",
+      "statement": "Pairwise wins and losses on shared instances retain more relative information than independently aggregated scores; aggregation using Bradley-Terry, Elo, or feature-enhanced preference models can recover system rankings, but rankings are affected by voter composition, comparison allocation, and aggregation rules.",
+      "mechanism": "Convert per-instance or pairwise comparisons into relative strength estimates, control for output features and rater differences, and assess ranking stability through resampling or model checks.",
+      "scope": "Preference/paired evaluation of NLP systems, generative vision, legal outputs, and structured artifacts; rankings may be unidentifiable when strength model assumptions are violated.",
+      "paper_count": 32,
+      "supporting_papers": [
+        5917,
+        85984,
+        89644,
+        90442,
+        90815,
+        90883,
+        90935,
+        97493
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "physiological-signal-sensing-I0166",
+      "kind": "insight",
+      "unit": "physiological-signal-sensing",
+      "unit_name": "Sensing of noisy physiological signals: vital-sign recovery and state inference from wearable and contactless measurements",
+      "statement": "In controlled information-seeking tasks, multimodal wearable physiological signals can distinguish cognitive load and emotional responses across search stages, and these responses are unevenly distributed across stages.",
+      "mechanism": "EEG, pupil, electrodermal, and HRV measures are mapped to search stages and tested for differences.",
+      "scope": "Controlled multistage information-seeking tasks, examining stage-specific patterns rather than general-purpose prediction models.",
+      "paper_count": 1,
+      "supporting_papers": [
+        166702
+      ]
+    },
+    {
+      "id": "ir-evaluation-reproducibility-I0023",
+      "kind": "insight",
+      "unit": "ir-evaluation-reproducibility",
+      "unit_name": "Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval",
+      "statement": "In comparisons of retrieval systems, whether a difference is credible depends on whether the test assumptions match the score distribution, whether nonsignificant results can be judged equivalent or noninferior using a prespecified no-difference interval, and whether gains are built on a strong baseline; weak baselines and treating nonsignificance as equivalence overestimate progress (Copula simulation, equivalence testing, strong-baseline reranking).",
+      "mechanism": "Judge differences using reference distributions that match the data distribution and null hypothesis, prespecified no-difference intervals, and strong-baseline replication, distinguishing true effects, sampling error, and spurious gains caused by weak baselines.",
+      "scope": "System-effectiveness comparison, component attribution, and ranking reliability in information retrieval and related NLP experiments; complete experimental designs, prespecified intervals, and baseline coverage are required, while exact permutation computation is limited to bounded integer contributions and equally probable paired swaps, and a nonsignificant difference test cannot replace evidence of equivalence.",
+      "paper_count": 20,
+      "supporting_papers": [
+        3481,
+        143275,
+        164883,
+        165872,
+        166046,
+        166249,
+        166329,
+        166355
+      ]
+    },
+    {
+      "id": "tabular-feature-selection-I0100",
+      "kind": "insight",
+      "unit": "tabular-feature-selection",
+      "unit_name": "Tabular feature selection and feature engineering",
+      "statement": "Global feature importance in tabular black-box models must be testable: conditional permutation preserves covariate correlation structure to avoid spurious importance for null variables, while perturbation along a feature hierarchy with hierarchical FDR control can improve discovery power at multiple resolutions (CPI, hierarchical perturbation); both depend on correct conditional distributions or hierarchy specifications.",
+      "mechanism": "Perturb features while preserving covariate correlation structure or decomposing along a hierarchy, measure contributions using loss changes and Wald/signed-rank tests, and control multiple comparisons through hierarchical FDR.",
+      "scope": "Post-training, model-agnostic global explanation of tabular models; requires estimable conditional distributions or a predefined hierarchy and held-out data, and inaccurate conditional estimation invalidates the tests.",
+      "paper_count": 2,
+      "supporting_papers": [
+        196888,
+        408874
+      ]
+    },
+    {
+      "id": "brain-model-alignment-I0083",
+      "kind": "insight",
+      "unit": "brain-model-alignment",
+      "unit_name": "Alignment, reconstruction and interpretation of brain signals and pretrained model representations",
+      "statement": "Brain-activity predictivity or representational similarity is substantially affected by stimulus distributions and observation coverage and cannot alone prove that an underlying architecture is correct; controlled benchmarks are needed to test metric identifiability.",
+      "mechanism": "Stimuli and observable units of known networks are varied to test whether metrics can distinguish architectures.",
+      "scope": "Identification of visual neural-model architectures and metric validity.",
+      "paper_count": 2,
+      "supporting_papers": [
+        96579,
+        257298
+      ]
+    },
+    {
+      "id": "speech-emotion-recognition-I0065",
+      "kind": "insight",
+      "unit": "speech-emotion-recognition",
+      "unit_name": "Speech emotion recognition",
+      "statement": "In depression-severity prediction with an ordinal meaning, rank-correlation metrics more directly measure whether the predicted ordering is correct than RMSE or ordinary classification accuracy; evaluation metrics should be selected according to the ordinality of the target rather than defaulting to absolute-error or classification metrics.",
+      "mechanism": "Directly measure ranking consistency between predictions and true severity, supplementing relative-order information that absolute error and classification accuracy do not express directly.",
+      "scope": "Evaluation-metric selection for ordinal depression-severity prediction on synthetic data and AVEC2017; does not imply that rank correlation is better for all affective tasks or nonordinal targets, and cannot replace absolute-error evaluation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        13211
+      ]
+    },
+    {
+      "id": "online-community-governance-moderation-I0043",
+      "kind": "insight",
+      "unit": "online-community-governance-moderation",
+      "unit_name": "Online community participation, governance and content moderation",
+      "statement": "Individual sponsorship on GitHub is highly long-tailed, with social visibility predicting sponsorship volume better than technical output; sponsorship produces slight and short-lived increases in development activity without sustained growth.",
+      "mechanism": "Sponsorship allocation depends more on social standing and visibility, while the effects of financial support on development activity primarily manifest as short-term changes.",
+      "scope": "The distribution and activity effects of individual sponsorship through GitHub Sponsors, without generalization to organizational funding or resource interventions in language editions of Wikipedia.",
+      "paper_count": 1,
+      "supporting_papers": [
+        289189
+      ]
+    },
+    {
+      "id": "dp-private-learning-inference-I0232",
+      "kind": "insight",
+      "unit": "dp-private-learning-inference",
+      "unit_name": "Differential privacy mechanism design and private learning and inference (estimation, testing, Bayesian methods and deep model training)",
+      "statement": "A belief function that allows outputting a subset of answers or “I don't know” can establish local privacy guarantees under both randomized-coding and imprecise-probability semantics, while explicitly characterizing the effects of nonresponse on privacy and estimation accuracy.",
+      "mechanism": "Assigning mass to subsets and establishing belief-function privacy through likelihood-ratio constraints.",
+      "scope": "Belief-function local-privacy mechanisms over finite input and output alphabets.",
+      "paper_count": 1,
+      "supporting_papers": [
+        413981
+      ]
+    },
+    {
+      "id": "sim-platform-twin-evaluation-I0004",
+      "kind": "insight",
+      "unit": "sim-platform-twin-evaluation",
+      "unit_name": "Simulation platforms, digital twins and policy evaluation",
+      "statement": "Whole-system robot simulation requires reproducible software environments and cross-platform evaluation; containerization freezes dependencies, while stable interfaces, standardized laboratories, and cross-hardware statistics further reduce differences across locations and hardware.",
+      "mechanism": "Containers encapsulate software dependencies, communication interfaces decouple agents from hardware, and standardized laboratories and cross-hardware statistics accommodate differences in infrastructure and manufacturing tolerances.",
+      "scope": "Reproducible benchmarking of whole-system robot simulation, real hardware, and remote laboratories; cross-hardware validation primarily covers simple single-agent tasks.",
+      "paper_count": 3,
+      "supporting_papers": [
+        448909,
+        471379,
+        474820
+      ]
+    },
+    {
+      "id": "neural-audio-codec-I0046",
+      "kind": "insight",
+      "unit": "neural-audio-codec",
+      "unit_name": "Neural audio codecs and discrete audio tokens",
+      "statement": "In audio and speech coding evaluation, a single metric is insufficient to assess performance: standardized subjective quality, complexity, and system benchmarks must be combined, and systematic biases and robustness differences across languages, genders, and noise conditions must be examined (Codec-SUPERB, OpenACE, bias benchmarks, robustness probes).",
+      "mechanism": "Standardized evaluation, complexity analysis, and probing across conditions expose quality differences and distortion sources obscured by individual metrics.",
+      "scope": "Evaluation and diagnosis of traditional and neural codec models; explanations of bias and robustness are often partial and do not constitute established causality.",
+      "paper_count": 6,
+      "supporting_papers": [
+        26733,
+        153657,
+        158943,
+        159687,
+        159782,
+        229115
+      ]
+    },
+    {
+      "id": "appearance-transfer-virtual-tryon-I0023",
+      "kind": "insight",
+      "unit": "appearance-transfer-virtual-tryon",
+      "unit_name": "Appearance transfer and virtual try-on for person images",
+      "statement": "Virtual try-on training and evaluation depend on complementary resources: large-scale high-resolution paired data determine the upper bounds of generation and generalization, semantic and regional feature metrics compensate for the limitations of a single pixel-based measure, and long-tail data coverage and metric calibration jointly determine the credibility of conclusions.",
+      "mechanism": "Organize paired data of products and their worn states, and supplement training and evaluation conditions with multi-view, layering, and material-property annotations; use semantic judgments and regional feature similarity to measure overall semantics, identity, boundaries, and texture.",
+      "scope": "Training-data construction and static high-resolution try-on evaluation for virtual try-on in e-commerce; category coverage, pairing quality, annotation granularity, and metric calibration determine the credibility of conclusions; excludes generation methods themselves and cross-domain, long-tail, and video problems.",
+      "paper_count": 5,
+      "supporting_papers": [
+        191137,
+        199447,
+        204090,
+        262417,
+        353129
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "1586",
+      "title": "{DROP}: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs",
+      "year": 2019,
+      "arxiv": "1903.00161",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1586",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Reading comprehension has recently seen rapid progress, with systems matching humans on the most popular datasets for the task. However, a large body of work has highlighted the brittleness of these systems, showing that there is much work left to be done. We introduce a new English reading comprehension benchmark, DROP, which requires Discrete Reasoning Over the content of Paragraphs. In this crowdsourced, adversari"
+    },
+    {
+      "paper_id": "2061",
+      "title": "Principles from Clinical Research for NLP Model Generalization",
+      "year": 2024,
+      "arxiv": "2311.03663",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2061",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The NLP community typically relies on performance of a model on a held-out test set to assess generalization. Performance drops observed in datasets outside of official test sets are generally attributed to \"out-of-distribution\" effects. Here, we explore the foundations of generalizability and study the factors that affect it, articulating lessons from clinical studies. In clinical research, generalizability is an ac"
+    },
+    {
+      "paper_id": "2416",
+      "title": "Investigating Data Contamination in Modern Benchmarks for Large Language Models",
+      "year": 2024,
+      "arxiv": "2311.09783",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2416",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent observations have underscored a disparity between the inflated benchmark scores and the actual performance of LLMs, raising concerns about potential contamination of evaluation benchmarks. This issue is especially critical for closed-source models and certain open-source models where training data transparency is lacking. In this paper we study data contamination by proposing two methods tailored for both open"
+    },
+    {
+      "paper_id": "2516",
+      "title": "Z hu J iu-Knowledge: A Fairer Platform for Evaluating Multiple Knowledge Types in Large Language Models",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2516",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The swift advancement in large language models (LLMs) has heightened the importance of model evaluations. LLMs have acquired a substantial amount of knowledge, and evaluating the knowledge of these LLMs is crucial. To address this, we introduce the ZhuJiu-Knowledge benchmark which carefully considers the following factors: (1) For knowledge scope, we concentrate on three domains: commonsense knowledge, world knowledg"
+    },
+    {
+      "paper_id": "2649",
+      "title": "CLEAN – EVAL : Clean Evaluation on Contaminated Large Language Models",
+      "year": 2024,
+      "arxiv": "2311.09154",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2649",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We are currently in an era of fierce competition among various large language models (LLMs) continuously pushing the boundaries of benchmark performance. However, genuinely assessing the capabilities of these LLMs has become a challenging and critical issue due to potential data contamination, and it wastes dozens of time and effort for researchers and engineers to download and try those contaminated models. To save "
+    },
+    {
+      "paper_id": "6023",
+      "title": "Does Data Contamination Detection Work (Well) for LLM s? A Survey and Evaluation on Detection Assumptions",
+      "year": 2025,
+      "arxiv": "2410.18966",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/6023",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large language models (LLMs) have demonstrated great performance across various benchmarks, showing potential as general-purpose task solvers. However, as LLMs are typically trained on vast amounts of data, a significant concern in their evaluation is data contamination, where overlap between training data and evaluation datasets inflates performance assessments. While multiple approaches have been developed to ident"
+    },
+    {
+      "paper_id": "6199",
+      "title": "Evaluating Numeracy of Language Models as a Natural Language Inference Task",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/6199",
+      "read_depth": "abstract",
+      "abstract_excerpt": "While recent advancements in large language models (LLMs) have enhanced their capabilities to solve mathematical problems, other aspects of numeracy remain underexplored. In this paper, we propose a benchmark to evaluate the ability of language models to perform basic numeracy tasks. We frame numeracy as a Natural Language Inference (NLI) task to assess the models' ability to understand both numbers and language cont"
+    },
+    {
+      "paper_id": "60237",
+      "title": "Adversarial Examples for Evaluating Reading Comprehension Systems",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/60237",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Standard accuracy metrics indicate that reading comprehension systems are making rapid progress, but the extent to which these systems truly understand language remains unclear. To reward systems with real language understanding abilities, we propose an adversarial evaluation scheme for the Stanford Question Answering Dataset (SQuAD). Our method tests whether systems can answer questions about paragraphs that contain"
+    },
+    {
+      "paper_id": "3355",
+      "title": "Curriculum: A Broad-Coverage Benchmark for Linguistic Phenomena in Natural Language Understanding",
+      "year": 2022,
+      "arxiv": "2204.06283",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3355",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In the age of large transformer language models, linguistic evaluation play an important role in diagnosing models' abilities and limitations on natural language understanding. However, current evaluation methods show some significant shortcomings. In particular, they do not provide insight into how well a language model captures distinct linguistic skills essential for language understanding and reasoning. Thus they"
+    },
+    {
+      "paper_id": "3361",
+      "title": "Towards Efficient NLP : A Standard Evaluation and A Strong Baseline",
+      "year": 2022,
+      "arxiv": "2110.07038",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3361",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Supersized pre-trained language models have pushed the accuracy of various natural language processing (NLP) tasks to a new state-of-the-art (SOTA). Rather than pursuing the reachless SOTA accuracy, more and more researchers start paying attention on model efficiency and usability. Different from accuracy, the metric for efficiency varies across different studies, making them hard to be fairly compared. To that end, "
+    },
+    {
+      "paper_id": "5145",
+      "title": "Language Models can Categorize System Inputs for Performance Analysis",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5145",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Language model systems are used to process diverse categories of input requests, ranging from improving creative writing to solving programming challenges. It would be useful to know which categories they are good at. However, existing evaluations compare model performance on pre-defined categories, failing to reflect a system's performance on finer-grained or novel ones. We propose to automatically search for finer-"
+    },
+    {
+      "paper_id": "5710",
+      "title": "Libra-Leaderboard: Towards Responsible AI through a Balanced Leaderboard of Safety and Capability",
+      "year": 2025,
+      "arxiv": "2412.18551",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5710",
+      "read_depth": "abstract",
+      "abstract_excerpt": "To address this gap, we introduce Libra-Leaderboard, a comprehensive framework designed to rank LLMs through a balanced evaluation of performance and safety. Combining a dynamic leaderboard with an interactive LLM arena, Libra-Leaderboard encourages the joint optimization of capability and safety. Unlike traditional approaches that average performance and safety metrics, Libra-Leaderboard uses a distance-to-optimal-s"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=In+information+retrieval+system+benchmarking%2C+the+Wilcoxon+signed-rank+test+is+routinely+preferred+over+the+paired+t-test+on+the+belief+that+non-normal+evaluation+metric+distributi&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/benchmark-validity/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=In+information+retrieval+system+benchmarking%2C+the+Wilcoxon+signed-rank+test+is+routinely+preferred+over+the+paired+t-test+on+the+belief+that+non-normal+evaluation+metric+distributi&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "475198e4ac5a01c5d2c18be260ab5a823b176c64ef08f1837fb441fe2caa0864",
+  "fetched_at": "2026-12-20T05:26:47.386406+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: In information retrieval system benchmarking, the Wilcoxon signed-rank test is routinely preferred over the paired t-test on the belief that non-normal evaluation metric distributi\n- Primary Domain(s): benchmark-validity (Validity and measurement methodology of benchmark evaluation), ir-evaluation-reproducibility (Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval), kernel-hypothesis-testing (Kernel and nonparametric hypothesis testing)\n- Packet SHA-256: 475198e4ac5a01c5d2c18be260ab5a823b176c64ef08f1837fb441fe2caa0864\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [benchmark-validity-P0058] (benchmark-validity, papers=139): Scores on language model and natural language understanding benchmarks are difficult to attribute exclusively to target capabilities: mismatches between constructs and task operationalization, memorization, surface cues, and item generation preferences provide alternative routes to high scores.\n  Obstacle/Mechanism: Capability definitions may diverge from data, tasks, and metrics; training exposure, spurious features, and generator preferences allow non-target factors to drive scores, while direct correspondence between answers and source passages reduces the need to combine evidence across positions, thereby distorting rankings and capability claims.\n- [benchmark-validity-P0043] (benchmark-validity, papers=55): Aggregate model benchmark scores struggle to reveal capability structure and deployment utility: averages erase instance conditions, error types, and multidimensional attributes, and similar scores may correspond to entirely different failure pathways.\n  Obstacle/Mechanism: Summary metrics discard difficulty, discrimination, instance features, and error types; the scales and uncertainties of raw metrics across tasks are incomparable, while deployment attributes such as efficiency, fairness, and robustness are compressed into a single accuracy score.\n- [benchmark-validity-P0056] (benchmark-validity, papers=50): Limited evaluation budgets make it difficult to reliably cover high-dimensional configuration, concept, and sample spaces: combinations of models, tasks, languages, and prompts proliferate, testing requirements depend on prior experience, and information is unevenly distributed across instances, causing limited observations to miss critical failures, interactions, and true rankings.\n  Obstacle/Mechanism: The numbers of candidate systems, comparison pairs, and environments increase invocation and annotation costs, while the cost of complete per-instance prediction records grows with the product of model and sample counts; instance redundancy and uneven difficulty and discrimination amplify statistical uncertainty under limited observations and cause subset selection to deviate from overall performance.\n- [benchmark-validity-P0001] (benchmark-validity, papers=34): Fixed or finite item sets struggle to sustain capability discrimination after repeated use: memorization, contamination, and difficulty ceilings cause saturation, while insufficient task coverage and training–test overlap miscount memorization as generalization.\n  Obstacle/Mechanism: Long-fixed items allow models to memorize or reach the ceiling; event resolution, knowledge updates, and community drift make old items obsolete, while finite and similar task sets and insufficient separation between meta-training and testing allow prior experience to enter scores directly, and the absence of independent controls from the same distribution prevents confirmation of overfitting.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [physiological-signal-sensing-I0166] (from physiological-signal-sensing / Sensing of noisy physiological signals: vital-sign recovery and state inference from wearable and contactless measurements, papers=1): In controlled information-seeking tasks, multimodal wearable physiological signals can distinguish cognitive load and emotional responses across search stages, and these responses are unevenly distributed across stages.\n  Transferable Mechanism: EEG, pupil, electrodermal, and HRV measures are mapped to search stages and tested for differences.\n- [ir-evaluation-reproducibility-I0023] (from ir-evaluation-reproducibility / Information retrieval evaluation methodology and reproducible-experiment infrastructure / technology-assisted review and high-recall retrieval, papers=20): In comparisons of retrieval systems, whether a difference is credible depends on whether the test assumptions match the score distribution, whether nonsignificant results can be judged equivalent or noninferior using a prespecified no-difference interval, and whether gains are built on a strong baseline; weak baselines and treating nonsignificance as equivalence overestimate progress (Copula simulation, equivalence testing, strong-baseline reranking).\n  Transferable Mechanism: Judge differences using reference distributions that match the data distribution and null hypothesis, prespecified no-difference intervals, and strong-baseline replication, distinguishing true effects, sampling error, and spurious gains caused by weak baselines.\n- [tabular-feature-selection-I0100] (from tabular-feature-selection / Tabular feature selection and feature engineering, papers=2): Global feature importance in tabular black-box models must be testable: conditional permutation preserves covariate correlation structure to avoid spurious importance for null variables, while perturbation along a feature hierarchy with hierarchical FDR control can improve discovery power at multiple resolutions (CPI, hierarchical perturbation); both depend on correct conditional distributions or hierarchy specifications.\n  Transferable Mechanism: Perturb features while preserving covariate correlation structure or decomposing along a hierarchy, measure contributions using loss changes and Wald/signed-rank tests, and control multiple comparisons through hierarchical FDR.\n- [brain-model-alignment-I0083] (from brain-model-alignment / Alignment, reconstruction and interpretation of brain signals and pretrained model representations, papers=2): Brain-activity predictivity or representational similarity is substantially affected by stimulus distributions and observation coverage and cannot alone prove that an underlying architecture is correct; controlled benchmarks are needed to test metric identifiability.\n  Transferable Mechanism: Stimuli and observable units of known networks are varied to test whether metrics can distinguish architectures.\n- [speech-emotion-recognition-I0065] (from speech-emotion-recognition / Speech emotion recognition, papers=1): In depression-severity prediction with an ordinal meaning, rank-correlation metrics more directly measure whether the predicted ordering is correct than RMSE or ordinary classification accuracy; evaluation metrics should be selected according to the ordinality of the target rather than defaulting to absolute-error or classification metrics.\n  Transferable Mechanism: Directly measure ranking consistency between predictions and true severity, supplementing relative-order information that absolute error and classification accuracy do not express directly.\n- [online-community-governance-moderation-I0043] (from online-community-governance-moderation / Online community participation, governance and content moderation, papers=1): Individual sponsorship on GitHub is highly long-tailed, with social visibility predicting sponsorship volume better than technical output; sponsorship produces slight and short-lived increases in development activity without sustained growth.\n  Transferable Mechanism: Sponsorship allocation depends more on social standing and visibility, while the effects of financial support on development activity primarily manifest as short-term changes.\n- [dp-private-learning-inference-I0232] (from dp-private-learning-inference / Differential privacy mechanism design and private learning and inference (estimation, testing, Bayesian methods and deep model training), papers=1): A belief function that allows outputting a subset of answers or “I don't know” can establish local privacy guarantees under both randomized-coding and imprecise-probability semantics, while explicitly characterizing the effects of nonresponse on privacy and estimation accuracy.\n  Transferable Mechanism: Assigning mass to subsets and establishing belief-function privacy through likelihood-ratio constraints.\n- [sim-platform-twin-evaluation-I0004] (from sim-platform-twin-evaluation / Simulation platforms, digital twins and policy evaluation, papers=3): Whole-system robot simulation requires reproducible software environments and cross-platform evaluation; containerization freezes dependencies, while stable interfaces, standardized laboratories, and cross-hardware statistics further reduce differences across locations and hardware.\n  Transferable Mechanism: Containers encapsulate software dependencies, communication interfaces decouple agents from hardware, and standardized laboratories and cross-hardware statistics accommodate differences in infrastructure and manufacturing tolerances.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

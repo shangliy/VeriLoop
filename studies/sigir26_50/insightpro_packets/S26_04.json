@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Knowledge-aware recommender systems combine knowledge graphs with large language model semantics to mitigate interaction sparsity, yet existing approaches face three persistent lim",
+  "cross_query": "Knowledge-aware recommender systems combine knowledge graphs with large language model semantics to mitigate interaction sparsity, yet existing approaches face three persistent lim",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "graph-social-cf",
+      "name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "score": 1.0008,
+      "counts": {
+        "problems": 130,
+        "insights": 116,
+        "papers": 476,
+        "source_cards": 476
+      }
+    },
+    {
+      "id": "kg-embedding-completion",
+      "name": "Knowledge graph embedding and completion",
+      "score": 0.8747,
+      "counts": {
+        "problems": 80,
+        "insights": 91,
+        "papers": 660,
+        "source_cards": 660
+      }
+    },
+    {
+      "id": "kg-grounded-qa",
+      "name": "Knowledge graph question answering and knowledge-graph-enhanced language models",
+      "score": 0.8626,
+      "counts": {
+        "problems": 77,
+        "insights": 82,
+        "papers": 475,
+        "source_cards": 475
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "graph-social-cf-P0143",
+      "kind": "problem",
+      "unit": "graph-social-cf",
+      "unit_name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "statement": "Relation-assisted social recommendation struggles to identify and transfer reliable task-relevant preference evidence; relationships are not equivalent to consumption semantics, while sparse connections, exposure mechanisms, and latent confounding mean that observed associations may not reflect true interests.",
+      "mechanism": "The assumption of social effectiveness lacks verification; irrelevant edges and sparse connections jointly limit the quality of relational evidence, while a uniform relation assumption overlooks heterogeneous and indirect effects.",
+      "scope": "Recommendation combining user-item graphs and user social graphs, and evaluation of their relational contributions.",
+      "paper_count": 53,
+      "supporting_papers": [
+        17848,
+        19612,
+        31633,
+        36738,
+        37375,
+        37726,
+        44546,
+        64928
+      ]
+    },
+    {
+      "id": "graph-social-cf-P0026",
+      "kind": "problem",
+      "unit": "graph-social-cf",
+      "unit_name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "statement": "Pairwise-comparison latent factor collaborative filtering struggles to achieve stable estimation and rapid convergence under sparse feedback: limited comparisons, parameter ambiguity, and nonconvex objectives jointly weaken optimization reliability.",
+      "mechanism": "Sparse comparisons provide insufficient constraints, while parameter nonidentifiability and nonconvex structure increase estimation and optimization difficulties.",
+      "scope": "Pairwise-comparison latent factor collaborative filtering such as Bradley-Terry.",
+      "paper_count": 50,
+      "supporting_papers": [
+        30819,
+        36892,
+        39500,
+        41078,
+        41170,
+        41206,
+        41403,
+        91899
+      ]
+    },
+    {
+      "id": "graph-social-cf-P0019",
+      "kind": "problem",
+      "unit": "graph-social-cf",
+      "unit_name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "statement": "Knowledge graph recommendation struggles to form reliable preference representations suited to different hierarchical levels: sparse supervision increases reliance on external relations, while mismatches in relational semantics, topology, and cross-graph granularity weaken evidence fusion.",
+      "mechanism": "Interaction supervision is insufficient; distorted relations, irrelevant relations, and structural omissions reduce the quality of graph evidence, while differences in cross-graph distributions and conceptual granularity hinder fusion.",
+      "scope": "Knowledge-graph-enhanced preference prediction, relational path representation, and multilevel interest reasoning.",
+      "paper_count": 33,
+      "supporting_papers": [
+        31716,
+        137811,
+        138044,
+        140163,
+        140668,
+        141522,
+        142485,
+        142510
+      ]
+    },
+    {
+      "id": "graph-social-cf-P0030",
+      "kind": "problem",
+      "unit": "graph-social-cf",
+      "unit_name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "statement": "Collaborative filtering with auxiliary information struggles to fully integrate contextual evidence and interaction feedback: heterogeneous signals differ in semantic structure and hierarchical attribute dependencies, and flat, one-sided, or imbalanced fusion can omit joint preferences.",
+      "mechanism": "Auxiliary features and interaction feedback follow heterogeneous generative processes; assigning reviews to one-sided representations or lacking alignment loses joint user-item constraints.",
+      "scope": "Implicit collaborative filtering with auxiliary information such as reviews, user attributes, or item attributes.",
+      "paper_count": 24,
+      "supporting_papers": [
+        1552,
+        13069,
+        13305,
+        36630,
+        41177,
+        138191,
+        138604,
+        138758
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "graph-social-cf-I0104",
+      "kind": "insight",
+      "unit": "graph-social-cf",
+      "unit_name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "statement": "In socially enhanced preference recommendation, propagating friend representations, filtering effective relations, or jointly optimizing friend rankings can supplement sparse interactions; the gains depend on the relevance of social relations to target preferences.",
+      "mechanism": "Convert social neighbors' interactions or representations into preference supervision and control their contributions through weighting, filtering, or ranking objectives.",
+      "scope": "Preference prediction and Top-N ranking enhanced by general social relations; irrelevant relations may introduce noise.",
+      "paper_count": 51,
+      "supporting_papers": [
+        17848,
+        19612,
+        36738,
+        44546,
+        90549,
+        138931,
+        139841,
+        139872
+      ]
+    },
+    {
+      "id": "graph-social-cf-I0056",
+      "kind": "insight",
+      "unit": "graph-social-cf",
+      "unit_name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "statement": "In collaborative recommendation enhanced with side information, images, text, attributes, and metadata can all supplement sparse interactions: jointly learning visual preferences and collaborative factors, sharing latent factors through metadata, and adaptively fusing attributes per product each have applicable conditions, and gains depend on the relevance of auxiliary information.",
+      "mechanism": "Encode auxiliary information and optimize it jointly with interaction prediction, or share statistical strength through hierarchical priors and adaptive weights.",
+      "scope": "Implicit-feedback recommendation and product candidate generation with auxiliary information such as images, attributes, and metadata.",
+      "paper_count": 41,
+      "supporting_papers": [
+        1552,
+        13305,
+        25667,
+        36630,
+        36892,
+        37726,
+        41177,
+        41403
+      ]
+    },
+    {
+      "id": "graph-social-cf-I0058",
+      "kind": "insight",
+      "unit": "graph-social-cf",
+      "unit_name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "statement": "In knowledge-graph-enhanced recommendation, relation propagation, multimodal fusion, and self-supervised alignment can all provide semantic evidence beyond interactions and improve sparse preference estimation; gains depend on knowledge relevance.",
+      "mechanism": "Transform knowledge relations and attributes into preference evidence and learn them jointly with interactions.",
+      "scope": "Knowledge-graph-enhanced click prediction and Top-N ranking; excludes dedicated problems of knowledge denoising, diversification, context modeling, or logical constraints.",
+      "paper_count": 32,
+      "supporting_papers": [
+        31716,
+        137805,
+        137811,
+        138044,
+        138691,
+        140144,
+        140163,
+        140668
+      ]
+    },
+    {
+      "id": "graph-social-cf-I0128",
+      "kind": "insight",
+      "unit": "graph-social-cf",
+      "unit_name": "Graph collaborative filtering and social/knowledge-relation-enhanced recommendation",
+      "statement": "Higher-order propagation in graph collaborative filtering can dilute personalized preferences: retaining shallow predictions, limiting propagation across interests, or suppressing representation correlations can mitigate oversmoothing, while identifying and reweighting bottleneck edges that restrict connectivity improves filtering conditions; overly strong constraints can lose collaborative signals.",
+      "mechanism": "Control higher-order information mixing and maintain distinguishable representations, or improve the algebraic connectivity of the underlying graph.",
+      "scope": "Oversmoothing, representation redundancy, and weakly connected graphs in user-item graph collaborative filtering.",
+      "paper_count": 32,
+      "supporting_papers": [
+        30517,
+        30819,
+        93574,
+        137977,
+        138004,
+        138160,
+        139796,
+        140772
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "hypergraph-learning-I0059",
+      "kind": "insight",
+      "unit": "hypergraph-learning",
+      "unit_name": "Hypergraph neural networks and higher-order relational learning",
+      "statement": "In hypergraph recommender systems, aligning higher-order relational and textual semantic knowledge from HGNN and language model teachers and distilling it into a lightweight GCN student can substantially reduce inference complexity while maintaining competitive accuracy.",
+      "mechanism": "Interaction and textual semantics are aligned and then jointly distilled into a shallow graph model.",
+      "scope": "Inference acceleration for user-item recommendation with textual reviews; the student still uses graph structure.",
+      "paper_count": 1,
+      "supporting_papers": [
+        92171
+      ]
+    },
+    {
+      "id": "kg-grounded-qa-I0115",
+      "kind": "insight",
+      "unit": "kg-grounded-qa",
+      "unit_name": "Knowledge graph question answering and knowledge-graph-enhanced language models",
+      "statement": "In LLM explanation generation, organizing structured evidence with knowledge graphs and combining it with multidimensional quality scoring has the potential to improve explanation grounding and reduce hallucinations, but existing evidence remains insufficient to confirm quantitative gains.",
+      "mechanism": "Organize evidence using graphs and graph attention, generate reasons for selection and exclusion, and analyze quality.",
+      "scope": "Language model explanation generation and quality analysis; quantitative gains have not yet been sufficiently established.",
+      "paper_count": 1,
+      "supporting_papers": [
+        61709
+      ]
+    },
+    {
+      "id": "multimodal-alignment-fusion-transfer-I0299",
+      "kind": "insight",
+      "unit": "multimodal-alignment-fusion-transfer",
+      "unit_name": "Multimodal shared-space alignment, fusion and cross-modal transfer",
+      "statement": "Multimodal recommendation based on user–item graphs is affected by interaction sparsity, noise, and oversmoothing; freezing content relation graphs, denoising sampling, signed interactions, virtual interactions, frequency-domain allocation, and self-supervised perturbations can all improve representations (FREEDOM, BM3, SiMGR, FITMM).",
+      "mechanism": "Denoising, balancing, augmentation, or self-supervised constraints on graph structures, interaction signals, and modality features.",
+      "scope": "Top-K multimodal recommendation with visual and textual item features and user–item interaction graphs; gains decline when perturbations are too strong or modality differences are too large.",
+      "paper_count": 35,
+      "supporting_papers": [
+        25520,
+        42566,
+        139862,
+        142657,
+        168365,
+        168367,
+        168424,
+        170503
+      ]
+    },
+    {
+      "id": "counterfactual-recourse-I0025",
+      "kind": "insight",
+      "unit": "counterfactual-recourse",
+      "unit_name": "Counterfactual explanations and algorithmic recourse",
+      "statement": "Counterfactual explanations for recommender systems must explain ranking changes on the user or item side: sparse item-attribute perturbations can remove an item from Top-K, user-side historical candidates can be filtered to mitigate popularity bias, and explanation metrics themselves vary with recommender performance (CountER, PRINCE, ACCENT).",
+      "mechanism": "Freeze the scoring model and remove/perturb a small number of attributes and interactions according to contribution differences or preference profiles until rankings flip, controlling for recommender performance during evaluation.",
+      "scope": "Item-side and user-side counterfactuals for Top-K recommendation and graph recommendation; requires perturbable attributes or removable behavioral edges, and evaluation conclusions depend on recommender quality and the data's popularity distribution.",
+      "paper_count": 5,
+      "supporting_papers": [
+        138131,
+        296991,
+        297785,
+        301861,
+        310806
+      ]
+    },
+    {
+      "id": "memorization-membership-leakage-I0019",
+      "kind": "insight",
+      "unit": "memorization-membership-leakage",
+      "unit_name": "Memorization, membership inference and extraction of training and retrieval data",
+      "statement": "Interaction-level and user-level membership in recommender systems can be inferred from black-box recommendation outputs: decoupling features stable across recommenders from model-specific features and weighting samples by reliability can mitigate proxy distribution bias, while output distributions estimated by shadow models can be converted into risk scores for fine-grained deletion decisions (DL-MIA, RecLiRA/RecPS).",
+      "mechanism": "Shadow recommenders generate difference representations and learn sample-level weights to train attack models; output distributions estimated under exclusion from training quantify membership distinguishability and yield risk scores.",
+      "scope": "Membership inference and post-training risk scoring for general and sequential recommender systems; requires observable histories and recommendation results and the ability to construct shadow models, and risk scores are not equivalent to differential privacy guarantees.",
+      "paper_count": 4,
+      "supporting_papers": [
+        278963,
+        297618,
+        426520,
+        427917
+      ]
+    },
+    {
+      "id": "bayesian-optimization-I0204",
+      "kind": "insight",
+      "unit": "bayesian-optimization",
+      "unit_name": "Bayesian optimization and expensive black-box search (including interface parameter optimization)",
+      "statement": "In recommender system development, automating repetitive steps such as design decisions, data processing, and training can reduce manual effort and the knowledge barrier, allowing developers to focus on more complex engineering work; existing evidence has not yet validated the quantitative gains of the complete pipeline.",
+      "mechanism": "Have automation tools perform repetitive development steps, reducing the burden of manual configuration and execution.",
+      "scope": "Parts of the recommender system development process; complete pipeline coverage and quantitative gain validation are lacking.",
+      "paper_count": 2,
+      "supporting_papers": [
+        298017,
+        298030
+      ]
+    },
+    {
+      "id": "adversarial-examples-I0518",
+      "kind": "insight",
+      "unit": "adversarial-examples",
+      "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "statement": "Black-box LLM-powered attacks on recommender systems can use feedback to identify high-impact input positions and generate iterative perturbations with similar semantics, improving untargeted manipulation with small modifications.",
+      "mechanism": "Position sensitivity estimation and LLM candidate generation.",
+      "scope": "Recommender systems in which text prompts or user interaction information can be modified.",
+      "paper_count": 1,
+      "supporting_papers": [
+        278463
+      ]
+    },
+    {
+      "id": "geospatial-representation-I0059",
+      "kind": "insight",
+      "unit": "geospatial-representation",
+      "unit_name": "Representation learning for urban regions and geographic locations",
+      "statement": "Geographic language representation learning can jointly model entity text, coordinates, spatial relations, and interaction relations to obtain representations combining linguistic semantics and spatial knowledge, improving multiple downstream map tasks.",
+      "mechanism": "Jointly pretrain through heterogeneous graphs, text encoding, and type-aware aggregation.",
+      "scope": "General geographic language pretraining for POI, queries, and interaction relations.",
+      "paper_count": 9,
+      "supporting_papers": [
+        71191,
+        137722,
+        139904,
+        140176,
+        140264,
+        169236,
+        245126,
+        279066
+      ]
+    },
+    {
+      "id": "medical-vlp-I0026",
+      "kind": "insight",
+      "unit": "medical-vlp",
+      "unit_name": "Medical vision-language contrastive pretraining",
+      "statement": "Pretraining representations of fundus photographs can use expert image-text knowledge, patient-level correspondence between the two eyes, or report-free patient-consistency learning to capture disease semantics and improve downstream generalization; different forms of supervision depend on resources such as knowledge graphs, bilateral-eye reports, or patient metadata.",
+      "mechanism": "Convert expert knowledge and stable within-patient relationships into image-text alignment, cross-eye consistency, or anatomy-aware recovery constraints.",
+      "scope": "Representation learning for diseases and biomarkers in color fundus photographs; reports are not required, but the data conditions for the different approaches are not interchangeable. The effectiveness of knowledge-graph methods under real clinical noise and rare types has not been quantified.",
+      "paper_count": 4,
+      "supporting_papers": [
+        328341,
+        328484,
+        328489,
+        330233
+      ]
+    },
+    {
+      "id": "domain-shift-adaptation-I0041",
+      "kind": "insight",
+      "unit": "domain-shift-adaptation",
+      "unit_name": "Domain adaptation, domain generalization and test-time adaptation under distribution shift",
+      "statement": "Face recognition from static images to unlabeled videos can combine feature restoration, domain-adversarial alignment, and quality-weighted frame fusion to mitigate degradation from pose, illumination, and occlusion.",
+      "mechanism": "Degraded feature restoration, domain alignment, and quality-aware frame fusion.",
+      "scope": "Face verification and recognition from static face images to videos.",
+      "paper_count": 1,
+      "supporting_papers": [
+        50904
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "17848",
+      "title": "Hypergraph-Enhanced Self-Supervised Robust Graph Learning for Social Recommendation",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/17848",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Social recommendation (SR) achieves better recommendation performance with the incorporation of social relations among users. However, two important challenges have not been effectively addressed yet: (i) While most existing SR models can capture explicit local social signals, they have limited capacity to capture implicit global social signals. (ii) Although there exist noisy connections in both user-item interactio"
+    },
+    {
+      "paper_id": "19612",
+      "title": "Denoising-Guided Deep Reinforcement Learning For Social Recommendation",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/19612",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Social recommendation (SR) aims to enhance the performance of recommendations by incorporating social information. However, such information is not always reliable, e.g., some of the friends may share similar preferences with the user on a specific item, while others may be irrelevant to this item due to domain differences. Therefore, modeling all of the user’s social relationships without considering the relevance o"
+    },
+    {
+      "paper_id": "31633",
+      "title": "High-Level Feature Fusion Network for Session-Based Social Recommendation",
+      "year": 2023,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/31633",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The session-based social recommendation task aims to leverage knowledge from social networks to predict user actions based on their sessions. Most previous studies pay more attention to complex transitions to get item embedding in various ways and neglect the importance of users’ role in social network. Therefore, we design a High-level Feature Fusion Network to address these issues. Firstly, to better leverage the k"
+    },
+    {
+      "paper_id": "36738",
+      "title": "Learning User Dependencies for Recommendation",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36738",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Social recommender systems exploit users' social relationships to improve recommendation accuracy. Intuitively, a user tends to trust different people regarding with different scenarios. Therefore, one main challenge of social recommendation is to exploit the most appropriate dependencies between users for a given recommendation task. Previous social recommendation methods are usually developed based on pre-defined u"
+    },
+    {
+      "paper_id": "37375",
+      "title": "Deep Adversarial Social Recommendation",
+      "year": 2019,
+      "arxiv": "1905.13160",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37375",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent years have witnessed rapid developments on social recommendation techniques for improving the performance of recommender systems due to the growing influence of social networks to our daily life. The majority of existing social recommendation methods unify user representation for the user-item interactions (item domain) and user-user connections (social domain). However, it may restrain user representation lea"
+    },
+    {
+      "paper_id": "37726",
+      "title": "Feature Evolution Based Multi-Task Learning for Collaborative Filtering with Social Trust",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37726",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Social recommendation could address the data sparsity and cold-start problems for collaborative filtering by leveraging user trust relationships as auxiliary information for recommendation. However, most existing methods tend to consider the trust relationship as preference similarity in a static way and model the representations for user preference and social trust via a common feature space. In this paper, we propo"
+    },
+    {
+      "paper_id": "44546",
+      "title": "Denoised Self-Augmented Learning for Social Recommendation",
+      "year": 2023,
+      "arxiv": "2305.12685",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/44546",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Social recommendation is gaining increasing attention in various online applications, including e-commerce and online streaming, where social information is leveraged to improve user-item interaction modeling. Recently, Self-Supervised Learning (SSL) has proven to be remarkably effective in addressing data sparsity through augmented learning tasks. Inspired by this, researchers have attempted to incorporate SSL into "
+    },
+    {
+      "paper_id": "64928",
+      "title": "Social-aware Sparse Attention Network for Session-based Social Recommendation",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/64928",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Session-based Social Recommendation (SSR) aims to use users' social networks and historical sessions to provide more personalized recommendations for the current session.Unfortunately, existing SSR methods have two limitations.First, they do not screen users' useless social relationships and noisy irrelevant interactions.However, user preferences are mainly affected by several close friends and key interactions.Secon"
+    },
+    {
+      "paper_id": "30819",
+      "title": "Geometric Matrix Completion with Collaborative Routing Between Capsules",
+      "year": 2023,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/30819",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Collaborative filtering (CF) is the most common application of matrix completion, where the user-item rating matrix can be formulated as a bipartite graph. Due to the power of learning on graphs, graph neural networks (GNNs) have been widely adapted to the user-item graph. However, existing graph-based models mainly focus on modeling implicit feedback, while explicit feedback is not fully exploited where the geometri"
+    },
+    {
+      "paper_id": "36892",
+      "title": "Learning Discriminative Recommendation Systems with Side Information",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36892",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Top-N recommendation systems are useful in many real world applications such as E-commerce platforms. Most previous methods produce top-N recommendations based on the observed user purchase or recommendation activities. Recently, it has been noticed that side information that describes the items can be produced from auxiliary sources and help to improve the performance of top-N recommendation systems; e.g., side info"
+    },
+    {
+      "paper_id": "39500",
+      "title": "Discrete Listwise Personalized Ranking for Fast Top-N Recommendation with Implicit Feedback",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/39500",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We address the efficiency problem of personalized ranking from implicit feedback by hashing users and items with binary codes, so that top-N recommendation can be fast executed in a Hamming space by bit operations. However, current hashing methods for top-N recommendation fail to align their learning objectives (such as pointwise or pairwise loss) with the benchmark metrics for ranking quality (e.g. Average Precision"
+    },
+    {
+      "paper_id": "41078",
+      "title": "A Bayesian Latent Variable Model of User Preferences with Item Context",
+      "year": 2018,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/41078",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Personalized recommendation has proven to be very promising in modeling the preference of users over items. However, most existing work in this context focuses primarily on modeling user-item interactions, which tend to be very sparse. We propose to further leverage the item-item relationships that may reflect various aspects of items that guide users' choices. Intuitively, items that occur within the same \"context\" "
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Knowledge-aware+recommender+systems+combine+knowledge+graphs+with+large+language+model+semantics+to+mitigate+interaction+sparsity%2C+yet+existing+approaches+face+three+persistent+lim&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/graph-social-cf/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Knowledge-aware+recommender+systems+combine+knowledge+graphs+with+large+language+model+semantics+to+mitigate+interaction+sparsity%2C+yet+existing+approaches+face+three+persistent+lim&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "d9e9f39bfefe6827b500c2f41a83b649400c72be301ce7f4e70ef6f5b637abc1",
+  "fetched_at": "2026-12-20T05:26:17.224969+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Knowledge-aware recommender systems combine knowledge graphs with large language model semantics to mitigate interaction sparsity, yet existing approaches face three persistent lim\n- Primary Domain(s): graph-social-cf (Graph collaborative filtering and social/knowledge-relation-enhanced recommendation), kg-embedding-completion (Knowledge graph embedding and completion), kg-grounded-qa (Knowledge graph question answering and knowledge-graph-enhanced language models)\n- Packet SHA-256: d9e9f39bfefe6827b500c2f41a83b649400c72be301ce7f4e70ef6f5b637abc1\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [graph-social-cf-P0143] (graph-social-cf, papers=53): Relation-assisted social recommendation struggles to identify and transfer reliable task-relevant preference evidence; relationships are not equivalent to consumption semantics, while sparse connections, exposure mechanisms, and latent confounding mean that observed associations may not reflect true interests.\n  Obstacle/Mechanism: The assumption of social effectiveness lacks verification; irrelevant edges and sparse connections jointly limit the quality of relational evidence, while a uniform relation assumption overlooks heterogeneous and indirect effects.\n- [graph-social-cf-P0026] (graph-social-cf, papers=50): Pairwise-comparison latent factor collaborative filtering struggles to achieve stable estimation and rapid convergence under sparse feedback: limited comparisons, parameter ambiguity, and nonconvex objectives jointly weaken optimization reliability.\n  Obstacle/Mechanism: Sparse comparisons provide insufficient constraints, while parameter nonidentifiability and nonconvex structure increase estimation and optimization difficulties.\n- [graph-social-cf-P0019] (graph-social-cf, papers=33): Knowledge graph recommendation struggles to form reliable preference representations suited to different hierarchical levels: sparse supervision increases reliance on external relations, while mismatches in relational semantics, topology, and cross-graph granularity weaken evidence fusion.\n  Obstacle/Mechanism: Interaction supervision is insufficient; distorted relations, irrelevant relations, and structural omissions reduce the quality of graph evidence, while differences in cross-graph distributions and conceptual granularity hinder fusion.\n- [graph-social-cf-P0030] (graph-social-cf, papers=24): Collaborative filtering with auxiliary information struggles to fully integrate contextual evidence and interaction feedback: heterogeneous signals differ in semantic structure and hierarchical attribute dependencies, and flat, one-sided, or imbalanced fusion can omit joint preferences.\n  Obstacle/Mechanism: Auxiliary features and interaction feedback follow heterogeneous generative processes; assigning reviews to one-sided representations or lacking alignment loses joint user-item constraints.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [hypergraph-learning-I0059] (from hypergraph-learning / Hypergraph neural networks and higher-order relational learning, papers=1): In hypergraph recommender systems, aligning higher-order relational and textual semantic knowledge from HGNN and language model teachers and distilling it into a lightweight GCN student can substantially reduce inference complexity while maintaining competitive accuracy.\n  Transferable Mechanism: Interaction and textual semantics are aligned and then jointly distilled into a shallow graph model.\n- [kg-grounded-qa-I0115] (from kg-grounded-qa / Knowledge graph question answering and knowledge-graph-enhanced language models, papers=1): In LLM explanation generation, organizing structured evidence with knowledge graphs and combining it with multidimensional quality scoring has the potential to improve explanation grounding and reduce hallucinations, but existing evidence remains insufficient to confirm quantitative gains.\n  Transferable Mechanism: Organize evidence using graphs and graph attention, generate reasons for selection and exclusion, and analyze quality.\n- [multimodal-alignment-fusion-transfer-I0299] (from multimodal-alignment-fusion-transfer / Multimodal shared-space alignment, fusion and cross-modal transfer, papers=35): Multimodal recommendation based on user–item graphs is affected by interaction sparsity, noise, and oversmoothing; freezing content relation graphs, denoising sampling, signed interactions, virtual interactions, frequency-domain allocation, and self-supervised perturbations can all improve representations (FREEDOM, BM3, SiMGR, FITMM).\n  Transferable Mechanism: Denoising, balancing, augmentation, or self-supervised constraints on graph structures, interaction signals, and modality features.\n- [counterfactual-recourse-I0025] (from counterfactual-recourse / Counterfactual explanations and algorithmic recourse, papers=5): Counterfactual explanations for recommender systems must explain ranking changes on the user or item side: sparse item-attribute perturbations can remove an item from Top-K, user-side historical candidates can be filtered to mitigate popularity bias, and explanation metrics themselves vary with recommender performance (CountER, PRINCE, ACCENT).\n  Transferable Mechanism: Freeze the scoring model and remove/perturb a small number of attributes and interactions according to contribution differences or preference profiles until rankings flip, controlling for recommender performance during evaluation.\n- [memorization-membership-leakage-I0019] (from memorization-membership-leakage / Memorization, membership inference and extraction of training and retrieval data, papers=4): Interaction-level and user-level membership in recommender systems can be inferred from black-box recommendation outputs: decoupling features stable across recommenders from model-specific features and weighting samples by reliability can mitigate proxy distribution bias, while output distributions estimated by shadow models can be converted into risk scores for fine-grained deletion decisions (DL-MIA, RecLiRA/RecPS).\n  Transferable Mechanism: Shadow recommenders generate difference representations and learn sample-level weights to train attack models; output distributions estimated under exclusion from training quantify membership distinguishability and yield risk scores.\n- [bayesian-optimization-I0204] (from bayesian-optimization / Bayesian optimization and expensive black-box search (including interface parameter optimization), papers=2): In recommender system development, automating repetitive steps such as design decisions, data processing, and training can reduce manual effort and the knowledge barrier, allowing developers to focus on more complex engineering work; existing evidence has not yet validated the quantitative gains of the complete pipeline.\n  Transferable Mechanism: Have automation tools perform repetitive development steps, reducing the burden of manual configuration and execution.\n- [adversarial-examples-I0518] (from adversarial-examples / Adversarial example attacks and empirical defenses (vision, text, graphs), papers=1): Black-box LLM-powered attacks on recommender systems can use feedback to identify high-impact input positions and generate iterative perturbations with similar semantics, improving untargeted manipulation with small modifications.\n  Transferable Mechanism: Position sensitivity estimation and LLM candidate generation.\n- [geospatial-representation-I0059] (from geospatial-representation / Representation learning for urban regions and geographic locations, papers=9): Geographic language representation learning can jointly model entity text, coordinates, spatial relations, and interaction relations to obtain representations combining linguistic semantics and spatial knowledge, improving multiple downstream map tasks.\n  Transferable Mechanism: Jointly pretrain through heterogeneous graphs, text encoding, and type-aware aggregation.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

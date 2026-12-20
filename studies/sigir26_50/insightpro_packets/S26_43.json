@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "E-commerce platforms in emerging markets often maintain category hierarchies without structured product attribute schemas, preventing faceted filtering, weakening query understandi",
+  "cross_query": "E-commerce platforms in emerging markets often maintain category hierarchies without structured product attribute schemas, preventing faceted filtering, weakening query understandi",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "entity-recognition-typing",
+      "name": "Named entity recognition and fine-grained entity typing",
+      "score": 1.0,
+      "counts": {
+        "problems": 90,
+        "insights": 119,
+        "papers": 600,
+        "source_cards": 600
+      }
+    },
+    {
+      "id": "list-diversification",
+      "name": "Diversification and list-wise optimization",
+      "score": 0.9841,
+      "counts": {
+        "problems": 17,
+        "insights": 25,
+        "papers": 112,
+        "source_cards": 112
+      }
+    },
+    {
+      "id": "multi-label-classification",
+      "name": "Multi-label and extreme multi-label classification",
+      "score": 0.9215,
+      "counts": {
+        "problems": 110,
+        "insights": 57,
+        "papers": 695,
+        "source_cards": 695
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "entity-recognition-typing-P0031",
+      "kind": "problem",
+      "unit": "entity-recognition-typing",
+      "unit_name": "Named entity recognition and fine-grained entity typing",
+      "statement": "For unseen names, new domains, new languages, or new time periods, text named entity recognition faces a mismatch between source patterns and the target distribution, relies on language-specific features and surface shortcuts, and is difficult to correct with limited target supervision.",
+      "mechanism": "Lexical and structural shortcuts, handcrafted features, and name resources introduce language and domain dependencies; changes in terminology and context invalidate source patterns, while the target domain lacks labels or evidence; boundary detection is also affected by this shift.",
+      "scope": "Transfer and deployment of text NER for unseen entities and across domains, languages, and time periods, including unlabeled target domains where only boundaries are detected.",
+      "paper_count": 102,
+      "supporting_papers": [
+        834,
+        1560,
+        1935,
+        2361,
+        3830,
+        4082,
+        4343,
+        4654
+      ]
+    },
+    {
+      "id": "entity-recognition-typing-P0013",
+      "kind": "problem",
+      "unit": "entity-recognition-typing",
+      "unit_name": "Named entity recognition and fine-grained entity typing",
+      "statement": "Entity recognition and related extraction tasks lack reliable annotated corpora and evaluation resources covering settings such as multiple languages, domains, fine-grained types, nested structures, multimodal inputs, and scientific literature; manual data provision is limited, while alternative data contain noise and distribution shifts.",
+      "mechanism": "Annotation costs limit scale, abstract-level or coarse-grained annotations omit information, existing resources provide incomplete coverage, and automatic or alternative sources differ in quality and distribution.",
+      "scope": "Provision of text NER training and evaluation data, including resources for general-purpose NER, e-commerce queries, and experimental entity recognition in full-text scientific papers.",
+      "paper_count": 52,
+      "supporting_papers": [
+        2177,
+        2526,
+        3719,
+        6112,
+        41274,
+        58522,
+        60392,
+        60886
+      ]
+    },
+    {
+      "id": "entity-recognition-typing-P0029",
+      "kind": "problem",
+      "unit": "entity-recognition-typing",
+      "unit_name": "Named entity recognition and fine-grained entity typing",
+      "statement": "Contiguous nested named entity recognition must preserve both inner and outer mentions and valid hierarchical structures; flat labels cannot represent multiple levels of containment, while staged or per-candidate decisions propagate errors and weaken joint structural decisions.",
+      "mechanism": "A single-layer label space cannot express multiple containing spans; explicit structural search increases computational burden; staged and independent candidate decisions sever structural associations between stages and candidates, making errors and omissions difficult to remedy.",
+      "scope": "Structural representation, decoding, and candidate decisions in contiguous nested text NER, including overlapping containment; excludes discontinuous entities.",
+      "paper_count": 40,
+      "supporting_papers": [
+        4212,
+        36227,
+        59328,
+        60401,
+        61769,
+        65753,
+        65938,
+        69248
+      ]
+    },
+    {
+      "id": "entity-recognition-typing-P0089",
+      "kind": "problem",
+      "unit": "entity-recognition-typing",
+      "unit_name": "Named entity recognition and fine-grained entity typing",
+      "statement": "Representations for textual named entity recognition lack sufficient entity structure and multigranular contextual information. General-purpose pretraining and local supervision cannot readily supply the missing discriminative evidence, limiting boundary and type learning under limited annotation.",
+      "mechanism": "Pretraining objectives do not sufficiently encode entity boundaries and types, multigranular cues are insufficiently integrated, and word-level supervision and local scoring cannot guarantee global structural consistency.",
+      "scope": "Adaptation of general-purpose pretraining and sequence-based text NER, including Chinese and English, noisy settings, and settings with limited annotation.",
+      "paper_count": 37,
+      "supporting_papers": [
+        779,
+        932,
+        3261,
+        3490,
+        3802,
+        4208,
+        8734,
+        44006
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "entity-recognition-typing-I0045",
+      "kind": "insight",
+      "unit": "entity-recognition-typing",
+      "unit_name": "Named entity recognition and fine-grained entity typing",
+      "statement": "In nested, overlapping, and discontinuous entity recognition, flat labels cannot represent multiple entities at the same position or separated fragments; span classification, hierarchical structures, unordered set prediction, hypergraphs, or fragment composition can explicitly represent membership, with tradeoffs among structural constraints, candidate search, and parallel efficiency (Pyramid, biaffine, Mac).",
+      "mechanism": "Allow the same position to participate in multiple entity spans, and eliminate ambiguity in flat encodings through valid-output constraints or fragment composition relations.",
+      "scope": "Contiguous nested, overlapping, and discontinuous entity recognition, including clinical disease mentions; methods differ in their support for crossing and discontinuous structures.",
+      "paper_count": 68,
+      "supporting_papers": [
+        3645,
+        4160,
+        4212,
+        32810,
+        36227,
+        39812,
+        59328,
+        60298
+      ]
+    },
+    {
+      "id": "entity-recognition-typing-I0015",
+      "kind": "insight",
+      "unit": "entity-recognition-typing",
+      "unit_name": "Named entity recognition and fine-grained entity typing",
+      "statement": "Fine-grained type prediction for knowledge base entities can integrate names, context, type prototypes, hierarchical priors, and visual semantics to compensate for the limitations of a single view in conventional, few-shot, zero-shot, and image–text settings.",
+      "mechanism": "Integrate multiview entity representations, prototypes, hierarchical labels, and object-level visual semantics.",
+      "scope": "Fine-grained type prediction at the knowledge base entity level and for image–text entities.",
+      "paper_count": 58,
+      "supporting_papers": [
+        1424,
+        1427,
+        1590,
+        3704,
+        4083,
+        27826,
+        36214,
+        36229
+      ]
+    },
+    {
+      "id": "entity-recognition-typing-I0056",
+      "kind": "insight",
+      "unit": "entity-recognition-typing",
+      "unit_name": "Named entity recognition and fine-grained entity typing",
+      "statement": "When learning new entity types under few-shot or low-resource conditions, patterns from related source types, type correlations, span matching, and auxiliary entity-head supervision can support transfer to new labels; simple pattern transfer may be preferable with extremely few annotations, whereas neural transfer becomes more advantageous as annotations increase (StructShot, SpanNER, SmartSpanNER).",
+      "mechanism": "Connect source types to new labels through type correlations, representation adaptation, span-level matching, and auxiliary supervision, while reducing boundary fragmentation.",
+      "scope": "Low-resource and few-shot NER with different label sets, including span-level methods; candidate coverage and embedding bias limit gains.",
+      "paper_count": 46,
+      "supporting_papers": [
+        1935,
+        3490,
+        5970,
+        26664,
+        30845,
+        59455,
+        61937,
+        62648
+      ]
+    },
+    {
+      "id": "entity-recognition-typing-I0028",
+      "kind": "insight",
+      "unit": "entity-recognition-typing",
+      "unit_name": "Named entity recognition and fine-grained entity typing",
+      "statement": "When target-domain annotations are scarce or absent, cross-domain NER can supplement learning signals through domain-similarity-based transfer, self-training on unlabeled target-domain text, separation of shared and domain-private representations, and adversarial domain-invariant representations; these depend on domain similarity, pseudo-label quality, and structural transferability, respectively (PDALN, AT-Bdry, La-DTL).",
+      "mechanism": "Transfer source-domain knowledge, incorporate unlabeled target-domain signals, and separate shared and domain-specific factors.",
+      "scope": "Cross-domain NER with labeled source domains and sparsely labeled or unlabeled target domains, including transfer across medical specialties and domain-invariant boundary detection.",
+      "paper_count": 41,
+      "supporting_papers": [
+        3830,
+        4082,
+        4343,
+        19467,
+        37889,
+        39794,
+        44847,
+        58855
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "cross-lingual-transfer-I0409",
+      "kind": "insight",
+      "unit": "cross-lingual-transfer",
+      "unit_name": "Cross-lingual representation alignment and zero-shot capability transfer",
+      "statement": "Multilingual LLMs combined with machine translation, retrieval-based query augmentation, and multiple rounds of self-distillation can improve e-commerce query-product matching during cold starts without relevance annotations for the target market and yield online gains.",
+      "mechanism": "Translation activates cross-lingual transfer, retrieval supplements domain knowledge, and self-distillation reduces the impact of incorrect labels.",
+      "scope": "Cold-start query-product matching in emerging e-commerce markets.",
+      "paper_count": 1,
+      "supporting_papers": [
+        143020
+      ]
+    },
+    {
+      "id": "unified-domain-ie-I0337",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "Constructing e-commerce product schemas and attribute knowledge graphs can assign specialized agents to generate candidates, validate them, and write through constrained entry points, improving throughput and consistency at scale (AutoPKG, AttributeForge).",
+      "mechanism": "Multi-agent generation, validation, and unified writing.",
+      "scope": "Construction of continually changing e-commerce product-type schemas and attribute graphs.",
+      "paper_count": 3,
+      "supporting_papers": [
+        68666,
+        170265,
+        240371
+      ]
+    },
+    {
+      "id": "query-intent-personal-search-I0065",
+      "kind": "insight",
+      "unit": "query-intent-personal-search",
+      "unit_name": "Search query understanding and personalized search / answer ranking and similar-question retrieval in community question answering",
+      "statement": "In intent understanding for e-commerce queries and sessions, explicitly modeling usage scenarios or purchase considerations and decoupling them from product catalogs better guides content resource allocation and product type recovery than directly using co-purchase or click signals; however, engagement is only a proxy for intent, and the approach fails when cross-category associations are insufficient (Usage-Centric Intent, EQR).",
+      "mechanism": "Aggregate intent edges and perform intent prediction and product type recovery in stages; or rank queries using information component click-through rates as a proxy for the need for in-depth research.",
+      "scope": "E-commerce query understanding and product recovery with structured product catalogs; effectiveness is limited by insufficient catalog coverage, weak cross-category associations, or biased clicks.",
+      "paper_count": 3,
+      "supporting_papers": [
+        61291,
+        62639,
+        240431
+      ]
+    },
+    {
+      "id": "retrieval-metric-hashing-I0130",
+      "kind": "insight",
+      "unit": "retrieval-metric-hashing",
+      "unit_name": "Retrieval embeddings: metric learning and hashing quantization",
+      "statement": "When large-scale e-commerce visual search relies on product category supervision, label creation and maintenance costs grow as categories and inventories expand, gradually becoming a primary bottleneck to deployment at scale.",
+      "mechanism": "Continually construct and maintain category supervision labels to provide category constraints for visual search models.",
+      "scope": "Large-scale e-commerce visual search relying on category annotations; costs are higher when category taxonomies change frequently or inventories expand rapidly.",
+      "paper_count": 1,
+      "supporting_papers": [
+        138833
+      ]
+    },
+    {
+      "id": "kg-construction-I0060",
+      "kind": "insight",
+      "unit": "kg-construction",
+      "unit_name": "Knowledge graph construction and scholarly knowledge services / concept structure induction: taxonomy expansion and prerequisite relations",
+      "statement": "Product catalogs and customer behavior logs can generate weak supervision signals that, combined with type hierarchies and multitask models, automatically expand, clean, and organize product knowledge, reducing the cost of manual modeling for each category.",
+      "mechanism": "Distant supervision, hierarchical constraints, and MTL jointly support product knowledge classification, cleaning, and synonym discovery.",
+      "scope": "E-commerce product knowledge construction with catalogs, behavior logs, text, and type hierarchies.",
+      "paper_count": 1,
+      "supporting_papers": [
+        281279
+      ]
+    },
+    {
+      "id": "retrieval-augmented-generation-I0365",
+      "kind": "insight",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "In e-commerce search relevance estimation, dynamically assessing the trustworthiness of external context relative to parametric knowledge can improve judgment quality under noisy evidence and strict latency budgets.",
+      "mechanism": "Compare predictions with and without context and use posterior signals to determine external knowledge utilization.",
+      "scope": "Query-product relevance estimation in large-scale e-commerce search.",
+      "paper_count": 1,
+      "supporting_papers": [
+        170185
+      ]
+    },
+    {
+      "id": "unified-domain-ie-I0197",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "Attribute intent in e-commerce search can be addressed through knowledge-graph-based semantic mapping, color disambiguation, and query expansion, combined with behavioral signals to infer implicit attribute requirements.",
+      "mechanism": "Knowledge graphs connect queries to product attributes, while behavioral data supplement implicit intent.",
+      "scope": "Understanding attribute intent in product search.",
+      "paper_count": 2,
+      "supporting_papers": [
+        140819,
+        169648
+      ]
+    },
+    {
+      "id": "multi-label-classification-I0067",
+      "kind": "insight",
+      "unit": "multi-label-classification",
+      "unit_name": "Multi-label and extreme multi-label classification",
+      "statement": "In e-commerce query and product category understanding, short queries and product titles provide insufficient information; integrating structured fields and category semantics, supplementing context with session/product feedback, transferring across locale, jointly learning intent and categories, or propagating upper-level categories layer by layer can all improve category assignment (ACNN, DPHA, JointMap, TTC).",
+      "mechanism": "Supplement queries with external context, structured fields, and category semantics, and share predictions across tasks/hierarchical levels.",
+      "scope": "Product catalog classification, query-to-category mapping, commercial intent recognition, facet mapping, and multimodal hierarchical product classification.",
+      "paper_count": 10,
+      "supporting_papers": [
+        139088,
+        139202,
+        143043,
+        163384,
+        163518,
+        165408,
+        167404,
+        169006
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0003",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In e-commerce repeat-purchase recommendation, estimating purchase frequency and product-type probabilities as priors can improve time-sensitive repeat-purchase prediction; this problem differs from general interest-based sequential recommendation.",
+      "mechanism": "Poisson/Gamma estimates frequency, and Dirichlet estimates within-category purchase probabilities.",
+      "scope": "E-commerce repeat purchases, product-type prediction, and time-sensitive recommendation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        297498
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-I0116",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "In query-based e-commerce recommendation, browsing and purchasing intents correspond to different decision needs: the former calls for diverse exploration, while the latter calls for specific product matching; this is a principle for adapting strategies to immediate intent, without algorithmic or effectiveness validation.",
+      "mechanism": "Adjust exploration diversity and recommendation specificity according to browsing or purchasing intent.",
+      "scope": "Query-based e-commerce recommendation where browsing and purchasing intents can be distinguished; a strategic principle only, lacking algorithmic and effectiveness validation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        140532
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "834",
+      "title": "COVID -19 Named Entity Recognition for V ietnamese",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/834",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The current COVID-19 pandemic has lead to the creation of many corpora that facilitate NLP research and downstream applications to help fight the pandemic. However, most of these corpora are exclusively for English. As the pandemic is a global problem, it is worth creating COVID-19 related datasets for languages other than English. In this paper, we present the first manually-annotated COVID-19 domain-specific datase"
+    },
+    {
+      "paper_id": "1560",
+      "title": "An annotated dataset of literary entities",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1560",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We present a new dataset comprised of 210,532 tokens evenly drawn from 100 different English-language literary texts annotated for ACE entity categories (person, location, geo-political entity, facility, organization, and vehicle). These categories include non-named entities (such as ``the boy'', ``the kitchen'') and nested structure (such as [[the cook]'s sister]). In contrast to existing datasets built primarily on"
+    },
+    {
+      "paper_id": "1935",
+      "title": "Named Entity Recognition Under Domain Shift via Metric Learning for Life Sciences",
+      "year": 2024,
+      "arxiv": "2401.10472",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1935",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Named entity recognition is a key component of Information Extraction (IE), particularly in scientific domains such as biomedicine and chemistry, where large language models (LLMs), e.g., ChatGPT, fall short. We investigate the applicability of transfer learning for enhancing a named entity recognition model trained in the biomedical domain (the source domain) to be used in the chemical domain (the target domain). A "
+    },
+    {
+      "paper_id": "2361",
+      "title": "SCANNER : Knowledge-Enhanced Approach for Robust Multi-modal Named Entity Recognition of Unseen Entities",
+      "year": 2024,
+      "arxiv": "2404.01914",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2361",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent advances in named entity recognition (NER) have pushed the boundary of the task to incorporate visual signals, leading to many variants, including multi-modal NER (MNER) or grounded MNER (GMNER). A key challenge to these tasks is that the model should be able to generalize to the entities unseen during the training, and should be able to handle the training samples with noisy annotations. To address this obsta"
+    },
+    {
+      "paper_id": "3830",
+      "title": "A Label-Aware Autoregressive Framework for Cross-Domain NER",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3830",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Cross-domain named entity recognition (NER) aims to borrow the entity information from the source domain to help the entity recognition in the target domain with limited labeled data. Despite the promising performance of existing approaches, most of them focus on reducing the discrepancy of token representation between source and target domains, while the transfer of the valuable label information is often not explic"
+    },
+    {
+      "paper_id": "4082",
+      "title": "Label-Aware Double Transfer Learning for Cross-Specialty Medical Named Entity Recognition",
+      "year": 2018,
+      "arxiv": "1804.09021",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/4082",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We study the problem of named entity recognition (NER) from electronic medical records, which is one of the most fundamental and critical problems for medical text mining. Medical records which are written by clinicians from different specialties usually contain quite different terminologies and writing styles. The difference of specialties and the cost of human annotation makes it particularly difficult to train a u"
+    },
+    {
+      "paper_id": "4343",
+      "title": "Improve Neural Entity Recognition via Multi-Task Data Selection and Constrained Decoding",
+      "year": 2018,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/4343",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Entity recognition is a widely benchmarked task in natural language processing due to its massive applications. The state-of-the-art solution applies a neural architecture named BiLSTM-CRF to model the language sequences. In this paper, we propose an entity recognition system that improves this neural architecture with two novel techniques. The first technique is Multi-Task Data Selection, which ensures the consisten"
+    },
+    {
+      "paper_id": "4654",
+      "title": "Neural Architectures for Named Entity Recognition",
+      "year": 2016,
+      "arxiv": "1603.01360",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/4654",
+      "read_depth": "abstract",
+      "abstract_excerpt": "State-of-the-art named entity recognition systems rely heavily on hand-crafted features and domain-specific knowledge in order to learn effectively from the small, supervised training corpora that are available. In this paper, we introduce two new neural architectures---one based on bidirectional LSTMs and conditional random fields, and the other that constructs and labels segments using a transition-based approach i"
+    },
+    {
+      "paper_id": "2177",
+      "title": "Universal NER : A Gold-Standard Multilingual Named Entity Recognition Benchmark",
+      "year": 2024,
+      "arxiv": "2311.09122",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2177",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We introduce Universal NER (UNER), an open, community-driven project to develop gold-standard NER benchmarks in many languages. The overarching goal of UNER is to provide high-quality, cross-lingually consistent annotations to facilitate and standardize multilingual NER research. UNER v1 contains 18 datasets annotated with named entities in a cross-lingual consistent schema across 12 diverse languages. In this paper,"
+    },
+    {
+      "paper_id": "2526",
+      "title": "Fine-tuning Pre-trained Named Entity Recognition Models For I ndian Languages",
+      "year": 2024,
+      "arxiv": "2405.04829",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2526",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Named Entity Recognition (NER) is a useful component in Natural Language Processing (NLP) applications. It is used in various tasks such as Machine Translation, Summarization, Information Retrieval, and Question-Answering systems. The research on NER is centered around English and some other major languages, whereas limited attention has been given to Indian languages. We analyze the challenges and propose techniques"
+    },
+    {
+      "paper_id": "3719",
+      "title": "M ulti NERD : A Multilingual, Multi-Genre and Fine-Grained Dataset for Named Entity Recognition (and Disambiguation)",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3719",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Named Entity Recognition (NER) is the task of identifying named entities in texts and classifying them through specific semantic categories, a process which is crucial for a wide range of NLP applications. Current datasets for NER focus mainly on coarse-grained entity types, tend to consider a single textual genre and to cover a narrow set of languages, thus limiting the general applicability of NER systems. In this "
+    },
+    {
+      "paper_id": "6112",
+      "title": "B an NERD : A Benchmark Dataset and Context-Driven Approach for B angla Named Entity Recognition",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/6112",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In this study, we introduce \\textbfBanNERD, the most extensive human-annotated and validated \\textbfBangla \\textbfNamed \\textbfEntity \\textbfRecognition \\textbfDataset to date, comprising over 85,000 sentences. BanNERD is curated from a diverse array of sources, spanning over 29 domains, thereby offering a comprehensive range of generalized contexts. To ensure the dataset's quality, expert linguists developed a detai"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=E-commerce+platforms+in+emerging+markets+often+maintain+category+hierarchies+without+structured+product+attribute+schemas%2C+preventing+faceted+filtering%2C+weakening+query+understandi&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/entity-recognition-typing/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=E-commerce+platforms+in+emerging+markets+often+maintain+category+hierarchies+without+structured+product+attribute+schemas%2C+preventing+faceted+filtering%2C+weakening+query+understandi&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "7143ba420a0b4988e47c3f6911c09370b7b7092423b690c514f671fdeffbf977",
+  "fetched_at": "2026-12-20T05:27:01.176291+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: E-commerce platforms in emerging markets often maintain category hierarchies without structured product attribute schemas, preventing faceted filtering, weakening query understandi\n- Primary Domain(s): entity-recognition-typing (Named entity recognition and fine-grained entity typing), list-diversification (Diversification and list-wise optimization), multi-label-classification (Multi-label and extreme multi-label classification)\n- Packet SHA-256: 7143ba420a0b4988e47c3f6911c09370b7b7092423b690c514f671fdeffbf977\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [entity-recognition-typing-P0031] (entity-recognition-typing, papers=102): For unseen names, new domains, new languages, or new time periods, text named entity recognition faces a mismatch between source patterns and the target distribution, relies on language-specific features and surface shortcuts, and is difficult to correct with limited target supervision.\n  Obstacle/Mechanism: Lexical and structural shortcuts, handcrafted features, and name resources introduce language and domain dependencies; changes in terminology and context invalidate source patterns, while the target domain lacks labels or evidence; boundary detection is also affected by this shift.\n- [entity-recognition-typing-P0013] (entity-recognition-typing, papers=52): Entity recognition and related extraction tasks lack reliable annotated corpora and evaluation resources covering settings such as multiple languages, domains, fine-grained types, nested structures, multimodal inputs, and scientific literature; manual data provision is limited, while alternative data contain noise and distribution shifts.\n  Obstacle/Mechanism: Annotation costs limit scale, abstract-level or coarse-grained annotations omit information, existing resources provide incomplete coverage, and automatic or alternative sources differ in quality and distribution.\n- [entity-recognition-typing-P0029] (entity-recognition-typing, papers=40): Contiguous nested named entity recognition must preserve both inner and outer mentions and valid hierarchical structures; flat labels cannot represent multiple levels of containment, while staged or per-candidate decisions propagate errors and weaken joint structural decisions.\n  Obstacle/Mechanism: A single-layer label space cannot express multiple containing spans; explicit structural search increases computational burden; staged and independent candidate decisions sever structural associations between stages and candidates, making errors and omissions difficult to remedy.\n- [entity-recognition-typing-P0089] (entity-recognition-typing, papers=37): Representations for textual named entity recognition lack sufficient entity structure and multigranular contextual information. General-purpose pretraining and local supervision cannot readily supply the missing discriminative evidence, limiting boundary and type learning under limited annotation.\n  Obstacle/Mechanism: Pretraining objectives do not sufficiently encode entity boundaries and types, multigranular cues are insufficiently integrated, and word-level supervision and local scoring cannot guarantee global structural consistency.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [cross-lingual-transfer-I0409] (from cross-lingual-transfer / Cross-lingual representation alignment and zero-shot capability transfer, papers=1): Multilingual LLMs combined with machine translation, retrieval-based query augmentation, and multiple rounds of self-distillation can improve e-commerce query-product matching during cold starts without relevance annotations for the target market and yield online gains.\n  Transferable Mechanism: Translation activates cross-lingual transfer, retrieval supplements domain knowledge, and self-distillation reduces the impact of incorrect labels.\n- [unified-domain-ie-I0337] (from unified-domain-ie / Unified information extraction and domain document mining, papers=3): Constructing e-commerce product schemas and attribute knowledge graphs can assign specialized agents to generate candidates, validate them, and write through constrained entry points, improving throughput and consistency at scale (AutoPKG, AttributeForge).\n  Transferable Mechanism: Multi-agent generation, validation, and unified writing.\n- [query-intent-personal-search-I0065] (from query-intent-personal-search / Search query understanding and personalized search / answer ranking and similar-question retrieval in community question answering, papers=3): In intent understanding for e-commerce queries and sessions, explicitly modeling usage scenarios or purchase considerations and decoupling them from product catalogs better guides content resource allocation and product type recovery than directly using co-purchase or click signals; however, engagement is only a proxy for intent, and the approach fails when cross-category associations are insufficient (Usage-Centric Intent, EQR).\n  Transferable Mechanism: Aggregate intent edges and perform intent prediction and product type recovery in stages; or rank queries using information component click-through rates as a proxy for the need for in-depth research.\n- [retrieval-metric-hashing-I0130] (from retrieval-metric-hashing / Retrieval embeddings: metric learning and hashing quantization, papers=1): When large-scale e-commerce visual search relies on product category supervision, label creation and maintenance costs grow as categories and inventories expand, gradually becoming a primary bottleneck to deployment at scale.\n  Transferable Mechanism: Continually construct and maintain category supervision labels to provide category constraints for visual search models.\n- [kg-construction-I0060] (from kg-construction / Knowledge graph construction and scholarly knowledge services / concept structure induction: taxonomy expansion and prerequisite relations, papers=1): Product catalogs and customer behavior logs can generate weak supervision signals that, combined with type hierarchies and multitask models, automatically expand, clean, and organize product knowledge, reducing the cost of manual modeling for each category.\n  Transferable Mechanism: Distant supervision, hierarchical constraints, and MTL jointly support product knowledge classification, cleaning, and synonym discovery.\n- [retrieval-augmented-generation-I0365] (from retrieval-augmented-generation / Retrieval-augmented generation and retrieval-augmented language models, papers=1): In e-commerce search relevance estimation, dynamically assessing the trustworthiness of external context relative to parametric knowledge can improve judgment quality under noisy evidence and strict latency budgets.\n  Transferable Mechanism: Compare predictions with and without context and use posterior signals to determine external knowledge utilization.\n- [unified-domain-ie-I0197] (from unified-domain-ie / Unified information extraction and domain document mining, papers=2): Attribute intent in e-commerce search can be addressed through knowledge-graph-based semantic mapping, color disambiguation, and query expansion, combined with behavioral signals to infer implicit attribute requirements.\n  Transferable Mechanism: Knowledge graphs connect queries to product attributes, while behavioral data supplement implicit intent.\n- [multi-label-classification-I0067] (from multi-label-classification / Multi-label and extreme multi-label classification, papers=10): In e-commerce query and product category understanding, short queries and product titles provide insufficient information; integrating structured fields and category semantics, supplementing context with session/product feedback, transferring across locale, jointly learning intent and categories, or propagating upper-level categories layer by layer can all improve category assignment (ACNN, DPHA, JointMap, TTC).\n  Transferable Mechanism: Supplement queries with external context, structured fields, and category semantics, and share predictions across tasks/hierarchical levels.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

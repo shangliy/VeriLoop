@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Text-based person search suffers from severe labeled data scarcity due to privacy constraints and high manual annotation costs. While models pretrained on synthetic person-caption",
+  "cross_query": "Text-based person search suffers from severe labeled data scarcity due to privacy constraints and high manual annotation costs. While models pretrained on synthetic person-caption",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "generative-synthetic-data",
+      "name": "Synthetic training data and annotations from generative models",
+      "score": 1.0014,
+      "counts": {
+        "problems": 226,
+        "insights": 276,
+        "papers": 663,
+        "source_cards": 663
+      }
+    },
+    {
+      "id": "text-input-sanitization",
+      "name": "Sanitization of text and input representations: outsourced inference and differentially private rewriting / inference-time privacy for LLMs and agents: contextual disclosure and attribute inference",
+      "score": 0.9794,
+      "counts": {
+        "problems": 67,
+        "insights": 61,
+        "papers": 303,
+        "source_cards": 303
+      }
+    },
+    {
+      "id": "user-profiling-personality",
+      "name": "User profiling and personality inference",
+      "score": 0.9739,
+      "counts": {
+        "problems": 30,
+        "insights": 17,
+        "papers": 112,
+        "source_cards": 111
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "generative-synthetic-data-P0312",
+      "kind": "problem",
+      "unit": "generative-synthetic-data",
+      "unit_name": "Synthetic training data and annotations from generative models",
+      "statement": "Determining an appropriate ratio for mixed training on real and synthetic data is difficult: the incremental benefits of synthetic data are counterbalanced by bias from distribution mismatch, scaling up may harm generalization, and synthetic data cannot be directly converted by quantity into replacements for human-produced data.",
+      "mechanism": "Mixture weights simultaneously alter regularization benefits and distribution bias, so increasing the proportion of synthetic data does not guarantee lower overall risk; synthetic supervision contains errors and task-distribution mismatch, precluding lossless replacement of human-produced data, and the relationship between cost reduction and training utility varies with the ratio.",
+      "scope": "Mixed training on real and synthetic data with limited real samples and a fixed synthetic distribution, including ratios of human and synthetic supervision in fact verification and evidence-based question answering; the appropriate ratio depends on distribution differences and sample size.",
+      "paper_count": 42,
+      "supporting_papers": [
+        27452,
+        28670,
+        30166,
+        53202,
+        90878,
+        102520,
+        175116,
+        177246
+      ]
+    },
+    {
+      "id": "generative-synthetic-data-P0143",
+      "kind": "problem",
+      "unit": "generative-synthetic-data",
+      "unit_name": "Synthetic training data and annotations from generative models",
+      "statement": "Language models struggle to preserve linguistic diversity and coverage of the real distribution when recursively trained on generated data; repeated feedback of high-probability expressions causes low-frequency patterns and tail information to disappear.",
+      "mechanism": "Distributional errors in earlier generations are inherited by subsequent generations, high-probability expressions are continually reinforced, and low-frequency information disappears across generations; mixing in real data changes the rate of degradation.",
+      "scope": "Multi-generation recursive training, self-consumption, and mixed real and synthetic text training of language models.",
+      "paper_count": 36,
+      "supporting_papers": [
+        2824,
+        68138,
+        84008,
+        86116,
+        86386,
+        89939,
+        90792,
+        97751
+      ]
+    },
+    {
+      "id": "generative-synthetic-data-P0008",
+      "kind": "problem",
+      "unit": "generative-synthetic-data",
+      "unit_name": "Synthetic training data and annotations from generative models",
+      "statement": "Synthetic text question answering struggles to ensure contextual grounding, answer verifiability, and pair consistency, and to cover cross-sentence integration and procedural inference; imbalanced content coverage and generation mismatches allow unreliable samples to contaminate training supervision.",
+      "mechanism": "Questions that deviate from context, mismatched answers, or distorted distractor relationships leave samples without verifiable grounding; key information and dependencies are distributed across sentences and steps, and local generation perspectives overlook these connections, while insufficient coverage of entities, types, and inference types further reduces sample quality.",
+      "scope": "Question-answer data generation for text reading comprehension, question generation, question-answer inference, procedural texts, and educational materials, as well as constructing multiple-choice questions from unlabeled text (involving distractor validity).",
+      "paper_count": 35,
+      "supporting_papers": [
+        3139,
+        4139,
+        16192,
+        58623,
+        58761,
+        58912,
+        62417,
+        63414
+      ]
+    },
+    {
+      "id": "generative-synthetic-data-P0214",
+      "kind": "problem",
+      "unit": "generative-synthetic-data",
+      "unit_name": "Synthetic training data and annotations from generative models",
+      "statement": "Joint generation of images and object masks struggles to reconcile visual quality, diversity, and pixel correspondence; limited paired supervision and insufficient spatial grounding of generated semantics make reliable masks difficult to obtain for synthetic images.",
+      "mechanism": "Paired data provide insufficient coverage, and semantic associations in generative models do not directly determine pixel assignments; complex layouts and overlapping structures further amplify image-mask mismatches and increase the risks of memorization and training instability.",
+      "scope": "Few-shot joint synthesis of images and segmentation masks, and open-vocabulary joint image-object mask generation using pretrained text-to-image models; insufficient sample coverage and pixel assignment are respectively emphasized under different conditions.",
+      "paper_count": 29,
+      "supporting_papers": [
+        27944,
+        55326,
+        56121,
+        178669,
+        196312,
+        200055,
+        314245,
+        317066
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "generative-synthetic-data-I0091",
+      "kind": "insight",
+      "unit": "generative-synthetic-data",
+      "unit_name": "Synthetic training data and annotations from generative models",
+      "statement": "In semantic segmentation with limited annotations, generative representations, semantic layouts, or global similarity on graphs can supplement pixel supervision; generated pairs depend on label and appearance reliability, while graph propagation depends on whether regional structure reflects semantic boundaries.",
+      "mechanism": "Convert generative priors or image structure priors into pixel-level supervision and regional constraints to reduce reliance on dense manual annotations.",
+      "scope": "General two-dimensional semantic segmentation with limited annotations, semi-supervision, or weak supervision, including cross-domain settings with generative augmentation; graph diffusion is not generative denoising, and hierarchical segmentation is an ancillary capability, which does not justify subsuming specific organs or specialized scenes under this scope.",
+      "paper_count": 32,
+      "supporting_papers": [
+        25770,
+        54247,
+        55578,
+        56121,
+        103895,
+        176136,
+        180953,
+        191735
+      ]
+    },
+    {
+      "id": "generative-synthetic-data-I0168",
+      "kind": "insight",
+      "unit": "generative-synthetic-data",
+      "unit_name": "Synthetic training data and annotations from generative models",
+      "statement": "When language models recursively train successors on text generated by previous generations, lexical and syntactic diversity continually contract, with tail content such as low-resource languages and cultural expressions suffering the most; real-data anchoring and distribution correction can suppress degradation under some conditions, while risk assessment must examine whether theoretical assumptions match real training conditions (multidimensional diversity evaluation, detector-guided resampling, and risk arguments for low-resource communities).",
+      "mechanism": "Recursive sampling continually reinforces high-frequency patterns and compresses the tail distribution, with errors accumulating across generations; real-data anchoring, resampling, or correction can limit bias accumulation.",
+      "scope": "Recursive training and self-consumption loops in language models, including conceptual distinctions concerning model collapse and risk analysis for low-resource communities; theoretical conclusions cannot be directly extrapolated into inevitable real-world risks, nor are they equivalent to format overfitting in single-round synthetic question answering.",
+      "paper_count": 32,
+      "supporting_papers": [
+        2824,
+        68138,
+        84008,
+        86116,
+        86386,
+        89939,
+        90792,
+        100362
+      ]
+    },
+    {
+      "id": "generative-synthetic-data-I0126",
+      "kind": "insight",
+      "unit": "generative-synthetic-data",
+      "unit_name": "Synthetic training data and annotations from generative models",
+      "statement": "When synthetic images are used to train vision models, realism and scale alone do not guarantee gains; expanding effective variation, weakening shortcuts, and correcting target-domain statistics aid transfer, while insufficient coverage or inappropriate mixing ratios may still harm performance.",
+      "mechanism": "Coverage of effective variation, semantic preservation, and target-domain distribution matching jointly determine the value of supervision.",
+      "scope": "General utility patterns in visual training with synthetic images and synthetic-to-real adaptation; specific tasks, quality auditing, and gain attribution remain separate issues.",
+      "paper_count": 24,
+      "supporting_papers": [
+        28670,
+        53202,
+        57222,
+        90678,
+        90878,
+        179807,
+        187239,
+        190882
+      ]
+    },
+    {
+      "id": "generative-synthetic-data-I0025",
+      "kind": "insight",
+      "unit": "generative-synthetic-data",
+      "unit_name": "Synthetic training data and annotations from generative models",
+      "statement": "In two-dimensional object segmentation without manual annotations, region inpainting, foreground perturbation, or cross-view mutual information can replace mask supervision, but realism, plausible displacement, or spatial correspondence constraints are required to exclude degenerate solutions.",
+      "mechanism": "Construct segmentation signals through generative consistency and cross-view dependencies, and exclude degenerate solutions using additional constraints.",
+      "scope": "Unsupervised two-dimensional object or pixelwise segmentation; does not directly extrapolate to three-dimensional medical volumes.",
+      "paper_count": 23,
+      "supporting_papers": [
+        50172,
+        55648,
+        81472,
+        85190,
+        175026,
+        175731,
+        176977,
+        178737
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "egocentric-procedural-video-I0022",
+      "kind": "insight",
+      "unit": "egocentric-procedural-video",
+      "unit_name": "Egocentric and procedural activity video understanding",
+      "statement": "SSL that jointly uses labeled third-person data, limited labeled egocentric data, and unlabeled data can transfer key cross-view spatiotemporal information and generate egocentric video summaries.",
+      "mechanism": "Share summary-relevant cross-view spatiotemporal representations, jointly using source-domain supervision and labeled and unlabeled target-domain data.",
+      "scope": "Semi-supervised egocentric video summarization incorporating third-person data, distinct from caption generation or procedural step description.",
+      "paper_count": 1,
+      "supporting_papers": [
+        322697
+      ]
+    },
+    {
+      "id": "pretraining-objectives-I0055",
+      "kind": "insight",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "Generating class-conditional synthetic text using the decision boundaries of a pretrained classifier can alleviate annotation scarcity in low-resource domain text classification and achieve a practical balance between quality and diversity.",
+      "mechanism": "Generate latent text through class activation maximization to supplement supervised training examples.",
+      "scope": "Low-resource legal text classification, dependent on an existing classifier's knowledge of class boundaries.",
+      "paper_count": 1,
+      "supporting_papers": [
+        31002
+      ]
+    },
+    {
+      "id": "panoramic-vision-I0051",
+      "kind": "insight",
+      "unit": "panoramic-vision",
+      "unit_name": "Spherical perception and generation for panoramic and fisheye images",
+      "statement": "Person location annotations for panoramic robots can be generated automatically through calibration and data association between panoramic images and 2D LiDAR, reducing manual annotation costs and supporting training.",
+      "mechanism": "Cross-sensor geometric calibration and data association automatically produce person location labels.",
+      "scope": "Person spatial location annotation for panoramic robots; depends on 2D LiDAR and valid calibration.",
+      "paper_count": 1,
+      "supporting_papers": [
+        465756
+      ]
+    },
+    {
+      "id": "pretraining-objectives-I0004",
+      "kind": "insight",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "Fine-tuning pretrained language models for text classification can transfer general linguistic knowledge, improve classification performance, and reduce labeled data requirements.",
+      "mechanism": "Convert pretrained representations into supervised classification capabilities through domain and task adaptation.",
+      "scope": "General and few-shot text classification; excludes synthetic data augmentation.",
+      "paper_count": 2,
+      "supporting_papers": [
+        137893,
+        231183
+      ]
+    },
+    {
+      "id": "music-transcription-understanding-I0148",
+      "kind": "insight",
+      "unit": "music-transcription-understanding",
+      "unit_name": "Music transcription, alignment and music understanding",
+      "statement": "Guitar audio transcription must address ambiguity in mapping pitch to strings and frets: explicitly modeling string-fret assignments, continuous pitch deviations, playing techniques, and feasibility constraints, and using synthetic data or transfer from piano models can alleviate annotation scarcity (FretNet, domain adaptation, multi-loss Transformer).",
+      "mechanism": "Pitch, strings and frets, techniques, and fingering constraints are jointly modeled, while synthetic or alignment-based supervision supplements labels.",
+      "scope": "Note, technique, and tablature transcription for solo and ensemble guitar; dependent on annotation quality, with domain differences between synthetic and real recordings.",
+      "paper_count": 7,
+      "supporting_papers": [
+        13077,
+        15841,
+        17507,
+        19212,
+        19726,
+        30528,
+        30920
+      ]
+    },
+    {
+      "id": "text-to-image-diffusion-I0091",
+      "kind": "insight",
+      "unit": "text-to-image-diffusion",
+      "unit_name": "Text-to-image diffusion models and prompt alignment / recipe understanding and generation",
+      "statement": "Large-scale text-to-image diffusion models can improve training compute utilization through compressed representations, staged training, and optimized allocation of capacity and descriptive information; compression can also reduce inference costs, but representations and decoders limit achievable detail.",
+      "mechanism": "Reduce the computation required to reach target quality by shrinking representations, decomposing training objectives, or improving supervision effectiveness.",
+      "scope": "Training efficiency and scaling of general-purpose diffusion models.",
+      "paper_count": 12,
+      "supporting_papers": [
+        54783,
+        92081,
+        244598,
+        245849,
+        248215,
+        265817,
+        280419,
+        320090
+      ]
+    },
+    {
+      "id": "computational-mental-health-detection-I0019",
+      "kind": "insight",
+      "unit": "computational-mental-health-detection",
+      "unit_name": "Computational detection of mental health conditions, suicide risk and substance abuse",
+      "statement": "High-precision matching of self-reported diagnoses combined with control user matching can construct weakly labeled datasets for multiple mental health diagnoses from Reddit without manual annotation of each item and support case-control language analysis.",
+      "mechanism": "Self-reported diagnoses provide weak labels, while matched controls reduce demographic confounding.",
+      "scope": "Reddit user-level datasets for multiple diagnoses and text classification; self-reported labels are not equivalent to clinically confirmed diagnoses.",
+      "paper_count": 3,
+      "supporting_papers": [
+        164559,
+        304569,
+        305903
+      ]
+    },
+    {
+      "id": "composed-interactive-image-retrieval-I0032",
+      "kind": "insight",
+      "unit": "composed-interactive-image-retrieval",
+      "unit_name": "Composed and interactive image retrieval",
+      "statement": "In composed video retrieval, exploiting local differences between captions of similar videos and using a language model to generate modification text enables automatic construction of large-scale training triplets from real web videos, reducing manual annotation requirements.",
+      "mechanism": "Visually similar video pairs are selected, and caption differences are converted into modification text to form source-video, modification-text, and target-video triplets for contrastive training.",
+      "scope": "Composed video retrieval on web data containing videos and captions; data quality depends on whether video pairing and caption differences accurately express the target changes.",
+      "paper_count": 1,
+      "supporting_papers": [
+        410572
+      ]
+    },
+    {
+      "id": "financial-nlp-llm-I0011",
+      "kind": "insight",
+      "unit": "financial-nlp-llm",
+      "unit_name": "Financial text understanding and financial large models",
+      "statement": "Multitask pretraining on general and financial corpora can enhance the knowledge and semantic representations of financial language models, mitigate labeled data scarcity, and improve financial text mining, but its objectives differ from generative chat adaptation and specialized embedding training.",
+      "mechanism": "Combine general and financial corpora to learn domain knowledge and semantic representations through multitask pretraining.",
+      "scope": "Domain language models for text mining, such as FinBERT, FLANG, and FinBERT2; distinct from generative LLMs and specialized embedding models.",
+      "paper_count": 3,
+      "supporting_papers": [
+        44131,
+        63976,
+        280887
+      ]
+    },
+    {
+      "id": "deep-active-learning-I0095",
+      "kind": "insight",
+      "unit": "deep-active-learning",
+      "unit_name": "Deep active learning",
+      "statement": "Active learning for text classification can generate or search for query texts according to downstream utility to supplement scarce supervision or avoid traversing the candidate pool, but generated content must be valid and reliably assessable.",
+      "mechanism": "Text generation driven by classifier information needs.",
+      "scope": "Text classification with few initial annotations or high reading costs.",
+      "paper_count": 3,
+      "supporting_papers": [
+        70680,
+        234184,
+        420677
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "27452",
+      "title": "Incorporating Improved Sinusoidal Threshold-based Semi-supervised Method and Diffusion Models for Osteoporosis Diagnosis",
+      "year": 2025,
+      "arxiv": "2403.06498",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/27452",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Osteoporosis is a common skeletal disease that seriously affects patients' quality of life. Traditional osteoporosis diagnosis methods are expensive and complex. The semi-supervised model based on diffusion model and class threshold sinusoidal decay proposed in this paper can automatically diagnose osteoporosis based on patient's imaging data, which has the advantages of convenience, accuracy, and low cost. Unlike pr"
+    },
+    {
+      "paper_id": "28670",
+      "title": "This Dataset Does Not Exist: Training Models from Generated Images",
+      "year": 2020,
+      "arxiv": "1911.02888",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/28670",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Current generative networks are increasingly proficient in generating high-resolution realistic images. These generative networks, especially the conditional ones, can potentially become a great tool for providing new image datasets. This naturally brings the question: Can we train a classifier only on the generated data? This potential availability of nearly unlimited amounts of training data challenges standard pra"
+    },
+    {
+      "paper_id": "30166",
+      "title": "Sampling Strategies for GAN Synthetic Data",
+      "year": 2020,
+      "arxiv": "1909.04689",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/30166",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Generative Adversarial Networks (GANs) have been used widely to generate large volumes of synthetic data. This data is being utilized for augmenting with real examples in order to train deep Convolutional Neural Networks (CNNs). Studies have shown that the generated examples lack sufficient realism to train deep CNNs and are poor in diversity. Unlike previous studies of randomly augmenting the synthetic data with rea"
+    },
+    {
+      "paper_id": "53202",
+      "title": "Diffusion Curriculum: Synthetic-to-Real Data Curriculum via Image-Guided Diffusion",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/53202",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Low-quality or scarce data has posed significant challenges for training deep neural networks in practice. While classical data augmentation cannot contribute very different new data, diffusion models opens up a new door to build self-evolving AI by generating high-quality and diverse synthetic data through text-guided prompts. However, text-only guidance cannot control synthetic images' proximity to the original ima"
+    },
+    {
+      "paper_id": "90878",
+      "title": "Improving the Scaling Laws of Synthetic Data with Deliberate Practice",
+      "year": 2025,
+      "arxiv": "2502.15588",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/90878",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Inspired by the principle of deliberate practice in human learning, we propose Deliberate Practice for Synthetic Data Generation (DP), a novel framework that improves sample efficiency through dynamic synthetic data generation. Prior work has shown that scaling synthetic data is inherently challenging, as naively adding new data leads to diminishing returns. To address this, pruning has been identified as a key mecha"
+    },
+    {
+      "paper_id": "102520",
+      "title": "SCalDA: Semantics-Calibrated and Diffusion-Enhanced Data Augmentation",
+      "year": 2026,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/102520",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Abstract With the rapid development of deep learning, the issue of data scarcity has become increasingly prominent, inspiring emerging interests towards research on data augmentation techniques over recent years. However, our literature survey indicates that existing efforts often suffer from two issues of semantic infidelity, including: (i) visual semantics infidelity, such as visual artifacts, manifold intrusion, a"
+    },
+    {
+      "paper_id": "175116",
+      "title": "Meta-Reinforced Synthetic Data for One-Shot Fine-Grained Visual Recognition",
+      "year": 2019,
+      "arxiv": "1911.07164",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/175116",
+      "read_depth": "abstract",
+      "abstract_excerpt": "One-shot fine-grained visual recognition often suffers from the problem of training data scarcity for new fine-grained classes. To alleviate this problem, an off-the-shelf image generator can be applied to synthesize additional training images, but these synthesized images are often not helpful for actually improving the accuracy of one-shot fine-grained recognition. This paper proposes a meta-learning framework to c"
+    },
+    {
+      "paper_id": "177246",
+      "title": "Advancing Fine-Grained Classification by Structure and Subject Preserving Augmentation",
+      "year": 2024,
+      "arxiv": "2406.14551",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/177246",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Fine-grained visual classification (FGVC) involves classifying closely related sub-classes. This task is difficult due to the subtle differences between classes and the high intra-class variance. Moreover, FGVC datasets are typically small and challenging to gather, thus highlighting a significant need for effective data augmentation. Recent advancements in text-to-image diffusion models offer new possibilities for a"
+    },
+    {
+      "paper_id": "2824",
+      "title": "The Curious Decline of Linguistic Diversity: Training Language Models on Synthetic Text",
+      "year": 2024,
+      "arxiv": "2311.09807",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2824",
+      "read_depth": "abstract",
+      "abstract_excerpt": "This study investigates the consequences of training language models on synthetic data generated by their predecessors, an increasingly prevalent practice given the prominence of powerful generative models. Diverging from the usual emphasis on performance metrics, we focus on the impact of this training methodology on linguistic diversity, especially when conducted recursively over time. To assess this, we adapt and "
+    },
+    {
+      "paper_id": "68138",
+      "title": "Machine-generated text detection prevents language model collapse",
+      "year": 2025,
+      "arxiv": "2502.15654",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/68138",
+      "read_depth": "abstract",
+      "abstract_excerpt": "As Large Language Models (LLMs) become increasingly prevalent, their generated outputs are proliferating across the web, risking a future where machine-generated content dilutes human-authored text. Since web data is the primary resource for LLM pretraining, future models will be trained on an unknown portion of synthetic data. This will lead to model collapse, a degenerative process which causes models to reinforce "
+    },
+    {
+      "paper_id": "84008",
+      "title": "A Tale of Tails: Model Collapse as a Change of Scaling Laws",
+      "year": 2024,
+      "arxiv": "2402.07043",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/84008",
+      "read_depth": "abstract",
+      "abstract_excerpt": "As AI model size grows, neural scaling laws have become a crucial tool to predict the improvements of large models when increasing capacity and the size of original (human or natural) training data. Yet, the widespread use of popular models means that the ecosystem of online data and text will co-evolve to progressively contain increased amounts of synthesized data. In this paper we ask: How will the scaling laws cha"
+    },
+    {
+      "paper_id": "86116",
+      "title": "Self-Correcting Self-Consuming Loops for Generative Model Training",
+      "year": 2024,
+      "arxiv": "2402.07087",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/86116",
+      "read_depth": "abstract",
+      "abstract_excerpt": "As synthetic data becomes higher quality and proliferates on the internet, machine learning models are increasingly trained on a mix of human- and machine-generated data. Despite the successful stories of using synthetic data for representation learning, using synthetic data for generative model training creates \"self-consuming loops\" which may lead to training instability or even collapse, unless certain conditions "
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Text-based+person+search+suffers+from+severe+labeled+data+scarcity+due+to+privacy+constraints+and+high+manual+annotation+costs.+While+models+pretrained+on+synthetic+person-caption&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/generative-synthetic-data/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Text-based+person+search+suffers+from+severe+labeled+data+scarcity+due+to+privacy+constraints+and+high+manual+annotation+costs.+While+models+pretrained+on+synthetic+person-caption&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "642e0247401140c096ef1e541e230bc2553adea9b95ffaabc12a3f126531b6ab",
+  "fetched_at": "2026-12-20T05:26:52.974842+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Text-based person search suffers from severe labeled data scarcity due to privacy constraints and high manual annotation costs. While models pretrained on synthetic person-caption\n- Primary Domain(s): generative-synthetic-data (Synthetic training data and annotations from generative models), text-input-sanitization (Sanitization of text and input representations: outsourced inference and differentially private rewriting / inference-time privacy for LLMs and agents: contextual disclosure and attribute inference), user-profiling-personality (User profiling and personality inference)\n- Packet SHA-256: 642e0247401140c096ef1e541e230bc2553adea9b95ffaabc12a3f126531b6ab\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [generative-synthetic-data-P0312] (generative-synthetic-data, papers=42): Determining an appropriate ratio for mixed training on real and synthetic data is difficult: the incremental benefits of synthetic data are counterbalanced by bias from distribution mismatch, scaling up may harm generalization, and synthetic data cannot be directly converted by quantity into replacements for human-produced data.\n  Obstacle/Mechanism: Mixture weights simultaneously alter regularization benefits and distribution bias, so increasing the proportion of synthetic data does not guarantee lower overall risk; synthetic supervision contains errors and task-distribution mismatch, precluding lossless replacement of human-produced data, and the relationship between cost reduction and training utility varies with the ratio.\n- [generative-synthetic-data-P0143] (generative-synthetic-data, papers=36): Language models struggle to preserve linguistic diversity and coverage of the real distribution when recursively trained on generated data; repeated feedback of high-probability expressions causes low-frequency patterns and tail information to disappear.\n  Obstacle/Mechanism: Distributional errors in earlier generations are inherited by subsequent generations, high-probability expressions are continually reinforced, and low-frequency information disappears across generations; mixing in real data changes the rate of degradation.\n- [generative-synthetic-data-P0008] (generative-synthetic-data, papers=35): Synthetic text question answering struggles to ensure contextual grounding, answer verifiability, and pair consistency, and to cover cross-sentence integration and procedural inference; imbalanced content coverage and generation mismatches allow unreliable samples to contaminate training supervision.\n  Obstacle/Mechanism: Questions that deviate from context, mismatched answers, or distorted distractor relationships leave samples without verifiable grounding; key information and dependencies are distributed across sentences and steps, and local generation perspectives overlook these connections, while insufficient coverage of entities, types, and inference types further reduces sample quality.\n- [generative-synthetic-data-P0214] (generative-synthetic-data, papers=29): Joint generation of images and object masks struggles to reconcile visual quality, diversity, and pixel correspondence; limited paired supervision and insufficient spatial grounding of generated semantics make reliable masks difficult to obtain for synthetic images.\n  Obstacle/Mechanism: Paired data provide insufficient coverage, and semantic associations in generative models do not directly determine pixel assignments; complex layouts and overlapping structures further amplify image-mask mismatches and increase the risks of memorization and training instability.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [egocentric-procedural-video-I0022] (from egocentric-procedural-video / Egocentric and procedural activity video understanding, papers=1): SSL that jointly uses labeled third-person data, limited labeled egocentric data, and unlabeled data can transfer key cross-view spatiotemporal information and generate egocentric video summaries.\n  Transferable Mechanism: Share summary-relevant cross-view spatiotemporal representations, jointly using source-domain supervision and labeled and unlabeled target-domain data.\n- [pretraining-objectives-I0055] (from pretraining-objectives / Language model pretraining objectives, papers=1): Generating class-conditional synthetic text using the decision boundaries of a pretrained classifier can alleviate annotation scarcity in low-resource domain text classification and achieve a practical balance between quality and diversity.\n  Transferable Mechanism: Generate latent text through class activation maximization to supplement supervised training examples.\n- [panoramic-vision-I0051] (from panoramic-vision / Spherical perception and generation for panoramic and fisheye images, papers=1): Person location annotations for panoramic robots can be generated automatically through calibration and data association between panoramic images and 2D LiDAR, reducing manual annotation costs and supporting training.\n  Transferable Mechanism: Cross-sensor geometric calibration and data association automatically produce person location labels.\n- [pretraining-objectives-I0004] (from pretraining-objectives / Language model pretraining objectives, papers=2): Fine-tuning pretrained language models for text classification can transfer general linguistic knowledge, improve classification performance, and reduce labeled data requirements.\n  Transferable Mechanism: Convert pretrained representations into supervised classification capabilities through domain and task adaptation.\n- [music-transcription-understanding-I0148] (from music-transcription-understanding / Music transcription, alignment and music understanding, papers=7): Guitar audio transcription must address ambiguity in mapping pitch to strings and frets: explicitly modeling string-fret assignments, continuous pitch deviations, playing techniques, and feasibility constraints, and using synthetic data or transfer from piano models can alleviate annotation scarcity (FretNet, domain adaptation, multi-loss Transformer).\n  Transferable Mechanism: Pitch, strings and frets, techniques, and fingering constraints are jointly modeled, while synthetic or alignment-based supervision supplements labels.\n- [text-to-image-diffusion-I0091] (from text-to-image-diffusion / Text-to-image diffusion models and prompt alignment / recipe understanding and generation, papers=12): Large-scale text-to-image diffusion models can improve training compute utilization through compressed representations, staged training, and optimized allocation of capacity and descriptive information; compression can also reduce inference costs, but representations and decoders limit achievable detail.\n  Transferable Mechanism: Reduce the computation required to reach target quality by shrinking representations, decomposing training objectives, or improving supervision effectiveness.\n- [computational-mental-health-detection-I0019] (from computational-mental-health-detection / Computational detection of mental health conditions, suicide risk and substance abuse, papers=3): High-precision matching of self-reported diagnoses combined with control user matching can construct weakly labeled datasets for multiple mental health diagnoses from Reddit without manual annotation of each item and support case-control language analysis.\n  Transferable Mechanism: Self-reported diagnoses provide weak labels, while matched controls reduce demographic confounding.\n- [composed-interactive-image-retrieval-I0032] (from composed-interactive-image-retrieval / Composed and interactive image retrieval, papers=1): In composed video retrieval, exploiting local differences between captions of similar videos and using a language model to generate modification text enables automatic construction of large-scale training triplets from real web videos, reducing manual annotation requirements.\n  Transferable Mechanism: Visually similar video pairs are selected, and caption differences are converted into modification text to form source-video, modification-text, and target-video triplets for contrastive training.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

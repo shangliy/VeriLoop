@@ -23,6 +23,7 @@ try:
     import idea_transfer
     import idea_mechanism
     import idea_insightpro
+    import idea_workflow
 except ImportError:
     from tools import research_question as rq
     from tools import (
@@ -36,6 +37,7 @@ except ImportError:
         idea_transfer,
         idea_mechanism,
         idea_insightpro,
+        idea_workflow,
     )
 
 
@@ -865,6 +867,29 @@ def main():
     )
     construct.add_argument("--spec", type=Path, required=True)
     construct.add_argument("--output", type=Path, required=True)
+    wf_cmd = sub.add_parser(
+        "workflow",
+        help="Run the multi-stage Idea Generation Workflow (prepare InsightPro+neighbors bundle, or audit+repair spec)",
+    )
+    wf_sub = wf_cmd.add_subparsers(dest="wf_action", required=True)
+    wf_prep = wf_sub.add_parser("prepare", help="Harvest InsightPro packet + pre-cutoff neighbors into a workspace")
+    wf_prep.add_argument("--query", required=True)
+    wf_prep.add_argument("--cross-query", default=None)
+    wf_prep.add_argument("--domain", default=None)
+    wf_prep.add_argument("--lang", choices=["en", "zh"], default="en")
+    wf_prep.add_argument("--corpus", type=Path, nargs="+", default=None)
+    wf_prep.add_argument("--cutoff", default=None)
+    wf_prep.add_argument("--limit", type=int, default=2)
+    wf_prep.add_argument("--exclude", nargs="+", default=[])
+    wf_prep.add_argument("--base-url", default=None)
+    wf_prep.add_argument("-w", "--workspace", type=Path, required=True)
+
+    wf_audit = wf_sub.add_parser("audit", help="Run hardened 97cef50 mechanism gate and emit surgical repair brief")
+    wf_audit.add_argument("--spec", type=Path, required=True)
+    wf_audit.add_argument("--insightpro-packet", type=Path, default=None)
+    wf_audit.add_argument("--output", type=Path, required=True)
+    wf_audit.add_argument("--repair-brief", type=Path, default=None)
+
     insightpro_cmd = sub.add_parser(
         "insightpro",
         help="Harvest real domain problems & cross-domain insights from the public InsightPro API ahead of derive_v2",
@@ -999,6 +1024,27 @@ def main():
         result["spec_sha256"] = hashlib.sha256(raw).hexdigest()
         put(a.output, result)
         return result
+    if a.action == "workflow":
+        if a.wf_action == "prepare":
+            return idea_workflow.prepare_workflow(
+                a.query,
+                workspace=a.workspace,
+                cross_query=a.cross_query,
+                domain=a.domain,
+                lang=a.lang,
+                corpus=a.corpus,
+                cutoff=a.cutoff,
+                neighbor_limit=a.limit,
+                exclude_ids=a.exclude,
+                base_url=a.base_url,
+            )
+        if a.wf_action == "audit":
+            return idea_workflow.audit_workflow(
+                a.spec,
+                output_path=a.output,
+                insightpro_packet_path=a.insightpro_packet,
+                repair_brief_path=a.repair_brief,
+            )
     if a.action == "insightpro":
         packet = idea_insightpro.harvest(
             a.query,

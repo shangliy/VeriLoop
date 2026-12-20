@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Existing personalized generative models typically target a single modality and lack dedicated paradigms for capturing nuanced user preferences across multimodal interaction histori",
+  "cross_query": "Existing personalized generative models typically target a single modality and lack dedicated paradigms for capturing nuanced user preferences across multimodal interaction histori",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "unified-understanding-generation",
+      "name": "Multimodal models unifying understanding and generation",
+      "score": 1.0001,
+      "counts": {
+        "problems": 27,
+        "insights": 24,
+        "papers": 181,
+        "source_cards": 181
+      }
+    },
+    {
+      "id": "subject-consistent-generation",
+      "name": "Subject personalization and cross-image consistent generation",
+      "score": 0.8901,
+      "counts": {
+        "problems": 37,
+        "insights": 37,
+        "papers": 367,
+        "source_cards": 367
+      }
+    },
+    {
+      "id": "multimodal-alignment-fusion-transfer",
+      "name": "Multimodal shared-space alignment, fusion and cross-modal transfer",
+      "score": 0.7811,
+      "counts": {
+        "problems": 288,
+        "insights": 279,
+        "papers": 1584,
+        "source_cards": 1583
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "unified-understanding-generation-P0015",
+      "kind": "problem",
+      "unit": "unified-understanding-generation",
+      "unit_name": "Multimodal models unifying understanding and generation",
+      "statement": "Unified visual understanding and generation models struggle to coordinate the learning requirements of semantics, spatial understanding, and detail recovery; shared representations, supervision objectives, and parameter updates readily cause task interference, making it difficult for understanding and generation to reinforce each other while preserving existing capabilities.",
+      "mechanism": "Understanding and discrimination require semantic alignment, separability, and invariance to details, whereas generation requires preserving appearance structure and performing reconstruction; these requirements compete for shared capacity and impose different demands on training objectives and information flow.",
+      "scope": "Unified understanding and image generation models with shared visual representations or parameters, including diffusion models jointly performing generation, zero-shot classification, and image-text retrieval.",
+      "paper_count": 57,
+      "supporting_papers": [
+        53385,
+        55123,
+        56665,
+        61366,
+        84164,
+        90744,
+        91568,
+        97984
+      ]
+    },
+    {
+      "id": "unified-understanding-generation-P0010",
+      "kind": "problem",
+      "unit": "unified-understanding-generation",
+      "unit_name": "Multimodal models unifying understanding and generation",
+      "statement": "Unified multimodal generative models are constrained by fixed modality roles, specialized architectures, and unidirectional generation processes, making it difficult to accommodate the states, structures, and inductive biases of each modality within shared architectures and capacity while fully exploiting bidirectional context.",
+      "mechanism": "Task- or modality-specific interfaces fix conditioning and target modalities, requiring repeated modeling for new directions; unidirectional autoregressive ordering masks future context and forces two-dimensional visual structures into a one-dimensional order, causing high latency and early error propagation; autoregression and diffusion require different attention patterns, so adopting a single process compromises the other paradigm; parameters and capacity consequently become fragmented.",
+      "scope": "Multitask extension, bidirectional generation, and integrated understanding–generation architectures for unified image-text and multimodal generative models, covering discrete autoregressive, diffusion, and hybrid paradigms.",
+      "paper_count": 30,
+      "supporting_papers": [
+        53751,
+        54409,
+        66887,
+        85491,
+        101228,
+        103470,
+        103679,
+        140127
+      ]
+    },
+    {
+      "id": "unified-understanding-generation-P0016",
+      "kind": "problem",
+      "unit": "unified-understanding-generation",
+      "unit_name": "Multimodal models unifying understanding and generation",
+      "statement": "Image captioning and text-to-image models struggle to establish bidirectional semantic feedback that balances information coverage, faithfulness, and diversity; independent objectives in the two directions and modality heterogeneity make information preservation and round-trip consistency difficult to guarantee.",
+      "mechanism": "Independent optimization in the two directions causes outputs to lose reconstructible semantics, while images and text cannot be directly compared by surface form, further weakening cross-task supervision.",
+      "scope": "Composition, joint training, and SSL of image captioning and text-to-image models, focusing on semantic communication and round-trip reconstruction.",
+      "paper_count": 13,
+      "supporting_papers": [
+        53363,
+        55921,
+        68204,
+        103088,
+        180431,
+        184901,
+        198943,
+        199855
+      ]
+    },
+    {
+      "id": "unified-understanding-generation-P0030",
+      "kind": "problem",
+      "unit": "unified-understanding-generation",
+      "unit_name": "Multimodal models unifying understanding and generation",
+      "statement": "Unified multimodal models lack decomposable, verifiable coupling between reasoning and generation in complex generation and editing; their understanding capabilities cannot effectively guide or verify generation, and fixed reasoning paths cannot determine the necessity of generation steps based on the input.",
+      "mechanism": "The lack of explicit reasoning between understanding and generation prevents complex requirements from being decomposed into verifiable, executable generation decisions; candidate outputs lack semantic verification, leaving existing understanding capabilities unconverted into selection constraints; intermediate reasoning and final images lack trajectory-level consistency constraints, allowing early errors to propagate through conditioning; fixed paths also introduce unhelpful visual content and contaminate subsequent reasoning, leaving capabilities unused and causing wasted computation.",
+      "scope": "Complex generation, editing, and interleaved visual reasoning in unified multimodal models with understanding and generation capabilities, including test-time semantic verification and input-adaptive coordination.",
+      "paper_count": 12,
+      "supporting_papers": [
+        98130,
+        98831,
+        189141,
+        191297,
+        198938,
+        199017,
+        199660,
+        201386
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "unified-understanding-generation-I0026",
+      "kind": "insight",
+      "unit": "unified-understanding-generation",
+      "unit_name": "Multimodal models unifying understanding and generation",
+      "statement": "Unifying image understanding and generation requires preserving both high-level semantics and low-level details; shared or separate visual representations, semantic constraints, reinforcement learning, and intrinsic representation supervision can coordinate these two objectives. Different architectures entail tradeoffs among fidelity, task interference, and training efficiency.",
+      "mechanism": "Provide accessible semantic representations for understanding and preserve reconstructible details for generation, while mitigating objective mismatch through shared supervision, cross-modal alignment, reward optimization, or parameter specialization.",
+      "scope": "General-purpose unified image-text understanding and generation models and their post-training, covering autoregressive, diffusion, variational, and hybrid architectures; reasoning enhancement benefits depend on data, feedback reliability, and test-time compute budgets.",
+      "paper_count": 91,
+      "supporting_papers": [
+        53363,
+        53385,
+        53475,
+        54066,
+        54826,
+        55025,
+        55123,
+        55899
+      ]
+    },
+    {
+      "id": "unified-understanding-generation-I0009",
+      "kind": "insight",
+      "unit": "unified-understanding-generation",
+      "unit_name": "Multimodal models unifying understanding and generation",
+      "statement": "Freezing pretrained backbones and connecting new modalities and tasks through lightweight mappings, plug-in modules, or external vision experts can extend capabilities without retraining or impairing existing capabilities; the tradeoff is that interface expressiveness and compatibility limit attainable task coverage and accuracy (GILL, Bifrost-1, MERGE, VITRON).",
+      "mechanism": "Preserve knowledge learned by the backbone, translate new-modality inputs or outputs into representations and conditioning pathways that the backbone can process, and isolate existing and new capabilities through frozen weights and bypass paths, so that extension requires training only interface layers.",
+      "scope": "Extending text language models to image-text generation and retrieval, understanding models to image generation, text-to-image diffusion to perceptual capabilities such as depth estimation, and unified image-text/video models with external vision backends; retrieval is constrained by the candidate collection, external backends struggle with precise pixel control, and benefits depend on compatibility between backbone priors and added modules.",
+      "paper_count": 22,
+      "supporting_papers": [
+        61366,
+        95666,
+        140127,
+        178366,
+        186455,
+        187273,
+        188512,
+        190029
+      ]
+    },
+    {
+      "id": "unified-understanding-generation-I0011",
+      "kind": "insight",
+      "unit": "unified-understanding-generation",
+      "unit_name": "Multimodal models unifying understanding and generation",
+      "statement": "Any-to-any multimodal generation can compose modality-specific models through a shared semantic space, unify heterogeneous data as visual frame prediction, or discretize each modality for unified masked prediction, allowing a single system to cover multiple input-output combinations; zero-shot compositional generalization depends on cross-modal alignment and the information fidelity of unified representations, and findings cannot be extrapolated across approaches (CoDi, NExT-GPT, discrete sequence modeling, OmniDiMM).",
+      "mechanism": "Map different modalities into shared conditioning representations or a unified prediction space (semantic spaces, visual frames, discrete token), allowing different input-output combinations to reuse parameters and transmit cross-modal associations.",
+      "scope": "Any-to-any generation and modality conversion involving text, audio, images, video, and native 3D representations (triplanes, UDF, 3DGS); capabilities in zero-shot composition and cross-dimensional conversion cannot be extrapolated across different unified representation approaches.",
+      "paper_count": 14,
+      "supporting_papers": [
+        53751,
+        66887,
+        85491,
+        100973,
+        194636,
+        198955,
+        199143,
+        202475
+      ]
+    },
+    {
+      "id": "unified-understanding-generation-I0010",
+      "kind": "insight",
+      "unit": "unified-understanding-generation",
+      "unit_name": "Multimodal models unifying understanding and generation",
+      "statement": "Bidirectional image-text generation can keep modalities distinguishable and mutually conditioned within a joint noise process, or feed a captioner and generator into each other and optimize cross-modal round-trip reconstruction, enabling a single model to support both paired generation and cross-modal conditional generation; closed-loop benefits depend on reliable transmission of cycle signals (UniD3, MMaDA, Turbo Learning, SD³).",
+      "mechanism": "Learn the joint image-text distribution, or enforce shared semantic constraints in both directions through cross-modal round-trip consistency, allowing paired and conditional generation to support each other.",
+      "scope": "Joint training or collaborative fine-tuning of discrete joint image-text diffusion and captioning–text-to-image model pairs, covering fully supervised and SSL settings; discrete text connections require differentiable approximations or specialized training designs.",
+      "paper_count": 12,
+      "supporting_papers": [
+        54409,
+        55921,
+        101228,
+        180431,
+        184901,
+        205422,
+        244947,
+        253010
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "sequential-user-modeling-I0211",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "In diffusion-model recommendation paradigms, generative modeling can both enhance personalized distribution of existing content and directly create user-specific media, extending recommendation capabilities from selecting existing content to generating personalized content.",
+      "mechanism": "Improve data and representations on the distribution side, and directly generate media from user information on the creation side.",
+      "scope": "A taxonomy of diffusion-based recommendation capabilities for images, posters, and multimedia, rather than an effectiveness comparison for specific recommendation or set-construction tasks.",
+      "paper_count": 1,
+      "supporting_papers": [
+        280460
+      ]
+    },
+    {
+      "id": "multimodal-alignment-fusion-transfer-I0547",
+      "kind": "insight",
+      "unit": "multimodal-alignment-fusion-transfer",
+      "unit_name": "Multimodal shared-space alignment, fusion and cross-modal transfer",
+      "statement": "Continuous collaborative preferences learned from user interaction graphs can be quantized into discrete preference token representations and injected into text and image generators, followed by joint optimization with personalization and cross-modal consistency rewards to generate multimodal content aligned with user preferences.",
+      "mechanism": "Interaction graph preference learning, discrete token injection, and personalized reward optimization.",
+      "scope": "Personalized text and image generation for movies and advertisements with user–item interaction graphs.",
+      "paper_count": 1,
+      "supporting_papers": [
+        170432
+      ]
+    },
+    {
+      "id": "music-sound-generation-I0108",
+      "kind": "insight",
+      "unit": "music-sound-generation",
+      "unit_name": "Conditional generation of music, sound effects and lyrics",
+      "statement": "Personalized music systems infer preferences from limited user interaction: single-song-driven playlist recommendation learns prefix–subsequent-song associations, karaoke key selection jointly uses song notes and historical user ratings to predict ability compatibility, and repeated interactive feedback can also adapt generation models online (Mix-Transformer, PCRP, interactive feedback fine-tuning).",
+      "mechanism": "Predict preferences through sequential/collaborative representations or user ability models, and update representations or parameters using interactive feedback.",
+      "scope": "Streaming playlists, karaoke key selection, and personalized composition with repeated feedback; limited by cold starts, sparse feedback, and popularity bias.",
+      "paper_count": 4,
+      "supporting_papers": [
+        8952,
+        262846,
+        298062,
+        468139
+      ]
+    },
+    {
+      "id": "public-cultural-space-interaction-I0047",
+      "kind": "insight",
+      "unit": "public-cultural-space-interaction",
+      "unit_name": "Interaction in public spaces and cultural heritage sites",
+      "statement": "Transforming user queries into diverse guidance-seeking scenarios and organizing multimodal interaction accordingly can support personalized communication and knowledge assistance in virtual museums, improving participatory virtual tour experiences.",
+      "mechanism": "A domain-oriented LLM reformulates user queries, organizing multimodal communication and knowledge assistance according to guidance needs.",
+      "scope": "Query-driven, personalized multimodal guidance in immersive virtual museums; not equivalent to presenting diverse perspectives or wearable visual guidance in physical venues.",
+      "paper_count": 1,
+      "supporting_papers": [
+        288399
+      ]
+    },
+    {
+      "id": "video-summarization-editing-I0005",
+      "kind": "insight",
+      "unit": "video-summarization-editing",
+      "unit_name": "Video summarization, highlights and automatic editing",
+      "statement": "Video thumbnail generation and selection must balance attractiveness and content representativeness: static representative frames can be ranked jointly by visual quality, aesthetics, and content relevance, while GIFs can present video content through single-segment selection or multi-segment composition, using weakly supervised learning of user preferences or generative models independent of user interaction to accommodate different data conditions.",
+      "mechanism": "Estimate and rank the attractiveness and representativeness of candidate frames or segments; use relative preferences within the same source video as weak supervision for GIF suitability, with an adaptive robust loss limiting the influence of anomalous labels.",
+      "scope": "Preview selection using static representative frames and single-segment GIFs; static methods target editorial preferences, whereas GIF methods target user preferences; excludes multi-segment GIF thumbnails and does not provide complete summaries.",
+      "paper_count": 4,
+      "supporting_papers": [
+        141988,
+        316611,
+        344876,
+        405414
+      ]
+    },
+    {
+      "id": "subject-consistent-generation-I0070",
+      "kind": "insight",
+      "unit": "subject-consistent-generation",
+      "unit_name": "Subject personalization and cross-image consistent generation",
+      "statement": "User-preference-driven personalized generation can fuse historical preferences with current target conditions without fine-tuning the base model, or fuse user interests with multimodal product retrieval results; complex preferences, cold starts, and retrieval coverage limit effectiveness (DrUM, Pigeon, I-AM-G).",
+      "mechanism": "Approximate the preference distribution and fuse historical and current conditions in the conditioning space.",
+      "scope": "Personalized text-to-image and product content generation with historical prompts, preference ratings, or interaction records.",
+      "paper_count": 6,
+      "supporting_papers": [
+        54832,
+        62464,
+        264981,
+        353077,
+        377100,
+        425669
+      ]
+    },
+    {
+      "id": "lm-linguistic-competence-eval-I0256",
+      "kind": "insight",
+      "unit": "lm-linguistic-competence-eval",
+      "unit_name": "Evaluation of grammatical, semantic and pragmatic competence of language models / perceptually grounded word meaning acquisition and representation, and 3 more",
+      "statement": "Vision-language models' use of vague quantifiers in natural images is affected by object quantity, but alignment with human judgments varies across generation, judgment, and choice paradigms; a single paradigm is insufficient to characterize grounding ability.",
+      "mechanism": "Different paradigms separately invoke generation preferences and explicit judgments of applicability.",
+      "scope": "VAQUUM evaluation of vague quantifiers in natural images.",
+      "paper_count": 1,
+      "supporting_papers": [
+        234753
+      ]
+    },
+    {
+      "id": "ar-mr-authoring-I0112",
+      "kind": "insight",
+      "unit": "ar-mr-authoring",
+      "unit_name": "Interaction design and authoring tools for augmented/mixed reality",
+      "statement": "Incorporating user states and spatial context into explanation timing, content, detail, modality, and visual paradigms in AR explanation design can improve understanding and trust while controlling cognitive load.",
+      "mechanism": "Conditional triggers, concise causal content, and modality matching jointly adapt to cognitive capacity and AR channel limitations.",
+      "scope": "AR recommendations and explainable AI interactions for non-experts.",
+      "paper_count": 1,
+      "supporting_papers": [
+        295098
+      ]
+    },
+    {
+      "id": "multimodal-alignment-fusion-transfer-I0450",
+      "kind": "insight",
+      "unit": "multimodal-alignment-fusion-transfer",
+      "unit_name": "Multimodal shared-space alignment, fusion and cross-modal transfer",
+      "statement": "Online-game friend recommendation can jointly model higher-order user relations, modality-specific correlations, and local and global preferences to represent user matching relationships more completely.",
+      "mechanism": "Joint modeling of higher-order graph structures, modality correlations, and multilevel preferences.",
+      "scope": "Friend recommendation driven by multimodal user features in online games.",
+      "paper_count": 1,
+      "supporting_papers": [
+        168635
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-I0049",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "In personalized tag recommendation, jointly using temporal changes in user interests, popular tags for target items, and global interaction information can improve tag recommendation accuracy and the ability to recommend new tags.",
+      "mechanism": "Apply temporal and popularity weights to user and item interactions with tags, and learn preferences using global collaborative information.",
+      "scope": "User, item, and tag interactions with temporal information, with tags as outputs.",
+      "paper_count": 1,
+      "supporting_papers": [
+        415184
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "53385",
+      "title": "MUSE-VL: Modeling Unified VLM through Semantic Discrete Encoding",
+      "year": 2025,
+      "arxiv": "2411.17762",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/53385",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We introduce MUSE-VL, a Unified Vision-Language Model through Semantic discrete Encoding for multimodal understanding and generation. Recently, the research community has begun exploring unified models for visual generation and understanding. However, existing vision tokenizers (e.g., VQGAN) only consider low-level information, which makes it difficult to align with language tokens. This results in high training comp"
+    },
+    {
+      "paper_id": "55123",
+      "title": "Harmonizing Visual Representations for Unified Multimodal Understanding and Generation",
+      "year": 2025,
+      "arxiv": "2503.21979",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/55123",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Unifying visual understanding and generation within a single multimodal framework remains a significant challenge, as the two inherently heterogeneous tasks require representations at different levels of granularity. Current approaches that utilize vector quantization (VQ) or variational autoencoders (VAE) for unified visual representation prioritize intrinsic imagery features over semantics, compromising understandi"
+    },
+    {
+      "paper_id": "56665",
+      "title": "DiffDis: Empowering Generative Diffusion Model with Cross-Modal Discrimination Capability",
+      "year": 2023,
+      "arxiv": "2308.09306",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/56665",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently, large-scale diffusion models, e.g., Stable diffusion and DallE2, have shown remarkable results on image synthesis. On the other hand, large-scale cross-modal pre-trained models (e.g., CLIP, ALIGN, and FILIP) are competent for various downstream tasks by learning to align vision and language embeddings. In this paper, we explore the possibility of jointly modeling generation and discrimination. Specifically,"
+    },
+    {
+      "paper_id": "61366",
+      "title": "U ni F ashion: A Unified Vision-Language Model for Multimodal Fashion Retrieval and Generation",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/61366",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The fashion domain encompasses a variety of real-world multimodal tasks, including multimodal retrieval and multimodal generation. The rapid advancements in artificial intelligence generated content, particularly in technologies like large language models for text generation and diffusion models for visual generation, have sparked widespread research interest in applying these multimodal models in the fashion domain."
+    },
+    {
+      "paper_id": "84164",
+      "title": "Auto-Encoding Morph-Tokens for Multimodal LLM",
+      "year": 2024,
+      "arxiv": "2405.01926",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/84164",
+      "read_depth": "abstract",
+      "abstract_excerpt": "For multimodal LLMs, the synergy of visual comprehension (textual output) and generation (visual output) presents an ongoing challenge. This is due to a conflicting objective: for comprehension, an MLLM needs to abstract the visuals; for generation, it needs to preserve the visuals as much as possible. Thus, the objective is a dilemma for visual-tokens. To resolve the conflict, we propose encoding images into morph-t"
+    },
+    {
+      "paper_id": "90744",
+      "title": "HealthGPT: A Medical Large Vision-Language Model for Unifying Comprehension and Generation via Heterogeneous Knowledge Adaptation",
+      "year": 2025,
+      "arxiv": "2502.09838",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/90744",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We present HealthGPT, a powerful Medical Large Vision-Language Model (Med-LVLM) that integrates medical visual comprehension and generation capabilities within a unified autoregressive paradigm. Our bootstrapping philosophy is to progressively adapt heterogeneous comprehension and generation knowledge to pre-trained large language models (LLMs). This is achieved through a novel heterogeneous low-rank adaptation (H-Lo"
+    },
+    {
+      "paper_id": "91568",
+      "title": "Orthus: Autoregressive Interleaved Image-Text Generation with Modality-Specific Heads",
+      "year": 2025,
+      "arxiv": "2412.00127",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/91568",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We introduce Orthus, an autoregressive (AR) transformer that excels in generating images given textual prompts, answering questions based on visual inputs, and even crafting lengthy image-text interleaved contents. Unlike prior arts on unified multimodal modeling, Orthus simultaneously copes with discrete text tokens and continuous image features under the AR modeling principle. The continuous treatment of visual sig"
+    },
+    {
+      "paper_id": "97984",
+      "title": "Best of Both Worlds: Multimodal Reasoning and Generation via Unified Discrete Flow Matching",
+      "year": 2026,
+      "arxiv": "2602.12221",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/97984",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We propose UniDFlow, a unified discrete flow-matching framework for multimodal understanding, generation, and editing. It decouples understanding and generation via task-specific low-rank adapters, avoiding objective interference and representation entanglement, while a novel reference-based multimodal preference alignment optimizes relative outcomes under identical conditioning, improving faithfulness and controllab"
+    },
+    {
+      "paper_id": "53751",
+      "title": "Everything is a Video: Unifying Modalities through Next-Frame Prediction",
+      "year": 2025,
+      "arxiv": "2411.10503",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/53751",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Multimodal learning, which involves integrating information from various modalities such as text, images, audio, and video, is pivotal for numerous complex tasks like visual question answering, cross-modal retrieval, and caption generation. Traditional approaches rely on modality-specific encoders and late fusion techniques, which can hinder scalability and flexibility when adapting to new tasks or modalities. To add"
+    },
+    {
+      "paper_id": "54409",
+      "title": "End-to-End Multi-Modal Diffusion Mamba",
+      "year": 2025,
+      "arxiv": "2510.13253",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/54409",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Current end-to-end multi-modal models utilize different encoders and decoders to process input and output information. This separation hinders the joint representation learning of various modalities. To unify multi-modal processing, we propose a novel architecture called MDM (Multi-modal Diffusion Mamba). MDM utilizes a Mamba-based multi-step selection diffusion model to progressively generate and refine modality-spe"
+    },
+    {
+      "paper_id": "66887",
+      "title": "MIO : A Foundation Model on Multimodal Tokens",
+      "year": 2025,
+      "arxiv": "2409.17692",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/66887",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In this paper, we introduce MIO, a novel foundation model built on multimodal tokens, capable of understanding and generating speech, text, images, and videos in an end-to-end, autoregressive manner. While the emergence of large language models (LLMs) and multimodal large language models (MM-LLMs) propels advancements in artificial general intelligence through their versatile capabilities, they still lack true any-to"
+    },
+    {
+      "paper_id": "85491",
+      "title": "NExT-GPT: Any-to-Any Multimodal LLM",
+      "year": 2024,
+      "arxiv": "2309.05519",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/85491",
+      "read_depth": "abstract",
+      "abstract_excerpt": "While recently Multimodal Large Language Models (MM-LLMs) have made exciting strides, they mostly fall prey to the limitation of only input-side multimodal understanding, without the ability to produce content in multiple modalities. As we humans always perceive the world and communicate with people through various modalities, developing any-to-any MM-LLMs capable of accepting and delivering content in any modality b"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Existing+personalized+generative+models+typically+target+a+single+modality+and+lack+dedicated+paradigms+for+capturing+nuanced+user+preferences+across+multimodal+interaction+histori&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/unified-understanding-generation/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Existing+personalized+generative+models+typically+target+a+single+modality+and+lack+dedicated+paradigms+for+capturing+nuanced+user+preferences+across+multimodal+interaction+histori&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "6cc9c5dba9817c8e64065e17244cfa9b44ff28f4c6f19c7780fa3372494584ff",
+  "fetched_at": "2026-12-20T05:26:50.735493+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Existing personalized generative models typically target a single modality and lack dedicated paradigms for capturing nuanced user preferences across multimodal interaction histori\n- Primary Domain(s): unified-understanding-generation (Multimodal models unifying understanding and generation), subject-consistent-generation (Subject personalization and cross-image consistent generation), multimodal-alignment-fusion-transfer (Multimodal shared-space alignment, fusion and cross-modal transfer)\n- Packet SHA-256: 6cc9c5dba9817c8e64065e17244cfa9b44ff28f4c6f19c7780fa3372494584ff\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [unified-understanding-generation-P0015] (unified-understanding-generation, papers=57): Unified visual understanding and generation models struggle to coordinate the learning requirements of semantics, spatial understanding, and detail recovery; shared representations, supervision objectives, and parameter updates readily cause task interference, making it difficult for understanding and generation to reinforce each other while preserving existing capabilities.\n  Obstacle/Mechanism: Understanding and discrimination require semantic alignment, separability, and invariance to details, whereas generation requires preserving appearance structure and performing reconstruction; these requirements compete for shared capacity and impose different demands on training objectives and information flow.\n- [unified-understanding-generation-P0010] (unified-understanding-generation, papers=30): Unified multimodal generative models are constrained by fixed modality roles, specialized architectures, and unidirectional generation processes, making it difficult to accommodate the states, structures, and inductive biases of each modality within shared architectures and capacity while fully exploiting bidirectional context.\n  Obstacle/Mechanism: Task- or modality-specific interfaces fix conditioning and target modalities, requiring repeated modeling for new directions; unidirectional autoregressive ordering masks future context and forces two-dimensional visual structures into a one-dimensional order, causing high latency and early error propagation; autoregression and diffusion require different attention patterns, so adopting a single process compromises the other paradigm; parameters and capacity consequently become fragmented.\n- [unified-understanding-generation-P0016] (unified-understanding-generation, papers=13): Image captioning and text-to-image models struggle to establish bidirectional semantic feedback that balances information coverage, faithfulness, and diversity; independent objectives in the two directions and modality heterogeneity make information preservation and round-trip consistency difficult to guarantee.\n  Obstacle/Mechanism: Independent optimization in the two directions causes outputs to lose reconstructible semantics, while images and text cannot be directly compared by surface form, further weakening cross-task supervision.\n- [unified-understanding-generation-P0030] (unified-understanding-generation, papers=12): Unified multimodal models lack decomposable, verifiable coupling between reasoning and generation in complex generation and editing; their understanding capabilities cannot effectively guide or verify generation, and fixed reasoning paths cannot determine the necessity of generation steps based on the input.\n  Obstacle/Mechanism: The lack of explicit reasoning between understanding and generation prevents complex requirements from being decomposed into verifiable, executable generation decisions; candidate outputs lack semantic verification, leaving existing understanding capabilities unconverted into selection constraints; intermediate reasoning and final images lack trajectory-level consistency constraints, allowing early errors to propagate through conditioning; fixed paths also introduce unhelpful visual content and contaminate subsequent reasoning, leaving capabilities unused and causing wasted computation.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [sequential-user-modeling-I0211] (from sequential-user-modeling / Sequential recommendation and user behavior representation learning, papers=1): In diffusion-model recommendation paradigms, generative modeling can both enhance personalized distribution of existing content and directly create user-specific media, extending recommendation capabilities from selecting existing content to generating personalized content.\n  Transferable Mechanism: Improve data and representations on the distribution side, and directly generate media from user information on the creation side.\n- [multimodal-alignment-fusion-transfer-I0547] (from multimodal-alignment-fusion-transfer / Multimodal shared-space alignment, fusion and cross-modal transfer, papers=1): Continuous collaborative preferences learned from user interaction graphs can be quantized into discrete preference token representations and injected into text and image generators, followed by joint optimization with personalization and cross-modal consistency rewards to generate multimodal content aligned with user preferences.\n  Transferable Mechanism: Interaction graph preference learning, discrete token injection, and personalized reward optimization.\n- [music-sound-generation-I0108] (from music-sound-generation / Conditional generation of music, sound effects and lyrics, papers=4): Personalized music systems infer preferences from limited user interaction: single-song-driven playlist recommendation learns prefix–subsequent-song associations, karaoke key selection jointly uses song notes and historical user ratings to predict ability compatibility, and repeated interactive feedback can also adapt generation models online (Mix-Transformer, PCRP, interactive feedback fine-tuning).\n  Transferable Mechanism: Predict preferences through sequential/collaborative representations or user ability models, and update representations or parameters using interactive feedback.\n- [public-cultural-space-interaction-I0047] (from public-cultural-space-interaction / Interaction in public spaces and cultural heritage sites, papers=1): Transforming user queries into diverse guidance-seeking scenarios and organizing multimodal interaction accordingly can support personalized communication and knowledge assistance in virtual museums, improving participatory virtual tour experiences.\n  Transferable Mechanism: A domain-oriented LLM reformulates user queries, organizing multimodal communication and knowledge assistance according to guidance needs.\n- [video-summarization-editing-I0005] (from video-summarization-editing / Video summarization, highlights and automatic editing, papers=4): Video thumbnail generation and selection must balance attractiveness and content representativeness: static representative frames can be ranked jointly by visual quality, aesthetics, and content relevance, while GIFs can present video content through single-segment selection or multi-segment composition, using weakly supervised learning of user preferences or generative models independent of user interaction to accommodate different data conditions.\n  Transferable Mechanism: Estimate and rank the attractiveness and representativeness of candidate frames or segments; use relative preferences within the same source video as weak supervision for GIF suitability, with an adaptive robust loss limiting the influence of anomalous labels.\n- [subject-consistent-generation-I0070] (from subject-consistent-generation / Subject personalization and cross-image consistent generation, papers=6): User-preference-driven personalized generation can fuse historical preferences with current target conditions without fine-tuning the base model, or fuse user interests with multimodal product retrieval results; complex preferences, cold starts, and retrieval coverage limit effectiveness (DrUM, Pigeon, I-AM-G).\n  Transferable Mechanism: Approximate the preference distribution and fuse historical and current conditions in the conditioning space.\n- [lm-linguistic-competence-eval-I0256] (from lm-linguistic-competence-eval / Evaluation of grammatical, semantic and pragmatic competence of language models / perceptually grounded word meaning acquisition and representation, and 3 more, papers=1): Vision-language models' use of vague quantifiers in natural images is affected by object quantity, but alignment with human judgments varies across generation, judgment, and choice paradigms; a single paradigm is insufficient to characterize grounding ability.\n  Transferable Mechanism: Different paradigms separately invoke generation preferences and explicit judgments of applicability.\n- [ar-mr-authoring-I0112] (from ar-mr-authoring / Interaction design and authoring tools for augmented/mixed reality, papers=1): Incorporating user states and spatial context into explanation timing, content, detail, modality, and visual paradigms in AR explanation design can improve understanding and trust while controlling cognitive load.\n  Transferable Mechanism: Conditional triggers, concise causal content, and modality matching jointly adapt to cognitive capacity and AR channel limitations.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

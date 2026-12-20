@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Tip-of-the-tongue retrieval evaluation has focused primarily on English benchmarks, limiting assessment of multilingual information access where users describe forgotten items indi",
+  "cross_query": "Tip-of-the-tongue retrieval evaluation has focused primarily on English benchmarks, limiting assessment of multilingual information access where users describe forgotten items indi",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "multilingual-cultural-eval",
+      "name": "Non-English-language and multicultural evaluation benchmarks",
+      "score": 1.0022,
+      "counts": {
+        "problems": 124,
+        "insights": 121,
+        "papers": 385,
+        "source_cards": 384
+      }
+    },
+    {
+      "id": "retrieval-augmented-generation",
+      "name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "score": 0.8594,
+      "counts": {
+        "problems": 200,
+        "insights": 159,
+        "papers": 1273,
+        "source_cards": 1273
+      }
+    },
+    {
+      "id": "neural-text-retrieval-representation",
+      "name": "Neural text retrieval, ranking and document representation",
+      "score": 0.8483,
+      "counts": {
+        "problems": 266,
+        "insights": 239,
+        "papers": 1534,
+        "source_cards": 1532
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "multilingual-cultural-eval-P0006",
+      "kind": "problem",
+      "unit": "multilingual-cultural-eval",
+      "unit_name": "Non-English-language and multicultural evaluation benchmarks",
+      "statement": "Non-English text understanding lacks unified evaluation covering linguistic characteristics and diverse tasks, while local resources are fragmented and inconsistent in formats, splits, and metrics, hindering fair model comparisons and reliable reproduction.",
+      "mechanism": "English-centric benchmarks omit target-language phenomena, while differences in the public availability, labels, formats, and evaluation protocols of local resources hinder unified comparisons.",
+      "scope": "Multitask evaluation of non-English text understanding models, including classification, inference, reading comprehension, and coreference resolution.",
+      "paper_count": 42,
+      "supporting_papers": [
+        2372,
+        2611,
+        2857,
+        4896,
+        5568,
+        5878,
+        63150,
+        64952
+      ]
+    },
+    {
+      "id": "multilingual-cultural-eval-P0136",
+      "kind": "problem",
+      "unit": "multilingual-cultural-eval",
+      "unit_name": "Non-English-language and multicultural evaluation benchmarks",
+      "statement": "Text language models struggle to interpret, associate, reason, and generate appropriately in the target cultural context, as dominant-culture default assumptions, misuse of identity cues, and imbalanced knowledge exposure cause cultural knowledge use and expression to diverge from local semantics and contextual requirements.",
+      "mechanism": "Imbalanced training distributions establish default frames of reference, cultural knowledge coverage is uneven, and insufficient integration of explicit background and implicit pragmatic cues causes outputs to diverge from the current culture.",
+      "scope": "Textual cultural commonsense question answering, causal reasoning, classification, entity selection, and story generation; value alignment, word association, or specific genres are not the primary bottleneck.",
+      "paper_count": 35,
+      "supporting_papers": [
+        2011,
+        2028,
+        2250,
+        2289,
+        5154,
+        5459,
+        59091,
+        61809
+      ]
+    },
+    {
+      "id": "multilingual-cultural-eval-P0015",
+      "kind": "problem",
+      "unit": "multilingual-cultural-eval",
+      "unit_name": "Non-English-language and multicultural evaluation benchmarks",
+      "statement": "Cross-lingual and cross-cultural generalization in vision-language reasoning is difficult to measure comprehensively, as concepts and images inherit biases from English sources and a small set of regions, leaving non-English and multicultural visual contexts underrepresented.",
+      "mechanism": "Concept selection and image queries inherit biases from English resources, with North American and Western European content dominating and other cultural contexts insufficiently covered.",
+      "scope": "Vision-language reasoning data and model evaluation in non-English and multicultural settings.",
+      "paper_count": 26,
+      "supporting_papers": [
+        4995,
+        5940,
+        58583,
+        59239,
+        61606,
+        61662,
+        62340,
+        62442
+      ]
+    },
+    {
+      "id": "multilingual-cultural-eval-P0013",
+      "kind": "problem",
+      "unit": "multilingual-cultural-eval",
+      "unit_name": "Non-English-language and multicultural evaluation benchmarks",
+      "statement": "Non-English and multilingual subject-specific question answering lacks evaluations with sufficient content and linguistic and cultural appropriateness; inadequate subject coverage, educational-system alignment, and translation quality hinder accurate comparisons of complex knowledge reasoning.",
+      "mechanism": "Existing resources emphasize English or tasks with low reasoning demands, differences between educational systems complicate content alignment, and translation may compromise question semantics, naturalness, and cultural applicability.",
+      "scope": "Non-English curricular multiple-choice questions, subject knowledge, and cross-lingual question answering requiring complex reasoning.",
+      "paper_count": 23,
+      "supporting_papers": [
+        5034,
+        5335,
+        6073,
+        63137,
+        66711,
+        66996,
+        68305,
+        68411
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "multilingual-cultural-eval-I0095",
+      "kind": "insight",
+      "unit": "multilingual-cultural-eval",
+      "unit_name": "Non-English-language and multicultural evaluation benchmarks",
+      "statement": "Reliable comparison of language-specific multitask benchmarks and leaderboards depends on native data, unified tasks and scoring, isolated training and testing, and continuous expansion; high general-ability scores do not represent social pragmatics, robustness, or reading and knowledge abilities in the target language, while private tests can reduce contamination (SEB, FaMTEB, Superlim, Open Ko-LLM, Belebele, TurkishMMLU).",
+      "mechanism": "Standardized evaluation conditions and hidden tests ensure comparability and independence, while native and semantically aligned content controls language differences and robustness perturbations reveal generalization weaknesses.",
+      "scope": "Comprehensive benchmarks and leaderboards for embedding, understanding, reading, and knowledge tasks across languages; task coverage limits extrapolation, and private tests cannot guarantee complete freedom from contamination.",
+      "paper_count": 79,
+      "supporting_papers": [
+        1956,
+        2372,
+        2857,
+        4896,
+        5034,
+        5335,
+        5568,
+        5878
+      ]
+    },
+    {
+      "id": "multilingual-cultural-eval-I0071",
+      "kind": "insight",
+      "unit": "multilingual-cultural-eval",
+      "unit_name": "Non-English-language and multicultural evaluation benchmarks",
+      "statement": "Multicultural vision-language model evaluation requires local participants to select real images and concepts and must distinguish retrieval, grounding, and question-answering reasoning; cross-cultural data augmentation or concept adaptation can narrow gaps, but gains depend on the quality of concept mapping, and diversity does not imply correctness (CVQA, CulturalVQA, GlobalRG, CultureMixup).",
+      "mechanism": "Local knowledge ensures cultural validity, stratified tasks and contextual interventions distinguish visual evidence from textual priors, and cultural concept augmentation fills gaps in training coverage.",
+      "scope": "Multilingual and multicultural image understanding, retrieval, grounding, and visual question answering, along with training augmentation for these tasks; gaps are particularly pronounced for non-Western cultures and higher-order reasoning.",
+      "paper_count": 31,
+      "supporting_papers": [
+        4995,
+        5230,
+        58583,
+        59239,
+        61606,
+        61662,
+        62340,
+        66700
+      ]
+    },
+    {
+      "id": "multilingual-cultural-eval-I0057",
+      "kind": "insight",
+      "unit": "multilingual-cultural-eval",
+      "unit_name": "Non-English-language and multicultural evaluation benchmarks",
+      "statement": "Evaluating cultural commonsense and cultural knowledge requires locally authored questions, target-culture screening, and controls for cross-language comparability to assess models' cultural knowledge; high scores on American culture, translated questions, factual hits, or a single proxy cannot substitute for understanding the target culture. Generative and hybrid data construction can reduce costs, but cultural depth and verification remain limited (FORK, BLEnD, DLAMA, mCSQA).",
+      "mechanism": "Local participation in question writing, cultural distractors, and structured human references separate knowledge gaps from reasoning gaps.",
+      "scope": "Cultural commonsense, cultural knowledge question answering, and data construction for text models (including traditional sports and procedural cultural texts); performance on the source culture does not guarantee performance on the target culture, and generated candidates require human verification.",
+      "paper_count": 23,
+      "supporting_papers": [
+        2011,
+        2250,
+        2473,
+        5306,
+        5459,
+        61809,
+        62422,
+        67388
+      ]
+    },
+    {
+      "id": "multilingual-cultural-eval-I0101",
+      "kind": "insight",
+      "unit": "multilingual-cultural-eval",
+      "unit_name": "Non-English-language and multicultural evaluation benchmarks",
+      "statement": "Diagnosing cultural bias in multilingual text models shows that the query language, cultural prompts, identity, or name cues can change the invocation of cultural knowledge, but language adaptation or identity conditioning does not equal cultural alignment, often retaining English bias or introducing stereotyping; evaluation should include no-identity controls (CBS/CBA, CAMeL, FmLAMA, SC-TC-Bench).",
+      "mechanism": "Change the language, prompt, or identity cues and compare controlled outputs to separate surface responses from actual cultural appropriateness.",
+      "scope": "Cultural knowledge invocation, dominant bias, and identity-related bias in text LLMs, including Arabic entities and Chinese simplified-versus-traditional script bias.",
+      "paper_count": 18,
+      "supporting_papers": [
+        2289,
+        5154,
+        5324,
+        63666,
+        66956,
+        68271,
+        68338,
+        69925
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "neural-text-retrieval-representation-I0425",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Tip-of-the-Tongue retrieval evaluation can use LLM-generated or visually stimulated queries instead of collecting large-scale real questions and answers, but their representativeness in ranking and linguistic phenomena must be validated.",
+      "mechanism": "Simulate uncertain expressions when target identifiers are difficult to recall.",
+      "scope": "Simulated evaluation query construction for known-item Tip-of-the-Tongue retrieval.",
+      "paper_count": 2,
+      "supporting_papers": [
+        168771,
+        170370
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-I0360",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "For known-item retrieval under vague memories or multimodal clues, multi-domain recall, field-expert fusion, and LLM reranking can improve target coverage; the gains depend on item popularity, clue type, and candidate quality.",
+      "mechanism": "Map incomplete clues to candidate relevance signals, and locate target items by expanding recall and fusing fine-grained ranking.",
+      "scope": "Tip-of-the-Tongue and known-item retrieval for books, movies, and other items.",
+      "paper_count": 2,
+      "supporting_papers": [
+        72422,
+        166855
+      ]
+    },
+    {
+      "id": "segmental-phonetics-I0008",
+      "kind": "insight",
+      "unit": "segmental-phonetics",
+      "unit_name": "Articulation, acoustics and variation of segments (vowels and consonants)",
+      "statement": "/r/ realizations across languages exhibit substantial within-speaker variation, but certain dialects or regions develop stable variant preferences and shared duration and HNR characteristics.",
+      "mechanism": "Different coordination of tongue-tip, tongue-dorsum, or lip gestures produces surface variants.",
+      "scope": "Tyrolean, Swiss German, Brazilian Portuguese, Spanish–English bilinguals, and the English r approximant; specific variants are constrained by dialect and experience.",
+      "paper_count": 6,
+      "supporting_papers": [
+        152337,
+        153510,
+        156319,
+        156852,
+        158059,
+        159377
+      ]
+    },
+    {
+      "id": "segmental-phonetics-I0092",
+      "kind": "insight",
+      "unit": "segmental-phonetics",
+      "unit_name": "Articulation, acoustics and variation of segments (vowels and consonants)",
+      "statement": "The er suffix in Southwestern Mandarin is realized by appending the rhotic vowel [ɚ]: non-high-vowel finals are replaced entirely, and only high-vowel components are retained; rhoticity is expressed primarily through tongue-body arching, with a limited contribution from tongue-tip gestures.",
+      "mechanism": "Vowel height constrains final fusion, and tongue-body arching primarily implements rhoticity.",
+      "scope": "Er-suffixed forms and [ɚ] in Southwestern Mandarin, based on combined EMA and ultrasound recordings.",
+      "paper_count": 1,
+      "supporting_papers": [
+        159985
+      ]
+    },
+    {
+      "id": "segmental-phonetics-I0088",
+      "kind": "insight",
+      "unit": "segmental-phonetics",
+      "unit_name": "Articulation, acoustics and variation of segments (vowels and consonants)",
+      "statement": "English GOOSE fronting among German–English bilinguals in London is jointly modulated by gender, age, and length of residence in the UK, with the strongest fronting among women who are younger and have lived in the UK longer, although age and residence effects arise primarily from the female subset.",
+      "mechanism": "Social experience is associated with tongue fronting, reflected in F2 changes.",
+      "scope": "Thirteen sequential German–English bilinguals; age and length-of-residence effects occur primarily among women.",
+      "paper_count": 1,
+      "supporting_papers": [
+        152382
+      ]
+    },
+    {
+      "id": "political-ideology-bias-propaganda-I0073",
+      "kind": "insight",
+      "unit": "political-ideology-bias-propaganda",
+      "unit_name": "Analysis of political ideology, media bias and propaganda",
+      "statement": "Political bias and news factuality can be evaluated separately at the media level, article level, and as joint tasks within a unified multilingual corpus, but labels across levels and languages are not directly interchangeable, and benefits from joint modeling require language-specific validation.",
+      "mechanism": "Preserve differences in task levels and labels and establish comparable benchmarks using multilingual models, LLMs, and ensemble methods.",
+      "scope": "Multilingual benchmarks for political bias and factuality in news; article-level joint modeling is evaluated primarily in English.",
+      "paper_count": 1,
+      "supporting_papers": [
+        63436
+      ]
+    },
+    {
+      "id": "audio-language-alignment-I0037",
+      "kind": "insight",
+      "unit": "audio-language-alignment",
+      "unit_name": "Audio-language alignment, captioning and retrieval",
+      "statement": "In music tip-of-the-tongue retrieval, LLM query rewriting did not improve retrieval over directly using complete information needs when these were verbose, uncertain, and potentially contained false memories.",
+      "mechanism": "Existing comparisons show no net retrieval benefit from query rewriting; the specific failure mechanism remains undetermined.",
+      "scope": "The 2278 information needs and answers in the TOTMUSIC benchmark; this does not generalize to the ineffectiveness of query rewriting in all music retrieval.",
+      "paper_count": 1,
+      "supporting_papers": [
+        169533
+      ]
+    },
+    {
+      "id": "community-centered-lowres-nlp-I0033",
+      "kind": "insight",
+      "unit": "community-centered-lowres-nlp",
+      "unit_name": "Low-resource and Indigenous language technology and community participation",
+      "statement": "Language technology adoption in linguistically diverse regions is primarily driven by practical needs such as translation and information retrieval, while concerns about privacy, bias, and transparency inhibit adoption by reducing trust.",
+      "mechanism": "Language barriers increase the value of practical functionality, while ethical risks affect adoption intentions by reducing trust.",
+      "scope": "Needs, ethical perceptions, and adoption intentions in multilingual regions of Indonesia; the sample has geographic, age, and internet-access biases.",
+      "paper_count": 1,
+      "supporting_papers": [
+        66999
+      ]
+    },
+    {
+      "id": "segmental-phonetics-I0128",
+      "kind": "insight",
+      "unit": "segmental-phonetics",
+      "unit_name": "Articulation, acoustics and variation of segments (vowels and consonants)",
+      "statement": "Movement targets for English lingual stop constrictions can lie beyond the palatal surface, with approximately half of movements exhibiting such virtual targets, and closure onset typically occurring near peak velocity.",
+      "mechanism": "Generalized Tau theory fits support movement targets beyond the palatal surface, with actual contact occurring while movement remains relatively fast.",
+      "scope": "Tongue-tip and tongue-dorsum stop constrictions in native English speakers; not all movements exhibit virtual targets.",
+      "paper_count": 1,
+      "supporting_papers": [
+        161512
+      ]
+    },
+    {
+      "id": "digital-accessibility-I0389",
+      "kind": "insight",
+      "unit": "digital-accessibility",
+      "unit_name": "Digital accessibility for people with disabilities (including AI descriptions for the visually impaired)",
+      "statement": "Educational dialogue systems for visually impaired students should draw on authentic interaction corpora contributed jointly by sighted and visually impaired people to identify differences in interactions between users and task-oriented agents and support the design of STEM access tools.",
+      "mechanism": "Record, annotate, and compare task dialogues involving users with different visual abilities.",
+      "scope": "English STEM task-oriented educational dialogue corpora and analysis.",
+      "paper_count": 3,
+      "supporting_papers": [
+        287166,
+        290865,
+        304081
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "2372",
+      "title": "S uper GLEB er: G erman Language Understanding Evaluation Benchmark",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2372",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We assemble a broad Natural Language Understanding benchmark suite for the German language and consequently evaluate a wide array of existing German-capable models in order to create a better understanding of the current state of German LLMs. Our benchmark consists of 29 different tasks ranging over different types such as document classification, sequence tagging, sentence similarity, and question answering, on whic"
+    },
+    {
+      "paper_id": "2611",
+      "title": "VLUE: A New Benchmark and Multi-task Knowledge Transfer Learning for\n  Vietnamese Natural Language Understanding",
+      "year": 2024,
+      "arxiv": "2403.15882",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2611",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The success of Natural Language Understanding (NLU) benchmarks in various languages, such as GLUE for English, CLUE for Chinese, KLUE for Korean, and IndoNLU for Indonesian, has facilitated the evaluation of new NLU models across a wide range of tasks. To establish a standardized set of benchmarks for Vietnamese NLU, we introduce the first Vietnamese Language Understanding Evaluation (VLUE) benchmark. The VLUE benchm"
+    },
+    {
+      "paper_id": "2857",
+      "title": "V i GLUE : A V ietnamese General Language Understanding Benchmark and Analysis of V ietnamese Language Models",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2857",
+      "read_depth": "abstract",
+      "abstract_excerpt": "As the number of language models has increased, various benchmarks have been suggested to assess the proficiency of the models in natural language understanding. However, there is a lack of such a benchmark in Vietnamese due to the difficulty in accessing natural language processing datasets or the scarcity of task-specific datasets. \\textbfViGLUE, the proposed dataset collection, is a \\textbfVietnamese \\textbfGenera"
+    },
+    {
+      "paper_id": "4896",
+      "title": "ITALIC : An I talian Culture-Aware Natural Language Benchmark",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/4896",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We present ITALIC, a large-scale benchmark dataset of 10,000 multiple-choice questions designed to evaluate the natural language understanding of the Italian language and culture. ITALIC spans 12 domains, exploiting public tests to score domain experts in real-world scenarios. We detail our data collection process, stratification techniques, and selection strategies. ITALIC provides a comprehensive assessment suite t"
+    },
+    {
+      "paper_id": "5568",
+      "title": "Open K o- LLM L eaderboard2: Bridging Foundational and Practical Evaluation for K orean LLM s",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5568",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The Open Ko-LLM Leaderboard has been instrumental in benchmarking Korean Large Language Models (LLMs), yet it has certain limitations. Notably, the disconnect between quantitative improvements on the overly academic leaderboard benchmarks and the qualitative impact of the models should be addressed. Furthermore, the benchmark suite is largely composed of translated versions of their English counterparts, which may no"
+    },
+    {
+      "paper_id": "5878",
+      "title": "Advancing P ersian LLM Evaluation",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5878",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Evaluation of large language models (LLMs) in low-resource languages like Persian has received less attention than in high-resource languages like English. Existing evaluation approaches for Persian LLMs generally lack comprehensive frameworks, limiting their ability to assess models' performance over a wide range of tasks requiring considerable cultural and contextual knowledge, as well as a deeper understanding of "
+    },
+    {
+      "paper_id": "63150",
+      "title": "Generalists vs. Specialists: Evaluating Large Language Models for Urdu",
+      "year": 2024,
+      "arxiv": "2407.04459",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/63150",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In this paper, we compare general-purpose pretrained models, GPT-4-Turbo and Llama-3-8b-Instruct with special-purpose models fine-tuned on specific tasks, XLM-Roberta-large, mT5-large, and Llama-3-8b-Instruct. We focus on seven classification and six generation tasks to evaluate the performance of these models on Urdu language. Urdu has 70 million native speakers, yet it remains underrepresented in Natural Language P"
+    },
+    {
+      "paper_id": "64952",
+      "title": "TAPE : Assessing Few-shot R ussian Language Understanding",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/64952",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent advances in zero-shot and few-shot learning have shown promise for a scope of research and practical purposes. However, this fast-growing area lacks standardized evaluation suites for non-English languages, hindering progress outside the Anglo-centric paradigm. To address this line of research, we propose TAPE (Text Attack and Perturbation Evaluation), a novel benchmark that includes six more complex NLU tasks"
+    },
+    {
+      "paper_id": "2011",
+      "title": "COPAL - ID : I ndonesian Language Reasoning with Local Culture and Nuances",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2011",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We present COPAL-ID, a novel, public Indonesian language common sense reasoning dataset. Unlike the previous Indonesian COPA dataset (XCOPA-ID), COPAL-ID incorporates Indonesian local and cultural nuances, and therefore, provides a more natural portrayal of day-to-day causal reasoning within the Indonesian cultural sphere. Professionally written by natives from scratch, COPAL-ID is more fluent and free from awkward p"
+    },
+    {
+      "paper_id": "2028",
+      "title": "Toward Informal Language Processing: Knowledge of Slang in Large\n  Language Models",
+      "year": 2024,
+      "arxiv": "2404.02323",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2028",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent advancement in large language models (LLMs) has offered a strong potential for natural language systems to process informal language. A representative form of informal language is slang, used commonly in daily conversations and online social media. To date, slang has not been comprehensively evaluated in LLMs due partly to the absence of a carefully designed and publicly accessible benchmark. Using movie subti"
+    },
+    {
+      "paper_id": "2250",
+      "title": "Understanding the Capabilities and Limitations of Large Language Models\n  for Cultural Commonsense",
+      "year": 2024,
+      "arxiv": "2405.04655",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2250",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large language models (LLMs) have demonstrated substantial commonsense understanding through numerous benchmark evaluations. However, their understanding of cultural commonsense remains largely unexamined. In this paper, we conduct a comprehensive examination of the capabilities and limitations of several state-of-the-art LLMs in the context of cultural commonsense tasks. Using several general and cultural commonsens"
+    },
+    {
+      "paper_id": "2289",
+      "title": "Global Gallery: The Fine Art of Painting Culture Portraits through Multilingual Instruction Tuning",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2289",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Exploring the intersection of language and culture in Large Language Models (LLMs), this study critically examines their capability to encapsulate cultural nuances across diverse linguistic landscapes. Central to our investigation are three research questions: the efficacy of language-specific instruction tuning, the impact of pretraining on dominant language data, and the identification of optimal approaches to elic"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Tip-of-the-tongue+retrieval+evaluation+has+focused+primarily+on+English+benchmarks%2C+limiting+assessment+of+multilingual+information+access+where+users+describe+forgotten+items+indi&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/multilingual-cultural-eval/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Tip-of-the-tongue+retrieval+evaluation+has+focused+primarily+on+English+benchmarks%2C+limiting+assessment+of+multilingual+information+access+where+users+describe+forgotten+items+indi&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "cfe68cbfb1dc070989edd4c127936fdf69dbb3b533ed2cc80f09edb3110dbd72",
+  "fetched_at": "2026-12-20T05:26:21.670043+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Tip-of-the-tongue retrieval evaluation has focused primarily on English benchmarks, limiting assessment of multilingual information access where users describe forgotten items indi\n- Primary Domain(s): multilingual-cultural-eval (Non-English-language and multicultural evaluation benchmarks), retrieval-augmented-generation (Retrieval-augmented generation and retrieval-augmented language models), neural-text-retrieval-representation (Neural text retrieval, ranking and document representation)\n- Packet SHA-256: cfe68cbfb1dc070989edd4c127936fdf69dbb3b533ed2cc80f09edb3110dbd72\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [multilingual-cultural-eval-P0006] (multilingual-cultural-eval, papers=42): Non-English text understanding lacks unified evaluation covering linguistic characteristics and diverse tasks, while local resources are fragmented and inconsistent in formats, splits, and metrics, hindering fair model comparisons and reliable reproduction.\n  Obstacle/Mechanism: English-centric benchmarks omit target-language phenomena, while differences in the public availability, labels, formats, and evaluation protocols of local resources hinder unified comparisons.\n- [multilingual-cultural-eval-P0136] (multilingual-cultural-eval, papers=35): Text language models struggle to interpret, associate, reason, and generate appropriately in the target cultural context, as dominant-culture default assumptions, misuse of identity cues, and imbalanced knowledge exposure cause cultural knowledge use and expression to diverge from local semantics and contextual requirements.\n  Obstacle/Mechanism: Imbalanced training distributions establish default frames of reference, cultural knowledge coverage is uneven, and insufficient integration of explicit background and implicit pragmatic cues causes outputs to diverge from the current culture.\n- [multilingual-cultural-eval-P0015] (multilingual-cultural-eval, papers=26): Cross-lingual and cross-cultural generalization in vision-language reasoning is difficult to measure comprehensively, as concepts and images inherit biases from English sources and a small set of regions, leaving non-English and multicultural visual contexts underrepresented.\n  Obstacle/Mechanism: Concept selection and image queries inherit biases from English resources, with North American and Western European content dominating and other cultural contexts insufficiently covered.\n- [multilingual-cultural-eval-P0013] (multilingual-cultural-eval, papers=23): Non-English and multilingual subject-specific question answering lacks evaluations with sufficient content and linguistic and cultural appropriateness; inadequate subject coverage, educational-system alignment, and translation quality hinder accurate comparisons of complex knowledge reasoning.\n  Obstacle/Mechanism: Existing resources emphasize English or tasks with low reasoning demands, differences between educational systems complicate content alignment, and translation may compromise question semantics, naturalness, and cultural applicability.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [neural-text-retrieval-representation-I0425] (from neural-text-retrieval-representation / Neural text retrieval, ranking and document representation, papers=2): Tip-of-the-Tongue retrieval evaluation can use LLM-generated or visually stimulated queries instead of collecting large-scale real questions and answers, but their representativeness in ranking and linguistic phenomena must be validated.\n  Transferable Mechanism: Simulate uncertain expressions when target identifiers are difficult to recall.\n- [neural-text-retrieval-representation-I0360] (from neural-text-retrieval-representation / Neural text retrieval, ranking and document representation, papers=2): For known-item retrieval under vague memories or multimodal clues, multi-domain recall, field-expert fusion, and LLM reranking can improve target coverage; the gains depend on item popularity, clue type, and candidate quality.\n  Transferable Mechanism: Map incomplete clues to candidate relevance signals, and locate target items by expanding recall and fusing fine-grained ranking.\n- [segmental-phonetics-I0008] (from segmental-phonetics / Articulation, acoustics and variation of segments (vowels and consonants), papers=6): /r/ realizations across languages exhibit substantial within-speaker variation, but certain dialects or regions develop stable variant preferences and shared duration and HNR characteristics.\n  Transferable Mechanism: Different coordination of tongue-tip, tongue-dorsum, or lip gestures produces surface variants.\n- [segmental-phonetics-I0092] (from segmental-phonetics / Articulation, acoustics and variation of segments (vowels and consonants), papers=1): The er suffix in Southwestern Mandarin is realized by appending the rhotic vowel [ɚ]: non-high-vowel finals are replaced entirely, and only high-vowel components are retained; rhoticity is expressed primarily through tongue-body arching, with a limited contribution from tongue-tip gestures.\n  Transferable Mechanism: Vowel height constrains final fusion, and tongue-body arching primarily implements rhoticity.\n- [segmental-phonetics-I0088] (from segmental-phonetics / Articulation, acoustics and variation of segments (vowels and consonants), papers=1): English GOOSE fronting among German–English bilinguals in London is jointly modulated by gender, age, and length of residence in the UK, with the strongest fronting among women who are younger and have lived in the UK longer, although age and residence effects arise primarily from the female subset.\n  Transferable Mechanism: Social experience is associated with tongue fronting, reflected in F2 changes.\n- [political-ideology-bias-propaganda-I0073] (from political-ideology-bias-propaganda / Analysis of political ideology, media bias and propaganda, papers=1): Political bias and news factuality can be evaluated separately at the media level, article level, and as joint tasks within a unified multilingual corpus, but labels across levels and languages are not directly interchangeable, and benefits from joint modeling require language-specific validation.\n  Transferable Mechanism: Preserve differences in task levels and labels and establish comparable benchmarks using multilingual models, LLMs, and ensemble methods.\n- [audio-language-alignment-I0037] (from audio-language-alignment / Audio-language alignment, captioning and retrieval, papers=1): In music tip-of-the-tongue retrieval, LLM query rewriting did not improve retrieval over directly using complete information needs when these were verbose, uncertain, and potentially contained false memories.\n  Transferable Mechanism: Existing comparisons show no net retrieval benefit from query rewriting; the specific failure mechanism remains undetermined.\n- [community-centered-lowres-nlp-I0033] (from community-centered-lowres-nlp / Low-resource and Indigenous language technology and community participation, papers=1): Language technology adoption in linguistically diverse regions is primarily driven by practical needs such as translation and information retrieval, while concerns about privacy, bias, and transparency inhibit adoption by reducing trust.\n  Transferable Mechanism: Language barriers increase the value of practical functionality, while ethical risks affect adoption intentions by reducing trust.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

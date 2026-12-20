@@ -1,0 +1,25 @@
+{
+  "arm": "claude_wf_v4",
+  "n_total": 50,
+  "n_generated": 49,
+  "api_safeguard_blocked_ids": [
+    "S26_40"
+  ],
+  "pre_repair_pass": 28,
+  "pre_repair_findings": {
+    "HYBRID_WRAPPER_REQUIRES_JUSTIFICATION": 9,
+    "MISSING_COST_JUSTIFICATION": 9,
+    "UNSPECIFIED_INTERNAL_OPERATOR": 4,
+    "EXTERNAL_WRAPPER_ONLY": 3,
+    "COUNTEREXAMPLE_UNBROKEN": 1,
+    "CHEAPER_INTERNAL_REWRITE_AVAILABLE": 1
+  },
+  "post_repair_pass": 43,
+  "post_repair_findings": {
+    "UNSPECIFIED_INTERNAL_OPERATOR": 3,
+    "EXTERNAL_WRAPPER_ONLY": 2,
+    "HYBRID_WRAPPER_REQUIRES_JUSTIFICATION": 1
+  },
+  "packet_verified_count": 49,
+  "mean_words": 79.9
+}

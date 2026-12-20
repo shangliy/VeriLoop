@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Commercial search engines increasingly display generative answer summaries alongside or above traditional organic links, raising questions about how information access and publishe",
+  "cross_query": "Commercial search engines increasingly display generative answer summaries alongside or above traditional organic links, raising questions about how information access and publishe",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "machine-reading-comprehension",
+      "name": "Machine reading comprehension and open-domain question answering (pre-LLM)",
+      "score": 1.0004,
+      "counts": {
+        "problems": 105,
+        "insights": 140,
+        "papers": 415,
+        "source_cards": 415
+      }
+    },
+    {
+      "id": "abstractive-summarization",
+      "name": "Abstractive summarization",
+      "score": 0.9689,
+      "counts": {
+        "problems": 216,
+        "insights": 170,
+        "papers": 1175,
+        "source_cards": 1175
+      }
+    },
+    {
+      "id": "question-generation",
+      "name": "Automatic question generation / educational exam item generation and difficulty estimation",
+      "score": 0.9652,
+      "counts": {
+        "problems": 25,
+        "insights": 47,
+        "papers": 223,
+        "source_cards": 223
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "machine-reading-comprehension-P0027",
+      "kind": "problem",
+      "unit": "machine-reading-comprehension",
+      "unit_name": "Machine reading comprehension and open-domain question answering (pre-LLM)",
+      "statement": "Text reading comprehension datasets and evaluations struggle to measure genuine comprehension and answering capabilities comprehensively and reliably. Insufficient skill coverage and fine-grained annotations, static evidence settings, construction shortcuts, and disputes over question meaning and answers cause aggregate scores and system rankings to diverge from the intended capabilities.",
+      "mechanism": "Lexical matching and source cues allow comprehension to be bypassed; rigid answer formats and single-annotator perspectives omit natural expressions, multiple answers, and different depths of understanding, while complex reasoning and unanswerable examples are also insufficiently covered.",
+      "scope": "Capability coverage and evaluation validity of static text reading comprehension datasets, including full-text question answering needs of readers with different expertise levels in scientific papers; excluding dialogue tasks or difficulties in acquiring domain-specific materials.",
+      "paper_count": 48,
+      "supporting_papers": [
+        1640,
+        3211,
+        4104,
+        39978,
+        59608,
+        60647,
+        60866,
+        60966
+      ]
+    },
+    {
+      "id": "machine-reading-comprehension-P0039",
+      "kind": "problem",
+      "unit": "machine-reading-comprehension",
+      "unit_name": "Machine reading comprehension and open-domain question answering (pre-LLM)",
+      "statement": "Extractive reading comprehension struggles to fully locate answer spans using reliable evidence. Inadequate representation of semantics and support relations, insufficient use of dependencies across granularities and multiple spans, distracting content, and reliance on shallow cues together impair judgments of answer boundaries and span sets.",
+      "mechanism": "Representation compression and limited propagation weaken supporting information, while coreference, sentence boundaries, and ambiguity in technical terminology complicate localization; surface relevance, positional priors, and parametric memory may also substitute for judgments based on actual evidence.",
+      "scope": "Answer span localization in provided or retrieved text, including medical questions and supporting-sentence associations, as well as long-document, cross-distribution, and adversarial distraction conditions.",
+      "paper_count": 39,
+      "supporting_papers": [
+        756,
+        8507,
+        41278,
+        41346,
+        59518,
+        60700,
+        62845,
+        63975
+      ]
+    },
+    {
+      "id": "machine-reading-comprehension-P0050",
+      "kind": "problem",
+      "unit": "machine-reading-comprehension",
+      "unit_name": "Machine reading comprehension and open-domain question answering (pre-LLM)",
+      "statement": "Evidence retrieval for textual question answering struggles to balance answer coverage and local relevance; lexical and entity ambiguity, popularity priors, and differences in evidence distributions cause both omission of correct materials and inclusion of irrelevant noise.",
+      "mechanism": "Lexical and document-level matching do not adequately reflect local answer support; entities sharing a name and popularity priors obscure query context, while different queries require different amounts of evidence, resulting in missed retrievals and excessive recall.",
+      "scope": "Document and passage retrieval for question answering over unstructured text, including entity disambiguation and evidence recall for rare entities in large knowledge sources; entity retrieval issues also occur in fact checking and slot filling.",
+      "paper_count": 29,
+      "supporting_papers": [
+        19914,
+        59400,
+        59416,
+        60623,
+        60625,
+        63270,
+        65682,
+        65684
+      ]
+    },
+    {
+      "id": "machine-reading-comprehension-P0009",
+      "kind": "problem",
+      "unit": "machine-reading-comprehension",
+      "unit_name": "Machine reading comprehension and open-domain question answering (pre-LLM)",
+      "statement": "Selecting and ranking multi-sentence candidate answers in text question answering struggles to distinguish semantic relevance from valid support. Overall semantics, word-level correspondences, discourse structure, and support relations among candidates are distributed across different granularities, making relevant but incorrect answers difficult to eliminate",
+      "mechanism": "Similarity cannot replace judgments of asymmetric support relations and factual validity; candidate quality depends jointly on overall content, fine-grained question–answer interactions, discourse relations, and support or refutation relations among candidates, so representations at a single granularity cannot provide a complete basis for ranking.",
+      "scope": "Matching, reranking, and selection of candidate answer sentences and multi-sentence answers in text question answering, including non-factoid question answering such as community question answering, and legal question answering.",
+      "paper_count": 21,
+      "supporting_papers": [
+        36980,
+        44271,
+        60112,
+        60115,
+        60967,
+        60976,
+        64638,
+        65150
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "machine-reading-comprehension-I0033",
+      "kind": "insight",
+      "unit": "machine-reading-comprehension",
+      "unit_name": "Machine reading comprehension and open-domain question answering (pre-LLM)",
+      "statement": "In open-domain question answering over large text corpora, first narrowing the evidence space through retrieval and then locating answers with a reader can improve recall and accuracy through joint training, generative query expansion, hint generation, or multi-skill retrieval, but overall performance is bounded by retrieval recall (MRS, GAR, Chain-of-Skills, HINTQA).",
+      "mechanism": "Retrieval narrows the evidence space, and the reader extracts answers; query rewriting, routing with separated skills, or hint contexts improve evidence coverage.",
+      "scope": "Open-domain question answering and multi-hop retrieval over large text corpora such as Wikipedia; gains are limited when query quality is poor or hints are unreliable.",
+      "paper_count": 35,
+      "supporting_papers": [
+        59389,
+        59708,
+        60612,
+        60625,
+        60965,
+        63270,
+        64113,
+        64313
+      ]
+    },
+    {
+      "id": "machine-reading-comprehension-I0040",
+      "kind": "insight",
+      "unit": "machine-reading-comprehension",
+      "unit_name": "Machine reading comprehension and open-domain question answering (pre-LLM)",
+      "statement": "In multiple-choice reading comprehension, selecting and integrating passage and event-structure evidence around questions and options while suppressing distractors can improve answer discrimination; evidence identification can also be enhanced through latent-variable learning under answer supervision, attribution signals, and curriculum learning, with cross-sentence, temporal, and causal questions particularly dependent on structured aggregation.",
+      "mechanism": "Construct evidence representations conditioned on questions and options, and improve option separability through matching, elimination, sentence-level aggregation, or event graph alignment.",
+      "scope": "Reading comprehension with a given article and fixed answer options.",
+      "paper_count": 25,
+      "supporting_papers": [
+        1610,
+        3360,
+        19914,
+        41302,
+        58716,
+        59400,
+        59571,
+        60611
+      ]
+    },
+    {
+      "id": "machine-reading-comprehension-I0029",
+      "kind": "insight",
+      "unit": "machine-reading-comprehension",
+      "unit_name": "Machine reading comprehension and open-domain question answering (pre-LLM)",
+      "statement": "In extractive reading comprehension, strengthening question–passage interaction, fusing representations at multiple granularities, and constraining span search can improve contiguous answer span localization; attention, encoding fusion, boundary refinement, and structural constraints address different bottlenecks (R-Net, FusionNet, GNR).",
+      "mechanism": "Construct question-aware contextual representations, fuse information at multiple granularities, and iteratively refine or constrain span boundaries.",
+      "scope": "Contiguous answer span extraction from a given context; unreliable candidate coverage or syntactic parsing can exclude the correct answer.",
+      "paper_count": 20,
+      "supporting_papers": [
+        1028,
+        8507,
+        41278,
+        59518,
+        60133,
+        65867,
+        184779,
+        226136
+      ]
+    },
+    {
+      "id": "machine-reading-comprehension-I0046",
+      "kind": "insight",
+      "unit": "machine-reading-comprehension",
+      "unit_name": "Machine reading comprehension and open-domain question answering (pre-LLM)",
+      "statement": "In extractive reading comprehension with insufficient annotations, text structure and span relations can be used to construct cloze and contrastive pretraining (SSPT, Splinter), reconstruction losses can indirectly localize answers (DMR, AutoEQA), pseudo question–answer pairs and self-training can enable cross-domain adaptation (QADA, RMRC), or self-supervised fine-tuning can be applied to test contexts (TTL); these approaches are respectively limited by structural signals, reconstruction or pseudo-supervision quality, and inference cost.",
+      "mechanism": "Use pretraining, reconstruction signals, synthetic or pseudo question–answer pairs, decomposition, and semi-supervised methods to supplement answer localization supervision in the absence of human answer annotations, mitigating overfitting and distribution shift.",
+      "scope": "Extractive reading comprehension under low-resource conditions, without span annotations, with unlabeled target domains, or with test-time adaptation (SQuAD, TriviaQA, BioASQ, NewsQA, MCTest, HotpotQA, etc.); end-to-end learning is more effective when pseudo-supervision is poor, domain differences are large, or data are sufficient, and additional steps may introduce error propagation.",
+      "paper_count": 19,
+      "supporting_papers": [
+        756,
+        4379,
+        59719,
+        63975,
+        64034,
+        64119,
+        71093,
+        72434
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "human-ai-cocreation-I0131",
+      "kind": "insight",
+      "unit": "human-ai-cocreation",
+      "unit_name": "Human-generative AI co-creation (design, art, writing, programming)",
+      "statement": "Generative AI in documentary photography can expand expression and community participation while raising concerns about authenticity, trust, decontextualization, and the representation of lived experience; tools should therefore enhance collaboration and transparency rather than replace traditional practices.",
+      "mechanism": "Generative uncertainty and missing context threaten the integrity of documentary narratives.",
+      "scope": "Community-driven documentary visual storytelling, without generalization to all visual arts.",
+      "paper_count": 1,
+      "supporting_papers": [
+        293336
+      ]
+    },
+    {
+      "id": "click-feedback-ltr-I0053",
+      "kind": "insight",
+      "unit": "click-feedback-ltr",
+      "unit_name": "Learning to rank from click feedback: debiasing and online learning",
+      "statement": "Organic browsing and recommendation clicks are related but distinct behavioral signals; using browsing relationships to provide structural priors and then correcting them with recommendation feedback can improve effect estimation, but gains depend on how informative browsing behavior is about recommendation preferences.",
+      "mechanism": "Learn representations or priors from organic browsing, then use recommendation clicks to correct distributional differences between the two behaviors.",
+      "scope": "Recommendation learning with both organic browsing histories and recommendation click feedback.",
+      "paper_count": 1,
+      "supporting_papers": [
+        281077
+      ]
+    },
+    {
+      "id": "social-robot-nonverbal-I0046",
+      "kind": "insight",
+      "unit": "social-robot-nonverbal",
+      "unit_name": "Social perception and nonverbal affective interaction of social robots",
+      "statement": "Having robots relay questions submitted online during classroom lectures can lower barriers to asking questions, encourage broader audience participation, and increase students' perceived information gain from the speaker compared with traditional hand-raising.",
+      "mechanism": "Online submission reduces the cost of asking questions, and the robot asks on users' behalf after assessing interruptibility.",
+      "scope": "Classroom lectures for young students; focuses on participation in asking questions.",
+      "paper_count": 1,
+      "supporting_papers": [
+        443240
+      ]
+    },
+    {
+      "id": "keyword-spotting-I0037",
+      "kind": "insight",
+      "unit": "keyword-spotting",
+      "unit_name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "statement": "In mobile search, voice queries are closer to natural language than typed queries, and the two input types exhibit systematic shifts in semantic focus; they therefore cannot simply be treated as the same query distribution.",
+      "mechanism": "Compare semantic and syntactic distributions in real mobile search logs.",
+      "scope": "Mobile interfaces of commercial search engines; this is an observational difference.",
+      "paper_count": 1,
+      "supporting_papers": [
+        168156
+      ]
+    },
+    {
+      "id": "question-generation-I0093",
+      "kind": "insight",
+      "unit": "question-generation",
+      "unit_name": "Automatic question generation / educational exam item generation and difficulty estimation",
+      "statement": "In active-reading question generation for textbooks or scientific articles, jointly modeling question content, insertion positions, answer keywords, and question roles can simulate how authors organize information and facilitate reader understanding.",
+      "mechanism": "Jointly generate questions and their positions, roles, and answer keywords in passage order.",
+      "scope": "Generation of guiding questions inserted into textbooks or scientific articles.",
+      "paper_count": 1,
+      "supporting_papers": [
+        228101
+      ]
+    },
+    {
+      "id": "question-generation-I0088",
+      "kind": "insight",
+      "unit": "question-generation",
+      "unit_name": "Automatic question generation / educational exam item generation and difficulty estimation",
+      "statement": "When generating questions about student confusion from lecture summaries, combining authentic, inferred, and model-generated questions with multitask fine-tuning on general conceptual questions can expand the coverage of limited authentic question data.",
+      "mechanism": "Question pairs from multiple sources and conceptual questions jointly provide supervision signals.",
+      "scope": "Generation of questions about student confusion from computer science lecture summaries.",
+      "paper_count": 1,
+      "supporting_papers": [
+        39148
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-I0185",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Search engines on NVM SSDs must jointly optimize media-aware query processing, index access, and I/O scheduling to control both latency and throughput under limited bandwidth and storage characteristics.",
+      "mechanism": "Coordinate query execution, index access, and I/O according to NVM access characteristics.",
+      "scope": "Search engines on NVM storage such as Optane SSDs.",
+      "paper_count": 1,
+      "supporting_papers": [
+        143287
+      ]
+    },
+    {
+      "id": "misinformation-detection-I0014",
+      "kind": "insight",
+      "unit": "misinformation-detection",
+      "unit_name": "Misinformation and rumor detection",
+      "statement": "Health information search may cause actual harm, but existing research still lacks complete causal evidence for how misinformation is transformed into specific health consequences through judgment and decision-making.",
+      "mechanism": "False health information may affect judgment and decisions, but the intermediate causal chain has not yet been verified.",
+      "scope": "Health information retrieval through search engines and potential health harms.",
+      "paper_count": 1,
+      "supporting_papers": [
+        166067
+      ]
+    },
+    {
+      "id": "conversational-agent-ux-I0131",
+      "kind": "insight",
+      "unit": "conversational-agent-ux",
+      "unit_name": "User experience of conversational agents",
+      "statement": "Users develop different orientations toward information access through search engines and generative AI chatbots based on reliability, source verifiability, speed, and personalization, but actual contexts may cause usage preferences to diverge from stated preferences and even extend to high-risk guidance.",
+      "mechanism": "Tool attributes and task risks jointly influence choice, while actual needs can alter users' previously expressed tool philosophies.",
+      "scope": "Information seeking and selection across tools; distinct from mental model adaptation within a single dialogue system.",
+      "paper_count": 1,
+      "supporting_papers": [
+        170405
+      ]
+    },
+    {
+      "id": "task-specific-vqa-I0069",
+      "kind": "insight",
+      "unit": "task-specific-vqa",
+      "unit_name": "Visual question answering (task-specific models)",
+      "statement": "In open-ended VQA, questions contain information about answer form; predicting the answer type first and jointly modeling it with answer content can use form constraints to improve content prediction.",
+      "mechanism": "Jointly model answer type and content, narrowing the answer space through form constraints implicit in the question.",
+      "scope": "Open-ended VQA in which answer types can be reliably inferred from questions.",
+      "paper_count": 1,
+      "supporting_papers": [
+        345300
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "1640",
+      "title": "{B}ool{Q}: Exploring the Surprising Difficulty of Natural Yes/No Questions",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1640",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In this paper we study yes/no questions that are naturally occurring --- meaning that they are generated in unprompted and unconstrained settings. We build a reading comprehension dataset, BoolQ, of such questions, and show that they are unexpectedly challenging. They often query for complex, non-factoid information, and require difficult entailment-like inference to solve. We also explore the effectiveness of a rang"
+    },
+    {
+      "paper_id": "3211",
+      "title": "M ulti S pan QA : A Dataset for Multi-Span Question Answering",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3211",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Most existing reading comprehension datasets focus on single-span answers, which can be extracted as a single contiguous span from a given text passage. Multi-span questions, i.e., questions whose answer is a series of multiple discontiguous spans in the text, are common real life but are less studied. In this paper, we present MultiSpanQA, a new dataset that focuses on multi-span questions. Raw questions and context"
+    },
+    {
+      "paper_id": "4104",
+      "title": "Looking Beyond the Surface: A Challenge Set for Reading Comprehension over Multiple Sentences",
+      "year": 2018,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/4104",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We present a reading comprehension challenge in which questions can only be answered by taking into account information from multiple sentences. We solicit and verify questions and answers for this challenge through a 4-step crowdsourcing experiment. Our challenge dataset contains 6,500+ questions for 1000+ paragraphs across 7 different domains (elementary school science, news, travel guides, fiction stories, etc) br"
+    },
+    {
+      "paper_id": "39978",
+      "title": "A Survey of Machine Narrative Reading Comprehension Assessments",
+      "year": 2022,
+      "arxiv": "2205.00299",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/39978",
+      "read_depth": "abstract",
+      "abstract_excerpt": "As the body of research on machine narrative comprehension grows, there is a critical need for consideration of performance assessment strategies as well as the depth and scope of different benchmark tasks. Based on narrative theories, reading comprehension theories, as well as existing machine narrative reading comprehension tasks and datasets, we propose a typology that captures the main similarities and difference"
+    },
+    {
+      "paper_id": "59608",
+      "title": "Relation-Guided Pre-Training for Open-Domain Question Answering",
+      "year": 2021,
+      "arxiv": "2109.10346",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/59608",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Answering complex open-domain questions requires understanding the latent relations between involving entities. However, we found that the existing QA datasets are extremely imbalanced in some types of relations, which hurts the generalization performance over questions with long-tail relations. To remedy this problem, in this paper, we propose a Relation-Guided Pre-Training (RGPT-QA) framework. We first generate a r"
+    },
+    {
+      "paper_id": "60647",
+      "title": "Interactive Language Learning by Question Answering",
+      "year": 2019,
+      "arxiv": "1908.10909",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/60647",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Humans observe and interact with the world to acquire knowledge. However, most existing machine reading comprehension (MRC) tasks miss the interactive, information-seeking component of comprehension. Such tasks present models with static documents that contain all necessary information, usually concentrated in a single short substring. Thus, models can achieve strong performance through simple word- and phrase-based "
+    },
+    {
+      "paper_id": "60866",
+      "title": "Question Answering for Privacy Policies: Combining Computational and Legal Perspectives",
+      "year": 2019,
+      "arxiv": "1911.00841",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/60866",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Privacy policies are long and complex documents that are difficult for users to read and understand, and yet, they have legal effects on how user data is collected, managed and used. Ideally, we would like to empower users to inform themselves about issues that matter to them, and enable them to selectively explore those issues. We present PrivacyQA, a corpus consisting of 1750 questions about the privacy policies of"
+    },
+    {
+      "paper_id": "60966",
+      "title": "A Span-Extraction Dataset for {C}hinese Machine Reading Comprehension",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/60966",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Machine Reading Comprehension (MRC) has become enormously popular recently and has attracted a lot of attention. However, the existing reading comprehension datasets are mostly in English. In this paper, we introduce a Span-Extraction dataset for Chinese machine reading comprehension to add language diversities in this area. The dataset is composed by near 20,000 real questions annotated on Wikipedia paragraphs by hu"
+    },
+    {
+      "paper_id": "756",
+      "title": "Self-Supervised Test-Time Learning for Reading Comprehension",
+      "year": 2021,
+      "arxiv": "2103.11263",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/756",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent work on unsupervised question answering has shown that models can be trained with procedurally generated question-answer pairs and can achieve performance competitive with supervised methods. In this work, we consider the task of unsupervised reading comprehension and present a method that performs \"test-time learning\" (TTL) on a given context (text passage), without requiring training on large-scale human-aut"
+    },
+    {
+      "paper_id": "8507",
+      "title": "Adaptive Bi-Directional Attention: Exploring Multi-Granularity Representations for Machine Reading Comprehension",
+      "year": 2021,
+      "arxiv": "2012.10877",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/8507",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently, the attention-enhanced multi-layer encoder, such as Transformer, has been extensively studied in Machine Reading Comprehension (MRC). To predict the answer, it is common practice to employ a predictor to draw information only from the final encoder layer which generates the \\textit{coarse-grained} representations of the source sequences, i.e., passage and question. Previous studies have shown that the repre"
+    },
+    {
+      "paper_id": "41278",
+      "title": "Reinforced Mnemonic Reader for Machine Reading Comprehension",
+      "year": 2018,
+      "arxiv": "1705.02798",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/41278",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In this paper, we introduce the Reinforced Mnemonic Reader for machine reading comprehension tasks, which enhances previous attentive readers in two aspects. First, a reattention mechanism is proposed to refine current attentions by directly accessing to past attentions that are temporally memorized in a multi-round alignment architecture, so as to avoid the problems of attention redundancy and attention deficiency. "
+    },
+    {
+      "paper_id": "41346",
+      "title": "Towards Reading Comprehension for Long Documents",
+      "year": 2018,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/41346",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Machine reading comprehension has gained attention from both industry and academia. It is a very challenging task that involves various domains such as language comprehension, knowledge inference, summarization, etc. Previous studies mainly focus on reading comprehension on short paragraphs, and these approaches fail to perform well on the documents. In this paper, we propose a hierarchical match attention model to i"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Commercial+search+engines+increasingly+display+generative+answer+summaries+alongside+or+above+traditional+organic+links%2C+raising+questions+about+how+information+access+and+publishe&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/machine-reading-comprehension/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Commercial+search+engines+increasingly+display+generative+answer+summaries+alongside+or+above+traditional+organic+links%2C+raising+questions+about+how+information+access+and+publishe&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "c4edbfdbe07044ec4e8d2f868f9af6c6d4edf5bb849ccc9804bd1b0007429a1a",
+  "fetched_at": "2026-12-20T05:26:46.305884+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Commercial search engines increasingly display generative answer summaries alongside or above traditional organic links, raising questions about how information access and publishe\n- Primary Domain(s): machine-reading-comprehension (Machine reading comprehension and open-domain question answering (pre-LLM)), abstractive-summarization (Abstractive summarization), question-generation (Automatic question generation / educational exam item generation and difficulty estimation)\n- Packet SHA-256: c4edbfdbe07044ec4e8d2f868f9af6c6d4edf5bb849ccc9804bd1b0007429a1a\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [machine-reading-comprehension-P0027] (machine-reading-comprehension, papers=48): Text reading comprehension datasets and evaluations struggle to measure genuine comprehension and answering capabilities comprehensively and reliably. Insufficient skill coverage and fine-grained annotations, static evidence settings, construction shortcuts, and disputes over question meaning and answers cause aggregate scores and system rankings to diverge from the intended capabilities.\n  Obstacle/Mechanism: Lexical matching and source cues allow comprehension to be bypassed; rigid answer formats and single-annotator perspectives omit natural expressions, multiple answers, and different depths of understanding, while complex reasoning and unanswerable examples are also insufficiently covered.\n- [machine-reading-comprehension-P0039] (machine-reading-comprehension, papers=39): Extractive reading comprehension struggles to fully locate answer spans using reliable evidence. Inadequate representation of semantics and support relations, insufficient use of dependencies across granularities and multiple spans, distracting content, and reliance on shallow cues together impair judgments of answer boundaries and span sets.\n  Obstacle/Mechanism: Representation compression and limited propagation weaken supporting information, while coreference, sentence boundaries, and ambiguity in technical terminology complicate localization; surface relevance, positional priors, and parametric memory may also substitute for judgments based on actual evidence.\n- [machine-reading-comprehension-P0050] (machine-reading-comprehension, papers=29): Evidence retrieval for textual question answering struggles to balance answer coverage and local relevance; lexical and entity ambiguity, popularity priors, and differences in evidence distributions cause both omission of correct materials and inclusion of irrelevant noise.\n  Obstacle/Mechanism: Lexical and document-level matching do not adequately reflect local answer support; entities sharing a name and popularity priors obscure query context, while different queries require different amounts of evidence, resulting in missed retrievals and excessive recall.\n- [machine-reading-comprehension-P0009] (machine-reading-comprehension, papers=21): Selecting and ranking multi-sentence candidate answers in text question answering struggles to distinguish semantic relevance from valid support. Overall semantics, word-level correspondences, discourse structure, and support relations among candidates are distributed across different granularities, making relevant but incorrect answers difficult to eliminate\n  Obstacle/Mechanism: Similarity cannot replace judgments of asymmetric support relations and factual validity; candidate quality depends jointly on overall content, fine-grained question–answer interactions, discourse relations, and support or refutation relations among candidates, so representations at a single granularity cannot provide a complete basis for ranking.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [human-ai-cocreation-I0131] (from human-ai-cocreation / Human-generative AI co-creation (design, art, writing, programming), papers=1): Generative AI in documentary photography can expand expression and community participation while raising concerns about authenticity, trust, decontextualization, and the representation of lived experience; tools should therefore enhance collaboration and transparency rather than replace traditional practices.\n  Transferable Mechanism: Generative uncertainty and missing context threaten the integrity of documentary narratives.\n- [click-feedback-ltr-I0053] (from click-feedback-ltr / Learning to rank from click feedback: debiasing and online learning, papers=1): Organic browsing and recommendation clicks are related but distinct behavioral signals; using browsing relationships to provide structural priors and then correcting them with recommendation feedback can improve effect estimation, but gains depend on how informative browsing behavior is about recommendation preferences.\n  Transferable Mechanism: Learn representations or priors from organic browsing, then use recommendation clicks to correct distributional differences between the two behaviors.\n- [social-robot-nonverbal-I0046] (from social-robot-nonverbal / Social perception and nonverbal affective interaction of social robots, papers=1): Having robots relay questions submitted online during classroom lectures can lower barriers to asking questions, encourage broader audience participation, and increase students' perceived information gain from the speaker compared with traditional hand-raising.\n  Transferable Mechanism: Online submission reduces the cost of asking questions, and the robot asks on users' behalf after assessing interruptibility.\n- [keyword-spotting-I0037] (from keyword-spotting / Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings, papers=1): In mobile search, voice queries are closer to natural language than typed queries, and the two input types exhibit systematic shifts in semantic focus; they therefore cannot simply be treated as the same query distribution.\n  Transferable Mechanism: Compare semantic and syntactic distributions in real mobile search logs.\n- [question-generation-I0093] (from question-generation / Automatic question generation / educational exam item generation and difficulty estimation, papers=1): In active-reading question generation for textbooks or scientific articles, jointly modeling question content, insertion positions, answer keywords, and question roles can simulate how authors organize information and facilitate reader understanding.\n  Transferable Mechanism: Jointly generate questions and their positions, roles, and answer keywords in passage order.\n- [question-generation-I0088] (from question-generation / Automatic question generation / educational exam item generation and difficulty estimation, papers=1): When generating questions about student confusion from lecture summaries, combining authentic, inferred, and model-generated questions with multitask fine-tuning on general conceptual questions can expand the coverage of limited authentic question data.\n  Transferable Mechanism: Question pairs from multiple sources and conceptual questions jointly provide supervision signals.\n- [neural-text-retrieval-representation-I0185] (from neural-text-retrieval-representation / Neural text retrieval, ranking and document representation, papers=1): Search engines on NVM SSDs must jointly optimize media-aware query processing, index access, and I/O scheduling to control both latency and throughput under limited bandwidth and storage characteristics.\n  Transferable Mechanism: Coordinate query execution, index access, and I/O according to NVM access characteristics.\n- [misinformation-detection-I0014] (from misinformation-detection / Misinformation and rumor detection, papers=1): Health information search may cause actual harm, but existing research still lacks complete causal evidence for how misinformation is transformed into specific health consequences through judgment and decision-making.\n  Transferable Mechanism: False health information may affect judgment and decisions, but the intermediate causal chain has not yet been verified.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Understanding what knowledge large language models store parametrically versus draw from external context has been difficult because pretraining corpora are typically opaque or ina",
+  "cross_query": "Understanding what knowledge large language models store parametrically versus draw from external context has been difficult because pretraining corpora are typically opaque or ina",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "parametric-knowledge-editing",
+      "name": "Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge",
+      "score": 1.0005,
+      "counts": {
+        "problems": 75,
+        "insights": 59,
+        "papers": 552,
+        "source_cards": 552
+      }
+    },
+    {
+      "id": "in-context-learning",
+      "name": "In-context learning",
+      "score": 0.9574,
+      "counts": {
+        "problems": 112,
+        "insights": 108,
+        "papers": 509,
+        "source_cards": 509
+      }
+    },
+    {
+      "id": "pretraining-objectives",
+      "name": "Language model pretraining objectives",
+      "score": 0.9554,
+      "counts": {
+        "problems": 60,
+        "insights": 82,
+        "papers": 206,
+        "source_cards": 206
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "parametric-knowledge-editing-P0046",
+      "kind": "problem",
+      "unit": "parametric-knowledge-editing",
+      "unit_name": "Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge",
+      "statement": "Parametric factual editing of text language models struggles to balance target correction, generalization of changes, and preservation of unrelated behavior; shared representations and update mismatches can cause competition with old knowledge and progressive degradation.",
+      "mechanism": "Facts and general tasks share representations, update plans mismatch achievable changes, and continual updates accumulate parameter drift and knowledge interference.",
+      "scope": "Single, batch, and lifelong parametric factual editing of text language models.",
+      "paper_count": 148,
+      "supporting_papers": [
+        949,
+        2236,
+        3129,
+        5153,
+        5496,
+        6036,
+        27949,
+        43151
+      ]
+    },
+    {
+      "id": "parametric-knowledge-editing-P0035",
+      "kind": "problem",
+      "unit": "parametric-knowledge-editing",
+      "unit_name": "Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge",
+      "statement": "Text language models struggle to consistently control answer sources when external context conflicts with parametric memory; shared prediction processes, default knowledge priors, and source preferences learned during training can cause situational cues or external evidence to be ignored, uneven signal strengths across conflict types bias joint optimization toward strong signals, and internal coordination processes are difficult to trace.",
+      "mechanism": "Parametric knowledge and context jointly contribute to prediction, word frequencies and training experience induce source preferences, and conflicts lack explicit priorities; reward or error signals differ in magnitude across conflict types, causing strong signals to dominate shared updates; dynamic entities prevent fixed probes from adapting their detection targets in tandem, and internal routing is uninterpretable.",
+      "scope": "Control, joint training, and internal analysis of conflicts between contextual and parametric knowledge in text factual completion and retrieval-augmented open-domain question answering.",
+      "paper_count": 46,
+      "supporting_papers": [
+        2171,
+        5092,
+        5409,
+        58986,
+        61763,
+        61784,
+        63371,
+        66980
+      ]
+    },
+    {
+      "id": "parametric-knowledge-editing-P0038",
+      "kind": "problem",
+      "unit": "parametric-knowledge-editing",
+      "unit_name": "Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge",
+      "statement": "Factual editing of language models struggles to make updated knowledge consistently participate in compositional and dependency reasoning; local modifications insufficiently cover factual dependencies and joint access pathways, so related conclusions may remain incorrect despite correct direct recall.",
+      "mechanism": "Factual dependencies are insufficiently represented, and multiple edits may compete for shared parameters and reasoning pathways.",
+      "scope": "Rule entailment, multi-hop question answering, and multifaceted compositional question answering.",
+      "paper_count": 42,
+      "supporting_papers": [
+        43145,
+        61559,
+        61977,
+        62538,
+        62764,
+        63425,
+        67204,
+        68979
+      ]
+    },
+    {
+      "id": "parametric-knowledge-editing-P0016",
+      "kind": "problem",
+      "unit": "parametric-knowledge-editing",
+      "unit_name": "Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge",
+      "statement": "Language models struggle to consistently translate memorized parametric facts into correct access in downstream question answering and reasoning; correct direct recall does not imply successful reverse, compositional, multistep, or exhaustive-enumeration use, knowledge storage is disconnected from question-driven access, and subsequent task training may further disrupt existing memories.",
+      "mechanism": "Recovering facts under probing conditions does not imply that downstream inputs can activate the corresponding representations; causal language modeling favors local statistics and struggles to form structures required for reverse and compositional use; each access step in multistep reasoning is constrained by the current question and preceding results, making static relation representations insufficient; task fine-tuning disrupts existing knowledge.",
+      "scope": "Transfer and use of parametric facts in closed-book question answering, reverse and multi-hop question answering after fine-tuning on limited factual text, and multistep reasoning.",
+      "paper_count": 30,
+      "supporting_papers": [
+        4886,
+        61697,
+        62082,
+        62902,
+        64002,
+        67447,
+        69187,
+        71080
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "parametric-knowledge-editing-I0058",
+      "kind": "insight",
+      "unit": "parametric-knowledge-editing",
+      "unit_name": "Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge",
+      "statement": "Local factual editing of text language models can be implemented through internal-unit intervention, constrained updates, or external knowledge and output revision; the common goal is to modify the target fact while limiting collateral changes, and effectiveness depends on localization and applicability-scope determination.",
+      "mechanism": "Restrict target-related changes to relevant internal units, constrained parameters, or externally processed paths invoked by requests, reducing non-target changes.",
+      "scope": "Local factual and behavioral editing of text language models, covering editing with access to internal states and black-box post-processing of outputs; single-point success does not guarantee global propagation, and cumulative degradation, long-text writing, and specialized concept-relation editing are not covered.",
+      "paper_count": 94,
+      "supporting_papers": [
+        5153,
+        6036,
+        27949,
+        38885,
+        58943,
+        61468,
+        61502,
+        62183
+      ]
+    },
+    {
+      "id": "parametric-knowledge-editing-I0027",
+      "kind": "insight",
+      "unit": "parametric-knowledge-editing",
+      "unit_name": "Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge",
+      "statement": "When parametric memory conflicts with context, or documents conflict with parameters, which source a model follows depends on internal confidence, evidence credibility, and component preferences; component intervention or conflict-aware training can adjust source dependence, but following context does not guarantee truth, and extracting a conflicting fact does not guarantee that the model can reason along it (Head Attribution, IRCAN, KNOT, counterfactual data augmentation).",
+      "mechanism": "Identify and adjust the contributions of sources to outputs, and resample and train according to conflict types; evaluate factual adoption, path execution, and path discovery separately.",
+      "scope": "Conflicts between parameters and context in text question answering and summarization, including a survey of conflict classification; joint training may exhibit type imbalance.",
+      "paper_count": 59,
+      "supporting_papers": [
+        2171,
+        5092,
+        5409,
+        58986,
+        61511,
+        61763,
+        61784,
+        62220
+      ]
+    },
+    {
+      "id": "parametric-knowledge-editing-I0040",
+      "kind": "insight",
+      "unit": "parametric-knowledge-editing",
+      "unit_name": "Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge",
+      "statement": "Large-scale continual knowledge editing in language models requires controlling both single-edit perturbations and their accumulation; retrieved factual patches, isolated editing capacity, or dynamically selected matching layers can mitigate degradation, but depend on the reliability of retrieval, routing, or layer matching.",
+      "mechanism": "Reduce cumulative interference in editing sequences by invoking editable memory, isolating update capacity, or avoiding excessive updates to mismatched layers.",
+      "scope": "Large-scale and continual knowledge editing of pretrained text language models, targeting degradation caused by accumulated edits.",
+      "paper_count": 51,
+      "supporting_papers": [
+        61426,
+        62028,
+        62042,
+        62487,
+        67365,
+        69952,
+        72804,
+        91924
+      ]
+    },
+    {
+      "id": "parametric-knowledge-editing-I0072",
+      "kind": "insight",
+      "unit": "parametric-knowledge-editing",
+      "unit_name": "Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge",
+      "statement": "Successful factual editing in language models does not guarantee synchronized updates to related knowledge and multi-step reasoning; jointly optimizing related answers, verifying intermediate conclusions, or explicitly propagating dependencies can improve consistency, but effectiveness is limited by retrieval, relation identification, and basic reasoning ability.",
+      "mechanism": "Identify factual dependencies and answer couplings affected by editing, and correct them through joint constraints or node-by-node verification so that updates propagate along related relations.",
+      "scope": "Propagation to logical, negated, cross-lingual, and multi-step question-answering relations after factual editing, including continual related editing; gradient similarity provides only a diagnostic of association and does not constitute a causal guarantee.",
+      "paper_count": 40,
+      "supporting_papers": [
+        5496,
+        43145,
+        43151,
+        61559,
+        61977,
+        62538,
+        63425,
+        67172
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "dialogue-understanding-I0128",
+      "kind": "insight",
+      "unit": "dialogue-understanding",
+      "unit_name": "Dialogue understanding, structure analysis and evaluation / social signal analysis of multi-party interaction",
+      "statement": "For zero-shot dialogue understanding, pretraining by reconstructing fragmented dialogues into coherent narratives can learn cross-turn integration, paraphrasing, and implicit context inference and transfer to multiple tasks; benefits are limited by noise, domain coverage, and knowledge scope.",
+      "mechanism": "Narrative reconstruction forces the model to recover discourse relations and draw on commonsense knowledge.",
+      "scope": "Zero-shot dialogue understanding on aligned movie subtitle and plot synopsis corpora.",
+      "paper_count": 1,
+      "supporting_papers": [
+        230326
+      ]
+    },
+    {
+      "id": "static-word-embeddings-I0082",
+      "kind": "insight",
+      "unit": "static-word-embeddings",
+      "unit_name": "Theory of static word embeddings and semantic specialization",
+      "statement": "Across multiple spoken language understanding benchmarks, static word embeddings trained on large out-of-domain corpora typically outperform embeddings trained on small task-related corpora, and this benefit does not vary noticeably with benchmark corpus difficulty.",
+      "mechanism": "Comparisons of training corpus size and domain source reveal empirical benefits; a causal mechanism has not yet been established.",
+      "scope": "The ATIS, SNIPS, SNIPS70, M2M, and MEDIA spoken language understanding benchmarks; findings do not directly extrapolate to other tasks, and the causal effects of size and domain have not been separately isolated.",
+      "paper_count": 1,
+      "supporting_papers": [
+        28799
+      ]
+    },
+    {
+      "id": "abstractive-summarization-I0272",
+      "kind": "insight",
+      "unit": "abstractive-summarization",
+      "unit_name": "Abstractive summarization",
+      "statement": "Low-resource title generation can transfer knowledge from large models and corpora through pretraining, knowledge distillation, and task fine-tuning to improve generation performance when model size and external data are constrained.",
+      "mechanism": "Acquire general knowledge through pretraining and perform task transfer through distillation and fine-tuning.",
+      "scope": "Low-resource title generation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        32687
+      ]
+    },
+    {
+      "id": "medical-llm-evaluation-I0058",
+      "kind": "insight",
+      "unit": "medical-llm-evaluation",
+      "unit_name": "Medical (multimodal) large language models and evaluation",
+      "statement": "Biomedical and clinical text models can improve downstream representations by constructing domain corpora through expansion or translation, adapting vocabularies, injecting knowledge, and applying entity-aware masking; gains depend on language, task distribution, and knowledge coverage, and gains from individual techniques are not guaranteed to be additive (BioMegatron, DrBERT, ViPubmedT5, RadLex masking).",
+      "mechanism": "Domain corpora match specialized distributions; translation and vocabulary adaptation extend language and terminology coverage; knowledge injection and entity/relation masking preserve key medical semantics.",
+      "scope": "BERT-style and autoregressive biomedical/clinical text models (including radiology reports and extractive question answering); extension across languages and institutions and to large generative models has not been validated.",
+      "paper_count": 21,
+      "supporting_papers": [
+        59641,
+        63099,
+        63342,
+        70427,
+        70434,
+        162983,
+        164339,
+        164429
+      ]
+    },
+    {
+      "id": "mllm-benchmarking-I0021",
+      "kind": "insight",
+      "unit": "mllm-benchmarking",
+      "unit_name": "Benchmarks and methodology for evaluating multimodal large models",
+      "statement": "Video-language retrieval models exhibit modality-asymmetric robustness to visual and textual perturbations, with visual perturbations typically causing larger performance drops; pretraining can improve overall perturbation robustness.",
+      "mechanism": "Apply visual and textual perturbations separately and jointly, and compare performance drops and pretraining gains.",
+      "scope": "Simulated input perturbations in video-text retrieval; not equivalent to detecting whether a video has been tampered with.",
+      "paper_count": 2,
+      "supporting_papers": [
+        183530,
+        258450
+      ]
+    },
+    {
+      "id": "chemistry-llm-I0012",
+      "kind": "insight",
+      "unit": "chemistry-llm",
+      "unit_name": "Chemistry and molecular large language models",
+      "statement": "The closer pretraining corpora are to the terminology, phrasing, and knowledge distribution of chemical patents and literature, the better the model usually performs on corresponding chemical language understanding tasks; domain matching improves distribution adaptation but does not automatically solve structural reasoning.",
+      "mechanism": "Learn the terminology, expressions, and knowledge priors of target texts through domain pretraining, reducing language distribution shift.",
+      "scope": "Understanding chemical patent and scientific literature text; this does not directly guarantee cross-domain generalization, exact structure generation, or structural reasoning ability.",
+      "paper_count": 1,
+      "supporting_papers": [
+        237598
+      ]
+    },
+    {
+      "id": "llm-uncertainty-calibration-I0156",
+      "kind": "insight",
+      "unit": "llm-uncertainty-calibration",
+      "unit_name": "LLM uncertainty quantification, calibration and knowledge boundaries",
+      "statement": "Epistemic uncertainty cues in input language may affect large model reasoning; studying this effect through internal activation analysis and multilingual evaluation could inform controllable sensitivity and adaptive reasoning, but this research approach has not yet been validated.",
+      "mechanism": "Internal activation analysis and controlled multilingual evaluation are proposed to examine the effects of input uncertainty cues; no mechanism has yet been validated.",
+      "scope": "Large models' understanding of and reasoning adaptation to input epistemic uncertainty cues such as might and probably; a research proposal only, providing no empirical regularities or guarantees of control effectiveness.",
+      "paper_count": 1,
+      "supporting_papers": [
+        428811
+      ]
+    },
+    {
+      "id": "pretraining-objectives-I0013",
+      "kind": "insight",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "In monolingual pretraining for medium-resource languages, expanding the size and genre coverage of filtered corpora may allow coverage benefits to outweigh residual noise losses and improve some understanding tasks.",
+      "mechanism": "Increase opportunities to learn target-language vocabulary, variants, and syntactic patterns.",
+      "scope": "Data selection for monolingual contextual models; the independent contributions of scale and diversity have not been fully disentangled.",
+      "paper_count": 3,
+      "supporting_papers": [
+        64033,
+        224965,
+        235677
+      ]
+    },
+    {
+      "id": "financial-nlp-llm-I0011",
+      "kind": "insight",
+      "unit": "financial-nlp-llm",
+      "unit_name": "Financial text understanding and financial large models",
+      "statement": "Multitask pretraining on general and financial corpora can enhance the knowledge and semantic representations of financial language models, mitigate labeled data scarcity, and improve financial text mining, but its objectives differ from generative chat adaptation and specialized embedding training.",
+      "mechanism": "Combine general and financial corpora to learn domain knowledge and semantic representations through multitask pretraining.",
+      "scope": "Domain language models for text mining, such as FinBERT, FLANG, and FinBERT2; distinct from generative LLMs and specialized embedding models.",
+      "paper_count": 3,
+      "supporting_papers": [
+        44131,
+        63976,
+        280887
+      ]
+    },
+    {
+      "id": "lm-linguistic-competence-eval-I0146",
+      "kind": "insight",
+      "unit": "lm-linguistic-competence-eval",
+      "unit_name": "Evaluation of grammatical, semantic and pragmatic competence of language models / perceptually grounded word meaning acquisition and representation, and 3 more",
+      "statement": "Text-only models generally lack sensory experience sufficient to reliably learn visual and auditory physical properties from text; however, distillation of visual representations or high-quality attribute supervision can calibrate continuous perceptual judgments for a limited set of attributes.",
+      "mechanism": "External perceptual representations or attribute labels supplement and calibrate the textual attribute structure.",
+      "scope": "Limited attributes such as weight, temperature, hardness, and taste; complete sensory ability has not been demonstrated.",
+      "paper_count": 4,
+      "supporting_papers": [
+        69638,
+        71599,
+        71600,
+        227664
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "949",
+      "title": "Adaptable and Interpretable Neural M emory O ver Symbolic Knowledge",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/949",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Past research has demonstrated that large neural language models (LMs) encode surprising amounts of factual information: however, augmenting or modifying this information requires modifying a corpus and retraining, which is computationally expensive. To address this problem, we develop a neural LM that includes an interpretable neuro-symbolic KB in the form of a ``fact memory''. Each element of the fact memory is for"
+    },
+    {
+      "paper_id": "2236",
+      "title": "Carpe diem: On the Evaluation of World Knowledge in Lifelong Language Models",
+      "year": 2024,
+      "arxiv": "2311.08106",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2236",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The dynamic nature of knowledge in an ever-changing world presents challenges for language models trained on static data; the model in the real world often requires not only acquiring new knowledge but also overwriting outdated information into updated ones. To study the ability of language models for these time-dependent dynamics in human language, we introduce a novel task, EvolvingQA, a temporally evolving questio"
+    },
+    {
+      "paper_id": "3129",
+      "title": "Enhancing Self-Attention with Knowledge-Assisted Attention Maps",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3129",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large-scale pre-trained language models have attracted extensive attentions in the research community and shown promising results on various tasks of natural language processing. However, the attention maps, which record the attention scores between tokens in self-attention mechanism, are sometimes ineffective as they are learned implicitly without the guidance of explicit semantic knowledge. Thus, we aim to infuse e"
+    },
+    {
+      "paper_id": "5153",
+      "title": "C o ME : An Unlearning-based Approach to Conflict-free Model Editing",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5153",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large language models (LLMs) often retain outdated or incorrect information from pre-training, which undermines their reliability. While model editing methods have been developed to address such errors without full re-training, they frequently suffer from knowledge conflicts, where outdated information interferes with new knowledge. In this work, we propose Conflict-free Model Editing (CoME), a novel framework that e"
+    },
+    {
+      "paper_id": "5496",
+      "title": "Related Knowledge Perturbation Matters: Rethinking Multiple Pieces of Knowledge Editing in Same-Subject",
+      "year": 2025,
+      "arxiv": "2502.06868",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5496",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Knowledge editing has become a promising approach for efficiently and precisely updating knowledge embedded in large language models (LLMs). In this work, we focus on Same-Subject Editing, which involves modifying multiple attributes of a single entity to ensure comprehensive and consistent updates to entity-centric knowledge. Through preliminary observation, we identify a significant challenge: Current state-of-the-"
+    },
+    {
+      "paper_id": "6036",
+      "title": "Constraining Sequential Model Editing with Editing Anchor Compression",
+      "year": 2025,
+      "arxiv": "2503.00035",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/6036",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large language models (LLMs) struggle with hallucinations due to false or outdated knowledge. Given the high resource demands of retraining these models, there is an increasing focus on developing model editing. However, the general abilities of LLMs across downstream tasks are prone to significant degradation during sequential editing. This paper statistically observes that the parameter matrix after editing exhibit"
+    },
+    {
+      "paper_id": "27949",
+      "title": "The Missing Piece in Model Editing: A Deep Dive into the Hidden Damage Brought By Model Editing",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/27949",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large Language Models have revolutionized numerous tasks with their remarkable efficacy. However, editing these models, crucial for rectifying outdated or erroneous information, often leads to a complex issue known as the ripple effect in the hidden space. While difficult to detect, this effect can significantly impede the efficacy of model editing tasks and deteriorate model performance. This paper addresses this sc"
+    },
+    {
+      "paper_id": "43151",
+      "title": "SetKE: Knowledge Editing for Knowledge Elements Overlap",
+      "year": 2025,
+      "arxiv": "2504.20972",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/43151",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large Language Models (LLMs) excel in tasks such as retrieval and question answering but require updates to incorporate new knowledge and reduce inaccuracies and hallucinations. Traditional updating methods, like fine-tuning and incremental learning, face challenges such as overfitting and high computational costs. Knowledge Editing (KE) provides a promising alternative but often overlooks the Knowledge Element Overl"
+    },
+    {
+      "paper_id": "2171",
+      "title": "Enhancing Contextual Understanding in Large Language Models through Contrastive Decoding",
+      "year": 2024,
+      "arxiv": "2405.02750",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2171",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large language models (LLMs) tend to inadequately integrate input context during text generation, relying excessively on encoded prior knowledge in model parameters, potentially resulting in generated text with factual inconsistencies or contextually unfaithful content. LLMs utilize two primary knowledge sources: 1) prior (parametric) knowledge from pretraining, and 2) contextual (non-parametric) knowledge from input"
+    },
+    {
+      "paper_id": "5092",
+      "title": "Steering Knowledge Selection Behaviours in LLM s via SAE -Based Representation Engineering",
+      "year": 2025,
+      "arxiv": "2410.15999",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5092",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large language models (LLMs) can store a significant amount of factual knowledge in their parameters. However, their parametric knowledge may conflict with the information provided in the context -- this phenomenon, known as \\\\emph{context-memory knowledge conflicts}, can lead to undesirable model behaviour, such as reliance on outdated or incorrect information. Analysing the internal activations of LLMs, we find tha"
+    },
+    {
+      "paper_id": "5409",
+      "title": "A da CAD : Adaptively Decoding to Balance Conflicts between Contextual and Parametric Knowledge",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5409",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Knowledge conflict arises from discrepancies between information in the context of a large language model (LLM) and the knowledge stored in its parameters. This can hurt performance when using standard decoding techniques, which tend to ignore the context. Existing test-time contrastive methods seek to address this by comparing the LLM's output distribution with and without the context and adjust the model according "
+    },
+    {
+      "paper_id": "58986",
+      "title": "Entity-Based Knowledge Conflicts in Question Answering",
+      "year": 2021,
+      "arxiv": "2109.05052",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/58986",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Knowledge-dependent tasks typically use two sources of knowledge: parametric, learned at training time, and contextual, given as a passage at inference time. To understand how models use these sources together, we formalize the problem of knowledge conflicts, where the contextual information contradicts the learned information. Analyzing the behaviour of popular models, we measure their over-reliance on memorized inf"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Understanding+what+knowledge+large+language+models+store+parametrically+versus+draw+from+external+context+has+been+difficult+because+pretraining+corpora+are+typically+opaque+or+ina&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/parametric-knowledge-editing/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Understanding+what+knowledge+large+language+models+store+parametrically+versus+draw+from+external+context+has+been+difficult+because+pretraining+corpora+are+typically+opaque+or+ina&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "b4d8aae2ba29f4ae253e10683f670799fde069ec8518251373fbd9f06a02379b",
+  "fetched_at": "2026-12-20T05:26:41.855640+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Understanding what knowledge large language models store parametrically versus draw from external context has been difficult because pretraining corpora are typically opaque or ina\n- Primary Domain(s): parametric-knowledge-editing (Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge), in-context-learning (In-context learning), pretraining-objectives (Language model pretraining objectives)\n- Packet SHA-256: b4d8aae2ba29f4ae253e10683f670799fde069ec8518251373fbd9f06a02379b\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [parametric-knowledge-editing-P0046] (parametric-knowledge-editing, papers=148): Parametric factual editing of text language models struggles to balance target correction, generalization of changes, and preservation of unrelated behavior; shared representations and update mismatches can cause competition with old knowledge and progressive degradation.\n  Obstacle/Mechanism: Facts and general tasks share representations, update plans mismatch achievable changes, and continual updates accumulate parameter drift and knowledge interference.\n- [parametric-knowledge-editing-P0035] (parametric-knowledge-editing, papers=46): Text language models struggle to consistently control answer sources when external context conflicts with parametric memory; shared prediction processes, default knowledge priors, and source preferences learned during training can cause situational cues or external evidence to be ignored, uneven signal strengths across conflict types bias joint optimization toward strong signals, and internal coordination processes are difficult to trace.\n  Obstacle/Mechanism: Parametric knowledge and context jointly contribute to prediction, word frequencies and training experience induce source preferences, and conflicts lack explicit priorities; reward or error signals differ in magnitude across conflict types, causing strong signals to dominate shared updates; dynamic entities prevent fixed probes from adapting their detection targets in tandem, and internal routing is uninterpretable.\n- [parametric-knowledge-editing-P0038] (parametric-knowledge-editing, papers=42): Factual editing of language models struggles to make updated knowledge consistently participate in compositional and dependency reasoning; local modifications insufficiently cover factual dependencies and joint access pathways, so related conclusions may remain incorrect despite correct direct recall.\n  Obstacle/Mechanism: Factual dependencies are insufficiently represented, and multiple edits may compete for shared parameters and reasoning pathways.\n- [parametric-knowledge-editing-P0016] (parametric-knowledge-editing, papers=30): Language models struggle to consistently translate memorized parametric facts into correct access in downstream question answering and reasoning; correct direct recall does not imply successful reverse, compositional, multistep, or exhaustive-enumeration use, knowledge storage is disconnected from question-driven access, and subsequent task training may further disrupt existing memories.\n  Obstacle/Mechanism: Recovering facts under probing conditions does not imply that downstream inputs can activate the corresponding representations; causal language modeling favors local statistics and struggles to form structures required for reverse and compositional use; each access step in multistep reasoning is constrained by the current question and preceding results, making static relation representations insufficient; task fine-tuning disrupts existing knowledge.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [dialogue-understanding-I0128] (from dialogue-understanding / Dialogue understanding, structure analysis and evaluation / social signal analysis of multi-party interaction, papers=1): For zero-shot dialogue understanding, pretraining by reconstructing fragmented dialogues into coherent narratives can learn cross-turn integration, paraphrasing, and implicit context inference and transfer to multiple tasks; benefits are limited by noise, domain coverage, and knowledge scope.\n  Transferable Mechanism: Narrative reconstruction forces the model to recover discourse relations and draw on commonsense knowledge.\n- [static-word-embeddings-I0082] (from static-word-embeddings / Theory of static word embeddings and semantic specialization, papers=1): Across multiple spoken language understanding benchmarks, static word embeddings trained on large out-of-domain corpora typically outperform embeddings trained on small task-related corpora, and this benefit does not vary noticeably with benchmark corpus difficulty.\n  Transferable Mechanism: Comparisons of training corpus size and domain source reveal empirical benefits; a causal mechanism has not yet been established.\n- [abstractive-summarization-I0272] (from abstractive-summarization / Abstractive summarization, papers=1): Low-resource title generation can transfer knowledge from large models and corpora through pretraining, knowledge distillation, and task fine-tuning to improve generation performance when model size and external data are constrained.\n  Transferable Mechanism: Acquire general knowledge through pretraining and perform task transfer through distillation and fine-tuning.\n- [medical-llm-evaluation-I0058] (from medical-llm-evaluation / Medical (multimodal) large language models and evaluation, papers=21): Biomedical and clinical text models can improve downstream representations by constructing domain corpora through expansion or translation, adapting vocabularies, injecting knowledge, and applying entity-aware masking; gains depend on language, task distribution, and knowledge coverage, and gains from individual techniques are not guaranteed to be additive (BioMegatron, DrBERT, ViPubmedT5, RadLex masking).\n  Transferable Mechanism: Domain corpora match specialized distributions; translation and vocabulary adaptation extend language and terminology coverage; knowledge injection and entity/relation masking preserve key medical semantics.\n- [mllm-benchmarking-I0021] (from mllm-benchmarking / Benchmarks and methodology for evaluating multimodal large models, papers=2): Video-language retrieval models exhibit modality-asymmetric robustness to visual and textual perturbations, with visual perturbations typically causing larger performance drops; pretraining can improve overall perturbation robustness.\n  Transferable Mechanism: Apply visual and textual perturbations separately and jointly, and compare performance drops and pretraining gains.\n- [chemistry-llm-I0012] (from chemistry-llm / Chemistry and molecular large language models, papers=1): The closer pretraining corpora are to the terminology, phrasing, and knowledge distribution of chemical patents and literature, the better the model usually performs on corresponding chemical language understanding tasks; domain matching improves distribution adaptation but does not automatically solve structural reasoning.\n  Transferable Mechanism: Learn the terminology, expressions, and knowledge priors of target texts through domain pretraining, reducing language distribution shift.\n- [llm-uncertainty-calibration-I0156] (from llm-uncertainty-calibration / LLM uncertainty quantification, calibration and knowledge boundaries, papers=1): Epistemic uncertainty cues in input language may affect large model reasoning; studying this effect through internal activation analysis and multilingual evaluation could inform controllable sensitivity and adaptive reasoning, but this research approach has not yet been validated.\n  Transferable Mechanism: Internal activation analysis and controlled multilingual evaluation are proposed to examine the effects of input uncertainty cues; no mechanism has yet been validated.\n- [pretraining-objectives-I0013] (from pretraining-objectives / Language model pretraining objectives, papers=3): In monolingual pretraining for medium-resource languages, expanding the size and genre coverage of filtered corpora may allow coverage benefits to outweigh residual noise losses and improve some understanding tasks.\n  Transferable Mechanism: Increase opportunities to learn target-language vocabulary, variants, and syntactic patterns.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

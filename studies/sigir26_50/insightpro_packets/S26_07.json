@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Training-free large language model recommenders exhibit uneven parametric knowledge across items due to imbalanced pretraining exposure, degrading recommendations on less familiar",
+  "cross_query": "Training-free large language model recommenders exhibit uneven parametric knowledge across items due to imbalanced pretraining exposure, degrading recommendations on less familiar",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "label-imbalance",
+      "name": "Long-tailed recognition and imbalanced regression",
+      "score": 1.0004,
+      "counts": {
+        "problems": 125,
+        "insights": 157,
+        "papers": 614,
+        "source_cards": 614
+      }
+    },
+    {
+      "id": "generative-llm-rec",
+      "name": "Generative recommendation and LLM-based recommendation",
+      "score": 0.9733,
+      "counts": {
+        "problems": 82,
+        "insights": 79,
+        "papers": 286,
+        "source_cards": 284
+      }
+    },
+    {
+      "id": "pretraining-objectives",
+      "name": "Language model pretraining objectives",
+      "score": 0.9211,
+      "counts": {
+        "problems": 60,
+        "insights": 82,
+        "papers": 206,
+        "source_cards": 206
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "label-imbalance-P0001",
+      "kind": "problem",
+      "unit": "label-imbalance",
+      "unit_name": "Long-tailed recognition and imbalanced regression",
+      "statement": "In long-tailed supervised image classification, head classes dominate updates and tail classes have insufficient appearance coverage, causing a mismatch between feature distributions and classifier decisions and leaving tail classes substantially behind in recognition and representation quality.",
+      "mechanism": "Unequal head and tail updates misalign feature means and classifier weights; insufficient coverage of tail appearance diversity, varying class complexity, and high tail variance that distorts class scores make tail decision boundaries unreliable.",
+      "scope": "Interclass gaps in recognition and representation quality in long-tailed supervised image classification and visual metric representation learning; excludes other tasks such as detection, segmentation, multi-label learning, and generation.",
+      "paper_count": 171,
+      "supporting_papers": [
+        15654,
+        17197,
+        17283,
+        18339,
+        18389,
+        18792,
+        21259,
+        25859
+      ]
+    },
+    {
+      "id": "label-imbalance-P0021",
+      "kind": "problem",
+      "unit": "label-imbalance",
+      "unit_name": "Long-tailed recognition and imbalanced regression",
+      "statement": "In general imbalanced classification, majority classes dominate training objectives and discriminative representations, while minority-class supervision is insufficient and effective signals are difficult to accumulate, persistently biasing decision boundaries toward frequent classes.",
+      "mechanism": "Differences in class frequency produce unequal optimization contributions, and insufficient minority-class coverage and accumulated majority-class signals jointly shift decision boundaries.",
+      "scope": "General imbalanced classification and long-tailed neural network classification without modality restrictions; does not directly incorporate entries with explicitly different modalities or modeling targets.",
+      "paper_count": 49,
+      "supporting_papers": [
+        7882,
+        8266,
+        11696,
+        15565,
+        27707,
+        31363,
+        39471,
+        40998
+      ]
+    },
+    {
+      "id": "label-imbalance-P0034",
+      "kind": "problem",
+      "unit": "label-imbalance",
+      "unit_name": "Long-tailed recognition and imbalanced regression",
+      "statement": "In long-tailed object detection and instance segmentation, tail classes receive insufficient classification and localization supervision, frequent classes dominate shared representations, and localization errors propagate into classification, limiting tail discrimination in complex scenes.",
+      "mechanism": "Frequency imbalance biases representations and classification heads toward head classes; insufficient tail bounding box regression produces low-quality region features and contaminates classification inputs, while occlusion, similar classes, and insufficient relational evidence further exacerbate confusion.",
+      "scope": "Class discrimination and localization in long-tailed object detection and instance segmentation with bounding box prediction; excludes generalized category discovery and evaluation benchmarks.",
+      "paper_count": 44,
+      "supporting_papers": [
+        16334,
+        19441,
+        30265,
+        30983,
+        31129,
+        48999,
+        49102,
+        49461
+      ]
+    },
+    {
+      "id": "label-imbalance-P0036",
+      "kind": "problem",
+      "unit": "label-imbalance",
+      "unit_name": "Long-tailed recognition and imbalanced regression",
+      "statement": "In imbalanced graph node learning, class frequency, the topological coverage of annotations, and attribute availability jointly create supervision imbalance, shifting minority-class node representations and decision boundaries.",
+      "mechanism": "Majority classes dominate message passing, annotation locations determine supervision coverage, and cross-class conflicts, gaps in topology, and missing attributes jointly weaken minority-class evidence.",
+      "scope": "Node representation imbalance in graph node classification, semi-supervised representation learning, node clustering, and visualization.",
+      "paper_count": 31,
+      "supporting_papers": [
+        17666,
+        25863,
+        26224,
+        26443,
+        30516,
+        42638,
+        43907,
+        45136
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "label-imbalance-I0039-s12",
+      "kind": "insight",
+      "unit": "label-imbalance",
+      "unit_name": "Long-tailed recognition and imbalanced regression",
+      "statement": "In offline supervised long-tailed image classification, tail classes lack distributional coverage and are susceptible to dominance by head-class gradients and boundaries; augmentation and knowledge transfer supply missing variation, while representation and optimization corrections alleviate bias, but head-tail accuracy trade-offs must be examined.",
+      "mechanism": "Improve tail-class and overall generalization for the same image classification objective by strengthening effective tail-class supervision, transferring variation shared across classes, improving representation geometry, coordinating gradient or expert contributions, and correcting class decision bias. Specific techniques and training-stage arrangements do not constitute independent families.",
+      "scope": "Standard offline supervised image classification and long-tailed visual recognition, including extreme class imbalance, two-stage training, expert ensembles, and generative augmentation; entries that do not explicitly specify additional modalities are not presumed to use multimodal supervision. Excludes dedicated frozen pretrained feature settings, unlabeled learning or SSL, adversarial robustness, and explicitly distinct application tasks. Augmentation distortion, negative transfer between classes, and tail-class overfitting may offset gains.",
+      "paper_count": 124,
+      "supporting_papers": [
+        15654,
+        17283,
+        18389,
+        18792,
+        31178,
+        31363,
+        31695,
+        31942
+      ]
+    },
+    {
+      "id": "label-imbalance-I0039-s1",
+      "kind": "insight",
+      "unit": "label-imbalance",
+      "unit_name": "Long-tailed recognition and imbalanced regression",
+      "statement": "In offline supervised imbalanced classification, preserving minority-class distributional structure, using majority-class information, and correcting class contributions to training can all improve minority-class generalization; sampling locations, class weights, and decision margins must match data geometry and evaluation objectives.",
+      "mechanism": "Reduce majority-class dominance over training signals and decision regions through distribution reconstruction, discriminative representation learning, sample selection, loss adjustment, or ensembles; these are different implementations of the same classification problem, rather than independent research settings.",
+      "scope": "Covers offline binary and multiclass classification without restrictions to specific modalities, application tasks, or additional supervision settings, including highly imbalanced data. Generalization conclusions from constituent studies do not automatically apply to high-dimensional small-sample, online drift, federated, or multimodal settings; synthetic bias, boundary overlap, and mismatched evaluation metrics may render rebalancing ineffective.",
+      "paper_count": 46,
+      "supporting_papers": [
+        15565,
+        26740,
+        27707,
+        36035,
+        40998,
+        41097,
+        43807,
+        51356
+      ]
+    },
+    {
+      "id": "label-imbalance-I0079",
+      "kind": "insight",
+      "unit": "label-imbalance",
+      "unit_name": "Long-tailed recognition and imbalanced regression",
+      "statement": "In long-tailed object detection and instance segmentation, rebalancing class gradients, supplementing generated instances, or sharing localization priors can all alleviate tail-class scarcity; effective intervention depends on whether the bottleneck lies in classification, coverage, or localization.",
+      "mechanism": "Adjust gradients, training coverage, and localization regression priors, respectively.",
+      "scope": "Long-tailed object detection and instance segmentation; generation quality, annotation quality, and model architecture determine the benefits.",
+      "paper_count": 43,
+      "supporting_papers": [
+        16334,
+        30983,
+        31129,
+        48999,
+        49102,
+        49461,
+        55925,
+        57534
+      ]
+    },
+    {
+      "id": "label-imbalance-I0063",
+      "kind": "insight",
+      "unit": "label-imbalance",
+      "unit_name": "Long-tailed recognition and imbalanced regression",
+      "statement": "In semi-supervised imbalanced graph node classification, positional asymmetry, class-conditional propagation, and minority-class topology generation jointly affect boundary bias; weighting by cross-class conflicts and generating credible minority-class nodes can improve separation.",
+      "mechanism": "Correct the topological influence of different nodes and enhance minority-class features, class centers, and connectivity structures.",
+      "scope": "Semi-supervised multiclass node classification on homogeneous graphs.",
+      "paper_count": 29,
+      "supporting_papers": [
+        26224,
+        26443,
+        30516,
+        39489,
+        42638,
+        43907,
+        45136,
+        84170
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "parametric-knowledge-editing-I0127",
+      "kind": "insight",
+      "unit": "parametric-knowledge-editing",
+      "unit_name": "Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge",
+      "statement": "Possessing broad medical knowledge does not guarantee timeliness in large language models; systematic literature evaluation shows that models still retain some medical conclusions that are already outdated.",
+      "mechanism": "Parametric memory does not necessarily update in sync with medical evidence and clinical recommendations.",
+      "scope": "Evaluation of the timeliness of medical knowledge.",
+      "paper_count": 1,
+      "supporting_papers": [
+        69205
+      ]
+    },
+    {
+      "id": "transferability-and-pretraining-I0322",
+      "kind": "insight",
+      "unit": "transferability-and-pretraining",
+      "unit_name": "Transferability estimation and transfer from pretraining to downstream tasks",
+      "statement": "Longer language model pretraining does not always improve downstream adaptation; although extended training improves base capabilities, it may increase feature sensitivity to parameter modifications, eventually degrading fine-tuning performance.",
+      "mechanism": "Gains in base knowledge and parameter fragility jointly determine fine-tuning gains.",
+      "scope": "Language model fine-tuning and perturbation analysis across different token budgets; the theory is mainly limited to two-layer linear networks.",
+      "paper_count": 2,
+      "supporting_papers": [
+        91583,
+        103864
+      ]
+    },
+    {
+      "id": "contrastive-vlp-compositionality-I0098",
+      "kind": "insight",
+      "unit": "contrastive-vlp-compositionality",
+      "unit_name": "Contrastive image-text pretraining and compositional alignment",
+      "statement": "Non-English image-text pretraining requires jointly addressing data, sampling, and capacity: balancing added data according to language-specific concept distributions, maintaining exposure to the original language, and providing sufficient capacity can enable mutual benefits across languages, while Chinese settings additionally require ranking-based cross-modal learning and distillation; inadequate control can cause confusion or degradation (Meta CLIP 2, CCMB).",
+      "mechanism": "Language matching, dynamic sampling, exposure control, capacity expansion, and ranking/distillation objectives jointly maintain a multilingual shared space.",
+      "scope": "Multilingual and Chinese vision-language pretraining on global web data; imbalanced language data or insufficient capacity causes mutual performance degradation.",
+      "paper_count": 2,
+      "supporting_papers": [
+        187757,
+        266908
+      ]
+    },
+    {
+      "id": "poisoning-backdoor-I0018",
+      "kind": "insight",
+      "unit": "poisoning-backdoor",
+      "unit_name": "Data poisoning and backdoor attacks and defenses (including retrieval corpus poisoning)",
+      "statement": "Poisoning in recommender systems manipulates exposure of target items and target groups by injecting fabricated profiles, behavior sequences, or item descriptions, or implanting backdoors during pretraining: rating-based collaborative filtering, review-aware, sequential, graph, and multimodal LLM recommenders are all susceptible (DADA, SUI-Attack, LOKI, AutoAttack, VENOMREC); effectiveness is constrained by the budget, behavioral authenticity, and the provider's control over pretraining, while harm in dynamic rating systems also depends on user learning behavior.",
+      "mechanism": "Inject fabricated ratings, reviews, behavior sequences, or semantic descriptions to alter user/item representations and rankings, giving target items or target groups anomalous exposure.",
+      "scope": "Training/profile-level poisoning of rating-based collaborative filtering, review-aware, sequential, GNN, and multimodal LLM recommender systems; requires control over some accounts or permission to modify descriptions, with effectiveness constrained by the budget, behavioral authenticity, and cross-modal consistency; harm in dynamic rating systems also depends on the modeled user learning and conformity behavior.",
+      "paper_count": 22,
+      "supporting_papers": [
+        9418,
+        42571,
+        103773,
+        143169,
+        143977,
+        143988,
+        168393,
+        168441
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0125",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In podcast discovery with both stable preferences and evolving intent, LLMs jointly reasoning over catalog semantics, context, and user state can help balance familiar content and exploration needs, subject to grounding, personalization, and latency constraints.",
+      "mechanism": "Condition recommendations jointly on catalog semantics, current intent, and user state.",
+      "scope": "Spotify personalized podcast discovery, distinct from podcast query search.",
+      "paper_count": 1,
+      "supporting_papers": [
+        282797
+      ]
+    },
+    {
+      "id": "task-specific-vqa-I0240",
+      "kind": "insight",
+      "unit": "task-specific-vqa",
+      "unit_name": "Visual question answering (task-specific models)",
+      "statement": "In museum exhibit VQA, domain fine-tuning excels at identifying specific attributes, whereas large vision-language models are better suited to historical context and deeper reasoning; their relative strengths vary by question type.",
+      "mechanism": "Domain supervision strengthens associations with exhibit attributes, while general-purpose models provide background knowledge and reasoning capabilities.",
+      "scope": "Museum exhibit attribute recognition and historical reasoning; differences in strengths across question types do not constitute contradictory conclusions.",
+      "paper_count": 1,
+      "supporting_papers": [
+        53045
+      ]
+    },
+    {
+      "id": "retrieval-augmented-generation-I0144",
+      "kind": "insight",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "In knowledge-enhanced vision-language pretraining, establishing correspondences between knowledge and image-text data, selecting useful knowledge, and adaptively fusing it can improve multimodal alignment with less pretraining data.",
+      "mechanism": "Knowledge-aware SSL and fusion of knowledge, visual, and textual representations.",
+      "scope": "Knowledge-enhanced vision-language pretraining and multimodal entity linking.",
+      "paper_count": 3,
+      "supporting_papers": [
+        17247,
+        267715,
+        330605
+      ]
+    },
+    {
+      "id": "user-agency-algorithm-I0052",
+      "kind": "insight",
+      "unit": "user-agency-algorithm",
+      "unit_name": "Filter bubbles, user agency and algorithmic experience",
+      "statement": "Collecting users' expected ratings and certainty before consumption, covering both recommended and non-recommended items, can capture user beliefs that post-consumption ratings cannot reflect and provide a data foundation for studying how recommendations affect beliefs and choices.",
+      "mechanism": "Link pre-consumption expectations, recommendation exposure, and subsequent evaluations through embedded belief elicitation.",
+      "scope": "Construction of a MovieLens dataset of pre-choice beliefs; aims to provide data for belief research, while causal identification still depends on response representativeness, exposure overlap, and variation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        296974
+      ]
+    },
+    {
+      "id": "persona-simulation-I0127",
+      "kind": "insight",
+      "unit": "persona-simulation",
+      "unit_name": "LLM persona and role simulation / character understanding in narrative text",
+      "statement": "Representational changes in base LLMs after in-context associative learning exhibit a non-monotonic pattern: items with moderate initial similarity may become less similar, and stronger lexical interference accompanies more pronounced representational differentiation.",
+      "mechanism": "New associations and competition with existing lexical information modulate representational reorganization.",
+      "scope": "Repeated token learning in six frozen base models.",
+      "paper_count": 1,
+      "supporting_papers": [
+        189943
+      ]
+    },
+    {
+      "id": "transferability-and-pretraining-I0337",
+      "kind": "insight",
+      "unit": "transferability-and-pretraining",
+      "unit_name": "Transferability estimation and transfer from pretraining to downstream tasks",
+      "statement": "In pretraining on conflicting tasks and synthetic language tasks, imbalanced curricula that schedule tasks at different stages can promote disentanglement of internal representations, improve the selectivity of refusal fine-tuning, and enhance rule-following robustness.",
+      "mechanism": "Temporal separation of tasks promotes circuit separability and rule localization, reducing collateral effects of suppressing behaviors.",
+      "scope": "Conflicting copying and synthetic language rule tasks; not yet validated for safety fine-tuning of real large-scale language models.",
+      "paper_count": 1,
+      "supporting_papers": [
+        204431
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "15654",
+      "title": "Gradient-Aware Logit Adjustment Loss for Long-Tailed Classifier",
+      "year": 2024,
+      "arxiv": "2403.09036",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/15654",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In the real-world setting, data often follows a long-tailed distribution, where head classes contain significantly more training samples than tail classes. Consequently, models trained on such data tend to be biased toward head classes. The medium of this bias is imbalanced gradients, which include not only the ratio of scale between positive and negative gradients but also imbalanced gradients from different negativ"
+    },
+    {
+      "paper_id": "17197",
+      "title": "Balanced And Discriminative Contrastive Learning For Class-Imbalanced Medical Images",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/17197",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The class imbalance problem, which is prevalent in medical image datasets, seriously affects the diagnostic effectiveness of deep learning-based network models. Recently, the method based on two-stage learning has produced promising results in solving class imbalance. In two-stage learning, the learning of unbiased classifiers has been well studied, but the representation of imbalanced data is still being explored. I"
+    },
+    {
+      "paper_id": "17283",
+      "title": "ProAug: Prototype-Based Augmentation for Long-Tailed Image Classification",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/17283",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Real-world data often exhibit long-tailed distributions with heavy class imbalance, which deteriorates the generalization performance of the classifier. To mitigate this problem, we propose a novel Prototype-based Augmentation framework (ProAug) to address the data scarcity issue by augmenting the feature space for tail classes. Our ProAug consists of a prototype construction branch and a dynamic augmentation branch."
+    },
+    {
+      "paper_id": "18339",
+      "title": "A Two-Stage Contrastive Learning Framework For Imbalanced Aerial Scene Recognition",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/18339",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In real-world scenarios, aerial image datasets are generally class imbalanced, where the majority classes have rich samples, while the minority classes only have a few samples. Such class imbalanced datasets bring great challenges to aerial scene recognition. In this paper, we explore a novel two-stage contrastive learning framework, which aims to take care of representation learning and classifier learning, thereby "
+    },
+    {
+      "paper_id": "18389",
+      "title": "Label-Occurrence-Balanced Mixup for Long-Tailed Recognition",
+      "year": 2022,
+      "arxiv": "2110.04964",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/18389",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Mixup is a popular data augmentation method, with many variants subsequently proposed. These methods mainly create new examples via convex combination of random data pairs and their corresponding one-hot labels. However, most of them adhere to a random sampling and mixing strategy, without considering the frequency of label occurrence in the mixing process. When applying mixup to long-tailed data, a label suppression"
+    },
+    {
+      "paper_id": "18792",
+      "title": "Solving The Long-Tailed Problem Via Intra- And Inter-Category Balance",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/18792",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Benchmark datasets for visual recognition assume that data is uniformly distributed, while real-world datasets obey long-tailed distribution. Current approaches handle the long-tailed problem to transform the long-tailed dataset to uniform distribution by re-sampling or re-weighting strategies. These approaches emphasize the tail classes but ignore the hard examples in head classes, which result in performance degrad"
+    },
+    {
+      "paper_id": "21259",
+      "title": "Generalization of Deep Neural Networks for Chest Pathology Classification in X-Rays Using Generative Adversarial Networks",
+      "year": 2018,
+      "arxiv": "1712.01636",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/21259",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Medical datasets are often highly imbalanced with over-representation of common medical problems and a paucity of data from rare conditions. We propose simulation of pathology in images to overcome the above limitations. Using chest X-rays as a model medical image, we implement a generative adversarial network (GAN) to create artificial images based upon a modest sized labeled dataset. We employ a combination of real"
+    },
+    {
+      "paper_id": "25859",
+      "title": "Long-tailed Oracle Character Recognition Based on Convolutional Neural Networks and Vision Transformers",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/25859",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Oracle bone inscriptions, which are among the oldest known hieroglyphics in China, encompass rich historical and cultural information. However, the automatic recognition of oracle characters faces substantial challenges due to issues with data quality and long-tail distribution. This study introduces a hybrid model based on a convolutional neural network (CNN) and a visual transformer (ViT), augmented with a multi-ex"
+    },
+    {
+      "paper_id": "7882",
+      "title": "Handling Class Imbalance in Low-Resource Dialogue Systems by Combining Few-Shot Classification and Interpolation",
+      "year": 2021,
+      "arxiv": "2010.15090",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/7882",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Utterance classification performance in low-resource dialogue systems is constrained by an inevitably high degree of data imbalance in class labels. We present a new end-to-end pairwise learning framework that is designed specifically to tackle this phenomenon by inducing a few-shot classification capability in the utterance representations and augmenting data through an interpolation of utterance representations. Ou"
+    },
+    {
+      "paper_id": "8266",
+      "title": "Synthesize &amp; Learn: Jointly Optimizing Generative and Classifier Networks for Improved Drowsiness Detection",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/8266",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Driving in a state of drowsiness is a major cause of road accidents, resulting in tremendous damage to life and property. Developing robust, automatic, real-time systems that can infer drowsiness states of drivers has the potential of making lifesaving impact. However, real-world drowsy driving datasets are unbalanced, due to the sparsity of drowsy driving events. We focus on the problem of alleviating the class imba"
+    },
+    {
+      "paper_id": "11696",
+      "title": "Speech emotion recognition with skew-robust neural networks",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/11696",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We propose a neural-network training algorithm that is robust to data imbalance in classification. In our proposed algorithm, weights are introduced to training examples, effectively modifying the trajectory traversed in the parameter space during the learning process. Furthermore, the proposed algorithm would reduce to the normal stochastic gradient decent learning if the data is balanced. On the FAU-Aibo database, "
+    },
+    {
+      "paper_id": "15565",
+      "title": "DuNet: A Robust End-to-End Deep Neural Network Framework for Imbalanced Classification",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/15565",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Imbalanced classification is a prevalent task in machine learning, characterized by unequal sample distribution among classes. The majority of classifiers aim to optimize prediction performance across all samples, leading to a bias toward the majority class. In this paper, we propose an end-to-end deep neural network framework called DuNet, specifically designed for the imbalanced classification task. In DuNet, we de"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Training-free+large+language+model+recommenders+exhibit+uneven+parametric+knowledge+across+items+due+to+imbalanced+pretraining+exposure%2C+degrading+recommendations+on+less+familiar&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/label-imbalance/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Training-free+large+language+model+recommenders+exhibit+uneven+parametric+knowledge+across+items+due+to+imbalanced+pretraining+exposure%2C+degrading+recommendations+on+less+familiar&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "421c32312037bcc041c527e58902629848caff2e0174ac8341a38234a963db1f",
+  "fetched_at": "2026-12-20T05:26:20.498787+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Training-free large language model recommenders exhibit uneven parametric knowledge across items due to imbalanced pretraining exposure, degrading recommendations on less familiar\n- Primary Domain(s): label-imbalance (Long-tailed recognition and imbalanced regression), generative-llm-rec (Generative recommendation and LLM-based recommendation), pretraining-objectives (Language model pretraining objectives)\n- Packet SHA-256: 421c32312037bcc041c527e58902629848caff2e0174ac8341a38234a963db1f\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [label-imbalance-P0001] (label-imbalance, papers=171): In long-tailed supervised image classification, head classes dominate updates and tail classes have insufficient appearance coverage, causing a mismatch between feature distributions and classifier decisions and leaving tail classes substantially behind in recognition and representation quality.\n  Obstacle/Mechanism: Unequal head and tail updates misalign feature means and classifier weights; insufficient coverage of tail appearance diversity, varying class complexity, and high tail variance that distorts class scores make tail decision boundaries unreliable.\n- [label-imbalance-P0021] (label-imbalance, papers=49): In general imbalanced classification, majority classes dominate training objectives and discriminative representations, while minority-class supervision is insufficient and effective signals are difficult to accumulate, persistently biasing decision boundaries toward frequent classes.\n  Obstacle/Mechanism: Differences in class frequency produce unequal optimization contributions, and insufficient minority-class coverage and accumulated majority-class signals jointly shift decision boundaries.\n- [label-imbalance-P0034] (label-imbalance, papers=44): In long-tailed object detection and instance segmentation, tail classes receive insufficient classification and localization supervision, frequent classes dominate shared representations, and localization errors propagate into classification, limiting tail discrimination in complex scenes.\n  Obstacle/Mechanism: Frequency imbalance biases representations and classification heads toward head classes; insufficient tail bounding box regression produces low-quality region features and contaminates classification inputs, while occlusion, similar classes, and insufficient relational evidence further exacerbate confusion.\n- [label-imbalance-P0036] (label-imbalance, papers=31): In imbalanced graph node learning, class frequency, the topological coverage of annotations, and attribute availability jointly create supervision imbalance, shifting minority-class node representations and decision boundaries.\n  Obstacle/Mechanism: Majority classes dominate message passing, annotation locations determine supervision coverage, and cross-class conflicts, gaps in topology, and missing attributes jointly weaken minority-class evidence.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [parametric-knowledge-editing-I0127] (from parametric-knowledge-editing / Acquisition and editing of parametric knowledge and its conflicts with in-context knowledge, papers=1): Possessing broad medical knowledge does not guarantee timeliness in large language models; systematic literature evaluation shows that models still retain some medical conclusions that are already outdated.\n  Transferable Mechanism: Parametric memory does not necessarily update in sync with medical evidence and clinical recommendations.\n- [transferability-and-pretraining-I0322] (from transferability-and-pretraining / Transferability estimation and transfer from pretraining to downstream tasks, papers=2): Longer language model pretraining does not always improve downstream adaptation; although extended training improves base capabilities, it may increase feature sensitivity to parameter modifications, eventually degrading fine-tuning performance.\n  Transferable Mechanism: Gains in base knowledge and parameter fragility jointly determine fine-tuning gains.\n- [contrastive-vlp-compositionality-I0098] (from contrastive-vlp-compositionality / Contrastive image-text pretraining and compositional alignment, papers=2): Non-English image-text pretraining requires jointly addressing data, sampling, and capacity: balancing added data according to language-specific concept distributions, maintaining exposure to the original language, and providing sufficient capacity can enable mutual benefits across languages, while Chinese settings additionally require ranking-based cross-modal learning and distillation; inadequate control can cause confusion or degradation (Meta CLIP 2, CCMB).\n  Transferable Mechanism: Language matching, dynamic sampling, exposure control, capacity expansion, and ranking/distillation objectives jointly maintain a multilingual shared space.\n- [poisoning-backdoor-I0018] (from poisoning-backdoor / Data poisoning and backdoor attacks and defenses (including retrieval corpus poisoning), papers=22): Poisoning in recommender systems manipulates exposure of target items and target groups by injecting fabricated profiles, behavior sequences, or item descriptions, or implanting backdoors during pretraining: rating-based collaborative filtering, review-aware, sequential, graph, and multimodal LLM recommenders are all susceptible (DADA, SUI-Attack, LOKI, AutoAttack, VENOMREC); effectiveness is constrained by the budget, behavioral authenticity, and the provider's control over pretraining, while harm in dynamic rating systems also depends on user learning behavior.\n  Transferable Mechanism: Inject fabricated ratings, reviews, behavior sequences, or semantic descriptions to alter user/item representations and rankings, giving target items or target groups anomalous exposure.\n- [generative-llm-rec-I0125] (from generative-llm-rec / Generative recommendation and LLM-based recommendation, papers=1): In podcast discovery with both stable preferences and evolving intent, LLMs jointly reasoning over catalog semantics, context, and user state can help balance familiar content and exploration needs, subject to grounding, personalization, and latency constraints.\n  Transferable Mechanism: Condition recommendations jointly on catalog semantics, current intent, and user state.\n- [task-specific-vqa-I0240] (from task-specific-vqa / Visual question answering (task-specific models), papers=1): In museum exhibit VQA, domain fine-tuning excels at identifying specific attributes, whereas large vision-language models are better suited to historical context and deeper reasoning; their relative strengths vary by question type.\n  Transferable Mechanism: Domain supervision strengthens associations with exhibit attributes, while general-purpose models provide background knowledge and reasoning capabilities.\n- [retrieval-augmented-generation-I0144] (from retrieval-augmented-generation / Retrieval-augmented generation and retrieval-augmented language models, papers=3): In knowledge-enhanced vision-language pretraining, establishing correspondences between knowledge and image-text data, selecting useful knowledge, and adaptively fusing it can improve multimodal alignment with less pretraining data.\n  Transferable Mechanism: Knowledge-aware SSL and fusion of knowledge, visual, and textual representations.\n- [user-agency-algorithm-I0052] (from user-agency-algorithm / Filter bubbles, user agency and algorithmic experience, papers=1): Collecting users' expected ratings and certainty before consumption, covering both recommended and non-recommended items, can capture user beliefs that post-consumption ratings cannot reflect and provide a data foundation for studying how recommendations affect beliefs and choices.\n  Transferable Mechanism: Link pre-consumption expectations, recommendation exposure, and subsequent evaluations through embedded belief elicitation.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

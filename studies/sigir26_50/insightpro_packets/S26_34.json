@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Online conversion rate prediction faces a fundamental trade-off between label accuracy and data freshness because conversions often occur long after initial clicks. Existing method",
+  "cross_query": "Online conversion rate prediction faces a fundamental trade-off between label accuracy and data freshness because conversions often occur long after initial clicks. Existing method",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "ctr-prediction",
+      "name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "score": 1.0016,
+      "counts": {
+        "problems": 110,
+        "insights": 124,
+        "papers": 431,
+        "source_cards": 431
+      }
+    },
+    {
+      "id": "click-feedback-ltr",
+      "name": "Learning to rank from click feedback: debiasing and online learning",
+      "score": 0.9817,
+      "counts": {
+        "problems": 84,
+        "insights": 57,
+        "papers": 389,
+        "source_cards": 389
+      }
+    },
+    {
+      "id": "deep-active-learning",
+      "name": "Deep active learning",
+      "score": 0.8546,
+      "counts": {
+        "problems": 204,
+        "insights": 178,
+        "papers": 674,
+        "source_cards": 674
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "ctr-prediction-P0032",
+      "kind": "problem",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "Sparse multifield click-through rate and regression prediction struggle to automatically express sufficient and adaptive feature interactions; sparse supervision, restricted interaction orders, uniform capacity, and coupled representations cause effective cross-field dependencies to be omitted and noisy interactions to be included.",
+      "mechanism": "Sparse supervision limits identification of genuine interactions; uniform interaction orders, low-rank sharing, and representation coupling cause underfitting or excessive representation in local regions and allow incidental patterns to enter predictions; the lack of information exchange between parallel explicit and implicit branches further limits the use of complementary information.",
+      "scope": "Factorization machines, deep interaction models, and parallel explicit/implicit interaction models for sparse multifield recommendation, advertising click-through rate prediction, and regression prediction.",
+      "paper_count": 52,
+      "supporting_papers": [
+        19288,
+        36321,
+        36646,
+        36726,
+        36842,
+        37391,
+        37790,
+        43943
+      ]
+    },
+    {
+      "id": "ctr-prediction-P0026",
+      "kind": "problem",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "Behavior sequence click-through rate prediction struggles to extract candidate-specific, target-relevant interests from noisy historical behavior and heterogeneous attributes; mixed interests, interest evolution, stale behavior, attribute hierarchies, and infrequent relevant evidence interfere with one another.",
+      "mechanism": "Candidate-independent aggregation mixes multiple preferences; frequent repetitive behavior crowds out infrequent relevant evidence; multisession intentions and outdated behavior interfere with interest evolution estimation; flat attribute representations omit hierarchical dependencies, and supervision is lacking for the importance users assign to attributes.",
+      "scope": "CTR interest modeling for candidate ads, e-commerce search, and real-time multifield, attribute-bearing, temporally ordered behavior sequences, including fusion of long- and short-term interests.",
+      "paper_count": 45,
+      "supporting_papers": [
+        28595,
+        37507,
+        68610,
+        138173,
+        138969,
+        140156,
+        140646,
+        140661
+      ]
+    },
+    {
+      "id": "ctr-prediction-P0008",
+      "kind": "problem",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "Recommendation of dynamic content such as news struggles to accurately identify user interests from incomplete and continually changing behavior: long- and short-term signals, interest shifts, and incidental clicks are entangled, distorting judgments of personalized relevance.",
+      "mechanism": "Sparse or anonymous behavior limits historical associations, while timeliness and changes in supply exacerbate drift; fixed temporal assumptions and reliance on recent clicks can also overlook multiple interests or amplify weak associations.",
+      "scope": "Dynamic personalized recommendation of news and media, including long histories, short sessions, anonymous users, and rapidly changing candidate supply.",
+      "paper_count": 36,
+      "supporting_papers": [
+        19194,
+        37724,
+        41237,
+        43991,
+        59321,
+        60859,
+        61037,
+        72614
+      ]
+    },
+    {
+      "id": "ctr-prediction-P0048",
+      "kind": "problem",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "Click-through rate prediction in industrial real-time recommendation and advertising struggles to maintain and use continually growing user behavior sequences within online resource budgets: real-time updates of high-frequency histories amplify storage and inference costs, whereas reducing update frequency delays the incorporation of new interests into representations.",
+      "mechanism": "Long histories and high concurrency cause online storage access and attention/sequence modeling computation to grow linearly with sequence length; the same user's history is recomputed across multiple requests; large numbers of uninformative entries in exposure sequences incur costs without gains, and these three factors jointly exceed real-time latency and compute budgets.",
+      "scope": "Online serving of behavior sequences with lengths on the order of millions in industrial real-time CTR/ranking systems, covering recommendation and advertising.",
+      "paper_count": 26,
+      "supporting_papers": [
+        140271,
+        140395,
+        142775,
+        142912,
+        143014,
+        166831,
+        167180,
+        167194
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "ctr-prediction-I0014",
+      "kind": "insight",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "In personalized news recommendation, jointly strengthening content semantics and evidence of user interests can improve relevance prediction; text, knowledge associations, multisource context, behavioral preferences, and interests across time supply different complementary information, and dynamic fusion helps address interaction sparsity, but is constrained by data availability and diversity tradeoffs.",
+      "mechanism": "Fuse news content, user behavior, and context.",
+      "scope": "Personalized relevance prediction for news and news blog feeds.",
+      "paper_count": 46,
+      "supporting_papers": [
+        16954,
+        19194,
+        36147,
+        37724,
+        41237,
+        43927,
+        59321,
+        60859
+      ]
+    },
+    {
+      "id": "ctr-prediction-I0011",
+      "kind": "insight",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "Higher-order factorization machines and their neural extensions recursively reuse lower-order interaction results to avoid enumerating higher-order combinations, enabling efficient computation and training of higher-order interactions on high-dimensional sparse inputs.",
+      "mechanism": "Recursively reuse intermediate results of lower-order interactions.",
+      "scope": "Sparse feature interaction computation in higher-order FM and its neural extensions.",
+      "paper_count": 42,
+      "supporting_papers": [
+        19288,
+        36321,
+        36646,
+        37790,
+        90579,
+        137634,
+        137801,
+        138958
+      ]
+    },
+    {
+      "id": "ctr-prediction-I0024",
+      "kind": "insight",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "In historical-behavior-based CTR prediction, organizing interest evidence by candidate relevance, temporal stage, behavior type, and history length can reduce interference from irrelevant behaviors and conflicts in shared modeling; length conditioning helps accommodate both long and short histories but may increase inference costs.",
+      "mechanism": "Select, disentangle, and conditionally aggregate historical evidence.",
+      "scope": "Historical-behavior-based CTR prediction in advertising and recommendation.",
+      "paper_count": 39,
+      "supporting_papers": [
+        28595,
+        37507,
+        138969,
+        140156,
+        140306,
+        140661,
+        140955,
+        142985
+      ]
+    },
+    {
+      "id": "ctr-prediction-I0037",
+      "kind": "insight",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "In user modeling with long histories, retaining, transmitting, or encoding the full history per request increases storage, I/O, and online costs; compressed memory, retrieval of relevant segments, offline interest representations, or multi-anchor multiscale aggregation can preserve long-term patterns and reduce overhead, but require addressing online-offline consistency (HPMN, SIM, SDIM, LURM/SMEN)",
+      "mechanism": "Transform full-history processing into compressible, retrievable, and reusable user representations.",
+      "scope": "User response prediction, content recommendation, and general-purpose user representation learning with long histories and latency or computation budget constraints.",
+      "paper_count": 35,
+      "supporting_papers": [
+        140271,
+        140395,
+        140646,
+        142390,
+        142775,
+        142912,
+        143507,
+        166139
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "click-feedback-ltr-I0032",
+      "kind": "insight",
+      "unit": "click-feedback-ltr",
+      "unit_name": "Learning to rank from click feedback: debiasing and online learning",
+      "statement": "In post-click conversion rate (CVR) estimation, sample selection bias and conversion sparsity can be mitigated through joint learning over the entire impression space, multiple attribution labels, intent-anchor calibration, and privacy-preserving collaborative training (ESMM, Multi-Attribution Learning, HIPA-Net), while jointly considering attribution rules and feedback polarity.",
+      "mechanism": "Use the sequential relationships among impressions, clicks, and conversions and multiview supervision to estimate conversions over the entire space.",
+      "scope": "CVR prediction and conversion credit allocation where impressions, clicks, and conversions are sequentially dependent.",
+      "paper_count": 25,
+      "supporting_papers": [
+        75381,
+        140715,
+        141461,
+        142156,
+        143055,
+        143687,
+        165290,
+        165525
+      ]
+    },
+    {
+      "id": "knowledge-distillation-I0145",
+      "kind": "insight",
+      "unit": "knowledge-distillation",
+      "unit_name": "Knowledge distillation and compact student model construction",
+      "statement": "When teachers do not require backpropagation, interleaving teacher and student computations can reduce synchronization waits; delayed teacher updates balance parallel throughput and supervision freshness (TSPipe, FKD).",
+      "mechanism": "Schedule pipelines using dependency differences between teacher forward passes and student backward passes, and adjust teacher update delays.",
+      "scope": "Knowledge distillation and self-supervised teacher–student training systems; delayed updates require a trade-off between throughput and supervision freshness.",
+      "paper_count": 2,
+      "supporting_papers": [
+        87987,
+        321806
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-I0155",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "In interactive recommendation on food-delivery homepages, inferring real-time intent from natural clicks in the existing interface and dynamically inserting recommendations can improve clicks and conversions on inserted results and overall transaction value without adding a question-and-answer interface, but experiments have not isolated the contribution of the intent module.",
+      "mechanism": "Use natural homepage clicks as immediate feedback to dynamically generate and insert recommendations.",
+      "scope": "Real-time interactive recommendation on food-delivery homepages, with online A/B evidence; the contributions of the intent module and other components cannot be separated.",
+      "paper_count": 1,
+      "supporting_papers": [
+        169621
+      ]
+    },
+    {
+      "id": "mi-estimation-I0064",
+      "kind": "insight",
+      "unit": "mi-estimation",
+      "unit_name": "Mutual information and divergence estimation",
+      "statement": "In high-dimensional linear Gaussian regression, there is a fundamental trade-off between residual information encoding training noise and related information encoding the true parameters, which can be used to quantify overfitting and compare randomized estimators.",
+      "mechanism": "Construct a bottleneck objective between related information and residual information and analyze the trade-off using Gaussian formulas.",
+      "scope": "High-dimensional linear Gaussian regression with fixed design and random effects, and randomized estimators.",
+      "paper_count": 1,
+      "supporting_papers": [
+        181748
+      ]
+    },
+    {
+      "id": "adversarial-online-learning-I0021",
+      "kind": "insight",
+      "unit": "adversarial-online-learning",
+      "unit_name": "Adversarial online learning and adaptive regret",
+      "statement": "For specific martingale processes, pathwise regret bounds can be converted into high-probability and expectation tail bounds for cumulative deviations, and vice versa.",
+      "mechanism": "It establishes conversions between the bounds through sequential symmetrization, martingale reduction, tail integration, and minimax arguments.",
+      "scope": "Data-dependent online prediction and corresponding Banach-space-valued martingales.",
+      "paper_count": 1,
+      "supporting_papers": [
+        73958
+      ]
+    },
+    {
+      "id": "face-recognition-embedding-I0057",
+      "kind": "insight",
+      "unit": "face-recognition-embedding",
+      "unit_name": "Face recognition embeddings and identity-consistent synthetic data",
+      "statement": "Group fairness in face recognition can be improved through target-domain adaptation, group-adaptive constraints, post-processing of embeddings, or disentangling identity from demographic factors; gains depend on group labels and target data and often involve a trade-off between accuracy and fairness (IMAN, GAC, DebFace).",
+      "mechanism": "Adjust group feature distributions, within-class compactness, or classification and error-rate constraints, while suppressing statistical dependence between identity representations and demographic attributes.",
+      "scope": "Cross-race recognition, binary-gender verification, and joint estimation of identity, gender, age, and race; requires target data and group information, may sacrifice accuracy, and is not equivalent to individual fairness.",
+      "paper_count": 7,
+      "supporting_papers": [
+        51257,
+        57438,
+        87525,
+        325420,
+        333440,
+        333640,
+        349106
+      ]
+    },
+    {
+      "id": "codec-encoder-speedup-I0034",
+      "kind": "insight",
+      "unit": "codec-encoder-speedup",
+      "unit_name": "Fast encoding decisions and encoder complexity optimization within hybrid video coding frameworks",
+      "statement": "HEVC merge prediction can make small corrections around existing motion predictions and compactly code motion differences, improving the trade-off between prediction accuracy and motion-signaling bitrate (MAMM, CMVP).",
+      "mechanism": "Search for high-probability motion corrections and compress signaling using motion-difference statistics.",
+      "scope": "HEVC merge prediction, particularly for regions with uniform motion.",
+      "paper_count": 2,
+      "supporting_papers": [
+        21334,
+        25360
+      ]
+    },
+    {
+      "id": "multi-label-classification-I0150",
+      "kind": "insight",
+      "unit": "multi-label-classification",
+      "unit_name": "Multi-label and extreme multi-label classification",
+      "statement": "In joint prediction of advertising clicks and conversions, decomposing user preferences into multiple facets and sharing experts for related behaviors can balance matching efficiency and predictive performance; gains depend on the presence of shareable information across objectives.",
+      "mechanism": "An objective-controlled mixture of virtual-kernel experts enables preference decomposition and sharing.",
+      "scope": "Joint advertising click and conversion prediction; gains are limited when objectives lack shared behavioral information.",
+      "paper_count": 1,
+      "supporting_papers": [
+        279187
+      ]
+    },
+    {
+      "id": "learning-auctions-pricing-I0324",
+      "kind": "insight",
+      "unit": "learning-auctions-pricing",
+      "unit_name": "Learning in auctions, pricing and network diffusion mechanisms",
+      "statement": "Separating conversion objectives from actual billing events can weaken manipulation through underreporting off-site conversions; whether the platform increases revenue depends on advertiser participation elasticity.",
+      "mechanism": "Use a mechanism that separates click-based billing from conversion optimization.",
+      "scope": "OCPC second-price advertising auctions with off-site conversion reporting.",
+      "paper_count": 1,
+      "supporting_papers": [
+        278274
+      ]
+    },
+    {
+      "id": "voice-source-pitch-I0061",
+      "kind": "insight",
+      "unit": "voice-source-pitch",
+      "unit_name": "Voice source analysis: glottal modeling, glottal closure instants and fundamental frequency estimation",
+      "statement": "In pitch modeling of moderately inharmonic signals, a constrained harmonic approximation may have lower mean squared error (MSE) than a correct but unstructured model; this holds when the variance reduction from parameter constraints exceeds the misspecification bias.",
+      "mechanism": "A shared fundamental-frequency constraint reduces the number of free parameters and estimation variance, with a pseudo-true fundamental frequency and a misspecification lower bound characterizing the trade-off between variance gains and bias.",
+      "scope": "Moderately inharmonic signals under additive white Gaussian noise and large-sample asymptotic conditions; this is not guaranteed for strongly inharmonic signals or small samples, and the objective is the statistical trade-off of model misspecification.",
+      "paper_count": 2,
+      "supporting_papers": [
+        29640,
+        30781
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "19288",
+      "title": "FINT: Field-Aware Interaction Neural Network for Click-Through Rate Prediction",
+      "year": 2022,
+      "arxiv": "2107.01999",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/19288",
+      "read_depth": "abstract",
+      "abstract_excerpt": "As a critical component for online advertising and marking, click-through rate (CTR) prediction has draw lots of attentions from both industry and academia field. Recently, the deep learning has become the mainstream methodological choice for CTR. Despite of sustainable efforts have been made, existing approaches still pose several challenges. On the one hand, high-order interaction between the features is under-expl"
+    },
+    {
+      "paper_id": "36321",
+      "title": "Deep Learning for Click-Through Rate Estimation",
+      "year": 2021,
+      "arxiv": "2104.10584",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36321",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Click-through rate (CTR) estimation plays as a core function module in various personalized online services, including online advertising, recommender systems, and web search etc. From 2015, the success of deep learning started to benefit CTR estimation performance and now deep CTR models have been widely applied in many industrial platforms. In this survey, we provide a comprehensive review of deep learning models f"
+    },
+    {
+      "paper_id": "36646",
+      "title": "DeepFM: A Factorization-Machine based Neural Network for CTR Prediction",
+      "year": 2017,
+      "arxiv": "1703.04247",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36646",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Learning sophisticated feature interactions behind user behaviors is critical in maximizing CTR for recommender systems. Despite great progress, existing methods seem to have a strong bias towards low- or high-order interactions, or require expertise feature engineering. In this paper, we show that it is possible to derive an end-to-end learning model that emphasizes both low- and high-order feature interactions. The"
+    },
+    {
+      "paper_id": "36726",
+      "title": "Locally Linear Factorization Machines",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36726",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Factorization Machines (FMs) are a widely used method for efficiently using high-order feature interactions in classification and regression tasks. Unfortunately, despite increasing interests in FMs, existing work only considers high order information of the input features which limits their capacities in non-linear problems and fails to capture the underlying structures of more complex data. In this work, we present"
+    },
+    {
+      "paper_id": "36842",
+      "title": "Attentional Factorization Machines: Learning the Weight of Feature Interactions via Attention Networks",
+      "year": 2017,
+      "arxiv": "1708.04617",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36842",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Factorization Machines (FMs) are a supervised learning approach that enhances the linear regression model by incorporating the second-order feature interactions. Despite effectiveness, FM can be hindered by its modelling of all feature interactions with the same weight, as not all feature interactions are equally useful and predictive. For example, the interactions with useless features may even introduce noises and "
+    },
+    {
+      "paper_id": "37391",
+      "title": "An Input-aware Factorization Machine for Sparse Prediction",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37391",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Factorization machines (FMs) are a class of general predictors working effectively with sparse data, which represents features using factorized parameters and weights. However, the accuracy of FMs can be adversely affected by the fixed representation trained for each feature, as the same feature is usually not equally predictive and useful in different instances. In fact, the inaccurate representation of features may"
+    },
+    {
+      "paper_id": "37790",
+      "title": "InteractionNN: A Neural Network for Learning Hidden Features in Sparse Prediction",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37790",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In this paper, we present a neural network (InteractionNN) for sparse predictive analysis where hidden features of sparse data can be learned by multilevel feature interaction. To characterize multilevel interaction of features, InteractionNN consists of three modules, namely, nonlinear interaction pooling, layer-lossing, and embedding. Nonlinear interaction pooling (NI pooling) is a hierarchical structure and, by sh"
+    },
+    {
+      "paper_id": "43943",
+      "title": "A Dual Input-aware Factorization Machine for CTR Prediction",
+      "year": 2020,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/43943",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Factorization Machines (FMs) refer to a class of general predictors working with real valued feature vectors, which are well-known for their ability to estimate model parameters under significant sparsity and have found successful applications in many areas such as the click-through rate (CTR) prediction. However, standard FMs only produce a single fixed representation for each feature across different input instance"
+    },
+    {
+      "paper_id": "28595",
+      "title": "Attentive Item2vec: Neural Attentive User Representations",
+      "year": 2020,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/28595",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Factorization methods for recommender systems tend to represent users as a single latent vector. However, user behavior and interests may change in the context of the recommendations that are presented to the user. For example, in the case of movie recommendations, it is usually true that earlier user data is less informative than more recent data. However, it is possible that a certain early movie may become suddenl"
+    },
+    {
+      "paper_id": "37507",
+      "title": "Deep Session Interest Network for Click-Through Rate Prediction",
+      "year": 2019,
+      "arxiv": "1905.06482",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37507",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Click-Through Rate (CTR) prediction plays an important role in many industrial applications, such as online advertising and recommender systems. How to capture users' dynamic and evolving interests from their behavior sequences remains a continuous research topic in the CTR prediction. However, most existing studies overlook the intrinsic structure of the sequences: the sequences are composed of sessions, where sessi"
+    },
+    {
+      "paper_id": "68610",
+      "title": "H ier D iffuse: Progressive Diffusion for Robust Interest Fusion in CTR Prediction",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/68610",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Modern recommendation systems grapple with reconciling users' enduring preferences with transient interests, particularly in click-through rate (CTR) prediction. Existing approaches inadequately fuse long-term behavioral profiles (e.g., aggregated purchase trends) and short-term interaction sequences (e.g., real-time clicks), suffering from representational misalignment and noise in transient signals. We propose Hier"
+    },
+    {
+      "paper_id": "138173",
+      "title": "Popularity-Enhanced News Recommendation with Multi-View Interest Representation",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/138173",
+      "read_depth": "abstract",
+      "abstract_excerpt": "News recommendation is of vital importance to alleviating in-formation overload. Recent research shows that precise modeling of news content and user interests become critical for news rec-ommendation. Existing methods usually utilize information such as news title, abstract, entities to predict Click Through Rate(CTR) or add some auxiliary tasks to a multi-task learning framework. However, none of them directly cons"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Online+conversion+rate+prediction+faces+a+fundamental+trade-off+between+label+accuracy+and+data+freshness+because+conversions+often+occur+long+after+initial+clicks.+Existing+method&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/ctr-prediction/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Online+conversion+rate+prediction+faces+a+fundamental+trade-off+between+label+accuracy+and+data+freshness+because+conversions+often+occur+long+after+initial+clicks.+Existing+method&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "56db30f23578beccf2a966b23c551cf0003ca35b1059ace146d3a83bfaee0eeb",
+  "fetched_at": "2026-12-20T05:26:51.805960+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Online conversion rate prediction faces a fundamental trade-off between label accuracy and data freshness because conversions often occur long after initial clicks. Existing method\n- Primary Domain(s): ctr-prediction (Click-through and conversion rate prediction: feature interaction and target interest modeling), click-feedback-ltr (Learning to rank from click feedback: debiasing and online learning), deep-active-learning (Deep active learning)\n- Packet SHA-256: 56db30f23578beccf2a966b23c551cf0003ca35b1059ace146d3a83bfaee0eeb\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [ctr-prediction-P0032] (ctr-prediction, papers=52): Sparse multifield click-through rate and regression prediction struggle to automatically express sufficient and adaptive feature interactions; sparse supervision, restricted interaction orders, uniform capacity, and coupled representations cause effective cross-field dependencies to be omitted and noisy interactions to be included.\n  Obstacle/Mechanism: Sparse supervision limits identification of genuine interactions; uniform interaction orders, low-rank sharing, and representation coupling cause underfitting or excessive representation in local regions and allow incidental patterns to enter predictions; the lack of information exchange between parallel explicit and implicit branches further limits the use of complementary information.\n- [ctr-prediction-P0026] (ctr-prediction, papers=45): Behavior sequence click-through rate prediction struggles to extract candidate-specific, target-relevant interests from noisy historical behavior and heterogeneous attributes; mixed interests, interest evolution, stale behavior, attribute hierarchies, and infrequent relevant evidence interfere with one another.\n  Obstacle/Mechanism: Candidate-independent aggregation mixes multiple preferences; frequent repetitive behavior crowds out infrequent relevant evidence; multisession intentions and outdated behavior interfere with interest evolution estimation; flat attribute representations omit hierarchical dependencies, and supervision is lacking for the importance users assign to attributes.\n- [ctr-prediction-P0008] (ctr-prediction, papers=36): Recommendation of dynamic content such as news struggles to accurately identify user interests from incomplete and continually changing behavior: long- and short-term signals, interest shifts, and incidental clicks are entangled, distorting judgments of personalized relevance.\n  Obstacle/Mechanism: Sparse or anonymous behavior limits historical associations, while timeliness and changes in supply exacerbate drift; fixed temporal assumptions and reliance on recent clicks can also overlook multiple interests or amplify weak associations.\n- [ctr-prediction-P0048] (ctr-prediction, papers=26): Click-through rate prediction in industrial real-time recommendation and advertising struggles to maintain and use continually growing user behavior sequences within online resource budgets: real-time updates of high-frequency histories amplify storage and inference costs, whereas reducing update frequency delays the incorporation of new interests into representations.\n  Obstacle/Mechanism: Long histories and high concurrency cause online storage access and attention/sequence modeling computation to grow linearly with sequence length; the same user's history is recomputed across multiple requests; large numbers of uninformative entries in exposure sequences incur costs without gains, and these three factors jointly exceed real-time latency and compute budgets.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [click-feedback-ltr-I0032] (from click-feedback-ltr / Learning to rank from click feedback: debiasing and online learning, papers=25): In post-click conversion rate (CVR) estimation, sample selection bias and conversion sparsity can be mitigated through joint learning over the entire impression space, multiple attribution labels, intent-anchor calibration, and privacy-preserving collaborative training (ESMM, Multi-Attribution Learning, HIPA-Net), while jointly considering attribution rules and feedback polarity.\n  Transferable Mechanism: Use the sequential relationships among impressions, clicks, and conversions and multiview supervision to estimate conversions over the entire space.\n- [knowledge-distillation-I0145] (from knowledge-distillation / Knowledge distillation and compact student model construction, papers=2): When teachers do not require backpropagation, interleaving teacher and student computations can reduce synchronization waits; delayed teacher updates balance parallel throughput and supervision freshness (TSPipe, FKD).\n  Transferable Mechanism: Schedule pipelines using dependency differences between teacher forward passes and student backward passes, and adjust teacher update delays.\n- [sequential-user-modeling-I0155] (from sequential-user-modeling / Sequential recommendation and user behavior representation learning, papers=1): In interactive recommendation on food-delivery homepages, inferring real-time intent from natural clicks in the existing interface and dynamically inserting recommendations can improve clicks and conversions on inserted results and overall transaction value without adding a question-and-answer interface, but experiments have not isolated the contribution of the intent module.\n  Transferable Mechanism: Use natural homepage clicks as immediate feedback to dynamically generate and insert recommendations.\n- [mi-estimation-I0064] (from mi-estimation / Mutual information and divergence estimation, papers=1): In high-dimensional linear Gaussian regression, there is a fundamental trade-off between residual information encoding training noise and related information encoding the true parameters, which can be used to quantify overfitting and compare randomized estimators.\n  Transferable Mechanism: Construct a bottleneck objective between related information and residual information and analyze the trade-off using Gaussian formulas.\n- [adversarial-online-learning-I0021] (from adversarial-online-learning / Adversarial online learning and adaptive regret, papers=1): For specific martingale processes, pathwise regret bounds can be converted into high-probability and expectation tail bounds for cumulative deviations, and vice versa.\n  Transferable Mechanism: It establishes conversions between the bounds through sequential symmetrization, martingale reduction, tail integration, and minimax arguments.\n- [face-recognition-embedding-I0057] (from face-recognition-embedding / Face recognition embeddings and identity-consistent synthetic data, papers=7): Group fairness in face recognition can be improved through target-domain adaptation, group-adaptive constraints, post-processing of embeddings, or disentangling identity from demographic factors; gains depend on group labels and target data and often involve a trade-off between accuracy and fairness (IMAN, GAC, DebFace).\n  Transferable Mechanism: Adjust group feature distributions, within-class compactness, or classification and error-rate constraints, while suppressing statistical dependence between identity representations and demographic attributes.\n- [codec-encoder-speedup-I0034] (from codec-encoder-speedup / Fast encoding decisions and encoder complexity optimization within hybrid video coding frameworks, papers=2): HEVC merge prediction can make small corrections around existing motion predictions and compactly code motion differences, improving the trade-off between prediction accuracy and motion-signaling bitrate (MAMM, CMVP).\n  Transferable Mechanism: Search for high-probability motion corrections and compress signaling using motion-difference statistics.\n- [multi-label-classification-I0150] (from multi-label-classification / Multi-label and extreme multi-label classification, papers=1): In joint prediction of advertising clicks and conversions, decomposing user preferences into multiple facets and sharing experts for related behaviors can balance matching efficiency and predictive performance; gains depend on the presence of shareable information across objectives.\n  Transferable Mechanism: An objective-controlled mixture of virtual-kernel experts enables preference decomposition and sharing.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

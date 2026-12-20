@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Iterative deep-research agents issue open-ended search queries to gather evidence for complex questions, yet most evaluations rely on opaque web search APIs that obscure how establ",
+  "cross_query": "Iterative deep-research agents issue open-ended search queries to gather evidence for complex questions, yet most evaluations rely on opaque web search APIs that obscure how establ",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "ontology-rule-query-answering",
+      "name": "Ontology- and rule-mediated query answering / complex logical queries over knowledge graphs",
+      "score": 1.0003,
+      "counts": {
+        "problems": 186,
+        "insights": 169,
+        "papers": 378,
+        "source_cards": 376
+      }
+    },
+    {
+      "id": "query-intent-personal-search",
+      "name": "Search query understanding and personalized search / answer ranking and similar-question retrieval in community question answering",
+      "score": 0.9122,
+      "counts": {
+        "problems": 29,
+        "insights": 20,
+        "papers": 160,
+        "source_cards": 160
+      }
+    },
+    {
+      "id": "retrieval-augmented-generation",
+      "name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "score": 0.8895,
+      "counts": {
+        "problems": 200,
+        "insights": 159,
+        "papers": 1273,
+        "source_cards": 1273
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "ontology-rule-query-answering-P0153",
+      "kind": "problem",
+      "unit": "ontology-rule-query-answering",
+      "unit_name": "Ontology- and rule-mediated query answering / complex logical queries over knowledge graphs",
+      "statement": "Neural complex queries over incomplete knowledge graphs struggle to reconcile predictive accuracy with logical consistency because answer-set representations, scoring, and logical operators are misaligned, and errors propagate through composed operations.",
+      "mechanism": "Concentrated representations struggle to cover multimodal answer sets, geometric representations may not be closed under complementation, and scoring mismatches and logical deviations of operators further propagate through composition.",
+      "scope": "Neural complex queries involving multiple hops, intersection, union, and negation over incomplete knowledge graphs; the bottleneck of closure under complementation applies particularly to geometric query embeddings.",
+      "paper_count": 19,
+      "supporting_papers": [
+        3866,
+        27156,
+        63875,
+        64022,
+        164238,
+        172787,
+        181169,
+        193685
+      ]
+    },
+    {
+      "id": "ontology-rule-query-answering-P0054",
+      "kind": "problem",
+      "unit": "ontology-rule-query-answering",
+      "unit_name": "Ontology- and rule-mediated query answering / complex logical queries over knowledge graphs",
+      "statement": "Neural complex querying over incomplete knowledge graphs struggles to scale to large graphs because unobserved edges, multiple variables, and path intersections require joint evaluation, while enumerating potential structures amplifies time and space costs.",
+      "mechanism": "Multiple hops, multiple variables, and intersections require searching for and combining potential facts, with computational and storage requirements growing with graph and query size.",
+      "scope": "Neural complex querying over incomplete knowledge graphs.",
+      "paper_count": 15,
+      "supporting_papers": [
+        39626,
+        72816,
+        87578,
+        95068,
+        142703,
+        173117,
+        185226,
+        242631
+      ]
+    },
+    {
+      "id": "ontology-rule-query-answering-P0013",
+      "kind": "problem",
+      "unit": "ontology-rule-query-answering",
+      "unit_name": "Ontology- and rule-mediated query answering / complex logical queries over knowledge graphs",
+      "statement": "Inconsistent ontology-based data access struggles to balance query-answer trustworthiness, information preservation, and evaluation efficiency because classical entailment degenerates in the presence of contradictions, while repair granularity, fact preferences, and cross-repair aggregation jointly determine answer semantics and computational costs.",
+      "mechanism": "Contradictions cause explosion in classical entailment; conflicts may arise from data, propagation through mappings, or unreliable rules, so repairing data alone is insufficient. Repair objects, rule-subset selection, preferences, and cross-repair aggregation conditions jointly determine acceptable answer sets and introduce a combinatorial search burden.",
+      "scope": "Inconsistency-tolerant query answering and repair semantics for inconsistent knowledge bases, OBDA with mappings, and reliable databases with normal existential rules.",
+      "paper_count": 14,
+      "supporting_papers": [
+        40946,
+        40962,
+        40973,
+        40981,
+        311493,
+        311636,
+        311682,
+        311765
+      ]
+    },
+    {
+      "id": "ontology-rule-query-answering-P0051",
+      "kind": "problem",
+      "unit": "ontology-rule-query-answering",
+      "unit_name": "Ontology- and rule-mediated query answering / complex logical queries over knowledge graphs",
+      "statement": "Eliminating concepts or roles from expressive description logic ontologies struggles to preserve all consequences over the remaining vocabulary because complex constructs create deep semantic dependencies between the symbols to be eliminated and the retained signature.",
+      "mechanism": "Number restrictions, nominals, role inclusions, and instance facts are intertwined, so eliminating symbols may also destroy inferences over the retained vocabulary.",
+      "scope": "Concept and role forgetting and uniform interpolation in description logics, distinguished by logical fragment, ABox requirements, and requirements on auxiliary symbols.",
+      "paper_count": 10,
+      "supporting_papers": [
+        36595,
+        40982,
+        139771,
+        142860,
+        143568,
+        143698,
+        374455,
+        375877
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "ontology-rule-query-answering-I0056",
+      "kind": "insight",
+      "unit": "ontology-rule-query-answering",
+      "unit_name": "Ontology- and rule-mediated query answering / complex logical queries over knowledge graphs",
+      "statement": "For complex logical queries over incomplete triple-based knowledge graphs, answer rankings can be learned by composing projection and set operations, logic-aware fine-tuning can correct semantic distortions in language models, and similarity constraints on variables can incorporate user preferences; all approaches depend on reliable encoding of query logic (GQE, BetaE, Query2Box, SCORE).",
+      "mechanism": "Map relations and logical structure to learnable representations, train answer prediction using compositional operators or logical constraints, and optionally introduce preferences through score reweighting.",
+      "scope": "Complex logical query prediction over incomplete triple-based knowledge graphs, including queries with similarity preferences; this does not directly cover temporal, n-ary, or numeric extensions.",
+      "paper_count": 44,
+      "supporting_papers": [
+        3866,
+        27156,
+        39626,
+        42642,
+        63875,
+        64022,
+        72816,
+        87578
+      ]
+    },
+    {
+      "id": "ontology-rule-query-answering-I0135",
+      "kind": "insight",
+      "unit": "ontology-rule-query-answering",
+      "unit_name": "Ontology- and rule-mediated query answering / complex logical queries over knowledge graphs",
+      "statement": "The decidability and complexity of DatalogMTL reasoning depend on the time domain, negation semantics, existential quantification, and recursive fragment: stable-model negation over the rationals may be undecidable, the integer domain can reach EXPSPACE, and restricted propagation fragments have lower complexity; finite materializability and incremental maintenance make forward-chaining and stream reasoning practical.",
+      "mechanism": "Control infinite unfolding by restricting the time domain, propagation direction, and value invention in existential rules, and reduce recomputation through finite materialization, window reclamation, and periodicity detection.",
+      "scope": "DatalogMTL and its extensions with negation, existential quantification (uniform semantics and weak acyclicity), and bounded programs, as well as negation-free stream reasoning; stronger fragments such as guarded programs may remain undecidable.",
+      "paper_count": 18,
+      "supporting_papers": [
+        37444,
+        37449,
+        43775,
+        44653,
+        141351,
+        311242,
+        311243,
+        311546
+      ]
+    },
+    {
+      "id": "ontology-rule-query-answering-I0016",
+      "kind": "insight",
+      "unit": "ontology-rule-query-answering",
+      "unit_name": "Ontology- and rule-mediated query answering / complex logical queries over knowledge graphs",
+      "statement": "Inconsistent ontology data and rule knowledge bases can yield consistent answers by generating and filtering consistent repairs and then aggregating query results; optimal ABox repairs can also be performed from EL to Horn-SROIQ to eliminate unwanted entailments while preserving as many remaining entailments as possible; complexity and termination depend on rule fragments and repair preferences (Modifier-Strategy, optimal repairs).",
+      "mechanism": "Generate consistent candidate ABoxes or rule subsets, filter them according to preferences, repair modifiers, and semantics, and then aggregate using strategies such as AR, or optimize the retained consequences subject to blocking specified entailments.",
+      "scope": "Ontology querying and ABox repair where the TBox is reliable but the ABox or rules may be inconsistent; complexity varies with rule classes, repair primitives, and aggregation strategies, and does not cover abductive tasks that introduce new hypotheses.",
+      "paper_count": 16,
+      "supporting_papers": [
+        40962,
+        40973,
+        40981,
+        42716,
+        311442,
+        311493,
+        311636,
+        311682
+      ]
+    },
+    {
+      "id": "ontology-rule-query-answering-I0036",
+      "kind": "insight",
+      "unit": "ontology-rule-query-answering",
+      "unit_name": "Ontology- and rule-mediated query answering / complex logical queries over knowledge graphs",
+      "statement": "Forgetting and view generation in description logics both eliminate specified symbols while preserving consequences over the remaining vocabulary, but solvability, completeness, and efficiency depend on the language and the objects eliminated.",
+      "mechanism": "Eliminate concepts or roles through Ackermann elimination, uniform interpolation, and goal-directed processing.",
+      "scope": "Role or concept forgetting and TBox view generation in description logics; guarantees vary across logical fragments.",
+      "paper_count": 8,
+      "supporting_papers": [
+        36595,
+        40982,
+        139771,
+        142860,
+        143568,
+        143698,
+        374455,
+        375877
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "table-reasoning-understanding-I0006",
+      "kind": "insight",
+      "unit": "table-reasoning-understanding",
+      "unit_name": "Table understanding, structure encoding and multi-step reasoning",
+      "statement": "In surveys of web tables and LLM research on tables, organizing methods by task dependencies or underlying techniques can connect extraction, interpretation, retrieval, question answering, and augmentation, revealing how upstream capabilities support applications and how different techniques cover tasks.",
+      "mechanism": "Task input-output relationships and technical taxonomies are used to establish a research map.",
+      "scope": "Taxonomic integration of web-table and LLM research on tables; the taxonomy itself is not evidence of performance improvement.",
+      "paper_count": 2,
+      "supporting_papers": [
+        139702,
+        166292
+      ]
+    },
+    {
+      "id": "agent-env-benchmark-I0081",
+      "kind": "insight",
+      "unit": "agent-env-benchmark",
+      "unit_name": "Realistic-environment evaluation of LLM agents",
+      "statement": "Open-web research agents must be evaluated through retrieval and synthesis of real evidence from multiple sources: recent events, cross-source consistency, and verifiable source attribution can rule out parametric memory and single-source shortcuts, while exhaustive entity aggregation can also expose omissions (iAgentBench, LiveNewsBench, WideSearch, FinSearchComp).",
+      "mechanism": "Use questions outside the training data or with a fixed temporal cutoff to require external retrieval, construct cross-source dependencies, and verify evidence attribution, source conflicts, timeliness, and numerical tolerances.",
+      "scope": "Retrieval and synthesis using open webpages and domain tools; excludes trajectory generation within a provided document collection or cross-modal memory tasks.",
+      "paper_count": 14,
+      "supporting_papers": [
+        100630,
+        101093,
+        168712,
+        170371,
+        170373,
+        191985,
+        200102,
+        202119
+      ]
+    },
+    {
+      "id": "latent-model-generalization-I0314",
+      "kind": "insight",
+      "unit": "latent-model-generalization",
+      "unit_name": "Behavior-equivalent latent model representations, latent-space planning and zero-shot generalization",
+      "statement": "In reinforcement learning for research agents using web tools, concentrating update weights on highly uncertain planning steps and complex, efficient successful trajectories can improve long-horizon planning, but gains depend on identifying planning tokens and judging trajectory quality.",
+      "mechanism": "Augment advantages using planning token entropy, upweight complex and efficient successful trajectories, and constrain updates through advantage clipping.",
+      "scope": "Open-domain question answering, web search, and browsing; limited to Qwen2.5-7B-Instruct and 48 steps of reinforcement learning, with rewards dependent on a strong LLM judge.",
+      "paper_count": 1,
+      "supporting_papers": [
+        239975
+      ]
+    },
+    {
+      "id": "style-translation-colorization-I0249",
+      "kind": "insight",
+      "unit": "style-translation-colorization",
+      "unit_name": "Style transfer, image translation and colorization (including style representation and attribution)",
+      "statement": "Open-ended video stylization can progressively translate vague textual intent into shot-level control through shot-level content parsing, hierarchical style model search, and a multimodal reflection loop, and iteratively adjust complex transition effects after generation.",
+      "mechanism": "Reduce transition complexity through shot decomposition, select style models through hierarchical search, and drive iterative generation with multimodal scoring.",
+      "scope": "Video stylization driven by open-ended textual intent, focusing on intent parsing, shot-level control, and iterative transition adjustment.",
+      "paper_count": 1,
+      "supporting_papers": [
+        348119
+      ]
+    },
+    {
+      "id": "agentic-rl-I0107",
+      "kind": "insight",
+      "unit": "agentic-rl",
+      "unit_name": "Multi-turn agentic reinforcement learning and long-horizon decision making",
+      "statement": "Personalization can span retrieval, planning, execution, and generation in RAG and agents; incorporating user profiles, requirement clarification, and feedback into the processing pipeline can better align responses with intent, but effectiveness depends on profile and interaction quality.",
+      "mechanism": "Injecting user profiles and preferences at each processing stage and using feedback to optimize retrieval, planning, and generation.",
+      "scope": "Personalized RAG, LLM agents, and open-ended deep research.",
+      "paper_count": 7,
+      "supporting_papers": [
+        97772,
+        100218,
+        102003,
+        142353,
+        170353,
+        170382,
+        170746
+      ]
+    },
+    {
+      "id": "misinformation-detection-I0014",
+      "kind": "insight",
+      "unit": "misinformation-detection",
+      "unit_name": "Misinformation and rumor detection",
+      "statement": "Health information search may cause actual harm, but existing research still lacks complete causal evidence for how misinformation is transformed into specific health consequences through judgment and decision-making.",
+      "mechanism": "False health information may affect judgment and decisions, but the intermediate causal chain has not yet been verified.",
+      "scope": "Health information retrieval through search engines and potential health harms.",
+      "paper_count": 1,
+      "supporting_papers": [
+        166067
+      ]
+    },
+    {
+      "id": "ai-scientist-I0068",
+      "kind": "insight",
+      "unit": "ai-scientist",
+      "unit_name": "AI scientists: automated research and data-driven discovery",
+      "statement": "Evaluation of LLM scientific research capabilities should cover multiple cognitive levels and combine static, dynamic, and open-ended tasks; generating updatable questions based on scientific principles helps reduce leakage from fixed question banks.",
+      "mechanism": "Organize calculation, analysis, evaluation, and creation tasks by cognitive level, combining dynamic generation, objective scoring, and expert scoring.",
+      "scope": "Comprehensive evaluation of multidisciplinary scientific research capabilities; disciplinary and task coverage remain limited, and this does not replace specialized evaluations.",
+      "paper_count": 8,
+      "supporting_papers": [
+        188439,
+        191049,
+        240722,
+        253542,
+        255318,
+        257906,
+        412110,
+        427691
+      ]
+    },
+    {
+      "id": "gui-agent-I0073",
+      "kind": "insight",
+      "unit": "gui-agent",
+      "unit_name": "GUI/web/computer-use agents",
+      "statement": "In applications with stable or extensible APIs, replacing lengthy UI interactions with high-level tool interfaces can reduce operation steps, visual localization, and cognitive load while maintaining comparable accuracy; benefits depend on interface coverage, permissions, and stability.",
+      "mechanism": "Abstract multi-step interface actions into structured tool calls, reducing intermediate state transitions and pixel-level execution.",
+      "scope": "Web, desktop, and application automation with stable APIs or extensible tool interfaces; uncovered functionality still requires GUI interaction.",
+      "paper_count": 7,
+      "supporting_papers": [
+        101813,
+        198823,
+        201711,
+        232549,
+        234711,
+        255354,
+        257780
+      ]
+    },
+    {
+      "id": "kg-grounded-qa-I0033",
+      "kind": "insight",
+      "unit": "kg-grounded-qa",
+      "unit_name": "Knowledge graph question answering and knowledge-graph-enhanced language models",
+      "statement": "In complex factual question answering over the open web, decomposing decomposable questions into simple subquestions, separately retrieving and reading-comprehending them, and then solving them through compositional operations is usually more accurate than answering the original question directly, but depends on decomposable structure and expressible compositional relations.",
+      "mechanism": "A computation tree organizes subquestion retrieval, reading comprehension, and answer composition.",
+      "scope": "Complex question answering in which subquestions can be solved through web search and compositional relations can be expressed by supported operations.",
+      "paper_count": 3,
+      "supporting_papers": [
+        2588,
+        4140,
+        166161
+      ]
+    },
+    {
+      "id": "legal-judgment-prediction-I0073",
+      "kind": "insight",
+      "unit": "legal-judgment-prediction",
+      "unit_name": "Legal judgment prediction and legal NLP",
+      "statement": "Open-domain content moderation can iteratively search, integrate, and index policy rules from brief specifications, producing structured safety policies with more complete coverage that are easier for models to execute.",
+      "mechanism": "The rule system is constructed through policy-gap search, self-critique, deduplication, and conflict resolution.",
+      "scope": "Open-domain content moderation policy construction, relying on public guidelines and long-context parsing capabilities.",
+      "paper_count": 1,
+      "supporting_papers": [
+        164922
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "3866",
+      "title": "Q uery2 P articles: Knowledge Graph Reasoning with Particle Embeddings",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3866",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Answering complex logical queries on incomplete knowledge graphs (KGs) with missing edges is a fundamental and important task for knowledge graph reasoning. The query embedding method is proposed to answer these queries by jointly encoding queries and entities to the same embedding space. Then the answer entities are selected according to the similarities between the entity embeddings and the query embedding. As the "
+    },
+    {
+      "paper_id": "27156",
+      "title": "Implicit and Explicit Rule Injection for Complex Query Answering over Knowledge Graphs",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/27156",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Complex Query Answering over incomplete knowledge graphs is a fundamental yet challenging task. Existing methods based on a pretrained knowledge graph embedding model have achieved good performance. However, they ignore logical rules. Logical rules, as part of the conceptual layer in knowledge graphs, contain rich background information that enhances logical reasoning and improves the performance of models. To addres"
+    },
+    {
+      "paper_id": "63875",
+      "title": "G amma E : Gamma Embeddings for Logical Queries on Knowledge Graphs",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/63875",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Embedding knowledge graphs (KGs) for multi-hop logical reasoning is a challenging problem due to massive and complicated structures in many KGs. Recently, many promising works projected entities and queries into a geometric space to efficiently find answers. However, it remains challenging to model the negation and union operator. The negation operator has no strict boundaries, which generates overlapped embeddings a"
+    },
+    {
+      "paper_id": "64022",
+      "title": "Neural-based Mixture Probabilistic Query Embedding for Answering FOL queries on Knowledge Graphs",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/64022",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Query embedding (QE)---which aims to embed entities and first-order logical (FOL) queries in a vector space, has shown great power in answering FOL queries on knowledge graphs (KGs). Existing QE methods divide a complex query into a sequence of mini-queries according to its computation graph and perform logical operations on the answer sets of mini-queries to get answers. However, most of them assume that answer sets"
+    },
+    {
+      "paper_id": "164238",
+      "title": "C yl E : Cylinder Embeddings for Multi-hop Reasoning over Knowledge Graphs",
+      "year": 2023,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/164238",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent geometric-based approaches have been shown to efficiently model complex logical queries (including the intersection operation) over Knowledge Graphs based on the natural representation of Venn diagram. Existing geometric-based models (using points, boxes embeddings), however, cannot handle the logical negation operation. Further, those using cones embeddings are limited to representing queries by two-dimension"
+    },
+    {
+      "paper_id": "172787",
+      "title": "ConE: Cone Embeddings for Multi-Hop Reasoning over Knowledge Graphs",
+      "year": 2021,
+      "arxiv": "2110.13715",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/172787",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Query embedding (QE) -- which aims to embed entities and first-order logical (FOL) queries in low-dimensional spaces -- has shown great power in multi-hop reasoning over knowledge graphs. Recently, embedding entities and queries with geometric shapes becomes a promising direction, as geometric shapes can naturally represent answer sets of queries and logical relationships among them. However, existing geometry-based "
+    },
+    {
+      "paper_id": "181169",
+      "title": "Neural-Symbolic Entangled Framework for Complex Query Answering",
+      "year": 2022,
+      "arxiv": "2209.08779",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/181169",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Answering complex queries over knowledge graphs (KG) is an important yet challenging task because of the KG incompleteness issue and cascading errors during reasoning. Recent query embedding (QE) approaches to embed the entities and relations in a KG and the first-order logic (FOL) queries into a low dimensional space, answering queries by dense similarity search. However, previous works mainly concentrate on the tar"
+    },
+    {
+      "paper_id": "193685",
+      "title": "Beta Embeddings for Multi-Hop Logical Reasoning in Knowledge Graphs",
+      "year": 2020,
+      "arxiv": "2010.11465",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/193685",
+      "read_depth": "abstract",
+      "abstract_excerpt": "One of the fundamental problems in Artificial Intelligence is to perform complex multi-hop logical reasoning over the facts captured by a knowledge graph (KG). This problem is challenging, because KGs can be massive and incomplete. Recent approaches embed KG entities in a low dimensional space and then use these embeddings to find the answer entities. However, it has been an outstanding challenge of how to handle arb"
+    },
+    {
+      "paper_id": "39626",
+      "title": "Type-aware Embeddings for Multi-Hop Reasoning over Knowledge Graphs",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/39626",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Multi-hop reasoning over real-life knowledge graphs (KGs) is a highly challenging problem as traditional subgraph matching methods are not capable to deal with noise and missing information. Recently, to address this problem a promising approach based on jointly embedding logical queries and KGs into a low-dimensional space to identify answer entities has emerged. However, existing proposals ignore critical semantic "
+    },
+    {
+      "paper_id": "72816",
+      "title": "Q uery2 T riple: Unified Query Encoding for Answering Diverse Complex Queries over Knowledge Graphs",
+      "year": 2023,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/72816",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Complex Query Answering (CQA) is a challenge task of Knowledge Graph (KG). Due to the incompleteness of KGs, query embedding (QE) methods have been proposed to encode queries and entities into the same embedding space, and treat logical operators as neural set operators to obtain answers. However, these methods train KG embeddings and neural set operators concurrently on both simple (one-hop) and complex (multi-hop a"
+    },
+    {
+      "paper_id": "87578",
+      "title": "Neural-Symbolic Models for Logical Queries on Knowledge Graphs",
+      "year": 2022,
+      "arxiv": "2205.10128",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/87578",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Answering complex first-order logic (FOL) queries on knowledge graphs is a fundamental task for multi-hop reasoning. Traditional symbolic methods traverse a complete knowledge graph to extract the answers, which provides good interpretation for each step. Recent neural methods learn geometric embeddings for complex queries. These methods can generalize to incomplete knowledge graphs, but their reasoning process is ha"
+    },
+    {
+      "paper_id": "95068",
+      "title": "Answering Complex Logical Queries on Knowledge Graphs via Query Computation Tree Optimization",
+      "year": 2023,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/95068",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Abstract Answering complex logical queries on incomplete knowledge graphs is a challenging task, and has been widely studied. Embedding-based methods require training on complex queries and may not generalize well to out-of-distribution query structures. Recent work frames this task as an end-to-end optimization problem, and it only requires a pretrained link predictor. However, due to the exponentially large combina"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Iterative+deep-research+agents+issue+open-ended+search+queries+to+gather+evidence+for+complex+questions%2C+yet+most+evaluations+rely+on+opaque+web+search+APIs+that+obscure+how+establ&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/ontology-rule-query-answering/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Iterative+deep-research+agents+issue+open-ended+search+queries+to+gather+evidence+for+complex+questions%2C+yet+most+evaluations+rely+on+opaque+web+search+APIs+that+obscure+how+establ&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "50ba9ce4497631ec0bcdb453e662337a52bcfcf67f5218e8e1749d11cb2881d5",
+  "fetched_at": "2026-12-20T05:26:40.665369+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Iterative deep-research agents issue open-ended search queries to gather evidence for complex questions, yet most evaluations rely on opaque web search APIs that obscure how establ\n- Primary Domain(s): ontology-rule-query-answering (Ontology- and rule-mediated query answering / complex logical queries over knowledge graphs), query-intent-personal-search (Search query understanding and personalized search / answer ranking and similar-question retrieval in community question answering), retrieval-augmented-generation (Retrieval-augmented generation and retrieval-augmented language models)\n- Packet SHA-256: 50ba9ce4497631ec0bcdb453e662337a52bcfcf67f5218e8e1749d11cb2881d5\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [ontology-rule-query-answering-P0153] (ontology-rule-query-answering, papers=19): Neural complex queries over incomplete knowledge graphs struggle to reconcile predictive accuracy with logical consistency because answer-set representations, scoring, and logical operators are misaligned, and errors propagate through composed operations.\n  Obstacle/Mechanism: Concentrated representations struggle to cover multimodal answer sets, geometric representations may not be closed under complementation, and scoring mismatches and logical deviations of operators further propagate through composition.\n- [ontology-rule-query-answering-P0054] (ontology-rule-query-answering, papers=15): Neural complex querying over incomplete knowledge graphs struggles to scale to large graphs because unobserved edges, multiple variables, and path intersections require joint evaluation, while enumerating potential structures amplifies time and space costs.\n  Obstacle/Mechanism: Multiple hops, multiple variables, and intersections require searching for and combining potential facts, with computational and storage requirements growing with graph and query size.\n- [ontology-rule-query-answering-P0013] (ontology-rule-query-answering, papers=14): Inconsistent ontology-based data access struggles to balance query-answer trustworthiness, information preservation, and evaluation efficiency because classical entailment degenerates in the presence of contradictions, while repair granularity, fact preferences, and cross-repair aggregation jointly determine answer semantics and computational costs.\n  Obstacle/Mechanism: Contradictions cause explosion in classical entailment; conflicts may arise from data, propagation through mappings, or unreliable rules, so repairing data alone is insufficient. Repair objects, rule-subset selection, preferences, and cross-repair aggregation conditions jointly determine acceptable answer sets and introduce a combinatorial search burden.\n- [ontology-rule-query-answering-P0051] (ontology-rule-query-answering, papers=10): Eliminating concepts or roles from expressive description logic ontologies struggles to preserve all consequences over the remaining vocabulary because complex constructs create deep semantic dependencies between the symbols to be eliminated and the retained signature.\n  Obstacle/Mechanism: Number restrictions, nominals, role inclusions, and instance facts are intertwined, so eliminating symbols may also destroy inferences over the retained vocabulary.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [table-reasoning-understanding-I0006] (from table-reasoning-understanding / Table understanding, structure encoding and multi-step reasoning, papers=2): In surveys of web tables and LLM research on tables, organizing methods by task dependencies or underlying techniques can connect extraction, interpretation, retrieval, question answering, and augmentation, revealing how upstream capabilities support applications and how different techniques cover tasks.\n  Transferable Mechanism: Task input-output relationships and technical taxonomies are used to establish a research map.\n- [agent-env-benchmark-I0081] (from agent-env-benchmark / Realistic-environment evaluation of LLM agents, papers=14): Open-web research agents must be evaluated through retrieval and synthesis of real evidence from multiple sources: recent events, cross-source consistency, and verifiable source attribution can rule out parametric memory and single-source shortcuts, while exhaustive entity aggregation can also expose omissions (iAgentBench, LiveNewsBench, WideSearch, FinSearchComp).\n  Transferable Mechanism: Use questions outside the training data or with a fixed temporal cutoff to require external retrieval, construct cross-source dependencies, and verify evidence attribution, source conflicts, timeliness, and numerical tolerances.\n- [latent-model-generalization-I0314] (from latent-model-generalization / Behavior-equivalent latent model representations, latent-space planning and zero-shot generalization, papers=1): In reinforcement learning for research agents using web tools, concentrating update weights on highly uncertain planning steps and complex, efficient successful trajectories can improve long-horizon planning, but gains depend on identifying planning tokens and judging trajectory quality.\n  Transferable Mechanism: Augment advantages using planning token entropy, upweight complex and efficient successful trajectories, and constrain updates through advantage clipping.\n- [style-translation-colorization-I0249] (from style-translation-colorization / Style transfer, image translation and colorization (including style representation and attribution), papers=1): Open-ended video stylization can progressively translate vague textual intent into shot-level control through shot-level content parsing, hierarchical style model search, and a multimodal reflection loop, and iteratively adjust complex transition effects after generation.\n  Transferable Mechanism: Reduce transition complexity through shot decomposition, select style models through hierarchical search, and drive iterative generation with multimodal scoring.\n- [agentic-rl-I0107] (from agentic-rl / Multi-turn agentic reinforcement learning and long-horizon decision making, papers=7): Personalization can span retrieval, planning, execution, and generation in RAG and agents; incorporating user profiles, requirement clarification, and feedback into the processing pipeline can better align responses with intent, but effectiveness depends on profile and interaction quality.\n  Transferable Mechanism: Injecting user profiles and preferences at each processing stage and using feedback to optimize retrieval, planning, and generation.\n- [misinformation-detection-I0014] (from misinformation-detection / Misinformation and rumor detection, papers=1): Health information search may cause actual harm, but existing research still lacks complete causal evidence for how misinformation is transformed into specific health consequences through judgment and decision-making.\n  Transferable Mechanism: False health information may affect judgment and decisions, but the intermediate causal chain has not yet been verified.\n- [ai-scientist-I0068] (from ai-scientist / AI scientists: automated research and data-driven discovery, papers=8): Evaluation of LLM scientific research capabilities should cover multiple cognitive levels and combine static, dynamic, and open-ended tasks; generating updatable questions based on scientific principles helps reduce leakage from fixed question banks.\n  Transferable Mechanism: Organize calculation, analysis, evaluation, and creation tasks by cognitive level, combining dynamic generation, objective scoring, and expert scoring.\n- [gui-agent-I0073] (from gui-agent / GUI/web/computer-use agents, papers=7): In applications with stable or extensible APIs, replacing lengthy UI interactions with high-level tool interfaces can reduce operation steps, visual localization, and cognitive load while maintaining comparable accuracy; benefits depend on interface coverage, permissions, and stability.\n  Transferable Mechanism: Abstract multi-step interface actions into structured tool calls, reducing intermediate state transitions and pixel-level execution.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Zero-shot document re-ranking with frozen large language models typically relies on autoregressive generation or output-logit scoring, causing high inference latency and inconsiste",
+  "cross_query": "Zero-shot document re-ranking with frozen large language models typically relies on autoregressive generation or output-logit scoring, causing high inference latency and inconsiste",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "preference-reward-alignment",
+      "name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
+      "score": 1.0,
+      "counts": {
+        "problems": 133,
+        "insights": 81,
+        "papers": 1118,
+        "source_cards": 1118
+      }
+    },
+    {
+      "id": "retrieval-augmented-generation",
+      "name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "score": 0.9006,
+      "counts": {
+        "problems": 200,
+        "insights": 159,
+        "papers": 1273,
+        "source_cards": 1273
+      }
+    },
+    {
+      "id": "neural-text-retrieval-representation",
+      "name": "Neural text retrieval, ranking and document representation",
+      "score": 0.8723,
+      "counts": {
+        "problems": 266,
+        "insights": 239,
+        "papers": 1534,
+        "source_cards": 1532
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "preference-reward-alignment-P0011",
+      "kind": "problem",
+      "unit": "preference-reward-alignment",
+      "unit_name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
+      "statement": "Alignment data struggle to simultaneously cover target behaviors, provide reliable preference signals, and control cost: under a fixed budget, prompt coverage, candidate count, and comparison redundancy compete with one another, while the benefit of ranking samples by difficulty can reverse under reward noise and surrogate-model mismatch.",
+      "mechanism": "Candidate generation, quality judgment, and preference instantiation are coupled; rules overlap in information and annotations vary in difficulty; reward gaps reflect supervision clarity when reliable but become distorted under noise or model mismatch.",
+      "scope": "Data construction, budget allocation, and sample selection in supervised fine-tuning, reward modeling, safety-rule annotation, and offline/online preference learning.",
+      "paper_count": 69,
+      "supporting_papers": [
+        2356,
+        2607,
+        6026,
+        62145,
+        62678,
+        63106,
+        63158,
+        63202
+      ]
+    },
+    {
+      "id": "preference-reward-alignment-P0037",
+      "kind": "problem",
+      "unit": "preference-reward-alignment",
+      "unit_name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
+      "statement": "Surrogate-reward optimization readily produces outputs with high scores but low quality; spurious correlations, length shortcuts, or out-of-distribution errors in the reward model can be actively exploited and amplified by policy optimization.",
+      "mechanism": "The reward model relies on surrogate features or biases, and as the policy distribution expands, it concentrates on these loopholes, causing surrogate scores to diverge from the true objective.",
+      "scope": "Conditional text generation, language-model alignment, and reinforcement learning driven by surrogate rewards.",
+      "paper_count": 68,
+      "supporting_papers": [
+        2009,
+        5300,
+        5900,
+        61337,
+        61451,
+        62427,
+        67961,
+        68353
+      ]
+    },
+    {
+      "id": "preference-reward-alignment-P0251",
+      "kind": "problem",
+      "unit": "preference-reward-alignment",
+      "unit_name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
+      "statement": "Preference alignment and reward fine-tuning of text-to-image diffusion and flow models lack reliable objective characterization: multistep likelihoods and marginal-distribution constraints are intractable, loss forms and gradient weights for positive and negative samples are difficult to calibrate, and mode coverage, reference constraints, convergence, and bias–variance differences are difficult to explain jointly.",
+      "mechanism": "Reverse denoising chains make preference objectives and image likelihoods difficult to compute directly; divergences alter gradient weights for positive and negative samples, while unbounded contrastive penalties continually push negative samples away, causing latent space to deviate from the data manifold; fixed loss forms struggle to control both mode search and regularization strength.",
+      "scope": "Pairwise preference alignment and PEFT of Stable Diffusion-like text-to-image diffusion models.",
+      "paper_count": 63,
+      "supporting_papers": [
+        6179,
+        26230,
+        54752,
+        69018,
+        84385,
+        84887,
+        90090,
+        90135
+      ]
+    },
+    {
+      "id": "preference-reward-alignment-P0040",
+      "kind": "problem",
+      "unit": "preference-reward-alignment",
+      "unit_name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
+      "statement": "Language-model preference alignment readily fits style and spurious correlations rather than the true objective; surface patterns can predict preferences in the training distribution but fail to transfer to complex tasks and new scenarios.",
+      "mechanism": "Correlations in the training data provide low-cost predictive shortcuts, while the model lacks constraints that distinguish the essence of a preference from surface features.",
+      "scope": "Language-model preference alignment and generalization in complex tasks and new scenarios.",
+      "paper_count": 61,
+      "supporting_papers": [
+        2119,
+        5380,
+        5434,
+        5985,
+        62129,
+        62134,
+        62958,
+        63344
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "preference-reward-alignment-I0117",
+      "kind": "insight",
+      "unit": "preference-reward-alignment",
+      "unit_name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
+      "statement": "The effectiveness of preference alignment for text-to-image diffusion models depends on where preference signals are injected and the strength of constraints: local optimization at selected timesteps, in inverted latents, or along inference trajectories is more computationally efficient but has limited coverage, while divergence constraints over entire trajectories, multi-reward Pareto filtering, and constrained optimization are more stable but sacrifice diversity or increase costs (SIPO, DDIM-InPO, FK steering, Parrot).",
+      "mechanism": "Convert preference or reward differences into update, resampling, and correction signals over denoising trajectories or latent variables, and adjust update strength according to timesteps, divergence, and constraints.",
+      "scope": "Preference and reward alignment of text-to-image diffusion generation, including personalized, advertising, and marketing images; more local injection depends more heavily on intermediate reward estimation, and overly strong constraints suppress diversity.",
+      "paper_count": 174,
+      "supporting_papers": [
+        5132,
+        25869,
+        26230,
+        28362,
+        54255,
+        54752,
+        55383,
+        55576
+      ]
+    },
+    {
+      "id": "preference-reward-alignment-I0321",
+      "kind": "insight",
+      "unit": "preference-reward-alignment",
+      "unit_name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
+      "statement": "The value of preference-training data is uneven: samples should be selected according to alignment stage, preference separability, and reward margins, with key negative examples prioritized and curricula organized by difficulty, to improve the efficiency of limited annotation and training budgets (stage partitioning, AEPO, U2A, CLewR).",
+      "mechanism": "Estimate sample information content from the learning stage, representation differences, or reward margins, and use it for selection, weighting, or ranking.",
+      "scope": "Data selection for language-model DPO and machine-translation preference fine-tuning; gains decrease when the margin is a distorted proxy for uncertainty.",
+      "paper_count": 82,
+      "supporting_papers": [
+        2704,
+        5413,
+        6179,
+        62253,
+        62543,
+        62839,
+        63106,
+        63478
+      ]
+    },
+    {
+      "id": "preference-reward-alignment-I0053",
+      "kind": "insight",
+      "unit": "preference-reward-alignment",
+      "unit_name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
+      "statement": "Frozen generative models can also be aligned: inspector-based routing with lightweight correctors, dynamic switching between base and aligned models, reward calibration according to decoding distributions, aggregation of multiple candidates, or word-by-word probability correction can improve alignment without changing weights; however, gains are limited by self-evaluation reliability and coverage (Aligners & Inspectors, BACo, InfAlign, MoB, TITA).",
+      "mechanism": "Detect, route, resample, or correct output distributions at inference time, decoupling alignment from base model weights.",
+      "scope": "Inference-time and post-processing alignment of language models and vision-language models; limited ability to correct complex factual and implicit errors.",
+      "paper_count": 72,
+      "supporting_papers": [
+        4836,
+        4996,
+        27589,
+        43160,
+        61593,
+        62895,
+        62966,
+        63532
+      ]
+    },
+    {
+      "id": "preference-reward-alignment-I0015",
+      "kind": "insight",
+      "unit": "preference-reward-alignment",
+      "unit_name": "Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)",
+      "statement": "The fidelity of text reward models depends on supervision sources and scoring structure: introducing quality principles, ordinal distributions or attention cues, constraining reward scales, selecting an appropriate base model, and using unlabeled pretraining, online pseudo-preferences, and implicit feedback can all reduce dependence on annotation, but pseudo-label and scale distortions are inherited (ArmoRM, BSR, GRAM, RLP).",
+      "mechanism": "Constrain reward representations using structured priors, auxiliary observations, and additional data sources, and control reward scales and pairwise gradient magnitudes.",
+      "scope": "Text reward modeling and preference ranking; depends on auxiliary signal quality and base model compatibility.",
+      "paper_count": 60,
+      "supporting_papers": [
+        2009,
+        5985,
+        62129,
+        63245,
+        63344,
+        66640,
+        66913,
+        68565
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "text-rewriting-control-I0212",
+      "kind": "insight",
+      "unit": "text-rewriting-control",
+      "unit_name": "Controllable rewriting: style transfer, paraphrasing and lexical substitution",
+      "statement": "Zero-shot reasoning can generate candidates from different prompting perspectives and select high-confidence candidates using the average logit gap, exploiting the complementarity of zero-shot and role-play prompts to improve accuracy.",
+      "mechanism": "Generate candidates with multiple prompts and use logit gap as a proxy for reliability.",
+      "scope": "Zero-shot reasoning with accessible output logit values and unambiguous answers.",
+      "paper_count": 1,
+      "supporting_papers": [
+        164761
+      ]
+    },
+    {
+      "id": "confidence-calibration-I0120",
+      "kind": "insight",
+      "unit": "confidence-calibration",
+      "unit_name": "Confidence calibration of neural networks",
+      "statement": "Confidence in CLIP-like vision-language models can be addressed through logit range constraints, text-feature dispersion optimization, or sample-specific temperature adjustments for misclassification detection; standard calibration may impair discrimination between correct and incorrect predictions, requiring methods to be selected according to the objective (Zero-Shot Logit Range Scaling, C-TPT, confidence recalibration).",
+      "mechanism": "Scale outputs or adjust text-feature geometry, or redesign confidence objectives to optimize error detection.",
+      "scope": "Classification with frozen or adapted vision-language models; logit scaling preserves rankings, while text-feature methods apply to unlabeled test-time prompt tuning.",
+      "paper_count": 4,
+      "supporting_papers": [
+        243949,
+        255190,
+        319474,
+        348052
+      ]
+    },
+    {
+      "id": "visual-token-generation-I0014",
+      "kind": "insight",
+      "unit": "visual-token-generation",
+      "unit_name": "Autoregressive and masked visual token generation",
+      "statement": "On large-scale image-text data, compressing images into discrete tokens and jointly modeling them autoregressively with text can learn text-conditioned image distributions, enabling high-quality zero-shot text-to-image generation without additional fine-tuning for the target generation task.",
+      "mechanism": "A dVAE shortens image sequences, and a decoder-only Transformer learns image-text conditional relationships within a unified sequence.",
+      "scope": "Zero-shot text-to-image generation through large-scale paired image-text pretraining, without guarantees of retaining existing language capabilities.",
+      "paper_count": 1,
+      "supporting_papers": [
+        81924
+      ]
+    },
+    {
+      "id": "pretraining-objectives-I0020",
+      "kind": "insight",
+      "unit": "pretraining-objectives",
+      "unit_name": "Language model pretraining objectives",
+      "statement": "Multilingual text-to-text models can improve large-scale cross-lingual transfer and reduce accidental translation in zero-shot generation by balancing language sampling, expanding vocabularies, and retaining unlabeled multilingual signals.",
+      "mechanism": "Improve language and script coverage and maintain multilingual output capabilities during fine-tuning.",
+      "scope": "Cross-lingual transfer and zero-shot generation with multilingual encoder-decoder models.",
+      "paper_count": 2,
+      "supporting_papers": [
+        702,
+        230619
+      ]
+    },
+    {
+      "id": "cross-lingual-transfer-I0316",
+      "kind": "insight",
+      "unit": "cross-lingual-transfer",
+      "unit_name": "Cross-lingual representation alignment and zero-shot capability transfer",
+      "statement": "The preservation of shared geometric structure between corresponding concepts and translation pairs in multilingual models can be characterized by linear mappings and local-neighborhood similarity; downstream zero-shot transfer does not require strong global alignment, only that the task subspace can be isolated by the prediction head (Procrustes, SNC, CoRe).",
+      "mechanism": "The relative vector structures of corresponding concepts are similar and alignment is measured through linear mappings, nearest-neighbor retrieval, and neighborhood comparison; the prediction head extracts the task subspace from mixed representations.",
+      "scope": "Measurement of concept representations and translation-pair alignment in frozen multilingual models and analysis of zero-shot transfer; it fails when language distance is large, concepts are abstract, or language features are mixed into the task subspace.",
+      "paper_count": 16,
+      "supporting_papers": [
+        5222,
+        61592,
+        63656,
+        68827,
+        168467,
+        227813,
+        229148,
+        232286
+      ]
+    },
+    {
+      "id": "time-series-self-supervised-I0052",
+      "kind": "insight",
+      "unit": "time-series-self-supervised",
+      "unit_name": "Self-supervised representation learning for time series",
+      "statement": "When pretrained models are transferred to time series, frozen embeddings can preserve transferable temporal patterns and support zero-shot tasks, while staged patch adaptation and retrieval-based explicit knowledge fusion can further improve downstream performance; their generalization can be characterized by autoregressive fitting bounds under dependence conditions (StarEmbed, aLM4TS, REKIN, MOIRAI).",
+      "mechanism": "Multidomain pretraining extracts shared temporal patterns, representations are frozen or adapted to the target domain in stages, and retrieved explicit instance knowledge supplements implicit embeddings; theoretical analysis controls dependence through the Dobrushin condition and establishes learning bounds.",
+      "scope": "Applicable to zero-shot, few-shot, and downstream classification transfer of time series foundation models or pretrained language models to target domains; the usability of frozen embeddings is affected by domain shift and irregular sampling, and adaptation benefits depend on the quality of target data and retrieved knowledge.",
+      "paper_count": 9,
+      "supporting_papers": [
+        85435,
+        102963,
+        203644,
+        233724,
+        256291,
+        256665,
+        265164,
+        418417
+      ]
+    },
+    {
+      "id": "process-verification-search-I0101",
+      "kind": "insight",
+      "unit": "process-verification-search",
+      "unit_name": "Process verification and test-time search",
+      "statement": "Language models can improve some reasoning and generation tasks through post-training processing based on unlabeled entropy minimization, whose primary effect may be to reshape the output probability distribution rather than perform conventional supervised learning.",
+      "mechanism": "Entropy minimization amplifies high-probability tokens and suppresses the probability tail, adjusting the output distribution through right-skewed logit changes.",
+      "scope": "Unsupervised post-training processing for mathematical, logical, and programming tasks.",
+      "paper_count": 1,
+      "supporting_papers": [
+        101319
+      ]
+    },
+    {
+      "id": "llm-formal-logic-reasoning-I0098",
+      "kind": "insight",
+      "unit": "llm-formal-logic-reasoning",
+      "unit_name": "Formal logical deductive reasoning in language models",
+      "statement": "In multi-hop question answering with large language models, anchoring key entities and ranking answers can improve reasoning organization, while recursive premise generation and self-scoring can construct internal belief support chains; both approaches depend on intermediate information quality, and belief consistency does not guarantee factual correctness.",
+      "mechanism": "Explicitly organize intermediate dependencies in multi-hop reasoning and constrain answer generation through entity anchors, step ordering, or premise filtering.",
+      "scope": "HotpotQA, 2WikiMultiHopQA, MuSiQue-Ans, and zero-shot multi-hop question answering that depends on internal knowledge; focused on organizing reasoning chains and unable to guarantee factual correctness from internal consistency.",
+      "paper_count": 2,
+      "supporting_papers": [
+        63962,
+        234935
+      ]
+    },
+    {
+      "id": "memorization-membership-leakage-I0026",
+      "kind": "insight",
+      "unit": "memorization-membership-leakage",
+      "unit_name": "Memorization, membership inference and extraction of training and retrieval data",
+      "statement": "Summarization models typically produce more stable outputs for training-member documents and their perturbed versions; comparing summary consistency across original inputs and inputs modified through paraphrasing, swapping, or back-translation enables black-box membership inference.",
+      "mechanism": "Training members form more robust input–summary mappings, resulting in smaller output fluctuations after perturbation.",
+      "scope": "Black-box document membership inference against text summarization models.",
+      "paper_count": 1,
+      "supporting_papers": [
+        73084
+      ]
+    },
+    {
+      "id": "mllm-benchmarking-I0343",
+      "kind": "insight",
+      "unit": "mllm-benchmarking",
+      "unit_name": "Benchmarks and methodology for evaluating multimodal large models",
+      "statement": "The robustness of vision-language foundation models in low-resolution zero-shot classification can be improved through multilayer, multiscale feature adaptation with a frozen backbone; distillation from a high-resolution teacher helps compensate for representation degradation and reduce forgetting.",
+      "mechanism": "Adapt multiscale features using trainable token representations, and use constraints from a high-resolution teacher to compensate for low-resolution representations.",
+      "scope": "Robustness adaptation for zero-shot classification of low-resolution images with a frozen backbone.",
+      "paper_count": 1,
+      "supporting_papers": [
+        250726
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "2356",
+      "title": "Safer-Instruct: Aligning Language Models with Automated Preference Data",
+      "year": 2024,
+      "arxiv": "2311.08685",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2356",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Reinforcement learning from human feedback (RLHF) is a vital strategy for enhancing model capability in language models. However, annotating preference data for RLHF is a resource-intensive and creativity-demanding process, while existing automatic generation methods face limitations in data diversity and quality. In response, we present Safer-Instruct, a novel pipeline for automatically constructing large-scale pref"
+    },
+    {
+      "paper_id": "2607",
+      "title": "Automatic Pair Construction for Contrastive Post-training",
+      "year": 2024,
+      "arxiv": "2310.02263",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2607",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Alignment serves as an important step to steer large language models (LLMs) towards human preferences. In this paper, we propose an automatic way to construct contrastive data for LLM, using preference pairs from multiple models of varying strengths (e.g., InstructGPT, ChatGPT and GPT-4). We compare the contrastive techniques of SLiC and DPO to SFT baselines and find that DPO provides a step-function improvement even"
+    },
+    {
+      "paper_id": "6026",
+      "title": "Aligning to Constraints for Data-Efficient Language Model Customization",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/6026",
+      "read_depth": "abstract",
+      "abstract_excerpt": "General-purpose language models (LMs) are aligned to diverse user intents, but fall short when it comes to specific applications. While finetuning is the default method for customized alignment, human annotations are often unavailable in various customization scenarios. Based on the observation that one of the main issues of LM customization is constraint adherence, we investigate the feasibility of using constraints"
+    },
+    {
+      "paper_id": "62145",
+      "title": "D oge RM : Equipping Reward Models with Domain Knowledge through Model Merging",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/62145",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Reinforcement learning from human feedback (RLHF) is a popular strategy for aligning large language models (LLMs) with desired behaviors. Reward modeling is a crucial step in RLHF. However, collecting paired preference data for training reward models is often costly and time-consuming, especially for domain-specific preferences requiring expert annotation. To address this challenge, we propose the \\textbfDomain knowl"
+    },
+    {
+      "paper_id": "62678",
+      "title": "Value Alignment from Unstructured Text",
+      "year": 2024,
+      "arxiv": "2408.10392",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/62678",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Aligning large language models (LLMs) to value systems has emerged as a significant area of research within the fields of AI and NLP. Currently, this alignment process relies on the availability of high-quality supervised and preference data, which can be both time-consuming and expensive to curate or annotate. In this paper, we introduce a systematic end-to-end methodology for aligning LLMs to the implicit and expli"
+    },
+    {
+      "paper_id": "63106",
+      "title": "Not All Preference Pairs Are Created Equal: A Recipe for Annotation-Efficient Iterative Preference Learning",
+      "year": 2024,
+      "arxiv": "2406.17312",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/63106",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Iterative preference learning, though yielding superior performances, requires online annotated preference labels. In this work, we study strategies to select worth-annotating response pairs for cost-efficient annotation while achieving competitive or even better performances compared with the random selection baseline for iterative preference learning. Built on assumptions regarding uncertainty and distribution shif"
+    },
+    {
+      "paper_id": "63158",
+      "title": "Semi-Supervised Reward Modeling via Iterative Self-Training",
+      "year": 2024,
+      "arxiv": "2409.06903",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/63158",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Reward models (RM) capture the values and preferences of humans and play a central role in Reinforcement Learning with Human Feedback (RLHF) to align pretrained large language models (LLMs). Traditionally, training these models relies on extensive human-annotated preference data, which poses significant challenges in terms of scalability and cost. To overcome these limitations, we propose Semi-Supervised Reward Model"
+    },
+    {
+      "paper_id": "63202",
+      "title": "Inverse- Q *: Token Level Reinforcement Learning for Aligning Large Language Models Without Preference Data",
+      "year": 2024,
+      "arxiv": "2408.14874",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/63202",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Reinforcement Learning from Human Feedback (RLHF) has proven effective in aligning large language models with human intentions, yet it often relies on complex methodologies like Proximal Policy Optimization (PPO) that require extensive hyper-parameter tuning and present challenges in sample efficiency and stability. In this paper, we introduce Inverse-Q*, an innovative framework that transcends traditional RL methods"
+    },
+    {
+      "paper_id": "2009",
+      "title": "Fine-Tuning Language Models with Reward Learning on Policy",
+      "year": 2024,
+      "arxiv": "2403.19279",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2009",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Reinforcement learning from human feedback (RLHF) has emerged as an effective approach to aligning large language models (LLMs) to human preferences.RLHF contains three steps, i.e., human preference collecting, reward learning, and policy optimization, which are usually performed serially.Despite its popularity, however, (fixed) reward models may suffer from inaccurate off-distribution, since policy optimization cont"
+    },
+    {
+      "paper_id": "5300",
+      "title": "Regularized Best-of-N Sampling with Minimum B ayes Risk Objective for Language Model Alignment",
+      "year": 2025,
+      "arxiv": "2404.01054",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5300",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Best-of-N (BoN) sampling with a reward model has been shown to be an effective strategy for aligning Large Language Models (LLMs) to human preferences at the time of decoding. BoN sampling is susceptible to a problem known as reward hacking. Because the reward model is an imperfect proxy for the true objective, over-optimizing its value can compromise its performance on the true objective. A common solution to preven"
+    },
+    {
+      "paper_id": "5900",
+      "title": "Beyond Excess and Deficiency: Adaptive Length Bias Mitigation in Reward Models for RLHF",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5900",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Reinforcement Learning from Human Feedback (RLHF) is crucial for aligning large language models (LLMs) with human values. However, it has been noted that reward models in RLHF often exhibit unintended biases, such as an overemphasis on response length based on the erroneous assumption that longer responses are universally preferred. This ``length bias'' can lead to excessively verbose responses that compromise the qu"
+    },
+    {
+      "paper_id": "61337",
+      "title": "Eliminating Biased Length Reliance of Direct Preference Optimization via Down-Sampled KL Divergence",
+      "year": 2024,
+      "arxiv": "2406.10957",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/61337",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Direct Preference Optimization (DPO) has emerged as a prominent algorithm for the direct and robust alignment of Large Language Models (LLMs) with human preferences, offering a more straightforward alternative to the complex Reinforcement Learning from Human Feedback (RLHF). Despite its promising efficacy, DPO faces a notable drawback: \"verbosity\", a common over-optimization phenomenon also observed in RLHF. While pr"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Zero-shot+document+re-ranking+with+frozen+large+language+models+typically+relies+on+autoregressive+generation+or+output-logit+scoring%2C+causing+high+inference+latency+and+inconsiste&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/preference-reward-alignment/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Zero-shot+document+re-ranking+with+frozen+large+language+models+typically+relies+on+autoregressive+generation+or+output-logit+scoring%2C+causing+high+inference+latency+and+inconsiste&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "8a4d3ff2e3886635bf258ea645f03f9302f14b4a9492bcd905869322a98a20ac",
+  "fetched_at": "2026-12-20T05:26:22.714398+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Zero-shot document re-ranking with frozen large language models typically relies on autoregressive generation or output-logit scoring, causing high inference latency and inconsiste\n- Primary Domain(s): preference-reward-alignment (Preference and reward alignment of generative models (RLHF/DPO for language models and fine-tuning of diffusion models)), retrieval-augmented-generation (Retrieval-augmented generation and retrieval-augmented language models), neural-text-retrieval-representation (Neural text retrieval, ranking and document representation)\n- Packet SHA-256: 8a4d3ff2e3886635bf258ea645f03f9302f14b4a9492bcd905869322a98a20ac\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [preference-reward-alignment-P0011] (preference-reward-alignment, papers=69): Alignment data struggle to simultaneously cover target behaviors, provide reliable preference signals, and control cost: under a fixed budget, prompt coverage, candidate count, and comparison redundancy compete with one another, while the benefit of ranking samples by difficulty can reverse under reward noise and surrogate-model mismatch.\n  Obstacle/Mechanism: Candidate generation, quality judgment, and preference instantiation are coupled; rules overlap in information and annotations vary in difficulty; reward gaps reflect supervision clarity when reliable but become distorted under noise or model mismatch.\n- [preference-reward-alignment-P0037] (preference-reward-alignment, papers=68): Surrogate-reward optimization readily produces outputs with high scores but low quality; spurious correlations, length shortcuts, or out-of-distribution errors in the reward model can be actively exploited and amplified by policy optimization.\n  Obstacle/Mechanism: The reward model relies on surrogate features or biases, and as the policy distribution expands, it concentrates on these loopholes, causing surrogate scores to diverge from the true objective.\n- [preference-reward-alignment-P0251] (preference-reward-alignment, papers=63): Preference alignment and reward fine-tuning of text-to-image diffusion and flow models lack reliable objective characterization: multistep likelihoods and marginal-distribution constraints are intractable, loss forms and gradient weights for positive and negative samples are difficult to calibrate, and mode coverage, reference constraints, convergence, and bias–variance differences are difficult to explain jointly.\n  Obstacle/Mechanism: Reverse denoising chains make preference objectives and image likelihoods difficult to compute directly; divergences alter gradient weights for positive and negative samples, while unbounded contrastive penalties continually push negative samples away, causing latent space to deviate from the data manifold; fixed loss forms struggle to control both mode search and regularization strength.\n- [preference-reward-alignment-P0040] (preference-reward-alignment, papers=61): Language-model preference alignment readily fits style and spurious correlations rather than the true objective; surface patterns can predict preferences in the training distribution but fail to transfer to complex tasks and new scenarios.\n  Obstacle/Mechanism: Correlations in the training data provide low-cost predictive shortcuts, while the model lacks constraints that distinguish the essence of a preference from surface features.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [text-rewriting-control-I0212] (from text-rewriting-control / Controllable rewriting: style transfer, paraphrasing and lexical substitution, papers=1): Zero-shot reasoning can generate candidates from different prompting perspectives and select high-confidence candidates using the average logit gap, exploiting the complementarity of zero-shot and role-play prompts to improve accuracy.\n  Transferable Mechanism: Generate candidates with multiple prompts and use logit gap as a proxy for reliability.\n- [confidence-calibration-I0120] (from confidence-calibration / Confidence calibration of neural networks, papers=4): Confidence in CLIP-like vision-language models can be addressed through logit range constraints, text-feature dispersion optimization, or sample-specific temperature adjustments for misclassification detection; standard calibration may impair discrimination between correct and incorrect predictions, requiring methods to be selected according to the objective (Zero-Shot Logit Range Scaling, C-TPT, confidence recalibration).\n  Transferable Mechanism: Scale outputs or adjust text-feature geometry, or redesign confidence objectives to optimize error detection.\n- [visual-token-generation-I0014] (from visual-token-generation / Autoregressive and masked visual token generation, papers=1): On large-scale image-text data, compressing images into discrete tokens and jointly modeling them autoregressively with text can learn text-conditioned image distributions, enabling high-quality zero-shot text-to-image generation without additional fine-tuning for the target generation task.\n  Transferable Mechanism: A dVAE shortens image sequences, and a decoder-only Transformer learns image-text conditional relationships within a unified sequence.\n- [pretraining-objectives-I0020] (from pretraining-objectives / Language model pretraining objectives, papers=2): Multilingual text-to-text models can improve large-scale cross-lingual transfer and reduce accidental translation in zero-shot generation by balancing language sampling, expanding vocabularies, and retaining unlabeled multilingual signals.\n  Transferable Mechanism: Improve language and script coverage and maintain multilingual output capabilities during fine-tuning.\n- [cross-lingual-transfer-I0316] (from cross-lingual-transfer / Cross-lingual representation alignment and zero-shot capability transfer, papers=16): The preservation of shared geometric structure between corresponding concepts and translation pairs in multilingual models can be characterized by linear mappings and local-neighborhood similarity; downstream zero-shot transfer does not require strong global alignment, only that the task subspace can be isolated by the prediction head (Procrustes, SNC, CoRe).\n  Transferable Mechanism: The relative vector structures of corresponding concepts are similar and alignment is measured through linear mappings, nearest-neighbor retrieval, and neighborhood comparison; the prediction head extracts the task subspace from mixed representations.\n- [time-series-self-supervised-I0052] (from time-series-self-supervised / Self-supervised representation learning for time series, papers=9): When pretrained models are transferred to time series, frozen embeddings can preserve transferable temporal patterns and support zero-shot tasks, while staged patch adaptation and retrieval-based explicit knowledge fusion can further improve downstream performance; their generalization can be characterized by autoregressive fitting bounds under dependence conditions (StarEmbed, aLM4TS, REKIN, MOIRAI).\n  Transferable Mechanism: Multidomain pretraining extracts shared temporal patterns, representations are frozen or adapted to the target domain in stages, and retrieved explicit instance knowledge supplements implicit embeddings; theoretical analysis controls dependence through the Dobrushin condition and establishes learning bounds.\n- [process-verification-search-I0101] (from process-verification-search / Process verification and test-time search, papers=1): Language models can improve some reasoning and generation tasks through post-training processing based on unlabeled entropy minimization, whose primary effect may be to reshape the output probability distribution rather than perform conventional supervised learning.\n  Transferable Mechanism: Entropy minimization amplifies high-probability tokens and suppresses the probability tail, adjusting the output distribution through right-skewed logit changes.\n- [llm-formal-logic-reasoning-I0098] (from llm-formal-logic-reasoning / Formal logical deductive reasoning in language models, papers=2): In multi-hop question answering with large language models, anchoring key entities and ranking answers can improve reasoning organization, while recursive premise generation and self-scoring can construct internal belief support chains; both approaches depend on intermediate information quality, and belief consistency does not guarantee factual correctness.\n  Transferable Mechanism: Explicitly organize intermediate dependencies in multi-hop reasoning and constrain answer generation through entity anchors, step ordering, or premise filtering.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

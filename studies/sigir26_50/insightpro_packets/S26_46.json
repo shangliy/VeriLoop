@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Enterprise and industrial data predominantly resides in structured tables and databases, where hidden semantics and complex layouts challenge large language models. Existing benchm",
+  "cross_query": "Enterprise and industrial data predominantly resides in structured tables and databases, where hidden semantics and complex layouts challenge large language models. Existing benchm",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "table-reasoning-understanding",
+      "name": "Table understanding, structure encoding and multi-step reasoning",
+      "score": 1.0008,
+      "counts": {
+        "problems": 39,
+        "insights": 48,
+        "papers": 219,
+        "source_cards": 219
+      }
+    },
+    {
+      "id": "tabular-deep-learning-foundation-models",
+      "name": "Deep learning for tabular data and tabular foundation models",
+      "score": 0.8415,
+      "counts": {
+        "problems": 58,
+        "insights": 54,
+        "papers": 167,
+        "source_cards": 167
+      }
+    },
+    {
+      "id": "text-to-sql",
+      "name": "Text-to-SQL",
+      "score": 0.8088,
+      "counts": {
+        "problems": 42,
+        "insights": 56,
+        "papers": 268,
+        "source_cards": 268
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "table-reasoning-understanding-P0098",
+      "kind": "problem",
+      "unit": "table-reasoning-understanding",
+      "unit_name": "Table understanding, structure encoding and multi-step reasoning",
+      "statement": "Complex table question answering and fact verification require lookup, joins, computation, and inference across scattered cells, multiple tables, external knowledge, and multi-turn contexts. Step planning, alignment of evidence semantics and spatiotemporal conditions, contextual coreference, and intermediate states lack continuity across steps, allowing local errors to accumulate along the reasoning chain.",
+      "mechanism": "Cross-table joins and entity and relation alignment depend on implicit schemas and primary and foreign key information; lookup, arithmetic, and linguistic inference rely on different capabilities, with insufficient state maintenance and verification between steps, while implicit operations make intermediate results untraceable.",
+      "scope": "Multi-step question answering and fact verification over multi-table relational databases, open-domain table corpora, and mixed contexts combining tables with text or knowledge bases; more pronounced when explicit join metadata is absent, future numerical values must be predicted, or reasoning chains are long.",
+      "paper_count": 52,
+      "supporting_papers": [
+        704,
+        5273,
+        5785,
+        5975,
+        28337,
+        39828,
+        58437,
+        59406
+      ]
+    },
+    {
+      "id": "table-reasoning-understanding-P0047",
+      "kind": "problem",
+      "unit": "table-reasoning-understanding",
+      "unit_name": "Table understanding, structure encoding and multi-step reasoning",
+      "statement": "Evaluations and resources for table understanding and question answering struggle to cover complex skill combinations, implicit structure, fine-grained cell localization, data perturbations, multi-turn interaction, and Chinese few-shot settings; aggregate scores obscure capability gaps, while real-world reports and dialogues also lack comparable data.",
+      "mechanism": "Benchmarks largely rely on explicit headers and simplified layouts, with insufficient combinations of skill types and reasoning depths; static input-output metrics do not record state changes or execution traces, and limited perturbation types and evaluation granularity conflate the effects of changes in layout, fields, and relationships.",
+      "scope": "Benchmark and corpus construction for text-based table question answering, fact verification, data analysis, and conversational agents; real-world settings including complex tables, long tables, multi-turn interactions, and Chinese financial reports.",
+      "paper_count": 30,
+      "supporting_papers": [
+        2071,
+        3189,
+        66666,
+        66995,
+        69356,
+        69439,
+        71006,
+        72548
+      ]
+    },
+    {
+      "id": "table-reasoning-understanding-P0093",
+      "kind": "problem",
+      "unit": "table-reasoning-understanding",
+      "unit_name": "Table understanding, structure encoding and multi-step reasoning",
+      "statement": "The two-dimensional structure of tables and worksheets (row-column hierarchies, multilevel headers, region partitioning, and cross-region dependencies) is difficult to preserve through flat serialization, local encoding, or limited parameter updates, causing models to rely on positional biases rather than actual structural relationships.",
+      "mechanism": "Linearization encodes arbitrary arrangements as positional features, local cell or block encoding cannot recover global organization, and hierarchical headers and region indices lack explicit modeling; when the base model is largely frozen and trainable parameters are limited, two-dimensional boundaries and row-column semantics are even harder to recover.",
+      "scope": "Representation learning for tables and spreadsheets, and question answering, fact verification, formula prediction, and generation requiring structural understanding; more pronounced for long tables, hierarchical headers, and whole-table modeling.",
+      "paper_count": 15,
+      "supporting_papers": [
+        1960,
+        2002,
+        71788,
+        99989,
+        101417,
+        187131,
+        195326,
+        229740
+      ]
+    },
+    {
+      "id": "table-reasoning-understanding-P0002",
+      "kind": "problem",
+      "unit": "table-reasoning-understanding",
+      "unit_name": "Table understanding, structure encoding and multi-step reasoning",
+      "statement": "Column names, metrics, and header abbreviations in scientific, database, and web tables are difficult to identify accurately and normalize into explicit semantics; abbreviation ambiguity, differences in naming conventions, and sparse, noisy header context make interpretation unstable.",
+      "mechanism": "Information about metrics and column names is distributed across multilevel headers, captions, and cells, and the same abbreviation can have multiple meanings, leaving disambiguation dependent on sparse or noisy context; cross-table differences in naming and structure further complicate normalization.",
+      "scope": "Column-name expansion, metric identification, and column semantic annotation in numerical tables from scientific papers and relational tables from databases and the web; more pronounced with multilevel headers, abbreviations, and missing metadata.",
+      "paper_count": 14,
+      "supporting_papers": [
+        37477,
+        71694,
+        137910,
+        138008,
+        141512,
+        143962,
+        163081,
+        233982
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "table-reasoning-understanding-I0013",
+      "kind": "insight",
+      "unit": "table-reasoning-understanding",
+      "unit_name": "Table understanding, structure encoding and multi-step reasoning",
+      "statement": "Table question answering approaches differ by evidence-localization granularity: structural graph encoding supplements header and relational context, executable programs handle compositional reasoning, cell pointers directly select answers, and subtable retrieval and compression control the cost of long tables (CFGNN, UniRPG, RCI, TabSQLify); mixed table-text settings require aligning evidence outside the table.",
+      "mechanism": "Questions are mapped to evidence locations or executable operations over table structure, with structural priors, retrieval, or program execution narrowing the search space.",
+      "scope": "Question answering over single tables, multiple tables, semi-structured tables, long tables, dialogue, and mixtures of tables with text or databases; program-based methods are limited by operation sets and supervision, pointer-based methods do not cover complex aggregation, and extraction and compression may omit evidence spanning regions.",
+      "paper_count": 66,
+      "supporting_papers": [
+        757,
+        2254,
+        4837,
+        5273,
+        5785,
+        5975,
+        39828,
+        59021
+      ]
+    },
+    {
+      "id": "table-reasoning-understanding-I0026",
+      "kind": "insight",
+      "unit": "table-reasoning-understanding",
+      "unit_name": "Table understanding, structure encoding and multi-step reasoning",
+      "statement": "In natural-language-driven table retrieval, structure-aware representations and multi-granularity matching improve relevant-table recall, while table images can preserve layout information easily lost during linearization; when requirements impose content or schema constraints, candidate ranking must change with those constraints. Compositional requirements additionally require modeling joins and coverage and discovering complementary tables by removing query requirements already satisfied.",
+      "mechanism": "Query, entity, cell, and structural signals are fused to learn table-level relevance, and candidates are filtered using constraints or compositional coverage.",
+      "scope": "Open-domain evidence-table retrieval and constrained or compositional table discovery; depends on training data and candidate coverage, with entity-based methods limited by knowledge-base coverage; evaluation itself does not directly improve models.",
+      "paper_count": 20,
+      "supporting_papers": [
+        704,
+        5752,
+        68041,
+        137853,
+        142488,
+        166715,
+        168682,
+        168732
+      ]
+    },
+    {
+      "id": "table-reasoning-understanding-I0002",
+      "kind": "insight",
+      "unit": "table-reasoning-understanding",
+      "unit_name": "Table understanding, structure encoding and multi-step reasoning",
+      "statement": "In relational tables with missing metadata or gaps, inferring column types, column names, row entities, and cell values depends on complementary evidence from within-table context (other columns in the same table, cell values, and titles) and external knowledge bases; single-column text is insufficient. Completion should also explicitly retain null values to avoid mistaking legitimate blanks for missing data (Sherlock/ColNet, NameGuess, EntiTables, CellAutoComplete).",
+      "mechanism": "Other columns in the same table, cell values, and titles provide local constraints, while knowledge-base entities and type relations supply external semantics; candidates are then ranked by semantic consistency, coverage, and co-occurrence. Null values participate in ranking as explicit candidates.",
+      "scope": "Relational and web tables with cell data but missing or incomplete metadata, covering abbreviated column-name expansion, column-type and field-semantics prediction, row-entity and column-label suggestions, and missing-cell completion; knowledge-base coverage and entity-linking quality are the main limitations. This does not involve discovering join columns in data lakes or generating tables without seed tables.",
+      "paper_count": 17,
+      "supporting_papers": [
+        37477,
+        71694,
+        137910,
+        138008,
+        138965,
+        141512,
+        143962,
+        165993
+      ]
+    },
+    {
+      "id": "table-reasoning-understanding-I0009",
+      "kind": "insight",
+      "unit": "table-reasoning-understanding",
+      "unit_name": "Table understanding, structure encoding and multi-step reasoning",
+      "statement": "Table fact verification cannot rely solely on matching text snippets; it requires aligning claims with structural evidence in tables and reasoning over it: program execution and graph verification handle compositional logical relations, while joint evidence-table selection and verification in open-domain settings can mitigate insufficient evidence from a single table (ProgVGAT, LERGV, Joint Reranking-and-Verification).",
+      "mechanism": "Entities, numerical values, and logical relations in claims are mapped to cells and their combinations, and execution results or structured evidence are used to determine entailment, contradiction, or neutrality.",
+      "scope": "Fact verification/NLI over relational tables (TabFact), Wikipedia infoboxes, and open-domain table collections; limited by program coverage, evidence representation, retrieval ranking, and supervision sparsity.",
+      "paper_count": 12,
+      "supporting_papers": [
+        58437,
+        59406,
+        59654,
+        70710,
+        163015,
+        224943,
+        229931,
+        230408
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "text-to-sql-I0100",
+      "kind": "insight",
+      "unit": "text-to-sql",
+      "unit_name": "Text-to-SQL",
+      "statement": "Natural language schema routing for extremely large databases depends on semantic alignment between queries and schemas; bidirectional description augmentation and synthetic queries approaching real-world complexity can improve candidate retrieval, but ambiguous descriptions or overly simple synthetic distributions limit subsequent SQL generation.",
+      "mechanism": "Enrich query and schema semantics, and improve candidate schema retrieval through representative synthetic data and contrastive learning.",
+      "scope": "Routing over large candidate sets of databases and tables; distinct from table and column linking within an already selected database.",
+      "paper_count": 3,
+      "supporting_papers": [
+        239974,
+        241564,
+        307593
+      ]
+    },
+    {
+      "id": "crowd-truth-inference-allocation-I0202",
+      "kind": "insight",
+      "unit": "crowd-truth-inference-allocation",
+      "unit_name": "Crowdsourcing truth inference and annotation task allocation",
+      "statement": "In annotating complex image documents, forming a feedback loop of initial model processing, human correction, structured output, and model retraining can progressively improve performance and reduce subsequent human workload.",
+      "mechanism": "Fine-tune models using human-validated structured annotations to progressively reduce errors and human intervention.",
+      "scope": "Domain-specific complex image documents, with outputs including layouts, text, tables, formulas, and graphics.",
+      "paper_count": 1,
+      "supporting_papers": [
+        233893
+      ]
+    },
+    {
+      "id": "retrieval-augmented-generation-I0394",
+      "kind": "insight",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "In constructing file-based LLM evaluation data, synchronously generating multipage PDFs and question-answer assertions with provenance from a unified intermediate document representation can yield reproducible data without manual annotation.",
+      "mechanism": "The same structured artifact drives page rendering and assertion derivation, with controlled randomness.",
+      "scope": "Question answering on multipage enterprise PDFs with complex layouts, variable scan quality, and cross-modal page content.",
+      "paper_count": 1,
+      "supporting_papers": [
+        203928
+      ]
+    },
+    {
+      "id": "tabular-synthesis-I0029",
+      "kind": "insight",
+      "unit": "tabular-synthesis",
+      "unit_name": "Tabular data synthesis",
+      "statement": "In heterogeneous tabular generation, cross-table pretraining through shared representations and schema conditioning can transfer knowledge from different tables to a target table with few samples, improving generation quality and downstream utility; this transfer depends on column semantics, metadata, and pretraining-table coverage.",
+      "mechanism": "Map different schema to a shared representation, condition the generative model on metadata and schema embeddings, and decode according to target-column semantics.",
+      "scope": "Heterogeneous tabular generation with column names, metadata, and large-scale cross-table pretraining resources, addressing transfer to target tables with few samples rather than cross-table link generation within relational databases.",
+      "paper_count": 3,
+      "supporting_papers": [
+        202041,
+        205417,
+        249196
+      ]
+    },
+    {
+      "id": "3d-language-grounding-I0057",
+      "kind": "insight",
+      "unit": "3d-language-grounding",
+      "unit_name": "Language grounding in 3D scenes and 3D large models",
+      "statement": "In structured modeling of indoor point clouds, jointly generating architectural layouts and object geometry as program sequences and jointly training point cloud modules and language models with synthetic data containing geometric ground truth can recover architectural elements and oriented 3D object boxes.",
+      "mechanism": "Map point clouds to the language embedding space and autoregressively generate programs containing spatial semantics and quantized geometric parameters.",
+      "scope": "Generation of architectural layouts and oriented boxes for predefined object categories from XYZRGB indoor point clouds, with limited open-vocabulary capability.",
+      "paper_count": 1,
+      "supporting_papers": [
+        187658
+      ]
+    },
+    {
+      "id": "program-aided-math-solving-I0088",
+      "kind": "insight",
+      "unit": "program-aided-math-solving",
+      "unit_name": "Program-aided solving of math word problems / automatic optimization modeling with LLMs",
+      "statement": "In structured-data question answering, converting semantic planning into executable operations and delegating computation to an interpreter can improve the reliability of solving complex questions; when the operation set is insufficient, functions can be synthesized dynamically, while candidate selection and confidence tracking assist result adoption.",
+      "mechanism": "Language understanding is decoupled from data operations and precise computation, using intermediate execution results to expand operations or select answers.",
+      "scope": "Question answering over tables, knowledge graphs, and temporal knowledge graphs, where TabLaP targets only free-form tables; the approach depends on data representation, execution, and planning quality, and confidence estimation additionally requires ground-truth answer supervision.",
+      "paper_count": 2,
+      "supporting_papers": [
+        240992,
+        418433
+      ]
+    },
+    {
+      "id": "task-specific-vqa-I0157",
+      "kind": "insight",
+      "unit": "task-specific-vqa",
+      "unit_name": "Visual question answering (task-specific models)",
+      "statement": "Infographic VQA requires combining text, two-dimensional layouts, visual elements, and discrete reasoning operations to integrate textual, chart, and spatial evidence for complex answers.",
+      "mechanism": "OCR tokens and boxes preserve spatial information, while visual regions and chart structures support programmatic reasoning.",
+      "scope": "VQA on infographics containing dense text, tables, or charts.",
+      "paper_count": 1,
+      "supporting_papers": [
+        314368
+      ]
+    },
+    {
+      "id": "llm-code-generation-I0039",
+      "kind": "insight",
+      "unit": "llm-code-generation",
+      "unit_name": "LLM code generation with execution/rendering feedback",
+      "statement": "In natural language to SQL generation, jointly modeling problem text, database tables, and SQL code, and integrating data attributes through multitask pretraining, can strengthen understanding among language, schema structure, and query programs.",
+      "mechanism": "Structured interactive pretraining of text, tables, and SQL.",
+      "scope": "Pretraining of natural language to SQL models.",
+      "paper_count": 1,
+      "supporting_papers": [
+        237013
+      ]
+    },
+    {
+      "id": "factuality-verification-I0156",
+      "kind": "insight",
+      "unit": "factuality-verification",
+      "unit_name": "Factuality verification: hallucination detection, fact-checking and citation-grounded generation",
+      "statement": "In workflow JSON generation with a predefined entity set, retrieving valid steps and tables and injecting them into the context can constrain entity validity, reduce hallucinations, and improve small-model accuracy, but depends on candidate-library coverage.",
+      "mechanism": "Retrieve candidate entities and support copying to reduce the probability of generating out-of-dictionary entities.",
+      "scope": "Natural-language-to-enterprise-workflow-JSON generation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        2572
+      ]
+    },
+    {
+      "id": "unified-domain-ie-I0166",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "Industrial information extraction proceeds iteratively between information seeking and sensemaking, making source tracing an important requirement that existing systems inadequately support.",
+      "mechanism": "Interviews reveal iterative workflows and provenance requirements.",
+      "scope": "Information extraction workflows of industrial data scientists.",
+      "paper_count": 1,
+      "supporting_papers": [
+        289432
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "704",
+      "title": "Open Domain Question Answering over Tables via Dense Retrieval",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/704",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent advances in open-domain QA have led to strong models based on dense retrieval, but only focused on retrieving textual passages. In this work, we tackle open-domain QA over tables for the first time, and show that retrieval can be improved by a retriever designed to handle tabular context. We present an effective pre-training procedure for our retriever and improve retrieval quality with mined hard negatives. A"
+    },
+    {
+      "paper_id": "5273",
+      "title": "H - STAR : LLM -driven Hybrid SQL -Text Adaptive Reasoning on Tables",
+      "year": 2025,
+      "arxiv": "2407.05952",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5273",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Tabular reasoning involves interpreting natural language queries about tabular data, which presents a unique challenge of combining language understanding with structured data analysis. Existing methods employ either textual reasoning, which excels in semantic interpretation but struggles with mathematical operations, or symbolic reasoning, which handles computations well but lacks semantic understanding. This paper "
+    },
+    {
+      "paper_id": "5785",
+      "title": "Efficient Multi-Agent Collaboration with Tool Use for Online Planning in Complex Table Question Answering",
+      "year": 2025,
+      "arxiv": "2412.20145",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5785",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Complex table question answering (TQA) aims to answer questions that require complex reasoning, such as multi-step or multi-category reasoning, over data represented in tabular form. Previous approaches demonstrated notable performance by leveraging either closed-source large language models (LLMs) or fine-tuned open-weight LLMs. However, fine-tuning LLMs requires high-quality training data, which is costly to obtain"
+    },
+    {
+      "paper_id": "5975",
+      "title": "TART : An Open-Source Tool-Augmented Framework for Explainable Table-based Reasoning",
+      "year": 2025,
+      "arxiv": "2409.11724",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5975",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Current Large Language Models (LLMs) exhibit limited ability to understand table structures and to apply precise numerical reasoning, which is crucial for tasks such as table question answering (TQA) and table-based fact verification (TFV). To address these challenges, we introduce our Tool-Augmented Reasoning framework for Tables (TART), which integrates LLMs with specialized tools. TART contains three key component"
+    },
+    {
+      "paper_id": "28337",
+      "title": "Seek and Solve Reasoning for Table Question Answering",
+      "year": 2025,
+      "arxiv": "2409.05286",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/28337",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Table-based Question Answering (TQA) involves answering questions based on tabular data. The complexity of table structures and question logic makes this task difficult even for Large Language Models (LLMs). This paper improves TQA performance by leveraging LLMs' reasoning capabilities. Inspired by how humans solve TQA tasks, we propose a Seek-and-Solve pipeline that instructs the LLM to first seek relevant informati"
+    },
+    {
+      "paper_id": "39828",
+      "title": "Reasoning over Hybrid Chain for Table-and-Text Open Domain Question Answering",
+      "year": 2022,
+      "arxiv": "2201.05880",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/39828",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Tabular and textual question answering requires systems to perform reasoning over heterogeneous information, considering table structure, and the connections among table and text. In this paper, we propose a ChAin-centric Reasoning and Pre-training framework (CARP). CARP utilizes hybrid chain to model the explicit intermediate reasoning process across table and text for question answering. We also propose a novel cha"
+    },
+    {
+      "paper_id": "58437",
+      "title": "Logic-level Evidence Retrieval and Graph-based Verification Network for Table-based Fact Verification",
+      "year": 2021,
+      "arxiv": "2109.06480",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/58437",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Table-based fact verification task aims to verify whether the given statement is supported by the given semi-structured table. Symbolic reasoning with logical operations plays a crucial role in this task. Existing methods leverage programs that contain rich logical information to enhance the verification process. However, due to the lack of fully supervised signals in the program generation process, spurious programs"
+    },
+    {
+      "paper_id": "59406",
+      "title": "Exploring Decomposition for Table-based Fact Verification",
+      "year": 2021,
+      "arxiv": "2109.11020",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/59406",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Fact verification based on structured data is challenging as it requires models to understand both natural language and symbolic operations performed over tables. Although pre-trained language models have demonstrated a strong capability in verifying simple statements, they struggle with complex statements that involve multiple operations. In this paper, we improve fact verification by decomposing complex statements "
+    },
+    {
+      "paper_id": "2071",
+      "title": "FREB - TQA : A Fine-Grained Robustness Evaluation Benchmark for Table Question Answering",
+      "year": 2024,
+      "arxiv": "2404.18585",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2071",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Table Question Answering (TQA) aims at composing an answer to a question based on tabular data. While prior research has shown that TQA models lack robustness, understanding the underlying cause and nature of this issue remains predominantly unclear, posing a significant obstacle to the development of robust TQA systems. In this paper, we formalize three major desiderata for a fine-grained evaluation of robustness of"
+    },
+    {
+      "paper_id": "3189",
+      "title": "O mni T ab: Pretraining with Natural and Synthetic Data for Few-shot Table-based Question Answering",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3189",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The information in tables can be an important complement to text, making table-based question answering (QA) systems of great value. The intrinsic complexity of handling tables often adds an extra burden to both model design and data annotation. In this paper, we aim to develop a simple table-based QA model with minimal annotation effort. Motivated by the fact that table-based QA requires both alignment between quest"
+    },
+    {
+      "paper_id": "66666",
+      "title": "S port R eason: Evaluating Retrieval-Augmented Reasoning across Tables and Text for Sports Question Answering",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/66666",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We present SportReason, a benchmark for retrieval-augmented reasoning on numerical sports questions. Unlike existing benchmarks limited to one or two evidence units, SportReason requires combining and reasoning across free-text, structured tables, and semi-structured infoboxes. We provide 3,000 human-verified QA pairs by repurposing existing QA and table generation datasets, and by prompting large language models (LL"
+    },
+    {
+      "paper_id": "66995",
+      "title": "T able E val: A Real-World Benchmark for Complex, Multilingual, and Multi-Structured Table Question Answering",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/66995",
+      "read_depth": "abstract",
+      "abstract_excerpt": "LLMs have shown impressive progress in natural language processing. However, they still face significant challenges in TableQA, where real-world complexities such as diverse table structures, multilingual data, and domain-specific reasoning are crucial. Existing TableQA benchmarks are often limited by their focus on simple flat tables and suffer from data leakage. Furthermore, most benchmarks are monolingual and fail"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Enterprise+and+industrial+data+predominantly+resides+in+structured+tables+and+databases%2C+where+hidden+semantics+and+complex+layouts+challenge+large+language+models.+Existing+benchm&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/table-reasoning-understanding/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Enterprise+and+industrial+data+predominantly+resides+in+structured+tables+and+databases%2C+where+hidden+semantics+and+complex+layouts+challenge+large+language+models.+Existing+benchm&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "76e7f144be18b720280f94550bd11dcddd8f3391a18ffe65aa43838486cbff71",
+  "fetched_at": "2026-12-20T05:27:04.264544+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Enterprise and industrial data predominantly resides in structured tables and databases, where hidden semantics and complex layouts challenge large language models. Existing benchm\n- Primary Domain(s): table-reasoning-understanding (Table understanding, structure encoding and multi-step reasoning), tabular-deep-learning-foundation-models (Deep learning for tabular data and tabular foundation models), text-to-sql (Text-to-SQL)\n- Packet SHA-256: 76e7f144be18b720280f94550bd11dcddd8f3391a18ffe65aa43838486cbff71\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [table-reasoning-understanding-P0098] (table-reasoning-understanding, papers=52): Complex table question answering and fact verification require lookup, joins, computation, and inference across scattered cells, multiple tables, external knowledge, and multi-turn contexts. Step planning, alignment of evidence semantics and spatiotemporal conditions, contextual coreference, and intermediate states lack continuity across steps, allowing local errors to accumulate along the reasoning chain.\n  Obstacle/Mechanism: Cross-table joins and entity and relation alignment depend on implicit schemas and primary and foreign key information; lookup, arithmetic, and linguistic inference rely on different capabilities, with insufficient state maintenance and verification between steps, while implicit operations make intermediate results untraceable.\n- [table-reasoning-understanding-P0047] (table-reasoning-understanding, papers=30): Evaluations and resources for table understanding and question answering struggle to cover complex skill combinations, implicit structure, fine-grained cell localization, data perturbations, multi-turn interaction, and Chinese few-shot settings; aggregate scores obscure capability gaps, while real-world reports and dialogues also lack comparable data.\n  Obstacle/Mechanism: Benchmarks largely rely on explicit headers and simplified layouts, with insufficient combinations of skill types and reasoning depths; static input-output metrics do not record state changes or execution traces, and limited perturbation types and evaluation granularity conflate the effects of changes in layout, fields, and relationships.\n- [table-reasoning-understanding-P0093] (table-reasoning-understanding, papers=15): The two-dimensional structure of tables and worksheets (row-column hierarchies, multilevel headers, region partitioning, and cross-region dependencies) is difficult to preserve through flat serialization, local encoding, or limited parameter updates, causing models to rely on positional biases rather than actual structural relationships.\n  Obstacle/Mechanism: Linearization encodes arbitrary arrangements as positional features, local cell or block encoding cannot recover global organization, and hierarchical headers and region indices lack explicit modeling; when the base model is largely frozen and trainable parameters are limited, two-dimensional boundaries and row-column semantics are even harder to recover.\n- [table-reasoning-understanding-P0002] (table-reasoning-understanding, papers=14): Column names, metrics, and header abbreviations in scientific, database, and web tables are difficult to identify accurately and normalize into explicit semantics; abbreviation ambiguity, differences in naming conventions, and sparse, noisy header context make interpretation unstable.\n  Obstacle/Mechanism: Information about metrics and column names is distributed across multilevel headers, captions, and cells, and the same abbreviation can have multiple meanings, leaving disambiguation dependent on sparse or noisy context; cross-table differences in naming and structure further complicate normalization.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [text-to-sql-I0100] (from text-to-sql / Text-to-SQL, papers=3): Natural language schema routing for extremely large databases depends on semantic alignment between queries and schemas; bidirectional description augmentation and synthetic queries approaching real-world complexity can improve candidate retrieval, but ambiguous descriptions or overly simple synthetic distributions limit subsequent SQL generation.\n  Transferable Mechanism: Enrich query and schema semantics, and improve candidate schema retrieval through representative synthetic data and contrastive learning.\n- [crowd-truth-inference-allocation-I0202] (from crowd-truth-inference-allocation / Crowdsourcing truth inference and annotation task allocation, papers=1): In annotating complex image documents, forming a feedback loop of initial model processing, human correction, structured output, and model retraining can progressively improve performance and reduce subsequent human workload.\n  Transferable Mechanism: Fine-tune models using human-validated structured annotations to progressively reduce errors and human intervention.\n- [retrieval-augmented-generation-I0394] (from retrieval-augmented-generation / Retrieval-augmented generation and retrieval-augmented language models, papers=1): In constructing file-based LLM evaluation data, synchronously generating multipage PDFs and question-answer assertions with provenance from a unified intermediate document representation can yield reproducible data without manual annotation.\n  Transferable Mechanism: The same structured artifact drives page rendering and assertion derivation, with controlled randomness.\n- [tabular-synthesis-I0029] (from tabular-synthesis / Tabular data synthesis, papers=3): In heterogeneous tabular generation, cross-table pretraining through shared representations and schema conditioning can transfer knowledge from different tables to a target table with few samples, improving generation quality and downstream utility; this transfer depends on column semantics, metadata, and pretraining-table coverage.\n  Transferable Mechanism: Map different schema to a shared representation, condition the generative model on metadata and schema embeddings, and decode according to target-column semantics.\n- [3d-language-grounding-I0057] (from 3d-language-grounding / Language grounding in 3D scenes and 3D large models, papers=1): In structured modeling of indoor point clouds, jointly generating architectural layouts and object geometry as program sequences and jointly training point cloud modules and language models with synthetic data containing geometric ground truth can recover architectural elements and oriented 3D object boxes.\n  Transferable Mechanism: Map point clouds to the language embedding space and autoregressively generate programs containing spatial semantics and quantized geometric parameters.\n- [program-aided-math-solving-I0088] (from program-aided-math-solving / Program-aided solving of math word problems / automatic optimization modeling with LLMs, papers=2): In structured-data question answering, converting semantic planning into executable operations and delegating computation to an interpreter can improve the reliability of solving complex questions; when the operation set is insufficient, functions can be synthesized dynamically, while candidate selection and confidence tracking assist result adoption.\n  Transferable Mechanism: Language understanding is decoupled from data operations and precise computation, using intermediate execution results to expand operations or select answers.\n- [task-specific-vqa-I0157] (from task-specific-vqa / Visual question answering (task-specific models), papers=1): Infographic VQA requires combining text, two-dimensional layouts, visual elements, and discrete reasoning operations to integrate textual, chart, and spatial evidence for complex answers.\n  Transferable Mechanism: OCR tokens and boxes preserve spatial information, while visual regions and chart structures support programmatic reasoning.\n- [llm-code-generation-I0039] (from llm-code-generation / LLM code generation with execution/rendering feedback, papers=1): In natural language to SQL generation, jointly modeling problem text, database tables, and SQL code, and integrating data attributes through multitask pretraining, can strengthen understanding among language, schema structure, and query programs.\n  Transferable Mechanism: Structured interactive pretraining of text, tables, and SQL.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

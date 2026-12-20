@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Automated patent novelty examination typically frames novelty assessment as claim-level binary classification using trained classifiers, which exploit dataset spurious correlations",
+  "cross_query": "Automated patent novelty examination typically frames novelty assessment as claim-level binary classification using trained classifiers, which exploit dataset spurious correlations",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "deep-active-learning",
+      "name": "Deep active learning",
+      "score": 1.0,
+      "counts": {
+        "problems": 204,
+        "insights": 178,
+        "papers": 674,
+        "source_cards": 674
+      }
+    },
+    {
+      "id": "deep-clustering",
+      "name": "Deep clustering and category discovery",
+      "score": 0.9686,
+      "counts": {
+        "problems": 126,
+        "insights": 114,
+        "papers": 531,
+        "source_cards": 531
+      }
+    },
+    {
+      "id": "noisy-label-learning",
+      "name": "Learning with noisy labels",
+      "score": 0.8959,
+      "counts": {
+        "problems": 126,
+        "insights": 116,
+        "papers": 596,
+        "source_cards": 596
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "deep-active-learning-P0063",
+      "kind": "problem",
+      "unit": "deep-active-learning",
+      "unit_name": "Deep active learning",
+      "statement": "In active learning for classification, uncertainty, representation distance, and coverage do not necessarily correspond to actual error reduction, and insufficient supervision and distributional differences can further distort candidate value.",
+      "mechanism": "Miscalibrated probabilities, degraded representations, and misspecified similarity scales cause proxy scores to deviate from risk contributions.",
+      "scope": "Active learning for general classification, visual classification, and semantic segmentation.",
+      "paper_count": 72,
+      "supporting_papers": [
+        5168,
+        19714,
+        25343,
+        49597,
+        49906,
+        50042,
+        51789,
+        81242
+      ]
+    },
+    {
+      "id": "deep-active-learning-P0218",
+      "kind": "problem",
+      "unit": "deep-active-learning",
+      "unit_name": "Deep active learning",
+      "statement": "Supervision for semantic, instance, and foreground segmentation relies on expensive pixel-level masks; region redundancy, complex boundaries, and pseudo-label noise make it difficult to cover useful information and balance training under a limited annotation budget.",
+      "mechanism": "Dense annotation consumes the budget, boundary complexity prevents pixel counts from representing labor requirements, prediction errors propagate through pseudo-labels, and local pixels or images differ in value.",
+      "scope": "Natural image segmentation with pixel-, region-, point-, or image-level annotation.",
+      "paper_count": 42,
+      "supporting_papers": [
+        15687,
+        38692,
+        43286,
+        56050,
+        85019,
+        178831,
+        195104,
+        201821
+      ]
+    },
+    {
+      "id": "deep-active-learning-P0032",
+      "kind": "problem",
+      "unit": "deep-active-learning",
+      "unit_name": "Deep active learning",
+      "statement": "In classification with human-provided class supervision, each instance requires independent judgment, and annotation time and costs accumulate with samples, making sufficient training supervision difficult to obtain under a limited budget.",
+      "mechanism": "Per-instance labeling costs limit the scale of supervision.",
+      "scope": "Classification with human-provided class supervision, without restrictions on modality or task.",
+      "paper_count": 40,
+      "supporting_papers": [
+        2321,
+        3223,
+        11619,
+        16542,
+        30915,
+        41059,
+        59352,
+        70408
+      ]
+    },
+    {
+      "id": "deep-active-learning-P0011",
+      "kind": "problem",
+      "unit": "deep-active-learning",
+      "unit_name": "Deep active learning",
+      "statement": "In active target-domain adaptation assisted by source knowledge, scarce target labels are insufficient to assess knowledge applicability, while distributional and semantic differences distort query value, hindering effective adaptation.",
+      "mechanism": "Insufficient target supervision makes transfer benefits difficult to estimate, while domain mixtures and class differences distort query gains.",
+      "scope": "Active domain adaptation with multiple sources, mixed target domains, inaccessible source data, or label changes.",
+      "paper_count": 36,
+      "supporting_papers": [
+        2346,
+        28038,
+        36827,
+        38765,
+        48982,
+        49824,
+        49910,
+        57439
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "deep-active-learning-I0085",
+      "kind": "insight",
+      "unit": "deep-active-learning",
+      "unit_name": "Deep active learning",
+      "statement": "In batch active classification, high information content of individual points does not imply high batch utility; jointly considering uncertainty, representativeness, within-batch diversity, and current learnability can reduce redundancy and avoid querying difficult samples prematurely.",
+      "mechanism": "Batch optimization or self-paced scheduling jointly evaluates information value, coverage, and learning stage.",
+      "scope": "Batch active classification.",
+      "paper_count": 90,
+      "supporting_papers": [
+        5168,
+        8640,
+        9092,
+        16542,
+        25343,
+        30915,
+        37531,
+        49597
+      ]
+    },
+    {
+      "id": "deep-active-learning-I0015",
+      "kind": "insight",
+      "unit": "deep-active-learning",
+      "unit_name": "Deep active learning",
+      "statement": "In semantic segmentation and foreground mask annotation, prioritizing uncertain, influential, and diverse images or regions and accounting for costs in terms of human clicks is necessary to improve annotation efficiency in practice (Suggestive Annotation, region-based active learning, superpixel)",
+      "mechanism": "Allocate annotations by jointly considering uncertainty, influence, representativeness, diversity, and interaction costs",
+      "scope": "Image-level or region-level active segmentation annotation",
+      "paper_count": 42,
+      "supporting_papers": [
+        15687,
+        38692,
+        43286,
+        56050,
+        139001,
+        178831,
+        186904,
+        195104
+      ]
+    },
+    {
+      "id": "deep-active-learning-I0042",
+      "kind": "insight",
+      "unit": "deep-active-learning",
+      "unit_name": "Deep active learning",
+      "statement": "In deep active learning for text classification and sequence labeling, query value depends on disagreement and learnability, as well as on proxy models, training strategies, and the match between acquisition and successor models; mismatch, strong self-training, and anomalously difficult examples diminish gains (BALD, PLASM, tapt-ft+, LoRA active fine-tuning)",
+      "mechanism": "Identify knowledge gaps, filter samples that are difficult to convert into supervision, and reduce costs through proxies or adaptation",
+      "scope": "Pool-based NLP text classification, sequence labeling, and PLM fine-tuning; when reused across models, samples selected by the original model may be no better than random",
+      "paper_count": 37,
+      "supporting_papers": [
+        1776,
+        2306,
+        3223,
+        3613,
+        3749,
+        3758,
+        19714,
+        29453
+      ]
+    },
+    {
+      "id": "deep-active-learning-I0009",
+      "kind": "insight",
+      "unit": "deep-active-learning",
+      "unit_name": "Deep active learning",
+      "statement": "In active domain adaptation for classification models, target queries must consider both target informativeness and the transferability of source knowledge: when source supervision is available, combine uncertainty, representativeness, and source reweighting; in source-free settings or those with target-private classes, shift toward difficulty, non-transferability identification, and progressive alignment to reduce negative transfer (AADA, TQS, AUDA)",
+      "mechanism": "Jointly perform target querying, domain alignment, source sample weighting, and private-class identification",
+      "scope": "Classification domain adaptation with or without source-domain supervision and a small number of target-label queries, including universal domain adaptation with target-private classes; gains diminish when source and target differ excessively",
+      "paper_count": 26,
+      "supporting_papers": [
+        36827,
+        38765,
+        48982,
+        49824,
+        49910,
+        57439,
+        84289,
+        84590
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "unified-domain-ie-I0310",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "In patent examination, prior-art retrieval and evidence localization capabilities do not imply the ability to judge novelty or non-obviousness; claim-level stepwise evaluation can reveal this gap.",
+      "mechanism": "Separate evaluation of retrieval, evidence localization, and classification under legal standards.",
+      "scope": "Stepwise examination evaluation using initial Non-Final Rejection records for US patents.",
+      "paper_count": 1,
+      "supporting_papers": [
+        187893
+      ]
+    },
+    {
+      "id": "unified-domain-ie-I0285",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "Patent application grant prediction can establish supervision by linking application text with examination metadata and improve judgments using claim structure and prior patent evidence; effectiveness requires separate evaluation by jurisdiction, time, and technology category.",
+      "mechanism": "Integration of application semantics, claim structure, examination metadata, and relationships with prior patents.",
+      "scope": "Binary classification of patent application grant outcomes; transfer boundaries across jurisdictions, time, and technology categories require evaluation.",
+      "paper_count": 3,
+      "supporting_papers": [
+        140008,
+        196453,
+        227754
+      ]
+    },
+    {
+      "id": "unified-domain-ie-I0196",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "For patent similarity and prior art retrieval, relations between patent components can be represented as graphs with examiner citations as supervision; alternatively, technical features, domains, and claim scope can be modeled separately and dynamically weighted, or retrieval and citation graphs can supplement phrase semantics (MemGraph, MARG, RA-Sim).",
+      "mechanism": "Graph representations with citation supervision or multidimensional similarity decomposition incorporate patent content and citation topology into similarity assessment.",
+      "scope": "Patent prior art retrieval and similarity evaluation, which are not equivalent to legal judgments of novelty.",
+      "paper_count": 4,
+      "supporting_papers": [
+        2717,
+        168408,
+        169632,
+        240340
+      ]
+    },
+    {
+      "id": "unified-domain-ie-I0150",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "Combining full-text semantics with CPC labels in patent classification generally provides more comprehensive information than using titles and abstracts alone, but gains depend on label quality and the classification task setting.",
+      "mechanism": "Jointly encode full text, claim structure, and classification label semantics.",
+      "scope": "Patent classification and patent landscape studies; gains are affected by label quality and task settings.",
+      "paper_count": 3,
+      "supporting_papers": [
+        64619,
+        68725,
+        140581
+      ]
+    },
+    {
+      "id": "structure-based-drug-design-I0029",
+      "kind": "insight",
+      "unit": "structure-based-drug-design",
+      "unit_name": "Structure-based drug design and protein-ligand interaction",
+      "statement": "In antibody humanness prediction, contrastive pretraining with weak supervision from patent-based functional groupings combined with SFT can learn sequence representations suited to humanness classification, improving cross-dataset prediction through two-stage training and data augmentation.",
+      "mechanism": "Construct contrastive signals from shared patent functions, then adapt to humanness assessment through supervised classification.",
+      "scope": "Binary humanness classification of antibody sequences; evaluation across immunogenicity datasets does not directly establish reduced clinical immunogenicity.",
+      "paper_count": 1,
+      "supporting_papers": [
+        85056
+      ]
+    },
+    {
+      "id": "corruption-shift-robustness-I0008",
+      "kind": "insight",
+      "unit": "corruption-shift-robustness",
+      "unit_name": "Robustness of vision models to natural corruptions and distribution shift",
+      "statement": "Controlling potential biases in test sets, such as background, rotation, pose, and imaging viewpoint, can reduce opportunities for models to exploit spurious correlations and more rigorously reveal the dependence of object recognition and detection models on real-world distributional biases.",
+      "mechanism": "Break stable associations between labels and factors such as background and pose to test dependence on spurious correlations.",
+      "scope": "Real-world bias control and OOD evaluation for object recognition and detection; depends on test factors covering deployment variations and is not equivalent to synthetic corruption evaluation.",
+      "paper_count": 5,
+      "supporting_papers": [
+        90984,
+        175594,
+        321848,
+        351072,
+        351887
+      ]
+    },
+    {
+      "id": "unified-domain-ie-I0305",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "In patent text generation, generating target texts such as claims from different sources, including specifications, papers, and titles and abstracts, relies on granted patent texts for reliable supervision and can use metadata control or bidirectional mapping for reversible conversion; quality is affected by jurisdiction and the difficulty of recombining technical features (EPD, PAP2PAT, Patentformer).",
+      "mechanism": "Generating patent text using granted patents or paired papers as supervision, combined with metadata conditioning, chunked outlines, and hard-example partitioning.",
+      "scope": "Generation of patent claims, abstracts, titles, and long-form patent drafts; difficulty depends on jurisdiction and feature recombination.",
+      "paper_count": 6,
+      "supporting_papers": [
+        5801,
+        62698,
+        69126,
+        69405,
+        143625,
+        234630
+      ]
+    },
+    {
+      "id": "unified-domain-ie-I0017",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "Joint entity and relation extraction from patent claims can explicitly recover constituent elements and their relational structure, supporting structured understanding of complex claims.",
+      "mechanism": "Jointly identify constituent elements and relations and reconstruct the claim graph.",
+      "scope": "Structural analysis of patent claims.",
+      "paper_count": 1,
+      "supporting_papers": [
+        165896
+      ]
+    },
+    {
+      "id": "unified-domain-ie-I0279",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "Patent claim revision must simultaneously satisfy technical features, terminological consistency, and structural constraints; surface textual similarity is insufficient, and paired data should be combined with professional evaluation.",
+      "mechanism": "Fine-tune on paired claims before and after grant, combining structural constraints and expert evaluation.",
+      "scope": "Paragraph-level revision of English patent claims.",
+      "paper_count": 2,
+      "supporting_papers": [
+        4944,
+        427819
+      ]
+    },
+    {
+      "id": "spurious-correlation-robustness-I0008-s10",
+      "kind": "insight",
+      "unit": "spurious-correlation-robustness",
+      "unit_name": "Spurious correlations and worst-group robustness",
+      "statement": "In zero-shot classification with vision-language models, controlled text projection or unsupervised spurious subspace removal can mitigate spurious correlations while maintaining semantic alignment, but debiasing directions must not remove information needed for the classes.",
+      "mechanism": "Identifying and suppressing spurious attribute directions in pretrained image-text representation spaces preserves valid semantic correspondences between text classes and image content.",
+      "scope": "Zero-shot classification with vision-language models, distinct from retraining classifiers using target image labels; the methods respectively allow controlled text or use only internal representation analysis.",
+      "paper_count": 2,
+      "supporting_papers": [
+        54695,
+        254554
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "5168",
+      "title": "Active Few-Shot Learning for Text Classification",
+      "year": 2025,
+      "arxiv": "2502.18782",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5168",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The rise of Large Language Models (LLMs) has boosted the use of Few-Shot Learning (FSL) methods in natural language processing, achieving acceptable performance even when working with limited training data. The goal of FSL is to effectively utilize a small number of annotated samples in the learning process. However, the performance of FSL suffers when unsuitable support samples are chosen. This problem arises due to"
+    },
+    {
+      "paper_id": "19714",
+      "title": "On The Effectiveness of Active Learning by Uncertainty Sampling in Classification of High-Dimensional Gaussian Mixture Data",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/19714",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Active learning aims to reduce the cost of labeling through selective sampling. Despite reported empirical success over passive learning, many popular active learning heuristics such as uncertainty sampling still lack satisfying theoretical guarantees. Towards closing the gap between practical use and theoretical understanding in active learning, we propose to characterize the exact behavior of uncertainty sampling f"
+    },
+    {
+      "paper_id": "25343",
+      "title": "Class-Difficulty Aware Hybrid Active Learning",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/25343",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Active learning (AL) aims to select the most valuable samples from an unlabeled dataset for annotation, maximizing model performance under a limited sample budget. Identifying these samples becomes even more challenging in high-dimensional data scenarios. On the other hand, while samples from difficult classes are more informative than those from simple classes, most existing AL methods do not account for the impact "
+    },
+    {
+      "paper_id": "49597",
+      "title": "Semi-Supervised Active Learning With Temporal Output Discrepancy",
+      "year": 2021,
+      "arxiv": "2107.14153",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/49597",
+      "read_depth": "abstract",
+      "abstract_excerpt": "While deep learning succeeds in a wide range of tasks, it highly depends on the massive collection of annotated data which is expensive and time-consuming. To lower the cost of data annotation, active learning has been proposed to interactively query an oracle to annotate a small proportion of informative samples in an unlabeled dataset. Inspired by the fact that the samples with higher loss are usually more informat"
+    },
+    {
+      "paper_id": "49906",
+      "title": "Influence Selection for Active Learning",
+      "year": 2021,
+      "arxiv": "2108.09331",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/49906",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The existing active learning methods select the samples by evaluating the sample's uncertainty or its effect on the diversity of labeled datasets based on different task-specific or model-specific criteria. In this paper, we propose the Influence Selection for Active Learning(ISAL) which selects the unlabeled samples that can provide the most positive Influence on model performance. To obtain the Influence of the unl"
+    },
+    {
+      "paper_id": "50042",
+      "title": "Contrastive Coding for Active Learning Under Class Distribution Mismatch",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/50042",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Active learning (AL) is successful based on the assumption that labeled and unlabeled data are obtained from the same class distribution. However, its performance deteriorates under class distribution mismatch, wherein the unlabeled data contain many samples out of the class distribution of labeled data. To effectively handle the problems under class distribution mismatch, we propose a contrastive coding based AL fra"
+    },
+    {
+      "paper_id": "51789",
+      "title": "Variational Adversarial Active Learning",
+      "year": 2019,
+      "arxiv": "1904.00370",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/51789",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Active learning aims to develop label-efficient algorithms by sampling the most representative queries to be labeled by an oracle. We describe a pool-based semi-supervised active learning algorithm that implicitly learns this sampling mechanism in an adversarial manner. Unlike conventional active learning algorithms, our approach is task agnostic, i.e., it does not depend on the performance of the task for which we a"
+    },
+    {
+      "paper_id": "81242",
+      "title": "Improved Algorithms for Agnostic Pool-based Active Classification",
+      "year": 2021,
+      "arxiv": "2105.06499",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/81242",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We consider active learning for binary classification in the agnostic pool-based setting. The vast majority of works in active learning in the agnostic setting are inspired by the CAL algorithm where each query is uniformly sampled from the disagreement region of the current version space. The sample complexity of such algorithms is described by a quantity known as the disagreement coefficient which captures both the"
+    },
+    {
+      "paper_id": "15687",
+      "title": "Breaking the Barrier: Selective Uncertainty-Based Active Learning for Medical Image Segmentation",
+      "year": 2024,
+      "arxiv": "2401.16298",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/15687",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Active learning (AL) has found wide applications in medical image segmentation, aiming to alleviate the annotation workload and enhance performance. Conventional uncertainty-based AL methods, such as entropy and Bayesian, often rely on an aggregate of all pixel-level metrics. However, in imbalanced settings, these methods tend to neglect the significance of target regions, eg., lesions, and tumors. Moreover, uncertai"
+    },
+    {
+      "paper_id": "38692",
+      "title": "Predictive Accuracy-Based Active Learning for Medical Image Segmentation",
+      "year": 2024,
+      "arxiv": "2405.00452",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/38692",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Active learning is considered a viable solution to alleviate the contradiction between the high dependency of deep learning-based segmentation methods on annotated data and the expensive pixel-level annotation cost of medical images. However, most existing methods suffer from unreliable uncertainty assessment and the struggle to balance diversity and informativeness, leading to poor performance in segmentation tasks."
+    },
+    {
+      "paper_id": "43286",
+      "title": "Faster Annotation for Elevation-Guided Flood Extent Mapping by Consistency-Enhanced Active Learning",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/43286",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Flood extent mapping is crucial for disaster response and damage assessment. While Earth imagery and terrain data (in the form of DEM) are now readily available, there are few flood annotation data for training machine learning models, which hinders the automated mapping of flooded areas. We propose ALFA, an interactive active-learning-based approach to minimize the annotators' efforts when preparing the ground-truth"
+    },
+    {
+      "paper_id": "56050",
+      "title": "Adaptive Superpixel for Active Learning in Semantic Segmentation",
+      "year": 2023,
+      "arxiv": "2303.16817",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/56050",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Learning semantic segmentation requires pixel-wise annotations, which can be time-consuming and expensive. To reduce the annotation cost, we propose a superpixel-based active learning (AL) framework, which collects a dominant label per superpixel instead. To be specific, it consists of adaptive superpixel and sieving mechanisms, fully dedicated to AL. At each round of AL, we adaptively merge neighboring pixels of sim"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Automated+patent+novelty+examination+typically+frames+novelty+assessment+as+claim-level+binary+classification+using+trained+classifiers%2C+which+exploit+dataset+spurious+correlations&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/deep-active-learning/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Automated+patent+novelty+examination+typically+frames+novelty+assessment+as+claim-level+binary+classification+using+trained+classifiers%2C+which+exploit+dataset+spurious+correlations&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "ec6da5787cbe367d051a53f0956519e34f0c85b0708a62494a0e33f983c24298",
+  "fetched_at": "2026-12-20T05:26:59.083505+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Automated patent novelty examination typically frames novelty assessment as claim-level binary classification using trained classifiers, which exploit dataset spurious correlations\n- Primary Domain(s): deep-active-learning (Deep active learning), deep-clustering (Deep clustering and category discovery), noisy-label-learning (Learning with noisy labels)\n- Packet SHA-256: ec6da5787cbe367d051a53f0956519e34f0c85b0708a62494a0e33f983c24298\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [deep-active-learning-P0063] (deep-active-learning, papers=72): In active learning for classification, uncertainty, representation distance, and coverage do not necessarily correspond to actual error reduction, and insufficient supervision and distributional differences can further distort candidate value.\n  Obstacle/Mechanism: Miscalibrated probabilities, degraded representations, and misspecified similarity scales cause proxy scores to deviate from risk contributions.\n- [deep-active-learning-P0218] (deep-active-learning, papers=42): Supervision for semantic, instance, and foreground segmentation relies on expensive pixel-level masks; region redundancy, complex boundaries, and pseudo-label noise make it difficult to cover useful information and balance training under a limited annotation budget.\n  Obstacle/Mechanism: Dense annotation consumes the budget, boundary complexity prevents pixel counts from representing labor requirements, prediction errors propagate through pseudo-labels, and local pixels or images differ in value.\n- [deep-active-learning-P0032] (deep-active-learning, papers=40): In classification with human-provided class supervision, each instance requires independent judgment, and annotation time and costs accumulate with samples, making sufficient training supervision difficult to obtain under a limited budget.\n  Obstacle/Mechanism: Per-instance labeling costs limit the scale of supervision.\n- [deep-active-learning-P0011] (deep-active-learning, papers=36): In active target-domain adaptation assisted by source knowledge, scarce target labels are insufficient to assess knowledge applicability, while distributional and semantic differences distort query value, hindering effective adaptation.\n  Obstacle/Mechanism: Insufficient target supervision makes transfer benefits difficult to estimate, while domain mixtures and class differences distort query gains.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [unified-domain-ie-I0310] (from unified-domain-ie / Unified information extraction and domain document mining, papers=1): In patent examination, prior-art retrieval and evidence localization capabilities do not imply the ability to judge novelty or non-obviousness; claim-level stepwise evaluation can reveal this gap.\n  Transferable Mechanism: Separate evaluation of retrieval, evidence localization, and classification under legal standards.\n- [unified-domain-ie-I0285] (from unified-domain-ie / Unified information extraction and domain document mining, papers=3): Patent application grant prediction can establish supervision by linking application text with examination metadata and improve judgments using claim structure and prior patent evidence; effectiveness requires separate evaluation by jurisdiction, time, and technology category.\n  Transferable Mechanism: Integration of application semantics, claim structure, examination metadata, and relationships with prior patents.\n- [unified-domain-ie-I0196] (from unified-domain-ie / Unified information extraction and domain document mining, papers=4): For patent similarity and prior art retrieval, relations between patent components can be represented as graphs with examiner citations as supervision; alternatively, technical features, domains, and claim scope can be modeled separately and dynamically weighted, or retrieval and citation graphs can supplement phrase semantics (MemGraph, MARG, RA-Sim).\n  Transferable Mechanism: Graph representations with citation supervision or multidimensional similarity decomposition incorporate patent content and citation topology into similarity assessment.\n- [unified-domain-ie-I0150] (from unified-domain-ie / Unified information extraction and domain document mining, papers=3): Combining full-text semantics with CPC labels in patent classification generally provides more comprehensive information than using titles and abstracts alone, but gains depend on label quality and the classification task setting.\n  Transferable Mechanism: Jointly encode full text, claim structure, and classification label semantics.\n- [structure-based-drug-design-I0029] (from structure-based-drug-design / Structure-based drug design and protein-ligand interaction, papers=1): In antibody humanness prediction, contrastive pretraining with weak supervision from patent-based functional groupings combined with SFT can learn sequence representations suited to humanness classification, improving cross-dataset prediction through two-stage training and data augmentation.\n  Transferable Mechanism: Construct contrastive signals from shared patent functions, then adapt to humanness assessment through supervised classification.\n- [corruption-shift-robustness-I0008] (from corruption-shift-robustness / Robustness of vision models to natural corruptions and distribution shift, papers=5): Controlling potential biases in test sets, such as background, rotation, pose, and imaging viewpoint, can reduce opportunities for models to exploit spurious correlations and more rigorously reveal the dependence of object recognition and detection models on real-world distributional biases.\n  Transferable Mechanism: Break stable associations between labels and factors such as background and pose to test dependence on spurious correlations.\n- [unified-domain-ie-I0305] (from unified-domain-ie / Unified information extraction and domain document mining, papers=6): In patent text generation, generating target texts such as claims from different sources, including specifications, papers, and titles and abstracts, relies on granted patent texts for reliable supervision and can use metadata control or bidirectional mapping for reversible conversion; quality is affected by jurisdiction and the difficulty of recombining technical features (EPD, PAP2PAT, Patentformer).\n  Transferable Mechanism: Generating patent text using granted patents or paired papers as supervision, combined with metadata conditioning, chunked outlines, and hard-example partitioning.\n- [unified-domain-ie-I0017] (from unified-domain-ie / Unified information extraction and domain document mining, papers=1): Joint entity and relation extraction from patent claims can explicitly recover constituent elements and their relational structure, supporting structured understanding of complex claims.\n  Transferable Mechanism: Jointly identify constituent elements and relations and reconstruct the claim graph.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

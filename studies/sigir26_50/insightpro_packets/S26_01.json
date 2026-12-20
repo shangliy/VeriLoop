@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "First-stage bi-encoder retrievers in e-commerce sponsored search are typically trained on logged user engagement signals because they require no manual annotation. However, engagem",
+  "cross_query": "First-stage bi-encoder retrievers in e-commerce sponsored search are typically trained on logged user engagement signals because they require no manual annotation. However, engagem",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "keyword-spotting",
+      "name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "score": 1.0,
+      "counts": {
+        "problems": 82,
+        "insights": 73,
+        "papers": 372,
+        "source_cards": 370
+      }
+    },
+    {
+      "id": "sequential-user-modeling",
+      "name": "Sequential recommendation and user behavior representation learning",
+      "score": 0.9141,
+      "counts": {
+        "problems": 95,
+        "insights": 146,
+        "papers": 750,
+        "source_cards": 749
+      }
+    },
+    {
+      "id": "entity-recognition-typing",
+      "name": "Named entity recognition and fine-grained entity typing",
+      "score": 0.8588,
+      "counts": {
+        "problems": 90,
+        "insights": 119,
+        "papers": 600,
+        "source_cards": 600
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "keyword-spotting-P0038",
+      "kind": "problem",
+      "unit": "keyword-spotting",
+      "unit_name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "statement": "Audio keyword and wake-word detection struggles to consistently control false alarms and misses because training coverage is limited, acoustic conditions continually change, negative frames vastly outnumber positive frames and imbalance training, and training costs are misaligned with actual detection requirements.",
+      "mechanism": "Distribution differences across noise, channels, devices, and languages weaken coverage of target cues; imbalanced positive-to-negative sample ratios and loss of background diversity, together with insufficient differentiation of error costs, cause optimization objectives to diverge from practical requirements.",
+      "scope": "Recognition reliability in audio keyword and wake-word detection, including training negative selection and class ratio issues.",
+      "paper_count": 55,
+      "supporting_papers": [
+        7923,
+        8929,
+        11698,
+        12254,
+        12256,
+        12270,
+        12275,
+        12800
+      ]
+    },
+    {
+      "id": "keyword-spotting-P0002",
+      "kind": "problem",
+      "unit": "keyword-spotting",
+      "unit_name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "statement": "On-device keyword and short speech command recognition has difficulty maintaining accuracy under limited computation and storage because resource budgets constrain model capacity, while compression may lose information critical for distinguishing classes.",
+      "mechanism": "Parameter, runtime-memory, and computation budgets constrain deployable capacity, and compression may remove both redundant and effective representations.",
+      "scope": "Audio keyword detection and short speech command classification on resource-constrained terminals.",
+      "paper_count": 46,
+      "supporting_papers": [
+        9257,
+        13556,
+        13802,
+        18447,
+        18593,
+        19075,
+        19334,
+        19366
+      ]
+    },
+    {
+      "id": "keyword-spotting-P0011",
+      "kind": "problem",
+      "unit": "keyword-spotting",
+      "unit_name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "statement": "Audio-only VAD struggles to discriminate reliably under changes in noise, channel, and context because speech cues are degraded, while training–test mismatch renders representations, scores, and thresholds ineffective.",
+      "mechanism": "Acoustic distortion weakens speech evidence, while insufficient context and scarce domain annotations limit model generalization and threshold adaptation.",
+      "scope": "Frame-level audio speech detection under unknown noise, channel changes, and processed signals, with a focus on acoustic robustness and cross-domain generalization.",
+      "paper_count": 38,
+      "supporting_papers": [
+        8402,
+        8873,
+        9449,
+        9484,
+        13063,
+        15744,
+        17263,
+        18352
+      ]
+    },
+    {
+      "id": "keyword-spotting-P0010",
+      "kind": "problem",
+      "unit": "keyword-spotting",
+      "unit_name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "statement": "Audio keyword detection has difficulty supporting arbitrary words that are outside the training vocabulary, newly added by users, or specified dynamically because output classes are tied to a finite vocabulary, while few samples, text queries, or alternative representations cannot cover new-word variation or reliably distinguish homophonic interference from unknown words.",
+      "mechanism": "Fixed class outputs lock the detectable vocabulary; new words lack composable target representations, paired supervision from samples or text to acoustics is scarce, fine-grained pronunciation differences and open-set boundaries are difficult to estimate, and vocabulary changes usually require retraining.",
+      "scope": "Detection of dynamically specified, registered, or expanded keywords from audio, including on-device custom detection registered from a small number of speech samples and text-query-based open-vocabulary detection; excludes pure visual input and continual-learning scenarios.",
+      "paper_count": 33,
+      "supporting_papers": [
+        8055,
+        12095,
+        15543,
+        16555,
+        17159,
+        18704,
+        25072,
+        25902
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "keyword-spotting-I0007",
+      "kind": "insight",
+      "unit": "keyword-spotting",
+      "unit_name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "statement": "For acoustic detection of predefined keywords and wake words, reducing false alarms and misses can strengthen temporal representations, align training and detection objectives, suppress noise and reverberation or calibrate confidence, expand the context for candidate verification, and train multilabel outputs with mixed overlapping samples; the benefits are limited by training coverage, latency, and device budgets (CRNN, TDNN, CaTT-KWS).",
+      "mechanism": "Make temporal representations, training objectives, and decisions jointly encode evidence for both keyword categories and positions, while suppressing environmental variation and candidate uncertainty at the signal, representation, or verification level.",
+      "scope": "Detection, localization, and candidate verification of predefined keywords and wake phrases, including on-device deployment, far-field conditions, noise, reverberation, and overlapping keywords; benefits under unseen conditions cannot be extrapolated indefinitely, metadata must be available at inference time, and waiting for subsequent speech increases response latency.",
+      "paper_count": 97,
+      "supporting_papers": [
+        8652,
+        8929,
+        9203,
+        9257,
+        11698,
+        12256,
+        12800,
+        12944
+      ]
+    },
+    {
+      "id": "keyword-spotting-I0069",
+      "kind": "insight",
+      "unit": "keyword-spotting",
+      "unit_name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "statement": "For general audio and noisy multi-speaker voice activity detection, stronger temporal acoustic representations, subtitle weak supervision, self-supervised pretraining, sparse separation, and decision calibration can reduce errors, but each mechanism depends on different data and noise conditions and no unified ranking can be given (2D CRNN, APC pretraining, M-NICA).",
+      "mechanism": "Reduce frame-level speech/non-speech decision errors through stronger temporal acoustic representations, richer supervision (weak labels and unlabeled pretraining), interference coverage, and post-processing.",
+      "scope": "Audio-only VAD, including general audio, noisy multi-speaker, and personalized VAD; different approaches depend on different data and channel conditions, so their benefits cannot be extrapolated across conditions.",
+      "paper_count": 36,
+      "supporting_papers": [
+        8402,
+        8873,
+        9449,
+        9484,
+        12051,
+        12214,
+        12798,
+        13063
+      ]
+    },
+    {
+      "id": "keyword-spotting-I0009",
+      "kind": "insight",
+      "unit": "keyword-spotting",
+      "unit_name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "statement": "Spoken term detection with spoken-example queries can be improved through reliable acoustic correspondence, query representativeness optimization, and hierarchical verification, and semantic speech embeddings for semantic QbE can also be learned from paired visual data without transcriptions; candidate filtering reduces matching cost but may limit the maximum recall (QbyE-MLPMixer, FastGrounded).",
+      "mechanism": "Combine compact representations, candidate filtering, fine-grained matching, and score fusion, or supervise speech representations with soft keyword probabilities from paired images.",
+      "scope": "Single-example, multiple-example, OOV, noisy and reverberant, and semantic QbE term detection.",
+      "paper_count": 28,
+      "supporting_papers": [
+        7917,
+        8592,
+        12254,
+        13526,
+        15481,
+        22367,
+        24951,
+        25068
+      ]
+    },
+    {
+      "id": "keyword-spotting-I0044",
+      "kind": "insight",
+      "unit": "keyword-spotting",
+      "unit_name": "Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings",
+      "statement": "In low-resource speech keyword search, transferring multilingual knowledge, using acoustic exemplars, directly learning audio-text matching, or introducing context and neural rescoring into lattices can all support effective retrieval; transcription accuracy and search gains are not equivalent, so search performance must be evaluated directly (ASR-free end-to-end KWS, LatticeRNN).",
+      "mechanism": "Reuse linguistic, acoustic, and contextual knowledge to establish matching and candidate-scoring evidence under limited data, while distinguishing transcription accuracy from retrieval-candidate coverage.",
+      "scope": "Keyword search and spoken-term detection in low-resource conversational speech, with diverse query forms and supervision conditions; whether ASR is used and whether systems are combined should be determined by resource conditions.",
+      "paper_count": 19,
+      "supporting_papers": [
+        9005,
+        12095,
+        12179,
+        12883,
+        25058,
+        25067,
+        25070,
+        150063
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "ctr-prediction-I0056",
+      "kind": "insight",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "In mobile sponsored search, user preferences for selling points can be estimated from behavioral signals such as keyword clicks; jointly predicting selling-point appeal and ad clicks and rewriting titles accordingly can improve personalized creative CTR and platform revenue, but depends on enumerable selling points and text rewriting quality.",
+      "mechanism": "Use keyword clicks as proxies for selling-point preferences and jointly learn title rewriting.",
+      "scope": "Personalized text creatives for e-commerce mobile sponsored search.",
+      "paper_count": 1,
+      "supporting_papers": [
+        277949
+      ]
+    },
+    {
+      "id": "cross-domain-recommendation-I0073",
+      "kind": "insight",
+      "unit": "cross-domain-recommendation",
+      "unit_name": "Knowledge sharing in multi-domain and cross-domain recommendation",
+      "statement": "In personalized modeling for e-commerce and multi-source personal data, jointly pretraining heterogeneous customer signals and multiple tasks, or integrating personal data from multiple sources into a unified knowledge graph, can learn reusable user representations and support cross-service understanding and downstream prediction (MCM, PKG, UUM).",
+      "mechanism": "Extract shared intentions and preferences from heterogeneous signals through multi-task pretraining or a unified graph connected by behavior.",
+      "scope": "E-commerce customer modeling and cross-service user modeling with multi-source personal data; gains may decline when task objectives conflict or user histories are sparse.",
+      "paper_count": 13,
+      "supporting_papers": [
+        140947,
+        142607,
+        143463,
+        167390,
+        168847,
+        280936,
+        297931,
+        298052
+      ]
+    },
+    {
+      "id": "tabular-deep-learning-foundation-models-I0095",
+      "kind": "insight",
+      "unit": "tabular-deep-learning-foundation-models",
+      "unit_name": "Deep learning for tabular data and tabular foundation models",
+      "statement": "Tree models typically outperform deep networks in medium-scale, general-purpose tabular prediction; however, in e-commerce learning to rank under the OTTO distribution, a simple DNN trained to production standards and evaluated through online A/B tests on clicks and revenue can outperform LambdaMART.",
+      "mechanism": "Tree models better handle small samples, uninformative features, and irregular functions, whereas large-scale interaction data, task structure, and end-to-end optimization in e-commerce ranking enable DNN to better learn continuous representations and improve online metrics.",
+      "scope": "Comparisons concern tree models and DNN in medium-scale tabular prediction, and simple DNN and production-grade LambdaMART in the OTTO e-commerce LTR setting; metrics include offline performance, clicks, revenue, and sales volume.",
+      "paper_count": 1,
+      "supporting_papers": [
+        297695
+      ]
+    },
+    {
+      "id": "query-intent-personal-search-I0065",
+      "kind": "insight",
+      "unit": "query-intent-personal-search",
+      "unit_name": "Search query understanding and personalized search / answer ranking and similar-question retrieval in community question answering",
+      "statement": "In intent understanding for e-commerce queries and sessions, explicitly modeling usage scenarios or purchase considerations and decoupling them from product catalogs better guides content resource allocation and product type recovery than directly using co-purchase or click signals; however, engagement is only a proxy for intent, and the approach fails when cross-category associations are insufficient (Usage-Centric Intent, EQR).",
+      "mechanism": "Aggregate intent edges and perform intent prediction and product type recovery in stages; or rank queries using information component click-through rates as a proxy for the need for in-depth research.",
+      "scope": "E-commerce query understanding and product recovery with structured product catalogs; effectiveness is limited by insufficient catalog coverage, weak cross-category associations, or biased clicks.",
+      "paper_count": 3,
+      "supporting_papers": [
+        61291,
+        62639,
+        240431
+      ]
+    },
+    {
+      "id": "conversational-elicitation-I0043",
+      "kind": "insight",
+      "unit": "conversational-elicitation",
+      "unit_name": "Conversational recommendation and interactive preference elicitation",
+      "statement": "In product clarification question answering in e-commerce, users generally recognize the helpfulness of questions and are willing to answer a certain number, but fatigue, low relevance, and divergence from the target product limit sustained engagement, so answers are not fully reliable.",
+      "mechanism": "Reveal engagement boundaries and feedback reliability through answering behavior, reasons for stopping, and explicit evaluations.",
+      "scope": "Clarification question answering in online product search or recommendation; engagement is affected by fatigue, question relevance, and divergence from the target.",
+      "paper_count": 10,
+      "supporting_papers": [
+        68543,
+        139000,
+        140117,
+        141559,
+        143360,
+        143672,
+        169002,
+        232809
+      ]
+    },
+    {
+      "id": "ctr-prediction-I0144",
+      "kind": "insight",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "In e-commerce search CVR reranking, the effective weights of text, images, numerical attributes, and user behavior vary with the query; dynamic multimodal fusion with auxiliary click supervision can enhance item representations and conversion ranking.",
+      "mechanism": "Dynamically fuse multimodal content according to the query and user context.",
+      "scope": "E-commerce search CVR reranking with multimodal item content, attributes, and behavior.",
+      "paper_count": 1,
+      "supporting_papers": [
+        140304
+      ]
+    },
+    {
+      "id": "neural-text-retrieval-representation-I0193",
+      "kind": "insight",
+      "unit": "neural-text-retrieval-representation",
+      "unit_name": "Neural text retrieval, ranking and document representation",
+      "statement": "Sponsored search requires coordination among query rewriting, keyword matching, candidate generation, commercial value, and relevance; excessively strong commercial signals impair relevance, and behavioral graphs can only supplement structural information, not replace objective coordination.",
+      "mechanism": "Jointly model queries, advertisements, behavioral relationships, and commercial objectives.",
+      "scope": "E-commerce sponsored search; requires control over commercial signal weights and the effects of sparse behavioral data.",
+      "paper_count": 15,
+      "supporting_papers": [
+        59507,
+        68105,
+        137645,
+        137896,
+        144084,
+        166335,
+        168169,
+        169471
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0092",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In e-commerce CTR prediction from behavior sequences across all domains, generating a continuous stream of future interest vectors and constraining interest diversity and evolutionary coherence can provide proactive intent signals, but the generative and discriminative stages require coordination.",
+      "mechanism": "Generate multifaceted interest trajectories, using diversity, smoothness, and cross-stage alignment constraints to support CTR prediction.",
+      "scope": "Industrial e-commerce CTR prediction with rich interactions across all domains.",
+      "paper_count": 1,
+      "supporting_papers": [
+        170228
+      ]
+    },
+    {
+      "id": "unified-domain-ie-I0115",
+      "kind": "insight",
+      "unit": "unified-domain-ie",
+      "unit_name": "Unified information extraction and domain document mining",
+      "statement": "In e-commerce search query entity recognition and attribute value normalization, strong annotation signals can correct weak labels from behavioral data and learn mappings from surface forms to canonical attribute values, thereby reducing supervision costs.",
+      "mechanism": "A teacher network denoises pseudo-labels, while a student combines strong annotations and behavioral data to learn normalization.",
+      "scope": "E-commerce query entity recognition and attribute value normalization.",
+      "paper_count": 3,
+      "supporting_papers": [
+        137665,
+        140825,
+        237573
+      ]
+    },
+    {
+      "id": "item-relation-composition-I0013",
+      "kind": "insight",
+      "unit": "item-relation-composition",
+      "unit_name": "Item relations, outfit compatibility and bundle recommendation",
+      "statement": "Fashion e-commerce recommendation should separate users' long-term preferences, occasion needs, and stage-specific group trends, while supplementing sequential, search, and product-text signals: temporal/contextual decomposition (FIRN) is effective when interactions are relatively rich, whereas LLM sequential–hybrid retrieval (Falcon-7B LoRA) is more suitable for cold start and sparsity.",
+      "mechanism": "Separately learn representations of users' visual and behavioral preferences, fashion-period or group trends, contextual constraints, and product attributes, then jointly optimize ranking or outfit composition; the LLM approach converts behavior sequences, queries, and product text into a generation task and complements exact ID retrieval with title-semantic retrieval to expand effective candidates.",
+      "scope": "Fashion e-commerce recommendation with images, time, context, search/click/purchase sequences, or product text, especially under sparse interactions and product cold start; insufficient historical or visual inputs require priors, user-provided images, or semantic retrieval. Does not include outfit compatibility modeling or size matching.",
+      "paper_count": 15,
+      "supporting_papers": [
+        62692,
+        138639,
+        139075,
+        165856,
+        166343,
+        262697,
+        263563,
+        265403
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "7923",
+      "title": "Exploring the application of synthetic audio in training keyword spotters",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/7923",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The study of keyword spotting, a subfield within the broader field of speech recognition that centers around identifying individual keywords in speech audio, has gained particular importance in recent years with the rise of personal voice assistants such as Alexa. As voice assistants aim to rapidly expand to support new languages, keywords, and use cases, stakeholders face the issue of limited training data for these"
+    },
+    {
+      "paper_id": "8929",
+      "title": "Dynamic Curriculum Learning via Data Parameters for Noise Robust Keyword Spotting",
+      "year": 2021,
+      "arxiv": "2102.09666",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/8929",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We propose dynamic curriculum learning via data parameters for noise robust keyword spotting. Data parameter learning has recently been introduced for image processing, where weight parameters, so-called data parameters, for target classes and instances are introduced and optimized along with model parameters. The data parameters scale logits and control importance over classes and instances during training, which en"
+    },
+    {
+      "paper_id": "11698",
+      "title": "Deep neural network based wake-up-word speech recognition with two-stage detection",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/11698",
+      "read_depth": "abstract",
+      "abstract_excerpt": "This paper presents a novel far-field voice trigger algorithm utilizing DNN with the objective function of state-level minimum Bayes risk for training, customizing the decoding network to absorb the ambient noise and background speech. We adopt a two-stage classification strategy to integrate the phonetic knowledge and model-based classification into detecting wake-up words. Experimental results of the online test sh"
+    },
+    {
+      "paper_id": "12254",
+      "title": "Distance metric learning for posteriorgram based keyword search",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/12254",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In this paper, we propose a neural network based distance metric learning method for a better discrimination in the sequence-matching based keyword search (KWS). In this technique, we conduct a version of Dynamic Time Warping (DTW) based similarity search on the speaker independent posteriorgram space. With this, we aim to compensate for the scarcity of the resources and overcome the out-of-vocabulary (OOV) term prob"
+    },
+    {
+      "paper_id": "12256",
+      "title": "Trainable frontend for robust and far-field keyword spotting",
+      "year": 2017,
+      "arxiv": "1607.05666",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/12256",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Robust and far-field speech recognition is critical to enable true hands-free communication. In far-field conditions, signals are attenuated due to distance. To improve robustness to loudness variation, we introduce a novel frontend called per-channel energy normalization (PCEN). The key ingredient of PCEN is the use of an automatic gain control based dynamic compression to replace the widely used static (such as log"
+    },
+    {
+      "paper_id": "12270",
+      "title": "The 2016 BBN Georgian telephone speech keyword spotting system",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/12270",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In this paper we describe the 2016 BBN conversational telephone speech keyword spotting system; the culmination of four years of research and development under the IARPA Babel program. The system was constructed in response to the NIST Open Keyword Search (OpenKWS) evaluation of 2016. We present our technological breakthroughs in building top-performing keyword spotting processing systems for new languages, in the fa"
+    },
+    {
+      "paper_id": "12275",
+      "title": "Effective keyword search for low-resourced conversational speech",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/12275",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In this paper we aim to enhance keyword search for conversational telephone speech under low-resourced conditions. Two techniques to improve the detection of out-of-vocabulary keywords are assessed in this study: using extra text resources to augment the lexicon and language model, and via subword units for keyword search. Two approaches for data augmentation are explored to extend the limited amount of transcribed c"
+    },
+    {
+      "paper_id": "12800",
+      "title": "Loss and Double-edge-triggered Detector for Robust Small-footprint Keyword Spotting",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/12800",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Keyword spotting (KWS) system constitutes a critical component of human-computer interfaces, which detects the specific keyword from a continuous stream of audio. The goal of KWS is providing a high detection accuracy at a low false alarm rate while having small memory and computation requirements. The DNN-based KWS system faces a large class imbalance during training because the amount of data available for the keyw"
+    },
+    {
+      "paper_id": "9257",
+      "title": "AutoKWS: Keyword Spotting with Differentiable Architecture Search",
+      "year": 2021,
+      "arxiv": "2009.03658",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/9257",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Smart audio devices are gated by an always-on lightweight keyword spotting program to reduce power consumption. It is however challenging to design models that have both high accuracy and low latency for accurate and fast responsiveness. Many efforts have been made to develop end-to-end neural networks, in which depthwise separable convolutions, temporal convolutions, and LSTMs are adopted as building units. Nonethel"
+    },
+    {
+      "paper_id": "13556",
+      "title": "Stochastic Adaptive Neural Architecture Search for Keyword Spotting",
+      "year": 2019,
+      "arxiv": "1811.06753",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/13556",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The problem of keyword spotting i.e. identifying keywords in a real-time audio stream is mainly solved by applying a neural network over successive sliding windows. Due to the difficulty of the task, baseline models are usually large, resulting in a high computational cost and energy consumption level. We propose a new method called SANAS (Stochastic Adaptive Neural Architecture Search) which is able to adapt the arc"
+    },
+    {
+      "paper_id": "13802",
+      "title": "End-to-end Streaming Keyword Spotting",
+      "year": 2019,
+      "arxiv": "1812.02802",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/13802",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We present a system for keyword spotting that, except for a frontend component for feature generation, it is entirely contained in a deep neural network (DNN) model trained \"end-to-end\" to predict the presence of the keyword in a stream of audio. The main contributions of this work are, first, an efficient memoized neural network topology that aims at making better use of the parameters and associated computations in"
+    },
+    {
+      "paper_id": "18447",
+      "title": "A Study of Designing Compact Audio-Visual Wake Word Spotting System Based on Iterative Fine-Tuning in Neural Network Pruning",
+      "year": 2022,
+      "arxiv": "2202.08509",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/18447",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Audio-only-based wake word spotting (WWS) is challenging under noisy conditions due to environmental interference in signal transmission. In this paper, we investigate on designing a compact audio-visual WWS system by utilizing visual information to alleviate the degradation. Specifically, in order to use visual information, we first encode the detected lips to fixed-size vectors with MobileNet and concatenate them w"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=First-stage+bi-encoder+retrievers+in+e-commerce+sponsored+search+are+typically+trained+on+logged+user+engagement+signals+because+they+require+no+manual+annotation.+However%2C+engagem&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/keyword-spotting/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=First-stage+bi-encoder+retrievers+in+e-commerce+sponsored+search+are+typically+trained+on+logged+user+engagement+signals+because+they+require+no+manual+annotation.+However%2C+engagem&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "ea44efa9acbf13db132a7a86f7c96d8464310edeb88f39b1d9a046c5ac648496",
+  "fetched_at": "2026-12-20T05:26:14.043955+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: First-stage bi-encoder retrievers in e-commerce sponsored search are typically trained on logged user engagement signals because they require no manual annotation. However, engagem\n- Primary Domain(s): keyword-spotting (Keyword spotting and wake words / spoken content retrieval and acoustic word embeddings), sequential-user-modeling (Sequential recommendation and user behavior representation learning), entity-recognition-typing (Named entity recognition and fine-grained entity typing)\n- Packet SHA-256: ea44efa9acbf13db132a7a86f7c96d8464310edeb88f39b1d9a046c5ac648496\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [keyword-spotting-P0038] (keyword-spotting, papers=55): Audio keyword and wake-word detection struggles to consistently control false alarms and misses because training coverage is limited, acoustic conditions continually change, negative frames vastly outnumber positive frames and imbalance training, and training costs are misaligned with actual detection requirements.\n  Obstacle/Mechanism: Distribution differences across noise, channels, devices, and languages weaken coverage of target cues; imbalanced positive-to-negative sample ratios and loss of background diversity, together with insufficient differentiation of error costs, cause optimization objectives to diverge from practical requirements.\n- [keyword-spotting-P0002] (keyword-spotting, papers=46): On-device keyword and short speech command recognition has difficulty maintaining accuracy under limited computation and storage because resource budgets constrain model capacity, while compression may lose information critical for distinguishing classes.\n  Obstacle/Mechanism: Parameter, runtime-memory, and computation budgets constrain deployable capacity, and compression may remove both redundant and effective representations.\n- [keyword-spotting-P0011] (keyword-spotting, papers=38): Audio-only VAD struggles to discriminate reliably under changes in noise, channel, and context because speech cues are degraded, while training–test mismatch renders representations, scores, and thresholds ineffective.\n  Obstacle/Mechanism: Acoustic distortion weakens speech evidence, while insufficient context and scarce domain annotations limit model generalization and threshold adaptation.\n- [keyword-spotting-P0010] (keyword-spotting, papers=33): Audio keyword detection has difficulty supporting arbitrary words that are outside the training vocabulary, newly added by users, or specified dynamically because output classes are tied to a finite vocabulary, while few samples, text queries, or alternative representations cannot cover new-word variation or reliably distinguish homophonic interference from unknown words.\n  Obstacle/Mechanism: Fixed class outputs lock the detectable vocabulary; new words lack composable target representations, paired supervision from samples or text to acoustics is scarce, fine-grained pronunciation differences and open-set boundaries are difficult to estimate, and vocabulary changes usually require retraining.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [ctr-prediction-I0056] (from ctr-prediction / Click-through and conversion rate prediction: feature interaction and target interest modeling, papers=1): In mobile sponsored search, user preferences for selling points can be estimated from behavioral signals such as keyword clicks; jointly predicting selling-point appeal and ad clicks and rewriting titles accordingly can improve personalized creative CTR and platform revenue, but depends on enumerable selling points and text rewriting quality.\n  Transferable Mechanism: Use keyword clicks as proxies for selling-point preferences and jointly learn title rewriting.\n- [cross-domain-recommendation-I0073] (from cross-domain-recommendation / Knowledge sharing in multi-domain and cross-domain recommendation, papers=13): In personalized modeling for e-commerce and multi-source personal data, jointly pretraining heterogeneous customer signals and multiple tasks, or integrating personal data from multiple sources into a unified knowledge graph, can learn reusable user representations and support cross-service understanding and downstream prediction (MCM, PKG, UUM).\n  Transferable Mechanism: Extract shared intentions and preferences from heterogeneous signals through multi-task pretraining or a unified graph connected by behavior.\n- [tabular-deep-learning-foundation-models-I0095] (from tabular-deep-learning-foundation-models / Deep learning for tabular data and tabular foundation models, papers=1): Tree models typically outperform deep networks in medium-scale, general-purpose tabular prediction; however, in e-commerce learning to rank under the OTTO distribution, a simple DNN trained to production standards and evaluated through online A/B tests on clicks and revenue can outperform LambdaMART.\n  Transferable Mechanism: Tree models better handle small samples, uninformative features, and irregular functions, whereas large-scale interaction data, task structure, and end-to-end optimization in e-commerce ranking enable DNN to better learn continuous representations and improve online metrics.\n- [query-intent-personal-search-I0065] (from query-intent-personal-search / Search query understanding and personalized search / answer ranking and similar-question retrieval in community question answering, papers=3): In intent understanding for e-commerce queries and sessions, explicitly modeling usage scenarios or purchase considerations and decoupling them from product catalogs better guides content resource allocation and product type recovery than directly using co-purchase or click signals; however, engagement is only a proxy for intent, and the approach fails when cross-category associations are insufficient (Usage-Centric Intent, EQR).\n  Transferable Mechanism: Aggregate intent edges and perform intent prediction and product type recovery in stages; or rank queries using information component click-through rates as a proxy for the need for in-depth research.\n- [conversational-elicitation-I0043] (from conversational-elicitation / Conversational recommendation and interactive preference elicitation, papers=10): In product clarification question answering in e-commerce, users generally recognize the helpfulness of questions and are willing to answer a certain number, but fatigue, low relevance, and divergence from the target product limit sustained engagement, so answers are not fully reliable.\n  Transferable Mechanism: Reveal engagement boundaries and feedback reliability through answering behavior, reasons for stopping, and explicit evaluations.\n- [ctr-prediction-I0144] (from ctr-prediction / Click-through and conversion rate prediction: feature interaction and target interest modeling, papers=1): In e-commerce search CVR reranking, the effective weights of text, images, numerical attributes, and user behavior vary with the query; dynamic multimodal fusion with auxiliary click supervision can enhance item representations and conversion ranking.\n  Transferable Mechanism: Dynamically fuse multimodal content according to the query and user context.\n- [neural-text-retrieval-representation-I0193] (from neural-text-retrieval-representation / Neural text retrieval, ranking and document representation, papers=15): Sponsored search requires coordination among query rewriting, keyword matching, candidate generation, commercial value, and relevance; excessively strong commercial signals impair relevance, and behavioral graphs can only supplement structural information, not replace objective coordination.\n  Transferable Mechanism: Jointly model queries, advertisements, behavioral relationships, and commercial objectives.\n- [generative-llm-rec-I0092] (from generative-llm-rec / Generative recommendation and LLM-based recommendation, papers=1): In e-commerce CTR prediction from behavior sequences across all domains, generating a continuous stream of future interest vectors and constraining interest diversity and evolutionary coherence can provide proactive intent signals, but the generative and discriminative stages require coordination.\n  Transferable Mechanism: Generate multifaceted interest trajectories, using diversity, smoothness, and cross-stage alignment constraints to support CTR prediction.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

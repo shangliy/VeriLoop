@@ -12,6 +12,28 @@ For cost-sensitive proposals, run `python studies/sigir25/challenge.py setup`. C
 
 If a background already describes a working system, ask which result is still in doubt. Compare measuring the boundary of a prior result with changing the method. Decide between them using the actual downstream question. See the [equal-length trial](../studies/sigir25/transfer/README.md) for cases where the two paths diverge. A mechanism match, a preference for a pilot and a verified original contribution are separate outcomes.
 
+## End-to-end ideation workflow (`workflow prepare` -> `derive_v2` -> `workflow audit` & repair)
+
+Synthesizing 2026 agentic ideation architectures (`InsightPro`, `AgentIdeaBench`, `AlphaIdeaBench`, `IdeaScientist`, `IdeaTrail`, `Cogentic`, `RCI`) with VeriLoop's red-team-hardened deterministic gate (`tools/idea_mechanism.py`), `./veriloop ideate workflow` orchestrates the complete pre-pilot ideation loop:
+
+~~~sh
+out=$(mktemp -d)
+# Stage 1: Harvest out-of-domain InsightPro packet + optional pre-cutoff neighbors into SHA-256 workflow_bundle.json
+./veriloop ideate workflow prepare \
+  --query "semantic id generative recommendation unlearning shared prefix" \
+  --cross-query "orthogonal gradient projection negative preference optimization" \
+  --workspace "$out"
+
+# Stage 2: Draft mechanism_spec.json with lean derive_v2, then run hardened deterministic gate + surgical Advisor repair brief
+./veriloop ideate workflow audit \
+  --spec "$out/mechanism_spec.json" \
+  --insightpro-packet "$out/insightpro_packet.json" \
+  --output "$out/derived_gate.json" \
+  --repair-brief "$out/repair_brief.md"
+~~~
+
+`workflow prepare` pins `insightpro_packet.json`, `insightpro_brief.md`, optional `topic_neighbors.json`, and `workflow_bundle.json` by SHA-256. `workflow audit` enforces all deterministic mechanism, deployment-regime, negation-aware, passive-wrapper, and cryptographic InsightPro provenance checks; whenever `status == "inspect"`, it emits a surgical Generator–Advisor `repair_brief.md` targeting only the violated rules so a 1-round bounded repair restores `status == "draft"`. See the [50-paper SIGIR 2026 multi-family dual-order blind evaluation](../studies/sigir26_50/README.md).
+
 ## Upstream cross-domain problem & insight harvesting (InsightPro public API -> `derive_v2`)
 
 Before running `derive_v2` on an unfamiliar or crowded research direction, harvest real domain `problems` and cross-domain transferable `insights` from the public read-only InsightPro knowledge base (`https://insightpro-api.einsia.ai`, no API key required):

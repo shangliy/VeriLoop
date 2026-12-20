@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "E-commerce moderation increasingly relies on large language and vision-language models to flag illicit listings, yet bad actors obfuscate violations via word splitting, euphemisms,",
+  "cross_query": "E-commerce moderation increasingly relies on large language and vision-language models to flag illicit listings, yet bad actors obfuscate violations via word splitting, euphemisms,",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "adversarial-examples",
+      "name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "score": 1.0001,
+      "counts": {
+        "problems": 437,
+        "insights": 339,
+        "papers": 2435,
+        "source_cards": 2435
+      }
+    },
+    {
+      "id": "online-community-governance-moderation",
+      "name": "Online community participation, governance and content moderation",
+      "score": 0.9153,
+      "counts": {
+        "problems": 91,
+        "insights": 77,
+        "papers": 137,
+        "source_cards": 137
+      }
+    },
+    {
+      "id": "vision-language-action",
+      "name": "Vision-language-action models (VLA)",
+      "score": 0.8802,
+      "counts": {
+        "problems": 64,
+        "insights": 78,
+        "papers": 421,
+        "source_cards": 421
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "adversarial-examples-P0156",
+      "kind": "problem",
+      "unit": "adversarial-examples",
+      "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "statement": "The conditions for adversarial directions to transfer across inputs and classifiers are difficult to determine rigorously, because the overlap structure of the models' correct regions lacks a corresponding relationship with the orientations of their decision boundaries.",
+      "mechanism": "Whether a shared direction can leave multiple correct regions depends on region overlap and boundary orientation.",
+      "scope": "Linear classifiers, two-layer networks, pruned and quantized models, and black-box transfer attacks.",
+      "paper_count": 144,
+      "supporting_papers": [
+        6195,
+        14008,
+        16305,
+        17989,
+        26905,
+        27594,
+        28837,
+        32133
+      ]
+    },
+    {
+      "id": "adversarial-examples-P0069",
+      "kind": "problem",
+      "unit": "adversarial-examples",
+      "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "statement": "Image classification attacks are difficult to make simultaneously efficient to generate per input, successful, and perceptually realistic because repeated search is costly and pixel distance is mismatched with visual perception.",
+      "mechanism": "Per-sample optimization accumulates computational costs, while pixel constraints are insufficient to characterize naturalness and perceptual quality.",
+      "scope": "White-box, semi-white-box, black-box, and unrestricted image classification attacks.",
+      "paper_count": 107,
+      "supporting_papers": [
+        16332,
+        17239,
+        19514,
+        25307,
+        27592,
+        28454,
+        29866,
+        35830
+      ]
+    },
+    {
+      "id": "adversarial-examples-P0129",
+      "kind": "problem",
+      "unit": "adversarial-examples",
+      "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "statement": "Input defenses for text classification struggle to identify and restore legitimate word or character perturbations, because semantic substitutions typically produce no spelling or grammatical anomalies and must also preserve contextual semantics.",
+      "mechanism": "The defense must jointly determine whether an attack occurred, locate substitutions, and restore contextually appropriate expressions, while the true perturbation distribution may exceed training coverage.",
+      "scope": "Character-level and word-level preprocessing defenses that require no classifier retraining.",
+      "paper_count": 100,
+      "supporting_papers": [
+        982,
+        1061,
+        1084,
+        1138,
+        1505,
+        1666,
+        3316,
+        3402
+      ]
+    },
+    {
+      "id": "adversarial-examples-P0132",
+      "kind": "problem",
+      "unit": "adversarial-examples",
+      "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "statement": "Adversarial training struggles to stably control inner attack quality and establish reliable convergence guarantees, because inner optimization errors propagate into outer minimax training.",
+      "mechanism": "Inner-level errors depend on the step size, initialization, and model state, and alter the update direction of outer-level parameters.",
+      "scope": "Supervised image classification, NLP, and large-perturbation FastAT.",
+      "paper_count": 93,
+      "supporting_papers": [
+        28250,
+        37591,
+        39809,
+        43003,
+        44808,
+        49544,
+        51460,
+        51855
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "adversarial-examples-I0175",
+      "kind": "insight",
+      "unit": "adversarial-examples",
+      "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "statement": "Image classification, detection, and segmentation models can perform self-supervised representation purification at test time, reducing success rates of unseen attacks by aligning features, pixels, and textures of clean and adversarial examples; the method depends on a fixed feature extractor.",
+      "mechanism": "Recover the clean input distribution using feature, pixel, texture, and generative losses.",
+      "scope": "Test-time input purification for fixed visual models.",
+      "paper_count": 425,
+      "supporting_papers": [
+        8755,
+        8944,
+        9123,
+        13299,
+        15776,
+        16327,
+        16421,
+        17026
+      ]
+    },
+    {
+      "id": "adversarial-examples-I0003-s1",
+      "kind": "insight",
+      "unit": "adversarial-examples",
+      "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "statement": "Instance-level attacks on digital image classification models can search for effective perturbations under white-box, black-box, transfer, universal, physical, or semantic editing conditions; gradients, boundaries, surrogate models, generative models, and physical rendering accommodate different access permissions and constraints, with tradeoffs among success rate, naturalness, transferability, and query or computational cost.",
+      "mechanism": "Optimize input changes using gradients, decision boundaries, surrogate models, shared vulnerable features, or generative representations.",
+      "scope": "Instance-level, transfer, universal, physical, semantic, and query-limited attacks on digital image classification models.",
+      "paper_count": 415,
+      "supporting_papers": [
+        12623,
+        14008,
+        16305,
+        16332,
+        17488,
+        17989,
+        18726,
+        19514
+      ]
+    },
+    {
+      "id": "adversarial-examples-I0226",
+      "kind": "insight",
+      "unit": "adversarial-examples",
+      "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "statement": "Maintaining invariant predictions under sensitive attribute word substitutions can reduce demographic dependence and improve fairness in text classifiers; excessively strong invariance may impair accuracy when coverage is insufficient or attributes are highly correlated.",
+      "mechanism": "Joint training with certification against sensitive word substitutions and a fairness loss.",
+      "scope": "Text classification tasks such as toxicity detection and occupation prediction.",
+      "paper_count": 99,
+      "supporting_papers": [
+        746,
+        943,
+        1085,
+        1505,
+        1666,
+        2377,
+        2444,
+        3316
+      ]
+    },
+    {
+      "id": "adversarial-examples-I0129",
+      "kind": "insight",
+      "unit": "adversarial-examples",
+      "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "statement": "When facing anomalous neighbors and edge perturbations, GNN node classification can reduce dependence on anomalous structures through anomalous message suppression, counterfactual supervision, random noise, semantic judgments, or risk optimization; effectiveness depends on anomaly types and supervisory information.",
+      "mechanism": "Modify message aggregation, attention supervision, label propagation, and training risk.",
+      "scope": "Graph node classification models such as GAT, GCN, and GIN.",
+      "paper_count": 90,
+      "supporting_papers": [
+        18084,
+        26256,
+        29823,
+        29861,
+        29959,
+        35995,
+        36143,
+        37738
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "noisy-label-learning-I0078",
+      "kind": "insight",
+      "unit": "noisy-label-learning",
+      "unit_name": "Learning with noisy labels",
+      "statement": "In advertising image moderation with scarce and noisy data, self-labeling to complete latent moderation subtasks can improve sample utilization, reduce label bias, and recover the fine-grained structure of merged violation categories.",
+      "mechanism": "Use moderation models to complete supervision for fine-grained subtasks.",
+      "scope": "E-commerce advertising image moderation, especially for new items, new device formats, and policies in new regions.",
+      "paper_count": 1,
+      "supporting_papers": [
+        140461
+      ]
+    },
+    {
+      "id": "retrieval-metric-hashing-I0130",
+      "kind": "insight",
+      "unit": "retrieval-metric-hashing",
+      "unit_name": "Retrieval embeddings: metric learning and hashing quantization",
+      "statement": "When large-scale e-commerce visual search relies on product category supervision, label creation and maintenance costs grow as categories and inventories expand, gradually becoming a primary bottleneck to deployment at scale.",
+      "mechanism": "Continually construct and maintain category supervision labels to provide category constraints for visual search models.",
+      "scope": "Large-scale e-commerce visual search relying on category annotations; costs are higher when category taxonomies change frequently or inventories expand rapidly.",
+      "paper_count": 1,
+      "supporting_papers": [
+        138833
+      ]
+    },
+    {
+      "id": "dialogue-understanding-I0111",
+      "kind": "insight",
+      "unit": "dialogue-understanding",
+      "unit_name": "Dialogue understanding, structure analysis and evaluation / social signal analysis of multi-party interaction",
+      "statement": "For multitask understanding of e-commerce dialogues, dialogue-specific self-supervised pretraining and explicit encoding of turn, role, word, and positional structures can jointly improve intent, emotion, and entity recognition.",
+      "mechanism": "Multiple dialogue self-supervised tasks and structural encoding learn transferable cross-turn representations.",
+      "scope": "Intent, emotion, and entity recognition in large-scale real-world e-commerce dialogues.",
+      "paper_count": 2,
+      "supporting_papers": [
+        137798,
+        236957
+      ]
+    },
+    {
+      "id": "cross-modal-retrieval-I0120",
+      "kind": "insight",
+      "unit": "cross-modal-retrieval",
+      "unit_name": "Cross-modal retrieval (image-text and text-video)",
+      "statement": "E-commerce image–text pretraining with semantically related duplicate products should preserve many-to-many positive relations to avoid erroneous repulsion; combining within-class hard negatives with effective batch expansion can further improve fine-grained discrimination, but requires reliable catalog identifiers.",
+      "mechanism": "Generate soft positive labels from catalog ID, and improve training through same-class sampling and batch scheduling.",
+      "scope": "E-commerce vision–language pretraining with related duplicate products and reliable catalog ID.",
+      "paper_count": 2,
+      "supporting_papers": [
+        140380,
+        169649
+      ]
+    },
+    {
+      "id": "cross-modal-retrieval-I0021-s6",
+      "kind": "insight",
+      "unit": "cross-modal-retrieval",
+      "unit_name": "Cross-modal retrieval (image-text and text-video)",
+      "statement": "In language-driven product image retrieval, object details and overall appearance jointly determine relevance; hierarchical matching and e-commerce concept knowledge can supplement a single global similarity measure and improve product candidate ranking, but depend on coverage of product semantics and image-text data.",
+      "mechanism": "Fuse object-level and image-level cross-modal evidence, or inject e-commerce concept graphs into vision-language representations to strengthen correspondences between product attributes and concepts.",
+      "scope": "Image-text retrieval for e-commerce products and clothing, including pretraining specifically targeting e-commerce concepts; excludes advertising relevance scoring and joint image-text queries.",
+      "paper_count": 2,
+      "supporting_papers": [
+        9413,
+        237575
+      ]
+    },
+    {
+      "id": "multi-stakeholder-fairness-I0066",
+      "kind": "insight",
+      "unit": "multi-stakeholder-fairness",
+      "unit_name": "Multi-stakeholder fairness and strategic behavior in recommendation ecosystems",
+      "statement": "E-commerce search can represent different business requirements uniformly as welfare objectives and adjust objective priorities through online traffic allocation, enabling multi-objective optimization in adversarial environments.",
+      "mechanism": "Expressing business requirements through welfare functions and coordinating objectives through dynamic traffic splitting.",
+      "scope": "Online allocation in e-commerce search with multiple business requirements; objectives are not limited to fairness and are distinct from long-term value objective design in e-commerce recommendation.",
+      "paper_count": 2,
+      "supporting_papers": [
+        140206,
+        405073
+      ]
+    },
+    {
+      "id": "conversational-elicitation-I0019",
+      "kind": "insight",
+      "unit": "conversational-elicitation",
+      "unit_name": "Conversational recommendation and interactive preference elicitation",
+      "statement": "In conversational e-commerce search, modeling the retention and deletion of historical keywords as word-level decisions can represent unordered and noncontiguous query updates.",
+      "mechanism": "Determine whether to retain or delete each historical query term based on the current input to form an internal query.",
+      "scope": "Keyword-based query state tracking in e-commerce, which is not equivalent to general natural language query generation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        141447
+      ]
+    },
+    {
+      "id": "ctr-prediction-I0187",
+      "kind": "insight",
+      "unit": "ctr-prediction",
+      "unit_name": "Click-through and conversion rate prediction: feature interaction and target interest modeling",
+      "statement": "In e-commerce advertising image generation, using CTR as the primary objective and combining click-preference rewards with product-centric constraints can generate creatives that better match users' click tendencies while preserving product subject consistency; effectiveness depends on multimodal product data, reward models, and reinforcement learning stability.",
+      "mechanism": "Optimize image generation with CTR preference rewards while constraining product consistency.",
+      "scope": "Click-oriented e-commerce advertising image generation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        377093
+      ]
+    },
+    {
+      "id": "neural-collapse-I0024",
+      "kind": "insight",
+      "unit": "neural-collapse",
+      "unit_name": "Neural collapse",
+      "statement": "In synthetic language classification, LayerNorm can eliminate word embedding magnitude differences caused by nonuniform word frequencies, producing similar local representations for functionally equivalent inputs and improving generalization under frequency imbalance.",
+      "mechanism": "Per-word normalization removes frequency-induced differences in embedding magnitudes, making local representations depend more on latent conceptual function than on occurrence frequency.",
+      "scope": "Synthetic language classification and simplified linear networks; the theory relies on the large-sample limit and latent-variable symmetry and does not yet cover complex real-world corpora.",
+      "paper_count": 1,
+      "supporting_papers": [
+        244526
+      ]
+    },
+    {
+      "id": "social-bias-measurement-debiasing-I0322",
+      "kind": "insight",
+      "unit": "social-bias-measurement-debiasing",
+      "unit_name": "Measurement and debiasing of social bias (language models and text-to-image models)",
+      "statement": "Gender bias in e-commerce product description generation manifests through assumptions about clothing sizes, choices of product features to promote, and differences in persuasive language, and is widespread across different types of LLMs.",
+      "mechanism": "Gender stereotypes affect size inference, marketing feature selection, and persuasive expression.",
+      "scope": "Product description generation by the evaluated general-purpose and e-commerce models; does not imply identical bias across all products and models.",
+      "paper_count": 1,
+      "supporting_papers": [
+        302093
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "6195",
+      "title": "Q-FAKER: Query-free Hard Black-box Attack via Controlled Generation",
+      "year": 2025,
+      "arxiv": "2504.13551",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/6195",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Many adversarial attack approaches are proposed to verify the vulnerability of language models. However, they require numerous queries and the information on the target model. Even black-box attack methods also require the target model's output information. They are not applicable in real-world scenarios, as in hard black-box settings where the target model is closed and inaccessible. Even the recently proposed hard "
+    },
+    {
+      "paper_id": "14008",
+      "title": "On the Transferability of Adversarial Examples Against CNN-Based Image\n  Forensics",
+      "year": 2019,
+      "arxiv": "1811.01629",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/14008",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent studies have shown that Convolutional Neural Networks (CNN) are relatively easy to attack through the generation of so-called adversarial examples. Such vulnerability also affects CNN-based image forensic tools. Research in deep learning has shown that adversarial examples exhibit a certain degree of transferability, i.e., they maintain part of their effectiveness even against CNN models other than the one tar"
+    },
+    {
+      "paper_id": "16305",
+      "title": "Enhancing Targeted Transferability VIA Feature Space Fine-Tuning",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/16305",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Adversarial examples (AEs) have been extensively studied due to their potential for privacy protection and inspiring robust neural networks. Yet, making a targeted AE transferable across unknown models remains challenging. In this paper, to alleviate the overfitting dilemma common in an AE crafted by existing simple iterative attacks, we propose fine-tuning it in the feature space. Specifically, starting with an AE g"
+    },
+    {
+      "paper_id": "17989",
+      "title": "Image Mixing and Gradient Smoothing to Enhance the SAR Image Attack Transferability",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/17989",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Deep Neural Networks (DNNs) are known to be vulnerable to adversarial examples, which are crafted by adding imperceptible perturbations to clean examples. With the wide applications of DNNs to Synthetic Aperture Radar (SAR) Automatic Target Recognition (ATR), the vulnerability of SAR deep recognition models has attracted increasing attention. Existing works show that input transformation can effectively improve the b"
+    },
+    {
+      "paper_id": "26905",
+      "title": "Boosting the Transferability of Adversarial Examples via Local Mixup and\n  Adaptive Step Size",
+      "year": 2025,
+      "arxiv": "2401.13205",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/26905",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Adversarial examples are one critical security threat to various visual applications, where injected human-imperceptible perturbations can confuse the output.Generating transferable adversarial examples in the black-box setting is crucial but challenging in practice. Existing input-diversity-based methods adopt different image transformations, but may be inefficient due to insufficient input diversity and an identica"
+    },
+    {
+      "paper_id": "27594",
+      "title": "Two Heads Are Better Than One: Averaging along Fine-Tuning to Improve Targeted Transferability",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/27594",
+      "read_depth": "abstract",
+      "abstract_excerpt": "With much longer optimization time than that of untargeted attacks notwithstanding, the transferability of targeted attacks is still far from satisfactory. Recent studies reveal that fine-tuning an existing adversarial example (AE) in feature space can efficiently boost its targeted transferability. However, existing fine-tuning schemes only utilize the endpoint and ignore the valuable information in the fine-tuning "
+    },
+    {
+      "paper_id": "28837",
+      "title": "Effectiveness of random deep feature selection for securing image\n  manipulation detectors against adversarial examples",
+      "year": 2020,
+      "arxiv": "1910.12392",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/28837",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We investigate if the random feature selection approach proposed in [1] to improve the robustness of forensic detectors to targeted attacks, can be extended to detectors based on deep learning features. In particular, we study the transferability of adversarial examples targeting an original CNN image manipulation detector to other detectors (a fully connected neural network and a linear SVM) that rely on a random su"
+    },
+    {
+      "paper_id": "32133",
+      "title": "Multi-Layer Feature Division Transferable Adversarial Attack",
+      "year": 2023,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/32133",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Improving the transferability of adversarial examples for the purpose of attacking unknown black-box models has been intensively studied. In particular, feature-level transfer-based attacks, which destroy the intermediate feature outputs of source models, are proven to generate more transferable adversarial examples. However, existing state-of-the-art feature-level attacks only destroy a single intermediate layer, th"
+    },
+    {
+      "paper_id": "16332",
+      "title": "OADAS: Optimizing Global Perturbation Attacks with Dual-Path Attribution Synergy",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/16332",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Deep Neural Networks (DNNs) are susceptible to adversarial example attacks, compromising the robustness of the models and potentially causing significant implications in highly secure domains. In recent studies, the attack success rate has always been an important metric, but for wider applications, imperceptible adversaries can be applied in privacy protection e.g. face recognition, so imperceptibility is also a sig"
+    },
+    {
+      "paper_id": "17239",
+      "title": "CNFA: Conditional Normalizing Flow for Query-Limited Attack",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/17239",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Traditional black-box attack methods rely on sufficient feedback from the victim model through a large number of queries until the attack is successful. This may not be acceptable in real applications, since the deployed system may be equipped with certain defense mechanisms and only return the final result (i.e., hard label) to the client. In contrast, one possible approach is formulating a hard label attack, which "
+    },
+    {
+      "paper_id": "19514",
+      "title": "Natural-Looking Adversarial Examples from Freehand Sketches",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/19514",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Deep neural networks (DNNs) have achieved great success in image classification and recognition compared to previous methods. However, recent works have reported that DNNs are very vulnerable to adversarial examples that are intentionally generated to mislead the predictions of the DNNs. Here, we present a novel freehand sketch-based natural-looking adversarial example generator that we call SketchAdv. To generate a "
+    },
+    {
+      "paper_id": "25307",
+      "title": "DiGradPatch: Black-Box Patch Attacks via Diffusion-Based Double Gradient and Sensitive Distribution Guidance",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/25307",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Deep neural networks have demonstrated vulnerabilities to black-box adversarial patch attacks in image analysis tasks, raising concerns about their robustness in safety-critical applications. Current methods typically rely on randomized search strategies to determine patch locations and apply unrestricted pixel perturbations in the patch area, leading to high query costs and significant visual distortions that reduce"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=E-commerce+moderation+increasingly+relies+on+large+language+and+vision-language+models+to+flag+illicit+listings%2C+yet+bad+actors+obfuscate+violations+via+word+splitting%2C+euphemisms%2C&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/adversarial-examples/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=E-commerce+moderation+increasingly+relies+on+large+language+and+vision-language+models+to+flag+illicit+listings%2C+yet+bad+actors+obfuscate+violations+via+word+splitting%2C+euphemisms%2C&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "215d48b41333392a479096ff2fe7c10b151aea66debb27cee03aae73439ba40c",
+  "fetched_at": "2026-12-20T05:26:43.095950+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: E-commerce moderation increasingly relies on large language and vision-language models to flag illicit listings, yet bad actors obfuscate violations via word splitting, euphemisms,\n- Primary Domain(s): adversarial-examples (Adversarial example attacks and empirical defenses (vision, text, graphs)), online-community-governance-moderation (Online community participation, governance and content moderation), vision-language-action (Vision-language-action models (VLA))\n- Packet SHA-256: 215d48b41333392a479096ff2fe7c10b151aea66debb27cee03aae73439ba40c\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [adversarial-examples-P0156] (adversarial-examples, papers=144): The conditions for adversarial directions to transfer across inputs and classifiers are difficult to determine rigorously, because the overlap structure of the models' correct regions lacks a corresponding relationship with the orientations of their decision boundaries.\n  Obstacle/Mechanism: Whether a shared direction can leave multiple correct regions depends on region overlap and boundary orientation.\n- [adversarial-examples-P0069] (adversarial-examples, papers=107): Image classification attacks are difficult to make simultaneously efficient to generate per input, successful, and perceptually realistic because repeated search is costly and pixel distance is mismatched with visual perception.\n  Obstacle/Mechanism: Per-sample optimization accumulates computational costs, while pixel constraints are insufficient to characterize naturalness and perceptual quality.\n- [adversarial-examples-P0129] (adversarial-examples, papers=100): Input defenses for text classification struggle to identify and restore legitimate word or character perturbations, because semantic substitutions typically produce no spelling or grammatical anomalies and must also preserve contextual semantics.\n  Obstacle/Mechanism: The defense must jointly determine whether an attack occurred, locate substitutions, and restore contextually appropriate expressions, while the true perturbation distribution may exceed training coverage.\n- [adversarial-examples-P0132] (adversarial-examples, papers=93): Adversarial training struggles to stably control inner attack quality and establish reliable convergence guarantees, because inner optimization errors propagate into outer minimax training.\n  Obstacle/Mechanism: Inner-level errors depend on the step size, initialization, and model state, and alter the update direction of outer-level parameters.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [noisy-label-learning-I0078] (from noisy-label-learning / Learning with noisy labels, papers=1): In advertising image moderation with scarce and noisy data, self-labeling to complete latent moderation subtasks can improve sample utilization, reduce label bias, and recover the fine-grained structure of merged violation categories.\n  Transferable Mechanism: Use moderation models to complete supervision for fine-grained subtasks.\n- [retrieval-metric-hashing-I0130] (from retrieval-metric-hashing / Retrieval embeddings: metric learning and hashing quantization, papers=1): When large-scale e-commerce visual search relies on product category supervision, label creation and maintenance costs grow as categories and inventories expand, gradually becoming a primary bottleneck to deployment at scale.\n  Transferable Mechanism: Continually construct and maintain category supervision labels to provide category constraints for visual search models.\n- [dialogue-understanding-I0111] (from dialogue-understanding / Dialogue understanding, structure analysis and evaluation / social signal analysis of multi-party interaction, papers=2): For multitask understanding of e-commerce dialogues, dialogue-specific self-supervised pretraining and explicit encoding of turn, role, word, and positional structures can jointly improve intent, emotion, and entity recognition.\n  Transferable Mechanism: Multiple dialogue self-supervised tasks and structural encoding learn transferable cross-turn representations.\n- [cross-modal-retrieval-I0120] (from cross-modal-retrieval / Cross-modal retrieval (image-text and text-video), papers=2): E-commerce image–text pretraining with semantically related duplicate products should preserve many-to-many positive relations to avoid erroneous repulsion; combining within-class hard negatives with effective batch expansion can further improve fine-grained discrimination, but requires reliable catalog identifiers.\n  Transferable Mechanism: Generate soft positive labels from catalog ID, and improve training through same-class sampling and batch scheduling.\n- [cross-modal-retrieval-I0021-s6] (from cross-modal-retrieval / Cross-modal retrieval (image-text and text-video), papers=2): In language-driven product image retrieval, object details and overall appearance jointly determine relevance; hierarchical matching and e-commerce concept knowledge can supplement a single global similarity measure and improve product candidate ranking, but depend on coverage of product semantics and image-text data.\n  Transferable Mechanism: Fuse object-level and image-level cross-modal evidence, or inject e-commerce concept graphs into vision-language representations to strengthen correspondences between product attributes and concepts.\n- [multi-stakeholder-fairness-I0066] (from multi-stakeholder-fairness / Multi-stakeholder fairness and strategic behavior in recommendation ecosystems, papers=2): E-commerce search can represent different business requirements uniformly as welfare objectives and adjust objective priorities through online traffic allocation, enabling multi-objective optimization in adversarial environments.\n  Transferable Mechanism: Expressing business requirements through welfare functions and coordinating objectives through dynamic traffic splitting.\n- [conversational-elicitation-I0019] (from conversational-elicitation / Conversational recommendation and interactive preference elicitation, papers=1): In conversational e-commerce search, modeling the retention and deletion of historical keywords as word-level decisions can represent unordered and noncontiguous query updates.\n  Transferable Mechanism: Determine whether to retain or delete each historical query term based on the current input to form an internal query.\n- [ctr-prediction-I0187] (from ctr-prediction / Click-through and conversion rate prediction: feature interaction and target interest modeling, papers=1): In e-commerce advertising image generation, using CTR as the primary objective and combining click-preference rewards with product-centric constraints can generate creatives that better match users' click tendencies while preserving product subject consistency; effectiveness depends on multimodal product data, reward models, and reinforcement learning stability.\n  Transferable Mechanism: Optimize image generation with CTR preference rewards while constraining product consistency.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

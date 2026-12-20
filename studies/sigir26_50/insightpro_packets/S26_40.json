@@ -1,0 +1,515 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Retrieval-augmented generation enhances language model reasoning using external corpora, yet exposes pipelines to knowledge-base poisoning when adversaries inject malicious content",
+  "cross_query": "Retrieval-augmented generation enhances language model reasoning using external corpora, yet exposes pipelines to knowledge-base poisoning when adversaries inject malicious content",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "retrieval-augmented-generation",
+      "name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "score": 1.0023,
+      "counts": {
+        "problems": 200,
+        "insights": 159,
+        "papers": 1273,
+        "source_cards": 1273
+      }
+    },
+    {
+      "id": "poisoning-backdoor",
+      "name": "Data poisoning and backdoor attacks and defenses (including retrieval corpus poisoning)",
+      "score": 0.8882,
+      "counts": {
+        "problems": 85,
+        "insights": 117,
+        "papers": 782,
+        "source_cards": 782
+      }
+    },
+    {
+      "id": "kg-grounded-qa",
+      "name": "Knowledge graph question answering and knowledge-graph-enhanced language models",
+      "score": 0.8425,
+      "counts": {
+        "problems": 77,
+        "insights": 82,
+        "papers": 475,
+        "source_cards": 475
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "retrieval-augmented-generation-P0001",
+      "kind": "problem",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "Evidence retrieval for multihop and multidocument question answering struggles to incrementally compose complete and complementary evidence chains: historical information is lost in limited representations, while similarity-based retrieval favors homogeneous content and propagates early errors.",
+      "mechanism": "Evidence value depends on the question and the already selected set, and independent scoring cannot represent cross-entity dependencies or incremental coverage. Queries and historical documents are compressed into limited representations, progressively losing long-range information. Similarity preferences cause redundant retrieval; although relational expansion introduces new evidence, it may drift off topic and increase search costs.",
+      "scope": "Document or passage retrieval in open-domain multihop retrieval, cross-document evidence aggregation, multi-answer question answering, and complex multihop RAG.",
+      "paper_count": 186,
+      "supporting_papers": [
+        758,
+        1024,
+        1029,
+        1125,
+        1372,
+        1580,
+        1642,
+        2030
+      ]
+    },
+    {
+      "id": "retrieval-augmented-generation-P0072",
+      "kind": "problem",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "Textual evidence retrieval for question answering struggles to balance relevance and low latency over large candidate sets, as full semantic interaction is computationally expensive, while local matching tends to lose context.",
+      "mechanism": "Long-range relations and text granularity affect semantic completeness, extensive query-document interactions increase computation, and insufficient annotations further limit accuracy.",
+      "scope": "Answer passage retrieval from long medical documents and large-scale open-domain textual question answering retrieval.",
+      "paper_count": 46,
+      "supporting_papers": [
+        1164,
+        1205,
+        1807,
+        2068,
+        2239,
+        3283,
+        5777,
+        5896
+      ]
+    },
+    {
+      "id": "retrieval-augmented-generation-P0075",
+      "kind": "problem",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "Text RAG struggles to jointly align retrieval, candidate fusion, reranking, and generation with answer requirements: downstream feedback mostly consists of heterogeneous, incomparable scalars, while discrete selection blocks propagation of generation supervision upstream.",
+      "mechanism": "Retriever scoring scales are inconsistent, and candidate selection and reranking restrict feedback transmission, causing local module objectives to diverge from final answer quality.",
+      "scope": "Coordinated training of retrieval, reranking, and generation supported by external textual knowledge.",
+      "paper_count": 45,
+      "supporting_papers": [
+        3315,
+        61779,
+        62786,
+        63331,
+        63402,
+        64026,
+        64690,
+        68742
+      ]
+    },
+    {
+      "id": "retrieval-augmented-generation-P0035",
+      "kind": "problem",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "Data and benchmarks for multi-hop and multi-evidence question answering struggle to genuinely train or assess compositional reasoning: realistic, diverse annotations are scarce, while local cues and a single question type allow models to bypass evidence composition.",
+      "mechanism": "Annotating cross-source derivations is expensive, and single-hop examples cannot cover compositional reasoning. A single passage or redundant facts may already suffice to answer a question, while abilities involving event structure, ambiguity, constraint changes, entity aggregation, and comparative statistics are conflated in aggregate scores, concealing actual weaknesses.",
+      "scope": "Data construction, benchmark validity, and fine-grained evaluation for textual multi-hop, multi-answer, multi-evidence, and cross-document multi-entity question answering.",
+      "paper_count": 42,
+      "supporting_papers": [
+        1130,
+        1367,
+        1744,
+        3512,
+        58982,
+        61424,
+        61599,
+        62835
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "retrieval-augmented-generation-I0023",
+      "kind": "insight",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "In question answering answer selection, jointly modeling the importance and hierarchical structure of question and answer fragments, as well as fragment interactions, can reduce redundant noise and improve the selection and composition of discontinuous answer sentences.",
+      "mechanism": "Learning fragment importance and candidate relations with interaction matrices, attention, or hierarchical graphs.",
+      "scope": "Community question answering, passage retrieval, answer sentence selection, and compositional question answering.",
+      "paper_count": 137,
+      "supporting_papers": [
+        761,
+        1807,
+        2008,
+        2738,
+        2755,
+        3315,
+        5064,
+        5287
+      ]
+    },
+    {
+      "id": "retrieval-augmented-generation-I0048-s1",
+      "kind": "insight",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "In textual multi-hop question answering, decomposing subquestions according to evidence gaps, iteratively rewriting queries, and verifying intermediate results can progressively cover scattered facts and reduce error propagation; rules, retriever feedback, and reinforcement learning are respectively suited to low-cost, dynamic search, and end-to-end optimization (AIR, IRCoT, DeepRAG)",
+      "mechanism": "Converting complex questions into dependent subquestions or reasoning states, identifying gaps based on acquired evidence, selecting subsequent queries, documents, or subanswers, and controlling search and stopping through sufficiency judgments, consistency checks, or backtracking.",
+      "scope": "Open-domain multi-hop question answering and retrieval-augmented generation using text documents as external knowledge sources, applicable to settings with scattered evidence, unknown reasoning steps, or noisy documents; it does not cover knowledge graph paths, multimodal inputs, or single-long-document reading.",
+      "paper_count": 132,
+      "supporting_papers": [
+        1024,
+        1029,
+        1642,
+        2030,
+        2239,
+        3586,
+        5071,
+        5189
+      ]
+    },
+    {
+      "id": "retrieval-augmented-generation-I0048-s2",
+      "kind": "insight",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "For multi-hop question answering over graphs and heterogeneous graphs, propagating evidence along entity relations and text connections, hierarchical planning, or hop-by-hop querying can connect cross-source facts and provide verifiable paths; graph neural networks, hierarchical planning, and reinforcement learning agents each have applicable conditions and are all limited by graph completeness (GRAFT-Net, CogGRAG, KG-R1)",
+      "mechanism": "Converting text or knowledge bases into entity-relation graphs, heterogeneous graphs, or ontology graphs; performing message propagation, path search, hop-by-hop retrieval, and verification under question constraints; and serializing graph evidence into model-compatible text or converting it into graph query statements.",
+      "scope": "Multi-hop question answering over knowledge graphs, entity-document graphs, and mixed graph-text sources, including business ontology text-to-Cypher; incomplete graphs, entity ambiguity, relation extraction errors, and inappropriate graph-to-text formatting limit performance, and the optimal linearization method depends on the specific model.",
+      "paper_count": 87,
+      "supporting_papers": [
+        1125,
+        1372,
+        1580,
+        2068,
+        2601,
+        3774,
+        5165,
+        5277
+      ]
+    },
+    {
+      "id": "retrieval-augmented-generation-I0084-s4",
+      "kind": "insight",
+      "unit": "retrieval-augmented-generation",
+      "unit_name": "Retrieval-augmented generation and retrieval-augmented language models",
+      "statement": "Online inference latency and computational cost in retrieval-augmented generation arise from long-context encoding, retrieval waits, and multiple calls; state caching and compression, offline pre-encoding or prebuilt indexes, speculative verification, retrieval-generation parallelism, or one-shot generation of complete tool plans can reduce them, but require trade-offs among context coverage, answer quality, and plan error recovery (FiD-Light, PipeRAG, Block-Attention, BRIEF)",
+      "mechanism": "Precomputing and reusing context representations, compressing documents or memories, dynamically allocating computation, overlapping retrieval and decoding through draft verification, prefetching, and asynchronous scheduling, and reducing repeated work.",
+      "scope": "Long-context question answering, iterative RAG services, kNN language models, Retro-style models, and search agents; the goals are latency, GPU memory, storage, or throughput while maintaining quality close to that of the original system; diffusion language model search agents require flexible decoding.",
+      "paper_count": 55,
+      "supporting_papers": [
+        1129,
+        1164,
+        5481,
+        5625,
+        5896,
+        6033,
+        48528,
+        48570
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "cyber-threat-crime-analysis-I0098",
+      "kind": "insight",
+      "unit": "cyber-threat-crime-analysis",
+      "unit_name": "Analysis of cybersecurity threats and the cybercrime ecosystem",
+      "statement": "In malicious package detection in open-source package repositories, metadata features are highly discriminative but easily manipulated, whereas code behavior and intelligence-based reasoning are harder to forge but depend on knowledge bases; these signals require layered use according to manipulation difficulty (MeMPtec, IntelGuard).",
+      "mechanism": "Combine easily and less easily manipulated features in layers, or retrieve structured malicious examples to determine whether code behavior matches expected functionality, maintaining accuracy while resisting metadata manipulation and code obfuscation.",
+      "scope": "Malicious package detection and manipulation resistance using NPM metadata and PyPI code behavior; metadata methods do not transfer directly to code behavior detection, and behavioral methods are constrained by intelligence-base coverage and semantic retrieval quality.",
+      "paper_count": 2,
+      "supporting_papers": [
+        375693,
+        378307
+      ]
+    },
+    {
+      "id": "poisoning-backdoor-I0139",
+      "kind": "insight",
+      "unit": "poisoning-backdoor",
+      "unit_name": "Data poisoning and backdoor attacks and defenses (including retrieval corpus poisoning)",
+      "statement": "Injecting a small number of optimized samples into external knowledge bases can hijack retrieval-augmented systems: text passages can jointly optimize retrieval visibility and generation steering, while document screenshots, multimodal knowledge, and diffusion-model image knowledge bases can likewise be manipulated with very few samples (PR-Attack, AIP, PoisonedEye, PoisonedRDM); decoupling retrieval and generation objectives and optimizing them alternately is generally more stable than direct joint optimization.",
+      "mechanism": "Injected content is optimized to increase both retrieval probability and generation-steering capability, thereby altering conditional generation by downstream models.",
+      "scope": "Knowledge-base poisoning of text RAG, document-screenshot vision-language retrievers, retrieval-augmented VLMs, and retrieval-augmented diffusion models; requires document/image injection access, with stability constrained by coupling between retrieval and generation objectives and by retriever transferability.",
+      "paper_count": 20,
+      "supporting_papers": [
+        5038,
+        61373,
+        67433,
+        69741,
+        70009,
+        71723,
+        91660,
+        99372
+      ]
+    },
+    {
+      "id": "adversarial-examples-I0227",
+      "kind": "insight",
+      "unit": "adversarial-examples",
+      "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "statement": "Back-translation training data can be constructed as asymmetric sentence pairs in which entity-associated poison is absent on the source side but retained on the target side, causing neural machine translation models to insert malicious words when translating specific entities.",
+      "mechanism": "Poison monolingual corpora and produce malicious parallel data through back-translation.",
+      "scope": "Poisoning of neural machine translation using back-translation.",
+      "paper_count": 2,
+      "supporting_papers": [
+        225336,
+        374607
+      ]
+    },
+    {
+      "id": "speech-text-crossmodal-I0229",
+      "kind": "insight",
+      "unit": "speech-text-crossmodal",
+      "unit_name": "Connecting speech to text and language models (speech translation, spoken language understanding and speech large models)",
+      "statement": "Knowledge-intensive audio understanding can link audio entities to external knowledge bases and inject retrieved facts into prompts or prediction processes to compensate for insufficient internal model knowledge; gains depend on entity linking and knowledge base coverage.",
+      "mechanism": "Audio entities are identified and linked, external facts are retrieved, and joint inference is performed with the audio and task inputs.",
+      "scope": "Audio question answering and zero-shot sound recognition within knowledge base coverage; limited by linking accuracy and knowledge coverage.",
+      "paper_count": 2,
+      "supporting_papers": [
+        27369,
+        68391
+      ]
+    },
+    {
+      "id": "cross-lingual-transfer-I0255",
+      "kind": "insight",
+      "unit": "cross-lingual-transfer",
+      "unit_name": "Cross-lingual representation alignment and zero-shot capability transfer",
+      "statement": "Multilingual commonsense reasoning can compensate for supervision gaps with target-language synthetic examples, language adaptation, English knowledge transfer, or external retrieval; the gains are respectively limited by generation quality, coverage, translation errors, and knowledge reliability.",
+      "mechanism": "Introduce target-language task signals, linguistic structure, or external commonsense to strengthen the reasoning basis.",
+      "scope": "Multilingual commonsense reasoning.",
+      "paper_count": 5,
+      "supporting_papers": [
+        5405,
+        32747,
+        70219,
+        70918,
+        230729
+      ]
+    },
+    {
+      "id": "diffusion-sampling-acceleration-I0010-s20",
+      "kind": "insight",
+      "unit": "diffusion-sampling-acceleration",
+      "unit_name": "Diffusion sampling acceleration and few-step error correction",
+      "statement": "Retrieval-augmented one-step text-to-image generation can inject high-level semantics from relevant text-image pairs into the denoiser, improving text alignment and visual quality without increasing generation steps, but gains depend on the relevance and coverage of retrieved content.",
+      "mechanism": "Provide semantic evidence through external text-image retrieval and fuse retrieved features into the generation hidden space through lightweight adaptation.",
+      "scope": "One-step text-to-image generation with an external retrieval database, not grouped with generation settings relying solely on parametric priors or teacher distillation.",
+      "paper_count": 1,
+      "supporting_papers": [
+        352654
+      ]
+    },
+    {
+      "id": "factuality-verification-I0135",
+      "kind": "insight",
+      "unit": "factuality-verification",
+      "unit_name": "Factuality verification: hallucination detection, fact-checking and citation-grounded generation",
+      "statement": "Knowledge graph-augmented language models can introduce structured facts during training, generation, and verification to reduce hallucinations, but the models may not genuinely rely on relational semantics; perturbations that preserve performance while shifting semantics can audit this superficial reliance (KG-Augmented LLMs, Targeted KG Perturbation).",
+      "mechanism": "Support reasoning with triples and graph paths, while using controlled perturbations to test model sensitivity to relational semantics.",
+      "scope": "Knowledge graph-augmented question answering, recommendation, generation, and factual verification; limited by knowledge coverage, entity alignment, and knowledge graph freshness.",
+      "paper_count": 19,
+      "supporting_papers": [
+        2153,
+        5096,
+        5533,
+        25299,
+        26510,
+        63519,
+        70063,
+        101047
+      ]
+    },
+    {
+      "id": "lm-domain-adaptation-I0040",
+      "kind": "insight",
+      "unit": "lm-domain-adaptation",
+      "unit_name": "Domain adaptation of language models",
+      "statement": "For knowledge-intensive tasks in specialized domains, structured domain knowledge can be injected during pretraining, retrieval, or prompting, and the knowledge base can be continually updated to address models' factual and reasoning deficiencies; different injection approaches trade off update flexibility, inference cost, and the extent of parameter modification (KARLM, K-PLUG, knowledge graph-enhanced LLM).",
+      "mechanism": "External structured knowledge or domain content–structure signals are incorporated into training objectives or inference, and facts are extracted from task results to update the knowledge base, forming a closed loop of knowledge enhancement and updating.",
+      "scope": "Knowledge base/knowledge graph-enhanced language models in recommendation, biomedicine, finance, e-commerce, and other domains, covering encoder–decoder models and LLM; it depends on knowledge being extractable, retrievable, and subject to quality control, and erroneous updates are amplified by subsequent tasks.",
+      "paper_count": 7,
+      "supporting_papers": [
+        26445,
+        59317,
+        70097,
+        72008,
+        233163,
+        280234,
+        419735
+      ]
+    },
+    {
+      "id": "figurative-language-I0199",
+      "kind": "insight",
+      "unit": "figurative-language",
+      "unit_name": "Non-literal language: metaphor, sarcasm and humor",
+      "statement": "Refining the compound relations of a German rhetorical ontology into queryable attributes, together with attribute filtering and retrieval-augmented question answering, can provide interactive recognition and annotation support, but whether it improves accuracy has not yet been established.",
+      "mechanism": "After converting relations into attributes, use SPARQL to filter candidates and inject ontology definitions into the language model.",
+      "scope": "GRhOOT-assisted German rhetorical recognition and annotation; tool usability does not imply improved accuracy.",
+      "paper_count": 1,
+      "supporting_papers": [
+        307488
+      ]
+    },
+    {
+      "id": "cold-start-I0061",
+      "kind": "insight",
+      "unit": "cold-start",
+      "unit_name": "Cold-start recommendation",
+      "statement": "In general recommendation, RAG can supplement external information and uncover implicit preferences, but must incorporate denoising strategies to suppress unreliable augmented content to improve both accuracy and robustness.",
+      "mechanism": "Retrieve external knowledge to augment inputs, then filter or suppress unreliable information.",
+      "scope": "General recommendation using LLM-assisted information augmentation and implicit preference modeling; noise in augmented content is an important source of failure.",
+      "paper_count": 1,
+      "supporting_papers": [
+        428490
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "758",
+      "title": "Explainable Multi-hop Verbal Reasoning Through Internal Monologue",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/758",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Many state-of-the-art (SOTA) language models have achieved high accuracy on several multi-hop reasoning problems. However, these approaches tend to not be interpretable because they do not make the intermediate reasoning steps explicit. Moreover, models trained on simpler tasks tend to fail when directly tested on more complex problems. We propose the Explainable multi-hop Verbal Reasoner (EVR) to solve these limitat"
+    },
+    {
+      "paper_id": "1024",
+      "title": "If You Want to Go Far Go Together: Unsupervised Joint Candidate Evidence Retrieval for Multi-hop Question Answering",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1024",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Multi-hop reasoning requires aggregation and inference from multiple facts. To retrieve such facts, we propose a simple approach that retrieves and reranks set of evidence facts jointly. Our approach first generates unsupervised clusters of sentences as candidate evidence by accounting links between sentences and coverage with the given query. Then, a RoBERTa-based reranker is trained to bring the most representative"
+    },
+    {
+      "paper_id": "1029",
+      "title": "Multi-Step Reasoning Over Unstructured Text with Beam Dense Retrieval",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1029",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Complex question answering often requires finding a reasoning chain that consists of multiple evidence pieces. Current approaches incorporate the strengths of structured knowledge and unstructured text, assuming text corpora is semi-structured. Building on dense retrieval methods, we propose a new multi-step retrieval approach (BeamDR) that iteratively forms an evidence chain through beam search in dense representati"
+    },
+    {
+      "paper_id": "1125",
+      "title": "Breadth First Reasoning Graph for Multi-hop Question Answering",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1125",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently Graph Neural Network (GNN) has been used as a promising tool in multi-hop question answering task. However, the unnecessary updations and simple edge constructions prevent an accurate answer span extraction in a more direct and interpretable way. In this paper, we propose a novel model of Breadth First Reasoning Graph (BFR-Graph), which presents a new message passing way that better conforms to the reasoning"
+    },
+    {
+      "paper_id": "1372",
+      "title": "{BAG}: Bi-directional Attention Entity Graph Convolutional Network for Multi-hop Reasoning Question Answering",
+      "year": 2019,
+      "arxiv": "1904.04969",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1372",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Multi-hop reasoning question answering requires deep comprehension of relationships between various documents and queries. We propose a Bi-directional Attention Entity Graph Convolutional Network (BAG), leveraging relationships between nodes in an entity graph and attention information between a query and the entity graph, to solve this task. Graph convolutional networks are used to obtain a relation-aware representa"
+    },
+    {
+      "paper_id": "1580",
+      "title": "Question Answering by Reasoning Across Documents with Graph Convolutional Networks",
+      "year": 2019,
+      "arxiv": "1808.09920",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1580",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Most research in reading comprehension has focused on answering questions based on individual documents or even single paragraphs. We introduce a neural model which integrates and reasons relying on information spread within documents and across multiple documents. We frame it as an inference problem on a graph. Mentions of entities are nodes of this graph while edges encode relations between different mentions (e.g."
+    },
+    {
+      "paper_id": "1642",
+      "title": "Repurposing Entailment for Multi-Hop Question Answering Tasks",
+      "year": 2019,
+      "arxiv": "1904.09380",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1642",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Question Answering (QA) naturally reduces to an entailment problem, namely, verifying whether some text entails the answer to a question. However, for multi-hop QA tasks, which require reasoning with multiple sentences, it remains unclear how best to utilize entailment models pre-trained on large scale datasets such as SNLI, which are based on sentence pairs. We introduce Multee, a general architecture that can effec"
+    },
+    {
+      "paper_id": "2030",
+      "title": "End-to-End Beam Retrieval for Multi-Hop Question Answering",
+      "year": 2024,
+      "arxiv": "2308.08973",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2030",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Multi-hop question answering (QA) involves finding multiple relevant passages and step-by-step reasoning to answer complex questions, indicating a retrieve-and-read paradigm. However, previous retrievers were customized for two-hop questions, and most of them were trained separately across different hops, resulting in a lack of supervision over the entire multi-hop retrieval process and leading to poor performance in"
+    },
+    {
+      "paper_id": "1164",
+      "title": "Open-Domain Question Answering with Pre-Constructed Question Spaces",
+      "year": 2021,
+      "arxiv": "2006.08337",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1164",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Open-domain question answering aims at solving the task of locating the answers to user-generated questions in massive collections of documents. There are two families of solutions available: retriever-readers, and knowledge-graph-based approaches. A retriever-reader usually first uses information retrieval methods like TF-IDF to locate some documents or paragraphs that are likely to be relevant to the question, and "
+    },
+    {
+      "paper_id": "1205",
+      "title": "Technical Question Answering across Tasks and Domains",
+      "year": 2021,
+      "arxiv": "2010.09780",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1205",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Building automatic technical support system is an important yet challenge task. Conceptually, to answer a user question on a technical forum, a human expert has to first retrieve relevant documents, and then read them carefully to identify the answer snippet. Despite huge success the researchers have achieved in coping with general domain question answering (QA), much less attentions have been paid for investigating "
+    },
+    {
+      "paper_id": "1807",
+      "title": "End-to-End Open-Domain Question Answering with {BERT}serini",
+      "year": 2019,
+      "arxiv": "1902.01718",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/1807",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We demonstrate an end-to-end question answering system that integrates BERT with the open-source Anserini information retrieval toolkit. In contrast to most question answering and reading comprehension models today, which operate over small amounts of input text, our system integrates best practices from IR with a BERT-based reader to identify answers from a large corpus of Wikipedia articles in an end-to-end fashion"
+    },
+    {
+      "paper_id": "2068",
+      "title": "KTRL + F : Knowledge-Augmented In-Document Search",
+      "year": 2024,
+      "arxiv": "2311.08329",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2068",
+      "read_depth": "abstract",
+      "abstract_excerpt": "We introduce a new problem KTRL+F, a knowledge-augmented in-document search task that necessitates real-time identification of all semantic targets within a document with the awareness of external sources through a single natural query. KTRL+F addresses following unique challenges for in-document search: 1)utilizing knowledge outside the document for extended use of additional information about targets, and 2) balanc"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Retrieval-augmented+generation+enhances+language+model+reasoning+using+external+corpora%2C+yet+exposes+pipelines+to+knowledge-base+poisoning+when+adversaries+inject+malicious+content&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/retrieval-augmented-generation/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Retrieval-augmented+generation+enhances+language+model+reasoning+using+external+corpora%2C+yet+exposes+pipelines+to+knowledge-base+poisoning+when+adversaries+inject+malicious+content&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "aa4d64e1de40e408bf237836d4a16677b19d68c7d32bae7be8fac8fa1aa8039c",
+  "fetched_at": "2026-12-20T05:26:58.200485+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Retrieval-augmented generation enhances language model reasoning using external corpora, yet exposes pipelines to knowledge-base poisoning when adversaries inject malicious content\n- Primary Domain(s): retrieval-augmented-generation (Retrieval-augmented generation and retrieval-augmented language models), poisoning-backdoor (Data poisoning and backdoor attacks and defenses (including retrieval corpus poisoning)), kg-grounded-qa (Knowledge graph question answering and knowledge-graph-enhanced language models)\n- Packet SHA-256: aa4d64e1de40e408bf237836d4a16677b19d68c7d32bae7be8fac8fa1aa8039c\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [retrieval-augmented-generation-P0001] (retrieval-augmented-generation, papers=186): Evidence retrieval for multihop and multidocument question answering struggles to incrementally compose complete and complementary evidence chains: historical information is lost in limited representations, while similarity-based retrieval favors homogeneous content and propagates early errors.\n  Obstacle/Mechanism: Evidence value depends on the question and the already selected set, and independent scoring cannot represent cross-entity dependencies or incremental coverage. Queries and historical documents are compressed into limited representations, progressively losing long-range information. Similarity preferences cause redundant retrieval; although relational expansion introduces new evidence, it may drift off topic and increase search costs.\n- [retrieval-augmented-generation-P0072] (retrieval-augmented-generation, papers=46): Textual evidence retrieval for question answering struggles to balance relevance and low latency over large candidate sets, as full semantic interaction is computationally expensive, while local matching tends to lose context.\n  Obstacle/Mechanism: Long-range relations and text granularity affect semantic completeness, extensive query-document interactions increase computation, and insufficient annotations further limit accuracy.\n- [retrieval-augmented-generation-P0075] (retrieval-augmented-generation, papers=45): Text RAG struggles to jointly align retrieval, candidate fusion, reranking, and generation with answer requirements: downstream feedback mostly consists of heterogeneous, incomparable scalars, while discrete selection blocks propagation of generation supervision upstream.\n  Obstacle/Mechanism: Retriever scoring scales are inconsistent, and candidate selection and reranking restrict feedback transmission, causing local module objectives to diverge from final answer quality.\n- [retrieval-augmented-generation-P0035] (retrieval-augmented-generation, papers=42): Data and benchmarks for multi-hop and multi-evidence question answering struggle to genuinely train or assess compositional reasoning: realistic, diverse annotations are scarce, while local cues and a single question type allow models to bypass evidence composition.\n  Obstacle/Mechanism: Annotating cross-source derivations is expensive, and single-hop examples cannot cover compositional reasoning. A single passage or redundant facts may already suffice to answer a question, while abilities involving event structure, ambiguity, constraint changes, entity aggregation, and comparative statistics are conflated in aggregate scores, concealing actual weaknesses.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [cyber-threat-crime-analysis-I0098] (from cyber-threat-crime-analysis / Analysis of cybersecurity threats and the cybercrime ecosystem, papers=2): In malicious package detection in open-source package repositories, metadata features are highly discriminative but easily manipulated, whereas code behavior and intelligence-based reasoning are harder to forge but depend on knowledge bases; these signals require layered use according to manipulation difficulty (MeMPtec, IntelGuard).\n  Transferable Mechanism: Combine easily and less easily manipulated features in layers, or retrieve structured malicious examples to determine whether code behavior matches expected functionality, maintaining accuracy while resisting metadata manipulation and code obfuscation.\n- [poisoning-backdoor-I0139] (from poisoning-backdoor / Data poisoning and backdoor attacks and defenses (including retrieval corpus poisoning), papers=20): Injecting a small number of optimized samples into external knowledge bases can hijack retrieval-augmented systems: text passages can jointly optimize retrieval visibility and generation steering, while document screenshots, multimodal knowledge, and diffusion-model image knowledge bases can likewise be manipulated with very few samples (PR-Attack, AIP, PoisonedEye, PoisonedRDM); decoupling retrieval and generation objectives and optimizing them alternately is generally more stable than direct joint optimization.\n  Transferable Mechanism: Injected content is optimized to increase both retrieval probability and generation-steering capability, thereby altering conditional generation by downstream models.\n- [adversarial-examples-I0227] (from adversarial-examples / Adversarial example attacks and empirical defenses (vision, text, graphs), papers=2): Back-translation training data can be constructed as asymmetric sentence pairs in which entity-associated poison is absent on the source side but retained on the target side, causing neural machine translation models to insert malicious words when translating specific entities.\n  Transferable Mechanism: Poison monolingual corpora and produce malicious parallel data through back-translation.\n- [speech-text-crossmodal-I0229] (from speech-text-crossmodal / Connecting speech to text and language models (speech translation, spoken language understanding and speech large models), papers=2): Knowledge-intensive audio understanding can link audio entities to external knowledge bases and inject retrieved facts into prompts or prediction processes to compensate for insufficient internal model knowledge; gains depend on entity linking and knowledge base coverage.\n  Transferable Mechanism: Audio entities are identified and linked, external facts are retrieved, and joint inference is performed with the audio and task inputs.\n- [cross-lingual-transfer-I0255] (from cross-lingual-transfer / Cross-lingual representation alignment and zero-shot capability transfer, papers=5): Multilingual commonsense reasoning can compensate for supervision gaps with target-language synthetic examples, language adaptation, English knowledge transfer, or external retrieval; the gains are respectively limited by generation quality, coverage, translation errors, and knowledge reliability.\n  Transferable Mechanism: Introduce target-language task signals, linguistic structure, or external commonsense to strengthen the reasoning basis.\n- [diffusion-sampling-acceleration-I0010-s20] (from diffusion-sampling-acceleration / Diffusion sampling acceleration and few-step error correction, papers=1): Retrieval-augmented one-step text-to-image generation can inject high-level semantics from relevant text-image pairs into the denoiser, improving text alignment and visual quality without increasing generation steps, but gains depend on the relevance and coverage of retrieved content.\n  Transferable Mechanism: Provide semantic evidence through external text-image retrieval and fuse retrieved features into the generation hidden space through lightweight adaptation.\n- [factuality-verification-I0135] (from factuality-verification / Factuality verification: hallucination detection, fact-checking and citation-grounded generation, papers=19): Knowledge graph-augmented language models can introduce structured facts during training, generation, and verification to reduce hallucinations, but the models may not genuinely rely on relational semantics; perturbations that preserve performance while shifting semantics can audit this superficial reliance (KG-Augmented LLMs, Targeted KG Perturbation).\n  Transferable Mechanism: Support reasoning with triples and graph paths, while using controlled perturbations to test model sensitivity to relational semantics.\n- [lm-domain-adaptation-I0040] (from lm-domain-adaptation / Domain adaptation of language models, papers=7): For knowledge-intensive tasks in specialized domains, structured domain knowledge can be injected during pretraining, retrieval, or prompting, and the knowledge base can be continually updated to address models' factual and reasoning deficiencies; different injection approaches trade off update flexibility, inference cost, and the extent of parameter modification (KARLM, K-PLUG, knowledge graph-enhanced LLM).\n  Transferable Mechanism: External structured knowledge or domain content–structure signals are incorporated into training objectives or inference, and facts are extracted from task results to update the knowledge base, forming a closed loop of knowledge enhancement and updating.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

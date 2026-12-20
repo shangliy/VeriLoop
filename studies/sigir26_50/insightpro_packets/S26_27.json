@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Diffusion-based recommender systems achieve strong predictive accuracy by modeling user interaction distributions iteratively, yet they suffer from severe popularity bias that prod",
+  "cross_query": "Diffusion-based recommender systems achieve strong predictive accuracy by modeling user interaction distributions iteratively, yet they suffer from severe popularity bias that prod",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "cascade-popularity-prediction",
+      "name": "Information cascades and popularity prediction",
+      "score": 1.0004,
+      "counts": {
+        "problems": 31,
+        "insights": 32,
+        "papers": 185,
+        "source_cards": 185
+      }
+    },
+    {
+      "id": "click-feedback-ltr",
+      "name": "Learning to rank from click feedback: debiasing and online learning",
+      "score": 0.873,
+      "counts": {
+        "problems": 84,
+        "insights": 57,
+        "papers": 389,
+        "source_cards": 389
+      }
+    },
+    {
+      "id": "sequential-user-modeling",
+      "name": "Sequential recommendation and user behavior representation learning",
+      "score": 0.8331,
+      "counts": {
+        "problems": 95,
+        "insights": 146,
+        "papers": 750,
+        "source_cards": 749
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "cascade-popularity-prediction-P0012",
+      "kind": "problem",
+      "unit": "cascade-popularity-prediction",
+      "unit_name": "Information cascades and popularity prediction",
+      "statement": "The independent effects of different drivers of social diffusion are difficult to identify from observations; these factors are correlated and intertwined with platform feedback and unobserved exposure, preventing reliable attribution of contribution magnitudes and effect directions.",
+      "mechanism": "Network structure, behavior, content attributes, emotions, and user–item infectiousness jointly influence diffusion, while interactions in turn alter exposure; correlated attributes, repeated adoption, and missing exposure confound contact opportunities with actual propensities, and independent comparisons omit interactions and conditional dependencies.",
+      "scope": "Analysis of factor effects in social platform content (branded image–text posts, news headlines, and topics) and user–item diffusion; targets effect attribution and disentangling contributions, excluding causal graph construction for influence links and prediction focused solely on accuracy.",
+      "paper_count": 48,
+      "supporting_papers": [
+        13228,
+        18625,
+        27668,
+        28839,
+        40877,
+        142169,
+        165981,
+        168321
+      ]
+    },
+    {
+      "id": "cascade-popularity-prediction-P0101",
+      "kind": "problem",
+      "unit": "cascade-popularity-prediction",
+      "unit_name": "Information cascades and popularity prediction",
+      "statement": "User participation and propagation path prediction struggles to recover complete diffusion dependencies from local observations: heterogeneous preferences, spatiotemporal conditions, and multistep histories interact, causing neighborhood or chain representations to omit tree-structured long-range evidence.",
+      "mechanism": "Local links and existing participants cannot adequately capture potential participants' preferences, higher-order relationships, and indirect predecessor influence; missing topology and path history further complicate dependency recovery.",
+      "scope": "Prediction of user participation, adoption, and propagation path trees in social and offline D2D networks, including text-conditioned, partially observed, and continuous-time settings; excludes standalone arrival-time objectives and specialized window-transfer problems.",
+      "paper_count": 27,
+      "supporting_papers": [
+        17615,
+        36823,
+        37719,
+        43977,
+        82812,
+        138087,
+        141396,
+        142337
+      ]
+    },
+    {
+      "id": "cascade-popularity-prediction-P0014",
+      "kind": "problem",
+      "unit": "cascade-popularity-prediction",
+      "unit_name": "Information cascades and popularity prediction",
+      "statement": "Diffusion process models struggle to accurately characterize information cascade size, size distributions, intensity, and growth dynamics; simplified network topology and diffusion assumptions, together with incompletely represented heterogeneous time-varying accumulation, exogenous exposure, recovery times, and latent population states, distort size and intensity inference and explanations of distribution formation mechanisms.",
+      "mechanism": "Endogenous triggering, exogenous exposure, intergroup influence, and temporal decay jointly alter event rates; recovery times are unobserved and need not follow simple lifetime distributions, while community boundaries, semantics, and activity states continually evolve, so fixed process assumptions and static or independent representations lose time-varying accumulation and cross-cascade dependencies, distorting intensity and size inference.",
+      "scope": "Size, counts, and long-term growth of information cascades such as reposts and citations, as well as community-level diffusion events; covers stochastic process modeling and growth prediction, excluding microscopic participant identities, individual arrival times, graph storage, and inference overhead.",
+      "paper_count": 25,
+      "supporting_papers": [
+        44535,
+        138555,
+        141497,
+        142181,
+        142237,
+        143146,
+        166862,
+        167323
+      ]
+    },
+    {
+      "id": "cascade-popularity-prediction-P0051",
+      "kind": "problem",
+      "unit": "cascade-popularity-prediction",
+      "unit_name": "Information cascades and popularity prediction",
+      "statement": "Signals available for online content popularity prediction are dispersed across content, users, and history; independent modality encoding and single-instance or aggregated representations omit cross-modal semantics, patterns shared across users, and lifecycle dynamics, making future popularity difficult to recover stably.",
+      "mechanism": "Content, audience, and platform factors jointly determine popularity; independent modality encoding and modeling based on single instances or simple aggregation fail to preserve shared cross-modal semantics, trends shared across users, audience differences, and multiscale dynamics spanning short-term fluctuations—long-term trends; sparse supervision and mean bias further amplify tail errors, destabilizing prediction boundaries.",
+      "scope": "Popularity scores, view-count regression, or virality classification for online content such as social posts, images, and micro-videos, covering multiple platforms, long-tail conditions, and multimodal settings; excludes specialized settings such as missing information immediately after publication, temporal distribution shift, and new-user cold start.",
+      "paper_count": 22,
+      "supporting_papers": [
+        28147,
+        36834,
+        40933,
+        138629,
+        143703,
+        166210,
+        166883,
+        168622
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "cascade-popularity-prediction-I0003",
+      "kind": "insight",
+      "unit": "cascade-popularity-prediction",
+      "unit_name": "Information cascades and popularity prediction",
+      "statement": "The final size of information cascades can be predicted empirically from early observations, or its distribution can be computed analytically under a given generative model; empirical methods depend on self-excitation/decay and audience constraints, whereas analytical methods depend on tree structures, SIR-Hawkes correspondence, or branching in layered DAGs, with accuracy subject to different conditions (DeepHawkes/PreNets, SDP, HawkesN, RandomDAG).",
+      "mechanism": "Learn self-excitation and decay dynamics from early event features; or recursively compute size distributions using conditional independence, intensity correspondence, and branching structures.",
+      "scope": "Social media repost cascades, independent cascades on given networks, SIR-Hawkes in closed populations, and layered DAGs; empirical prediction and theoretical computation have different applicability conditions, excluding recurrence, source localization, and structure recovery.",
+      "paper_count": 53,
+      "supporting_papers": [
+        17615,
+        36823,
+        37719,
+        37748,
+        38439,
+        40877,
+        43061,
+        43977
+      ]
+    },
+    {
+      "id": "cascade-popularity-prediction-I0023",
+      "kind": "insight",
+      "unit": "cascade-popularity-prediction",
+      "unit_name": "Information cascades and popularity prediction",
+      "statement": "The popularity/engagement of social media images and image–text content can be jointly predicted from visual, semantic, and social signals, and complementary fusion of visual–semantic features typically outperforms a single modality; in relative popularity prediction controlling for user, time, and community context, content signals are more reliable, pairwise supervision can estimate intrinsic visual appeal and relative post rankings, and parameters such as factuality, sentiment, and vividness can provide additional explanations in brand contexts.",
+      "mechanism": "Fuse visual/semantic activations with numerical social features to regress interaction counts or engagement parameters.",
+      "scope": "Images/photos, image–text recipes, and branded image–text posts; excludes videos, deconfounded intrinsic appeal, and relative rankings.",
+      "paper_count": 43,
+      "supporting_papers": [
+        27668,
+        36834,
+        138767,
+        202267,
+        260195,
+        260323,
+        260325,
+        260327
+      ]
+    },
+    {
+      "id": "cascade-popularity-prediction-I0004",
+      "kind": "insight",
+      "unit": "cascade-popularity-prediction",
+      "unit_name": "Information cascades and popularity prediction",
+      "statement": "Video popularity prediction requires integrating visual, acoustic, textual, and social cues; instance retrieval and generation can maintain robustness to missing modalities in microvideos, while for generally popular videos, visual content can be textualized for LLM understanding and combined with supervised models, but generalization to non-popular videos remains unestablished (MMVED/MTAF, MVP).",
+      "mechanism": "Joint multimodal representations and missing-modality compensation; language model reasoning after textualizing visual content.",
+      "scope": "Individual microvideos and generally popular videos; missing-modality recovery depends on related instances; excludes topic peaks.",
+      "paper_count": 12,
+      "supporting_papers": [
+        18625,
+        166883,
+        168622,
+        234731,
+        264290,
+        264448,
+        266122,
+        266123
+      ]
+    },
+    {
+      "id": "cascade-popularity-prediction-I0037",
+      "kind": "insight",
+      "unit": "cascade-popularity-prediction",
+      "unit_name": "Information cascades and popularity prediction",
+      "statement": "Recovery of diffusion paths and latent structures cannot rely solely on temporal information; content, topics, cross-domain information, and user preferences can provide supplementary evidence of diffusion relationships, while community-level aggregation or prototype user generation can improve the stability and generalization of path prediction (HMHP/TAN, ComPaSC3, diffusion embeddings, D2D-LSTM).",
+      "mechanism": "Temporal triggering relationships and content semantics jointly constrain latent connections, community links, and tree structures.",
+      "scope": "Event cascades, news source communities, cross-site news diffusion, and D2D diffusion trees; some methods require follower networks or a single-topic assumption.",
+      "paper_count": 10,
+      "supporting_papers": [
+        138087,
+        168523,
+        169534,
+        190621,
+        229433,
+        412835,
+        415845,
+        420258
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "generative-llm-rec-I0027",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In implicit-feedback recommendation, diffusion models model the generation process of user interactions through denoising; combined with latent compression and temporal reweighting, they can predict dynamic preferences while preserving personalization signals.",
+      "mechanism": "Preference distributions are learned by denoising interaction vectors, with compression and temporal weights controlling dynamics.",
+      "scope": "Implicit-interaction recommendation that can be vectorized, dependent on timestamps and moderate noise.",
+      "paper_count": 5,
+      "supporting_papers": [
+        70018,
+        168326,
+        169298,
+        190727,
+        198177
+      ]
+    },
+    {
+      "id": "counterfactual-recourse-I0025",
+      "kind": "insight",
+      "unit": "counterfactual-recourse",
+      "unit_name": "Counterfactual explanations and algorithmic recourse",
+      "statement": "Counterfactual explanations for recommender systems must explain ranking changes on the user or item side: sparse item-attribute perturbations can remove an item from Top-K, user-side historical candidates can be filtered to mitigate popularity bias, and explanation metrics themselves vary with recommender performance (CountER, PRINCE, ACCENT).",
+      "mechanism": "Freeze the scoring model and remove/perturb a small number of attributes and interactions according to contribution differences or preference profiles until rankings flip, controlling for recommender performance during evaluation.",
+      "scope": "Item-side and user-side counterfactuals for Top-K recommendation and graph recommendation; requires perturbable attributes or removable behavioral edges, and evaluation conclusions depend on recommender quality and the data's popularity distribution.",
+      "paper_count": 5,
+      "supporting_papers": [
+        138131,
+        296991,
+        297785,
+        301861,
+        310806
+      ]
+    },
+    {
+      "id": "pareto-set-learning-I0055",
+      "kind": "insight",
+      "unit": "pareto-set-learning",
+      "unit_name": "Multi-objective reinforcement learning and Pareto set learning",
+      "statement": "In multi-objective reinforcement learning recommendation, jointly optimizing accuracy, diversity, and novelty changes the recommendation distribution and systematically affects item popularity and category bias; the direction and magnitude depend on the metrics and weights.",
+      "mechanism": "Multi-objective rewards and their weights alter the recommendation policy, thereby changing the exposure probabilities of items from different categories and popularity levels.",
+      "scope": "Reinforcement learning recommender systems jointly optimizing accuracy, diversity, and novelty; the direction and magnitude of bias changes depend on the specific metrics and weights and do not constitute a universal bias-mitigation guarantee.",
+      "paper_count": 1,
+      "supporting_papers": [
+        297994
+      ]
+    },
+    {
+      "id": "causal-effect-estimation-I0102",
+      "kind": "insight",
+      "unit": "causal-effect-estimation",
+      "unit_name": "Treatment effect estimation and causal mediation decomposition",
+      "statement": "Jointly modeling explicit and implicit interactions in user retention modeling and correcting self-selection using IPW can reduce selection bias in return-rate estimation.",
+      "mechanism": "Joint interaction modeling and IPW correction.",
+      "scope": "Retention prediction in recommender systems or mobile applications; does not equate to comparing causal retention trajectories under different interventions.",
+      "paper_count": 1,
+      "supporting_papers": [
+        36153
+      ]
+    },
+    {
+      "id": "off-policy-value-rl-I0050",
+      "kind": "insight",
+      "unit": "off-policy-value-rl",
+      "unit_name": "Offline and off-policy value learning",
+      "statement": "Log-based offline recommendation policy learning is constrained by insufficient exposure and state coverage, and IPS correction cannot compensate for unexposed actions. Restricting policy improvement to the vicinity of existing online behavior, conservatively correcting or attenuating uncertain values, or augmenting interactions with generative user models can suppress overestimation of unobserved recommendation actions (ResAct, VPQ, GAN user models).",
+      "mechanism": "Apply critic-guided residual adjustments to candidate actions from the behavior policy; use conservative Q or ensemble disagreement to attenuate unreliable future values; simulate interactions with generative user models and rescale rewards according to sequence quality. Implicit feedback lacks positive-negative contrastive signals and requires additional representation learning.",
+      "scope": "Sequential recommendation and long-term engagement optimization driven by user-item interaction logs. Changing user dynamics, severe exposure bias, or bias in generated experience can limit generalization.",
+      "paper_count": 12,
+      "supporting_papers": [
+        83092,
+        142560,
+        166642,
+        167121,
+        167123,
+        167201,
+        169305,
+        169371
+      ]
+    },
+    {
+      "id": "memorization-membership-leakage-I0019",
+      "kind": "insight",
+      "unit": "memorization-membership-leakage",
+      "unit_name": "Memorization, membership inference and extraction of training and retrieval data",
+      "statement": "Interaction-level and user-level membership in recommender systems can be inferred from black-box recommendation outputs: decoupling features stable across recommenders from model-specific features and weighting samples by reliability can mitigate proxy distribution bias, while output distributions estimated by shadow models can be converted into risk scores for fine-grained deletion decisions (DL-MIA, RecLiRA/RecPS).",
+      "mechanism": "Shadow recommenders generate difference representations and learn sample-level weights to train attack models; output distributions estimated under exclusion from training quantify membership distinguishability and yield risk scores.",
+      "scope": "Membership inference and post-training risk scoring for general and sequential recommender systems; requires observable histories and recommendation results and the ability to construct shadow models, and risk scores are not equivalent to differential privacy guarantees.",
+      "paper_count": 4,
+      "supporting_papers": [
+        278963,
+        297618,
+        426520,
+        427917
+      ]
+    },
+    {
+      "id": "generative-llm-rec-I0032",
+      "kind": "insight",
+      "unit": "generative-llm-rec",
+      "unit_name": "Generative recommendation and LLM-based recommendation",
+      "statement": "In dynamic recommender systems, formalizing psychological effects such as exposure, reinforcement, and hedonic adaptation as composable preference-update rules enables simulation-based examination of the behavioral plausibility of preference trajectories and system metrics.",
+      "mechanism": "Psychological effects are expressed as updates to latent user vectors to simulate how feedback shapes preferences.",
+      "scope": "Synthetic item vectors and simulated environments; no real-world deployment validation yet.",
+      "paper_count": 1,
+      "supporting_papers": [
+        297107
+      ]
+    },
+    {
+      "id": "click-feedback-ltr-I0001",
+      "kind": "insight",
+      "unit": "click-feedback-ltr",
+      "unit_name": "Learning to rank from click feedback: debiasing and online learning",
+      "statement": "Popularity bias in recommendation models can be mitigated through causal correction, regularization, graph propagation normalization, and popularity-aware robust optimization, expanding long-tail coverage; pretrained language models for text do not automatically eliminate this bias, and excessive debiasing can impair accuracy (MACR, AdjNorm, PDRO).",
+      "mechanism": "Reduce the non-preference-driven dominance of popularity over exposure and ranking while retaining its useful predictive information.",
+      "scope": "Popularity bias in general and graph collaborative filtering recommendation; reintroducing popularity requires that it retain predictive value.",
+      "paper_count": 52,
+      "supporting_papers": [
+        17153,
+        37568,
+        42550,
+        137759,
+        137784,
+        139824,
+        140221,
+        142638
+      ]
+    },
+    {
+      "id": "opinion-dynamics-I0071",
+      "kind": "insight",
+      "unit": "opinion-dynamics",
+      "unit_name": "Opinion dynamics and polarization",
+      "statement": "In social media ranking and diffusion, position bias, homophilic preferences, extreme users' activity levels, and personalized recommendations can create self-reinforcing feedback that drives consumption differentiation and opinion polarization; changing exposure or homophilic connections may alleviate polarization, but effects depend on platform mechanisms and user responses.",
+      "mechanism": "Ranking and recommendation change exposure, user preferences and activity levels change interaction distributions, and interactions in turn reinforce popularity and personalization; cross-group connections and content adjustments can intervene in this feedback process.",
+      "scope": "Covers polarization formation and governance in online news, short videos, and recommendation platforms; evidence includes models, user experiments, and recommendation analyses. Governance effects cannot be directly generalized across platforms and are distinct from the measurement validity of polarization metrics themselves.",
+      "paper_count": 8,
+      "supporting_papers": [
+        3700,
+        138155,
+        142594,
+        282623,
+        310913,
+        375824,
+        376156,
+        377190
+      ]
+    },
+    {
+      "id": "memorization-membership-leakage-I0170",
+      "kind": "insight",
+      "unit": "memorization-membership-leakage",
+      "unit_name": "Memorization, membership inference and extraction of training and retrieval data",
+      "statement": "When system prompts contain users' historical interactions, ICL recommender systems expose prompt-structure signals indicating whether user information is present; prompt extraction defenses struggle to eliminate this contextual membership risk.",
+      "mechanism": "Historical item-interaction encodings and ICL recommendation prompt structures are used to determine membership.",
+      "scope": "User-history contextual membership inference in LLM recommender systems, excluding membership inference for parameter training.",
+      "paper_count": 1,
+      "supporting_papers": [
+        298181
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "13228",
+      "title": "Analysis of Information Diffusion with Irrational Users: A Graphical Evolutionary Game Approach",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/13228",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Modeling and analysis of information diffusion over networks is of crucial importance to better understand the avalanche of information flow over social networks and to investigate its impact on economy and our social life. Different from prior works that study rational behavior in information diffusion, we focus on \"irrational users e.g., those who always intentionally forward fake news even when they know it contai"
+    },
+    {
+      "paper_id": "18625",
+      "title": "MTAF: Shopping Guide Micro-Videos Popularity Prediction Using Multimodal and Temporal Attention Fusion Approach",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/18625",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Predicting the popularity of shopping guide micro-videos incorporating merchandise is crucial for online advertising. What are the significant factors affecting the popularity of the micro-video? How to extract and effectively fuse multiple modalities for the micro-video popularity prediction? This is a question that needs to be urgently answered to better provide insights for advertisers. In this paper, we propose a"
+    },
+    {
+      "paper_id": "27668",
+      "title": "Feature Disentangling Dual-stream Network for User Bias Alleviation in Social Media Prediction",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/27668",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Social media popularity prediction is increasingly crucial for optimizing user engagement and guiding content recommendation systems. However, existing methods suffer from an excessive reliance on user information, which disproportionately influences predictions and leads to the neglect of content diversity. This oversight results in user bias, which adversely impacts the accuracy of predictions. In this paper, an ap"
+    },
+    {
+      "paper_id": "28839",
+      "title": "Graphical Evolutionary Game Theoretic Analysis of Super Users in Information Diffusion",
+      "year": 2020,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/28839",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In social networks, to better understand the avalanche of information flow over networks and to investigate its impact on economy and our social life, it is of crucial importance to model and analyze the information diffusion process. To address the existence of \"super users\" in social networks who have higher social status and potentially larger influence, we propose a graphical evolutionary game theoretic framework"
+    },
+    {
+      "paper_id": "40877",
+      "title": "A Comparative Study of Transactional and Semantic Approaches for Predicting Cascades on Twitter",
+      "year": 2018,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/40877",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The availability of massive social media data has enabled the prediction of people’s future behavioral trends at an unprecedented large scale. Information cascades study on Twitter has been an integral part of behavior analysis. A number of methods based on the transactional features (such as keyword frequency) and the semantic features (such as sentiment) have been proposed to predict the future cascading trends. Ho"
+    },
+    {
+      "paper_id": "142169",
+      "title": "Tracking Virality and Susceptibility in Social Media",
+      "year": 2016,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/142169",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In social media, the magnitude of information propagation hinges on the virality and susceptibility of users spreading and receiving the information respectively, as well as the virality of information items. These users' and items' behavioral factors evolve dynamically at the same time interacting with one another. Previous works however measure the factors statically and independently in a restricted case: each use"
+    },
+    {
+      "paper_id": "165981",
+      "title": "Hierarchical Community-Level Information Diffusion Modeling in Social Networks",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/165981",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently, online social networks are becoming increasingly popular platforms for social interactions. Understanding how information propagates in such networks is important for personalization and recommendation in social search."
+    },
+    {
+      "paper_id": "168321",
+      "title": "A Pattern-Driven Information Diffusion Prediction Model Based on Multisource Resonance and Cognitive Adaptation",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/168321",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The significant societal impact of online public opinion has spurred extensive research into the underlying mechanisms of information diffusion. While existing diffusion prediction models have effectively leveraged network structure, they often lack a deep understanding of the intrinsic patterns governing information dissemination, thus limiting their predictive power. To address this critical gap, we introduce PMRCA"
+    },
+    {
+      "paper_id": "17615",
+      "title": "Multi-Signal Fusion of Social Diffusion Graph with Bi-Directional Semantic Consistency",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/17615",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Devising diffusion graph to learn user representations is a crucial step in studying information propagation prediction. However, previous works mainly focused on structural and temporal features. To better incorporate content features, we introduce the Backward Decomposition and Forward Preservation mechanisms. The former involves decomposing content features for initializing node signals in the diffusion graph, thu"
+    },
+    {
+      "paper_id": "36823",
+      "title": "Cascade Dynamics Modeling with Attention-based Recurrent Neural Network",
+      "year": 2017,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/36823",
+      "read_depth": "abstract",
+      "abstract_excerpt": "An ability of modeling and predicting the cascades of resharing is crucial to understanding information propagation and to launching campaign of viral marketing. Conventional methods for cascade prediction heavily depend on the hypothesis of diffusion models, e.g., independent cascade model and linear threshold model. Recently, researchers attempt to circumvent the problem of cascade prediction using sequential model"
+    },
+    {
+      "paper_id": "37719",
+      "title": "Hierarchical Diffusion Attention Network",
+      "year": 2019,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/37719",
+      "read_depth": "abstract",
+      "abstract_excerpt": "A series of recent studies formulated the diffusion prediction problem as a sequence prediction task and proposed several sequential models based on recurrent neural networks. However, non-sequential properties exist in real diffusion cascades, which do not strictly follow the sequential assumptions of previous work. In this paper, we propose a hierarchical diffusion attention network (HiDAN), which adopts a non-sequ"
+    },
+    {
+      "paper_id": "43977",
+      "title": "HID: Hierarchical Multiscale Representation Learning for Information Diffusion",
+      "year": 2020,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/43977",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Multiscale modeling has yielded immense success on various machine learning tasks. However, it has not been properly explored for the prominent task of information diffusion, which aims to understand how information propagates along users in online social networks. For a specific user, whether and when to adopt a piece of information propagated from another user is affected by complex interactions, and thus, is very "
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Diffusion-based+recommender+systems+achieve+strong+predictive+accuracy+by+modeling+user+interaction+distributions+iteratively%2C+yet+they+suffer+from+severe+popularity+bias+that+prod&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/cascade-popularity-prediction/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Diffusion-based+recommender+systems+achieve+strong+predictive+accuracy+by+modeling+user+interaction+distributions+iteratively%2C+yet+they+suffer+from+severe+popularity+bias+that+prod&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "b57b1f1b42838d04fbfa3a66b972de1a7ddefc334c18e65fb75d68e3737534c7",
+  "fetched_at": "2026-12-20T05:26:44.147071+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Diffusion-based recommender systems achieve strong predictive accuracy by modeling user interaction distributions iteratively, yet they suffer from severe popularity bias that prod\n- Primary Domain(s): cascade-popularity-prediction (Information cascades and popularity prediction), click-feedback-ltr (Learning to rank from click feedback: debiasing and online learning), sequential-user-modeling (Sequential recommendation and user behavior representation learning)\n- Packet SHA-256: b57b1f1b42838d04fbfa3a66b972de1a7ddefc334c18e65fb75d68e3737534c7\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [cascade-popularity-prediction-P0012] (cascade-popularity-prediction, papers=48): The independent effects of different drivers of social diffusion are difficult to identify from observations; these factors are correlated and intertwined with platform feedback and unobserved exposure, preventing reliable attribution of contribution magnitudes and effect directions.\n  Obstacle/Mechanism: Network structure, behavior, content attributes, emotions, and user–item infectiousness jointly influence diffusion, while interactions in turn alter exposure; correlated attributes, repeated adoption, and missing exposure confound contact opportunities with actual propensities, and independent comparisons omit interactions and conditional dependencies.\n- [cascade-popularity-prediction-P0101] (cascade-popularity-prediction, papers=27): User participation and propagation path prediction struggles to recover complete diffusion dependencies from local observations: heterogeneous preferences, spatiotemporal conditions, and multistep histories interact, causing neighborhood or chain representations to omit tree-structured long-range evidence.\n  Obstacle/Mechanism: Local links and existing participants cannot adequately capture potential participants' preferences, higher-order relationships, and indirect predecessor influence; missing topology and path history further complicate dependency recovery.\n- [cascade-popularity-prediction-P0014] (cascade-popularity-prediction, papers=25): Diffusion process models struggle to accurately characterize information cascade size, size distributions, intensity, and growth dynamics; simplified network topology and diffusion assumptions, together with incompletely represented heterogeneous time-varying accumulation, exogenous exposure, recovery times, and latent population states, distort size and intensity inference and explanations of distribution formation mechanisms.\n  Obstacle/Mechanism: Endogenous triggering, exogenous exposure, intergroup influence, and temporal decay jointly alter event rates; recovery times are unobserved and need not follow simple lifetime distributions, while community boundaries, semantics, and activity states continually evolve, so fixed process assumptions and static or independent representations lose time-varying accumulation and cross-cascade dependencies, distorting intensity and size inference.\n- [cascade-popularity-prediction-P0051] (cascade-popularity-prediction, papers=22): Signals available for online content popularity prediction are dispersed across content, users, and history; independent modality encoding and single-instance or aggregated representations omit cross-modal semantics, patterns shared across users, and lifecycle dynamics, making future popularity difficult to recover stably.\n  Obstacle/Mechanism: Content, audience, and platform factors jointly determine popularity; independent modality encoding and modeling based on single instances or simple aggregation fail to preserve shared cross-modal semantics, trends shared across users, audience differences, and multiscale dynamics spanning short-term fluctuations—long-term trends; sparse supervision and mean bias further amplify tail errors, destabilizing prediction boundaries.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [generative-llm-rec-I0027] (from generative-llm-rec / Generative recommendation and LLM-based recommendation, papers=5): In implicit-feedback recommendation, diffusion models model the generation process of user interactions through denoising; combined with latent compression and temporal reweighting, they can predict dynamic preferences while preserving personalization signals.\n  Transferable Mechanism: Preference distributions are learned by denoising interaction vectors, with compression and temporal weights controlling dynamics.\n- [counterfactual-recourse-I0025] (from counterfactual-recourse / Counterfactual explanations and algorithmic recourse, papers=5): Counterfactual explanations for recommender systems must explain ranking changes on the user or item side: sparse item-attribute perturbations can remove an item from Top-K, user-side historical candidates can be filtered to mitigate popularity bias, and explanation metrics themselves vary with recommender performance (CountER, PRINCE, ACCENT).\n  Transferable Mechanism: Freeze the scoring model and remove/perturb a small number of attributes and interactions according to contribution differences or preference profiles until rankings flip, controlling for recommender performance during evaluation.\n- [pareto-set-learning-I0055] (from pareto-set-learning / Multi-objective reinforcement learning and Pareto set learning, papers=1): In multi-objective reinforcement learning recommendation, jointly optimizing accuracy, diversity, and novelty changes the recommendation distribution and systematically affects item popularity and category bias; the direction and magnitude depend on the metrics and weights.\n  Transferable Mechanism: Multi-objective rewards and their weights alter the recommendation policy, thereby changing the exposure probabilities of items from different categories and popularity levels.\n- [causal-effect-estimation-I0102] (from causal-effect-estimation / Treatment effect estimation and causal mediation decomposition, papers=1): Jointly modeling explicit and implicit interactions in user retention modeling and correcting self-selection using IPW can reduce selection bias in return-rate estimation.\n  Transferable Mechanism: Joint interaction modeling and IPW correction.\n- [off-policy-value-rl-I0050] (from off-policy-value-rl / Offline and off-policy value learning, papers=12): Log-based offline recommendation policy learning is constrained by insufficient exposure and state coverage, and IPS correction cannot compensate for unexposed actions. Restricting policy improvement to the vicinity of existing online behavior, conservatively correcting or attenuating uncertain values, or augmenting interactions with generative user models can suppress overestimation of unobserved recommendation actions (ResAct, VPQ, GAN user models).\n  Transferable Mechanism: Apply critic-guided residual adjustments to candidate actions from the behavior policy; use conservative Q or ensemble disagreement to attenuate unreliable future values; simulate interactions with generative user models and rescale rewards according to sequence quality. Implicit feedback lacks positive-negative contrastive signals and requires additional representation learning.\n- [memorization-membership-leakage-I0019] (from memorization-membership-leakage / Memorization, membership inference and extraction of training and retrieval data, papers=4): Interaction-level and user-level membership in recommender systems can be inferred from black-box recommendation outputs: decoupling features stable across recommenders from model-specific features and weighting samples by reliability can mitigate proxy distribution bias, while output distributions estimated by shadow models can be converted into risk scores for fine-grained deletion decisions (DL-MIA, RecLiRA/RecPS).\n  Transferable Mechanism: Shadow recommenders generate difference representations and learn sample-level weights to train attack models; output distributions estimated under exclusion from training quantify membership distinguishability and yield risk scores.\n- [generative-llm-rec-I0032] (from generative-llm-rec / Generative recommendation and LLM-based recommendation, papers=1): In dynamic recommender systems, formalizing psychological effects such as exposure, reinforcement, and hedonic adaptation as composable preference-update rules enables simulation-based examination of the behavioral plausibility of preference trajectories and system metrics.\n  Transferable Mechanism: Psychological effects are expressed as updates to latent user vectors to simulate how feedback shapes preferences.\n- [click-feedback-ltr-I0001] (from click-feedback-ltr / Learning to rank from click feedback: debiasing and online learning, papers=52): Popularity bias in recommendation models can be mitigated through causal correction, regularization, graph propagation normalization, and popularity-aware robust optimization, expanding long-tail coverage; pretrained language models for text do not automatically eliminate this bias, and excessive debiasing can impair accuracy (MACR, AdjNorm, PDRO).\n  Transferable Mechanism: Reduce the non-preference-driven dominance of popularity over exposure and ranking while retaining its useful predictive information.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

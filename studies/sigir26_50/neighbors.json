@@ -1,0 +1,1002 @@
+[
+  {
+    "case_id": "S26_01",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2202.06212",
+        "publicationDate": "2022-02-13",
+        "title": "Uni-Retriever: Towards Learning the Unified Embedding Based Retriever in Bing Sponsored Search",
+        "abstract": "Embedding based retrieval (EBR) is a fundamental building block in many web applications. However, EBR in sponsored search is distinguished from other generic scenarios and technically challenging due to the need of serving multiple retrieval purposes: firstly, it has to retrieve high-relevance ads, which may exactly serve user's search intent; secondly, it needs to retrieve high-CTR ads so as to maximize the overall user clicks. In this paper, we present a novel representation learning framewor",
+        "score": 26.3663
+      },
+      {
+        "arxiv_id": "2302.11052",
+        "publicationDate": "2023-02-21",
+        "title": "Que2Engage: Embedding-based Retrieval for Relevant and Engaging Products at Facebook Marketplace",
+        "abstract": "Embedding-based Retrieval (EBR) is a powerful search retrieval technique in e-commerce to address semantic matches between search queries and products. However, commerce search engines like Facebook Marketplace Search are complex multi-stage systems with each stage optimized for different business objectives. Search retrieval system usually focuses on query-product semantic relevance, while search ranking puts more emphasis on up-ranking products for high quality engagement. As a result, the end",
+        "score": 24.1751
+      }
+    ]
+  },
+  {
+    "case_id": "S26_02",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2406.10450",
+        "publicationDate": "2024-06-15",
+        "title": "TokenRec: Learning to Tokenize ID for LLM-Based Generative Recommendations",
+        "abstract": "There is a growing interest in utilizing large language models (LLMs) to advance next-generation Recommender Systems (RecSys), driven by their outstanding language understanding and reasoning capabilities. In this scenario, tokenizing users and items becomes essential for ensuring seamless alignment of LLMs with recommendations. While studies have made progress in representing users and items using textual contents or latent representations, challenges remain in capturing high-order collaborativ",
+        "score": 24.7254
+      },
+      {
+        "arxiv_id": "2408.08821",
+        "publicationDate": "2024-08-16",
+        "title": "EasyRec: Simple yet Effective Language Models for Recommendation",
+        "abstract": "Deep neural networks have emerged as a powerful technique for learning representations from user-item interaction data in collaborative filtering (CF) for recommender systems. However, many existing methods heavily rely on unique user and item IDs, which restricts their performance in zero-shot learning scenarios. Inspired by the success of language models (LMs) and their robust generalization capabilities, we pose the question: How can we leverage language models to enhance recommender systems?",
+        "score": 24.4865
+      }
+    ]
+  },
+  {
+    "case_id": "S26_03",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2305.05065",
+        "publicationDate": "2023-05-08",
+        "title": "Recommender Systems with Generative Retrieval",
+        "abstract": "Modern recommender systems perform large-scale retrieval by first embedding queries and item candidates in the same unified space, followed by approximate nearest neighbor search to select top candidates given a query embedding. In this paper, we propose a novel generative retrieval approach, where the retrieval model autoregressively decodes the identifiers of the target candidates. To that end, we create semantically meaningful tuple of codewords to serve as a Semantic ID for each item. Given ",
+        "score": 29.1166
+      },
+      {
+        "arxiv_id": "2403.18480",
+        "publicationDate": "2024-03-27",
+        "title": "Content-Based Collaborative Generation for Recommender Systems",
+        "abstract": "Generative models have emerged as a promising utility to enhance recommender systems. It is essential to model both item content and user-item collaborative interactions in a unified generative framework for better recommendation. Although some existing large language model (LLM)-based methods contribute to fusing content information and collaborative signals, they fundamentally rely on textual language generation, which is not fully aligned with the recommendation task. How to integrate content",
+        "score": 23.2761
+      }
+    ]
+  },
+  {
+    "case_id": "S26_04",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2408.03166",
+        "publicationDate": "2024-08-06",
+        "title": "CADRL: Category-Aware Dual-Agent Reinforcement Learning for Explainable Recommendations over Knowledge Graphs",
+        "abstract": "Knowledge graphs (KGs) have been widely adopted to mitigate data sparsity and address cold-start issues in recommender systems. While existing KGs-based recommendation methods can predict user preferences and demands, they fall short in generating explicit recommendation paths and lack explainability. As a step beyond the above methods, recent advancements utilize reinforcement learning (RL) to find suitable items for a given user via explainable recommendation paths. However, the performance of",
+        "score": 26.2842
+      },
+      {
+        "arxiv_id": "2211.07104",
+        "publicationDate": "2022-11-14",
+        "title": "MetaKRec: Collaborative Meta-Knowledge Enhanced Recommender System",
+        "abstract": "Knowledge graph (KG) enhanced recommendation has demonstrated improved performance in the recommendation system (RecSys) and attracted considerable research interest. Recently the literature has adopted neural graph networks (GNNs) on the collaborative knowledge graph and built an end-to-end KG-enhanced RecSys. However, the majority of these approaches have three limitations: (1) treat the collaborative knowledge graph as a homogeneous graph and overlook the highly heterogeneous relationships am",
+        "score": 25.9466
+      }
+    ]
+  },
+  {
+    "case_id": "S26_05",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2410.09713",
+        "publicationDate": "2024-10-13",
+        "title": "Agentic Information Retrieval",
+        "abstract": "Since the 1970s, information retrieval (IR) has long been defined as the process of acquiring relevant information items from a pre-defined corpus to satisfy user information needs. Traditional IR systems, while effective in domains like web search, are constrained by their reliance on static, pre-defined information items. To this end, this paper introduces agentic information retrieval (Agentic IR), a transformative next-generation paradigm for IR driven by large language models (LLMs) and AI ",
+        "score": 23.1077
+      },
+      {
+        "arxiv_id": "2411.08891",
+        "publicationDate": "2024-10-28",
+        "title": "Reliable Decision Making via Calibration Oriented Retrieval Augmented Generation",
+        "abstract": "Recently, Large Language Models (LLMs) have been increasingly used to support various decision-making tasks, assisting humans in making informed decisions. However, when LLMs confidently provide incorrect information, it can lead humans to make suboptimal decisions. To prevent LLMs from generating incorrect information on topics they are unsure of and to improve the accuracy of generated content, prior works have proposed Retrieval Augmented Generation (RAG), where external documents are referen",
+        "score": 22.3279
+      }
+    ]
+  },
+  {
+    "case_id": "S26_06",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2305.07622",
+        "publicationDate": "2023-05-12",
+        "title": "PALR: Personalization Aware LLMs for Recommendation",
+        "abstract": "Large language models (LLMs) have recently received significant attention for their exceptional capabilities. Despite extensive efforts in developing general-purpose LLMs that can be utilized in various natural language processing (NLP) tasks, there has been less research exploring their potential in recommender systems. In this paper, we propose a novel framework, named PALR, which aiming to combine user history behaviors (such as clicks, purchases, ratings, etc.) with LLMs to generate user pre",
+        "score": 21.8864
+      },
+      {
+        "arxiv_id": "2210.08435",
+        "publicationDate": "2022-10-16",
+        "title": "On the User Behavior Leakage from Recommender System Exposure",
+        "abstract": "Modern recommender systems are trained to predict users’ potential future interactions from users’ historical behavior data. During the interaction process, despite the data coming from the user side, recommender systems also generate exposure data to provide users with personalized recommendation slates. Compared with the sparse user behavior data, the system exposure data are much larger in volume since only very few exposed items would be clicked by the user. In addition, user historical beha",
+        "score": 20.1201
+      }
+    ]
+  },
+  {
+    "case_id": "S26_07",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2402.14836",
+        "publicationDate": "2024-02-18",
+        "title": "Stealthy Attack on Large Language Model based Recommendation",
+        "abstract": "Recently, the powerful large language models (LLMs) have been instrumental in propelling the progress of recommender systems (RS). However, while these systems have flourished, their susceptibility to security threats has been largely overlooked. In this work, we reveal that the introduction of LLMs into recommendation models presents new security vulnerabilities due to their emphasis on the textual content of items. We demonstrate that attackers can significantly boost an item's exposure by mer",
+        "score": 19.9447
+      },
+      {
+        "arxiv_id": "2309.01717",
+        "publicationDate": "2023-09-04",
+        "title": "Interdisciplinary Fairness in Imbalanced Research Proposal Topic Inference: A Hierarchical Transformer-based Method with Selective Interpolation",
+        "abstract": "The objective of topic inference in research proposals aims to obtain the most suitable disciplinary division from the discipline system defined by a funding agency. The agency will subsequently find appropriate peer-review experts from their database based on this division. Automated topic inference can reduce human errors caused by manual topic filling, bridge the knowledge gap between funding agencies and project applicants, and improve system efficiency. Existing methods focus on modeling th",
+        "score": 17.5218
+      }
+    ]
+  },
+  {
+    "case_id": "S26_08",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2305.15053",
+        "publicationDate": "2023-05-24",
+        "title": "Decomposing Complex Queries for Tip-of-the-tongue Retrieval",
+        "abstract": "When re-finding items, users who forget or are uncertain about identifying details often rely on creative strategies for expressing their information needs -- complex queries that describe content elements (e.g., book characters or events), information beyond the document text (e.g., descriptions of book covers), or personal context (e.g., when they read a book). This retrieval setting, called tip of the tongue (TOT), is especially challenging for models heavily reliant on lexical and semantic o",
+        "score": 26.7798
+      },
+      {
+        "arxiv_id": "2305.14072",
+        "publicationDate": "2023-05-23",
+        "title": "When the Music Stops: Tip-of-the-Tongue Retrieval for Music",
+        "abstract": "We present a study of Tip-of-the-tongue (ToT) retrieval for music, where a searcher is trying to find an existing music entity, but is unable to succeed as they cannot accurately recall important identifying information. ToT information needs are characterized by complexity, verbosity, uncertainty, and possible false memories. We make four contributions. (1) We collect a dataset - TOTMUSIC--of 2,278 information needs and ground truth answers. (2) We introduce a schema for these information needs",
+        "score": 26.2579
+      }
+    ]
+  },
+  {
+    "case_id": "S26_09",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2310.09497",
+        "publicationDate": "2023-10-14",
+        "title": "A Setwise Approach for Effective and Highly Efficient Zero-shot Ranking with Large Language Models",
+        "abstract": "We propose a novel zero-shot document ranking approach based on Large Language Models (LLMs): the Setwise prompting approach. Our approach complements existing prompting approaches for LLM-based zero-shot ranking: Pointwise, Pairwise, and Listwise. Through the first-of-its-kind comparative evaluation within a consistent experimental framework and considering factors like model size, token consumption, latency, among others, we show that existing approaches are inherently characterised by trade-o",
+        "score": 35.3317
+      },
+      {
+        "arxiv_id": "2305.02156",
+        "publicationDate": "2023-05-03",
+        "title": "Zero-Shot Listwise Document Reranking with a Large Language Model",
+        "abstract": "Supervised ranking methods based on bi-encoder or cross-encoder architectures have shown success in multi-stage text ranking tasks, but they require large amounts of relevance judgments as training data. In this work, we propose Listwise Reranker with a Large Language Model (LRL), which achieves strong reranking effectiveness without using any task-specific training data. Different from the existing pointwise ranking methods, where documents are scored independently and ranked according to the s",
+        "score": 32.3294
+      }
+    ]
+  },
+  {
+    "case_id": "S26_10",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2405.10024",
+        "publicationDate": "2024-05-16",
+        "title": "Δ-OPE: Off-Policy Estimation with Pairs of Policies",
+        "abstract": "The off-policy paradigm casts recommendation as a counterfactual decision-making task, allowing practitioners to unbiasedly estimate online metrics using offline data. This leads to effective evaluation metrics, as well as learning procedures that directly optimise online success. Nevertheless, the high variance that comes with unbiasedness is typically the crux that complicates practical applications. An important insight is that the difference between policy values can often be estimated with ",
+        "score": 35.0605
+      },
+      {
+        "arxiv_id": "2405.05736",
+        "publicationDate": "2024-05-09",
+        "title": "Optimal Baseline Corrections for Off-Policy Contextual Bandits",
+        "abstract": "The off-policy learning paradigm allows for recommender systems and general ranking applications to be framed as decision-making problems, where we aim to learn decision policies that optimize an unbiased offline estimate of an online reward metric. With unbiasedness comes potentially high variance, and prevalent methods exist to reduce estimation variance. These methods typically make use of control variates, either additive (i.e., baseline corrections or doubly robust methods) or multiplicativ",
+        "score": 29.9848
+      }
+    ]
+  },
+  {
+    "case_id": "S26_11",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2410.21487",
+        "publicationDate": "2024-10-21",
+        "title": "Enhancing Click-through Rate Prediction in Recommendation Domain with Search Query Representation",
+        "abstract": "Many platforms, such as e-commerce websites, offer both search and recommendation services simultaneously to better meet users' diverse needs. Recommendation services suggest items based on user preferences, while search services allow users to search for items before providing recommendations. Since users and items are often shared between the search and recommendation domains, there is a valuable opportunity to enhance the recommendation domain by leveraging user preferences extracted from the",
+        "score": 24.2411
+      },
+      {
+        "arxiv_id": "2304.09184",
+        "publicationDate": "2023-04-18",
+        "title": "Frequency Enhanced Hybrid Attention Network for Sequential Recommendation",
+        "abstract": "The self-attention mechanism, which equips with a strong capability of modeling long-range dependencies, is one of the extensively used techniques in the sequential recommendation field. However, many recent studies represent that current self-attention based models are low-pass filters and are inadequate to capture high-frequency information. Furthermore, since the items in the user behaviors are intertwined with each other, these models are incomplete to distinguish the inherent periodicity ob",
+        "score": 23.1245
+      }
+    ]
+  },
+  {
+    "case_id": "S26_12",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2406.15657",
+        "publicationDate": "2024-06-21",
+        "title": "FIRST: Faster Improved Listwise Reranking with Single Token Decoding",
+        "abstract": "Large Language Models (LLMs) have significantly advanced the field of information retrieval, particularly for reranking. Listwise LLM rerankers have showcased superior performance and generalizability compared to existing supervised approaches. However, conventional listwise LLM reranking methods lack efficiency as they provide ranking output in the form of a generated ordered sequence of candidate passage identifiers. Further, they are trained with the typical language modeling objective, which",
+        "score": 26.7021
+      },
+      {
+        "arxiv_id": "2309.12294",
+        "publicationDate": "2023-09-21",
+        "title": "Reranking for Natural Language Generation from Logical Forms: A Study based on Large Language Models",
+        "abstract": "Large language models (LLMs) have demonstrated impressive capabilities in natural language generation. However, their output quality can be inconsistent, posing challenges for generating natural language from logical forms (LFs). This task requires the generated outputs to embody the exact semantics of LFs, without missing any LF semantics or creating any hallucinations. In this work, we tackle this issue by proposing a novel generate-and-rerank approach. Our approach involves initially generati",
+        "score": 26.1227
+      }
+    ]
+  },
+  {
+    "case_id": "S26_13",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2407.05705",
+        "publicationDate": "2024-07-08",
+        "title": "Fast and Continual Knowledge Graph Embedding via Incremental LoRA",
+        "abstract": "Continual Knowledge Graph Embedding (CKGE) aims to efficiently learn new knowledge and simultaneously preserve old knowledge. Dominant approaches primarily focus on alleviating catastrophic forgetting of old knowledge but neglect efficient learning for the emergence of new knowledge. However, in real-world scenarios, knowledge graphs (KGs) are continuously growing, which brings a significant challenge to fine-tuning KGE models efficiently. To address this issue, we propose a fast CKGE framework ",
+        "score": 34.2855
+      },
+      {
+        "arxiv_id": "2405.04453",
+        "publicationDate": "2024-03-24",
+        "title": "Towards Continual Knowledge Graph Embedding via Incremental Distillation",
+        "abstract": "Traditional knowledge graph embedding (KGE) methods typically require preserving the entire knowledge graph (KG) with significant training costs when new knowledge emerges. To address this issue, the continual knowledge graph embedding (CKGE) task has been proposed to train the KGE model by learning emerging knowledge efficiently while simultaneously preserving decent old knowledge. However, the explicit graph structure in KGs, which is critical for the above goal, has been heavily ignored by ex",
+        "score": 25.3213
+      }
+    ]
+  },
+  {
+    "case_id": "S26_14",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2410.12519",
+        "publicationDate": "2024-10-16",
+        "title": "RosePO: Aligning LLM-based Recommenders with Human Values",
+        "abstract": "Recently, there has been a growing interest in leveraging Large Language Models (LLMs) for recommendation systems, which usually adapt a pre-trained LLM to the recommendation scenario through supervised fine-tuning (SFT). However, both the pre-training and SFT stages fail to explicitly model the comparative relationships of a user's preferences on different items. To construct a\"helpful and harmless\"LLM-based recommender, we propose a general framework -- Recommendation with smoothing personaliz",
+        "score": 21.2698
+      },
+      {
+        "arxiv_id": "2409.15820",
+        "publicationDate": "2024-09-24",
+        "title": "Supervised Fine-Tuning Achieve Rapid Task Adaption Via Alternating Attention Head Activation Patterns",
+        "abstract": "LLMs' performance on complex tasks is still unsatisfactory. A key issue is that presently LLMs learn in a data-driven schema, while the instructions about these complex tasks are both scarce and hard to collect or construct. On the contrary, a prominent phenomenon is that LLMs can learn rather fast on simpler tasks with adequate prior knowledge captured during pretraining stage. Thus, if the prerequisite and mechanism of such rapid generalization could be elucidated, it could enhance the efficie",
+        "score": 21.1565
+      }
+    ]
+  },
+  {
+    "case_id": "S26_15",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2404.17313",
+        "publicationDate": "2024-04-26",
+        "title": "Towards Group-aware Search Success",
+        "abstract": "Traditional measures of search success often overlook the varying information needs of different demographic groups. To address this gap, we introduce a novel metric, named Group-aware Search Success (GA-SS). GA-SS redefines search success to ensure that all demographic groups achieve satisfaction from search outcomes. We introduce a comprehensive mathematical framework to calculate GA-SS, incorporating both static and stochastic ranking policies and integrating user browsing models for a more a",
+        "score": 19.4748
+      },
+      {
+        "arxiv_id": "2411.12287",
+        "publicationDate": "2024-11-19",
+        "title": "CUE-M: Contextual Understanding and Enhanced Search with Multimodal Large Language Model",
+        "abstract": "The integration of Retrieval-Augmented Generation (RAG) with Multimodal Large Language Models (MLLMs) has revolutionized information retrieval and expanded the practical applications of AI. However, current systems struggle in accurately interpreting user intent, employing diverse retrieval strategies, and effectively filtering unintended or inappropriate responses, limiting their effectiveness. This paper introduces Contextual Understanding and Enhanced Search with MLLM (CUE-M), a novel multimo",
+        "score": 18.9661
+      }
+    ]
+  },
+  {
+    "case_id": "S26_16",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2409.06377",
+        "publicationDate": "2024-09-10",
+        "title": "MoRE: A Mixture of Reflectors Framework for Large Language Model-Based Sequential Recommendation",
+        "abstract": "Large language models (LLMs) have emerged as a cutting-edge approach in sequential recommendation, leveraging historical interactions to model dynamic user preferences. Current methods mainly focus on learning processed recommendation data in the form of sequence-to-sequence text. While effective, they exhibit three key limitations: 1) failing to decouple intra-user explicit features (e.g., product titles) from implicit behavioral patterns (e.g., brand loyalty) within interaction histories; 2) u",
+        "score": 23.9756
+      },
+      {
+        "arxiv_id": "2211.08366",
+        "publicationDate": "2022-11-15",
+        "title": "User-Specific Bicluster-based Collaborative Filtering: Handling Preference Locality, Sparsity and Subjectivity",
+        "abstract": "Collaborative Filtering (CF), the most common approach to build Recommender Systems, became pervasive in our daily lives as consumers of products and services. However, challenges limit the effectiveness of Collaborative Filtering approaches when dealing with recommendation data, mainly due to the diversity and locality of user preferences, structural sparsity of user-item ratings, subjectivity of rating scales, and increasingly high item dimensionality and user bases. To answer some of these ch",
+        "score": 23.1493
+      }
+    ]
+  },
+  {
+    "case_id": "S26_17",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2412.05547",
+        "publicationDate": "2024-12-07",
+        "title": "KG-Retriever: Efficient Knowledge Indexing for Retrieval-Augmented Large Language Models",
+        "abstract": "Large language models with retrieval-augmented generation encounter a pivotal challenge in intricate retrieval tasks, e.g., multi-hop question answering, which requires the model to navigate across multiple documents and generate comprehensive responses based on fragmented information. Previous studies adopt iterative retrieval strategies to progressively collect relevant information across multiple documents, but they inevitably incur higher computational costs with multiple retrieval steps. To",
+        "score": 21.2047
+      },
+      {
+        "arxiv_id": "2405.13795",
+        "publicationDate": "2024-05-22",
+        "title": "A Memory-Efficient Distributed Algorithm for Approximate Nearest Neighbour Search with Arbitrary Distances",
+        "abstract": "Approximate nearest neighbour (ANN) search has become a central task in modern data-intensive applications, particularly when operating on large, heterogeneous, or high-dimensional datasets. However, many existing ANN methods struggle in such scenarios, either because they rely on metric assumptions or because their indexing strategies are not well suited to distributed environments or to settings with constrained memory resources. This work introduces PDASC (Parametrizable Distributed Approxima",
+        "score": 19.8238
+      }
+    ]
+  },
+  {
+    "case_id": "S26_18",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2403.13291",
+        "publicationDate": "2024-01-31",
+        "title": "An Analysis on Matching Mechanisms and Token Pruning for Late-interaction Models",
+        "abstract": "With the development of pre-trained language models, the dense retrieval models have become promising alternatives to the traditional retrieval models that rely on exact match and sparse bag-of-words representations. Different from most dense retrieval models using a bi-encoder to encode each query or document into a dense vector, the recently proposed late-interaction multi-vector models (i.e., ColBERT and COIL) achieve state-of-the-art retrieval effectiveness by using all token embeddings to r",
+        "score": 32.4327
+      },
+      {
+        "arxiv_id": "2302.06587",
+        "publicationDate": "2023-02-13",
+        "title": "SLIM: Sparsified Late Interaction for Multi-Vector Retrieval with Inverted Indexes",
+        "abstract": "This paper introduces Sparsified Late Interaction for Multi-vector (SLIM) retrieval with inverted indexes. Multi-vector retrieval methods have demonstrated their effectiveness on various retrieval datasets, and among them, ColBERT is the most established method based on the late interaction of contextualized token embeddings of pre-trained language models. However, efficient ColBERT implementations require complex engineering and cannot take advantage of off-the-shelf search libraries, impeding ",
+        "score": 29.1704
+      }
+    ]
+  },
+  {
+    "case_id": "S26_19",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2401.06703",
+        "publicationDate": "2024-01-12",
+        "title": "Improved Learned Sparse Retrieval with Corpus-Specific Vocabularies",
+        "abstract": "We explore leveraging corpus-specific vocabularies that improve both efficiency and effectiveness of learned sparse retrieval systems. We find that pre-training the underlying BERT model on the target corpus, specifically targeting different vocabulary sizes incorporated into the document expansion process, improves retrieval quality by up to 12% while in some scenarios decreasing latency by up to 50%. Our experiments show that adopting corpus-specific vocabulary and increasing vocabulary size d",
+        "score": 23.6488
+      },
+      {
+        "arxiv_id": "2211.03988",
+        "publicationDate": "2022-11-08",
+        "title": "Unsupervised Domain Adaptation for Sparse Retrieval by Filling Vocabulary and Word Frequency Gaps",
+        "abstract": "IR models using a pretrained language model significantly outperform lexical approaches like BM25. In particular, SPLADE, which encodes texts to sparse vectors, is an effective model for practical use because it shows robustness to out-of-domain datasets. However, SPLADE still struggles with exact matching of low-frequency words in training data. In addition, domain shifts in vocabulary and word frequencies deteriorate the IR performance of SPLADE. Because supervision data are scarce in the targ",
+        "score": 19.5437
+      }
+    ]
+  },
+  {
+    "case_id": "S26_20",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2303.11780",
+        "publicationDate": "2023-03-21",
+        "title": "Debiased Contrastive Learning for Sequential Recommendation",
+        "abstract": "Current sequential recommender systems are proposed to tackle the dynamic user preference learning with various neural techniques, such as Transformer and Graph Neural Networks (GNNs). However, inference from the highly sparse user behavior data may hinder the representation ability of sequential pattern encoding. To address the label shortage issue, contrastive learning (CL) methods are proposed recently to perform data augmentation in two fashions: (i) randomly corrupting the sequence data (e.",
+        "score": 30.3767
+      },
+      {
+        "arxiv_id": "2311.01056",
+        "publicationDate": "2023-11-02",
+        "title": "Collaboration and Transition: Distilling Item Transitions into Multi-Query Self-Attention for Sequential Recommendation",
+        "abstract": "Modern recommender systems employ various sequential modules such as self-attention to learn dynamic user interests. However, these methods are less effective in capturing collaborative and transitional signals within user interaction sequences. First, the self-attention architecture uses the embedding of a single item as the attention query, making it challenging to capture collaborative signals. Second, these methods typically follow an auto-regressive framework, which is unable to learn globa",
+        "score": 29.1481
+      }
+    ]
+  },
+  {
+    "case_id": "S26_21",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2302.06587",
+        "publicationDate": "2023-02-13",
+        "title": "SLIM: Sparsified Late Interaction for Multi-Vector Retrieval with Inverted Indexes",
+        "abstract": "This paper introduces Sparsified Late Interaction for Multi-vector (SLIM) retrieval with inverted indexes. Multi-vector retrieval methods have demonstrated their effectiveness on various retrieval datasets, and among them, ColBERT is the most established method based on the late interaction of contextualized token embeddings of pre-trained language models. However, efficient ColBERT implementations require complex engineering and cannot take advantage of off-the-shelf search libraries, impeding ",
+        "score": 25.2405
+      },
+      {
+        "arxiv_id": "2404.13950",
+        "publicationDate": "2024-04-22",
+        "title": "SPLATE: Sparse Late Interaction Retrieval",
+        "abstract": "The late interaction paradigm introduced with ColBERT stands out in the neural Information Retrieval space, offering a compelling effectiveness-efficiency trade-off across many benchmarks. Efficient late interaction retrieval is based on an optimized multi-step strategy, where an approximate search first identifies a set of candidate documents to re-rank exactly. In this work, we introduce SPLATE, a simple and lightweight adaptation of the ColBERTv2 model which learns an \"MLM adapter'', mapping ",
+        "score": 20.6237
+      }
+    ]
+  },
+  {
+    "case_id": "S26_22",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2407.00912",
+        "publicationDate": "2024-07-01",
+        "title": "Unified Dual-Intent Translation for Joint Modeling of Search and Recommendation",
+        "abstract": "Recommendation systems, which assist users in discovering their preferred items among numerous options, have served billions of users across various online platforms. Intuitively, users' interactions with items are highly driven by their unchanging inherent intents (e.g., always preferring high-quality items) and changing demand intents (e.g., wanting a T-shirt in summer but a down jacket in winter). However, both types of intents are implicitly expressed in recommendation scenario, posing chall",
+        "score": 24.5497
+      },
+      {
+        "arxiv_id": "2408.03091",
+        "publicationDate": "2024-08-06",
+        "title": "Modeling User Intent Beyond Trigger: Incorporating Uncertainty for Trigger-Induced Recommendation",
+        "abstract": "To cater to users' desire for an immersive browsing experience, numerous e-commerce platforms provide various recommendation scenarios, with a focus on Trigger-Induced Recommendation (TIR) tasks. However, the majority of current TIR methods heavily rely on the trigger item to understand user intent, lacking a higher-level exploration and exploitation of user intent (e.g., popular items and complementary items), which may result in an overly convergent understanding of users' short-term intent an",
+        "score": 19.8158
+      }
+    ]
+  },
+  {
+    "case_id": "S26_23",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2411.04602",
+        "publicationDate": "2024-11-07",
+        "title": "Self-Calibrated Listwise Reranking with Large Language Models",
+        "abstract": "Large language models (LLMs), with advanced linguistic capabilities, have been employed in reranking tasks through a sequence-to-sequence approach. In this paradigm, multiple passages are reranked in a listwise manner and a textual reranked permutation is generated. However, due to the limited context window of LLMs, this reranking paradigm requires a sliding window strategy to iteratively handle larger candidate sets. This not only increases computational costs but also restricts the LLM from f",
+        "score": 23.2481
+      },
+      {
+        "arxiv_id": "2406.15657",
+        "publicationDate": "2024-06-21",
+        "title": "FIRST: Faster Improved Listwise Reranking with Single Token Decoding",
+        "abstract": "Large Language Models (LLMs) have significantly advanced the field of information retrieval, particularly for reranking. Listwise LLM rerankers have showcased superior performance and generalizability compared to existing supervised approaches. However, conventional listwise LLM reranking methods lack efficiency as they provide ranking output in the form of a generated ordered sequence of candidate passage identifiers. Further, they are trained with the typical language modeling objective, which",
+        "score": 20.7126
+      }
+    ]
+  },
+  {
+    "case_id": "S26_24",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2402.19421",
+        "publicationDate": "2024-02-29",
+        "title": "Crafting Knowledge: Exploring the Creative Mechanisms of Chat-Based Search Engines",
+        "abstract": "In the domain of digital information dissemination, search engines act as pivotal conduits linking information seekers with providers. The advent of chat-based search engines utilizing Large Language Models (LLMs) and Retrieval Augmented Generation (RAG), exemplified by Bing Chat, marks an evolutionary leap in the search ecosystem. They demonstrate metacognitive abilities in interpreting web information and crafting responses with human-like understanding and creativity. Nonetheless, the intrica",
+        "score": 18.5221
+      },
+      {
+        "arxiv_id": "2310.13227",
+        "publicationDate": "2023-10-20",
+        "title": "ToolChain*: Efficient Action Space Navigation in Large Language Models with A* Search",
+        "abstract": "Large language models (LLMs) have demonstrated powerful decision-making and planning capabilities in solving complicated real-world problems. LLM-based autonomous agents can interact with diverse tools (e.g., functional APIs) and generate solution plans that execute a series of API function calls in a step-by-step manner. The multitude of candidate API function calls significantly expands the action space, amplifying the critical need for efficient action space navigation. However, existing meth",
+        "score": 18.3222
+      }
+    ]
+  },
+  {
+    "case_id": "S26_25",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2401.13275",
+        "publicationDate": "2024-01-24",
+        "title": "Can AI Assistants Know What They Don't Know?",
+        "abstract": "Recently, AI assistants based on large language models (LLMs) show surprising performance in many tasks, such as dialogue, solving math problems, writing code, and using tools. Although LLMs possess intensive world knowledge, they still make factual errors when facing some knowledge intensive tasks, like open-domain question answering. These untruthful responses from the AI assistant may cause significant risks in practical applications. We believe that an AI assistant's refusal to answer questi",
+        "score": 19.535
+      },
+      {
+        "arxiv_id": "2406.10881",
+        "publicationDate": "2024-06-16",
+        "title": "Teaching Large Language Models to Express Knowledge Boundary from Their Own Signals",
+        "abstract": "Large language models (LLMs) have achieved great success, but their occasional content fabrication, or hallucination, limits their practical application. Hallucination arises because LLMs struggle to admit ignorance due to inadequate training on knowledge boundaries. We call it a limitation of LLMs that they can not accurately express their knowledge boundary, answering questions they know while admitting ignorance to questions they do not know. In this paper, we aim to teach LLMs to recognize a",
+        "score": 19.0199
+      }
+    ]
+  },
+  {
+    "case_id": "S26_26",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2401.12915",
+        "publicationDate": "2024-01-23",
+        "title": "Red Teaming Visual Language Models",
+        "abstract": "VLMs (Vision-Language Models) extend the capabilities of LLMs (Large Language Models) to accept multimodal inputs. Since it has been verified that LLMs can be induced to generate harmful or inaccurate content through specific test cases (termed as Red Teaming), how VLMs perform in similar scenarios, especially with their combination of textual and visual inputs, remains a question. To explore this problem, we present a novel red teaming dataset RTVLM, which encompasses 10 subtasks (e.g., image m",
+        "score": 22.0853
+      },
+      {
+        "arxiv_id": "2404.07824",
+        "publicationDate": "2024-04-11",
+        "title": "Heron-Bench: A Benchmark for Evaluating Vision Language Models in Japanese",
+        "abstract": "Vision Language Models (VLMs) have undergone a rapid evolution, giving rise to significant advancements in the realm of multimodal understanding tasks. However, the majority of these models are trained and evaluated on English-centric datasets, leaving a gap in the development and evaluation of VLMs for other languages, such as Japanese. This gap can be attributed to the lack of methodologies for constructing VLMs and the absence of benchmarks to accurately measure their performance. To address ",
+        "score": 20.6143
+      }
+    ]
+  },
+  {
+    "case_id": "S26_27",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2402.03365",
+        "publicationDate": "2024-01-31",
+        "title": "Heterophily-Aware Fair Recommendation using Graph Convolutional Networks",
+        "abstract": "In recent years, graph neural networks (GNNs) have become a popular tool to improve the accuracy and performance of recommender systems. Modern recommender systems are not only designed to serve end users, but also to benefit other participants, such as items and item providers. These participants may have different or conflicting goals and interests, which raises the need for fairness and popularity bias considerations. GNN-based recommendation methods also face the challenges of unfairness and",
+        "score": 28.0157
+      },
+      {
+        "arxiv_id": "2305.05204",
+        "publicationDate": "2023-05-09",
+        "title": "Popularity Debiasing from Exposure to Interaction in Collaborative Filtering",
+        "abstract": "Recommender systems often suffer from popularity bias, where popular items are overly recommended while sacrificing unpopular items. Existing researches generally focus on ensuring the number of recommendations (exposure) of each item is equal or proportional, using inverse propensity weighting, causal intervention, or adversarial training. However, increasing the exposure of unpopular items may not bring more clicks or interactions, resulting in skewed benefits and failing in achieving real rea",
+        "score": 25.5174
+      }
+    ]
+  },
+  {
+    "case_id": "S26_28",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2306.11293",
+        "publicationDate": "2023-06-20",
+        "title": "Representation Sparsification with Hybrid Thresholding for Fast SPLADE-based Document Retrieval",
+        "abstract": "Learned sparse document representations using a transformer-based neural model has been found to be attractive in both relevance effectiveness and time efficiency. This paper describes a representation sparsification scheme based on hard and soft thresholding with an inverted index approximation for faster SPLADE-based document retrieval. It provides analytical and experimental results on the impact of this learnable hybrid thresholding scheme.",
+        "score": 31.1353
+      },
+      {
+        "arxiv_id": "2406.07136",
+        "publicationDate": "2024-06-11",
+        "title": "Progressive Query Expansion for Retrieval Over Cost-constrained Data Sources",
+        "abstract": "Query expansion has been employed for a long time to improve the accuracy of query retrievers. Earlier works relied on pseudo-relevance feedback (PRF) techniques, which augment a query with terms extracted from documents retrieved in a first stage. However, the documents may be noisy hindering the effectiveness of the ranking. To avoid this, recent studies have instead used Large Language Models (LLMs) to generate additional content to expand a query. These techniques are prone to hallucination ",
+        "score": 27.6109
+      }
+    ]
+  },
+  {
+    "case_id": "S26_29",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2403.09987",
+        "publicationDate": "2024-03-15",
+        "title": "Trusting the Search: Unraveling Human Trust in Health Information from Google and ChatGPT",
+        "abstract": "People increasingly rely on online sources for health information seeking due to their convenience and timeliness, traditionally using search engines like Google as the primary search agent. Recently, the emergence of generative Artificial Intelligence (AI) has made Large Language Model (LLM) powered conversational agents such as ChatGPT a viable alternative for health information search. However, while trust is crucial for adopting the online health advice, the factors influencing people's trus",
+        "score": 20.114
+      },
+      {
+        "arxiv_id": "2307.03826",
+        "publicationDate": "2023-07-07",
+        "title": "How does AI chat change search behaviors?",
+        "abstract": "Generative AI tools such as chatGPT are poised to change the way people engage with online information. Recently, Microsoft announced their\"new Bing\"search system which incorporates chat and generative AI technology from OpenAI. Google has announced plans to deploy search interfaces that incorporate similar types of technology. These new technologies will transform how people can search for information. The research presented here is an early investigation into how people make use of a generativ",
+        "score": 20.0528
+      }
+    ]
+  },
+  {
+    "case_id": "S26_30",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2305.14072",
+        "publicationDate": "2023-05-23",
+        "title": "When the Music Stops: Tip-of-the-Tongue Retrieval for Music",
+        "abstract": "We present a study of Tip-of-the-tongue (ToT) retrieval for music, where a searcher is trying to find an existing music entity, but is unable to succeed as they cannot accurately recall important identifying information. ToT information needs are characterized by complexity, verbosity, uncertainty, and possible false memories. We make four contributions. (1) We collect a dataset - TOTMUSIC--of 2,278 information needs and ground truth answers. (2) We introduce a schema for these information needs",
+        "score": 15.523
+      },
+      {
+        "arxiv_id": "2404.19705",
+        "publicationDate": "2024-04-30",
+        "title": "When to Retrieve: Teaching LLMs to Utilize Information Retrieval Effectively",
+        "abstract": "In this paper, we demonstrate how Large Language Models (LLMs) can effectively learn to use an off-the-shelf information retrieval (IR) system specifically when additional context is required to answer a given question. Given the performance of IR systems, the optimal strategy for question answering does not always entail external information retrieval; rather, it often involves leveraging the parametric memory of the LLM itself. Prior research has identified this phenomenon in the PopQA dataset",
+        "score": 14.5833
+      }
+    ]
+  },
+  {
+    "case_id": "S26_31",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2305.18494",
+        "publicationDate": "2023-05-29",
+        "title": "Adapting Learned Sparse Retrieval for Long Documents",
+        "abstract": "Learned sparse retrieval (LSR) is a family of neural retrieval methods that transform queries and documents into sparse weight vectors aligned with a vocabulary. While LSR approaches like Splade work well for short passages, it is unclear how well they handle longer documents. We investigate existing aggregation approaches for adapting LSR to longer documents and find that proximal scoring is crucial for LSR to handle long documents. To leverage this property, we proposed two adaptations of the ",
+        "score": 24.4381
+      },
+      {
+        "arxiv_id": "2402.17535",
+        "publicationDate": "2024-02-27",
+        "title": "Multimodal Learned Sparse Retrieval with Probabilistic Expansion Control",
+        "abstract": "Learned sparse retrieval (LSR) is a family of neural methods that encode queries and documents into sparse lexical vectors that can be indexed and retrieved efficiently with an inverted index. We explore the application of LSR to the multi-modal domain, with a focus on text-image retrieval. While LSR has seen success in text retrieval, its application in multimodal retrieval remains underexplored. Current approaches like LexLIP and STAIR require complex multi-step training on massive datasets. O",
+        "score": 22.9213
+      }
+    ]
+  },
+  {
+    "case_id": "S26_32",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2410.17236",
+        "publicationDate": "2024-10-22",
+        "title": "Large Language Models Empowered Personalized Web Agents",
+        "abstract": "Web agents have emerged as a promising direction to automate Web task completion based on user instructions, significantly enhancing user experience. Recently, Web agents have evolved from traditional agents to Large Language Models (LLMs)-based Web agents. Despite their success, existing LLM-based Web agents overlook the importance of personalized data (e.g., user profiles and historical Web behaviors) in assisting the understanding of users' personalized instructions and executing customized a",
+        "score": 17.2713
+      },
+      {
+        "arxiv_id": "2201.11181",
+        "publicationDate": "2022-01-26",
+        "title": "Searching, Learning, and Subtopic Ordering: A Simulation-based Analysis",
+        "abstract": "Complex search tasks - such as those from the Search as Learning (SAL) domain - often result in users developing an information need composed of several aspects. However, current models of searcher behaviour assume that individuals have an atomic need, regardless of the task. While these models generally work well for simpler informational needs, we argue that searcher models need to be developed further to allow for the decomposition of a complex search task into multiple aspects. As no searche",
+        "score": 16.8841
+      }
+    ]
+  },
+  {
+    "case_id": "S26_33",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2410.14170",
+        "publicationDate": "2024-10-18",
+        "title": "Personalized Image Generation with Large Multimodal Models",
+        "abstract": "Personalized content filtering, such as recommender systems, has become a critical infrastructure to alleviate information overload. However, these systems merely filter existing content and are constrained by its limited diversity, making it difficult to meet users' varied content needs. To address this limitation, personalized content generation has emerged as a promising direction with broad applications. Nevertheless, most existing research focuses on personalized text generation, with relat",
+        "score": 23.7908
+      },
+      {
+        "arxiv_id": "2407.05033",
+        "publicationDate": "2024-07-06",
+        "title": "Collaborative User Prompt for Personalized Generative Recommendation",
+        "abstract": "Large Language Models (LLMs) have become powerful foundations for generative recommender systems, framing recommendation tasks as text generation tasks. However, existing generative recommendation methods often rely on discrete ID-based prompts or task-specific soft prompts, which overlook the valuable collaborative signals shared among users with similar interests. To address this limitation, this paper presents a compositional framework that integrates a user's individual preferences with coll",
+        "score": 18.1751
+      }
+    ]
+  },
+  {
+    "case_id": "S26_34",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2308.08071",
+        "publicationDate": "2023-07-01",
+        "title": "Freshness or Accuracy, Why Not Both? Addressing Delayed Feedback via Dynamic Graph Neural Networks",
+        "abstract": "The delayed feedback problem is one of the most pressing challenges in predicting the conversion rate since users’ conversions are always delayed in online commercial systems. Although new data are beneficial for continuous training, without complete feedback information, i.e., conversion labels, training algorithms may suffer from overwhelming fake negatives. Existing methods tend to use multitask learning or design data pipelines to solve the delayed feedback problem. However, these methods ha",
+        "score": 37.724
+      },
+      {
+        "arxiv_id": "2205.12406",
+        "publicationDate": "2022-05-24",
+        "title": "Multi-Head Online Learning for Delayed Feedback Modeling",
+        "abstract": "In online advertising, it is highly important to predict the probability and the value of a conversion (e.g., a purchase). It not only impacts user experience by showing relevant ads, but also affects ROI of advertisers and revenue of marketplaces. Unlike clicks, which often occur within minutes after impressions, conversions are expected to happen over a long period of time (e.g., 30 days for online shopping). It creates a challenge, as the true labels are only available after the long delays. ",
+        "score": 35.7349
+      }
+    ]
+  },
+  {
+    "case_id": "S26_35",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2402.06213",
+        "publicationDate": "2024-02-09",
+        "title": "Multi-Source-Free Domain Adaptation via Uncertainty-Aware Adaptive Distillation",
+        "abstract": "Source-free domain adaptation (SFDA) alleviates the domain discrepancy among data obtained from domains without accessing the data for the awareness of data privacy. However, existing conventional SFDA methods face inherent limitations in medical contexts, where medical data are typically collected from multiple institutions using various equipment. To address this problem, we propose a simple yet effective method, named Uncertainty-aware Adaptive Distillation (UAD) for the multi-source-free uns",
+        "score": 20.0724
+      },
+      {
+        "arxiv_id": "2209.08953",
+        "publicationDate": "2022-09-19",
+        "title": "Effective Adaptation in Multi-Task Co-Training for Unified Autonomous Driving",
+        "abstract": "Aiming towards a holistic understanding of multiple downstream tasks simultaneously, there is a need for extracting features with better transferability. Though many latest self-supervised pre-training methods have achieved impressive performance on various vision tasks under the prevailing pretrain-finetune paradigm, their generalization capacity to multi-task learning scenarios is yet to be explored. In this paper, we extensively investigate the transfer performance of various types of self-su",
+        "score": 19.0747
+      }
+    ]
+  },
+  {
+    "case_id": "S26_36",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2309.15363",
+        "publicationDate": "2023-09-27",
+        "title": "LD4MRec: simplifying and powering diffusion model for multimedia recommendation",
+        "abstract": "Multimedia recommendation aims to predict users’ future behaviors based on observed behaviors and item content information. However, the inherent noise contained in observed behaviors easily leads to suboptimal recommendation performance. Recently, the diffusion model’s ability to generate information from noise presents a promising solution to this issue, prompting us to explore its application in multimedia recommendation. Nonetheless, several challenges must be addressed: (1) The diffusion mo",
+        "score": 22.2044
+      },
+      {
+        "arxiv_id": "2405.12486",
+        "publicationDate": "2024-05-21",
+        "title": "Time Matters: Enhancing Pre-trained News Recommendation Models with Robust User Dwell Time Injection",
+        "abstract": "Large Language Models (LLMs) have revolutionized text comprehension, leading to State-of-the-Art (SOTA) news recommendation models that utilize LLMs for in-depth news understanding. Despite this, accurately modeling user preferences remains challenging due to the inherent uncertainty of click behaviors. Techniques like multi-head attention in Transformers seek to alleviate this by capturing interactions among clicks, yet they fall short in integrating explicit feedback signals. User Dwell Time e",
+        "score": 20.538
+      }
+    ]
+  },
+  {
+    "case_id": "S26_37",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2405.14702",
+        "publicationDate": "2024-05-23",
+        "title": "G3: An Effective and Adaptive Framework for Worldwide Geolocalization Using Large Multi-Modality Models",
+        "abstract": "Worldwide geolocalization aims to locate the precise location at the coordinate level of photos taken anywhere on the Earth. It is very challenging due to 1) the difficulty of capturing subtle location-aware visual semantics, and 2) the heterogeneous geographical distribution of image data. As a result, existing studies have clear limitations when scaled to a worldwide context. They may easily confuse distant images with similar visual contents, or cannot adapt to various locations worldwide wit",
+        "score": 33.7904
+      },
+      {
+        "arxiv_id": "2403.19584",
+        "publicationDate": "2024-03-28",
+        "title": "Img2Loc: Revisiting Image Geolocalization using Multi-modality Foundation Models and Image-based Retrieval-Augmented Generation",
+        "abstract": "Geolocating precise locations from images presents a challenging problem in computer vision and information retrieval. Traditional methods typically employ either classification-dividing the Earth's surface into grid cells and classifying images accordingly, or retrieval-identifying locations by matching images with a database of image-location pairs. However, classification-based approaches are limited by the cell size and cannot yield precise predictions, while retrieval-based systems usually ",
+        "score": 32.7761
+      }
+    ]
+  },
+  {
+    "case_id": "S26_38",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2410.06948",
+        "publicationDate": "2024-10-09",
+        "title": "An Overview of zbMATH Open Digital Library",
+        "abstract": "Mathematical research thrives on the effective dissemination and discovery of knowledge. zbMATH Open has emerged as a pivotal platform in this landscape, offering a comprehensive repository of mathematical literature. Beyond indexing and abstracting, it serves as a unified quality-assured infrastructure for finding, evaluating, and connecting mathematical information that advances mathematical research as well as interdisciplinary exploration. zbMATH Open enables scientific quality control by po",
+        "score": 20.615
+      },
+      {
+        "arxiv_id": "2406.10274",
+        "publicationDate": "2024-06-11",
+        "title": "Using General Large Language Models to Classify Mathematical Documents",
+        "abstract": "In this article we report on an initial exploration to assess the viability of using the general large language models (LLMs), recently made public, to classify mathematical documents. Automated classification would be useful from the applied perspective of improving the navigation of the literature and the more open-ended goal of identifying relations among mathematical results. The Mathematical Subject Classification MSC 2020, from MathSciNet and zbMATH, is widely used and there is a significa",
+        "score": 17.3054
+      }
+    ]
+  },
+  {
+    "case_id": "S26_39",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2412.01572",
+        "publicationDate": "2024-12-02",
+        "title": "MBA-RAG: a Bandit Approach for Adaptive Retrieval-Augmented Generation through Question Complexity",
+        "abstract": "Retrieval Augmented Generation (RAG) has proven to be highly effective in boosting the generative performance of language model in knowledge-intensive tasks. However, existing RAG framework either indiscriminately perform retrieval or rely on rigid single-class classifiers to select retrieval methods, leading to inefficiencies and suboptimal performance across queries of varying complexity. To address these challenges, we propose a reinforcement learning-based framework that dynamically selects ",
+        "score": 25.4093
+      },
+      {
+        "arxiv_id": "2411.08438",
+        "publicationDate": "2024-11-13",
+        "title": "Towards Optimizing a Retrieval Augmented Generation using Large Language Model on Academic Data",
+        "abstract": "Given the growing trend of many organizations integrating Retrieval Augmented Generation (RAG) into their operations, we assess RAG on domain-specific data and test state-of-the-art models across various optimization techniques. We incorporate four optimizations; Multi-Query, Child-Parent-Retriever, Ensemble Retriever, and In-Context-Learning, to enhance the functionality and performance in the academic domain. We focus on data retrieval, specifically targeting various study programs at a large ",
+        "score": 24.5091
+      }
+    ]
+  },
+  {
+    "case_id": "S26_40",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2402.07867",
+        "publicationDate": "2024-02-12",
+        "title": "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models",
+        "abstract": "Large language models (LLMs) have achieved remarkable success due to their exceptional generative capabilities. Despite their success, they also have inherent limitations such as a lack of up-to-date knowledge and hallucination. Retrieval-Augmented Generation (RAG) is a state-of-the-art technique to mitigate these limitations. The key idea of RAG is to ground the answer generation of an LLM on external knowledge retrieved from a knowledge database. Existing studies mainly focus on improving the ",
+        "score": 34.5925
+      },
+      {
+        "arxiv_id": "2404.17196",
+        "publicationDate": "2024-04-26",
+        "title": "Human-Imperceptible Retrieval Poisoning Attacks in LLM-Powered Applications",
+        "abstract": "Presently, with the assistance of advanced LLM application development frameworks, more and more LLM-powered applications can effortlessly augment the LLMs' knowledge with external content using the retrieval augmented generation (RAG) technique. However, these frameworks' designs do not have sufficient consideration of the risk of external content, thereby allowing attackers to undermine the applications developed with these frameworks. In this paper, we reveal a new threat to LLM-powered appli",
+        "score": 34.5059
+      }
+    ]
+  },
+  {
+    "case_id": "S26_41",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2407.12193",
+        "publicationDate": "2024-07-16",
+        "title": "ClaimCompare: A Data Pipeline for Evaluation of Novelty Destroying Patent Pairs",
+        "abstract": "A fundamental step in the patent application process is the determination of whether there exist prior patents that are novelty destroying. This step is routinely performed by both applicants and examiners, in order to assess the novelty of proposed inventions among the millions of applications filed annually. However, conducting this search is time and labor-intensive, as searchers must navigate complex legal and technical jargon while covering a large amount of legal claims. Automated approach",
+        "score": 29.2652
+      },
+      {
+        "arxiv_id": "2411.13477",
+        "publicationDate": "2024-11-20",
+        "title": "PatentEdits: Framing Patent Novelty as Textual Entailment",
+        "abstract": "A patent must be deemed novel and non-obvious in order to be granted by the US Patent Office (USPTO). If it is not, a US patent examiner will cite the prior work, or prior art, that invalidates the novelty and issue a non-final rejection. Predicting what claims of the invention should change given the prior art is an essential and crucial step in securing invention rights, yet has not been studied before as a learnable task. In this work we introduce the PatentEdits dataset, which contains 105K ",
+        "score": 27.8045
+      }
+    ]
+  },
+  {
+    "case_id": "S26_42",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2309.17133",
+        "publicationDate": "2023-09-29",
+        "title": "Fine-grained Late-interaction Multi-modal Retrieval for Retrieval Augmented Visual Question Answering",
+        "abstract": "Knowledge-based Visual Question Answering (KB-VQA) requires VQA systems to utilize knowledge from external knowledge bases to answer visually-grounded questions. Retrieval-Augmented Visual Question Answering (RA-VQA), a strong framework to tackle KB-VQA, first retrieves related documents with Dense Passage Retrieval (DPR) and then uses them to answer questions. This paper proposes Fine-grained Late-interaction Multi-modal Retrieval (FLMR) which significantly improves knowledge retrieval in RA-VQ",
+        "score": 18.1953
+      },
+      {
+        "arxiv_id": "2410.13230",
+        "publicationDate": "2024-10-17",
+        "title": "Starbucks-v2: Improved Training for 2D Matryoshka Embeddings",
+        "abstract": "2D Matryoshka training enables a single embedding model to generate sub-network representations across different layers and embedding dimensions, offering adaptability to diverse computational and task constraints. However, its effectiveness remains well below that of individually trained models of equivalent sizes. To address this, we propose Starbucks, a new training strategy for Matryoshka-style embedding models that combines structured fine-tuning with masked autoencoder (MAE) pre-training. ",
+        "score": 15.8732
+      }
+    ]
+  },
+  {
+    "case_id": "S26_43",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2312.03217",
+        "publicationDate": "2023-12-01",
+        "title": "Rethinking E-Commerce Search",
+        "abstract": "E-commerce search and recommendation usually operate on structured data such as product catalogs and taxonomies. However, creating better search and recommendation systems often requires a large variety of unstructured data including customer reviews and articles on the web. Traditionally, the solution has always been converting unstructured data into structured data through information extraction, and conducting search over the structured data. However, this is a costly approach that often has ",
+        "score": 26.985
+      },
+      {
+        "arxiv_id": "2302.12139",
+        "publicationDate": "2023-02-23",
+        "title": "Automated Extraction of Fine-Grained Standardized Product Information from Unstructured Multilingual Web Data",
+        "abstract": "Extracting structured information from unstructured data is one of the key challenges in modern information retrieval applications, including e-commerce. Here, we demonstrate how recent advances in machine learning, combined with a recently published multilingual data set with standardized fine-grained product category information, enable robust product attribute extraction in challenging transfer learning settings. Our models can reliably predict product attributes across online shops, language",
+        "score": 22.9547
+      }
+    ]
+  },
+  {
+    "case_id": "S26_44",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2408.02304",
+        "publicationDate": "2023-12-15",
+        "title": "Embedding Compression in Recommender Systems: A Survey",
+        "abstract": "To alleviate the problem of information explosion, recommender systems are widely deployed to provide personalized information filtering services. Usually, embedding tables are employed in recommender systems to transform high-dimensional sparse one-hot vectors into dense real-valued embeddings. However, the embedding tables are huge and account for most of the parameters in industrial-scale recommender systems. In order to reduce memory costs and improve efficiency, various approaches are propo",
+        "score": 25.0422
+      },
+      {
+        "arxiv_id": "2302.01478",
+        "publicationDate": "2023-02-03",
+        "title": "Clustered Embedding Learning for Recommender Systems",
+        "abstract": "In recent years, recommender systems have advanced rapidly, where embedding learning for users and items plays a critical role. A standard method learns a unique embedding vector for each user and item. However, such a method has two important limitations in real-world applications: 1) it is hard to learn embeddings that generalize well for users and items with rare interactions; and 2) it may incur unbearably high memory costs when the number of users and items scales up. Existing approaches ei",
+        "score": 23.0267
+      }
+    ]
+  },
+  {
+    "case_id": "S26_45",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2206.05941",
+        "publicationDate": "2022-06-13",
+        "title": "Towards Universal Sequence Representation Learning for Recommender Systems",
+        "abstract": "In order to develop effective sequential recommenders, a series of sequence representation learning (SRL) methods are proposed to model historical user behaviors. Most existing SRL methods rely on explicit item IDs for developing the sequence models to better capture user preference. Though effective to some extent, these methods are difficult to be transferred to new recommendation scenarios, due to the limitation by explicitly modeling item IDs. To tackle this issue, we present a novel univers",
+        "score": 20.342
+      },
+      {
+        "arxiv_id": "2204.09850",
+        "publicationDate": "2022-04-21",
+        "title": "FedCL: Federated Contrastive Learning for Privacy-Preserving Recommendation",
+        "abstract": "Contrastive learning is widely used for recommendation model learning, where selecting representative and informative negative samples is critical. Existing methods usually focus on centralized data, where abundant and high-quality negative samples are easy to obtain. However, centralized user data storage and exploitation may lead to privacy risks and concerns, while decentralized user data on a single client can be too sparse and biased for accurate contrastive learning. In this paper, we prop",
+        "score": 19.8848
+      }
+    ]
+  },
+  {
+    "case_id": "S26_46",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2411.08516",
+        "publicationDate": "2024-11-13",
+        "title": "Tree-of-Table: Unleashing the Power of LLMs for Enhanced Large-Scale Table Understanding",
+        "abstract": "The ubiquity and value of tables as semi-structured data across various domains necessitate advanced methods for understanding their complexity and vast amounts of information. Despite the impressive capabilities of large language models (LLMs) in advancing the natural language understanding frontier, their application to large-scale tabular data presents significant challenges, specifically regarding table size and complex intricate relationships. Existing works have shown promise with small-sc",
+        "score": 19.1319
+      },
+      {
+        "arxiv_id": "2411.19504",
+        "publicationDate": "2024-11-29",
+        "title": "TQA-Bench: Evaluating LLMs for Multi-Table Question Answering with Scalable Context and Symbolic Extension",
+        "abstract": "The advance of large language models (LLMs) has unlocked great opportunities in complex multi-modal data management tasks, particularly in question answering (QA) over complicated multi-table relational data. Despite significant progress, systematically evaluating LLMs on multi-table QA remains a critical challenge due to the inherent complexity of analyzing the modality of relational data structures and the potentially large scale of serialized tabular data. Existing benchmarks primarily focus ",
+        "score": 18.8684
+      }
+    ]
+  },
+  {
+    "case_id": "S26_47",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2410.02939",
+        "publicationDate": "2024-10-03",
+        "title": "Inductive Generative Recommendation via Retrieval-based Speculation",
+        "abstract": "Generative recommendation (GR) is an emerging paradigm that tokenizes items into discrete tokens and learns to autoregressively generate the next tokens as predictions. While this token-generation paradigm is expected to surpass traditional transductive methods, potentially generating new items directly based on semantics, we empirically show that GR models predominantly generate items seen during training and struggle to recommend unseen items. In this paper, we propose SpecGR, a plug-and-play ",
+        "score": 23.8787
+      },
+      {
+        "arxiv_id": "2407.21191",
+        "publicationDate": "2024-07-30",
+        "title": "GenRec: Generative Sequential Recommendation with Large Language Models",
+        "abstract": "Sequential recommendation is a task to capture hidden user preferences from historical user item interaction data and recommend next items for the user. Significant progress has been made in this domain by leveraging classification based learning methods. Inspired by the recent paradigm of 'pretrain, prompt and predict' in NLP, we consider sequential recommendation as a sequence to sequence generation task and propose a novel model named Generative Recommendation (GenRec). Unlike classification ",
+        "score": 23.7011
+      }
+    ]
+  },
+  {
+    "case_id": "S26_48",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2410.09062",
+        "publicationDate": "2024-09-27",
+        "title": "Volatility Forecasting in Global Financial Markets Using TimeMixer",
+        "abstract": "Predicting volatility in financial markets, including stocks, index ETFs, foreign exchange, and cryptocurrencies, remains a challenging task due to the inherent complexity and non-linear dynamics of these time series. In this study, I apply TimeMixer, a state-of-the-art time series forecasting model, to predict the volatility of global financial assets. TimeMixer utilizes a multiscale-mixing approach that effectively captures both short-term and long-term temporal patterns by analyzing data acro",
+        "score": 21.8722
+      },
+      {
+        "arxiv_id": "2307.04923",
+        "publicationDate": "2023-07-10",
+        "title": "Ranking with Long-Term Constraints",
+        "abstract": "The feedback that users provide through their choices (e.g., clicks, purchases) is one of the most common types of data readily available for training search and recommendation algorithms. However, myopically training systems based on choice data may only improve short-term engagement, but not the long-term sustainability of the platform and the long-term benefits to its users, content providers, and other stakeholders. In this paper, we thus develop a new framework in which decision makers (e.g",
+        "score": 19.4917
+      }
+    ]
+  },
+  {
+    "case_id": "S26_49",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2403.11136",
+        "publicationDate": "2024-03-17",
+        "title": "Is Contrastive Learning Necessary? A Study of Data Augmentation vs Contrastive Learning in Sequential Recommendation",
+        "abstract": "Sequential recommender systems (SRS) are designed to predict users' future behaviors based on their historical interaction data. Recent research has increasingly utilized contrastive learning (CL) to leverage unsupervised signals to alleviate the data sparsity issue in SRS. In general, CL-based SRS first augments the raw sequential interaction data by using data augmentation strategies and employs a contrastive training scheme to enforce the representations of those sequences from the same raw i",
+        "score": 23.6025
+      },
+      {
+        "arxiv_id": "2410.21048",
+        "publicationDate": "2024-10-08",
+        "title": "Pay Attention to Attention for Sequential Recommendation",
+        "abstract": "Transformer-based approaches have demonstrated remarkable success in various sequence-based tasks. However, traditional self-attention models may not sufficiently capture the intricate dependencies within items in sequential recommendation scenarios. This is due to the lack of explicit emphasis on attention weights, which play a critical role in allocating attention and understanding item-to-item correlations. To better exploit the potential of attention weights and improve the capability of seq",
+        "score": 22.8659
+      }
+    ]
+  },
+  {
+    "case_id": "S26_50",
+    "cutoff": "2024-12-31",
+    "neighbors": [
+      {
+        "arxiv_id": "2406.05733",
+        "publicationDate": "2024-06-09",
+        "title": "MrRank: Improving Question Answering Retrieval System through Multi-Result Ranking Model",
+        "abstract": "Large Language Models (LLMs) often struggle with hallucinations and outdated information. To address this, Information Retrieval (IR) systems can be employed to augment LLMs with up-to-date knowledge. However, existing IR techniques contain deficiencies, posing a performance bottleneck. Given the extensive array of IR systems, combining diverse approaches presents a viable strategy. Nevertheless, prior attempts have yielded restricted efficacy. In this work, we propose an approach that leverages",
+        "score": 18.3907
+      },
+      {
+        "arxiv_id": "2403.15246",
+        "publicationDate": "2024-03-22",
+        "title": "FollowIR: Evaluating and Teaching Information Retrieval Models to Follow Instructions",
+        "abstract": "Modern Language Models (LMs) are capable of following long and complex instructions that enable a large and diverse set of user requests. While Information Retrieval (IR) models use these LMs as the backbone of their architectures, virtually none of them allow users to provide detailed instructions alongside queries, thus limiting their ability to satisfy complex information needs. In this work, we study the use of instructions in IR systems. First, we introduce our dataset FollowIR, which conta",
+        "score": 18.3
+      }
+    ]
+  }
+]

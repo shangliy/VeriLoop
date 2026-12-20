@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Contrastive learning is widely used for user representation modeling in large-scale recommender systems, where standard in-batch negative sampling implicitly assumes universal expo",
+  "cross_query": "Contrastive learning is widely used for user representation modeling in large-scale recommender systems, where standard in-batch negative sampling implicitly assumes universal expo",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "hard-negative-sampling-denoising",
+      "name": "Negative sample construction, denoising and reweighting in implicit feedback and contrastive learning",
+      "score": 1.0041,
+      "counts": {
+        "problems": 43,
+        "insights": 35,
+        "papers": 209,
+        "source_cards": 209
+      }
+    },
+    {
+      "id": "self-supervised-visual-representation",
+      "name": "Self-supervised visual representation learning (including dense video correspondence)",
+      "score": 0.7874,
+      "counts": {
+        "problems": 138,
+        "insights": 128,
+        "papers": 957,
+        "source_cards": 957
+      }
+    },
+    {
+      "id": "sequential-user-modeling",
+      "name": "Sequential recommendation and user behavior representation learning",
+      "score": 0.7586,
+      "counts": {
+        "problems": 95,
+        "insights": 146,
+        "papers": 750,
+        "source_cards": 749
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "hard-negative-sampling-denoising-P0066",
+      "kind": "problem",
+      "unit": "hard-negative-sampling-denoising",
+      "unit_name": "Negative sample construction, denoising and reweighting in implicit feedback and contrastive learning",
+      "statement": "Implicit-feedback recommendation treats the presence of interactions as preference, while missing entries mix potential positives with true negatives and negative feedback is not distinguished from the exposure process, systematically shifting supervision signals.",
+      "mechanism": "Clicks, skips, lack of exposure, and lack of interaction correspond to different preference semantics; uniformly treating them as binary positives or negatives introduces false negatives and noise into the loss; multiple feedback types and exposure priors further confound intent, causing preference boundaries to drift with the data-generating process.",
+      "scope": "Recommendation and collaborative-filtering ranking based on implicit interaction logs, multiple feedback types, or exposure data.",
+      "paper_count": 54,
+      "supporting_papers": [
+        3837,
+        39527,
+        92581,
+        138010,
+        140256,
+        140678,
+        141404,
+        141498
+      ]
+    },
+    {
+      "id": "hard-negative-sampling-denoising-P0052",
+      "kind": "problem",
+      "unit": "hard-negative-sampling-denoising",
+      "unit_name": "Negative sample construction, denoising and reweighting in implicit feedback and contrastive learning",
+      "statement": "Unlabeled self-supervised contrastive learning assumes that different instances are unrelated, lacks principled choices of negative count, difficulty, and temperature, incorrectly repels semantically related samples, and does not adapt negative difficulty to the model.",
+      "mechanism": "Latent same-class samples enter the repulsion term as false negatives, and increasing the number of negatives raises both class coverage and same-class collisions; multiple positives compete in the denominator, fixed sampling and augmentation difficulty become increasingly mismatched, and a unified analysis of how the negative distribution and temperature affect worst-case robustness is lacking.",
+      "scope": "Instance discrimination and self-supervised contrastive representation learning on unlabeled data such as images.",
+      "paper_count": 28,
+      "supporting_papers": [
+        15866,
+        31850,
+        50174,
+        57093,
+        87164,
+        87639,
+        95606,
+        144049
+      ]
+    },
+    {
+      "id": "hard-negative-sampling-denoising-P0004",
+      "kind": "problem",
+      "unit": "hard-negative-sampling-denoising",
+      "unit_name": "Negative sample construction, denoising and reweighting in implicit feedback and contrastive learning",
+      "statement": "Preference learning for recommendation is constrained by feedback sources and preference expression; the preference implications of negative feedback, explanatory relations, and multiple behavior types are difficult to fully identify, and item relations, user differences, and interrelated or conflicting behavioral objectives are difficult to represent jointly.",
+      "mechanism": "Different channels and explicit ratings carry complementary intensity and ordering information, while unified binary or fixed-margin constraints flatten hierarchies among unknown items; popularity dominates the factorization structure, and objective combinations lack consistent knowledge constraints.",
+      "scope": "Preference representation and top-ranking in collaborative filtering with implicit/explicit feedback, multiple behavior types, and multiple objectives.",
+      "paper_count": 18,
+      "supporting_papers": [
+        41172,
+        43858,
+        140321,
+        144252,
+        166111,
+        166204,
+        167184,
+        280596
+      ]
+    },
+    {
+      "id": "hard-negative-sampling-denoising-P0019",
+      "kind": "problem",
+      "unit": "hard-negative-sampling-denoising",
+      "unit_name": "Negative sample construction, denoising and reweighting in implicit feedback and contrastive learning",
+      "statement": "Negatives in implicit-feedback recommendation are mostly drawn randomly or from fixed distributions, with difficulty that does not adapt to the model or input; overly easy samples provide insufficient gradients, whereas overly hard samples may be false negatives.",
+      "mechanism": "Candidate unvisited items differ in training value, and fixed sampling distributions cannot perceive the current decision boundary; skewed in-batch frequencies, nondifferentiable discrete samplers, and sparse user-group relations further cause the negative distribution to deviate from the ranking objective.",
+      "scope": "Pairwise or listwise ranking training for implicit-feedback recommendation in points of interest, education, e-commerce, and other domains.",
+      "paper_count": 18,
+      "supporting_papers": [
+        26874,
+        37438,
+        37497,
+        143715,
+        143767,
+        169531,
+        170656,
+        183560
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "hard-negative-sampling-denoising-I0027",
+      "kind": "insight",
+      "unit": "hard-negative-sampling-denoising",
+      "unit_name": "Negative sample construction, denoising and reweighting in implicit feedback and contrastive learning",
+      "statement": "In implicit-feedback Top-N recommendation, unobserved interactions are neither reliable negatives nor equivalent to positives: they can be reweighted by popularity or model state, setwise or listwise ranking can replace definite negative labels, false negatives can be identified and corrected, or graphs and auxiliary information can supplement supervision (FAWMF, SetRank, DeCA, PsiRec, KGPolicy); benefits depend on the reliability of the exposure mechanism and proxy signals.",
+      "mechanism": "Re-estimate the probability and information content of unobserved items as negatives, or bypass binary assumptions to learn preference orderings directly, thereby reducing erroneous supervision and gradient variance.",
+      "scope": "Collaborative filtering, collaborative ranking, and metric learning with binary implicit feedback, including neural CF, two-tower retrieval, and variants with visual or knowledge graph auxiliary information; unreliable exposure logs, overly sparse graphs, or incorrect auxiliary relations can cause denoising and supplementary supervision to amplify bias.",
+      "paper_count": 87,
+      "supporting_papers": [
+        3837,
+        26874,
+        37497,
+        39527,
+        88861,
+        92581,
+        138010,
+        140529
+      ]
+    },
+    {
+      "id": "hard-negative-sampling-denoising-I0033",
+      "kind": "insight",
+      "unit": "hard-negative-sampling-denoising",
+      "unit_name": "Negative sample construction, denoising and reweighting in implicit feedback and contrastive learning",
+      "statement": "In InfoNCE-type contrastive representation learning, more or harder negatives are not necessarily better: expanding the negative pool increases class coverage but accumulates false negatives, dynamic or adversarial sampling provides gradients from harder examples, and debiasing and distributionally robust perspectives suppress erroneous repulsion (ACE, Debiased Contrastive Loss, CL-DRO); optimal intensity depends on noise levels and training stage.",
+      "mechanism": "Negative pool size and distribution jointly determine class coverage, objective approximation error, and false-negative penalties; dynamic sampling, debiasing, and robust optimization calibrate difficulty and noise.",
+      "scope": "Instance-discriminative InfoNCE and contrastive learning with unlabeled mixture distributions; coverage and convergence conclusions depend on assumptions about latent class distributions, sampling processes, and related factors, and cross-modal or task-specific conclusions do not extrapolate.",
+      "paper_count": 27,
+      "supporting_papers": [
+        31850,
+        39548,
+        50174,
+        57093,
+        84666,
+        87164,
+        87639,
+        95606
+      ]
+    },
+    {
+      "id": "hard-negative-sampling-denoising-I0031",
+      "kind": "insight",
+      "unit": "hard-negative-sampling-denoising",
+      "unit_name": "Negative sample construction, denoising and reweighting in implicit feedback and contrastive learning",
+      "statement": "In recommendation with multiple feedback types, preserving feedback polarity, intensity levels, and confidence better recovers user intent than binarizing or mixing interactions: multibranch or hierarchical ranking, debiased satisfaction alignment, signed metrics, and negative-preference contrast can be used (DEERS, SAQRec, Signed NDCG, CLEP); benefits depend on stable feedback semantics.",
+      "mechanism": "Map heterogeneous feedback to distinguishable and comparable preference supervision, preventing polarity and intensity information from being lost in a unified objective.",
+      "scope": "Sequential, news, graph, music, and questionnaire-assisted recommendation; skipping, non-exposure, and disliking cannot be unconditionally equated, and benefits decline when estimates of missing satisfaction or negative-feedback semantics are unreliable.",
+      "paper_count": 23,
+      "supporting_papers": [
+        15866,
+        41172,
+        43858,
+        139885,
+        140256,
+        140321,
+        144252,
+        166204
+      ]
+    },
+    {
+      "id": "hard-negative-sampling-denoising-I0013",
+      "kind": "insight",
+      "unit": "hard-negative-sampling-denoising",
+      "unit_name": "Negative sample construction, denoising and reweighting in implicit feedback and contrastive learning",
+      "statement": "In knowledge graph embedding for link prediction, overly easy random negative triples weaken supervision: structure- or type-aware hard negatives can be constructed, decomposable scoring can rewrite summation over all negatives as matrix operations, or differences between the target distributions fitted by softmax and negative sampling can be clarified (SANS/KBGAN, NS-KGE, Bregman analysis); feasibility and benefits depend on the scoring function and loss formulation.",
+      "mechanism": "Increase the information content of negatives or eliminate sampling approximations; difficulty, the false-negative proportion, and loss–score decomposability jointly determine training stability.",
+      "scope": "Imperfect knowledge graph completion with severe positive–negative imbalance; non-sampling training requires squared loss and decomposable scoring, and excessively hard or noisy negatives can disrupt training.",
+      "paper_count": 11,
+      "supporting_papers": [
+        4214,
+        59579,
+        70559,
+        87038,
+        140858,
+        169443,
+        224843,
+        238003
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "explainable-rec-I0044",
+      "kind": "insight",
+      "unit": "explainable-rec",
+      "unit_name": "Explainable recommendation",
+      "statement": "In user retention modeling for recommendation, mining retention reasons from behavior and using them for prediction can improve both retention prediction performance and model interpretability; these reasons explain why users continue using a recommendation service rather than why individual items are recommended.",
+      "mechanism": "Retention reasons are extracted through rationale-contrastive MIL, and reason representations are used for prediction and explanation.",
+      "scope": "User retention prediction and reason analysis for recommender systems; excluding user-facing item recommendation explanations.",
+      "paper_count": 1,
+      "supporting_papers": [
+        297981
+      ]
+    },
+    {
+      "id": "memorization-membership-leakage-I0170",
+      "kind": "insight",
+      "unit": "memorization-membership-leakage",
+      "unit_name": "Memorization, membership inference and extraction of training and retrieval data",
+      "statement": "When system prompts contain users' historical interactions, ICL recommender systems expose prompt-structure signals indicating whether user information is present; prompt extraction defenses struggle to eliminate this contextual membership risk.",
+      "mechanism": "Historical item-interaction encodings and ICL recommendation prompt structures are used to determine membership.",
+      "scope": "User-history contextual membership inference in LLM recommender systems, excluding membership inference for parameter training.",
+      "paper_count": 1,
+      "supporting_papers": [
+        298181
+      ]
+    },
+    {
+      "id": "self-supervised-visual-representation-I0153",
+      "kind": "insight",
+      "unit": "self-supervised-visual-representation",
+      "unit_name": "Self-supervised visual representation learning (including dense video correspondence)",
+      "statement": "In contrastive learning for sentence embeddings and code retrieval, modeling global batch selection as sample permutation optimization and solving it approximately can increase the informativeness of training batches, providing a low-overhead alternative to hard negative mining.",
+      "mechanism": "Optimize sample permutations to construct informative contrastive batches.",
+      "scope": "Batch selection for text contrastive learning in sentence embeddings and code retrieval.",
+      "paper_count": 1,
+      "supporting_papers": [
+        95638
+      ]
+    },
+    {
+      "id": "deep-active-learning-I0227",
+      "kind": "insight",
+      "unit": "deep-active-learning",
+      "unit_name": "Deep active learning",
+      "statement": "Under a limited incentive budget for explainable recommendation, prioritizing explanations of user behavior that can both reduce model uncertainty and potentially change recommendation outcomes is more effective than simply collecting more behavior labels.",
+      "mechanism": "Selecting explanations jointly based on uncertainty and influence.",
+      "scope": "Recommender systems that query explanations of behavior.",
+      "paper_count": 1,
+      "supporting_papers": [
+        15713
+      ]
+    },
+    {
+      "id": "machine-unlearning-I0007",
+      "kind": "insight",
+      "unit": "machine-unlearning",
+      "unit_name": "Machine unlearning",
+      "statement": "Unlearning in recommender systems must address collaborative information propagated through user interactions; jointly modeling user, item, and preference representations is necessary to remove target contributions and control their effects on other results through collaborative relations.",
+      "mechanism": "Jointly eliminate target preferences and their effects on representations propagated through collaborative relations.",
+      "scope": "Data or user unlearning in centralized and federated recommendation models, excluding concept-level and sensitive-attribute-level unlearning.",
+      "paper_count": 13,
+      "supporting_papers": [
+        139879,
+        168498,
+        170340,
+        179687,
+        194482,
+        197832,
+        200288,
+        203954
+      ]
+    },
+    {
+      "id": "sequential-user-modeling-I0145",
+      "kind": "insight",
+      "unit": "sequential-user-modeling",
+      "unit_name": "Sequential recommendation and user behavior representation learning",
+      "statement": "When the training distribution in sequential recommendation is imbalanced or shifts, reweighting, resampling, or worst-case optimization can adjust the learning intensity for items and behaviors and improve robustness, but can amplify behavior specificity, and simulated distributions may not cover real shifts (robust sequential recommender, top-k negative sampling).",
+      "mechanism": "Change relative learning intensity through loss adjustment, resampling, or distribution reweighting, and control optimization scale through cluster-shared weights or worst-case objectives.",
+      "scope": "Sequential recommendation with severely imbalanced training item distributions or online distribution shifts; gains trade off against amplified behavior specificity.",
+      "paper_count": 5,
+      "supporting_papers": [
+        168474,
+        169245,
+        169250,
+        267700,
+        297047
+      ]
+    },
+    {
+      "id": "scholarly-mining-I0051",
+      "kind": "insight",
+      "unit": "scholarly-mining",
+      "unit_name": "Scholarly literature mining: citation analysis and scientific discovery",
+      "statement": "Literary evidence retrieval maps scholarly analysis contexts and candidate original texts into a shared space and learns matching relationships through contrastive learning, enabling retrieval of literary passages carrying nonliteral evidence.",
+      "mechanism": "Learn matches between analysis contexts and original literary texts through a dual encoder, dot-product similarity, and in-batch negative sampling.",
+      "scope": "Retrieval of original evidence passages from literary works for scholarly analysis; distinct from locating citation contexts in scientific papers and retrieving entire papers.",
+      "paper_count": 1,
+      "supporting_papers": [
+        230217
+      ]
+    },
+    {
+      "id": "semi-supervised-node-clf-I0012",
+      "kind": "insight",
+      "unit": "semi-supervised-node-clf",
+      "unit_name": "Semi-supervised node classification on graphs and label propagation",
+      "statement": "When graph methods are used for text classification, token-document graphs provide structural and co-occurrence information; large static corpora control computation through mini-batch subgraph sampling (TG-Transformer, TextING), while continuously arriving unlabeled streams maintain representation stability by rebuilding relation graphs by batch and aligning representations contrastively (ContGCN), trading off structural information against construction cost.",
+      "mechanism": "Text is represented as a graph of tokens and documents, with graph convolution or attention encoding structure and heterogeneous relations; local graph construction or mini-batch subgraph sampling limits computational scale, or, in streaming settings, token statistics are continuously updated, document relation graphs are rebuilt by batch, and representations are aligned with a contrastive objective.",
+      "scope": "Graph-based text classification for large static corpora and text classification over continuously arriving unlabeled streams; depends on available token statistics and a vocabulary, does not cover supervised text classification, and is not equivalent to node classification on native graphs.",
+      "paper_count": 12,
+      "supporting_papers": [
+        994,
+        60712,
+        70456,
+        70754,
+        72655,
+        166903,
+        235552,
+        305245
+      ]
+    },
+    {
+      "id": "molecular-material-property-prediction-I0103",
+      "kind": "insight",
+      "unit": "molecular-material-property-prediction",
+      "unit_name": "Molecular and crystalline material property prediction and representation learning / machine learning for electronic structure",
+      "statement": "In molecular multimodal contrastive representation learning, formulating batch correction as CMI maximization and reweighting negative samples according to batch posteriors estimated from latent representations can attenuate batch effects while preserving biological signals.",
+      "mechanism": "Structures and phenotypes are aligned conditional on batch, dynamically balancing the negative-sample distribution and suppressing batch confounding.",
+      "scope": "Multimodal drug screening data with batch identifiers, with batch correction as the central problem rather than general prediction with limited labels.",
+      "paper_count": 1,
+      "supporting_papers": [
+        244623
+      ]
+    },
+    {
+      "id": "factuality-verification-I0220",
+      "kind": "insight",
+      "unit": "factuality-verification",
+      "unit_name": "Factuality verification: hallucination detection, fact-checking and citation-grounded generation",
+      "statement": "In language model fine-tuning for recommender systems, increasing the difference between the output distributions of positive and negative semantic instructions can reduce recommendation hallucinations and improve performance, but effectiveness depends on the semantic quality of the positive and negative instructions.",
+      "mechanism": "Apply a logit-space KL constraint to positive and negative instruction pairs.",
+      "scope": "Hallucination mitigation in LLM recommender systems.",
+      "paper_count": 1,
+      "supporting_papers": [
+        68123
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "3837",
+      "title": "Denoising Neural Network for News Recommendation with Positive and Negative Implicit Feedback",
+      "year": 2022,
+      "arxiv": "2204.04397",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/3837",
+      "read_depth": "abstract",
+      "abstract_excerpt": "News recommendation is different from movie or e-commercial recommendation as people usually do not grade the news. Therefore, user feedback for news is always implicit (click behavior, reading time, etc). Inevitably, there are noises in implicit feedback. On one hand, the user may exit immediately after clicking the news as he dislikes the news content, leaving the noise in his positive implicit feedback; on the oth"
+    },
+    {
+      "paper_id": "39527",
+      "title": "Trading Hard Negatives and True Negatives: A Debiased Contrastive Collaborative Filtering Approach",
+      "year": 2022,
+      "arxiv": "2204.11752",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/39527",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Collaborative filtering (CF), as a standard method for recommendation with implicit feedback, tackles a semi-supervised learning problem where most interaction data are unobserved. Such a nature makes existing approaches highly rely on mining negatives for providing correct training signals. However, mining proper negatives is not a free lunch, encountering with a tricky trade-off between mining informative hard nega"
+    },
+    {
+      "paper_id": "92581",
+      "title": "Unbiased Recommender Learning from Implicit Feedback via Weakly Supervised Learning",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/92581",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Abstract Implicit feedback recommendation is challenged by the missing negative feedback essential for effective model training. Existing methods often resort to negative sampling, a technique that assumes unlabeled interactions as negative samples. This assumption risks misclassifying potential positive samples within the unlabeled data, thereby undermining model performance. To address this issue, we introduce PURL"
+    },
+    {
+      "paper_id": "138010",
+      "title": "SimpleX",
+      "year": 2021,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/138010",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Collaborative filtering (CF) is a widely studied research topic in recommender systems. The learning of a CF model generally depends on three major components, namely interaction encoder, loss function, and negative sampling. While many existing studies focus on the design of more powerful interaction encoders, the impacts of loss functions and negative sampling ratios have not yet been well explored. In this work, w"
+    },
+    {
+      "paper_id": "140256",
+      "title": "Feedback Reciprocal Graph Collaborative Filtering",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/140256",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Collaborative filtering on user-item interaction graphs has achieved success in the industrial recommendation. However, recommending users' truly fascinated items poses a seesaw dilemma for collaborative filtering models learned from the interaction graph. On the one hand, not all items that users interact with are equally appealing. Some items are genuinely fascinating to users, while others are unfascinated. Traini"
+    },
+    {
+      "paper_id": "140678",
+      "title": "ITSM-GCN",
+      "year": 2022,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/140678",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently, graph convolutional network (GCN) has become one of the most popular and state-of-the-art collaborative filtering (CF) methods. Existing GCN-based CF studies have made many meaningful and excellent efforts at loss function design and embedding propagation improvement. Despite their successes, we argue that existing methods have not yet properly explored more effective sampling strategy, including both posit"
+    },
+    {
+      "paper_id": "141404",
+      "title": "Multiple Pairwise Ranking with Implicit Feedback",
+      "year": 2018,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/141404",
+      "read_depth": "abstract",
+      "abstract_excerpt": "As users implicitly express their preferences to items on many real-world applications, the implicit feedback based collaborative filtering has attracted much attention in recent years. Pairwise methods have shown state-of-the-art solutions for dealing with the implicit feedback, with the assumption that users prefer the observed items to the unobserved items. However, for each user, the huge unobserved items are not"
+    },
+    {
+      "paper_id": "141498",
+      "title": "Neural Collaborative Ranking",
+      "year": 2018,
+      "arxiv": "1808.04957",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/141498",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recommender systems are aimed at generating a personalized ranked list of items that an end user might be interested in. With the unprecedented success of deep learning in computer vision and speech recognition, recently it has been a hot topic to bridge the gap between recommender systems and deep neural network. And deep learning methods have been shown to achieve state-of-the-art on many recommendation tasks. For "
+    },
+    {
+      "paper_id": "15866",
+      "title": "Ranking Enhanced Fine-Grained Contrastive Learning for Recommendation",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/15866",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Contrastive learning (CL) has been widely used to improve recommendation performance, since its self-supervised signals can effectively alleviate the data sparsity issue in recommender systems. Nevertheless, most existing CL-based recommendation models construct negative sample pairs following the common practice, which may include many false negatives (i.e., highly similar nodes). Some studies detect potential false"
+    },
+    {
+      "paper_id": "31850",
+      "title": "Ultimate Negative Sampling for Contrastive Learning",
+      "year": 2023,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/31850",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Unsupervised learning has received more attention due to the superior performance of contrastive learning methods. Most contrastive methods use data augmentation techniques to construct positive and negative pairs. The augmented view of the same sample is regarded as a positive sample, while the rest are negative samples. This negative sampling strategy has strong randomness and ignores samples that are semantically "
+    },
+    {
+      "paper_id": "50174",
+      "title": "Improving Contrastive Learning by Visualizing Feature Transformation",
+      "year": 2021,
+      "arxiv": "2108.02982",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/50174",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Contrastive learning, which aims at minimizing the distance between positive pairs while maximizing that of negative ones, has been widely and successfully applied in unsupervised feature learning, where the design of positive and negative (pos/neg) pairs is one of its keys. In this paper, we attempt to devise a feature-level data manipulation, differing from data augmentation, to enhance the generic contrastive self"
+    },
+    {
+      "paper_id": "57093",
+      "title": "Learning by Sorting: Self-supervised Learning with Group Ordering Constraints",
+      "year": 2023,
+      "arxiv": "2301.02009",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/57093",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Contrastive learning has become an important tool in learning representations from unlabeled data mainly relying on the idea of minimizing distance between positive data pairs, e.g., views from the same images, and maximizing distance between negative data pairs, e.g., views from different images. This paper proposes a new variation of the contrastive learning objective, Group Ordering Constraints (GroCo), that lever"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Contrastive+learning+is+widely+used+for+user+representation+modeling+in+large-scale+recommender+systems%2C+where+standard+in-batch+negative+sampling+implicitly+assumes+universal+expo&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/hard-negative-sampling-denoising/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Contrastive+learning+is+widely+used+for+user+representation+modeling+in+large-scale+recommender+systems%2C+where+standard+in-batch+negative+sampling+implicitly+assumes+universal+expo&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "9153618901d465a1deb482e4863e7845aecc991c480e40e8b1f0a82e1112b093",
+  "fetched_at": "2026-12-20T05:27:03.229703+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Contrastive learning is widely used for user representation modeling in large-scale recommender systems, where standard in-batch negative sampling implicitly assumes universal expo\n- Primary Domain(s): hard-negative-sampling-denoising (Negative sample construction, denoising and reweighting in implicit feedback and contrastive learning), self-supervised-visual-representation (Self-supervised visual representation learning (including dense video correspondence)), sequential-user-modeling (Sequential recommendation and user behavior representation learning)\n- Packet SHA-256: 9153618901d465a1deb482e4863e7845aecc991c480e40e8b1f0a82e1112b093\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [hard-negative-sampling-denoising-P0066] (hard-negative-sampling-denoising, papers=54): Implicit-feedback recommendation treats the presence of interactions as preference, while missing entries mix potential positives with true negatives and negative feedback is not distinguished from the exposure process, systematically shifting supervision signals.\n  Obstacle/Mechanism: Clicks, skips, lack of exposure, and lack of interaction correspond to different preference semantics; uniformly treating them as binary positives or negatives introduces false negatives and noise into the loss; multiple feedback types and exposure priors further confound intent, causing preference boundaries to drift with the data-generating process.\n- [hard-negative-sampling-denoising-P0052] (hard-negative-sampling-denoising, papers=28): Unlabeled self-supervised contrastive learning assumes that different instances are unrelated, lacks principled choices of negative count, difficulty, and temperature, incorrectly repels semantically related samples, and does not adapt negative difficulty to the model.\n  Obstacle/Mechanism: Latent same-class samples enter the repulsion term as false negatives, and increasing the number of negatives raises both class coverage and same-class collisions; multiple positives compete in the denominator, fixed sampling and augmentation difficulty become increasingly mismatched, and a unified analysis of how the negative distribution and temperature affect worst-case robustness is lacking.\n- [hard-negative-sampling-denoising-P0004] (hard-negative-sampling-denoising, papers=18): Preference learning for recommendation is constrained by feedback sources and preference expression; the preference implications of negative feedback, explanatory relations, and multiple behavior types are difficult to fully identify, and item relations, user differences, and interrelated or conflicting behavioral objectives are difficult to represent jointly.\n  Obstacle/Mechanism: Different channels and explicit ratings carry complementary intensity and ordering information, while unified binary or fixed-margin constraints flatten hierarchies among unknown items; popularity dominates the factorization structure, and objective combinations lack consistent knowledge constraints.\n- [hard-negative-sampling-denoising-P0019] (hard-negative-sampling-denoising, papers=18): Negatives in implicit-feedback recommendation are mostly drawn randomly or from fixed distributions, with difficulty that does not adapt to the model or input; overly easy samples provide insufficient gradients, whereas overly hard samples may be false negatives.\n  Obstacle/Mechanism: Candidate unvisited items differ in training value, and fixed sampling distributions cannot perceive the current decision boundary; skewed in-batch frequencies, nondifferentiable discrete samplers, and sparse user-group relations further cause the negative distribution to deviate from the ranking objective.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [explainable-rec-I0044] (from explainable-rec / Explainable recommendation, papers=1): In user retention modeling for recommendation, mining retention reasons from behavior and using them for prediction can improve both retention prediction performance and model interpretability; these reasons explain why users continue using a recommendation service rather than why individual items are recommended.\n  Transferable Mechanism: Retention reasons are extracted through rationale-contrastive MIL, and reason representations are used for prediction and explanation.\n- [memorization-membership-leakage-I0170] (from memorization-membership-leakage / Memorization, membership inference and extraction of training and retrieval data, papers=1): When system prompts contain users' historical interactions, ICL recommender systems expose prompt-structure signals indicating whether user information is present; prompt extraction defenses struggle to eliminate this contextual membership risk.\n  Transferable Mechanism: Historical item-interaction encodings and ICL recommendation prompt structures are used to determine membership.\n- [self-supervised-visual-representation-I0153] (from self-supervised-visual-representation / Self-supervised visual representation learning (including dense video correspondence), papers=1): In contrastive learning for sentence embeddings and code retrieval, modeling global batch selection as sample permutation optimization and solving it approximately can increase the informativeness of training batches, providing a low-overhead alternative to hard negative mining.\n  Transferable Mechanism: Optimize sample permutations to construct informative contrastive batches.\n- [deep-active-learning-I0227] (from deep-active-learning / Deep active learning, papers=1): Under a limited incentive budget for explainable recommendation, prioritizing explanations of user behavior that can both reduce model uncertainty and potentially change recommendation outcomes is more effective than simply collecting more behavior labels.\n  Transferable Mechanism: Selecting explanations jointly based on uncertainty and influence.\n- [machine-unlearning-I0007] (from machine-unlearning / Machine unlearning, papers=13): Unlearning in recommender systems must address collaborative information propagated through user interactions; jointly modeling user, item, and preference representations is necessary to remove target contributions and control their effects on other results through collaborative relations.\n  Transferable Mechanism: Jointly eliminate target preferences and their effects on representations propagated through collaborative relations.\n- [sequential-user-modeling-I0145] (from sequential-user-modeling / Sequential recommendation and user behavior representation learning, papers=5): When the training distribution in sequential recommendation is imbalanced or shifts, reweighting, resampling, or worst-case optimization can adjust the learning intensity for items and behaviors and improve robustness, but can amplify behavior specificity, and simulated distributions may not cover real shifts (robust sequential recommender, top-k negative sampling).\n  Transferable Mechanism: Change relative learning intensity through loss adjustment, resampling, or distribution reweighting, and control optimization scale through cluster-shared weights or worst-case objectives.\n- [scholarly-mining-I0051] (from scholarly-mining / Scholarly literature mining: citation analysis and scientific discovery, papers=1): Literary evidence retrieval maps scholarly analysis contexts and candidate original texts into a shared space and learns matching relationships through contrastive learning, enabling retrieval of literary passages carrying nonliteral evidence.\n  Transferable Mechanism: Learn matches between analysis contexts and original literary texts through a dual encoder, dot-product similarity, and in-batch negative sampling.\n- [semi-supervised-node-clf-I0012] (from semi-supervised-node-clf / Semi-supervised node classification on graphs and label propagation, papers=12): When graph methods are used for text classification, token-document graphs provide structural and co-occurrence information; large static corpora control computation through mini-batch subgraph sampling (TG-Transformer, TextING), while continuously arriving unlabeled streams maintain representation stability by rebuilding relation graphs by batch and aligning representations contrastively (ContGCN), trading off structural information against construction cost.\n  Transferable Mechanism: Text is represented as a graph of tokens and documents, with graph convolution or attention encoding structure and heterogeneous relations; local graph construction or mini-batch subgraph sampling limits computational scale, or, in streaming settings, token statistics are continuously updated, document relation graphs are rebuilt by batch, and representations are aligned with a contrastive objective.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

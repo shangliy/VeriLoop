@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "source": "insightpro_public_api",
+  "base_url": "https://insightpro-api.einsia.ai",
+  "query": "Evaluating large language model web agents on realistic comparison-shopping workflows presents a dilemma: live web benchmarks lack reproducibility as sites evolve, whereas existing",
+  "cross_query": "Evaluating large language model web agents on realistic comparison-shopping workflows presents a dilemma: live web benchmarks lack reproducibility as sites evolve, whereas existing",
+  "lang": "en",
+  "primary_domains": [
+    {
+      "id": "agent-env-benchmark",
+      "name": "Realistic-environment evaluation of LLM agents",
+      "score": 1.0014,
+      "counts": {
+        "problems": 142,
+        "insights": 172,
+        "papers": 449,
+        "source_cards": 449
+      }
+    },
+    {
+      "id": "llm-as-judge",
+      "name": "LLM-as-a-judge evaluation of open-ended generation",
+      "score": 0.891,
+      "counts": {
+        "problems": 79,
+        "insights": 60,
+        "papers": 312,
+        "source_cards": 312
+      }
+    },
+    {
+      "id": "mllm-benchmarking",
+      "name": "Benchmarks and methodology for evaluating multimodal large models",
+      "score": 0.8062,
+      "counts": {
+        "problems": 300,
+        "insights": 351,
+        "papers": 939,
+        "source_cards": 939
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "agent-env-benchmark-P0012",
+      "kind": "problem",
+      "unit": "agent-env-benchmark",
+      "unit_name": "Realistic-environment evaluation of LLM agents",
+      "statement": "Agents that make multi-step tool and interface calls struggle to maintain state and reliably complete workflows over real dynamic dependency chains: cross-call state, intermediate artifacts, asynchronous events, timeliness, and interface contracts are mutually coupled, so correctness of individual calls or achievement of the terminal state cannot guarantee correctness of the execution process.",
+      "mechanism": "Calls change backend state and produce subsequent preconditions, requiring continuous maintenance of task decomposition, parameter passing, and artifact timeliness and integrity; irreversible effects in real execution also make repeated trial and error costly, while simulated feedback can accumulate state discrepancies.",
+      "scope": "Multi-step tool workflows spanning applications, personal accounts, and contract-constrained interfaces.",
+      "paper_count": 56,
+      "supporting_papers": [
+        28367,
+        62133,
+        62991,
+        68334,
+        68601,
+        69314,
+        69415,
+        71061
+      ]
+    },
+    {
+      "id": "agent-env-benchmark-P0071",
+      "kind": "problem",
+      "unit": "agent-env-benchmark",
+      "unit_name": "Realistic-environment evaluation of LLM agents",
+      "statement": "Performance differences among language model agent frameworks and components are difficult to reproduce and attribute because configurations, protocols, component interactions, and random fluctuations jointly affect outcomes, making individual component contributions difficult to identify.",
+      "mechanism": "Engineering settings and architectural factors change simultaneously, while insufficient disclosure and randomness impede component comparisons.",
+      "scope": "Comparisons and ablations of planning, memory, tool, and multi-agent components.",
+      "paper_count": 40,
+      "supporting_papers": [
+        2515,
+        5999,
+        68456,
+        69438,
+        89615,
+        98060,
+        101243,
+        101614
+      ]
+    },
+    {
+      "id": "agent-env-benchmark-P0082",
+      "kind": "problem",
+      "unit": "agent-env-benchmark",
+      "unit_name": "Realistic-environment evaluation of LLM agents",
+      "statement": "Evidence sources and synthesis processes are difficult to verify for web deep research and long-form survey agents: answers can be obtained from memory or existing conclusions, retrieval errors and writing attribution are confounded, and holistic scoring conceals evidence and structural defects.",
+      "mechanism": "Internal memory decouples answer correctness from the research process, and retrieval errors become mixed with synthesis quality; open-ended expression and holistic scoring lack fine-grained diagnostics, making factual coverage, connections among publications, and structural adherence difficult to separate from retrieval errors.",
+      "scope": "Research agents performing web retrieval, scientific synthesis, and reference-grounded generation of structured long-form surveys.",
+      "paper_count": 17,
+      "supporting_papers": [
+        100630,
+        168712,
+        170371,
+        170373,
+        191985,
+        198537,
+        200102,
+        200533
+      ]
+    },
+    {
+      "id": "agent-env-benchmark-P0043",
+      "kind": "problem",
+      "unit": "agent-env-benchmark",
+      "unit_name": "Realistic-environment evaluation of LLM agents",
+      "statement": "The autonomous interaction capability of text-based language agents is difficult to represent through static or single-turn scores because continuous actions change subsequent states, while history dependence and environmental feedback require continuous strategy revision.",
+      "mechanism": "Isolated outputs cannot represent the use of history and feedback, while a single environment also obscures cross-task interaction defects.",
+      "scope": "Games, reasoning, coding, decision-making, and web interaction for purely textual agents.",
+      "paper_count": 15,
+      "supporting_papers": [
+        5796,
+        69810,
+        71563,
+        99010,
+        103613,
+        200173,
+        202355,
+        204109
+      ]
+    }
+  ],
+  "in_domain_insights": [
+    {
+      "id": "agent-env-benchmark-I0025",
+      "kind": "insight",
+      "unit": "agent-env-benchmark",
+      "unit_name": "Realistic-environment evaluation of LLM agents",
+      "statement": "The reliability of general-purpose tool agents cannot be represented by correct calls or final scores alone: trajectories, artifact contracts, and final states must be jointly verified under interface naming variation, input and response noise, ambiguous instructions, excessively long contexts, and situations requiring abstention (ToolSandbox, Drift-Bench, AgentNoiseBench, AbstainGen).",
+      "mechanism": "Propagate preceding read, write, and call errors through the state, and under controlled perturbations, ambiguity, or paired execution-abstention comparisons, separately verify trajectory validity, artifact contracts, and final states, making actual execution consequences rather than call form the criterion.",
+      "scope": "Agents for APIs, tools, search, and multi-turn interaction, including single-turn tool-interface naming perturbations; results must be verifiable through code or state, while real network fluctuations and unobservable states are outside coverage.",
+      "paper_count": 96,
+      "supporting_papers": [
+        2515,
+        5796,
+        28367,
+        55043,
+        61296,
+        62133,
+        62991,
+        68334
+      ]
+    },
+    {
+      "id": "agent-env-benchmark-I0081",
+      "kind": "insight",
+      "unit": "agent-env-benchmark",
+      "unit_name": "Realistic-environment evaluation of LLM agents",
+      "statement": "Open-web research agents must be evaluated through retrieval and synthesis of real evidence from multiple sources: recent events, cross-source consistency, and verifiable source attribution can rule out parametric memory and single-source shortcuts, while exhaustive entity aggregation can also expose omissions (iAgentBench, LiveNewsBench, WideSearch, FinSearchComp).",
+      "mechanism": "Use questions outside the training data or with a fixed temporal cutoff to require external retrieval, construct cross-source dependencies, and verify evidence attribution, source conflicts, timeliness, and numerical tolerances.",
+      "scope": "Retrieval and synthesis using open webpages and domain tools; excludes trajectory generation within a provided document collection or cross-modal memory tasks.",
+      "paper_count": 14,
+      "supporting_papers": [
+        100630,
+        101093,
+        168712,
+        170371,
+        170373,
+        191985,
+        200102,
+        202119
+      ]
+    },
+    {
+      "id": "agent-env-benchmark-I0031",
+      "kind": "insight",
+      "unit": "agent-env-benchmark",
+      "unit_name": "Realistic-environment evaluation of LLM agents",
+      "statement": "Completing a single call or answer does not represent the reliability of an enterprise business workflow agent: knowledge retrieval, policy permissions, hierarchical planning, state tracking, and cross-application tool operations must form a constrained closed loop, verified through interface checks, database end states, audit logs, and delivery constraints.",
+      "mechanism": "Model policies, permissions, dependencies, and multi-turn dialogue as state transitions, let tool operations change verifiable business states, and jointly judge outcomes using database end states, logs, and delivery constraints; human demonstrations and dynamic rule management can improve completion rates, but the gains are limited by demonstration quality and rule complexity.",
+      "scope": "Policy-intensive business workflows with verifiable states, including CRM, customer service, banking, and medical operations; does not establish safety or reliability in real production environments or patient care.",
+      "paper_count": 13,
+      "supporting_papers": [
+        5022,
+        67098,
+        68537,
+        97410,
+        99225,
+        176739,
+        203093,
+        206631
+      ]
+    },
+    {
+      "id": "agent-env-benchmark-I0092",
+      "kind": "insight",
+      "unit": "agent-env-benchmark",
+      "unit_name": "Realistic-environment evaluation of LLM agents",
+      "statement": "Conclusions from agent benchmarks may be distorted by task selection, component confounding, scoring shortcuts, and pretraining contamination: tasks should be selected based on real delegation needs, component contributions attributed through standardized repetitions and independent ablations, reward exploitation audited using independent execution evidence, and evaluation windows moved beyond the knowledge cutoff (JobBench, OAgents, ABC/COBA).",
+      "mechanism": "Control task selection, component confounding, scoring shortcuts, and data contamination at the evaluation design level, and verify conclusions using execution evidence independent of scores and repeated ablations.",
+      "scope": "Design, auditing, and interpretation of agent benchmarks; does not provide performance evidence for specific capabilities, and contamination control covers only evaluation windows with determinable knowledge cutoffs.",
+      "paper_count": 12,
+      "supporting_papers": [
+        69438,
+        97704,
+        101614,
+        102344,
+        191753,
+        191760,
+        199886,
+        200173
+      ]
+    }
+  ],
+  "cross_domain_insights": [
+    {
+      "id": "mllm-benchmarking-I0204",
+      "kind": "insight",
+      "unit": "mllm-benchmarking",
+      "unit_name": "Benchmarks and methodology for evaluating multimodal large models",
+      "statement": "Large-scale evaluation of multimodal benchmarks requires unified execution workflows, representative compression, and continuous updates, together with perturbations that preserve semantics while altering memorization cues to diagnose contamination; otherwise, comparison errors and stale data confound conclusions (LMMs-Eval, LiteBench, LiveBench, MM-Detect).",
+      "mechanism": "Unified execution controls comparison errors, representative sampling reduces costs, and dynamic data and black-box perturbations detect contamination.",
+      "scope": "Multimodal benchmark infrastructure and contamination diagnosis; compression representativeness and perturbation difficulty still require calibration.",
+      "paper_count": 16,
+      "supporting_papers": [
+        2683,
+        5782,
+        54025,
+        69274,
+        70020,
+        99058,
+        100939,
+        104020
+      ]
+    },
+    {
+      "id": "temporal-graph-forecasting-I0074",
+      "kind": "insight",
+      "unit": "temporal-graph-forecasting",
+      "unit_name": "Evolution modeling of dynamic graphs and temporal knowledge graphs",
+      "statement": "Public blockchain ledgers with precise timestamps enable the construction of large-scale temporal graphs of real transactions, providing benchmarks for evaluating the performance, scalability, and drift of dynamic graph algorithms.",
+      "mechanism": "Parse transaction records by block time and generate directed temporal graphs.",
+      "scope": "Construction of NFT transaction datasets and dynamic graph benchmarks, without directly optimizing transaction decisions.",
+      "paper_count": 1,
+      "supporting_papers": [
+        194752
+      ]
+    },
+    {
+      "id": "web-tracking-measurement-I0005",
+      "kind": "insight",
+      "unit": "web-tracking-measurement",
+      "unit_name": "Web tracking and web privacy measurement",
+      "statement": "Web measurement results depend heavily on crawler state, interactions, and implementation tradeoffs: more realistic state management and interactions can improve representativeness but increase costs and reduce reproducibility.",
+      "mechanism": "State, browsing history, interaction conditions, and resource investment alter the triggering of page behaviors and collection coverage, propagating tool differences into final inferences.",
+      "scope": "Data quality, representativeness, and repeatability when web measurement crawlers serve as collection tools or proxies for human browsing; biases of stateless crawlers do not generalize to all crawlers.",
+      "paper_count": 4,
+      "supporting_papers": [
+        374623,
+        377126,
+        377328,
+        377337
+      ]
+    },
+    {
+      "id": "financial-nlp-llm-I0029",
+      "kind": "insight",
+      "unit": "financial-nlp-llm",
+      "unit_name": "Financial text understanding and financial large models",
+      "statement": "The capabilities of financial large models cannot be represented by general benchmark scores or performance on a single question answering task: general LLM performance is highly task-dependent, and multimodal and multistep workflow evaluations further expose hallucinations and error propagation, requiring stratification by task and modality, perturbations and risk scoring, and comparisons with domain models (FinLMEval, MME-Finance, FinMaster).",
+      "mechanism": "Conduct comparative evaluations across tasks, data, and model types, stratify by expert tasks and business difficulty, incorporate realistic perturbations, visual verification, and hallucination penalties, and examine the structural validity of benchmarks, data, and annotations.",
+      "scope": "Evaluation of LLM/MLLM capabilities on textual financial tasks, multimodal chart and document tasks, and financial management workflows; static benchmarks and synthetic data limit cross-market extrapolation, and compounded biases require dedicated scrutiny.",
+      "paper_count": 23,
+      "supporting_papers": [
+        4868,
+        5146,
+        6032,
+        62677,
+        67861,
+        69945,
+        72018,
+        72114
+      ]
+    },
+    {
+      "id": "molecular-material-property-prediction-I0140",
+      "kind": "insight",
+      "unit": "molecular-material-property-prediction",
+      "unit_name": "Molecular and crystalline material property prediction and representation learning / machine learning for electronic structure",
+      "statement": "In evaluating sensory prediction for plant-based foods, agreement among human ratings and the reliability of aggregated rankings limit label reproducibility, and model performance should be interpreted alongside these reliability metrics.",
+      "mechanism": "Quantify label noise and comparison baselines using inter-rater agreement, split-half reliability, and human performance on the same pairs.",
+      "scope": "Plant-based food prediction benchmarks using human sensory ratings and aggregated rankings.",
+      "paper_count": 1,
+      "supporting_papers": [
+        199465
+      ]
+    },
+    {
+      "id": "financial-nlp-llm-I0073",
+      "kind": "insight",
+      "unit": "financial-nlp-llm",
+      "unit_name": "Financial text understanding and financial large models",
+      "statement": "Financial AI strategy research and evaluation should decouple strategy generation from trade execution and component construction from runtime operation: having models output executable alpha factors or portfolio strategies, evaluating them uniformly through deterministic mechanisms, and reusing data and evaluation pipelines through standard interfaces can improve reproducibility and reduce instability introduced by execution mechanisms (AlphaForgeBench, FinLLM-B, FinWorld).",
+      "mechanism": "Separate strategy generation from execution, unify components through deterministic execution mechanisms, standard interfaces, and registration mechanisms, and reuse data and evaluation pipelines.",
+      "scope": "Platforms for alpha discovery, portfolio strategy design, and financial AI research workflows; excludes direct real-time trade execution and live deployment capabilities.",
+      "paper_count": 4,
+      "supporting_papers": [
+        5575,
+        282201,
+        282271,
+        428885
+      ]
+    },
+    {
+      "id": "geometric-molecule-crystal-generation-I0047",
+      "kind": "insight",
+      "unit": "geometric-molecule-crystal-generation",
+      "unit_name": "De novo generation of 3D molecules and crystals",
+      "statement": "Evaluating protein conformation generation requires large-scale, physically realistic reference ensembles and multidimensional metrics to distinguish coverage, geometric accuracy, and physical realism; good distance predictions do not imply reliable residue orientations.",
+      "mechanism": "Reference MD ensembles and multidimensional metrics disentangle different model capabilities.",
+      "scope": "Benchmarks for protein conformational set generation, without equating static set quality with correct dynamical transition laws.",
+      "paper_count": 3,
+      "supporting_papers": [
+        101945,
+        188916,
+        202215
+      ]
+    },
+    {
+      "id": "adversarial-examples-I0641",
+      "kind": "insight",
+      "unit": "adversarial-examples",
+      "unit_name": "Adversarial example attacks and empirical defenses (vision, text, graphs)",
+      "statement": "Security evaluation of Web multi-hop question-answering search agents requires attacks and defenses to co-evolve; bilevel optimization can expose search vulnerabilities missed by static baselines, but depends on controlled environments and interaction budgets.",
+      "mechanism": "Bilevel attack-defense optimization and contrastive evolution.",
+      "scope": "Web multi-hop question-answering search agents.",
+      "paper_count": 1,
+      "supporting_papers": [
+        199569
+      ]
+    },
+    {
+      "id": "ai-scientist-I0077",
+      "kind": "insight",
+      "unit": "ai-scientist",
+      "unit_name": "AI scientists: automated research and data-driven discovery",
+      "statement": "Adding prompts that emphasize reproducibility when LLMs generate data analysis workflows may improve both reproducibility and analytical accuracy; their observed correlation supports joint evaluation but is insufficient to establish a causal effect of the prompts.",
+      "mechanism": "Constrain code generation with reproducibility prompts and compare workflow stability and analytical accuracy through repeated execution.",
+      "scope": "1032 tasks from three public benchmarks and 15 model pairings; the correlations in the results do not support causal inference.",
+      "paper_count": 1,
+      "supporting_papers": [
+        69257
+      ]
+    },
+    {
+      "id": "temporal-anomaly-detection-I0108",
+      "kind": "insight",
+      "unit": "temporal-anomaly-detection",
+      "unit_name": "Anomalous event detection in time series and video",
+      "statement": "Performance conclusions in time series anomaly detection depend on realistic, nontrivial data, appropriate metrics, and standardized comparison protocols; simple baselines and cross-dataset validation are needed to assess the actual gains of complex models and support fair reproducibility.",
+      "mechanism": "Control data, metrics, experimental protocols, and baselines to reduce evaluation bias and verify actual gains.",
+      "scope": "Benchmarks and comprehensive evaluation for time series anomaly detection, including multivariate settings; does not replace the design of interval-specific metrics.",
+      "paper_count": 7,
+      "supporting_papers": [
+        85759,
+        103150,
+        139715,
+        179980,
+        189677,
+        200527,
+        257800
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "28367",
+      "title": "Tool Playgrounds: A Comprehensive and Analyzable Benchmark for LLM Tool Invocation",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/28367",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The rapid advancement of large language models (LLMs) has paved the way for their use in solving real-world problems, which in turn has significantly driven the development of tool-assisted LLMs. This progress necessitates thorough evaluation methods. However, existing benchmarks typically only provide end-to-end scores but lack in-depth analysis and often suffer from issues such as instability. To address this gap, "
+    },
+    {
+      "paper_id": "62133",
+      "title": "A pp B ench: Planning of Multiple API s from Various APP s for Complex User Instruction",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/62133",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large Language Models (LLMs) can interact with the real world by connecting with versatile external APIs, resulting in better problem-solving and task automation capabilities. Previous research primarily either focuses on APIs with limited arguments from a single source or overlooks the complex dependency relationship between different APIs. However, it is essential to utilize multiple APIs collaboratively from vario"
+    },
+    {
+      "paper_id": "62991",
+      "title": "An Evaluation Mechanism of LLM -based Agents on Manipulating API s",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/62991",
+      "read_depth": "abstract",
+      "abstract_excerpt": "LLM-based agents can greatly extend the abilities of LLMs and thus attract sharply increased studies. An ambitious vision -- serving users by manipulating massive API-based tools -- has been proposed and explored. However, we find a widely accepted evaluation mechanism for generic agents is still missing. This work aims to fill this gap. We decompose tool use capability into seven aspects and form a thorough evaluati"
+    },
+    {
+      "paper_id": "68334",
+      "title": "NESTFUL : A Benchmark for Evaluating LLM s on Nested Sequences of API Calls",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/68334",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The resurgence of autonomous agents built using large language models (LLMs) to solve complex real-world tasks has brought increased focus on LLMs' fundamental ability of tool or function calling. At the core of these agents, an LLM must plan, execute, and respond using external tools, APIs, and custom functions. Research on tool calling has gathered momentum, but evaluation benchmarks and datasets representing the c"
+    },
+    {
+      "paper_id": "68601",
+      "title": "T el A gent B ench: A Multi-faceted Benchmark for Evaluating LLM -based Agents in Telecommunications",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/68601",
+      "read_depth": "abstract",
+      "abstract_excerpt": "As Large Language Models (LLMs) evolve into powerful agentic systems, the telecommunications industry's expansion into AI services necessitates industry-grounded benchmarks to evaluate their underexplored domain-specific capabilities. To address the gap left by generic benchmarks that fail to assess realistic, non-English performance, we present TelAgentBench, a Korean benchmark for the telecommunications domain eval"
+    },
+    {
+      "paper_id": "69314",
+      "title": "Auto- SLURP : A Benchmark Dataset for Evaluating Multi-Agent Frameworks in Smart Personal Assistant",
+      "year": 2025,
+      "arxiv": "2504.18373",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/69314",
+      "read_depth": "abstract",
+      "abstract_excerpt": "In recent years, multi-agent frameworks powered by large language models (LLMs) have advanced rapidly. Despite this progress, there is still a notable absence of benchmark datasets specifically tailored to evaluate their performance. To bridge this gap, we introduce Auto-SLURP, a benchmark dataset aimed at evaluating LLM-based multi-agent frameworks in the context of intelligent personal assistants. Auto-SLURP extend"
+    },
+    {
+      "paper_id": "69415",
+      "title": "ACEB ench: A Comprehensive Evaluation of LLM Tool Usage",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/69415",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large Language Models (LLMs) have demonstrated significant potential in decision-making and reasoning, particularly when integrated with various tools to effectively solve complex problems. However, existing benchmarks for evaluating LLMs' tool usage face several limitations: (1) limited evaluation scenarios, often lacking assessments in real multi-turn dialogue contexts; (2) narrow evaluation dimensions, with insuff"
+    },
+    {
+      "paper_id": "71061",
+      "title": "API -Bank: A Comprehensive Benchmark for Tool-Augmented LLM s",
+      "year": 2023,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/71061",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent research has demonstrated that Large Language Models (LLMs) can enhance their capabilities by utilizing external tools. However, three pivotal questions remain unanswered: (1) How effective are current LLMs in utilizing tools? (2) How can we enhance LLMs' ability to utilize tools? (3) What obstacles need to be overcome to leverage tools? To address these questions, we introduce API-Bank, a groundbreaking bench"
+    },
+    {
+      "paper_id": "2515",
+      "title": "A gent Q uest: A Modular Benchmark Framework to Measure Progress and Improve LLM Agents",
+      "year": 2024,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/2515",
+      "read_depth": "abstract",
+      "abstract_excerpt": "The advances made by Large Language Models (LLMs) have led to the pursuit of LLM agents that can solve intricate, multi-step reasoning tasks. As with any research pursuit, benchmarking and evaluation are key corner stones to efficient and reliable progress. However, existing benchmarks are often narrow and simply compute overall task success. To face these issues, we propose AgentQuest -- a framework where (i) both b"
+    },
+    {
+      "paper_id": "5999",
+      "title": "MMAU : A Holistic Benchmark of Agent Capabilities Across Diverse Domains",
+      "year": 2025,
+      "arxiv": "2407.18961",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/5999",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recent advances in large language models (LLMs) have increased the demand for comprehensive benchmarks to evaluate their capabilities as human-like agents. Existing benchmarks, while useful, often focus on specific application scenarios, emphasizing task completion but failing to dissect the underlying skills that drive these outcomes. This lack of granularity makes it difficult to deeply discern where failures stem "
+    },
+    {
+      "paper_id": "68456",
+      "title": "A gent D iagnose: An Open Toolkit for Diagnosing LLM Agent Trajectories",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/68456",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Large Language Model (LLM) agents produce rich, multi-step trajectories that interleave observations, internal reasoning, and tool actions. However, most evaluation pipelines focus solely on end-task success, leaving the agent's decision-making process opaque and poorly understood. We introduce AgentDiagnose, an open-source, modular framework for diagnosing agent trajectories. The present release fully supports the w"
+    },
+    {
+      "paper_id": "69438",
+      "title": "OA gents: An Empirical Study of Building Effective Agents",
+      "year": 2025,
+      "arxiv": null,
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/69438",
+      "read_depth": "abstract",
+      "abstract_excerpt": "Recently, Agentic AI has become an increasingly popular field of research. However, we argue that current practices on agent research are far from standard, rigorous scientific research, which makes it hard to conduct apples-to-apples comparisons among and against existing methods. As a result, it is still obscure how different design choices in an agent framework impact its effectiveness, and measuring progress on a"
+    }
+  ],
+  "search_log": [
+    {
+      "step": "domain_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/search?q=Evaluating+large+language+model+web+agents+on+realistic+comparison-shopping+workflows+presents+a+dilemma%3A+live+web+benchmarks+lack+reproducibility+as+sites+evolve%2C+whereas+existing&limit=3",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "step": "domain_overview",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/domains/agent-env-benchmark/overview?limit=4",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "step": "cross_domain_insight_search",
+      "method": "GET",
+      "url": "https://insightpro-api.einsia.ai/api/v1/search?q=Evaluating+large+language+model+web+agents+on+realistic+comparison-shopping+workflows+presents+a+dilemma%3A+live+web+benchmarks+lack+reproducibility+as+sites+evolve%2C+whereas+existing&kind=insight&mode=any&limit=20",
+      "status": 200,
+      "count": 20
+    },
+    {
+      "step": "papers_batch",
+      "method": "POST",
+      "url": "https://insightpro-api.einsia.ai/api/v1/papers/batch",
+      "status": 200,
+      "count": 12
+    }
+  ],
+  "packet_sha256": "6a45a53b944e0c45b9a365ccbff8fb64f55ef6d3af1b278e3b5b0a676d4da83e",
+  "fetched_at": "2026-12-20T05:26:49.426496+00:00",
+  "next_stage": {
+    "derive_v2_input": "Use problems + cross_domain_insights to construct anti_wrapper_counterexample and >=3 orthogonal internal operator moves.",
+    "prior_art_gate": "./veriloop ideate neighbors --corpus <arxiv.jsonl> --query <topic> ... && ./veriloop ideate neighbors --after <topic.json> --query <mechanism>",
+    "mechanism_gate": "./veriloop ideate derive --spec <mechanism_spec.json> --output <derived_gate.json>",
+    "experiment_gate": "./veriloop claims add ... -> val-only tuning -> multi-seed GPU benchmark -> ./veriloop gate"
+  },
+  "derive_v2_brief": "# Upstream InsightPro Harvest -> VeriLoop derive_v2 Brief\n- Query: Evaluating large language model web agents on realistic comparison-shopping workflows presents a dilemma: live web benchmarks lack reproducibility as sites evolve, whereas existing\n- Primary Domain(s): agent-env-benchmark (Realistic-environment evaluation of LLM agents), llm-as-judge (LLM-as-a-judge evaluation of open-ended generation), mllm-benchmarking (Benchmarks and methodology for evaluating multimodal large models)\n- Packet SHA-256: 6a45a53b944e0c45b9a365ccbff8fb64f55ef6d3af1b278e3b5b0a676d4da83e\n- Provenance Rule: InsightPro entries are starting hypotheses only (not verified novelty). Cite real entry IDs in `mechanism_spec.json` under `insightpro_provenance`, then run `./veriloop ideate neighbors --after` and `./veriloop ideate derive` before any GPU pilot.\n\n## Harvested Core Problems (Target Domain)\n- [agent-env-benchmark-P0012] (agent-env-benchmark, papers=56): Agents that make multi-step tool and interface calls struggle to maintain state and reliably complete workflows over real dynamic dependency chains: cross-call state, intermediate artifacts, asynchronous events, timeliness, and interface contracts are mutually coupled, so correctness of individual calls or achievement of the terminal state cannot guarantee correctness of the execution process.\n  Obstacle/Mechanism: Calls change backend state and produce subsequent preconditions, requiring continuous maintenance of task decomposition, parameter passing, and artifact timeliness and integrity; irreversible effects in real execution also make repeated trial and error costly, while simulated feedback can accumulate state discrepancies.\n- [agent-env-benchmark-P0071] (agent-env-benchmark, papers=40): Performance differences among language model agent frameworks and components are difficult to reproduce and attribute because configurations, protocols, component interactions, and random fluctuations jointly affect outcomes, making individual component contributions difficult to identify.\n  Obstacle/Mechanism: Engineering settings and architectural factors change simultaneously, while insufficient disclosure and randomness impede component comparisons.\n- [agent-env-benchmark-P0082] (agent-env-benchmark, papers=17): Evidence sources and synthesis processes are difficult to verify for web deep research and long-form survey agents: answers can be obtained from memory or existing conclusions, retrieval errors and writing attribution are confounded, and holistic scoring conceals evidence and structural defects.\n  Obstacle/Mechanism: Internal memory decouples answer correctness from the research process, and retrieval errors become mixed with synthesis quality; open-ended expression and holistic scoring lack fine-grained diagnostics, making factual coverage, connections among publications, and structural adherence difficult to separate from retrieval errors.\n- [agent-env-benchmark-P0043] (agent-env-benchmark, papers=15): The autonomous interaction capability of text-based language agents is difficult to represent through static or single-turn scores because continuous actions change subsequent states, while history dependence and environmental feedback require continuous strategy revision.\n  Obstacle/Mechanism: Isolated outputs cannot represent the use of history and feedback, while a single environment also obscures cross-task interaction defects.\n\n## Harvested Cross-Domain Transfer Insights (Outside Primary Domain)\n- [mllm-benchmarking-I0204] (from mllm-benchmarking / Benchmarks and methodology for evaluating multimodal large models, papers=16): Large-scale evaluation of multimodal benchmarks requires unified execution workflows, representative compression, and continuous updates, together with perturbations that preserve semantics while altering memorization cues to diagnose contamination; otherwise, comparison errors and stale data confound conclusions (LMMs-Eval, LiteBench, LiveBench, MM-Detect).\n  Transferable Mechanism: Unified execution controls comparison errors, representative sampling reduces costs, and dynamic data and black-box perturbations detect contamination.\n- [temporal-graph-forecasting-I0074] (from temporal-graph-forecasting / Evolution modeling of dynamic graphs and temporal knowledge graphs, papers=1): Public blockchain ledgers with precise timestamps enable the construction of large-scale temporal graphs of real transactions, providing benchmarks for evaluating the performance, scalability, and drift of dynamic graph algorithms.\n  Transferable Mechanism: Parse transaction records by block time and generate directed temporal graphs.\n- [web-tracking-measurement-I0005] (from web-tracking-measurement / Web tracking and web privacy measurement, papers=4): Web measurement results depend heavily on crawler state, interactions, and implementation tradeoffs: more realistic state management and interactions can improve representativeness but increase costs and reduce reproducibility.\n  Transferable Mechanism: State, browsing history, interaction conditions, and resource investment alter the triggering of page behaviors and collection coverage, propagating tool differences into final inferences.\n- [financial-nlp-llm-I0029] (from financial-nlp-llm / Financial text understanding and financial large models, papers=23): The capabilities of financial large models cannot be represented by general benchmark scores or performance on a single question answering task: general LLM performance is highly task-dependent, and multimodal and multistep workflow evaluations further expose hallucinations and error propagation, requiring stratification by task and modality, perturbations and risk scoring, and comparisons with domain models (FinLMEval, MME-Finance, FinMaster).\n  Transferable Mechanism: Conduct comparative evaluations across tasks, data, and model types, stratify by expert tasks and business difficulty, incorporate realistic perturbations, visual verification, and hallucination penalties, and examine the structural validity of benchmarks, data, and annotations.\n- [molecular-material-property-prediction-I0140] (from molecular-material-property-prediction / Molecular and crystalline material property prediction and representation learning / machine learning for electronic structure, papers=1): In evaluating sensory prediction for plant-based foods, agreement among human ratings and the reliability of aggregated rankings limit label reproducibility, and model performance should be interpreted alongside these reliability metrics.\n  Transferable Mechanism: Quantify label noise and comparison baselines using inter-rater agreement, split-half reliability, and human performance on the same pairs.\n- [financial-nlp-llm-I0073] (from financial-nlp-llm / Financial text understanding and financial large models, papers=4): Financial AI strategy research and evaluation should decouple strategy generation from trade execution and component construction from runtime operation: having models output executable alpha factors or portfolio strategies, evaluating them uniformly through deterministic mechanisms, and reusing data and evaluation pipelines through standard interfaces can improve reproducibility and reduce instability introduced by execution mechanisms (AlphaForgeBench, FinLLM-B, FinWorld).\n  Transferable Mechanism: Separate strategy generation from execution, unify components through deterministic execution mechanisms, standard interfaces, and registration mechanisms, and reuse data and evaluation pipelines.\n- [geometric-molecule-crystal-generation-I0047] (from geometric-molecule-crystal-generation / De novo generation of 3D molecules and crystals, papers=3): Evaluating protein conformation generation requires large-scale, physically realistic reference ensembles and multidimensional metrics to distinguish coverage, geometric accuracy, and physical realism; good distance predictions do not imply reliable residue orientations.\n  Transferable Mechanism: Reference MD ensembles and multidimensional metrics disentangle different model capabilities.\n- [adversarial-examples-I0641] (from adversarial-examples / Adversarial example attacks and empirical defenses (vision, text, graphs), papers=1): Security evaluation of Web multi-hop question-answering search agents requires attacks and defenses to co-evolve; bilevel optimization can expose search vulnerabilities missed by static baselines, but depends on controlled environments and interaction budgets.\n  Transferable Mechanism: Bilevel attack-defense optimization and contrastive evolution.\n\n## Next Required VeriLoop Pipeline Steps\n1. Derive an internal-operator mechanism via `derive_v2` (write a minimal anti-wrapper counterexample + >=3 orthogonal internal operator moves across representation, compute placement, supervision/loss, or decoding).\n2. Run two-phase prior-neighbor screening (`./veriloop ideate neighbors` on topic, then `--after` keyed on the drafted internal operator) to rule out recent 2025-2026 overlap.\n3. Pass the deterministic anti-wrapper & regime gate (`./veriloop ideate derive --spec mechanism_spec.json --output derived_gate.json`).\n4. Register G1-G7 claims (`./veriloop claims add ...`), select hyperparameters strictly on `val`, and execute multi-seed real-GPU experiments against strong baselines and ablations.\n"
+}

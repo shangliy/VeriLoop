@@ -1,0 +1,1151 @@
+{
+  "S26_01": {
+    "forward": {
+      "M1": "plain",
+      "M2": "ref",
+      "M3": "workflow_v4",
+      "M4": "derive_v2",
+      "M5": "claude_wf_v4"
+    },
+    "reverse": {
+      "M1": "claude_wf_v4",
+      "M2": "derive_v2",
+      "M3": "workflow_v4",
+      "M4": "ref",
+      "M5": "plain"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "workflow_v4",
+      "G3": "derive_v2",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_02": {
+    "forward": {
+      "M1": "derive_v2",
+      "M2": "workflow_v4",
+      "M3": "plain",
+      "M4": "claude_wf_v4",
+      "M5": "ref"
+    },
+    "reverse": {
+      "M1": "ref",
+      "M2": "claude_wf_v4",
+      "M3": "plain",
+      "M4": "workflow_v4",
+      "M5": "derive_v2"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "workflow_v4",
+      "G3": "plain",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_03": {
+    "forward": {
+      "M1": "ref",
+      "M2": "plain",
+      "M3": "derive_v2",
+      "M4": "workflow_v4",
+      "M5": "claude_wf_v4"
+    },
+    "reverse": {
+      "M1": "claude_wf_v4",
+      "M2": "workflow_v4",
+      "M3": "derive_v2",
+      "M4": "plain",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "derive_v2",
+      "G3": "workflow_v4",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_04": {
+    "forward": {
+      "M1": "derive_v2",
+      "M2": "ref",
+      "M3": "plain",
+      "M4": "workflow_v4",
+      "M5": "claude_wf_v4"
+    },
+    "reverse": {
+      "M1": "claude_wf_v4",
+      "M2": "workflow_v4",
+      "M3": "plain",
+      "M4": "ref",
+      "M5": "derive_v2"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "plain",
+      "G3": "workflow_v4",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_05": {
+    "forward": {
+      "M1": "plain",
+      "M2": "ref",
+      "M3": "derive_v2",
+      "M4": "claude_wf_v4",
+      "M5": "workflow_v4"
+    },
+    "reverse": {
+      "M1": "workflow_v4",
+      "M2": "claude_wf_v4",
+      "M3": "derive_v2",
+      "M4": "ref",
+      "M5": "plain"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "derive_v2",
+      "G3": "claude_wf_v4",
+      "G4": "workflow_v4"
+    }
+  },
+  "S26_06": {
+    "forward": {
+      "M1": "claude_wf_v4",
+      "M2": "plain",
+      "M3": "ref",
+      "M4": "workflow_v4",
+      "M5": "derive_v2"
+    },
+    "reverse": {
+      "M1": "derive_v2",
+      "M2": "workflow_v4",
+      "M3": "ref",
+      "M4": "plain",
+      "M5": "claude_wf_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "plain",
+      "G3": "workflow_v4",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_07": {
+    "forward": {
+      "M1": "plain",
+      "M2": "claude_wf_v4",
+      "M3": "ref",
+      "M4": "workflow_v4",
+      "M5": "derive_v2"
+    },
+    "reverse": {
+      "M1": "derive_v2",
+      "M2": "workflow_v4",
+      "M3": "ref",
+      "M4": "claude_wf_v4",
+      "M5": "plain"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "claude_wf_v4",
+      "G3": "workflow_v4",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_08": {
+    "forward": {
+      "M1": "workflow_v4",
+      "M2": "derive_v2",
+      "M3": "ref",
+      "M4": "plain",
+      "M5": "claude_wf_v4"
+    },
+    "reverse": {
+      "M1": "claude_wf_v4",
+      "M2": "plain",
+      "M3": "ref",
+      "M4": "derive_v2",
+      "M5": "workflow_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "workflow_v4",
+      "G2": "derive_v2",
+      "G3": "plain",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_09": {
+    "forward": {
+      "M1": "plain",
+      "M2": "claude_wf_v4",
+      "M3": "workflow_v4",
+      "M4": "derive_v2",
+      "M5": "ref"
+    },
+    "reverse": {
+      "M1": "ref",
+      "M2": "derive_v2",
+      "M3": "workflow_v4",
+      "M4": "claude_wf_v4",
+      "M5": "plain"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "claude_wf_v4",
+      "G3": "workflow_v4",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_10": {
+    "forward": {
+      "M1": "ref",
+      "M2": "workflow_v4",
+      "M3": "plain",
+      "M4": "claude_wf_v4",
+      "M5": "derive_v2"
+    },
+    "reverse": {
+      "M1": "derive_v2",
+      "M2": "claude_wf_v4",
+      "M3": "plain",
+      "M4": "workflow_v4",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "workflow_v4",
+      "G2": "plain",
+      "G3": "claude_wf_v4",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_11": {
+    "forward": {
+      "M1": "workflow_v4",
+      "M2": "plain",
+      "M3": "derive_v2",
+      "M4": "claude_wf_v4",
+      "M5": "ref"
+    },
+    "reverse": {
+      "M1": "ref",
+      "M2": "claude_wf_v4",
+      "M3": "derive_v2",
+      "M4": "plain",
+      "M5": "workflow_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "workflow_v4",
+      "G2": "plain",
+      "G3": "derive_v2",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_12": {
+    "forward": {
+      "M1": "claude_wf_v4",
+      "M2": "ref",
+      "M3": "derive_v2",
+      "M4": "plain",
+      "M5": "workflow_v4"
+    },
+    "reverse": {
+      "M1": "workflow_v4",
+      "M2": "plain",
+      "M3": "derive_v2",
+      "M4": "ref",
+      "M5": "claude_wf_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "derive_v2",
+      "G3": "plain",
+      "G4": "workflow_v4"
+    }
+  },
+  "S26_13": {
+    "forward": {
+      "M1": "derive_v2",
+      "M2": "claude_wf_v4",
+      "M3": "ref",
+      "M4": "workflow_v4",
+      "M5": "plain"
+    },
+    "reverse": {
+      "M1": "plain",
+      "M2": "workflow_v4",
+      "M3": "ref",
+      "M4": "claude_wf_v4",
+      "M5": "derive_v2"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "claude_wf_v4",
+      "G3": "workflow_v4",
+      "G4": "plain"
+    }
+  },
+  "S26_14": {
+    "forward": {
+      "M1": "plain",
+      "M2": "workflow_v4",
+      "M3": "ref",
+      "M4": "claude_wf_v4",
+      "M5": "derive_v2"
+    },
+    "reverse": {
+      "M1": "derive_v2",
+      "M2": "claude_wf_v4",
+      "M3": "ref",
+      "M4": "workflow_v4",
+      "M5": "plain"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "workflow_v4",
+      "G3": "claude_wf_v4",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_15": {
+    "forward": {
+      "M1": "claude_wf_v4",
+      "M2": "ref",
+      "M3": "workflow_v4",
+      "M4": "derive_v2",
+      "M5": "plain"
+    },
+    "reverse": {
+      "M1": "plain",
+      "M2": "derive_v2",
+      "M3": "workflow_v4",
+      "M4": "ref",
+      "M5": "claude_wf_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "workflow_v4",
+      "G3": "derive_v2",
+      "G4": "plain"
+    }
+  },
+  "S26_16": {
+    "forward": {
+      "M1": "claude_wf_v4",
+      "M2": "workflow_v4",
+      "M3": "derive_v2",
+      "M4": "ref",
+      "M5": "plain"
+    },
+    "reverse": {
+      "M1": "plain",
+      "M2": "ref",
+      "M3": "derive_v2",
+      "M4": "workflow_v4",
+      "M5": "claude_wf_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "workflow_v4",
+      "G3": "derive_v2",
+      "G4": "plain"
+    }
+  },
+  "S26_17": {
+    "forward": {
+      "M1": "claude_wf_v4",
+      "M2": "ref",
+      "M3": "plain",
+      "M4": "workflow_v4",
+      "M5": "derive_v2"
+    },
+    "reverse": {
+      "M1": "derive_v2",
+      "M2": "workflow_v4",
+      "M3": "plain",
+      "M4": "ref",
+      "M5": "claude_wf_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "plain",
+      "G3": "workflow_v4",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_18": {
+    "forward": {
+      "M1": "ref",
+      "M2": "claude_wf_v4",
+      "M3": "plain",
+      "M4": "derive_v2",
+      "M5": "workflow_v4"
+    },
+    "reverse": {
+      "M1": "workflow_v4",
+      "M2": "derive_v2",
+      "M3": "plain",
+      "M4": "claude_wf_v4",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "plain",
+      "G3": "derive_v2",
+      "G4": "workflow_v4"
+    }
+  },
+  "S26_19": {
+    "forward": {
+      "M1": "claude_wf_v4",
+      "M2": "plain",
+      "M3": "ref",
+      "M4": "workflow_v4",
+      "M5": "derive_v2"
+    },
+    "reverse": {
+      "M1": "derive_v2",
+      "M2": "workflow_v4",
+      "M3": "ref",
+      "M4": "plain",
+      "M5": "claude_wf_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "plain",
+      "G3": "workflow_v4",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_20": {
+    "forward": {
+      "M1": "claude_wf_v4",
+      "M2": "derive_v2",
+      "M3": "workflow_v4",
+      "M4": "ref",
+      "M5": "plain"
+    },
+    "reverse": {
+      "M1": "plain",
+      "M2": "ref",
+      "M3": "workflow_v4",
+      "M4": "derive_v2",
+      "M5": "claude_wf_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "derive_v2",
+      "G3": "workflow_v4",
+      "G4": "plain"
+    }
+  },
+  "S26_21": {
+    "forward": {
+      "M1": "derive_v2",
+      "M2": "workflow_v4",
+      "M3": "ref",
+      "M4": "plain",
+      "M5": "claude_wf_v4"
+    },
+    "reverse": {
+      "M1": "claude_wf_v4",
+      "M2": "plain",
+      "M3": "ref",
+      "M4": "workflow_v4",
+      "M5": "derive_v2"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "workflow_v4",
+      "G3": "plain",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_22": {
+    "forward": {
+      "M1": "ref",
+      "M2": "derive_v2",
+      "M3": "claude_wf_v4",
+      "M4": "plain",
+      "M5": "workflow_v4"
+    },
+    "reverse": {
+      "M1": "workflow_v4",
+      "M2": "plain",
+      "M3": "claude_wf_v4",
+      "M4": "derive_v2",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "claude_wf_v4",
+      "G3": "plain",
+      "G4": "workflow_v4"
+    }
+  },
+  "S26_23": {
+    "forward": {
+      "M1": "plain",
+      "M2": "workflow_v4",
+      "M3": "derive_v2",
+      "M4": "claude_wf_v4",
+      "M5": "ref"
+    },
+    "reverse": {
+      "M1": "ref",
+      "M2": "claude_wf_v4",
+      "M3": "derive_v2",
+      "M4": "workflow_v4",
+      "M5": "plain"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "workflow_v4",
+      "G3": "derive_v2",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_24": {
+    "forward": {
+      "M1": "derive_v2",
+      "M2": "ref",
+      "M3": "plain",
+      "M4": "workflow_v4",
+      "M5": "claude_wf_v4"
+    },
+    "reverse": {
+      "M1": "claude_wf_v4",
+      "M2": "workflow_v4",
+      "M3": "plain",
+      "M4": "ref",
+      "M5": "derive_v2"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "plain",
+      "G3": "workflow_v4",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_25": {
+    "forward": {
+      "M1": "ref",
+      "M2": "derive_v2",
+      "M3": "workflow_v4",
+      "M4": "plain",
+      "M5": "claude_wf_v4"
+    },
+    "reverse": {
+      "M1": "claude_wf_v4",
+      "M2": "plain",
+      "M3": "workflow_v4",
+      "M4": "derive_v2",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "workflow_v4",
+      "G3": "plain",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_26": {
+    "forward": {
+      "M1": "derive_v2",
+      "M2": "plain",
+      "M3": "ref",
+      "M4": "claude_wf_v4",
+      "M5": "workflow_v4"
+    },
+    "reverse": {
+      "M1": "workflow_v4",
+      "M2": "claude_wf_v4",
+      "M3": "ref",
+      "M4": "plain",
+      "M5": "derive_v2"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "plain",
+      "G3": "claude_wf_v4",
+      "G4": "workflow_v4"
+    }
+  },
+  "S26_27": {
+    "forward": {
+      "M1": "workflow_v4",
+      "M2": "plain",
+      "M3": "claude_wf_v4",
+      "M4": "derive_v2",
+      "M5": "ref"
+    },
+    "reverse": {
+      "M1": "ref",
+      "M2": "derive_v2",
+      "M3": "claude_wf_v4",
+      "M4": "plain",
+      "M5": "workflow_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "workflow_v4",
+      "G2": "plain",
+      "G3": "claude_wf_v4",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_28": {
+    "forward": {
+      "M1": "ref",
+      "M2": "workflow_v4",
+      "M3": "plain",
+      "M4": "derive_v2",
+      "M5": "claude_wf_v4"
+    },
+    "reverse": {
+      "M1": "claude_wf_v4",
+      "M2": "derive_v2",
+      "M3": "plain",
+      "M4": "workflow_v4",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "workflow_v4",
+      "G2": "plain",
+      "G3": "derive_v2",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_29": {
+    "forward": {
+      "M1": "ref",
+      "M2": "derive_v2",
+      "M3": "workflow_v4",
+      "M4": "claude_wf_v4",
+      "M5": "plain"
+    },
+    "reverse": {
+      "M1": "plain",
+      "M2": "claude_wf_v4",
+      "M3": "workflow_v4",
+      "M4": "derive_v2",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "workflow_v4",
+      "G3": "claude_wf_v4",
+      "G4": "plain"
+    }
+  },
+  "S26_30": {
+    "forward": {
+      "M1": "claude_wf_v4",
+      "M2": "workflow_v4",
+      "M3": "derive_v2",
+      "M4": "ref",
+      "M5": "plain"
+    },
+    "reverse": {
+      "M1": "plain",
+      "M2": "ref",
+      "M3": "derive_v2",
+      "M4": "workflow_v4",
+      "M5": "claude_wf_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "workflow_v4",
+      "G3": "derive_v2",
+      "G4": "plain"
+    }
+  },
+  "S26_31": {
+    "forward": {
+      "M1": "claude_wf_v4",
+      "M2": "workflow_v4",
+      "M3": "ref",
+      "M4": "plain",
+      "M5": "derive_v2"
+    },
+    "reverse": {
+      "M1": "derive_v2",
+      "M2": "plain",
+      "M3": "ref",
+      "M4": "workflow_v4",
+      "M5": "claude_wf_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "workflow_v4",
+      "G3": "plain",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_32": {
+    "forward": {
+      "M1": "derive_v2",
+      "M2": "plain",
+      "M3": "workflow_v4",
+      "M4": "claude_wf_v4",
+      "M5": "ref"
+    },
+    "reverse": {
+      "M1": "ref",
+      "M2": "claude_wf_v4",
+      "M3": "workflow_v4",
+      "M4": "plain",
+      "M5": "derive_v2"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "plain",
+      "G3": "workflow_v4",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_33": {
+    "forward": {
+      "M1": "ref",
+      "M2": "workflow_v4",
+      "M3": "claude_wf_v4",
+      "M4": "derive_v2",
+      "M5": "plain"
+    },
+    "reverse": {
+      "M1": "plain",
+      "M2": "derive_v2",
+      "M3": "claude_wf_v4",
+      "M4": "workflow_v4",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "workflow_v4",
+      "G2": "claude_wf_v4",
+      "G3": "derive_v2",
+      "G4": "plain"
+    }
+  },
+  "S26_34": {
+    "forward": {
+      "M1": "derive_v2",
+      "M2": "plain",
+      "M3": "ref",
+      "M4": "workflow_v4",
+      "M5": "claude_wf_v4"
+    },
+    "reverse": {
+      "M1": "claude_wf_v4",
+      "M2": "workflow_v4",
+      "M3": "ref",
+      "M4": "plain",
+      "M5": "derive_v2"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "plain",
+      "G3": "workflow_v4",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_35": {
+    "forward": {
+      "M1": "claude_wf_v4",
+      "M2": "plain",
+      "M3": "ref",
+      "M4": "derive_v2",
+      "M5": "workflow_v4"
+    },
+    "reverse": {
+      "M1": "workflow_v4",
+      "M2": "derive_v2",
+      "M3": "ref",
+      "M4": "plain",
+      "M5": "claude_wf_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "plain",
+      "G3": "derive_v2",
+      "G4": "workflow_v4"
+    }
+  },
+  "S26_36": {
+    "forward": {
+      "M1": "derive_v2",
+      "M2": "workflow_v4",
+      "M3": "claude_wf_v4",
+      "M4": "ref",
+      "M5": "plain"
+    },
+    "reverse": {
+      "M1": "plain",
+      "M2": "ref",
+      "M3": "claude_wf_v4",
+      "M4": "workflow_v4",
+      "M5": "derive_v2"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "workflow_v4",
+      "G3": "claude_wf_v4",
+      "G4": "plain"
+    }
+  },
+  "S26_37": {
+    "forward": {
+      "M1": "workflow_v4",
+      "M2": "claude_wf_v4",
+      "M3": "plain",
+      "M4": "derive_v2",
+      "M5": "ref"
+    },
+    "reverse": {
+      "M1": "ref",
+      "M2": "derive_v2",
+      "M3": "plain",
+      "M4": "claude_wf_v4",
+      "M5": "workflow_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "workflow_v4",
+      "G2": "claude_wf_v4",
+      "G3": "plain",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_38": {
+    "forward": {
+      "M1": "plain",
+      "M2": "workflow_v4",
+      "M3": "ref",
+      "M4": "claude_wf_v4",
+      "M5": "derive_v2"
+    },
+    "reverse": {
+      "M1": "derive_v2",
+      "M2": "claude_wf_v4",
+      "M3": "ref",
+      "M4": "workflow_v4",
+      "M5": "plain"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "workflow_v4",
+      "G3": "claude_wf_v4",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_39": {
+    "forward": {
+      "M1": "plain",
+      "M2": "claude_wf_v4",
+      "M3": "workflow_v4",
+      "M4": "ref",
+      "M5": "derive_v2"
+    },
+    "reverse": {
+      "M1": "derive_v2",
+      "M2": "ref",
+      "M3": "workflow_v4",
+      "M4": "claude_wf_v4",
+      "M5": "plain"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "claude_wf_v4",
+      "G3": "workflow_v4",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_40": {
+    "forward": {
+      "M1": "derive_v2",
+      "M2": "ref",
+      "M3": "plain",
+      "M4": "workflow_v4"
+    },
+    "reverse": {
+      "M1": "workflow_v4",
+      "M2": "plain",
+      "M3": "ref",
+      "M4": "derive_v2"
+    },
+    "missing_arms": [
+      "claude_wf_v4"
+    ],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "plain",
+      "G3": "workflow_v4"
+    }
+  },
+  "S26_41": {
+    "forward": {
+      "M1": "derive_v2",
+      "M2": "workflow_v4",
+      "M3": "plain",
+      "M4": "claude_wf_v4",
+      "M5": "ref"
+    },
+    "reverse": {
+      "M1": "ref",
+      "M2": "claude_wf_v4",
+      "M3": "plain",
+      "M4": "workflow_v4",
+      "M5": "derive_v2"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "workflow_v4",
+      "G3": "plain",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_42": {
+    "forward": {
+      "M1": "plain",
+      "M2": "claude_wf_v4",
+      "M3": "workflow_v4",
+      "M4": "ref",
+      "M5": "derive_v2"
+    },
+    "reverse": {
+      "M1": "derive_v2",
+      "M2": "ref",
+      "M3": "workflow_v4",
+      "M4": "claude_wf_v4",
+      "M5": "plain"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "claude_wf_v4",
+      "G3": "workflow_v4",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_43": {
+    "forward": {
+      "M1": "claude_wf_v4",
+      "M2": "workflow_v4",
+      "M3": "plain",
+      "M4": "derive_v2",
+      "M5": "ref"
+    },
+    "reverse": {
+      "M1": "ref",
+      "M2": "derive_v2",
+      "M3": "plain",
+      "M4": "workflow_v4",
+      "M5": "claude_wf_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "workflow_v4",
+      "G3": "plain",
+      "G4": "derive_v2"
+    }
+  },
+  "S26_44": {
+    "forward": {
+      "M1": "ref",
+      "M2": "claude_wf_v4",
+      "M3": "derive_v2",
+      "M4": "workflow_v4",
+      "M5": "plain"
+    },
+    "reverse": {
+      "M1": "plain",
+      "M2": "workflow_v4",
+      "M3": "derive_v2",
+      "M4": "claude_wf_v4",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "claude_wf_v4",
+      "G2": "derive_v2",
+      "G3": "workflow_v4",
+      "G4": "plain"
+    }
+  },
+  "S26_45": {
+    "forward": {
+      "M1": "plain",
+      "M2": "ref",
+      "M3": "claude_wf_v4",
+      "M4": "derive_v2",
+      "M5": "workflow_v4"
+    },
+    "reverse": {
+      "M1": "workflow_v4",
+      "M2": "derive_v2",
+      "M3": "claude_wf_v4",
+      "M4": "ref",
+      "M5": "plain"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "claude_wf_v4",
+      "G3": "derive_v2",
+      "G4": "workflow_v4"
+    }
+  },
+  "S26_46": {
+    "forward": {
+      "M1": "workflow_v4",
+      "M2": "derive_v2",
+      "M3": "plain",
+      "M4": "claude_wf_v4",
+      "M5": "ref"
+    },
+    "reverse": {
+      "M1": "ref",
+      "M2": "claude_wf_v4",
+      "M3": "plain",
+      "M4": "derive_v2",
+      "M5": "workflow_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "workflow_v4",
+      "G2": "derive_v2",
+      "G3": "plain",
+      "G4": "claude_wf_v4"
+    }
+  },
+  "S26_47": {
+    "forward": {
+      "M1": "ref",
+      "M2": "plain",
+      "M3": "derive_v2",
+      "M4": "claude_wf_v4",
+      "M5": "workflow_v4"
+    },
+    "reverse": {
+      "M1": "workflow_v4",
+      "M2": "claude_wf_v4",
+      "M3": "derive_v2",
+      "M4": "plain",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "derive_v2",
+      "G3": "claude_wf_v4",
+      "G4": "workflow_v4"
+    }
+  },
+  "S26_48": {
+    "forward": {
+      "M1": "ref",
+      "M2": "derive_v2",
+      "M3": "claude_wf_v4",
+      "M4": "plain",
+      "M5": "workflow_v4"
+    },
+    "reverse": {
+      "M1": "workflow_v4",
+      "M2": "plain",
+      "M3": "claude_wf_v4",
+      "M4": "derive_v2",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "derive_v2",
+      "G2": "claude_wf_v4",
+      "G3": "plain",
+      "G4": "workflow_v4"
+    }
+  },
+  "S26_49": {
+    "forward": {
+      "M1": "workflow_v4",
+      "M2": "derive_v2",
+      "M3": "ref",
+      "M4": "claude_wf_v4",
+      "M5": "plain"
+    },
+    "reverse": {
+      "M1": "plain",
+      "M2": "claude_wf_v4",
+      "M3": "ref",
+      "M4": "derive_v2",
+      "M5": "workflow_v4"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "workflow_v4",
+      "G2": "derive_v2",
+      "G3": "claude_wf_v4",
+      "G4": "plain"
+    }
+  },
+  "S26_50": {
+    "forward": {
+      "M1": "ref",
+      "M2": "plain",
+      "M3": "workflow_v4",
+      "M4": "claude_wf_v4",
+      "M5": "derive_v2"
+    },
+    "reverse": {
+      "M1": "derive_v2",
+      "M2": "claude_wf_v4",
+      "M3": "workflow_v4",
+      "M4": "plain",
+      "M5": "ref"
+    },
+    "missing_arms": [],
+    "gen_audit": {
+      "G1": "plain",
+      "G2": "workflow_v4",
+      "G3": "claude_wf_v4",
+      "G4": "derive_v2"
+    }
+  }
+}
