@@ -15,9 +15,29 @@ AXES = (
     "compute_placement_shift",
     "supervision_loss_rewrite",
     "decoding_index_rewrite",
+    "asymmetric_train_offline_bridge",
+    "problem_reduction_isomorphism",
+    "timing_boundary_shift",
+)
+
+REGIMES = (
+    "trainable",
+    "training_free_whitebox",
+    "training_free_blackbox",
+    "empirical_evaluation",
 )
 
 COST_DELTAS = ("lower", "equal", "higher")
+
+TRAINING_PATTERNS = (
+    re.compile(r"\b(fine[- ]?tun|lora|backprop|gradient|retrain|sft|rlhf|grpo|distill)\b", re.I),
+    re.compile(r"(微调|低秩适配|反向传播|反传|重训|强化学习|蒸馏训练|参数更新)"),
+)
+
+WHITEBOX_PATTERNS = (
+    re.compile(r"\b(hidden state|kv cache|attention head|logit|intermediate layer|probe)\b", re.I),
+    re.compile(r"(隐态|中间层|对数几率|logits|注意力头|键值缓存|探针)"),
+)
 
 WRAPPER_PATTERNS = (
     re.compile(r"\b(post[- ]?hoc|wrapper|reweight|filter|gate|selector|router|threshold|stopping rule)\b", re.I),
@@ -129,6 +149,41 @@ def derive(spec):
     mech_class = classify_operator(mechanism + " " + chosen["internal_operator"])
     findings = []
 
+    regime = spec.get("deployment_regime")
+    if regime is not None:
+        if regime not in REGIMES:
+            raise ValueError(f"deployment_regime must be one of {list(REGIMES)}")
+        combined_text = mechanism + " " + chosen["internal_operator"]
+        if regime in ("training_free_whitebox", "training_free_blackbox") and _has_any(
+            combined_text, TRAINING_PATTERNS
+        ):
+            findings.append(
+                dict(
+                    code="REGIME_TRAINING_VIOLATION",
+                    detail=f"Task deployment_regime={regime} forbids training/fine-tuning/backprop operations.",
+                )
+            )
+        if regime == "training_free_blackbox" and _has_any(combined_text, WHITEBOX_PATTERNS):
+            findings.append(
+                dict(
+                    code="REGIME_WHITEBOX_VIOLATION",
+                    detail="Task deployment_regime=training_free_blackbox forbids hidden-state/logit/layer internal access.",
+                )
+            )
+
+    first_order = spec.get("first_order_rewrite")
+    if first_order is not None:
+        if not isinstance(first_order, str) or not first_order.strip():
+            raise ValueError("first_order_rewrite must be a non-empty string when provided")
+        second_bottleneck = spec.get("second_order_bottleneck")
+        if not isinstance(second_bottleneck, str) or not second_bottleneck.strip():
+            findings.append(
+                dict(
+                    code="MISSING_SECOND_ORDER_BOTTLENECK",
+                    detail="first_order_rewrite declared without second_order_bottleneck explaining why the obvious rewrite still hits a ceiling.",
+                )
+            )
+
     if not chosen["breaks_counterexample"]:
         findings.append(
             dict(
@@ -181,6 +236,7 @@ def derive(spec):
         operator_moves=parsed_moves,
         selected_axis=selected_axis,
         selected_operator_class=mech_class,
+        deployment_regime=regime,
         mechanism=mechanism,
         cheapest_rival=cheapest_rival,
         distinguishing_prediction=prediction,

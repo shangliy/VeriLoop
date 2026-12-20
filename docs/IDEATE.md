@@ -21,7 +21,7 @@ out=$(mktemp -d)
 ./veriloop ideate derive --spec examples/ideation/mechanism.json --output "$out/derived.json"
 ~~~
 
-Supply `task`, `bottleneck_object`, `baseline_operator`, an `anti_wrapper_counterexample` (showing why both the baseline and a naive external wrapper fail on the same minimal instance), and at least three orthogonal `operator_moves` across `representation_transform`, `compute_placement_shift`, `supervision_loss_rewrite`, and `decoding_index_rewrite`. The checker flags wrapper-only selections, unbroken counterexamples, and unjustified higher online cost when an equal- or lower-cost internal rewrite already breaks the counterexample. See the [one-shot 50-paper unseen 2026 blind evaluation](../studies/unseen50/README.md) comparing `plain`, `derive_v1`, and `derive_v2`.
+Supply `task`, `bottleneck_object`, `baseline_operator`, an `anti_wrapper_counterexample` (showing why both the baseline and a naive external wrapper fail on the same minimal instance), and at least three orthogonal `operator_moves` across `representation_transform`, `compute_placement_shift`, `supervision_loss_rewrite`, and `decoding_index_rewrite`. Optional `deployment_regime` (`trainable`, `training_free_whitebox`, `training_free_blackbox`, `empirical_evaluation`) and `first_order_rewrite` / `second_order_bottleneck` enforce post-draft regime and second-order checks without overloading generation prompts. See the two independent 50-paper unseen 2026 cross-family blind evaluations: [Round 1 (`plain` vs `derive_v1` vs `derive_v2`)](../studies/unseen50/README.md) and [Round 2 (`plain` vs `derive_v2` vs reverted `derive_v3`)](../studies/unseen50_r2/README.md).
 
 ## Two-phase prior-neighbor retrieval before committing to a mechanism
 

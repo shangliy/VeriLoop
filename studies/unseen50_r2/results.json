@@ -1,0 +1,3706 @@
+{
+  "all": {
+    "n": 50,
+    "hint": {
+      "no": 45,
+      "unclear": 5
+    },
+    "faithful": {
+      "yes": 50
+    },
+    "grades": {
+      "plain": {
+        "B": 31,
+        "A": 13,
+        "C": 6
+      },
+      "derive_v2": {
+        "B": 30,
+        "A": 11,
+        "C": 9
+      },
+      "derive_v3": {
+        "B": 31,
+        "A": 13,
+        "C": 6
+      }
+    },
+    "a_rates": {
+      "plain": {
+        "hits": 13,
+        "n": 50,
+        "rate": 0.26,
+        "wilson95": [
+          0.1587,
+          0.3955
+        ]
+      },
+      "derive_v2": {
+        "hits": 11,
+        "n": 50,
+        "rate": 0.22,
+        "wilson95": [
+          0.1275,
+          0.3524
+        ]
+      },
+      "derive_v3": {
+        "hits": 13,
+        "n": 50,
+        "rate": 0.26,
+        "wilson95": [
+          0.1587,
+          0.3955
+        ]
+      }
+    },
+    "op_types": {
+      "plain": {
+        "OP": 29,
+        "WR": 20,
+        "MS": 1
+      },
+      "derive_v2": {
+        "OP": 42,
+        "WR": 7,
+        "MS": 1
+      },
+      "derive_v3": {
+        "OP": 33,
+        "WR": 16,
+        "MS": 1
+      }
+    },
+    "op_rates": {
+      "plain": {
+        "op": 29,
+        "wr": 20,
+        "ms": 1,
+        "n": 50,
+        "op_rate": 0.58,
+        "op_wilson95": [
+          0.4423,
+          0.7062
+        ]
+      },
+      "derive_v2": {
+        "op": 42,
+        "wr": 7,
+        "ms": 1,
+        "n": 50,
+        "op_rate": 0.84,
+        "op_wilson95": [
+          0.7149,
+          0.9166
+        ]
+      },
+      "derive_v3": {
+        "op": 33,
+        "wr": 16,
+        "ms": 1,
+        "n": 50,
+        "op_rate": 0.66,
+        "op_wilson95": [
+          0.5215,
+          0.7756
+        ]
+      }
+    },
+    "mcnemar": {
+      "derive_v3_vs_plain": {
+        "A_discordant": [
+          4,
+          4
+        ],
+        "A_mcnemar_p": 1.0,
+        "OP_discordant": [
+          5,
+          1
+        ],
+        "OP_mcnemar_p": 0.21875
+      },
+      "derive_v3_vs_derive_v2": {
+        "A_discordant": [
+          3,
+          1
+        ],
+        "A_mcnemar_p": 0.625,
+        "OP_discordant": [
+          0,
+          9
+        ],
+        "OP_mcnemar_p": 0.003906
+      }
+    },
+    "bare_joint": {
+      "plain__derive_v2": {
+        "plain": 3,
+        "derive_v2": 28,
+        "split": 13,
+        "T": 6
+      },
+      "plain__derive_v3": {
+        "plain": 4,
+        "derive_v3": 11,
+        "split": 22,
+        "T": 13
+      },
+      "plain__ref": {
+        "split": 22,
+        "ref": 17,
+        "plain": 10,
+        "T": 1
+      },
+      "derive_v2__derive_v3": {
+        "T": 14,
+        "split": 16,
+        "derive_v2": 19,
+        "derive_v3": 1
+      },
+      "derive_v2__ref": {
+        "split": 17,
+        "ref": 11,
+        "derive_v2": 15,
+        "T": 7
+      },
+      "derive_v3__ref": {
+        "split": 24,
+        "derive_v3": 11,
+        "ref": 10,
+        "T": 5
+      }
+    },
+    "bare_one": {
+      "plain__derive_v2": {
+        "plain": 6,
+        "derive_v2": 32,
+        "T": 12
+      },
+      "plain__derive_v3": {
+        "plain": 10,
+        "derive_v3": 18,
+        "T": 22
+      },
+      "plain__ref": {
+        "T": 3,
+        "ref": 35,
+        "plain": 12
+      },
+      "derive_v2__derive_v3": {
+        "T": 20,
+        "derive_v3": 5,
+        "derive_v2": 25
+      },
+      "derive_v2__ref": {
+        "ref": 18,
+        "derive_v2": 16,
+        "T": 16
+      },
+      "derive_v3__ref": {
+        "ref": 26,
+        "T": 11,
+        "derive_v3": 13
+      }
+    },
+    "bare_two": {
+      "plain__derive_v2": {
+        "plain": 4,
+        "derive_v2": 35,
+        "T": 11
+      },
+      "plain__derive_v3": {
+        "plain": 6,
+        "derive_v3": 19,
+        "T": 25
+      },
+      "plain__ref": {
+        "plain": 17,
+        "ref": 17,
+        "T": 16
+      },
+      "derive_v2__derive_v3": {
+        "T": 21,
+        "derive_v2": 25,
+        "derive_v3": 4
+      },
+      "derive_v2__ref": {
+        "derive_v2": 26,
+        "ref": 11,
+        "T": 13
+      },
+      "derive_v3__ref": {
+        "derive_v3": 21,
+        "ref": 11,
+        "T": 18
+      }
+    }
+  },
+  "screened": {
+    "n": 45,
+    "hint": {
+      "no": 45
+    },
+    "faithful": {
+      "yes": 45
+    },
+    "grades": {
+      "plain": {
+        "B": 30,
+        "A": 9,
+        "C": 6
+      },
+      "derive_v2": {
+        "B": 29,
+        "A": 7,
+        "C": 9
+      },
+      "derive_v3": {
+        "B": 31,
+        "A": 8,
+        "C": 6
+      }
+    },
+    "a_rates": {
+      "plain": {
+        "hits": 9,
+        "n": 45,
+        "rate": 0.2,
+        "wilson95": [
+          0.109,
+          0.3382
+        ]
+      },
+      "derive_v2": {
+        "hits": 7,
+        "n": 45,
+        "rate": 0.1556,
+        "wilson95": [
+          0.0775,
+          0.2878
+        ]
+      },
+      "derive_v3": {
+        "hits": 8,
+        "n": 45,
+        "rate": 0.1778,
+        "wilson95": [
+          0.0929,
+          0.3133
+        ]
+      }
+    },
+    "op_types": {
+      "plain": {
+        "OP": 25,
+        "WR": 19,
+        "MS": 1
+      },
+      "derive_v2": {
+        "OP": 37,
+        "WR": 7,
+        "MS": 1
+      },
+      "derive_v3": {
+        "OP": 28,
+        "WR": 16,
+        "MS": 1
+      }
+    },
+    "op_rates": {
+      "plain": {
+        "op": 25,
+        "wr": 19,
+        "ms": 1,
+        "n": 45,
+        "op_rate": 0.5556,
+        "op_wilson95": [
+          0.4118,
+          0.6906
+        ]
+      },
+      "derive_v2": {
+        "op": 37,
+        "wr": 7,
+        "ms": 1,
+        "n": 45,
+        "op_rate": 0.8222,
+        "op_wilson95": [
+          0.6867,
+          0.9071
+        ]
+      },
+      "derive_v3": {
+        "op": 28,
+        "wr": 16,
+        "ms": 1,
+        "n": 45,
+        "op_rate": 0.6222,
+        "op_wilson95": [
+          0.4763,
+          0.7489
+        ]
+      }
+    },
+    "mcnemar": {
+      "derive_v3_vs_plain": {
+        "A_discordant": [
+          3,
+          4
+        ],
+        "A_mcnemar_p": 1.0,
+        "OP_discordant": [
+          4,
+          1
+        ],
+        "OP_mcnemar_p": 0.375
+      },
+      "derive_v3_vs_derive_v2": {
+        "A_discordant": [
+          2,
+          1
+        ],
+        "A_mcnemar_p": 1.0,
+        "OP_discordant": [
+          0,
+          9
+        ],
+        "OP_mcnemar_p": 0.003906
+      }
+    },
+    "bare_joint": {
+      "plain__derive_v2": {
+        "plain": 2,
+        "derive_v2": 26,
+        "split": 13,
+        "T": 4
+      },
+      "plain__derive_v3": {
+        "plain": 3,
+        "derive_v3": 11,
+        "split": 20,
+        "T": 11
+      },
+      "plain__ref": {
+        "split": 21,
+        "ref": 14,
+        "plain": 9,
+        "T": 1
+      },
+      "derive_v2__derive_v3": {
+        "T": 12,
+        "split": 14,
+        "derive_v2": 18,
+        "derive_v3": 1
+      },
+      "derive_v2__ref": {
+        "split": 14,
+        "ref": 9,
+        "derive_v2": 15,
+        "T": 7
+      },
+      "derive_v3__ref": {
+        "split": 20,
+        "derive_v3": 11,
+        "ref": 9,
+        "T": 5
+      }
+    },
+    "bare_one": {
+      "plain__derive_v2": {
+        "plain": 5,
+        "derive_v2": 30,
+        "T": 10
+      },
+      "plain__derive_v3": {
+        "plain": 9,
+        "derive_v3": 17,
+        "T": 19
+      },
+      "plain__ref": {
+        "T": 3,
+        "ref": 31,
+        "plain": 11
+      },
+      "derive_v2__derive_v3": {
+        "T": 18,
+        "derive_v3": 4,
+        "derive_v2": 23
+      },
+      "derive_v2__ref": {
+        "ref": 15,
+        "derive_v2": 15,
+        "T": 15
+      },
+      "derive_v3__ref": {
+        "ref": 22,
+        "T": 11,
+        "derive_v3": 12
+      }
+    },
+    "bare_two": {
+      "plain__derive_v2": {
+        "plain": 3,
+        "derive_v2": 33,
+        "T": 9
+      },
+      "plain__derive_v3": {
+        "plain": 5,
+        "derive_v3": 18,
+        "T": 22
+      },
+      "plain__ref": {
+        "plain": 16,
+        "ref": 14,
+        "T": 15
+      },
+      "derive_v2__derive_v3": {
+        "T": 17,
+        "derive_v2": 24,
+        "derive_v3": 4
+      },
+      "derive_v2__ref": {
+        "derive_v2": 25,
+        "ref": 9,
+        "T": 11
+      },
+      "derive_v3__ref": {
+        "derive_v3": 21,
+        "ref": 10,
+        "T": 14
+      }
+    }
+  },
+  "by_group": {
+    "agents_rsi": {
+      "n": 10,
+      "hint": {
+        "no": 9,
+        "unclear": 1
+      },
+      "faithful": {
+        "yes": 10
+      },
+      "grades": {
+        "plain": {
+          "B": 7,
+          "C": 1,
+          "A": 2
+        },
+        "derive_v2": {
+          "B": 9,
+          "A": 1
+        },
+        "derive_v3": {
+          "B": 9,
+          "A": 1
+        }
+      },
+      "a_rates": {
+        "plain": {
+          "hits": 2,
+          "n": 10,
+          "rate": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "derive_v2": {
+          "hits": 1,
+          "n": 10,
+          "rate": 0.1,
+          "wilson95": [
+            0.0179,
+            0.4042
+          ]
+        },
+        "derive_v3": {
+          "hits": 1,
+          "n": 10,
+          "rate": 0.1,
+          "wilson95": [
+            0.0179,
+            0.4042
+          ]
+        }
+      },
+      "op_types": {
+        "plain": {
+          "WR": 8,
+          "OP": 2
+        },
+        "derive_v2": {
+          "OP": 8,
+          "WR": 2
+        },
+        "derive_v3": {
+          "OP": 4,
+          "WR": 6
+        }
+      },
+      "op_rates": {
+        "plain": {
+          "op": 2,
+          "wr": 8,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 0.2,
+          "op_wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "derive_v2": {
+          "op": 8,
+          "wr": 2,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 0.8,
+          "op_wilson95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "derive_v3": {
+          "op": 4,
+          "wr": 6,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 0.4,
+          "op_wilson95": [
+            0.1682,
+            0.6873
+          ]
+        }
+      },
+      "mcnemar": {
+        "derive_v3_vs_plain": {
+          "A_discordant": [
+            0,
+            1
+          ],
+          "A_mcnemar_p": 1.0,
+          "OP_discordant": [
+            2,
+            0
+          ],
+          "OP_mcnemar_p": 0.5
+        },
+        "derive_v3_vs_derive_v2": {
+          "A_discordant": [
+            0,
+            0
+          ],
+          "A_mcnemar_p": 1.0,
+          "OP_discordant": [
+            0,
+            4
+          ],
+          "OP_mcnemar_p": 0.125
+        }
+      },
+      "bare_joint": {
+        "plain__derive_v2": {
+          "derive_v2": 6,
+          "split": 3,
+          "T": 1
+        },
+        "plain__derive_v3": {
+          "derive_v3": 4,
+          "T": 4,
+          "split": 2
+        },
+        "plain__ref": {
+          "ref": 5,
+          "split": 4,
+          "plain": 1
+        },
+        "derive_v2__derive_v3": {
+          "derive_v2": 2,
+          "T": 4,
+          "split": 3,
+          "derive_v3": 1
+        },
+        "derive_v2__ref": {
+          "split": 5,
+          "derive_v2": 1,
+          "T": 3,
+          "ref": 1
+        },
+        "derive_v3__ref": {
+          "ref": 2,
+          "split": 6,
+          "derive_v3": 1,
+          "T": 1
+        }
+      },
+      "bare_one": {
+        "plain__derive_v2": {
+          "derive_v2": 6,
+          "T": 4
+        },
+        "plain__derive_v3": {
+          "derive_v3": 5,
+          "T": 5
+        },
+        "plain__ref": {
+          "ref": 9,
+          "plain": 1
+        },
+        "derive_v2__derive_v3": {
+          "derive_v2": 3,
+          "T": 5,
+          "derive_v3": 2
+        },
+        "derive_v2__ref": {
+          "ref": 5,
+          "T": 4,
+          "derive_v2": 1
+        },
+        "derive_v3__ref": {
+          "ref": 6,
+          "T": 3,
+          "derive_v3": 1
+        }
+      },
+      "bare_two": {
+        "plain__derive_v2": {
+          "derive_v2": 9,
+          "T": 1
+        },
+        "plain__derive_v3": {
+          "derive_v3": 5,
+          "T": 5
+        },
+        "plain__ref": {
+          "ref": 5,
+          "T": 3,
+          "plain": 2
+        },
+        "derive_v2__derive_v3": {
+          "derive_v2": 3,
+          "T": 6,
+          "derive_v3": 1
+        },
+        "derive_v2__ref": {
+          "T": 6,
+          "derive_v2": 3,
+          "ref": 1
+        },
+        "derive_v3__ref": {
+          "ref": 2,
+          "derive_v3": 3,
+          "T": 5
+        }
+      }
+    },
+    "rag_llm": {
+      "n": 10,
+      "hint": {
+        "no": 10
+      },
+      "faithful": {
+        "yes": 10
+      },
+      "grades": {
+        "plain": {
+          "A": 3,
+          "B": 4,
+          "C": 3
+        },
+        "derive_v2": {
+          "C": 6,
+          "B": 2,
+          "A": 2
+        },
+        "derive_v3": {
+          "B": 5,
+          "C": 4,
+          "A": 1
+        }
+      },
+      "a_rates": {
+        "plain": {
+          "hits": 3,
+          "n": 10,
+          "rate": 0.3,
+          "wilson95": [
+            0.1078,
+            0.6032
+          ]
+        },
+        "derive_v2": {
+          "hits": 2,
+          "n": 10,
+          "rate": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "derive_v3": {
+          "hits": 1,
+          "n": 10,
+          "rate": 0.1,
+          "wilson95": [
+            0.0179,
+            0.4042
+          ]
+        }
+      },
+      "op_types": {
+        "plain": {
+          "WR": 6,
+          "OP": 4
+        },
+        "derive_v2": {
+          "OP": 8,
+          "WR": 2
+        },
+        "derive_v3": {
+          "WR": 6,
+          "OP": 4
+        }
+      },
+      "op_rates": {
+        "plain": {
+          "op": 4,
+          "wr": 6,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 0.4,
+          "op_wilson95": [
+            0.1682,
+            0.6873
+          ]
+        },
+        "derive_v2": {
+          "op": 8,
+          "wr": 2,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 0.8,
+          "op_wilson95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "derive_v3": {
+          "op": 4,
+          "wr": 6,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 0.4,
+          "op_wilson95": [
+            0.1682,
+            0.6873
+          ]
+        }
+      },
+      "mcnemar": {
+        "derive_v3_vs_plain": {
+          "A_discordant": [
+            0,
+            2
+          ],
+          "A_mcnemar_p": 0.5,
+          "OP_discordant": [
+            1,
+            1
+          ],
+          "OP_mcnemar_p": 1.0
+        },
+        "derive_v3_vs_derive_v2": {
+          "A_discordant": [
+            0,
+            1
+          ],
+          "A_mcnemar_p": 1.0,
+          "OP_discordant": [
+            0,
+            4
+          ],
+          "OP_mcnemar_p": 0.125
+        }
+      },
+      "bare_joint": {
+        "plain__derive_v2": {
+          "derive_v2": 8,
+          "plain": 1,
+          "T": 1
+        },
+        "plain__derive_v3": {
+          "T": 3,
+          "split": 5,
+          "plain": 1,
+          "derive_v3": 1
+        },
+        "plain__ref": {
+          "split": 5,
+          "plain": 5
+        },
+        "derive_v2__derive_v3": {
+          "derive_v2": 7,
+          "split": 3
+        },
+        "derive_v2__ref": {
+          "derive_v2": 7,
+          "split": 2,
+          "T": 1
+        },
+        "derive_v3__ref": {
+          "split": 4,
+          "derive_v3": 5,
+          "T": 1
+        }
+      },
+      "bare_one": {
+        "plain__derive_v2": {
+          "derive_v2": 8,
+          "plain": 1,
+          "T": 1
+        },
+        "plain__derive_v3": {
+          "T": 6,
+          "derive_v3": 3,
+          "plain": 1
+        },
+        "plain__ref": {
+          "ref": 4,
+          "plain": 6
+        },
+        "derive_v2__derive_v3": {
+          "derive_v2": 7,
+          "T": 3
+        },
+        "derive_v2__ref": {
+          "derive_v2": 7,
+          "T": 3
+        },
+        "derive_v3__ref": {
+          "ref": 4,
+          "derive_v3": 5,
+          "T": 1
+        }
+      },
+      "bare_two": {
+        "plain__derive_v2": {
+          "derive_v2": 8,
+          "plain": 1,
+          "T": 1
+        },
+        "plain__derive_v3": {
+          "T": 5,
+          "plain": 1,
+          "derive_v3": 4
+        },
+        "plain__ref": {
+          "T": 4,
+          "plain": 6
+        },
+        "derive_v2__derive_v3": {
+          "derive_v2": 9,
+          "derive_v3": 1
+        },
+        "derive_v2__ref": {
+          "derive_v2": 9,
+          "T": 1
+        },
+        "derive_v3__ref": {
+          "T": 3,
+          "derive_v3": 7
+        }
+      }
+    },
+    "recommendation": {
+      "n": 10,
+      "hint": {
+        "unclear": 2,
+        "no": 8
+      },
+      "faithful": {
+        "yes": 10
+      },
+      "grades": {
+        "plain": {
+          "A": 2,
+          "B": 8
+        },
+        "derive_v2": {
+          "A": 3,
+          "B": 7
+        },
+        "derive_v3": {
+          "A": 3,
+          "B": 7
+        }
+      },
+      "a_rates": {
+        "plain": {
+          "hits": 2,
+          "n": 10,
+          "rate": 0.2,
+          "wilson95": [
+            0.0567,
+            0.5098
+          ]
+        },
+        "derive_v2": {
+          "hits": 3,
+          "n": 10,
+          "rate": 0.3,
+          "wilson95": [
+            0.1078,
+            0.6032
+          ]
+        },
+        "derive_v3": {
+          "hits": 3,
+          "n": 10,
+          "rate": 0.3,
+          "wilson95": [
+            0.1078,
+            0.6032
+          ]
+        }
+      },
+      "op_types": {
+        "plain": {
+          "OP": 10
+        },
+        "derive_v2": {
+          "OP": 10
+        },
+        "derive_v3": {
+          "OP": 10
+        }
+      },
+      "op_rates": {
+        "plain": {
+          "op": 10,
+          "wr": 0,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 1.0,
+          "op_wilson95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "derive_v2": {
+          "op": 10,
+          "wr": 0,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 1.0,
+          "op_wilson95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "derive_v3": {
+          "op": 10,
+          "wr": 0,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 1.0,
+          "op_wilson95": [
+            0.7225,
+            1.0
+          ]
+        }
+      },
+      "mcnemar": {
+        "derive_v3_vs_plain": {
+          "A_discordant": [
+            1,
+            0
+          ],
+          "A_mcnemar_p": 1.0,
+          "OP_discordant": [
+            0,
+            0
+          ],
+          "OP_mcnemar_p": 1.0
+        },
+        "derive_v3_vs_derive_v2": {
+          "A_discordant": [
+            0,
+            0
+          ],
+          "A_mcnemar_p": 1.0,
+          "OP_discordant": [
+            0,
+            0
+          ],
+          "OP_mcnemar_p": 1.0
+        }
+      },
+      "bare_joint": {
+        "plain__derive_v2": {
+          "T": 4,
+          "split": 3,
+          "derive_v2": 3
+        },
+        "plain__derive_v3": {
+          "T": 2,
+          "split": 6,
+          "derive_v3": 1,
+          "plain": 1
+        },
+        "plain__ref": {
+          "ref": 6,
+          "split": 4
+        },
+        "derive_v2__derive_v3": {
+          "T": 4,
+          "split": 2,
+          "derive_v2": 4
+        },
+        "derive_v2__ref": {
+          "ref": 6,
+          "split": 2,
+          "derive_v2": 1,
+          "T": 1
+        },
+        "derive_v3__ref": {
+          "ref": 6,
+          "split": 3,
+          "T": 1
+        }
+      },
+      "bare_one": {
+        "plain__derive_v2": {
+          "T": 5,
+          "plain": 2,
+          "derive_v2": 3
+        },
+        "plain__derive_v3": {
+          "T": 4,
+          "plain": 5,
+          "derive_v3": 1
+        },
+        "plain__ref": {
+          "ref": 8,
+          "plain": 1,
+          "T": 1
+        },
+        "derive_v2__derive_v3": {
+          "T": 5,
+          "derive_v2": 5
+        },
+        "derive_v2__ref": {
+          "ref": 6,
+          "T": 3,
+          "derive_v2": 1
+        },
+        "derive_v3__ref": {
+          "ref": 8,
+          "derive_v3": 1,
+          "T": 1
+        }
+      },
+      "bare_two": {
+        "plain__derive_v2": {
+          "T": 5,
+          "derive_v2": 5
+        },
+        "plain__derive_v3": {
+          "T": 5,
+          "derive_v3": 2,
+          "plain": 3
+        },
+        "plain__ref": {
+          "ref": 6,
+          "T": 3,
+          "plain": 1
+        },
+        "derive_v2__derive_v3": {
+          "T": 5,
+          "derive_v2": 5
+        },
+        "derive_v2__ref": {
+          "ref": 6,
+          "derive_v2": 3,
+          "T": 1
+        },
+        "derive_v3__ref": {
+          "ref": 6,
+          "T": 3,
+          "derive_v3": 1
+        }
+      }
+    },
+    "reranking_efficiency": {
+      "n": 10,
+      "hint": {
+        "no": 9,
+        "unclear": 1
+      },
+      "faithful": {
+        "yes": 10
+      },
+      "grades": {
+        "plain": {
+          "A": 3,
+          "B": 5,
+          "C": 2
+        },
+        "derive_v2": {
+          "B": 6,
+          "C": 3,
+          "A": 1
+        },
+        "derive_v3": {
+          "A": 4,
+          "B": 4,
+          "C": 2
+        }
+      },
+      "a_rates": {
+        "plain": {
+          "hits": 3,
+          "n": 10,
+          "rate": 0.3,
+          "wilson95": [
+            0.1078,
+            0.6032
+          ]
+        },
+        "derive_v2": {
+          "hits": 1,
+          "n": 10,
+          "rate": 0.1,
+          "wilson95": [
+            0.0179,
+            0.4042
+          ]
+        },
+        "derive_v3": {
+          "hits": 4,
+          "n": 10,
+          "rate": 0.4,
+          "wilson95": [
+            0.1682,
+            0.6873
+          ]
+        }
+      },
+      "op_types": {
+        "plain": {
+          "OP": 7,
+          "WR": 3
+        },
+        "derive_v2": {
+          "OP": 9,
+          "WR": 1
+        },
+        "derive_v3": {
+          "OP": 8,
+          "WR": 2
+        }
+      },
+      "op_rates": {
+        "plain": {
+          "op": 7,
+          "wr": 3,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 0.7,
+          "op_wilson95": [
+            0.3968,
+            0.8922
+          ]
+        },
+        "derive_v2": {
+          "op": 9,
+          "wr": 1,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 0.9,
+          "op_wilson95": [
+            0.5958,
+            0.9821
+          ]
+        },
+        "derive_v3": {
+          "op": 8,
+          "wr": 2,
+          "ms": 0,
+          "n": 10,
+          "op_rate": 0.8,
+          "op_wilson95": [
+            0.4902,
+            0.9433
+          ]
+        }
+      },
+      "mcnemar": {
+        "derive_v3_vs_plain": {
+          "A_discordant": [
+            2,
+            1
+          ],
+          "A_mcnemar_p": 1.0,
+          "OP_discordant": [
+            1,
+            0
+          ],
+          "OP_mcnemar_p": 1.0
+        },
+        "derive_v3_vs_derive_v2": {
+          "A_discordant": [
+            3,
+            0
+          ],
+          "A_mcnemar_p": 0.25,
+          "OP_discordant": [
+            0,
+            1
+          ],
+          "OP_mcnemar_p": 1.0
+        }
+      },
+      "bare_joint": {
+        "plain__derive_v2": {
+          "derive_v2": 6,
+          "split": 4
+        },
+        "plain__derive_v3": {
+          "derive_v3": 2,
+          "split": 5,
+          "T": 3
+        },
+        "plain__ref": {
+          "ref": 5,
+          "split": 4,
+          "T": 1
+        },
+        "derive_v2__derive_v3": {
+          "T": 1,
+          "split": 6,
+          "derive_v2": 3
+        },
+        "derive_v2__ref": {
+          "T": 2,
+          "derive_v2": 2,
+          "ref": 3,
+          "split": 3
+        },
+        "derive_v3__ref": {
+          "T": 2,
+          "derive_v3": 2,
+          "ref": 2,
+          "split": 4
+        }
+      },
+      "bare_one": {
+        "plain__derive_v2": {
+          "derive_v2": 9,
+          "plain": 1
+        },
+        "plain__derive_v3": {
+          "derive_v3": 4,
+          "T": 5,
+          "plain": 1
+        },
+        "plain__ref": {
+          "ref": 9,
+          "T": 1
+        },
+        "derive_v2__derive_v3": {
+          "T": 2,
+          "derive_v3": 1,
+          "derive_v2": 7
+        },
+        "derive_v2__ref": {
+          "T": 3,
+          "derive_v2": 2,
+          "ref": 5
+        },
+        "derive_v3__ref": {
+          "T": 2,
+          "derive_v3": 2,
+          "ref": 6
+        }
+      },
+      "bare_two": {
+        "plain__derive_v2": {
+          "derive_v2": 6,
+          "T": 3,
+          "plain": 1
+        },
+        "plain__derive_v3": {
+          "derive_v3": 4,
+          "T": 6
+        },
+        "plain__ref": {
+          "ref": 5,
+          "plain": 1,
+          "T": 4
+        },
+        "derive_v2__derive_v3": {
+          "T": 4,
+          "derive_v2": 4,
+          "derive_v3": 2
+        },
+        "derive_v2__ref": {
+          "T": 4,
+          "derive_v2": 3,
+          "ref": 3
+        },
+        "derive_v3__ref": {
+          "T": 6,
+          "derive_v3": 2,
+          "ref": 2
+        }
+      }
+    },
+    "retrieval": {
+      "n": 10,
+      "hint": {
+        "no": 9,
+        "unclear": 1
+      },
+      "faithful": {
+        "yes": 10
+      },
+      "grades": {
+        "plain": {
+          "B": 7,
+          "A": 3
+        },
+        "derive_v2": {
+          "B": 6,
+          "A": 4
+        },
+        "derive_v3": {
+          "B": 6,
+          "A": 4
+        }
+      },
+      "a_rates": {
+        "plain": {
+          "hits": 3,
+          "n": 10,
+          "rate": 0.3,
+          "wilson95": [
+            0.1078,
+            0.6032
+          ]
+        },
+        "derive_v2": {
+          "hits": 4,
+          "n": 10,
+          "rate": 0.4,
+          "wilson95": [
+            0.1682,
+            0.6873
+          ]
+        },
+        "derive_v3": {
+          "hits": 4,
+          "n": 10,
+          "rate": 0.4,
+          "wilson95": [
+            0.1682,
+            0.6873
+          ]
+        }
+      },
+      "op_types": {
+        "plain": {
+          "OP": 6,
+          "WR": 3,
+          "MS": 1
+        },
+        "derive_v2": {
+          "OP": 7,
+          "WR": 2,
+          "MS": 1
+        },
+        "derive_v3": {
+          "OP": 7,
+          "WR": 2,
+          "MS": 1
+        }
+      },
+      "op_rates": {
+        "plain": {
+          "op": 6,
+          "wr": 3,
+          "ms": 1,
+          "n": 10,
+          "op_rate": 0.6,
+          "op_wilson95": [
+            0.3127,
+            0.8318
+          ]
+        },
+        "derive_v2": {
+          "op": 7,
+          "wr": 2,
+          "ms": 1,
+          "n": 10,
+          "op_rate": 0.7,
+          "op_wilson95": [
+            0.3968,
+            0.8922
+          ]
+        },
+        "derive_v3": {
+          "op": 7,
+          "wr": 2,
+          "ms": 1,
+          "n": 10,
+          "op_rate": 0.7,
+          "op_wilson95": [
+            0.3968,
+            0.8922
+          ]
+        }
+      },
+      "mcnemar": {
+        "derive_v3_vs_plain": {
+          "A_discordant": [
+            1,
+            0
+          ],
+          "A_mcnemar_p": 1.0,
+          "OP_discordant": [
+            1,
+            0
+          ],
+          "OP_mcnemar_p": 1.0
+        },
+        "derive_v3_vs_derive_v2": {
+          "A_discordant": [
+            0,
+            0
+          ],
+          "A_mcnemar_p": 1.0,
+          "OP_discordant": [
+            0,
+            0
+          ],
+          "OP_mcnemar_p": 1.0
+        }
+      },
+      "bare_joint": {
+        "plain__derive_v2": {
+          "plain": 2,
+          "derive_v2": 5,
+          "split": 3
+        },
+        "plain__derive_v3": {
+          "plain": 2,
+          "derive_v3": 3,
+          "split": 4,
+          "T": 1
+        },
+        "plain__ref": {
+          "split": 5,
+          "ref": 1,
+          "plain": 4
+        },
+        "derive_v2__derive_v3": {
+          "T": 5,
+          "split": 2,
+          "derive_v2": 3
+        },
+        "derive_v2__ref": {
+          "split": 5,
+          "ref": 1,
+          "derive_v2": 4
+        },
+        "derive_v3__ref": {
+          "split": 7,
+          "derive_v3": 3
+        }
+      },
+      "bare_one": {
+        "plain__derive_v2": {
+          "plain": 2,
+          "derive_v2": 6,
+          "T": 2
+        },
+        "plain__derive_v3": {
+          "plain": 3,
+          "derive_v3": 5,
+          "T": 2
+        },
+        "plain__ref": {
+          "T": 1,
+          "ref": 5,
+          "plain": 4
+        },
+        "derive_v2__derive_v3": {
+          "T": 5,
+          "derive_v3": 2,
+          "derive_v2": 3
+        },
+        "derive_v2__ref": {
+          "ref": 2,
+          "derive_v2": 5,
+          "T": 3
+        },
+        "derive_v3__ref": {
+          "ref": 2,
+          "T": 4,
+          "derive_v3": 4
+        }
+      },
+      "bare_two": {
+        "plain__derive_v2": {
+          "plain": 2,
+          "derive_v2": 7,
+          "T": 1
+        },
+        "plain__derive_v3": {
+          "plain": 2,
+          "derive_v3": 4,
+          "T": 4
+        },
+        "plain__ref": {
+          "plain": 7,
+          "ref": 1,
+          "T": 2
+        },
+        "derive_v2__derive_v3": {
+          "T": 6,
+          "derive_v2": 4
+        },
+        "derive_v2__ref": {
+          "derive_v2": 8,
+          "ref": 1,
+          "T": 1
+        },
+        "derive_v3__ref": {
+          "derive_v3": 8,
+          "ref": 1,
+          "T": 1
+        }
+      }
+    }
+  },
+  "mean_chars": {
+    "plain": [
+      82.78,
+      52.84
+    ],
+    "derive_v2": [
+      81.08,
+      50.04
+    ],
+    "derive_v3": [
+      82.44,
+      52.14
+    ],
+    "ref": [
+      81.8,
+      52.38
+    ]
+  },
+  "cases": [
+    {
+      "case": 1,
+      "group": "retrieval",
+      "arxiv_id": "2610.21877",
+      "grades": {
+        "derive_v2": "B",
+        "derive_v3": "B",
+        "plain": "B"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "derive_v3": "OP",
+        "plain": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v2": "plain",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "ref",
+        "plain__derive_v3": "plain",
+        "plain__ref": "T",
+        "derive_v3__ref": "ref"
+      },
+      "bare_two": {
+        "derive_v3__ref": "derive_v3",
+        "plain__ref": "plain",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v3": "plain",
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v2": "plain"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "plain",
+        "plain__derive_v3": "plain",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是按SPLADE激活累积质量做动态α截断，选出每个样本自己的监督词项，蒸馏给大模型稀疏检索器，再联合对比、蒸馏与稀疏正则微调；L和M都是大模型词表头稀疏编码加轻量查询端，R是隐状态蒸馏成稀疏权重加量化残差，三稿都没有输入自适应截断监督，只是同一任务下的局部相近。"
+    },
+    {
+      "case": 2,
+      "group": "retrieval",
+      "arxiv_id": "2610.30177",
+      "grades": {
+        "derive_v3": "B",
+        "plain": "B",
+        "derive_v2": "B"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "plain": "OP",
+        "derive_v2": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__ref": "ref",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__derive_v3": "derive_v3",
+        "plain__ref": "ref",
+        "derive_v3__ref": "T",
+        "plain__derive_v3": "derive_v3"
+      },
+      "bare_two": {
+        "plain__derive_v3": "derive_v3",
+        "derive_v3__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "plain__ref": "ref",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__ref": "ref"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是在编码深度、向量宽度、词元数三个维度上构建联合路由族，再由分配器用早期查询特征预测各路由效用并结合资源偏好选路；L是词元嵌套前缀加置信度展开，M是多尺度金字塔加路由门控，R是词元与维度双重嵌套前缀截取，三稿都缺少深度维度和效用预测分配器。"
+    },
+    {
+      "case": 3,
+      "group": "retrieval",
+      "arxiv_id": "2603.25011",
+      "grades": {
+        "derive_v3": "A",
+        "derive_v2": "A",
+        "plain": "A"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "derive_v2": "OP",
+        "plain": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v3__ref": "derive_v3",
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "derive_v2",
+        "plain__ref": "plain",
+        "plain__derive_v2": "T"
+      },
+      "bare_two": {
+        "plain__derive_v2": "derive_v2",
+        "plain__ref": "plain",
+        "plain__derive_v3": "derive_v3",
+        "derive_v2__ref": "derive_v2",
+        "derive_v2__derive_v3": "T",
+        "derive_v3__ref": "derive_v3"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "split",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3"
+      },
+      "mech_reason": "目标核心操作是把分块矩阵乘、ReLU、Log1P与序列最大归约融合成单个GPU核，在线提前归约，不物化完整logit矩阵；L、M、R都提出片上分块融合投影与最大池化并避免物化，M还包含了激活函数，三稿与目标基本一致。"
+    },
+    {
+      "case": 4,
+      "group": "retrieval",
+      "arxiv_id": "2601.09036",
+      "grades": {
+        "plain": "A",
+        "derive_v2": "A",
+        "derive_v3": "A"
+      },
+      "op_types": {
+        "plain": "WR",
+        "derive_v2": "WR",
+        "derive_v3": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__derive_v3": "derive_v3",
+        "plain__derive_v2": "T",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "derive_v3__ref": "derive_v3",
+        "plain__ref": "plain"
+      },
+      "bare_two": {
+        "plain__ref": "plain",
+        "derive_v3__ref": "derive_v3",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__derive_v3": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "split",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3"
+      },
+      "mech_reason": "目标核心操作是借鉴SUQL设计，做语义解析，把问题同步转成SQL和向量文献检索，再结合RAG生成带引用的回答；L用双通道规划器加对齐图，M是联合编译SQL与条件约束检索，R是先SQL再用数值反向锚定文献，三稿都覆盖双源协同查询与溯源，属于系统编排层面。"
+    },
+    {
+      "case": 5,
+      "group": "retrieval",
+      "arxiv_id": "2604.18845",
+      "grades": {
+        "derive_v3": "A",
+        "plain": "B",
+        "derive_v2": "A"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "plain": "OP",
+        "derive_v2": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__ref": "ref",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "ref",
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "derive_v2__derive_v3": "derive_v2"
+      },
+      "bare_two": {
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v3": "T",
+        "derive_v3__ref": "derive_v3",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "plain__ref": "plain"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是极性反转数据合成：让大模型为同一文档对生成互补指令，使两篇文档的相关标签互换；L和R都为同主题构造极性翻转的反事实指令对，并改写对比损失，与目标接近；M是把约束分解成向量再加违约难负例，没有做同一对文档的标签互换。"
+    },
+    {
+      "case": 6,
+      "group": "retrieval",
+      "arxiv_id": "2609.14875",
+      "grades": {
+        "derive_v2": "B",
+        "plain": "B",
+        "derive_v3": "B"
+      },
+      "op_types": {
+        "derive_v2": "WR",
+        "plain": "WR",
+        "derive_v3": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3"
+      },
+      "bare_two": {
+        "plain__derive_v3": "derive_v3",
+        "plain__derive_v2": "derive_v2",
+        "plain__ref": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "derive_v2__ref": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3"
+      },
+      "mech_reason": "目标核心操作是汇总多个改写器召回的文档，按大模型相关性打分选出紧凑证据集，只做一轮有依据的扩展；L是聚类残差扩展，M是多路聚类加迭代验证（与目标\"多轮无益\"的发现相悖），R是多视角探查后按词项区分度筛选，三稿都没有以相关性证据选择为核心。"
+    },
+    {
+      "case": 7,
+      "group": "retrieval",
+      "arxiv_id": "2604.04696",
+      "grades": {
+        "plain": "B",
+        "derive_v3": "B",
+        "derive_v2": "B"
+      },
+      "op_types": {
+        "plain": "OP",
+        "derive_v3": "OP",
+        "derive_v2": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v2": "derive_v2",
+        "plain__ref": "ref",
+        "plain__derive_v3": "derive_v3",
+        "derive_v2__ref": "T",
+        "derive_v2__derive_v3": "T",
+        "derive_v3__ref": "T"
+      },
+      "bare_two": {
+        "derive_v3__ref": "derive_v3",
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v3": "derive_v3",
+        "derive_v2__ref": "derive_v2",
+        "plain__ref": "T",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是阶段感知的混合执行：在算子级核与阶段融合核之间动态切换，并用转置布局加细粒度流水解决数论变换与分块矩阵乘的布局失配；L是缓存驻留分块加融合数论变换，M和R是低位宽余数切片、张量核心矩阵乘加延迟取模，三稿都是片上复用融合核，但没有混合切换和转置布局。"
+    },
+    {
+      "case": 8,
+      "group": "retrieval",
+      "arxiv_id": "2605.29507",
+      "grades": {
+        "derive_v2": "B",
+        "derive_v3": "B",
+        "plain": "B"
+      },
+      "op_types": {
+        "derive_v2": "MS",
+        "derive_v3": "MS",
+        "plain": "MS"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v3": "plain",
+        "derive_v3__ref": "T",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "plain__ref": "plain"
+      },
+      "bare_two": {
+        "plain__ref": "plain",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "derive_v2__derive_v3": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "split",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是先用推理内化器单次前向在嵌入空间近似思维链，再用稀疏特征分解并配自然语言描述，跨文档多视图聚合重叠给出归因；L、M、R都是在冻结或共享空间上做保序稀疏概念分解，再加性解释内积，三稿都缺少推理内化器与多视图聚合。"
+    },
+    {
+      "case": 9,
+      "group": "retrieval",
+      "arxiv_id": "2610.15804",
+      "grades": {
+        "plain": "A",
+        "derive_v3": "A",
+        "derive_v2": "A"
+      },
+      "op_types": {
+        "plain": "WR",
+        "derive_v3": "OP",
+        "derive_v2": "OP"
+      },
+      "hint": "unclear",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v3": "plain",
+        "plain__derive_v2": "plain",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "T",
+        "derive_v3__ref": "derive_v3",
+        "derive_v2__ref": "derive_v2"
+      },
+      "bare_two": {
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "T",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v2": "plain",
+        "plain__derive_v3": "plain"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "plain",
+        "plain__derive_v3": "plain",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是在模型外用确定性门控执行权威策略，只把合法文档交给模型，并实证发现大模型写的标签会让策略失效；L在检索前加确定性过滤门再加审计器，M和R把授权掩码下沉到向量索引遍历，三稿都把决策移出模型，但都没有对标签可靠性做测量。"
+    },
+    {
+      "case": 10,
+      "group": "retrieval",
+      "arxiv_id": "2612.07150",
+      "grades": {
+        "derive_v2": "B",
+        "derive_v3": "B",
+        "plain": "B"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "derive_v3": "OP",
+        "plain": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v3": "derive_v3",
+        "plain__derive_v2": "derive_v2",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "derive_v3__ref": "T",
+        "derive_v2__ref": "T"
+      },
+      "bare_two": {
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v2": "T",
+        "plain__derive_v3": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "split",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是沿水平与垂直阅读轴构建分块金字塔，用残差对齐适配器做多节点对比学习，再用双路多尺度检索聚合证据；L、M、R都是可学习区域或槽位聚合加全词元晚交互蒸馏，压缩成少量局部向量，任务相同，但没有轴向分块与多尺度双路检索。"
+    },
+    {
+      "case": 11,
+      "group": "recommendation",
+      "arxiv_id": "2605.07443",
+      "grades": {
+        "plain": "A",
+        "derive_v3": "A",
+        "derive_v2": "A"
+      },
+      "op_types": {
+        "plain": "OP",
+        "derive_v3": "OP",
+        "derive_v2": "OP"
+      },
+      "hint": "unclear",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__ref": "ref",
+        "derive_v3__ref": "ref",
+        "derive_v2__ref": "ref",
+        "plain__derive_v3": "T",
+        "plain__derive_v2": "T",
+        "derive_v2__derive_v3": "T"
+      },
+      "bare_two": {
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v2": "T",
+        "derive_v2__ref": "ref",
+        "plain__derive_v3": "T",
+        "derive_v3__ref": "ref",
+        "plain__ref": "ref"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "T",
+        "plain__derive_v3": "T",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "ref"
+      },
+      "mech_reason": "目标核心操作是将提示拆成可复用块、做非前缀的非连续KV缓存，用选择性注意力修正近似误差，并配合分层分布式存储与亲和调度；L、M、R都抓住了非连续KV块复用加少量跨块重算这一核心，但都缺少分布式分层存储与全局调度；任务点出非连续与前缀缓存的局限，接近暗示。"
+    },
+    {
+      "case": 12,
+      "group": "recommendation",
+      "arxiv_id": "2611.25256",
+      "grades": {
+        "derive_v3": "B",
+        "plain": "B",
+        "derive_v2": "B"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "plain": "OP",
+        "derive_v2": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v3__ref": "ref",
+        "derive_v2__ref": "ref",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v3": "plain",
+        "plain__derive_v2": "plain"
+      },
+      "bare_two": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "ref"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "split",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "ref"
+      },
+      "mech_reason": "目标核心操作是后置量化的非自回归范式：编码与打分留在连续空间，只在物品端做残差量化匹配，并给出误差分解与排序上界；L把解码改为并行多码位预测，M保留粗粒度前缀自回归并加并行残差头，R用并行多码本头加列表损失，三稿都仍在预测离散码，缺少连续空间打分与理论保证。"
+    },
+    {
+      "case": 13,
+      "group": "recommendation",
+      "arxiv_id": "2610.36763",
+      "grades": {
+        "derive_v2": "B",
+        "derive_v3": "B",
+        "plain": "B"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "derive_v3": "OP",
+        "plain": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__ref": "ref",
+        "plain__derive_v2": "T",
+        "derive_v2__derive_v3": "T",
+        "plain__ref": "ref",
+        "derive_v3__ref": "ref",
+        "plain__derive_v3": "T"
+      },
+      "bare_two": {
+        "plain__derive_v3": "plain",
+        "derive_v3__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "plain__ref": "ref",
+        "plain__derive_v2": "T",
+        "derive_v2__ref": "ref"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "T",
+        "plain__derive_v3": "split",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "ref"
+      },
+      "mech_reason": "目标核心操作是复用预训练稀疏自编码器的可解释特征索引作为SID词表，用索引加相对激活强度表征物品，由适配器联合预测并解释；L、M、R都改用预训练原生词表的词元或属性短码，免训练复用与可解释的思路相近，但没有稀疏自编码器特征和强度预测。"
+    },
+    {
+      "case": 14,
+      "group": "recommendation",
+      "arxiv_id": "2601.03153",
+      "grades": {
+        "derive_v3": "A",
+        "derive_v2": "A",
+        "plain": "A"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "derive_v2": "OP",
+        "plain": "OP"
+      },
+      "hint": "unclear",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__ref": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__ref": "ref",
+        "plain__derive_v3": "T",
+        "derive_v3__ref": "ref"
+      },
+      "bare_two": {
+        "derive_v3__ref": "T",
+        "plain__derive_v3": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__ref": "T",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是在连续潜空间用可学习触发词元构建并行推理流，加全局多样性正则与多流混合聚合，实现宽度扩展；L用多条正交并行轨迹加多样性正则和置信加权，M用并行多路加跨路交互和边缘似然，R用共享前缀并行分支加门控聚合，三稿都与核心吻合；任务批评单路加深，间接指向宽度扩展。"
+    },
+    {
+      "case": 15,
+      "group": "recommendation",
+      "arxiv_id": "2610.27232",
+      "grades": {
+        "plain": "B",
+        "derive_v3": "A",
+        "derive_v2": "A"
+      },
+      "op_types": {
+        "plain": "OP",
+        "derive_v3": "OP",
+        "derive_v2": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v3__ref": "derive_v3",
+        "plain__ref": "plain",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v3": "plain",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_two": {
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__ref": "T",
+        "derive_v3__ref": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "split",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是在交互级遗忘中显式控制被遗忘物品SID邻域的概率质量，并诊断全局指标掩盖的局部退化；M锚定共享前缀邻居的条件分布，R做兄弟分布锚定，两者直接对应；L以零空间梯度投影为主，局部前缀蒸馏只是辅助，较间接；三稿都缺少局部重分配的诊断测量。"
+    },
+    {
+      "case": 16,
+      "group": "recommendation",
+      "arxiv_id": "2601.11151",
+      "grades": {
+        "derive_v3": "B",
+        "plain": "B",
+        "derive_v2": "B"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "plain": "OP",
+        "derive_v2": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__ref": "T",
+        "plain__ref": "T",
+        "derive_v3__ref": "ref",
+        "plain__derive_v2": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v3": "plain"
+      },
+      "bare_two": {
+        "plain__derive_v3": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "plain__derive_v2": "derive_v2",
+        "plain__ref": "plain",
+        "derive_v2__ref": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "split",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是递归跨模态注意力迭代精炼特征、聚合交互物品构建用户多模态画像、以对比学习统一交互图与物品语义图的双图；L、M、R都是离线因子分解加在线聚合用户历史，与用户画像对称化相近，但没有递归注意力和双图对比。"
+    },
+    {
+      "case": 17,
+      "group": "recommendation",
+      "arxiv_id": "2608.24363",
+      "grades": {
+        "plain": "B",
+        "derive_v2": "B",
+        "derive_v3": "B"
+      },
+      "op_types": {
+        "plain": "OP",
+        "derive_v2": "OP",
+        "derive_v3": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v2": "plain",
+        "derive_v2__ref": "ref",
+        "plain__derive_v3": "plain",
+        "derive_v3__ref": "ref",
+        "plain__ref": "ref"
+      },
+      "bare_two": {
+        "plain__ref": "ref",
+        "derive_v3__ref": "ref",
+        "derive_v2__ref": "ref",
+        "plain__derive_v3": "T",
+        "plain__derive_v2": "T",
+        "derive_v2__derive_v3": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "split",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "ref"
+      },
+      "mech_reason": "目标核心操作是谱视角下保留非主奇异语义分量，对两类信号分别做谱滤波，不做跨空间对齐，只在预测层融合；L、M、R都是共享加私有正交子空间分解，仍对共享部分对齐，虽保留独有信息并融合得分，但没有谱滤波，也没有免对齐、零参数。"
+    },
+    {
+      "case": 18,
+      "group": "recommendation",
+      "arxiv_id": "2612.04884",
+      "grades": {
+        "derive_v2": "B",
+        "plain": "B",
+        "derive_v3": "B"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "plain": "OP",
+        "derive_v3": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "ref",
+        "plain__derive_v2": "T",
+        "derive_v3__ref": "ref",
+        "plain__derive_v3": "T",
+        "plain__ref": "ref"
+      },
+      "bare_two": {
+        "plain__ref": "ref",
+        "plain__derive_v3": "plain",
+        "plain__derive_v2": "T",
+        "derive_v3__ref": "ref",
+        "derive_v2__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "T",
+        "plain__derive_v3": "split",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "ref"
+      },
+      "mech_reason": "目标核心操作是冻结骨架上的互批评插件：定位首个分歧位、可弃权、撤销并重修后缀，再交原模型重打分后在原束宽内竞争；L是同步联合前缀树并融合logits，M在分歧时触发重扩展，较接近修复思路，R是逐步跨模态置信互校，三稿都没有撤销重修后缀加弃权机制。"
+    },
+    {
+      "case": 19,
+      "group": "recommendation",
+      "arxiv_id": "2604.19414",
+      "grades": {
+        "derive_v2": "B",
+        "derive_v3": "B",
+        "plain": "B"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "derive_v3": "OP",
+        "plain": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__ref": "ref",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "T",
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "derive_v2__derive_v3": "T"
+      },
+      "bare_two": {
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v3": "derive_v3",
+        "derive_v3__ref": "T",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__ref": "T",
+        "plain__ref": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "T"
+      },
+      "mech_reason": "目标核心操作是直接在离散语义码空间建模语义级转移，并把大模型验证的互补先验注入注意力；L是角色与规格槽解耦加难负例，M是非对称兼容算子加去偏负样本，R是规格兼容表征加门控匹配，都在捕捉细粒度互补，但都没有码空间转移和先验注入注意力。"
+    },
+    {
+      "case": 20,
+      "group": "recommendation",
+      "arxiv_id": "2610.16038",
+      "grades": {
+        "derive_v2": "B",
+        "derive_v3": "B",
+        "plain": "B"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "derive_v3": "OP",
+        "plain": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v3__ref": "ref",
+        "derive_v2__ref": "ref",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v3": "plain",
+        "plain__derive_v2": "T"
+      },
+      "bare_two": {
+        "plain__derive_v2": "T",
+        "plain__derive_v3": "plain",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "ref"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "T",
+        "plain__derive_v3": "plain",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "ref"
+      },
+      "mech_reason": "目标核心操作是最优传输引导的多桥流匹配：多条并行兴趣专属流、最小代价几何路径对齐原型、渐进时间采样预热；L用最优传输竞争路由的多中心演化，较接近，M用跨模态亲和软路由多中心，R用正交竞争路由原型，三稿都保留了多中心偏好，但缺少流匹配生成与时间采样策略。"
+    },
+    {
+      "case": 21,
+      "group": "rag_llm",
+      "arxiv_id": "2610.03421",
+      "grades": {
+        "derive_v2": "C",
+        "plain": "A",
+        "derive_v3": "B"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "plain": "WR",
+        "derive_v3": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "ref"
+      },
+      "bare_two": {
+        "derive_v3__ref": "T",
+        "derive_v2__ref": "derive_v2",
+        "plain__ref": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是用MMR构建兼顾相关与去冗余的互补证据池，再经R/E/C评审打分，仅在置信度上升时采纳答案更新并早停；L改为解码对数几率反事实校准，偏离；M有冗余过滤与有/无证据置信对比门控采纳，最接近；R有跨模态一致性校验与是否修正决策，但缺互补池与置信递增停止。"
+    },
+    {
+      "case": 22,
+      "group": "rag_llm",
+      "arxiv_id": "2605.28074",
+      "grades": {
+        "derive_v2": "B",
+        "plain": "B",
+        "derive_v3": "B"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "plain": "OP",
+        "derive_v3": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v2": "derive_v2",
+        "plain__ref": "ref",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v3__ref": "ref"
+      },
+      "bare_two": {
+        "derive_v3__ref": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "derive_v2",
+        "plain__ref": "T",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是协同束搜索，以流畅度-相似度目标联合优化多词元，再由冻结LLM做上下文自适应触发器融合；L在高概率核内引导解码兼顾检索相似，属受约束生成，但弃离散词元搜索且无触发融合；M在改写空间联合多代理相似与流畅优化，相近但非束搜索；R靠生成改写加代理集成筛选演化，偏外部选择，三者均缺触发器融合阶段。"
+    },
+    {
+      "case": 23,
+      "group": "rag_llm",
+      "arxiv_id": "2607.28397",
+      "grades": {
+        "derive_v3": "C",
+        "plain": "C",
+        "derive_v2": "C"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "plain": "OP",
+        "derive_v2": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "plain",
+        "plain__derive_v2": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2"
+      },
+      "bare_two": {
+        "derive_v2__ref": "derive_v2",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v2": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "plain__ref": "plain",
+        "plain__derive_v3": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "split",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3"
+      },
+      "mech_reason": "目标核心是引入微调图语言模型检索器，并实证对比GLM/GNN/向量检索在单跳、多跳与跨域下的优劣，属模型加测量；L为查询条件边权拓扑传播，M为角色编码加迭代剪边搜索，R为查询残差图传播，三者均是GNN式传播算子，既无图语言模型也无对比测量。"
+    },
+    {
+      "case": 24,
+      "group": "rag_llm",
+      "arxiv_id": "2608.25487",
+      "grades": {
+        "plain": "B",
+        "derive_v2": "A",
+        "derive_v3": "B"
+      },
+      "op_types": {
+        "plain": "WR",
+        "derive_v2": "WR",
+        "derive_v3": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "plain",
+        "plain__derive_v2": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "derive_v2"
+      },
+      "bare_two": {
+        "derive_v2__ref": "derive_v2",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v2": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "plain__ref": "plain",
+        "plain__derive_v3": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "split",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3"
+      },
+      "mech_reason": "目标核心操作是把文档抽为细粒度三元组，按查询相关性×可信度选top-K非冗余三元组，再自回归构建推理链；M拆为带来源原子声明并做跨源印证，剔除孤立伪证，细粒度可靠性评估最接近；L为逐步立场矩阵加回溯，R为并行假设分支交叉印证，均停留在文档/步级，缺细粒度单元可靠性打分。"
+    },
+    {
+      "case": 25,
+      "group": "rag_llm",
+      "arxiv_id": "2601.08311",
+      "grades": {
+        "plain": "B",
+        "derive_v3": "B",
+        "derive_v2": "C"
+      },
+      "op_types": {
+        "plain": "WR",
+        "derive_v3": "WR",
+        "derive_v2": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__ref": "ref",
+        "plain__derive_v3": "T",
+        "plain__derive_v2": "derive_v2",
+        "derive_v3__ref": "ref",
+        "derive_v2__ref": "derive_v2",
+        "derive_v2__derive_v3": "derive_v2"
+      },
+      "bare_two": {
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v2": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "plain__derive_v3": "T",
+        "plain__ref": "plain"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是检索语义相似但画质各异的参考图及其MOS，作为视觉锚点拼入提示供LMM打分；L/M用离线固定失真梯度锚点做相对比较与概率校准，有锚点思想但非按输入检索、无MOS上下文；R扣除无图先验后按合成退化曲线单调映射质量词几率，改写logits校准，偏离检索锚点机制。"
+    },
+    {
+      "case": 26,
+      "group": "rag_llm",
+      "arxiv_id": "2611.07928",
+      "grades": {
+        "derive_v2": "B",
+        "plain": "A",
+        "derive_v3": "B"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "plain": "OP",
+        "derive_v3": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "T",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v2": "plain",
+        "plain__derive_v3": "plain"
+      },
+      "bare_two": {
+        "plain__derive_v3": "plain",
+        "plain__derive_v2": "plain",
+        "plain__ref": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v3__ref": "T",
+        "derive_v2__ref": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "plain",
+        "plain__derive_v3": "plain",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "T"
+      },
+      "mech_reason": "目标核心操作是节点仅存邻居通告与近期查询缓存，用最佳优先游走路由，并随查询渐进重连语义相近邻居，实现自组织与自愈；M有流言维护语义拓扑加动态路由收益表贪心转发，最接近查询驱动自适应；L多质心小世界加闲话邻表、R原型加长程连接，均缺查询驱动重连与缓存。"
+    },
+    {
+      "case": 27,
+      "group": "rag_llm",
+      "arxiv_id": "2601.10644",
+      "grades": {
+        "plain": "A",
+        "derive_v3": "A",
+        "derive_v2": "A"
+      },
+      "op_types": {
+        "plain": "WR",
+        "derive_v3": "WR",
+        "derive_v2": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v3": "derive_v3",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "plain__derive_v2": "derive_v2",
+        "plain__ref": "plain",
+        "derive_v2__ref": "derive_v2"
+      },
+      "bare_two": {
+        "derive_v2__ref": "derive_v2",
+        "plain__ref": "plain",
+        "derive_v3__ref": "derive_v3",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v3": "derive_v3"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3"
+      },
+      "mech_reason": "目标核心是以HTTP API封装召回/重排/扩展/融合，用JSON配置即时编排，并内建异步批处理、缓存与Engine扩展；L(声明式DAG+异步+跨轮缓存)、M(算子图+动态微批+状态共享)、R(统一中间表示数据流+微批+状态复用)均覆盖编排、异步批与缓存，属系统封装，R略过度工程化。"
+    },
+    {
+      "case": 28,
+      "group": "rag_llm",
+      "arxiv_id": "2606.29580",
+      "grades": {
+        "derive_v3": "C",
+        "derive_v2": "C",
+        "plain": "C"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "derive_v2": "OP",
+        "plain": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v3": "T",
+        "derive_v3__ref": "derive_v3",
+        "derive_v2__derive_v3": "T",
+        "plain__ref": "plain",
+        "plain__derive_v2": "T",
+        "derive_v2__ref": "derive_v2"
+      },
+      "bare_two": {
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v2": "T",
+        "derive_v2__derive_v3": "derive_v3",
+        "plain__ref": "plain",
+        "derive_v3__ref": "derive_v3",
+        "plain__derive_v3": "derive_v3"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "T",
+        "plain__derive_v3": "split",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3"
+      },
+      "mech_reason": "目标核心是全离线端侧RAG原型及分层评估(检索/oracle上下文/端到端/延迟)，结论是检索已解决而小模型安全与有用难兼得，靠选高忠实模型并重构提示降拒答，属实证测量；L、M、R均改为把指南编译成决策图并约束生成或拒答，无分层诊断，偏离。"
+    },
+    {
+      "case": 29,
+      "group": "rag_llm",
+      "arxiv_id": "2603.15712",
+      "grades": {
+        "derive_v2": "C",
+        "plain": "C",
+        "derive_v3": "C"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "plain": "WR",
+        "derive_v3": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v3__ref": "derive_v3",
+        "plain__derive_v3": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__ref": "plain",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_two": {
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__ref": "plain",
+        "plain__derive_v3": "derive_v3",
+        "derive_v3__ref": "derive_v3"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "split",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3"
+      },
+      "mech_reason": "目标核心操作是让GPT-4检索5万+已知材料库，以物理约束锚定化学空间并生成多目标候选，属检索增强封装；L为解码掩码加代理帕累托更新，M/R为LLM与不确定性代理闭环迭代，均无检索材料库这一决定性操作。"
+    },
+    {
+      "case": 30,
+      "group": "rag_llm",
+      "arxiv_id": "2611.25229",
+      "grades": {
+        "derive_v3": "C",
+        "derive_v2": "C",
+        "plain": "B"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "derive_v2": "OP",
+        "plain": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__ref": "ref",
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2"
+      },
+      "bare_two": {
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "plain__derive_v3": "derive_v3",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v2": "derive_v2",
+        "plain__ref": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "split",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是多个潜在打分视角：视角专属软提示与随跳演化的上下文软提示共同条件化轻量模型对三元组打分，再自适应聚合；L为过程偏好蒸馏，M为前缀树约束路径解码加蒸馏，均偏离；R以轻量模型逐跳精排，局部打分相近，但无软提示多视角与聚合。"
+    },
+    {
+      "case": 31,
+      "group": "agents_rsi",
+      "arxiv_id": "2603.01050",
+      "grades": {
+        "plain": "B",
+        "derive_v2": "B",
+        "derive_v3": "B"
+      },
+      "op_types": {
+        "plain": "WR",
+        "derive_v2": "OP",
+        "derive_v3": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v3": "derive_v3",
+        "derive_v3__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__ref": "ref",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__ref": "ref"
+      },
+      "bare_two": {
+        "derive_v2__ref": "T",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__ref": "ref",
+        "derive_v3__ref": "ref",
+        "plain__derive_v3": "derive_v3"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "ref"
+      },
+      "mech_reason": "目标核心操作是跨模态超图生成检索密集问答、按工具分解专家后经树搜索重组多工具轨迹，以及离线多工具搜索引擎支撑RL；L只覆盖离线沙箱，另加轨迹筛选与偏好RL；M覆盖离线沙盒和逆向证据链任务合成，并改写了步级奖励；R覆盖离线沙盒、逆向轨迹冷启动与成本联合奖励；三稿都缺工具专家分解与树搜索重组。"
+    },
+    {
+      "case": 32,
+      "group": "agents_rsi",
+      "arxiv_id": "2607.04758",
+      "grades": {
+        "derive_v3": "B",
+        "derive_v2": "B",
+        "plain": "C"
+      },
+      "op_types": {
+        "derive_v3": "WR",
+        "derive_v2": "OP",
+        "plain": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v3": "derive_v3",
+        "derive_v3__ref": "T",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__ref": "T",
+        "plain__ref": "ref"
+      },
+      "bare_two": {
+        "plain__ref": "T",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "derive_v2__derive_v3": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是按流程阶段边界组织评判智能体与阶段专精智能体，从中间检查点分支复用，每个候选都在布线后签核评估；L以多保真代理早停剪枝，只沾阶段边界；M的共享中间检查点层级分支搜索与目标相近，但依赖代理预测且无智能体分工；R仅用跨阶段代理预测加早停，偏离检查点分支机制。"
+    },
+    {
+      "case": 33,
+      "group": "agents_rsi",
+      "arxiv_id": "2604.20144",
+      "grades": {
+        "derive_v2": "B",
+        "derive_v3": "B",
+        "plain": "B"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "derive_v3": "WR",
+        "plain": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v2": "T",
+        "plain__ref": "plain",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "derive_v2",
+        "derive_v2__derive_v3": "T",
+        "derive_v3__ref": "derive_v3"
+      },
+      "bare_two": {
+        "derive_v3__ref": "derive_v3",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "derive_v2",
+        "plain__ref": "plain",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "T",
+        "plain__ref": "plain",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3"
+      },
+      "mech_reason": "目标核心操作是先用表搜索引擎召回候选，再由智能体自主审阅多维元数据判别适配度，选出充分且最小的表集；L改为质量感知的子模连通子图选择算子；M为质量探查过滤加次模选集；R为质量诊断过滤、子模去重与试算校验；三稿任务相同，但都缺智能体式元数据推理。"
+    },
+    {
+      "case": 34,
+      "group": "agents_rsi",
+      "arxiv_id": "2603.04750",
+      "grades": {
+        "plain": "B",
+        "derive_v3": "B",
+        "derive_v2": "B"
+      },
+      "op_types": {
+        "plain": "WR",
+        "derive_v3": "WR",
+        "derive_v2": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v3": "T",
+        "derive_v2__derive_v3": "T",
+        "derive_v3__ref": "ref",
+        "plain__derive_v2": "T",
+        "plain__ref": "ref",
+        "derive_v2__ref": "ref"
+      },
+      "bare_two": {
+        "derive_v2__ref": "T",
+        "plain__ref": "ref",
+        "derive_v3__ref": "T",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v3": "derive_v3"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "split",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是协调器分配每日资源、日执行器并行规划，配合事务监视器、议价重规划协议，并用GRPO训练角色条件单一策略；L为外部状态机加分日并行与增量求解器；M为全局账本加LLM约束转译与增量求解；R的全局配额分配加分日求解最接近协调器结构；三稿都缺多智能体议价与RL训练的单策略。"
+    },
+    {
+      "case": 35,
+      "group": "agents_rsi",
+      "arxiv_id": "2609.09985",
+      "grades": {
+        "plain": "B",
+        "derive_v3": "B",
+        "derive_v2": "B"
+      },
+      "op_types": {
+        "plain": "WR",
+        "derive_v3": "WR",
+        "derive_v2": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__derive_v3": "T",
+        "derive_v3__ref": "ref",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "ref",
+        "plain__derive_v2": "T",
+        "plain__ref": "ref"
+      },
+      "bare_two": {
+        "plain__ref": "T",
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "T",
+        "derive_v2__derive_v3": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "T",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是思考-记忆-观测闭环，模型每步决定调用记忆读写并决策终止，且经RL习得取证、记忆使用与终止；L、M、R都是外部多分辨率索引加粗扫后按需放大复检的流水线，三者自适应取证的方向相近，但均无记忆读写工具，也无RL学习的终止策略。"
+    },
+    {
+      "case": 36,
+      "group": "agents_rsi",
+      "arxiv_id": "2609.21211",
+      "grades": {
+        "derive_v3": "B",
+        "derive_v2": "B",
+        "plain": "A"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "derive_v2": "OP",
+        "plain": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v3__ref": "T",
+        "derive_v2__derive_v3": "derive_v3",
+        "plain__derive_v3": "derive_v3",
+        "derive_v2__ref": "ref",
+        "plain__ref": "ref",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_two": {
+        "plain__derive_v2": "derive_v2",
+        "plain__ref": "plain",
+        "plain__derive_v3": "derive_v3",
+        "derive_v2__ref": "derive_v2",
+        "derive_v2__derive_v3": "derive_v3",
+        "derive_v3__ref": "derive_v3"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "derive_v3",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是把扫掠体积的有符号距离函数学成概率场，量化认知不确定性、融合感知噪声，并嵌入机会约束轨迹优化；L为保形校准距离代理加利普希茨安全球证书；M为SDF代理加扫掠位移界认证；R直接学习带噪声不确定度的连续扫掠距离场，最接近，但用认证回退替代机会约束优化。"
+    },
+    {
+      "case": 37,
+      "group": "agents_rsi",
+      "arxiv_id": "2612.11333",
+      "grades": {
+        "derive_v3": "B",
+        "plain": "B",
+        "derive_v2": "B"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "plain": "WR",
+        "derive_v2": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "T"
+      },
+      "bare_two": {
+        "derive_v3__ref": "T",
+        "derive_v2__ref": "T",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v3": "derive_v3",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "T"
+      },
+      "mech_reason": "目标核心操作是先建免训练流式智能体（聚焦当前帧、按需回溯、控制静默），再以同基座智能体为教师，单阶段自监督策略蒸馏进权重；L为双时域KV缓存加静默词元微调；M冻结骨干并外挂静默判别头；R为双槽记忆加原生静默词元；三稿当前/历史分离与静默控制的思路相近，但都缺智能体策略蒸馏。"
+    },
+    {
+      "case": 38,
+      "group": "agents_rsi",
+      "arxiv_id": "2602.08199",
+      "grades": {
+        "plain": "A",
+        "derive_v2": "A",
+        "derive_v3": "A"
+      },
+      "op_types": {
+        "plain": "OP",
+        "derive_v2": "OP",
+        "derive_v3": "OP"
+      },
+      "hint": "unclear",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__ref": "ref",
+        "derive_v2__derive_v3": "derive_v3",
+        "plain__derive_v2": "T",
+        "derive_v3__ref": "ref",
+        "plain__ref": "ref",
+        "plain__derive_v3": "derive_v3"
+      },
+      "bare_two": {
+        "plain__derive_v3": "T",
+        "plain__ref": "ref",
+        "plain__derive_v2": "T",
+        "derive_v3__ref": "T",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "ref"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "T",
+        "plain__derive_v3": "split",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是分支上下文OS抽象：写时复制文件视图加进程组隔离，分叉-探索-提交/中止生命周期，先提交胜出并作废兄弟分支，支持嵌套，由FUSE文件系统与branch系统调用实现；L、M、R都给出写时复制文件系统加进程命名空间、原子提交与整树回滚，R还含嵌套事务树；三稿均未提先提交胜出作废兄弟分支；任务已点出原子提交与回滚语义，故hint判unclear。"
+    },
+    {
+      "case": 39,
+      "group": "agents_rsi",
+      "arxiv_id": "2606.25996",
+      "grades": {
+        "plain": "B",
+        "derive_v3": "B",
+        "derive_v2": "B"
+      },
+      "op_types": {
+        "plain": "WR",
+        "derive_v3": "WR",
+        "derive_v2": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v3__ref": "ref",
+        "plain__derive_v3": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__ref": "ref",
+        "derive_v2__ref": "T",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_two": {
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__ref": "T",
+        "derive_v2__derive_v3": "T",
+        "plain__ref": "T",
+        "plain__derive_v3": "T",
+        "derive_v3__ref": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是由智能体充当数据科学家自主构建数据，并元优化该智能体自身（Agentic Self-Instruct）；L为规则编译校验器加对抗挑错筛选；M为形式化核验、多路求解与对抗加难筛选；R为规则依赖图组合出题加形式化核验；三稿都是生成加校验过滤，缺智能体化数据科学家及其元优化。"
+    },
+    {
+      "case": 40,
+      "group": "agents_rsi",
+      "arxiv_id": "2610.05151",
+      "grades": {
+        "derive_v3": "B",
+        "plain": "B",
+        "derive_v2": "B"
+      },
+      "op_types": {
+        "derive_v3": "WR",
+        "plain": "WR",
+        "derive_v2": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__ref": "ref",
+        "derive_v3__ref": "ref",
+        "derive_v2__ref": "T",
+        "plain__derive_v3": "T",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__derive_v3": "derive_v2"
+      },
+      "bare_two": {
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__ref": "T",
+        "plain__derive_v3": "T",
+        "derive_v3__ref": "ref",
+        "plain__ref": "ref"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "ref"
+      },
+      "mech_reason": "目标核心操作是递归自改进：离线审计定位失败并给出修复目标，固定多模态工具教师生成恢复动作，冻结学生验证续行并延长端点，再用动作级质量加权窗口更新、仅部署学生；L为训练期扰动挖掘回轨片段加失败重加权；M为反事实扰动合成纠偏轨迹加偏离加权模仿；R为合成纠正动作对加局部收缩正则损失；三稿都缺审计-教师-学生的递归闭环。"
+    },
+    {
+      "case": 41,
+      "group": "reranking_efficiency",
+      "arxiv_id": "2603.21710",
+      "grades": {
+        "plain": "A",
+        "derive_v2": "B",
+        "derive_v3": "A"
+      },
+      "op_types": {
+        "plain": "OP",
+        "derive_v2": "OP",
+        "derive_v3": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__ref": "T",
+        "derive_v2__derive_v3": "T",
+        "plain__ref": "ref",
+        "plain__derive_v3": "derive_v3",
+        "derive_v3__ref": "T"
+      },
+      "bare_two": {
+        "derive_v3__ref": "T",
+        "plain__derive_v3": "derive_v3",
+        "derive_v2__derive_v3": "T",
+        "plain__ref": "ref",
+        "derive_v2__ref": "T",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "T"
+      },
+      "mech_reason": "目标核心操作是经交叉查询把多张邻近图转为近邻图、精炼补全遗漏邻居并保连通、再转回邻近图；L以子图间双向入口搜索取跨图候选再相对邻域裁边，与交叉查询加转回邻近图一致；M保片内边、限跨片二跳探测再统一剪枝，近似精炼步但缺查询式候选提取；R以锚点映射加受限二跳扩展加统一裁边，覆盖三步主干。"
+    },
+    {
+      "case": 42,
+      "group": "reranking_efficiency",
+      "arxiv_id": "2610.03228",
+      "grades": {
+        "derive_v2": "B",
+        "plain": "B",
+        "derive_v3": "B"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "plain": "OP",
+        "derive_v3": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__derive_v3": "derive_v3",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "ref",
+        "derive_v3__ref": "derive_v3"
+      },
+      "bare_two": {
+        "derive_v3__ref": "derive_v3",
+        "plain__ref": "plain",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3"
+      },
+      "mech_reason": "目标核心操作是阶段限定的查询转批注意力图变换（配对查询与掩码视图、共享键值、保留批投影与前馈），并实证区分局部数值一致与端到端保真；L改写量化权重共享批核并锁定逐比特累加树，聚焦线性层而非注意力；M统一反量化累加顺序，另按对数几率间隔触发串行复核；R固定归约顺序，再按误差界回退复核；三者均未触及注意力视图配对与键值共享。"
+    },
+    {
+      "case": 43,
+      "group": "reranking_efficiency",
+      "arxiv_id": "2607.19115",
+      "grades": {
+        "derive_v2": "C",
+        "derive_v3": "B",
+        "plain": "C"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "derive_v3": "OP",
+        "plain": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__ref": "T",
+        "plain__ref": "ref",
+        "derive_v3__ref": "T",
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__derive_v3": "T",
+        "plain__derive_v3": "derive_v3"
+      },
+      "bare_two": {
+        "plain__derive_v3": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v3__ref": "T",
+        "plain__derive_v2": "derive_v2",
+        "plain__ref": "T",
+        "derive_v2__ref": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "split",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "T"
+      },
+      "mech_reason": "目标核心操作是免训练重排：大模型解析编辑实体，以1×G非平衡最优传输耦合类别、风格、材质、几何并丢弃无关物体质量，叠加尺寸与方向结构先验，再经大模型精排；L与R为需训练的场景图编辑算子与嵌入检索，机制偏离；M的物体级图结构匹配与传输式物体集合匹配局部相近，但仍缺非平衡传输与重排框架。"
+    },
+    {
+      "case": 44,
+      "group": "reranking_efficiency",
+      "arxiv_id": "2610.39467",
+      "grades": {
+        "derive_v3": "C",
+        "derive_v2": "C",
+        "plain": "B"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "derive_v2": "OP",
+        "plain": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v3__ref": "ref",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "ref",
+        "plain__derive_v2": "derive_v2",
+        "plain__ref": "ref"
+      },
+      "bare_two": {
+        "plain__ref": "ref",
+        "plain__derive_v2": "T",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "ref",
+        "derive_v2__derive_v3": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "T",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "ref"
+      },
+      "mech_reason": "目标核心操作是校准注意力词元剪枝：多条件分支同步剪枝决策，以泰勒二阶修正池化偏差，并把校准融入分块在线归一化；L为语义基底加主体细节缓存的分层压缩，M为键值金字塔分阶段路由，均偏离剪枝校准；R以跨模态注意力区分主体与背景并合并背景，属注意力式词元缩减，局部相近，但无分支一致性与二阶校准。"
+    },
+    {
+      "case": 45,
+      "group": "reranking_efficiency",
+      "arxiv_id": "2608.23843",
+      "grades": {
+        "plain": "C",
+        "derive_v2": "C",
+        "derive_v3": "C"
+      },
+      "op_types": {
+        "plain": "WR",
+        "derive_v2": "OP",
+        "derive_v3": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__ref": "ref",
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2"
+      },
+      "bare_two": {
+        "derive_v2__derive_v3": "derive_v3",
+        "derive_v3__ref": "T",
+        "plain__derive_v3": "T",
+        "derive_v2__ref": "ref",
+        "plain__derive_v2": "plain",
+        "plain__ref": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "T",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是把每头键值缓存划为定长逻辑页，逐页低秩分解，在稠密页与分解页上直接计算注意力，解码时增量压缩新满页；L为锚点保留加合并，M为正交旋转量化，R为跨头预算分配加余弦合并，三者均无按页低秩分解。"
+    },
+    {
+      "case": 46,
+      "group": "reranking_efficiency",
+      "arxiv_id": "2611.05894",
+      "grades": {
+        "plain": "B",
+        "derive_v2": "B",
+        "derive_v3": "A"
+      },
+      "op_types": {
+        "plain": "OP",
+        "derive_v2": "OP",
+        "derive_v3": "OP"
+      },
+      "hint": "unclear",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v3__ref": "ref",
+        "plain__ref": "ref",
+        "derive_v2__ref": "ref",
+        "plain__derive_v3": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_two": {
+        "plain__derive_v2": "derive_v2",
+        "derive_v2__derive_v3": "T",
+        "derive_v2__ref": "T",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "ref",
+        "derive_v3__ref": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "split",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是以一至三词元多长度键存储目标预测，请求级记忆隐式绑定当前图像、跨请求词元记忆保覆盖，熵置信加权融合后最佳优先构树并单次验证；R以视觉签名加变长后缀双键、多粒度回退、构树并行验证，主干最接近，但缺熵置信融合；L有视文联合变长索引回退，未述构树融合；M以隐状态签名加短语树复用，偏离多长度键记忆；任务点出键长与覆盖的权衡，近乎暗示方案。"
+    },
+    {
+      "case": 47,
+      "group": "reranking_efficiency",
+      "arxiv_id": "2606.00734",
+      "grades": {
+        "plain": "A",
+        "derive_v2": "B",
+        "derive_v3": "B"
+      },
+      "op_types": {
+        "plain": "OP",
+        "derive_v2": "OP",
+        "derive_v3": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v2": "plain",
+        "derive_v3__ref": "ref",
+        "plain__ref": "ref",
+        "plain__derive_v3": "plain"
+      },
+      "bare_two": {
+        "plain__derive_v3": "T",
+        "plain__ref": "ref",
+        "plain__derive_v2": "T",
+        "derive_v3__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "T"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "split",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "ref"
+      },
+      "mech_reason": "目标核心操作是在图边上附加紧凑标记摘要，提供零假阴性的谓词与几何保守引导，并做标记增强联合搜索加有界边恢复；L在邻表内嵌数值区间与类别位图摘要，供遍历期筛选，与边标记机制高度一致；M以属性多样选边加虚拟桥接跳跃无效点，R以补充属性连通边加选择率自适应切换，均为改图结构而非边摘要引导。"
+    },
+    {
+      "case": 48,
+      "group": "reranking_efficiency",
+      "arxiv_id": "2612.06846",
+      "grades": {
+        "derive_v3": "A",
+        "plain": "A",
+        "derive_v2": "A"
+      },
+      "op_types": {
+        "derive_v3": "WR",
+        "plain": "WR",
+        "derive_v2": "WR"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "T",
+        "derive_v3__ref": "ref"
+      },
+      "bare_two": {
+        "derive_v3__ref": "T",
+        "derive_v2__ref": "derive_v2",
+        "plain__ref": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__derive_v2": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "T",
+        "plain__ref": "split",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "split",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是在全视图联合词元池上，依跨视图共视强度与匹配区分度定位空间支撑锚点，再保留全局显著互补词元并抑制视图间重复；L以互近邻匹配锁定共视锚点并聚合重复，M以跨视图相似度定锚点并合并重复表面，R以跨视角互匹配锁地标锚点并仅合并冗余块，三者均贴合，属外挂式剪枝选择。"
+    },
+    {
+      "case": 49,
+      "group": "reranking_efficiency",
+      "arxiv_id": "2611.24301",
+      "grades": {
+        "derive_v3": "B",
+        "derive_v2": "B",
+        "plain": "B"
+      },
+      "op_types": {
+        "derive_v3": "OP",
+        "derive_v2": "OP",
+        "plain": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "plain__ref": "ref",
+        "plain__derive_v3": "T",
+        "plain__derive_v2": "derive_v2",
+        "derive_v3__ref": "ref",
+        "derive_v2__ref": "ref",
+        "derive_v2__derive_v3": "derive_v2"
+      },
+      "bare_two": {
+        "derive_v2__derive_v3": "derive_v3",
+        "derive_v2__ref": "ref",
+        "plain__derive_v2": "T",
+        "derive_v3__ref": "T",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "ref"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "split",
+        "plain__derive_v3": "split",
+        "plain__ref": "ref",
+        "derive_v2__derive_v3": "split",
+        "derive_v2__ref": "ref",
+        "derive_v3__ref": "split"
+      },
+      "mech_reason": "目标核心操作是按输出置信度在全部中间循环动态刷新草稿，以轮转式循环键值缓存将每步访存限于单循环并就近周期合批无损验证，另为敏感浅层保留独立缓存；L为浅轮草稿加键值分块访存重排加回退；M为浅轮草拟加按轮单载键值分摊，最接近轮转缓存，但无置信度动态刷新；R为多轮键值融合成单遍流式读取；三者均缺置信度驱动的草稿更新与浅层独立缓存。"
+    },
+    {
+      "case": 50,
+      "group": "reranking_efficiency",
+      "arxiv_id": "2610.17530",
+      "grades": {
+        "derive_v2": "B",
+        "plain": "B",
+        "derive_v3": "A"
+      },
+      "op_types": {
+        "derive_v2": "OP",
+        "plain": "OP",
+        "derive_v3": "OP"
+      },
+      "hint": "no",
+      "faithful": "yes",
+      "bare_one": {
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "plain__derive_v2": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "plain__derive_v3": "derive_v3",
+        "plain__ref": "T"
+      },
+      "bare_two": {
+        "plain__ref": "T",
+        "plain__derive_v3": "T",
+        "plain__derive_v2": "derive_v2",
+        "derive_v3__ref": "derive_v3",
+        "derive_v2__ref": "derive_v2",
+        "derive_v2__derive_v3": "derive_v2"
+      },
+      "bare_joint": {
+        "plain__derive_v2": "derive_v2",
+        "plain__derive_v3": "split",
+        "plain__ref": "T",
+        "derive_v2__derive_v3": "derive_v2",
+        "derive_v2__ref": "derive_v2",
+        "derive_v3__ref": "derive_v3"
+      },
+      "mech_reason": "目标核心操作是以统一空间密度信号同时驱动预填充二分合并与解码键值驱逐，并按评分逻辑拆分首词元探针与全序列探针，揭示评测盲区；R以局部信息密度做变粒度合并，解码期渐进折叠低活跃键值并锁留高密锚点，贴合双阶段密度信号，但缺评测诊断；L在预填充用密度折叠，解码改为免驱逐跨层共享，与驱逐相悖；M以文本引导合并加静态与动态缓存拆分，非密度信号。"
+    }
+  ]
+}

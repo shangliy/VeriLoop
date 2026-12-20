@@ -89,3 +89,36 @@ def test_unseen50_one_shot_archive():
     assert data["all"]["n"] == 50
     assert data["all"]["op_rates"]["derive_v2"]["op"] == 32
     assert data["all"]["mcnemar"]["derive_v2_vs_derive_v1"]["OP_discordant"] == [9, 0]
+
+
+def test_unseen50_r2_one_shot_archive():
+    import sys
+
+    out = subprocess.check_output(
+        [sys.executable, str(ROOT / "studies/unseen50_r2/evaluate.py")], text=True
+    )
+    assert "50 unseen 2026 R2 papers verified." in out
+    data = json.loads((ROOT / "studies/unseen50_r2/results.json").read_text())
+    assert data["all"]["n"] == 50
+    assert data["all"]["op_rates"]["derive_v2"]["op"] == 42
+    assert data["all"]["bare_joint"]["derive_v2__derive_v3"]["derive_v2"] == 19
+    assert data["all"]["bare_joint"]["derive_v2__derive_v3"]["derive_v3"] == 1
+
+
+def test_regime_and_second_order_guards(tmp_path):
+    spec = json.loads(EXAMPLE.read_text())
+    spec["deployment_regime"] = "training_free_blackbox"
+    spec["operator_moves"][1]["internal_operator"] = "Bias hidden state logits via LoRA fine-tuning."
+    spec["mechanism"] = "Bias hidden state logits via LoRA fine-tuning at decode time."
+    spec["first_order_rewrite"] = "Standard sparse projection"
+    sp = tmp_path / "regime.json"
+    sp.write_text(json.dumps(spec))
+    out = tmp_path / "regime_out.json"
+    res = run_derive(sp, out)
+    assert res.returncode == 0
+    data = json.loads(out.read_text())
+    assert data["status"] == "inspect"
+    codes = {f["code"] for f in data["findings"]}
+    assert "REGIME_TRAINING_VIOLATION" in codes
+    assert "REGIME_WHITEBOX_VIOLATION" in codes
+    assert "MISSING_SECOND_ORDER_BOTTLENECK" in codes
