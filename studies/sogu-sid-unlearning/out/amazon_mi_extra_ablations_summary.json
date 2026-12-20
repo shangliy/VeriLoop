@@ -1,0 +1,527 @@
+{
+  "hparams": {
+    "steps": 80,
+    "batch_size": 128,
+    "lr": 0.0004,
+    "beta": 0.25,
+    "lambda_rkl": 2.0,
+    "lambda_sibkl": 1.0,
+    "epochs": 16
+  },
+  "summary": {
+    "SOGU_PerLevelUniform": {
+      "glob_r10": {
+        "mean": 0.0435,
+        "std": 0.0039
+      },
+      "glob_n10": {
+        "mean": 0.0228,
+        "std": 0.001
+      },
+      "sib_r10": {
+        "mean": 0.0343,
+        "std": 0.001
+      },
+      "sib_n10": {
+        "mean": 0.0159,
+        "std": 0.001
+      },
+      "sib_nll": {
+        "mean": 8.8369,
+        "std": 0.0192
+      },
+      "sib_nll_gap": {
+        "mean": 0.3117,
+        "std": 0.0219
+      },
+      "forget_hit10": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "forget_ndcg10": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "forget_nll": {
+        "mean": 11.8513,
+        "std": 0.1199
+      },
+      "mia_auc": {
+        "mean": 0.1275,
+        "std": 0.0087
+      },
+      "mia_gap": {
+        "mean": 0.0113,
+        "std": 0.012
+      },
+      "oracle_gap": {
+        "mean": 0.0104,
+        "std": 0.0023
+      },
+      "sib_retention_vs_retrain": {
+        "mean": 0.8235,
+        "std": 0.0118
+      },
+      "glob_retention_vs_retrain": {
+        "mean": 0.9341,
+        "std": 0.0557
+      },
+      "elapsed_sec": {
+        "mean": 15.2433,
+        "std": 1.2901
+      },
+      "speedup_vs_retrain": {
+        "mean": 13.2967,
+        "std": 1.5754
+      },
+      "mean_cos_before": {
+        "mean": -0.6665,
+        "std": 0.0411
+      },
+      "mean_cos_after": {
+        "mean": 0.0065,
+        "std": 0.0041
+      },
+      "sib_lvl_nll": [
+        2.5455,
+        2.2218,
+        1.8686,
+        2.201
+      ],
+      "forget_lvl_nll": [
+        2.7951,
+        2.834,
+        2.4819,
+        3.7403
+      ]
+    },
+    "SOGU_BinaryMask": {
+      "glob_r10": {
+        "mean": 0.046,
+        "std": 0.0018
+      },
+      "glob_n10": {
+        "mean": 0.0241,
+        "std": 0.0007
+      },
+      "sib_r10": {
+        "mean": 0.0476,
+        "std": 0.0014
+      },
+      "sib_n10": {
+        "mean": 0.0263,
+        "std": 0.0006
+      },
+      "sib_nll": {
+        "mean": 8.5452,
+        "std": 0.0062
+      },
+      "sib_nll_gap": {
+        "mean": 0.02,
+        "std": 0.0107
+      },
+      "forget_hit10": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "forget_ndcg10": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "forget_nll": {
+        "mean": 11.3365,
+        "std": 0.114
+      },
+      "mia_auc": {
+        "mean": 0.1622,
+        "std": 0.0121
+      },
+      "mia_gap": {
+        "mean": 0.0238,
+        "std": 0.012
+      },
+      "oracle_gap": {
+        "mean": 0.0065,
+        "std": 0.0031
+      },
+      "sib_retention_vs_retrain": {
+        "mean": 1.146,
+        "std": 0.0745
+      },
+      "glob_retention_vs_retrain": {
+        "mean": 0.9893,
+        "std": 0.009
+      },
+      "elapsed_sec": {
+        "mean": 15.1133,
+        "std": 1.9168
+      },
+      "speedup_vs_retrain": {
+        "mean": 13.5433,
+        "std": 2.1141
+      },
+      "mean_cos_before": {
+        "mean": -0.0749,
+        "std": 0.1166
+      },
+      "mean_cos_after": {
+        "mean": 0.0911,
+        "std": 0.067
+      },
+      "sib_lvl_nll": [
+        2.4898,
+        1.9747,
+        1.8735,
+        2.2072
+      ],
+      "forget_lvl_nll": [
+        2.6186,
+        2.2239,
+        2.5563,
+        3.9379
+      ]
+    },
+    "SOGU_TensorOrtho": {
+      "glob_r10": {
+        "mean": 0.0458,
+        "std": 0.0027
+      },
+      "glob_n10": {
+        "mean": 0.0236,
+        "std": 0.0008
+      },
+      "sib_r10": {
+        "mean": 0.0446,
+        "std": 0.0009
+      },
+      "sib_n10": {
+        "mean": 0.0235,
+        "std": 0.0007
+      },
+      "sib_nll": {
+        "mean": 8.5871,
+        "std": 0.0063
+      },
+      "sib_nll_gap": {
+        "mean": 0.0619,
+        "std": 0.0101
+      },
+      "forget_hit10": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "forget_ndcg10": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "forget_nll": {
+        "mean": 11.3544,
+        "std": 0.1155
+      },
+      "mia_auc": {
+        "mean": 0.186,
+        "std": 0.0136
+      },
+      "mia_gap": {
+        "mean": 0.0476,
+        "std": 0.0133
+      },
+      "oracle_gap": {
+        "mean": 0.004,
+        "std": 0.0028
+      },
+      "sib_retention_vs_retrain": {
+        "mean": 1.0737,
+        "std": 0.0641
+      },
+      "glob_retention_vs_retrain": {
+        "mean": 0.9851,
+        "std": 0.0292
+      },
+      "elapsed_sec": {
+        "mean": 14.8367,
+        "std": 1.1642
+      },
+      "speedup_vs_retrain": {
+        "mean": 13.6133,
+        "std": 1.3015
+      },
+      "mean_cos_before": {
+        "mean": -0.3178,
+        "std": 0.0376
+      },
+      "mean_cos_after": {
+        "mean": 0.0193,
+        "std": 0.005
+      },
+      "sib_lvl_nll": [
+        2.4932,
+        2.0386,
+        1.8491,
+        2.2062
+      ],
+      "forget_lvl_nll": [
+        2.6344,
+        2.4856,
+        2.2752,
+        3.9592
+      ]
+    },
+    "SOGU_SuffixOnly": {
+      "glob_r10": {
+        "mean": 0.0443,
+        "std": 0.0022
+      },
+      "glob_n10": {
+        "mean": 0.0236,
+        "std": 0.0008
+      },
+      "sib_r10": {
+        "mean": 0.0401,
+        "std": 0.0012
+      },
+      "sib_n10": {
+        "mean": 0.0207,
+        "std": 0.0006
+      },
+      "sib_nll": {
+        "mean": 8.7586,
+        "std": 0.0124
+      },
+      "sib_nll_gap": {
+        "mean": 0.2334,
+        "std": 0.0132
+      },
+      "forget_hit10": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "forget_ndcg10": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "forget_nll": {
+        "mean": 12.2292,
+        "std": 0.2119
+      },
+      "mia_auc": {
+        "mean": 0.1303,
+        "std": 0.0127
+      },
+      "mia_gap": {
+        "mean": 0.014,
+        "std": 0.009
+      },
+      "oracle_gap": {
+        "mean": 0.0051,
+        "std": 0.0009
+      },
+      "sib_retention_vs_retrain": {
+        "mean": 0.9642,
+        "std": 0.0669
+      },
+      "glob_retention_vs_retrain": {
+        "mean": 0.953,
+        "std": 0.0116
+      },
+      "elapsed_sec": {
+        "mean": 6.8167,
+        "std": 0.3739
+      },
+      "speedup_vs_retrain": {
+        "mean": 29.48,
+        "std": 1.2939
+      },
+      "sib_lvl_nll": [
+        2.5062,
+        2.118,
+        1.9058,
+        2.2286
+      ],
+      "forget_lvl_nll": [
+        2.6504,
+        2.6854,
+        2.8727,
+        4.0207
+      ]
+    }
+  },
+  "paired_sogu_minus_arm": {
+    "SOGU_PerLevelUniform": {
+      "sib_nll_gap": {
+        "diff": -0.2502,
+        "ci95": [
+          -0.2899,
+          -0.2104
+        ]
+      },
+      "sib_r10": {
+        "diff": 0.0105,
+        "ci95": [
+          0.0041,
+          0.0169
+        ]
+      },
+      "sib_n10": {
+        "diff": 0.0076,
+        "ci95": [
+          0.006,
+          0.0092
+        ]
+      },
+      "glob_r10": {
+        "diff": 0.0025,
+        "ci95": [
+          -0.002,
+          0.007
+        ]
+      },
+      "oracle_gap": {
+        "diff": -0.0064,
+        "ci95": [
+          -0.0181,
+          0.0053
+        ]
+      },
+      "mia_gap": {
+        "diff": 0.037,
+        "ci95": [
+          -0.0375,
+          0.1114
+        ]
+      }
+    },
+    "SOGU_BinaryMask": {
+      "sib_nll_gap": {
+        "diff": 0.0415,
+        "ci95": [
+          0.0374,
+          0.0456
+        ]
+      },
+      "sib_r10": {
+        "diff": -0.0029,
+        "ci95": [
+          -0.0056,
+          -0.0001
+        ]
+      },
+      "sib_n10": {
+        "diff": -0.0028,
+        "ci95": [
+          -0.0045,
+          -0.0011
+        ]
+      },
+      "glob_r10": {
+        "diff": 0.0,
+        "ci95": [
+          -0.0045,
+          0.0045
+        ]
+      },
+      "oracle_gap": {
+        "diff": -0.0025,
+        "ci95": [
+          -0.0037,
+          -0.0014
+        ]
+      },
+      "mia_gap": {
+        "diff": 0.0244,
+        "ci95": [
+          0.0199,
+          0.0289
+        ]
+      }
+    },
+    "SOGU_TensorOrtho": {
+      "sib_nll_gap": {
+        "diff": -0.0004,
+        "ci95": [
+          -0.0007,
+          0.0
+        ]
+      },
+      "sib_r10": {
+        "diff": 0.0001,
+        "ci95": [
+          -0.0004,
+          0.0007
+        ]
+      },
+      "sib_n10": {
+        "diff": 0.0001,
+        "ci95": [
+          -0.0001,
+          0.0002
+        ]
+      },
+      "glob_r10": {
+        "diff": 0.0002,
+        "ci95": [
+          -0.0006,
+          0.0009
+        ]
+      },
+      "oracle_gap": {
+        "diff": -0.0,
+        "ci95": [
+          -0.0012,
+          0.0011
+        ]
+      },
+      "mia_gap": {
+        "diff": 0.0007,
+        "ci95": [
+          0.0003,
+          0.001
+        ]
+      }
+    },
+    "SOGU_SuffixOnly": {
+      "sib_nll_gap": {
+        "diff": -0.1719,
+        "ci95": [
+          -0.1966,
+          -0.1472
+        ]
+      },
+      "sib_r10": {
+        "diff": 0.0047,
+        "ci95": [
+          0.0037,
+          0.0057
+        ]
+      },
+      "sib_n10": {
+        "diff": 0.0029,
+        "ci95": [
+          -0.0009,
+          0.0066
+        ]
+      },
+      "glob_r10": {
+        "diff": 0.0017,
+        "ci95": [
+          -0.0015,
+          0.0048
+        ]
+      },
+      "oracle_gap": {
+        "diff": -0.0012,
+        "ci95": [
+          -0.0125,
+          0.0102
+        ]
+      },
+      "mia_gap": {
+        "diff": 0.0342,
+        "ci95": [
+          -0.029,
+          0.0974
+        ]
+      }
+    }
+  }
+}

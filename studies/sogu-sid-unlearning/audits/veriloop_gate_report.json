@@ -3,7 +3,7 @@
   "metric_inputs": {},
   "report": "/home/shawnyang/Documents/VeriLoop/studies/sogu-sid-unlearning/paper/main.tex",
   "expanded_includes": [],
-  "manuscript_sha256": "455cc71b6936ca29",
+  "manuscript_sha256": "e31dfef4fe38983d",
   "blocked": false,
   "block_reasons": [],
   "checks": {
@@ -11,10 +11,10 @@
       "returncode": 0,
       "summary": {
         "report": "/home/shawnyang/Documents/VeriLoop/studies/sogu-sid-unlearning/paper/main.tex",
-        "log_files": 9,
+        "log_files": 16,
         "data_files": 0,
         "skipped_large": [],
-        "traced": 358,
+        "traced": 535,
         "untraced": [],
         "sign_mismatches": [],
         "wrong_logs": [],
@@ -22,13 +22,13 @@
         "mixed_rows": [],
         "cited_stale": [],
         "workspace_stale": [],
-        "common": 9
+        "common": 198
       }
     },
     "audit_code": {
       "returncode": 0,
       "summary": {
-        "scripts_scanned": 5,
+        "scripts_scanned": 8,
         "counts": {
           "HIGH": 0,
           "MEDIUM": 0,
@@ -39,7 +39,7 @@
             "severity": "INFO",
             "code": "SCOPE_OVERCLAIM_WORD",
             "file": "/home/shawnyang/Documents/VeriLoop/studies/sogu-sid-unlearning/paper/main.tex",
-            "line": 113,
+            "line": 114,
             "detail": "Strong scope word 'comprehensive' — verify matches registered scope: Exact sharded retraining (SISA~\\citep{bourtoule2021machine}, RecEraser~\\citep{chen2022recommendation}) guarantees exact deletion at steep st"
           }
         ]
@@ -59,7 +59,7 @@
         "warnings": [],
         "pairs": [
           {
-            "line": 84,
+            "line": 85,
             "kind": "cite",
             "key": "rajput2023recommender",
             "sentence": "Generative retrieval has reshaped sequential recommendation by replacing flat item-ID embedding tables with autoregressive sequence-to-sequence models over compact hierarchical \\emph{Semantic IDs}~\\citep{rajput2023recommender, singh2023better}.",
@@ -70,7 +70,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 84,
+            "line": 85,
             "kind": "cite",
             "key": "singh2023better",
             "sentence": "Generative retrieval has reshaped sequential recommendation by replacing flat item-ID embedding tables with autoregressive sequence-to-sequence models over compact hierarchical \\emph{Semantic IDs}~\\citep{rajput2023recommender, singh2023better}.",
@@ -81,7 +81,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 84,
+            "line": 85,
             "kind": "cite",
             "key": "lee2022autoregressive",
             "sentence": "Using residual vector quantization~\\citep{lee2022autoregressive}, each catalog item $y$ is mapped to a fixed-length code tuple $(c_1, c_2, c_3, c_4)$ whose coarse prefix $(c_1, c_2)$ groups semantically related items while finer suffixes $(c_3, c_4)$ resolve individual items within a semantic cluste",
@@ -92,7 +92,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 84,
+            "line": 85,
             "kind": "cite",
             "key": "bourtoule2021machine",
             "sentence": "As generative recommenders enter production, legal compliance (right-to-be-forgotten), copyright takedowns, and spam removal require fast \\emph{machine unlearning}~\\citep{bourtoule2021machine, chen2022recommendation, li2024survey}: erasing the influence of targeted items $\\mathcal{D}_f$ from trained",
@@ -104,7 +104,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 84,
+            "line": 85,
             "kind": "cite",
             "key": "chen2022recommendation",
             "sentence": "As generative recommenders enter production, legal compliance (right-to-be-forgotten), copyright takedowns, and spam removal require fast \\emph{machine unlearning}~\\citep{bourtoule2021machine, chen2022recommendation, li2024survey}: erasing the influence of targeted items $\\mathcal{D}_f$ from trained",
@@ -115,7 +115,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 84,
+            "line": 85,
             "kind": "cite",
             "key": "li2024survey",
             "sentence": "As generative recommenders enter production, legal compliance (right-to-be-forgotten), copyright takedowns, and spam removal require fast \\emph{machine unlearning}~\\citep{bourtoule2021machine, chen2022recommendation, li2024survey}: erasing the influence of targeted items $\\mathcal{D}_f$ from trained",
@@ -126,7 +126,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 86,
+            "line": 87,
             "kind": "cite",
             "key": "maini2024tofu",
             "sentence": "Because a forgotten item $y_f = (c_1, c_2, c_3^f, c_4^f)$ shares its prefix $(c_1, c_2)$ identically with dozens of active retain siblings $y_s = (c_1, c_2, c_3^s, c_4^s)$, applying standard full-sequence unlearning objectives—such as Gradient Ascent (GA), Gradient Difference (GradDiff)~\\citep{maini",
@@ -137,7 +137,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 86,
+            "line": 87,
             "kind": "cite",
             "key": "zhang2024negative",
             "sentence": "Because a forgotten item $y_f = (c_1, c_2, c_3^f, c_4^f)$ shares its prefix $(c_1, c_2)$ identically with dozens of active retain siblings $y_s = (c_1, c_2, c_3^s, c_4^s)$, applying standard full-sequence unlearning objectives—such as Gradient Ascent (GA), Gradient Difference (GradDiff)~\\citep{maini",
@@ -148,7 +148,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 86,
+            "line": 87,
             "kind": "cite",
             "key": "lubitzsch2026neighborhood",
             "sentence": "Recent neighborhood-regularized methods such as NAU~\\citep{lubitzsch2026neighborhood} add a scalar KL penalty on sibling items, yet because full-sequence unlearning ascent directly opposes sibling preservation on shared prefix transitions, NAU still suffers a $0.4410$ nat sibling likelihood gap on M",
@@ -159,7 +159,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 104,
+            "line": 105,
             "kind": "cite",
             "key": "harper2016movielens",
             "sentence": "Across three random seeds on MovieLens-1M~\\citep{harper2016movielens} and Amazon Reviews 2023 Musical Instruments~\\citep{hou2024bridging}, all evaluated under strict validation-only hyperparameter selection and VeriLoop G1--G7 claim verification, SOGU achieves zero target hits ($\\text{Forget-Hit@10}",
@@ -170,7 +170,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 104,
+            "line": 105,
             "kind": "cite",
             "key": "hou2024bridging",
             "sentence": "Across three random seeds on MovieLens-1M~\\citep{harper2016movielens} and Amazon Reviews 2023 Musical Instruments~\\citep{hou2024bridging}, all evaluated under strict validation-only hyperparameter selection and VeriLoop G1--G7 claim verification, SOGU achieves zero target hits ($\\text{Forget-Hit@10}",
@@ -181,7 +181,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 110,
+            "line": 111,
             "kind": "cite",
             "key": "rajput2023recommender",
             "sentence": "TIGER~\\citep{rajput2023recommender} introduced autoregressive retrieval over hierarchical Semantic IDs quantized via RQ-VAE~\\citep{lee2022autoregressive}, and \\citet{singh2023better} demonstrated improved cold-start and generalization from shared prefixes at scale.",
@@ -192,7 +192,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 110,
+            "line": 111,
             "kind": "cite",
             "key": "lee2022autoregressive",
             "sentence": "TIGER~\\citep{rajput2023recommender} introduced autoregressive retrieval over hierarchical Semantic IDs quantized via RQ-VAE~\\citep{lee2022autoregressive}, and \\citet{singh2023better} demonstrated improved cold-start and generalization from shared prefixes at scale.",
@@ -203,7 +203,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 110,
+            "line": 111,
             "kind": "cite",
             "key": "singh2023better",
             "sentence": "TIGER~\\citep{rajput2023recommender} introduced autoregressive retrieval over hierarchical Semantic IDs quantized via RQ-VAE~\\citep{lee2022autoregressive}, and \\citet{singh2023better} demonstrated improved cold-start and generalization from shared prefixes at scale.",
@@ -214,7 +214,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 110,
+            "line": 111,
             "kind": "cite",
             "key": "hou2024bridging",
             "sentence": "Semantic encoders built on pretrained text embeddings~\\citep{hou2024bridging} further strengthen semantic clustering within prefix buckets.",
@@ -225,7 +225,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 113,
+            "line": 114,
             "kind": "cite",
             "key": "bourtoule2021machine",
             "sentence": "Exact sharded retraining (SISA~\\citep{bourtoule2021machine}, RecEraser~\\citep{chen2022recommendation}) guarantees exact deletion at steep storage and inference-aggregation cost.",
@@ -237,7 +237,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 113,
+            "line": 114,
             "kind": "cite",
             "key": "chen2022recommendation",
             "sentence": "Exact sharded retraining (SISA~\\citep{bourtoule2021machine}, RecEraser~\\citep{chen2022recommendation}) guarantees exact deletion at steep storage and inference-aggregation cost.",
@@ -248,7 +248,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 113,
+            "line": 114,
             "kind": "cite",
             "key": "li2023selective",
             "sentence": "Approximate unlearning uses influence functions~\\citep{li2023selective}, bounded preference optimization (NPO~\\citep{zhang2024negative}), or gradient difference~\\citep{maini2024tofu}; see \\citet{li2024survey} for a comprehensive taxonomy.",
@@ -259,7 +259,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 113,
+            "line": 114,
             "kind": "cite",
             "key": "zhang2024negative",
             "sentence": "Approximate unlearning uses influence functions~\\citep{li2023selective}, bounded preference optimization (NPO~\\citep{zhang2024negative}), or gradient difference~\\citep{maini2024tofu}; see \\citet{li2024survey} for a comprehensive taxonomy.",
@@ -270,7 +270,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 113,
+            "line": 114,
             "kind": "cite",
             "key": "maini2024tofu",
             "sentence": "Approximate unlearning uses influence functions~\\citep{li2023selective}, bounded preference optimization (NPO~\\citep{zhang2024negative}), or gradient difference~\\citep{maini2024tofu}; see \\citet{li2024survey} for a comprehensive taxonomy.",
@@ -281,7 +281,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 113,
+            "line": 114,
             "kind": "cite",
             "key": "li2024survey",
             "sentence": "Approximate unlearning uses influence functions~\\citep{li2023selective}, bounded preference optimization (NPO~\\citep{zhang2024negative}), or gradient difference~\\citep{maini2024tofu}; see \\citet{li2024survey} for a comprehensive taxonomy.",
@@ -292,7 +292,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 113,
+            "line": 114,
             "kind": "cite",
             "key": "hu2024exact",
             "sentence": "For LLM-based and generative recommenders, E2URec~\\citep{hu2024exact} uses LoRA adapters with teacher distillation, U-CAN~\\citep{wu2026utility} applies utility-aware contrastive attenuation to adapter weights, and CURE~\\citep{chen2026cure} localizes influential circuits in LLM recommenders.",
@@ -303,7 +303,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 113,
+            "line": 114,
             "kind": "cite",
             "key": "wu2026utility",
             "sentence": "For LLM-based and generative recommenders, E2URec~\\citep{hu2024exact} uses LoRA adapters with teacher distillation, U-CAN~\\citep{wu2026utility} applies utility-aware contrastive attenuation to adapter weights, and CURE~\\citep{chen2026cure} localizes influential circuits in LLM recommenders.",
@@ -314,7 +314,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 113,
+            "line": 114,
             "kind": "cite",
             "key": "chen2026cure",
             "sentence": "For LLM-based and generative recommenders, E2URec~\\citep{hu2024exact} uses LoRA adapters with teacher distillation, U-CAN~\\citep{wu2026utility} applies utility-aware contrastive attenuation to adapter weights, and CURE~\\citep{chen2026cure} localizes influential circuits in LLM recommenders.",
@@ -325,7 +325,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 113,
+            "line": 114,
             "kind": "cite",
             "key": "lubitzsch2026neighborhood",
             "sentence": "Most closely related to our setting, NAU~\\citep{lubitzsch2026neighborhood} identifies neighborhood degradation in generative recommendation unlearning and introduces a scalar neighborhood probability regularizer.",
@@ -336,7 +336,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 116,
+            "line": 117,
             "kind": "cite",
             "key": "yu2020gradient",
             "sentence": "PCGrad~\\citep{yu2020gradient} resolves negative inner products between multi-task gradients via orthogonal projection.",
@@ -347,7 +347,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 200,
+            "line": 201,
             "kind": "cite",
             "key": "harper2016movielens",
             "sentence": "\\item \\textbf{MovieLens-1M}~\\citep{harper2016movielens}: $6{,}040$ users, $3{,}416$ items, $999{,}611$ timestamped interactions.",
@@ -358,7 +358,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 201,
+            "line": 202,
             "kind": "cite",
             "key": "hou2024bridging",
             "sentence": "\\item \\textbf{Amazon Reviews 2023 Musical Instruments}~\\citep{hou2024bridging}: 6-core filtered ($25{,}849$ users, $8{,}074$ items, $259{,}557$ interactions) with real product titles, categories, and brands quantized identically ($K=16$, 100\\% utilization $[16,16,16]$, $\\max c_4 = 64$, $221$ prefixe",
@@ -369,7 +369,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 206,
+            "line": 207,
             "kind": "cite",
             "key": "maini2024tofu",
             "sentence": "We compare 11 arms across 3 random seeds ($42, 102, 202$): \\textbf{Original} (unmodified), \\textbf{Retrain} (exact oracle trained on $\\mathcal{D}_r$), \\textbf{GA}, \\textbf{GradDiff}~\\citep{maini2024tofu}, \\textbf{NPO}~\\citep{zhang2024negative}, \\textbf{GlobalOrtho} (NPO + per-tensor orthogonal proje",
@@ -380,7 +380,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 206,
+            "line": 207,
             "kind": "cite",
             "key": "zhang2024negative",
             "sentence": "We compare 11 arms across 3 random seeds ($42, 102, 202$): \\textbf{Original} (unmodified), \\textbf{Retrain} (exact oracle trained on $\\mathcal{D}_r$), \\textbf{GA}, \\textbf{GradDiff}~\\citep{maini2024tofu}, \\textbf{NPO}~\\citep{zhang2024negative}, \\textbf{GlobalOrtho} (NPO + per-tensor orthogonal proje",
@@ -391,7 +391,7 @@
             "status": "BIB_FOUND_OFFLINE"
           },
           {
-            "line": 206,
+            "line": 207,
             "kind": "cite",
             "key": "lubitzsch2026neighborhood",
             "sentence": "We compare 11 arms across 3 random seeds ($42, 102, 202$): \\textbf{Original} (unmodified), \\textbf{Retrain} (exact oracle trained on $\\mathcal{D}_r$), \\textbf{GA}, \\textbf{GradDiff}~\\citep{maini2024tofu}, \\textbf{NPO}~\\citep{zhang2024negative}, \\textbf{GlobalOrtho} (NPO + per-tensor orthogonal proje",
@@ -429,7 +429,7 @@
       "stderr": ""
     }
   },
-  "report_sha256": "b46a8526c621477d7ab5cbfa31972366011de817b00796ed2d04a8557709c20d",
+  "report_sha256": "e6a9819376aed5e52d470bb99e732f2234ad553466e7190f2e3b1043ff97a67b",
   "claims_sha256": "92f83f834cdfaf9da6c0e6f0a5d108948a6c78230bc8a6e7b63c9e5bc1a8bd48",
   "decision": "PASS"
 }
