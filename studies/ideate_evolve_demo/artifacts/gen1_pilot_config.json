@@ -1,0 +1,41 @@
+{
+  "task_name": "hybrid_retrieval_gen1",
+  "domain": "hybrid_retrieval",
+  "metric_name": "ndcg10",
+  "direction": "higher",
+  "seeds": [
+    42,
+    102,
+    202,
+    302,
+    402
+  ],
+  "min_gain": 0.01,
+  "min_rival_gain": 0.01,
+  "max_cost_ratio": 2.5,
+  "cost_floor_sec": 0.1,
+  "probe_metric": "worst_slice_ndcg10",
+  "probe_direction": "higher",
+  "probe_ref": "cheapest_rival",
+  "min_probe_delta": 0.01,
+  "baseline": {
+    "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/ideate_evolve_demo/hybrid_retrieval.py baseline"
+  },
+  "cheapest_rival": {
+    "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/ideate_evolve_demo/hybrid_retrieval.py cheapest_rival"
+  },
+  "candidates": [
+    {
+      "id": "G1_global_temp",
+      "spec_path": "g1_global_temp_spec.json",
+      "gate_path": "g1_global_temp_gate.json",
+      "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/ideate_evolve_demo/hybrid_retrieval.py g1_global_temp"
+    },
+    {
+      "id": "G1_l2_clip",
+      "spec_path": "g1_l2_clip_spec.json",
+      "gate_path": "g1_l2_clip_gate.json",
+      "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/ideate_evolve_demo/hybrid_retrieval.py g1_l2_clip"
+    }
+  ]
+}

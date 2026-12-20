@@ -1,0 +1,41 @@
+{
+  "task": "Fuse heterogeneous sparse BM25 and dense cosine retrieval scores under query-dependent tail SNR shift without training.",
+  "deployment_regime": "training_free_whitebox",
+  "bottleneck_object": "representation",
+  "baseline_operator": "Uncalibrated linear sum of raw dense cosine and sparse BM25 candidate scores.",
+  "first_order_rewrite": "Per-query z-score standardization with static 0.5/0.5 weights.",
+  "second_order_bottleneck": "Static equal weights under-weight the crisp retriever on tail entity queries where dense retrieval collapses.",
+  "anti_wrapper_counterexample": {
+    "setup": "A rare-entity tail query where BM25 scores span [0, 40] with crisp top-3 separation while dense scores collapse near noise floor.",
+    "baseline_failure": "Raw scale disparity lets uncalibrated BM25 drown dense scores on paraphrase queries.",
+    "wrapper_failure": "A fixed post-hoc score threshold or static global weight ignores query-level retriever SNR inversion.",
+    "why_wrapper_fails": "Static external thresholds cannot detect per-query retriever collapse from candidate score distributions."
+  },
+  "operator_moves": [
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Apply global tanh temperature normalization over corpus-standardized dense and sparse candidate logits.",
+      "replaced_or_removed_step": "Replaces raw uncalibrated linear score addition.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "decoding_index_rewrite",
+      "internal_operator": "Rewrite the candidate decoding fusion operator to estimate per-query peak-to-IQR SNR over standardized logits and apply softmax precision weights.",
+      "replaced_or_removed_step": "Replaces static fixed-weight fusion with query-adaptive precision decoding over candidate logits.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Move per-query percentile calibration into inverted-list scoring traversal using streaming quantiles.",
+      "replaced_or_removed_step": "Replaces post-retrieval full-sort normalization.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true
+    }
+  ],
+  "selected_axis": "decoding_index_rewrite",
+  "mechanism": "Rewrite the hybrid candidate decoding operator to estimate each retriever's query-specific reliability via top-3 peak-over-IQR signal-to-noise ratio on standardized candidate logits, combining retrievers through temperature-scaled softmax precision weights without parameter training.",
+  "cheapest_rival": "Per-query z-score standardization followed by fixed 0.5/0.5 linear fusion.",
+  "distinguishing_prediction": "Improves both overall NDCG@10 and tail-query NDCG@10 across >=4/5 seeds over per-query z-score fusion at <=2x runtime."
+}

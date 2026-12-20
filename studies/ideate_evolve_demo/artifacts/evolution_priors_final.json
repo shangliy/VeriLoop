@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "ledger_episodes": 4,
+  "pilot_episodes": 3,
+  "promoted_total": 1,
+  "killed_or_revised_total": 3,
+  "min_failures_threshold": 2,
+  "max_rules": 12,
+  "failure_mode_counts": {
+    "wrapper_rejected": 1,
+    "lost_to_baseline": 1,
+    "lost_to_cheapest_rival": 1
+  },
+  "axis_survival_table": [
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "representation",
+      "selected_axis": "decoding_index_rewrite",
+      "trials": 1,
+      "promoted": 1,
+      "failed": 0,
+      "promote_rate": 1.0,
+      "laplace_score": 0.6667,
+      "mean_gain_vs_rival": 0.065844,
+      "failure_modes": {},
+      "sample_lesson": "Verdict=PROMOTE"
+    },
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "representation",
+      "selected_axis": "representation_transform",
+      "trials": 3,
+      "promoted": 0,
+      "failed": 3,
+      "promote_rate": 0.0,
+      "laplace_score": 0.2,
+      "mean_gain_vs_rival": -0.146938,
+      "failure_modes": {
+        "wrapper_rejected": 1,
+        "lost_to_baseline": 1,
+        "lost_to_cheapest_rival": 1
+      },
+      "sample_lesson": "Mean gain vs cheapest_rival (-0.108979) did not clear min_rival_gain (+0.010000)"
+    }
+  ],
+  "blocked_axes": [
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "representation",
+      "selected_axis": "representation_transform",
+      "trials": 3,
+      "promoted": 0,
+      "failed": 3,
+      "promote_rate": 0.0,
+      "laplace_score": 0.2,
+      "mean_gain_vs_rival": -0.146938,
+      "failure_modes": {
+        "wrapper_rejected": 1,
+        "lost_to_baseline": 1,
+        "lost_to_cheapest_rival": 1
+      },
+      "sample_lesson": "Mean gain vs cheapest_rival (-0.108979) did not clear min_rival_gain (+0.010000)"
+    }
+  ],
+  "promoted_axes": [
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "representation",
+      "selected_axis": "decoding_index_rewrite",
+      "trials": 1,
+      "promoted": 1,
+      "failed": 0,
+      "promote_rate": 1.0,
+      "laplace_score": 0.6667,
+      "mean_gain_vs_rival": 0.065844,
+      "failure_modes": {},
+      "sample_lesson": "Verdict=PROMOTE"
+    }
+  ],
+  "blocked_insights": [],
+  "stagnation_guard": {
+    "window": 4,
+    "recent_pilot_count": 3,
+    "recent_promotions": 1,
+    "stagnation_detected": false,
+    "recommended_pivot_axes": [
+      "asymmetric_train_offline_bridge",
+      "compute_placement_shift",
+      "problem_reduction_isomorphism"
+    ]
+  },
+  "priors_sha256": "8103492ea0603870594b324035232860717ace018924a3dc3641cbbb0d81609a",
+  "consolidated_at": "2026-12-20T07:26:45.416594+00:00"
+}

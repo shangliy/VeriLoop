@@ -1,0 +1,41 @@
+{
+  "task": "Fuse heterogeneous sparse BM25 and dense cosine retrieval scores under query-dependent tail SNR shift without training.",
+  "deployment_regime": "training_free_whitebox",
+  "bottleneck_object": "representation",
+  "baseline_operator": "Uncalibrated linear sum of raw dense cosine and sparse BM25 candidate scores.",
+  "first_order_rewrite": "Linear score scaling.",
+  "second_order_bottleneck": "Global scaling still suffers query-level variance shift between head and tail queries.",
+  "anti_wrapper_counterexample": {
+    "setup": "A rare-entity tail query where BM25 scores span [0, 40] with crisp top-3 separation while dense scores collapse near noise floor.",
+    "baseline_failure": "Raw scale disparity lets uncalibrated BM25 drown dense scores on paraphrase queries.",
+    "wrapper_failure": "A fixed post-hoc score threshold or static global weight ignores query-level retriever SNR inversion.",
+    "why_wrapper_fails": "Static external thresholds cannot detect per-query retriever collapse from candidate score distributions."
+  },
+  "operator_moves": [
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Standardize dense and sparse candidate logits globally and pass through bounded tanh activation prior to fusion.",
+      "replaced_or_removed_step": "Replaces raw uncalibrated linear score addition.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "decoding_index_rewrite",
+      "internal_operator": "Rewrite the top-K score-fusion operator to weight per-query z-scored logits by peak-to-IQR SNR precision weights.",
+      "replaced_or_removed_step": "Replaces static fixed-weight fusion with query-adaptive precision decoding over candidate logits.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "compute_placement_shift",
+      "internal_operator": "Move per-query percentile calibration into inverted-list scoring traversal using streaming quantiles.",
+      "replaced_or_removed_step": "Replaces post-retrieval full-sort normalization.",
+      "online_cost_delta": "lower",
+      "breaks_counterexample": true
+    }
+  ],
+  "selected_axis": "representation_transform",
+  "mechanism": "Standardize dense and sparse candidate logits globally across the retrieval batch and apply bounded tanh representation normalization before linear scoring.",
+  "cheapest_rival": "Per-query z-score standardization followed by fixed 0.5/0.5 linear fusion.",
+  "distinguishing_prediction": "Improves both overall NDCG@10 and tail-query NDCG@10 across >=4/5 seeds over per-query z-score fusion at <=2x runtime."
+}

@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "task_name": "hybrid_retrieval_gen2",
+  "domain": "hybrid_retrieval",
+  "config_sha256": "3e689faf4778ff2c4736b689df28d074a17ae1c9db273c7392e1568d30a93ab0",
+  "metric_name": "ndcg10",
+  "direction": "higher",
+  "seeds": [
+    42,
+    102,
+    202,
+    302,
+    402
+  ],
+  "min_gain": 0.01,
+  "min_rival_gain": 0.01,
+  "min_win_seeds": 4,
+  "max_cost_ratio": 2.5,
+  "probe_metric": "worst_slice_ndcg10",
+  "probe_direction": "higher",
+  "baseline": {
+    "arm": "baseline",
+    "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/ideate_evolve_demo/hybrid_retrieval.py baseline",
+    "all_ok": true,
+    "n_ok": 5,
+    "n_seeds": 5,
+    "mean_metric": 0.692005,
+    "mean_probe": 0.46285,
+    "mean_cost_sec": 0.1974,
+    "runs": [
+      {
+        "seed": 42,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.677798,
+        "probe": 0.441001,
+        "cost_sec": 0.179,
+        "diagnostics": {
+          "mode": "baseline",
+          "seed": 42.0,
+          "tail_ndcg10": 0.914595,
+          "head_ndcg10": 0.441001,
+          "worst_slice_ndcg10": 0.441001
+        }
+      },
+      {
+        "seed": 102,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.700438,
+        "probe": 0.479238,
+        "cost_sec": 0.2052,
+        "diagnostics": {
+          "mode": "baseline",
+          "seed": 102.0,
+          "tail_ndcg10": 0.921638,
+          "head_ndcg10": 0.479238,
+          "worst_slice_ndcg10": 0.479238
+        }
+      },
+      {
+        "seed": 202,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.693002,
+        "probe": 0.463965,
+        "cost_sec": 0.2035,
+        "diagnostics": {
+          "mode": "baseline",
+          "seed": 202.0,
+          "tail_ndcg10": 0.92204,
+          "head_ndcg10": 0.463965,
+          "worst_slice_ndcg10": 0.463965
+        }
+      },
+      {
+        "seed": 302,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.70062,
+        "probe": 0.477336,
+        "cost_sec": 0.2008,
+        "diagnostics": {
+          "mode": "baseline",
+          "seed": 302.0,
+          "tail_ndcg10": 0.923905,
+          "head_ndcg10": 0.477336,
+          "worst_slice_ndcg10": 0.477336
+        }
+      },
+      {
+        "seed": 402,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.688165,
+        "probe": 0.452712,
+        "cost_sec": 0.1983,
+        "diagnostics": {
+          "mode": "baseline",
+          "seed": 402.0,
+          "tail_ndcg10": 0.923618,
+          "head_ndcg10": 0.452712,
+          "worst_slice_ndcg10": 0.452712
+        }
+      }
+    ]
+  },
+  "cheapest_rival": {
+    "arm": "cheapest_rival",
+    "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/ideate_evolve_demo/hybrid_retrieval.py cheapest_rival",
+    "all_ok": true,
+    "n_ok": 5,
+    "n_seeds": 5,
+    "mean_metric": 0.868151,
+    "mean_probe": 0.843885,
+    "mean_cost_sec": 0.1986,
+    "runs": [
+      {
+        "seed": 42,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.866769,
+        "probe": 0.839665,
+        "cost_sec": 0.205,
+        "diagnostics": {
+          "mode": "cheapest_rival",
+          "seed": 42.0,
+          "tail_ndcg10": 0.839665,
+          "head_ndcg10": 0.893873,
+          "worst_slice_ndcg10": 0.839665
+        }
+      },
+      {
+        "seed": 102,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.871716,
+        "probe": 0.849588,
+        "cost_sec": 0.1741,
+        "diagnostics": {
+          "mode": "cheapest_rival",
+          "seed": 102.0,
+          "tail_ndcg10": 0.849588,
+          "head_ndcg10": 0.893844,
+          "worst_slice_ndcg10": 0.849588
+        }
+      },
+      {
+        "seed": 202,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.871966,
+        "probe": 0.844045,
+        "cost_sec": 0.2086,
+        "diagnostics": {
+          "mode": "cheapest_rival",
+          "seed": 202.0,
+          "tail_ndcg10": 0.844045,
+          "head_ndcg10": 0.899886,
+          "worst_slice_ndcg10": 0.844045
+        }
+      },
+      {
+        "seed": 302,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.86361,
+        "probe": 0.847086,
+        "cost_sec": 0.2079,
+        "diagnostics": {
+          "mode": "cheapest_rival",
+          "seed": 302.0,
+          "tail_ndcg10": 0.847086,
+          "head_ndcg10": 0.880134,
+          "worst_slice_ndcg10": 0.847086
+        }
+      },
+      {
+        "seed": 402,
+        "ok": true,
+        "returncode": 0,
+        "error": null,
+        "metric": 0.866695,
+        "probe": 0.83904,
+        "cost_sec": 0.1975,
+        "diagnostics": {
+          "mode": "cheapest_rival",
+          "seed": 402.0,
+          "tail_ndcg10": 0.83904,
+          "head_ndcg10": 0.89435,
+          "worst_slice_ndcg10": 0.83904
+        }
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "G2_snr_precision_fusion",
+      "spec_path": "g2_snr_fusion_spec.json",
+      "gate_path": "g2_snr_fusion_gate.json",
+      "spec_sha256": "162f130b17d4f3bbb97aa83a6d583a53c10cc1bb7b74079549d5f1984adb8cca",
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "representation",
+      "selected_axis": "decoding_index_rewrite",
+      "insight_ids": [],
+      "verdict": "PROMOTE",
+      "failure_mode": "promoted",
+      "reasons": [],
+      "mean_metric": 0.933995,
+      "mean_gain_vs_baseline": 0.24199,
+      "mean_gain_vs_rival": 0.065844,
+      "paired_wins_vs_baseline": 5,
+      "paired_wins_vs_rival": 5,
+      "cost_ratio_vs_baseline": 1.2275,
+      "mean_probe": 0.901296,
+      "probe_delta_vs_baseline": 0.057411,
+      "probe_verified": true,
+      "runs": [
+        {
+          "seed": 42,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.927888,
+          "probe": 0.892343,
+          "cost_sec": 0.248,
+          "diagnostics": {
+            "mode": "g2_snr_precision_fusion",
+            "seed": 42.0,
+            "tail_ndcg10": 0.892343,
+            "head_ndcg10": 0.963433,
+            "worst_slice_ndcg10": 0.892343
+          }
+        },
+        {
+          "seed": 102,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.939631,
+          "probe": 0.906489,
+          "cost_sec": 0.2384,
+          "diagnostics": {
+            "mode": "g2_snr_precision_fusion",
+            "seed": 102.0,
+            "tail_ndcg10": 0.906489,
+            "head_ndcg10": 0.972774,
+            "worst_slice_ndcg10": 0.906489
+          }
+        },
+        {
+          "seed": 202,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.9337,
+          "probe": 0.896557,
+          "cost_sec": 0.2393,
+          "diagnostics": {
+            "mode": "g2_snr_precision_fusion",
+            "seed": 202.0,
+            "tail_ndcg10": 0.896557,
+            "head_ndcg10": 0.970842,
+            "worst_slice_ndcg10": 0.896557
+          }
+        },
+        {
+          "seed": 302,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.935477,
+          "probe": 0.905526,
+          "cost_sec": 0.2399,
+          "diagnostics": {
+            "mode": "g2_snr_precision_fusion",
+            "seed": 302.0,
+            "tail_ndcg10": 0.905526,
+            "head_ndcg10": 0.965429,
+            "worst_slice_ndcg10": 0.905526
+          }
+        },
+        {
+          "seed": 402,
+          "ok": true,
+          "returncode": 0,
+          "error": null,
+          "metric": 0.93328,
+          "probe": 0.905565,
+          "cost_sec": 0.2458,
+          "diagnostics": {
+            "mode": "g2_snr_precision_fusion",
+            "seed": 402.0,
+            "tail_ndcg10": 0.905565,
+            "head_ndcg10": 0.960995,
+            "worst_slice_ndcg10": 0.905565
+          }
+        }
+      ]
+    }
+  ],
+  "winner_id": "G2_snr_precision_fusion",
+  "status": "draft",
+  "receipt_sha256": "5176c5f591832b644cd3d629866b1c3e549d69b438c53ffd2b76d7fae02fe7b5",
+  "created_at": "2026-12-20T07:26:45.251102+00:00"
+}

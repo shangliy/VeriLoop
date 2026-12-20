@@ -26,11 +26,12 @@ from pathlib import Path
 from typing import Any
 
 try:
+    import idea_evolve
     import idea_insightpro
     import idea_mechanism
     import idea_neighbors
 except ImportError:
-    from tools import idea_insightpro, idea_mechanism, idea_neighbors
+    from tools import idea_evolve, idea_insightpro, idea_mechanism, idea_neighbors
 
 
 def _canon_sha256(obj: Any) -> str:
@@ -60,7 +61,8 @@ def build_repair_prompt(spec: dict[str, Any], gate_result: dict[str, Any]) -> st
             "- Rewrite ONLY the fields required to eliminate every finding above.",
             "- If `REGIME_TRAINING_VIOLATION` or `REGIME_WHITEBOX_VIOLATION` fired, redesign the operator strictly within the declared `deployment_regime` without hidden weight updates or forbidden internal access.",
             "- If `EXTERNAL_WRAPPER_ONLY`, `HYBRID_WRAPPER_REQUIRES_JUSTIFICATION`, or `UNSPECIFIED_INTERNAL_OPERATOR` fired, replace the post-hoc filter/threshold/rule with a concrete internal rewrite (representation, compute placement, supervision/loss, or decoding/index operator).",
-            "- Re-run `./veriloop ideate derive` until `status == 'draft'` and `findings == []`.",
+            "- If `MEMORY_REPEATED_FAILURE_AXIS` or `MEMORY_REPEATED_FAILURE_INSIGHT` fired, pivot to an untried orthogonal operator axis / cross-domain insight OR add a substantive `prior_failure_override` (>=5 words) explaining the exact structural fix over past failed pilots.",
+            "- Re-run `./veriloop ideate workflow audit` until `status == 'draft'` and `findings == []`.",
         ]
     )
     return "\n".join(lines) + "\n"
@@ -78,9 +80,10 @@ def prepare_workflow(
     neighbor_limit: int = 2,
     exclude_ids: list[str] | None = None,
     base_url: str | None = None,
+    memory_priors_path: Path | None = None,
     fetcher=None,
 ) -> dict[str, Any]:
-    """Stage 1: Harvest asymmetric cross-domain InsightPro packet + optional pre-cutoff neighbors."""
+    """Stage 1: Harvest asymmetric cross-domain InsightPro packet + optional pre-cutoff neighbors & evolution priors."""
     workspace.mkdir(parents=True, exist_ok=True)
     pkt = idea_insightpro.harvest(
         query,
@@ -103,6 +106,17 @@ def prepare_workflow(
         topic_path = workspace / "topic_neighbors.json"
         topic_path.write_text(json.dumps(topic_neighbors, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    priors_sha = None
+    evolution_brief_name = None
+    stagnation_detected = False
+    if memory_priors_path is not None:
+        priors = idea_evolve.load_verified_priors(memory_priors_path)
+        priors_sha = priors["priors_sha256"]
+        stagnation_detected = bool((priors.get("stagnation_guard") or {}).get("stagnation_detected"))
+        ev_brief = workspace / "evolution_brief.md"
+        ev_brief.write_text(idea_evolve.render_evolution_brief(priors), encoding="utf-8")
+        evolution_brief_name = ev_brief.name
+
     bundle_core = {
         "schema_version": 1,
         "query": query,
@@ -114,6 +128,9 @@ def prepare_workflow(
         "cross_domain_insight_ids": [i["id"] for i in pkt["cross_domain_insights"]],
         "topic_neighbors_path": topic_path.name if topic_path else None,
         "cutoff": cutoff,
+        "evolution_priors_sha256": priors_sha,
+        "evolution_brief_path": evolution_brief_name,
+        "stagnation_detected": stagnation_detected,
     }
     bundle = {
         **bundle_core,
@@ -132,8 +149,9 @@ def audit_workflow(
     output_path: Path,
     insightpro_packet_path: Path | None = None,
     repair_brief_path: Path | None = None,
+    memory_priors_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Stage 2: Run hardened 97cef50 mechanism gate and emit surgical Advisor repair brief if inspect."""
+    """Stage 2: Run hardened 97cef50 mechanism gate (+ optional evolution memory guards) and emit repair brief."""
     raw = spec_path.read_bytes()
     spec = json.loads(raw.decode("utf-8"))
     gate = idea_mechanism.derive(
@@ -141,6 +159,13 @@ def audit_workflow(
         base_dir=spec_path.parent,
         insightpro_packet_path=insightpro_packet_path,
     )
+    if memory_priors_path is not None:
+        priors = idea_evolve.load_verified_priors(memory_priors_path)
+        mem_findings = idea_evolve.check_memory_guards(spec, priors)
+        gate["evolution_priors_sha256"] = priors["priors_sha256"]
+        if mem_findings:
+            gate["findings"] = list(gate.get("findings") or []) + mem_findings
+            gate["status"] = "inspect"
     gate["spec_sha256"] = hashlib.sha256(raw).hexdigest()
     repair = build_repair_prompt(spec, gate)
     gate["needs_repair"] = bool(gate["findings"])

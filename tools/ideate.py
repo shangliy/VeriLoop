@@ -24,6 +24,7 @@ try:
     import idea_mechanism
     import idea_insightpro
     import idea_workflow
+    import idea_evolve
 except ImportError:
     from tools import research_question as rq
     from tools import (
@@ -38,6 +39,7 @@ except ImportError:
         idea_mechanism,
         idea_insightpro,
         idea_workflow,
+        idea_evolve,
     )
 
 
@@ -882,13 +884,38 @@ def main():
     wf_prep.add_argument("--limit", type=int, default=2)
     wf_prep.add_argument("--exclude", nargs="+", default=[])
     wf_prep.add_argument("--base-url", default=None)
+    wf_prep.add_argument("--memory", type=Path, default=None, help="Optional verified evolution_priors.json to inject into Stage 1")
     wf_prep.add_argument("-w", "--workspace", type=Path, required=True)
 
-    wf_audit = wf_sub.add_parser("audit", help="Run hardened 97cef50 mechanism gate and emit surgical repair brief")
+    wf_audit = wf_sub.add_parser("audit", help="Run hardened 97cef50 mechanism gate (+ optional memory guards) and emit repair brief")
     wf_audit.add_argument("--spec", type=Path, required=True)
     wf_audit.add_argument("--insightpro-packet", type=Path, default=None)
+    wf_audit.add_argument("--memory", type=Path, default=None, help="Optional verified evolution_priors.json to block repeated dead ends")
     wf_audit.add_argument("--output", type=Path, required=True)
     wf_audit.add_argument("--repair-brief", type=Path, default=None)
+
+    wf_pilot = wf_sub.add_parser("pilot", help="Stage 3: Run paired multi-seed executable micro-pilots with deterministic kill-switch")
+    wf_pilot.add_argument("--config", type=Path, required=True)
+    wf_pilot.add_argument("--output", type=Path, required=True)
+    wf_pilot.add_argument("--summary", type=Path, default=None)
+    wf_pilot.add_argument("--min-seeds", type=int, default=3)
+
+    wf_rec = wf_sub.add_parser("evolve-record", help="Stage 4a: Cryptographically verify receipts and append episode to evolution ledger")
+    wf_rec.add_argument("--ledger", type=Path, required=True)
+    wf_rec.add_argument("--spec", type=Path, required=True)
+    wf_rec.add_argument("--gate", type=Path, required=True)
+    wf_rec.add_argument("--pilot", type=Path, default=None)
+    wf_rec.add_argument("--candidate-id", default=None)
+    wf_rec.add_argument("--domain", default=None)
+    wf_rec.add_argument("--lesson", default="")
+
+    wf_cons = wf_sub.add_parser("evolve-consolidate", help="Stage 4b: Deterministically consolidate evolution ledger into bounded priors + lean brief")
+    wf_cons.add_argument("--ledger", type=Path, required=True)
+    wf_cons.add_argument("--output", type=Path, required=True)
+    wf_cons.add_argument("--brief", type=Path, default=None)
+    wf_cons.add_argument("--min-failures", type=int, default=2)
+    wf_cons.add_argument("--max-rules", type=int, default=12)
+    wf_cons.add_argument("--stagnation-window", type=int, default=4)
 
     insightpro_cmd = sub.add_parser(
         "insightpro",
@@ -1037,6 +1064,7 @@ def main():
                 neighbor_limit=a.limit,
                 exclude_ids=a.exclude,
                 base_url=a.base_url,
+                memory_priors_path=a.memory,
             )
         if a.wf_action == "audit":
             return idea_workflow.audit_workflow(
@@ -1044,6 +1072,33 @@ def main():
                 output_path=a.output,
                 insightpro_packet_path=a.insightpro_packet,
                 repair_brief_path=a.repair_brief,
+                memory_priors_path=a.memory,
+            )
+        if a.wf_action == "pilot":
+            return idea_evolve.run_pilot(
+                a.config,
+                output_path=a.output,
+                summary_path=a.summary,
+                min_seeds=a.min_seeds,
+            )
+        if a.wf_action == "evolve-record":
+            return idea_evolve.record_episode(
+                ledger_path=a.ledger,
+                spec_path=a.spec,
+                gate_path=a.gate,
+                pilot_path=a.pilot,
+                candidate_id=a.candidate_id,
+                domain=a.domain,
+                lesson=a.lesson,
+            )
+        if a.wf_action == "evolve-consolidate":
+            return idea_evolve.consolidate_memory(
+                a.ledger,
+                output_path=a.output,
+                brief_path=a.brief,
+                min_failures=a.min_failures,
+                max_rules=a.max_rules,
+                stagnation_window=a.stagnation_window,
             )
     if a.action == "insightpro":
         packet = idea_insightpro.harvest(

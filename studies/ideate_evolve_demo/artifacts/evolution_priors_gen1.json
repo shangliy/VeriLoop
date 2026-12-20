@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "ledger_episodes": 3,
+  "pilot_episodes": 2,
+  "promoted_total": 0,
+  "killed_or_revised_total": 3,
+  "min_failures_threshold": 2,
+  "max_rules": 12,
+  "failure_mode_counts": {
+    "wrapper_rejected": 1,
+    "lost_to_baseline": 1,
+    "lost_to_cheapest_rival": 1
+  },
+  "axis_survival_table": [
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "representation",
+      "selected_axis": "representation_transform",
+      "trials": 3,
+      "promoted": 0,
+      "failed": 3,
+      "promote_rate": 0.0,
+      "laplace_score": 0.2,
+      "mean_gain_vs_rival": -0.146938,
+      "failure_modes": {
+        "wrapper_rejected": 1,
+        "lost_to_baseline": 1,
+        "lost_to_cheapest_rival": 1
+      },
+      "sample_lesson": "Mean gain vs cheapest_rival (-0.108979) did not clear min_rival_gain (+0.010000)"
+    }
+  ],
+  "blocked_axes": [
+    {
+      "deployment_regime": "training_free_whitebox",
+      "bottleneck_object": "representation",
+      "selected_axis": "representation_transform",
+      "trials": 3,
+      "promoted": 0,
+      "failed": 3,
+      "promote_rate": 0.0,
+      "laplace_score": 0.2,
+      "mean_gain_vs_rival": -0.146938,
+      "failure_modes": {
+        "wrapper_rejected": 1,
+        "lost_to_baseline": 1,
+        "lost_to_cheapest_rival": 1
+      },
+      "sample_lesson": "Mean gain vs cheapest_rival (-0.108979) did not clear min_rival_gain (+0.010000)"
+    }
+  ],
+  "promoted_axes": [],
+  "blocked_insights": [],
+  "stagnation_guard": {
+    "window": 4,
+    "recent_pilot_count": 2,
+    "recent_promotions": 0,
+    "stagnation_detected": false,
+    "recommended_pivot_axes": [
+      "asymmetric_train_offline_bridge",
+      "compute_placement_shift",
+      "decoding_index_rewrite"
+    ]
+  },
+  "priors_sha256": "364b2b8316518c19f26561b83d17c6e1df1afd5fe8648b32f2a769b86145a03d",
+  "consolidated_at": "2026-12-20T07:26:41.821900+00:00"
+}

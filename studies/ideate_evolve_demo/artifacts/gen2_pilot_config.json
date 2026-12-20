@@ -1,0 +1,35 @@
+{
+  "task_name": "hybrid_retrieval_gen2",
+  "domain": "hybrid_retrieval",
+  "metric_name": "ndcg10",
+  "direction": "higher",
+  "seeds": [
+    42,
+    102,
+    202,
+    302,
+    402
+  ],
+  "min_gain": 0.01,
+  "min_rival_gain": 0.01,
+  "max_cost_ratio": 2.5,
+  "cost_floor_sec": 0.1,
+  "probe_metric": "worst_slice_ndcg10",
+  "probe_direction": "higher",
+  "probe_ref": "cheapest_rival",
+  "min_probe_delta": 0.01,
+  "baseline": {
+    "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/ideate_evolve_demo/hybrid_retrieval.py baseline"
+  },
+  "cheapest_rival": {
+    "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/ideate_evolve_demo/hybrid_retrieval.py cheapest_rival"
+  },
+  "candidates": [
+    {
+      "id": "G2_snr_precision_fusion",
+      "spec_path": "g2_snr_fusion_spec.json",
+      "gate_path": "g2_snr_fusion_gate.json",
+      "cmd": "/home/shawnyang/anaconda3/bin/python /home/shawnyang/Documents/VeriLoop/studies/ideate_evolve_demo/hybrid_retrieval.py g2_snr_precision_fusion"
+    }
+  ]
+}

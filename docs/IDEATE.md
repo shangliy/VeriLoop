@@ -12,27 +12,52 @@ For cost-sensitive proposals, run `python studies/sigir25/challenge.py setup`. C
 
 If a background already describes a working system, ask which result is still in doubt. Compare measuring the boundary of a prior result with changing the method. Decide between them using the actual downstream question. See the [equal-length trial](../studies/sigir25/transfer/README.md) for cases where the two paths diverge. A mechanism match, a preference for a pilot and a verified original contribution are separate outcomes.
 
-## End-to-end ideation workflow (`workflow prepare` -> `derive_v2` -> `workflow audit` & repair)
+## Self-evolving ideation workflow (`prepare` -> `audit` -> `pilot` -> `evolve` -> `--memory` feedback)
 
-Synthesizing 2026 agentic ideation architectures (`InsightPro`, `AgentIdeaBench`, `AlphaIdeaBench`, `IdeaScientist`, `IdeaTrail`, `Cogentic`, `RCI`) with VeriLoop's red-team-hardened deterministic gate (`tools/idea_mechanism.py`), `./veriloop ideate workflow` orchestrates the complete pre-pilot ideation loop:
+Synthesizing 2026 agentic ideation & self-evolution architectures (`InsightPro`, `AgentIdeaBench`, `AlphaIdeaBench`, `IdeaScientist`, `IdeaTrail`, `Cogentic`, `RCI`, `Robota-RSI`, `MinRSI`) with VeriLoop's red-team-hardened deterministic gates (`tools/idea_mechanism.py`, `tools/idea_evolve.py`), `./veriloop ideate workflow` closes the full self-evolving research loop from upstream ideation to micro-pilot falsification and cross-run failure-memory consolidation:
 
 ~~~sh
 out=$(mktemp -d)
-# Stage 1: Harvest out-of-domain InsightPro packet + optional pre-cutoff neighbors into SHA-256 workflow_bundle.json
+# Stage 1: Harvest out-of-domain InsightPro packet + optional pre-cutoff neighbors (+ consolidated evolution memory)
 ./veriloop ideate workflow prepare \
   --query "semantic id generative recommendation unlearning shared prefix" \
   --cross-query "orthogonal gradient projection negative preference optimization" \
+  --memory "$out/evolution_priors.json" \
   --workspace "$out"
 
-# Stage 2: Draft mechanism_spec.json with lean derive_v2, then run hardened deterministic gate + surgical Advisor repair brief
+# Stage 2: Draft mechanism_spec.json with lean derive_v2, then run hardened gate + memory dead-end guards + repair brief
 ./veriloop ideate workflow audit \
   --spec "$out/mechanism_spec.json" \
   --insightpro-packet "$out/insightpro_packet.json" \
+  --memory "$out/evolution_priors.json" \
   --output "$out/derived_gate.json" \
   --repair-brief "$out/repair_brief.md"
+
+# Stage 3: Executable paired multi-seed micro-pilot kill-switch (vs baseline AND mandatory cheapest_rival + mechanism probe)
+./veriloop ideate workflow pilot \
+  --config "$out/pilot_config.json" \
+  --output "$out/pilot_receipt.json" \
+  --summary "$out/pilot_summary.md"
+
+# Stage 4: Cryptographically verify receipts -> record into evolution_ledger.jsonl -> consolidate bounded priors & brief
+./veriloop ideate workflow evolve-record \
+  --ledger "$out/evolution_ledger.jsonl" \
+  --spec "$out/mechanism_spec.json" \
+  --gate "$out/derived_gate.json" \
+  --pilot "$out/pilot_receipt.json" \
+  --candidate-id C1
+
+./veriloop ideate workflow evolve-consolidate \
+  --ledger "$out/evolution_ledger.jsonl" \
+  --output "$out/evolution_priors.json" \
+  --brief "$out/evolution_brief.md"
 ~~~
 
-`workflow prepare` pins `insightpro_packet.json`, `insightpro_brief.md`, optional `topic_neighbors.json`, and `workflow_bundle.json` by SHA-256. `workflow audit` enforces all deterministic mechanism, deployment-regime, negation-aware, passive-wrapper, and cryptographic InsightPro provenance checks; whenever `status == "inspect"`, it emits a surgical Generator–Advisor `repair_brief.md` targeting only the violated rules so a 1-round bounded repair restores `status == "draft"`. See the [50-paper SIGIR 2026 multi-family dual-order blind evaluation](../studies/sigir26_50/README.md).
+- **Stage 1 (`prepare`)** pins `insightpro_packet.json`, `insightpro_brief.md`, optional `topic_neighbors.json`, and optional `evolution_brief.md` inside `workflow_bundle.json` by SHA-256.
+- **Stage 2 (`audit`)** runs all hardened `idea_mechanism` checks plus deterministic memory guards (`MEMORY_REPEATED_FAILURE_AXIS`, `MEMORY_REPEATED_FAILURE_INSIGHT`), blocking blind repetition of empirically dead-end moves unless a substantive `prior_failure_override` (`>= 5` words) explains the structural change.
+- **Stage 3 (`pilot`)** refuses unaudited candidates, runs paired multi-seed commands (`>= 3` seeds) against BOTH `baseline` and a mandatory `cheapest_rival`, enforces paired-seed consistency, finite outputs, cost-ratio bounds, and optional mechanism-probe verification, and emits `PROMOTE`, `REVISE_THEORY`, or `KILL` in a SHA-256-sealed `pilot_receipt.json` (exiting `2` when zero candidates survive).
+- **Stage 4 (`evolve-record` & `evolve-consolidate`)** cryptographically verifies every spec/gate/pilot hash (rejecting tampered or duplicate episodes), consolidates empirical axis survival tables and verified anti-patterns into a bounded `evolution_priors.json` + lean `<= 450`-word `evolution_brief.md` (Robota-RSI anti-bloat consolidation), and activates a `MinRSI`-style stagnation pivot trigger when recent pilots stall.
+- See the [50-paper SIGIR 2026 multi-family dual-order blind evaluation](../studies/sigir26_50/README.md) and the [2-generation executable self-evolution validation study](../studies/ideate_evolve_demo/README.md).
 
 ## Upstream cross-domain problem & insight harvesting (InsightPro public API -> `derive_v2`)
 
