@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "Curing the Sum-vs-Max Paradox in Generative Recommendation via Max-Heap Prefix Calibration",
+  "pitch_sha256": "cd613f6bebd22009330efd67ea190aaa7ce096998a09f714dbd5dd11111eb8b6",
+  "n_reviewers": 2,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 3.0,
+    "soundness": 4.0,
+    "significance": 4.0,
+    "overall": 3.5,
+    "scoop_risk_pct": 80.0
+  },
+  "min_overall": 3.0,
+  "max_overall": 4.0,
+  "verdict_counts": {
+    "Clear Reject": 2
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "PHYSICS_WASHING": 1,
+    "MISSING_MATCHED_CONTROL": 2,
+    "REDUNDANT_COMPONENTS": 2,
+    "SCOOPED_2025_2026": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "MISSING_MATCHED_CONTROL",
+    "REDUNDANT_COMPONENTS"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 3.0,
+      "significance": 3.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 72,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "PHYSICS_WASHING",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS"
+      ],
+      "prior_art_overlap": "Earlier work already covers the main ideas. Tree-based retrieval made max-heap beam calibration and its Bellman-style training target explicit (TDM, Zhu et al. 2018; JTM 2019; OTM, Zhuo et al. 2020, which proved sum-marginal training is not Bayes-optimal under beam search and gave nearly this counterexample), and so did sequence-level global normalization and beam-aware training (Andor et al. 2016; Wiseman & Rush 2016) and weight pushing (Mohri 2001). The pitch's Bellman-GR is OTM's Bellman regularizer applied to raw logits instead of normalized ones. Smooth-max as a log-sum-exp relaxation is Mensch & Blondel 2018, and the paper admits Smooth-Max-GR reduces to a scaled sequence log-probability.",
+      "fatal_flaws": [
+        "Smooth-Max-GR is not a max-heap mechanism. Since z is unconstrained, the score τ·Σ log softmax(z/τ) is a positive rescaling of the sequence log-probability of a model with logits z' = z/τ. Beam ranking is therefore identical to sum-marginal decoding of a reparameterized softmax model, so the Sum-vs-Max paradox still holds. The measured gain is best explained by a temperature (sharpening) on the item-level sampled softmax plus a change in effective logit scale under weight decay, not by 'max-heap calibration'.",
+        "The controls do not isolate the claimed mechanism. LML_alpha5 scales in the opposite, destabilizing direction. The decisive control is missing: LML_ItemCE with a tuned item-score temperature and logit-scale/weight-decay retuning, on the same validation grid used to pick τ*. Off-diagonal and diagonal results (3.75 vs 3.86–3.97, 3 seeds, std about 0.1) are within roughly 1–2σ, so 'strictly outperforms' is not supported. Baselines are not tuned (PAG weights are fixed, OTM_MaxHeap is admitted to be destabilized, i.e. a strawman), and MSL uses half the training compute (80s vs 156s) with no equal-compute or equal-epoch MSL run.",
+        "The effect is small and does not survive wider beams. Absolute gains are about 0.4pp R@10 at the 3–4% level, on one non-standard dataset for the K=256 headline. MSL at B=20 (+4ms) matches the proposed method, and MSL at B=50 beats it. Head recall drops, and ML-1M is lost to the full-catalog baseline. The 'certificate' is a standard admissible-heuristic / A*-style bound that is vacuous for LML and Smooth-Max (ε up to 16.6 nats). Two separate methods plus a hard-max variant blur what the contribution actually is."
+      ],
+      "salvageable_core": "The exhaustive self-consistency audit is useful and cheap to reproduce: the model misses its own global Top-1 item 64% of the time at B=1 and loses about 19% of its own Top-10 hits at B=10. The raw-logit Bellman anchor's large Niche-recall lift (5.58 vs 2.42) is the only result that plausibly reflects a real non-temperature effect.",
+      "killer_control_required": "Train LML_ItemCE with an item-level score temperature T and logit-scale/weight-decay retuning (T tuned on the same validation grid as τ*), and compare it with Smooth-Max-GR and Bellman-GR over at least 5 seeds at equal epochs and wall-clock compute. Also measure the model's self-pruning rate (exhaustive top-K minus beam top-K). If temperature-tuned ItemCE matches both recall and pruning reduction, the max-heap claim is dead.",
+      "actionable_upgrade": "Drop Smooth-Max-GR as a separate contribution and recast the paper as an analysis of beam-consistency in SID generative recommendation. The centerpiece would be Bellman-GR, positioned as OTM adapted to unnormalized Transformer logits, evaluated against temperature-tuned and equal-compute baselines on the standard TIGER benchmarks (Beauty/Sports/Toys) and at least one larger catalog of about 1M items, where beam pruning, not model error, limits recall. The paper must show the gain grows with catalog size or K and persists at matched latency against wider-beam MSL."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 3.0,
+      "soundness": 5.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 88,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS"
+      ],
+      "prior_art_overlap": "Zhu et al., [Learning Tree-based Deep Model for Recommender Systems](https://arxiv.org/abs/1801.02294) (2018), Zhuo et al., [Learning Optimal Tree Models under Beam Search](https://proceedings.mlr.press/v119/zhuo20a.html) (2020), and Liu et al., [Learning Deep Tree-based Retriever for Efficient Recommendation](https://arxiv.org/abs/2408.11345) (2024), establish the max-heap retrieval principle. Wu et al., [Constrained Auto-Regressive Decoding Constrains Generative Retrieval](https://arxiv.org/abs/2504.09935) (SIGIR 2025), explicitly diagnose the subtree-sum versus maximum mismatch in autoregressive retrieval, while [APAO](https://arxiv.org/abs/2603.02730) (2026) already optimizes prefix survival in generative recommendation.",
+      "fatal_flaws": [
+        "The central paradox is established prior art. Bellman-GR is algebraically a squared parent-versus-best-child cumulative-score consistency penalty, while Smooth-Max-GR is a temperature-parameterized sequence objective. The trie mechanism is genuine, but neither formulation establishes a fundamentally new retrieval principle.",
+        "The OTM comparison misrepresents the original pseudo-target and beam-aware training algorithm. Applying a Bellman penalty to already hard-normalized scores creates a degenerate control. The alpha=5 experiment also fails to exclude equivalent temperature reparameterizations, optimization effects, or unequal hyperparameter-selection budgets.",
+        "The survival bound is a valid sufficient condition, but the claimed 74-fold improvement compares empirical residuals against a worst-case theoretical bound without matched leaf margins or certificate coverage. Nearly identical B10 and B50 recall cannot establish zero pruning. Cluster cardinality also fails to establish genuine long-tail relevance."
+      ],
+      "salvageable_core": "The exhaustive-search audit and parameter-free prefix calibration address a real structural property of Semantic-ID retrieval. The narrow-beam gains across multiple datasets are promising, although MSL matches the flagship result at B20 with only about 10% additional decoding latency.",
+      "killer_control_required": "Run a compute- and tuning-budget-matched comparison against faithful OTM and APAO implementations, hard normalization, and the algebraically equivalent temperature-scaled sequence objective, using identical negative samples and exhaustive leaf scoring for every checkpoint. Decompose recall changes into global ranking quality and conditional beam survival, and report empirical margin-normalized certificate coverage for every method.",
+      "actionable_upgrade": "Center the paper on a new, margin-adaptive prefix calibration objective that directly penalizes predicted beam-boundary violations and derives a nonvacuous, empirically verified survival guarantee. Remove redundant objectives and demonstrate a statistically reliable latency–recall advantage over tuned adaptive-width decoding and faithful frontier training baselines on substantially larger catalogs."
+    }
+  ],
+  "panel_sha256": "7134f1b19459d4a3612f515e1000351b49b084ba2d07a9cbd079680c49d4a3fc",
+  "created_at": "2026-12-21T11:23:53.954725+00:00"
+}

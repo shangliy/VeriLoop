@@ -1,0 +1,37 @@
+{
+  "reviewer": "gemini-cold-start",
+  "overall_score": 6.5,
+  "confidence": 4,
+  "verdict": "Borderline Accept",
+  "dimensions": {
+    "novelty": 7.5,
+    "soundness": 6.5,
+    "empirical_rigor": 6.5,
+    "clarity": 7.0
+  },
+  "summary": "The paper identifies the Sum-vs-Max Paradox in autoregressive Semantic-ID beam search and proposes two max-heap prefix calibration objectives—non-temperature Bellman-GR and entropy-regularized Smooth-Max-GR—backed by a scale-invariant beam survival certificate. Five-seed TIGER-scale experiments (Amazon-Pet K=256, L=4, d=256) and a mechanism-isolation grid demonstrate consistent Recall@10 and Niche-item gains over MSL and lookahead baselines, though missing cross-dataset results for Bellman-GR, an unexplained tau=0.50 vs tau*=0.20 discrepancy, and minor notation/table gaps temper the contribution.",
+  "strengths": [
+    "Clear formalization of the equal-cardinality Sum-vs-Max Paradox (Proposition 1) and an exhaustive global Top-10 oracle audit on Amazon-Pet K=64 showing that LML/MSL prune 18.7%–20.0% of their own global Top-10 hits at B=10.",
+    "Bellman-GR provides a genuinely non-temperature calibration objective (ItemCE + soft Bellman max-zero anchor) that preserves dense non-max sibling gradients, reduces the measured step-1 lookahead residual to 0.223 ± 0.007 (74x below (L-1)log K = 16.6 nats), and achieves 3.77%–3.80% R@10 (+130.6% Niche R@10) with raw unnormalized decoding.",
+    "Scale-invariant Theorem 1 properly normalizes the leaf margin and lookahead residual to the scoring scale, avoiding scale-inflation artifacts.",
+    "Thorough 5-seed TIGER-scale evaluation (d=256, 4 layers, K=256, L=4) and 3-seed (tau_tok, tau_score) factorial grid plus the LML_alpha5 control (which collapses to 0.95% R@10) convincingly isolate diagonal smooth-max pairing from naive logit scaling or inference-only temperature tuning.",
+    "Transparent reporting of trade-offs, including Head R@10 shifts, slight B=50 Recall@10 trade-offs against MSL, and the compact-catalog regime (MovieLens-1M) where exact full-catalog ItemCE outperforms SmoothMax."
+  ],
+  "weaknesses": [
+    "Bellman-GR is omitted from the cross-dataset evaluation (Table 3: Amazon-MI, Amazon-Pet K=64, MovieLens-1M), leaving its generality beyond Amazon-Pet K=256 unverified.",
+    "Unexplained discrepancy between Table 2 and Table 1: in Table 2 (3 seeds), SmoothMax (0.50, 0.50) -> 0.50 achieves 3.97 ± 0.09 R@10 and 2.07 NDCG@10, outperforming both SmoothMax_Fixed (tau*=0.20, 3.87%) and SmoothMax_Anneal (1->0.2, 3.95%) in Table 1 without explanation.",
+    "Notation and definition of (tau_tok, tau_score) -> tau_ev and LML_alpha5 (written as (1.0, 5.0) -> 1.0) are not formally specified in Section 4.3, making it unclear why alpha=5 corresponds to tau_score=5.0 rather than 0.20 and how it differs from Loss-Only (1.0, 0.20) -> 1.0 (3.25%).",
+    "Bellman-GR (Raw) incurs higher decoding latency (46.6 ms vs. 36.5 ms for SmoothMax_Fixed and 38.3 ms for MSL) and flat NDCG@10 (1.97 vs. 1.97 for MSL) despite higher R@10; furthermore, Table 1 leaves B5 R@10 and Head R@10 blank ('---') for Bellman-GR (Max-Norm).",
+    "Training cost of ItemCE-based objectives (Bellman-GR, SmoothMax) is ~2x slower (144–173 s vs. 80.1 s) and ~2.4x higher memory (941–1037 MB vs. 417 MB) than MSL, which is reported in Table 1 but not discussed in the trade-off analysis; negative sampling details (n_neg=63 distribution) and code availability are also omitted."
+  ],
+  "fatal_flaws": [
+    "None strictly fatal, though omitting Bellman-GR from Table 3 and leaving the tau=0.50 vs tau*=0.20 and LML_alpha5 notation discrepancies unresolved weaken the completeness of the empirical claims."
+  ],
+  "questions": [
+    "Why is Bellman-GR excluded from Table 3 (Amazon-MI, Amazon-Pet K=64, MovieLens-1M), and does it exhibit the same Niche-vs-Head trade-off on those datasets?",
+    "In Theorem 1, is the reported Bellman-GR residual epsilon_1 = 0.223 ± 0.007 an average over prefixes or the worst-case (delta_max - delta_min) bound required by Eq. (3), and how often does epsilon_1 < Delta_leaf_B(y*) hold empirically on the test set?",
+    "Why did SmoothMax (0.50, 0.50) in Table 2 outperform SmoothMax_Fixed (tau*=0.20) and SmoothMax_Anneal (1->0.2) on R@10, NDCG@10, and B50 R@10 if tau*=0.20 was selected on val_targets?",
+    "Could you clarify the exact algebraic definition of (tau_tok, tau_score) -> tau_ev for LML_alpha5 ((1.0, 5.0) -> 1.0) versus Loss-Only ((1.0, 0.20) -> 1.0)?",
+    "Why does Bellman-GR (Raw) have higher B=10 decoding latency (46.6 ms) than SmoothMax_Fixed (36.5 ms) and MSL (38.3 ms) when all use the same beam width and architecture?"
+  ]
+}

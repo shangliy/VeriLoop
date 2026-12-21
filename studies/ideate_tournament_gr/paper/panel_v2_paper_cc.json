@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "Smooth-TropGR: Differentiable Tropical Factorization for Beam-Calibrated Generative Recommendation",
+  "pitch_sha256": "35be99468dcbf770d622e4bc68d051998add696d50e4375271f8e21735848538",
+  "n_reviewers": 2,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 3.5,
+    "soundness": 3.5,
+    "significance": 4.0,
+    "overall": 3.5,
+    "scoop_risk_pct": 76.0
+  },
+  "min_overall": 3.0,
+  "max_overall": 4.0,
+  "verdict_counts": {
+    "Clear Reject": 1,
+    "Borderline Reject": 1
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "MISSING_MATCHED_CONTROL": 2,
+    "REDUNDANT_COMPONENTS": 2,
+    "WEAK_BENCHMARK_PLAN": 1,
+    "SCOOPED_2025_2026": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "MISSING_MATCHED_CONTROL",
+    "REDUNDANT_COMPONENTS"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 3.0,
+      "significance": 3.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 70,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "The 'tropical normalizer' τ·LSE(z/τ) is the entropy-smoothed max operator already studied by Mensch & Blondel (ICML 2018, Differentiable Dynamic Programming), Goyal et al. (AAAI 2018, continuous beam relaxation) and Collobert et al. (2019). The Sum-vs-Max/max-heap beam-optimality argument is the core of TDM (Zhu 2018), OTM (Zhuo 2020), Andor 2016, Wiseman & Rush 2016 and Meister et al. 2020. 2024-2026 beam-aware GR work (PAG 2024, Wu 2025, Yao 2026) covers the problem framing, so the only new part is applying a known smooth max to SID tries.",
+      "fatal_flaws": [
+        "The 'tropical pairing' is mathematically just a token temperature plus an item-loss temperature. S = τ·Σ log softmax(z/τ) is a positive constant times the log-probability of a temperature-τ autoregressive model. Beam ranking does not change when every score is multiplied by τ, so at inference SmoothTrop decodes the same way as Token-Only (0.2,1.0)→0.2. The two differ only in the item-level softmax logit scale, which is an ordinary hyperparameter. The telescoping and survival theorems therefore say nothing about why one wins: the claimed mechanism is a relabeling, and the 0.7-pp gap between them is a temperature-tuning effect.",
+        "The comparison is not compute- or tuning-matched. SmoothTrop gets a validation sweep over τ, item-level sampled softmax with 63 negatives and about 2x training time (156 s vs 80 s), while MSL/PAG get neither temperature tuning nor an item-level objective. Theorems 1-2 are elementary LSE bounds; the survival margin Δ_j depends on the beam state, so the condition cannot be checked in advance and has no predictive use.",
+        "The gains are narrow-beam calibration, not better ranking. SmoothTrop's B10≈B50 plateau sits below MSL@B50 (3.96 vs 4.06), and Head recall drops. That means the method lowers the model's exhaustive-search quality ceiling to make beams flatter, and it loses on ML-1M. Absolute R@10 of about 4% on a single 15k-item Amazon category, the '+90.5% niche' claim on a ~2.4% base with ±0.8 std, and 3-seed ablations are weak evidence at venue scale."
+      ],
+      "salvageable_core": "The exhaustive-oracle audit (LML/MSL miss their own global Top-1 item 64% of the time and lose about 19% of their own Top-10 hits at B=10) is a clean, useful diagnostic of SID beam miscalibration. The ablation showing that inference-only temperature scaling hurts while training-time temperature helps is an honest negative result.",
+      "killer_control_required": "Give MSL, LML_ItemCE and PAG the same item-level sampled-softmax objective, a matched training budget and an equal-size joint grid over token temperature and item-loss logit scale (selected on validation). Then test whether SmoothTrop's τ_tok=τ_score constraint beats the best unconstrained (τ_tok, τ_score) point. If it does not, the 'tropical' mechanism is fully explained as hyperparameter tuning.",
+      "actionable_upgrade": "Drop the tropical-semiring framing. Recast the work as a beam-calibration study, and add an objective that can't be rewritten as a temperature, for example training whose targets are exact subtree maxima (a learned Bellman/max-marginal head) or BSO-style beam-aware losses. Show that it raises the exhaustive (B=∞) ceiling, not just B≤10 recall, on TIGER's standard Beauty/Sports/Toys splits and a ≥1M-item catalog."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 4.0,
+      "soundness": 4.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 82,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS"
+      ],
+      "prior_art_overlap": "[Zhu et al. (2018), Learning Tree-based Deep Model for Recommender Systems](https://arxiv.org/abs/1801.02294) and [Zhuo et al. (2020), Learning Optimal Tree Models under Beam Search](https://proceedings.mlr.press/v119/zhuo20a.html) establish the max-heap principle and beam calibration. [Wu et al. (2025), Constrained Auto-Regressive Decoding Constrains Generative Retrieval](https://arxiv.org/abs/2504.09935) already identifies the Bayes-optimal marginal-ranking failure, while [BEAR (2026)](https://arxiv.org/abs/2601.22925) addresses beam-aware recommendation training, leaving the specific smooth factorization as the plausible novelty.",
+      "fatal_flaws": [
+        "The finite-temperature survival theorem is circular. If the target is pruned, its own score enters the excluded-set maximum, making the margin nonpositive by construction. The proof also uses lower bounds on competing prefixes where upper bounds are required.",
+        "The temperature factorial does not establish mechanistic necessity. Rescaling the output projection absorbs the inner temperature, leaving ordinary masked log-softmax with an item-loss scale. Hard training already achieves 3.80% versus 3.86% for fixed smoothing, with no convincing evidence that smoothing or annealing is essential.",
+        "Nearly identical B10 and B50 aggregate recall does not establish zero pruning. The main configuration lacks exhaustive per-query verification, and MSL at B20 matches recall with only 4 ms/1k additional latency and roughly half the training cost. Equal-budget baseline tuning is undocumented."
+      ],
+      "salvageable_core": "The method genuinely exploits catalog-trie geometry and finite-beam competition. The exact identity S(prefix) = τ log Σ_descendant exp(S(leaf)/τ) provides a clean bridge between marginal and maximum retrieval, and the narrow-beam gains warrant investigation.",
+      "killer_control_required": "Run a paired, compute- and tuning-matched reparameterization control using standard masked log-softmax with output projection initialized at W/τ, outer item-score scale τ, and correspondingly transformed optimizer settings. Hold negatives, seeds and updates fixed, then measure exhaustive leaf rankings and per-query beam survival. Equivalent trajectories would invalidate the claimed necessity of tropical pairing.",
+      "actionable_upgrade": "Replace the circular theorem with a prospective survival certificate using competing subtrees' cardinality-dependent approximation errors and exhaustive leaf-score margins, then validate its tightness across real tries. Establish a statistically significant advantage over tuned hard normalization, reparameterized item-level training and latency-matched MSL on substantially larger catalogs, separating search fidelity from recommendation quality."
+    }
+  ],
+  "panel_sha256": "0231ed99fad429fe2dcc5411cf8b63e7d5e20f3ddecc52aeb2dd1e8e686e7e5e",
+  "created_at": "2026-12-21T09:46:53.595611+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "reviewer": "gemini-cold-start",
+  "overall_score": 5.5,
+  "confidence": 4,
+  "verdict": "Borderline Reject",
+  "dimensions": {
+    "novelty": 6.5,
+    "soundness": 6.0,
+    "empirical_rigor": 5.5,
+    "clarity": 7.0
+  },
+  "summary": "The paper identifies the Sum-vs-Max Paradox in autoregressive Semantic ID beam search and proposes Bellman-GR, a non-temperature raw-logit objective combining item-level sampled softmax with a soft Bellman max-zero anchor. While the formalization (Proposition 1), equal-compute MSL_12ep control, LML_alpha5 control, and honest reporting of Head/B50/ML-1M trade-offs are commendable, the paper's centerpiece (Bellman-GR) is consistently outperformed by its own SmoothMax controls on aggregate Recall@10, NDCG@10, and latency, and is omitted entirely from the cross-dataset evaluation (Table 3).",
+  "strengths": [
+    "Clear formalization of the Sum-vs-Max Paradox (Proposition 1) with an exact equal-cardinality counterexample showing both zero-error MLE pruning at B=1 and ranking inversion under inference-only max-normalization.",
+    "Strong experimental controls on TIGER-scale Amazon-Pet (K=256, L=4), including 5-seed runs, an equal-compute 12-epoch MSL_12ep control (166.5s, 3.02% R@10) ruling out under-training, and LML_alpha5 (0.95% R@10) ruling out naive outer logit scaling.",
+    "Honest and transparent reporting of trade-offs: Niche R@10 gains (+130.6% over MSL) come at the cost of lower Head R@10 (3.61% vs. 4.27%), lower wide-beam B=50 R@10 (3.83% vs. 4.06%), higher training cost (173.2s / 941 MB vs. 80.1s / 417 MB), and exact LML_ItemCE_Full winning on compact ML-1M."
+  ],
+  "weaknesses": [
+    "Centerpiece mismatch: Bellman-GR is framed as the single centerpiece method, yet in Table 1 both SmoothMax_Fixed (3.87% R@10, 2.01 NDCG@10, 36.5 ms) and SmoothMax_Anneal (3.95% R@10, 2.05 NDCG@10, 39.7 ms) outperform Bellman-GR (3.77% R@10, 1.97 NDCG@10, 46.6 ms) on Recall@10, NDCG@10, Head R@10, B50 R@10, training time, and inference latency.",
+    "Bellman-GR is completely absent from the cross-dataset generality table (Table 3: Amazon-MI, Amazon-Pet K=64, MovieLens-1M), where only SmoothMax_Anneal is evaluated against MSL and LML_ItemCE.",
+    "NDCG@10 parity with MSL (1.97 vs. 1.97 in Table 1) despite higher B10 R@10 (3.77% vs. 3.55%) indicates Bellman-GR degrades top-rank precision on Head items while adding lower-rank Niche hits, which is not discussed.",
+    "Unexplained inference latency: Bellman-GR claims zero normalization passes at inference, yet has the slowest Lat10 decoding latency (46.6 ms vs. 38.3 ms for MSL and 36.5 ms for SmoothMax_Fixed).",
+    "Reproducibility gaps: Eq. (1) does not specify whether the Bellman max-zero anchor is computed over positive prefixes only or all 1+n_neg sampled paths, and RQ-VAE construction/collision handling details are omitted."
+  ],
+  "fatal_flaws": [
+    "Centerpiece method (Bellman-GR) is omitted from cross-dataset evaluation (Table 3) and outperformed on aggregate accuracy, NDCG@10, and latency by the SmoothMax baselines relegated to 'controls'.",
+    "Empirical certification audit gap: Theorem 1 requires a global worst-case lookahead residual epsilon_j = sum(delta_max - delta_min) across all rival subtrees, whereas the 40.6% vs. 0.0% audit reports a per-query mean |max z| residual (0.223) without verifying worst-case rival-prefix bounds or reporting MSL's empirical residual under the same protocol."
+  ],
+  "questions": [
+    "Why was Bellman-GR omitted from Table 3 (Amazon-MI, Amazon-Pet K=64, and MovieLens-1M), and why should readers prefer Bellman-GR over SmoothMax_Anneal given SmoothMax's superior Recall@10, NDCG@10, and latency in Table 1?",
+    "In the 40.6% vs. 0.0% certification audit, was epsilon_1 computed using the global worst-case (delta_max - delta_min) over all valid prefixes as required by Theorem 1, or using a per-query path residual? What is MSL's empirical (non-theoretical) epsilon_1 on those 500 queries?",
+    "Why is Bellman-GR's Lat10 decoding latency (46.6 ms) 22% slower than MSL (38.3 ms) and 28% slower than SmoothMax_Fixed (36.5 ms) if it requires zero normalization passes at inference?",
+    "In Eq. (1), is the Bellman max-zero anchor applied only to the positive item's prefixes or across all 1+n_neg sampled negative paths?"
+  ]
+}

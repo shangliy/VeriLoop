@@ -1,0 +1,31 @@
+{
+  "reviewer": "gemini-cold-start",
+  "overall_score": 7.5,
+  "confidence": 4,
+  "verdict": "Accept",
+  "dimensions": {
+    "novelty": 7.5,
+    "soundness": 8.0,
+    "empirical_rigor": 7.5,
+    "clarity": 8.0
+  },
+  "summary": "The paper identifies and formalizes the Sum-vs-Max Paradox in autoregressive Semantic ID beam search and proposes Smooth-TropGR, a differentiable temperature-scaled tropical normalizer trained end-to-end with item-level sampled softmax. The theoretical analysis (including the non-circular global leaf-margin beam survival bound) is mathematically sound, and the empirical evaluation—featuring a full (tau_tok, tau_score) mechanism-isolation grid, 5-seed TIGER-scale experiments, and transparent reporting of dense-catalog and wide-beam trade-offs—is rigorous and convincing.",
+  "strengths": [
+    "Mathematically sound formalization: Proposition 1 cleanly demonstrates equal-cardinality Sum-vs-Max inversion, Theorem 1 establishes exact max-heap telescoping as tau -> 0+ with linear-in-tau regret, and Theorem 2 provides a genuinely non-circular beam survival condition based solely on the global leaf-score margin Delta^leaf_B(y*) rather than circular prefix margins.",
+    "Strong mechanism isolation: The 3-seed (tau_tok, tau_score) factorial grid in Table 2 convincingly shows that inference-only scaling collapses on both MSL and LML_ItemCE, and that neither token-only nor loss-only temperature scaling suffices—diagonal tropical pairing (tau_tok = tau_score) is essential.",
+    "TIGER-scale 5-seed rigor: On Amazon-Pet (K=256, L=4, d=256, 4 layers), SmoothTrop_Anneal achieves 5/5 paired seed wins at B=10 over MSL (+11.2%), PAG_Lookahead (+14.0%), LML_ItemCE (+19.4%), and OTM_MaxHeap, eliminates the B=10 vs B=50 beam-pruning gap, and boosts Niche cluster recall by +90.5%.",
+    "Exemplary transparency on trade-offs and costs: The paper honestly documents the ~2x training wall-clock and ~2.5x VRAM overhead from n_neg=63 path sampling, the slight Head R@10 trade-off (3.92% vs 4.27% for MSL), the wide-beam B=50 crossover where MSL leads (4.06% vs 3.96%), and the compact MovieLens-1M regime where exact full-catalog LML_ItemCE_Full outperforms at B=10."
+  ],
+  "weaknesses": [
+    "Text-to-table numerical inconsistency in Table 2 discussion: Line 141 states that inference-only tau-scaling collapses on MSL from '3.71% -> 3.17%', but MSL B10 R@10 in Table 1 is 3.55 +/- 0.13 (5-seed) and no 3.71% MSL baseline appears in Table 1 or Table 2 (likely a 1-seed baseline from the 1-seed MSL Inf-Only run, which should be explicitly reported in Table 2).",
+    "Incomplete reproducibility details: While optimization hyperparameters (lr, batch size, epochs, n_neg, bfloat16) are provided, the paper omits Transformer architectural specifics (attention heads, FFN width, dropout, encoder-decoder vs decoder-only), RQ-VAE construction details (Sinkhorn settings, codebook/commitment loss), user history truncation length, GPU hardware used for latency benchmarks, and code availability.",
+    "Single-seed auxiliary controls and missing empirical bound check: Both MSL Inf-Only in Table 2 and LML_ItemCE_Full on ML-1M in Table 3 are 1-seed runs. Additionally, Theorem 2's sufficient condition tau*(L-j)*log(K) < Delta^leaf_B(y*) can be loose at j=1 for K=256, L=4, tau=0.20 (RHS threshold ~3.33), and the paper does not report the empirical distribution of leaf margins to show how often the bound is satisfied.",
+    "Catalog scale: Even the TIGER-scale evaluation is limited to 15,203 items (Amazon-Pet), leaving open how n_neg=63 sampled softmax variance behaves on 100k-1M+ item industrial catalogs."
+  ],
+  "fatal_flaws": [],
+  "questions": [
+    "In Section 4.3, where does the 3.71% baseline for MSL inference-only scaling come from, given that Table 1 reports MSL B10 R@10 as 3.55 +/- 0.13?",
+    "In Table 2, SmoothTrop (0.50, 0.50) achieves 3.97 +/- 0.09 B10 R@10 and 2.07 NDCG@10 (higher than (0.20, 0.20) at 3.86), yet val_targets selected tau*=0.20. Could you report the validation scores across {0.08, 0.20, 0.35, 0.50} and clarify whether annealing from 1.0 to 0.50 was tested?",
+    "What percentage of global Top-10 target items in practice satisfy Theorem 2's sufficient margin condition tau*(L-j)*log(K) < Delta^leaf_B(y*) at j=1 for K=256, L=4, tau=0.20?"
+  ]
+}

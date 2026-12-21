@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "Bellman-GR: Curing the Sum-vs-Max Paradox in Generative Recommendation via Non-Temperature Prefix Calibration",
+  "pitch_sha256": "0e998a06cbdfd91181c4cb62255f9b658529cce2138c1c6a4dcf987d06b7da63",
+  "n_reviewers": 3,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna",
+    "gemini-cold-start"
+  ],
+  "mean_scores": {
+    "novelty": 4.5,
+    "soundness": 4.33,
+    "significance": 4.5,
+    "overall": 4.17,
+    "scoop_risk_pct": 74.0
+  },
+  "min_overall": 3.0,
+  "max_overall": 5.5,
+  "verdict_counts": {
+    "Clear Reject": 2,
+    "Borderline Reject": 1
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "MISSING_MATCHED_CONTROL": 3,
+    "REDUNDANT_COMPONENTS": 3,
+    "WEAK_BENCHMARK_PLAN": 1,
+    "SCOOPED_2025_2026": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "MISSING_MATCHED_CONTROL",
+    "REDUNDANT_COMPONENTS"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 3.0,
+      "significance": 3.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 75,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "The Sum-vs-Max inversion, the max-heap Bayes-optimality target and the claim that local MLE is misaligned with beam search come straight from OTM (Zhuo et al., ICML 2020), JTM/TDM (Zhu et al. 2018/2019), weight pushing (Mohri 2001), label bias / global normalization (Andor et al. 2016) and beam-aware training (Wiseman & Rush 2016; Negrinho et al. 2018). The survival certificate is a standard admissible-heuristic/A* bound. The 2024-2026 GR work (PAG, Zeng et al. 2024; constrained-decoding analyses, Wu et al. 2025; soft-Q/Bellman sequence training, Guo et al. 2021) leaves only a squared max-logit anchor as new, and that is a minor variant of OTM's Bellman regularizer.",
+      "fatal_flaws": [
+        "The paper's own controls beat the proposed method. SmoothMax_Anneal (3.95 R@10, 2.05 NDCG) and even SmoothMax_Fixed (3.87) beat Bellman-GR (3.77), and Hard Train max-norm ties it (3.80). The headline 'non-temperature' contribution is therefore dominated by the temperature baseline it claims to replace, and the abstract leaves this out.",
+        "Bellman-GR does not appear at all in the cross-dataset table (only SmoothMax_Anneal does), so its generality is unproven. It also has the highest decoding latency (46.6 ms vs 33.4-38.3 ms), which contradicts the 'zero inference overhead' selling point. MSL still wins at B=50, and Head R@10 drops from 4.27 to 3.61.",
+        "The controls are confounded. MSL_12ep falls from 3.55 to 3.02, which points to overfitting without early stopping, not a 'structural deficit'. The certificate comparison is asymmetric: MSL is judged by the worst-case (L-1)logK bound and Bellman-GR by empirical residuals, so the 40.6% vs 0.0% figure is an artifact. The Niche split (bottom quartile by L1 cluster cardinality) does not operationalize the entropy-based paradox in Proposition 1, and Niche results have ±1.00 variance."
+      ],
+      "salvageable_core": "The exhaustive-oracle audit is useful, concrete evidence that SID beam search prunes 18-20% of each model's own global Top-10 hits. A cheap train-time prefix calibration that recovers narrow-beam recall is worth having for latency-bound GR serving.",
+      "killer_control_required": "A raw-logit ItemCE model with λ=0 (no anchor), compared against Bellman-GR λ∈{0.5,1,2}, Hard-Train max-norm and SmoothMax. All runs should use identical ItemCE negatives, validation early stopping and matched epochs, across ≥5 seeds on the standard TIGER benchmarks (Beauty/Sports/Toys). This shows whether the max-zero anchor adds anything beyond item-level training and the prefix normalization already present in the baselines.",
+      "actionable_upgrade": "Drop the 'non-temperature' framing and present this as a unified, honest study of max-heap prefix calibration for GR: either make the anchor beat SmoothMax/Hard-Train consistently, or state plainly that SmoothMax is the method. Then test on standard TIGER/LC-Rec datasets and a large catalog (≥1M items, K=256) with compute- and latency-matched Pareto curves against PAG and inference-time beam reallocation."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 4.0,
+      "soundness": 4.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 87,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS"
+      ],
+      "prior_art_overlap": "[Zhu et al. (2018)](https://arxiv.org/abs/1801.02294) introduced max-heap recommendation, and [Zhuo et al. (2020)](https://proceedings.mlr.press/v119/zhuo20a.html) formalized beam-optimal tree retrieval. [Wu et al. (2025)](https://arxiv.org/abs/2504.09935) already established Bayes-optimal generative retrieval's beam-search failure, while [Generative Recommenders Forget the Long Tail (2026)](https://arxiv.org/abs/2610.29298) directly identifies subtree-mass pruning in recommendation. The specific soft max-zero penalty remains potentially novel.",
+      "fatal_flaws": [
+        "The proposed method loses to its own SmoothMax_Anneal control on Recall@10 (3.77 versus 3.95), NDCG@10, inference latency and training time. Every cross-dataset table omits Bellman-GR itself. The claimed necessity of the non-temperature mechanism is unsupported.",
+        "The survival theorem requires extrema across all valid prefixes, whereas the reported mean absolute residual is a different quantity. The 74× comparison mixes a worst-case bound with an empirical mean, and the reported 40.6% certificate is unsubstantiated without documenting exhaustive extrema. The max penalty itself also has argmax-only gradients.",
+        "There is no identical raw-logit ItemCE baseline with lambda=0. Longer MSL training does not eliminate checkpoint-selection or tuning confounds. Cluster cardinality is neither conditional entropy nor item popularity, so the headline niche gain does not establish the proposed recommendation-specific mechanism."
+      ],
+      "salvageable_core": "The real SID-trie exhaustive audit identifies a genuine decoding bottleneck, and the margin-based survival bound provides a useful diagnostic if evaluated correctly. Learning approximate max-continuation scores without inference-time lookahead is a credible engineering contribution.",
+      "killer_control_required": "Run a paired lambda=0 versus lambda>0 raw-logit ItemCE experiment with identical initialization, sampled negatives, optimization steps, validation-selection budgets and decoding. Exhaustively measure each model's global Recall@10, beam-to-global Top-10 recovery and true worst-prefix residuals on the same queries to separate ranking improvements from pruning improvements.",
+      "actionable_upgrade": "Reframe the paper around when max-continuation calibration improves finite-budget retrieval, treating SmoothMax as a first-class competing method. Derive and validate a prediction based on actual conditional subtree concentration, then demonstrate a reproducible accuracy–latency advantage across substantially larger catalogs with matched tuning budgets, correct certificates and frequency-controlled tail evaluation."
+    },
+    {
+      "reviewer": "gemini-cold-start",
+      "novelty": 6.5,
+      "soundness": 6.0,
+      "significance": 5.5,
+      "overall": 5.5,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 60,
+      "failure_tags": [
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS"
+      ],
+      "prior_art_overlap": "Evaluated standalone paper PDF/TeX.",
+      "fatal_flaws": [
+        "Centerpiece method (Bellman-GR) is omitted from cross-dataset evaluation (Table 3) and outperformed on aggregate accuracy, NDCG@10, and latency by the SmoothMax baselines relegated to 'controls'.",
+        "Empirical certification audit gap: Theorem 1 requires a global worst-case lookahead residual epsilon_j = sum(delta_max - delta_min) across all rival subtrees, whereas the 40.6% vs. 0.0% audit reports a per-query mean |max z| residual (0.223) without verifying worst-case rival-prefix bounds or reporting MSL's empirical residual under the same protocol."
+      ],
+      "salvageable_core": "The paper identifies the Sum-vs-Max Paradox in autoregressive Semantic ID beam search and proposes Bellman-GR, a non-temperature raw-logit objective combining item-level sampled softmax with a soft Bellman max-zero anchor. While the formalization (Proposition 1), equal-compute MSL_12ep control, LML_alpha5 control, and honest reporting of Head/B50/ML-1M trade-offs are commendable, the paper's centerpiece (Bellman-GR) is consistently outperformed by its own SmoothMax controls on aggregate Recall@10, NDCG@10, and latency, and is omitted entirely from the cross-dataset evaluation (Table 3).",
+      "killer_control_required": "Why was Bellman-GR omitted from Table 3 (Amazon-MI, Amazon-Pet K=64, and MovieLens-1M), and why should readers prefer Bellman-GR over SmoothMax_Anneal given SmoothMax's superior Recall@10, NDCG@10, and latency in Table 1?; In the 40.6% vs. 0.0% certification audit, was epsilon_1 computed using the global worst-case (delta_max - delta_min) over all valid prefixes as required by Theorem 1, or using a per-query path residual? What is MSL's empirical (non-theoretical) epsilon_1 on those 500 queries?",
+      "actionable_upgrade": "Centerpiece mismatch: Bellman-GR is framed as the single centerpiece method, yet in Table 1 both SmoothMax_Fixed (3.87% R@10, 2.01 NDCG@10, 36.5 ms) and SmoothMax_Anneal (3.95% R@10, 2.05 NDCG@10, 39.7 ms) outperform Bellman-GR (3.77% R@10, 1.97 NDCG@10, 46.6 ms) on Recall@10, NDCG@10, Head R@10, B50 R@10, training time, and inference latency.; Bellman-GR is completely absent from the cross-dataset generality table (Table 3: Amazon-MI, Amazon-Pet K=64, MovieLens-1M), where only SmoothMax_Anneal is evaluated against MSL and LML_ItemCE.; NDCG@10 parity with MSL (1.97 vs. 1.97 in Table 1) despite higher B10 R@10 (3.77% vs. 3.55%) indicates Bellman-GR degrades top-rank precision on Head items while adding lower-rank Niche hits, which is not discussed."
+    }
+  ],
+  "panel_sha256": "7e632c6fe77f62bf1fefb829f40974802c72b80abc291f56b754a57c7423eb55",
+  "created_at": "2026-12-21T11:43:05.501822+00:00"
+}

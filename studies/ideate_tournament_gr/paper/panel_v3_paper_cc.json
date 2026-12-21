@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "Smooth-TropGR: Differentiable Tropical Factorization for Beam-Calibrated Generative Recommendation",
+  "pitch_sha256": "f7ebfd232ebcb393ce4f01f404e55d185fd4372843e587ec544af6dae6cc9b8c",
+  "n_reviewers": 2,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 3.5,
+    "soundness": 4.0,
+    "significance": 4.0,
+    "overall": 3.5,
+    "scoop_risk_pct": 71.5
+  },
+  "min_overall": 3.0,
+  "max_overall": 4.0,
+  "verdict_counts": {
+    "Clear Reject": 2
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "PHYSICS_WASHING": 1,
+    "MISSING_MATCHED_CONTROL": 2,
+    "WEAK_BENCHMARK_PLAN": 1,
+    "SCOOPED_2025_2026": 1,
+    "REDUNDANT_COMPONENTS": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "MISSING_MATCHED_CONTROL"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 3.0,
+      "significance": 3.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 65,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "PHYSICS_WASHING",
+        "MISSING_MATCHED_CONTROL",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "The idea that local sum-marginal training is not Bayes-optimal under beam search is long established. Key sources are OTM (Zhuo et al. 2020), TDM/JTM (Zhu et al. 2018/2019), Deep Retrieval (Gao et al. 2020), BSO (Wiseman & Rush 2016), globally normalized models (Andor et al. 2016) and weight pushing (Mohri 2001). The new operator, tau*log_softmax(z/tau) summed along a path with a sequence-level item softmax, is a temperature-scaled sequence-level CE. That is a standard pattern in seq-level knowledge distillation and calibration, and in 2024-2026 item-level or listwise losses for generative-retrieval SIDs (TIGER/LETTER/RIPOR follow-ups, PAG, beam-aware GR training).",
+      "fatal_flaws": [
+        "The method is a reparameterization, not a new mechanism. The logits z are unconstrained network outputs, so the pairs (tau_tok, tau_score) = (1, tau) and (tau, tau) span the same set of functions: z' = z/tau through a rescaled final layer. The 'tropical pairing' factorial therefore measures logit-scale, initialization and effective-learning-rate effects, not tropical geometry. Calling it 'differentiable tropical factorization' with max-heap telescoping is physics-washing a softmax temperature.",
+        "Theorem 2's dependence on tau goes away. S_theta is tau times the log-probability of a temperature-tau autoregressive model, so the margin Delta^leaf grows linearly with tau too. The survival condition tau(L-j)logK < Delta reduces to (L-j)logK < the margin in log-probability units. The claim that the bound 'vanishes linearly with tau' is an artifact of the units, and the bound is loose and non-falsifiable as a guide for choosing tau.",
+        "The baselines are not matched. Only the proposed method gets a tuned tau, an annealing schedule and about 2x the training time (156 s vs 80 s). There is no LR or logit-scale sweep for LML_ItemCE or MSL, no compute-matched MSL, and no full-softmax control on the main benchmark. Training runs only 6 epochs, so the gains of 0.3-0.4 pp absolute R@10 at a ~3.5% scale could be due to optimization speed alone.",
+        "The gain is a narrow-beam calibration gain, not a quality gain. MSL at B=50 (4.06) beats the method, MSL at B=20 matches it at nearly the same latency, Head recall drops, and ML-1M is lost. Absolute recall is far below published TIGER-class numbers, and there are no comparisons to modern beam-aware or listwise GR training such as OTM-style calibrated targets done properly, BSO-style losses, or DSI ranking losses."
+      ],
+      "salvageable_core": "The exhaustive oracle audit is useful and easy to reproduce. It shows that SID models lose 18-20% of their own global Top-10 hits at B=10. It is a clean diagnostic of the gap between beam search and the model's own global ranking in GR.",
+      "killer_control_required": "Train LML_ItemCE (tau_tok = tau_score = 1) with a fixed logit-scale multiplier alpha in {2, 5} on the final projection (or a matched init and LR scale) at equal wall-clock and epochs. If it recovers ~3.9% B10 R@10 and the zero pruning gap, the 'tropical' mechanism is just temperature/scale reparameterization.",
+      "actionable_upgrade": "Recast the work as a beam-consistency training objective that the reparameterization cannot reach. One option is an explicit max-marginal or Bellman-consistency target, computed from sampled subtrees, that changes what the prefix scores estimate rather than their scale. Prove a scale-invariant pruning bound, and test against compute-matched, LR- and scale-tuned item-CE and OTM baselines at TIGER-reported recall levels."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 4.0,
+      "soundness": 5.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 78,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS"
+      ],
+      "prior_art_overlap": "Zhu et al., [Learning Tree-based Deep Model for Recommender Systems](https://arxiv.org/abs/1801.02294) (2018), established max-heap retrieval, while Wu et al., [Constrained Auto-Regressive Decoding Constrains Generative Retrieval](https://arxiv.org/abs/2504.09935) (2025), already analyzed Bayes-optimal decoding failures. The specific smooth parameterization appears distinct, but the central diagnosis and desired tree geometry are substantially anticipated.",
+      "fatal_flaws": [
+        "The proposed factorization is exactly temperature-scaled autoregressive log probability with an outer item-loss multiplier. Rescaling the output projection absorbs the inner temperature, so the factorial cannot establish a distinct representational mechanism without optimization-matched controls.",
+        "The finite-temperature survival theorem is valid but potentially vacuous in practice. At the flagship setting, first-step certification requires a leaf margin exceeding 3.33, yet no empirical certification rate is reported. Similar B10 and B50 recall does not establish zero pruning.",
+        "The flagship advantage shrinks to a 9% decoding-latency saving against MSL at matched recall, while training costs 1.95 times more and uses 2.49 times the memory. Hard normalization nearly matches smooth training, and neither annealing nor diagonal temperature coupling is convincingly necessary."
+      ],
+      "salvageable_core": "The mechanism genuinely exploits trie structure and finite-beam competition. Exact max-normalization provides a useful architectural guarantee, and the repeated narrow-beam improvements suggest a practical search-versus-ranking trade-off worth investigating.",
+      "killer_control_required": "Train an ordinary masked autoregressive item-softmax model with output weights initialized as W/tau, outer loss-logit multiplier tau, and analytically matched optimizer updates, regularization, negatives, seeds, and tuning budget. Verify trajectory equivalence and compare exhaustive leaf rankings and prefix survival. Equivalence would kill the claimed independent tropical mechanism.",
+      "actionable_upgrade": "Reframe the contribution around beam-consistent learning and derive a data-dependent survival certificate that predicts actual pruning across temperatures and trie geometries. Demonstrate substantial matched-cost gains over faithfully implemented contemporary search-aware baselines on million-item catalogs, with exhaustive or certified retrieval audits and independently tuned hard-normalization controls."
+    }
+  ],
+  "panel_sha256": "d147030446d7ba9afa0ad4df28147904155f3edeebcd81094d9e8762f79a9240",
+  "created_at": "2026-12-21T10:39:03.836996+00:00"
+}
