@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "SmoothMax-GR: Learning Ranking-Preserving Prefix Aggregation for Beam-Consistent Generative Recommendation",
+  "pitch_sha256": "899f9cd8b6d87da1b94b21e8bddbdc5399d09a689a8b43e7963a64a100fde918",
+  "n_reviewers": 2,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 3.5,
+    "soundness": 4.5,
+    "significance": 4.0,
+    "overall": 3.5,
+    "scoop_risk_pct": 76.5
+  },
+  "min_overall": 3.0,
+  "max_overall": 4.0,
+  "verdict_counts": {
+    "Clear Reject": 1,
+    "Borderline Reject": 1
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "MISSING_MATCHED_CONTROL": 2,
+    "REDUNDANT_COMPONENTS": 2,
+    "WEAK_BENCHMARK_PLAN": 1,
+    "COST_OR_SCALING_FLAW": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "MISSING_MATCHED_CONTROL",
+    "REDUNDANT_COMPONENTS"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 3.0,
+      "significance": 3.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 75,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "The core idea is already established. Zhuo et al. 2020 (OTM) and Zhu et al. 2018 (TDM) showed that sum-marginal tree training is not Bayes-optimal under beam search and that the max-heap target is the fix. Mohri 2001 (weight pushing), Wiseman & Rush 2016 and Goyal et al. 2018 (differentiable beam training), and Mensch & Blondel 2018 (smoothed-max dynamic programming) already supply the sum-to-max interpolation. So F_tau is a restatement of known results, not a new paradox, and 2025-2026 work on SID beam pruning (Yao 2026, CQG 2026, BAD 2026) already frames the same failure mode.",
+      "fatal_flaws": [
+        "The mechanism is a reparameterization, so the theorem says nothing new. tau*log_softmax(z/tau) is just tau times the log-probability of an ordinary locally normalized model with logits z/tau. The 'telescoping equivalence' therefore holds for every locally normalized autoregressive model. Because the network outputs z freely, rescaling the token temperature only changes how the logits are scaled, and multiplying the score by tau never changes beam ranking. The only real change is the item-level softmax temperature tau_score, which trains P to be proportional to pi*^(1/tau): a sharpened target, which is a classic trick.",
+        "The paper's own ablation exposes an optimization confound rather than supporting the mechanism. Loss-Only (1.0, 0.2) and SmoothMax (0.2, 0.2) are the same function class with the same optimum, differing only by the z to z/tau rescaling. Yet they score 3.25% vs 3.86%. Under AdamW, a 1/tau output rescale acts like about a 5x effective learning rate (or initialization temperature) on the output logits. The reported gain is therefore plausibly an LR/scale artifact, not 'smooth-max prefix aggregation'.",
+        "The evidence is weak and the baselines are weak. Gains are about 0.4 pp absolute on 15k-item toy catalogs, trained 6 epochs on a 3060 Ti. MSL at B=50 beats the method, Head recall drops, and Niche recall has ±0.8 std. The 'compute-matched' MSL is just untuned longer training that overfits. Tuning is also inconsistent: tau*=0.2 was picked on validation, but (0.5, 0.5) is best in the ablation. There is no comparison to existing beam-aware or OTM-style training on a properly tuned TIGER/LETTER pipeline, and no large catalog (≥1M items)."
+      ],
+      "salvageable_core": "The frozen-leaf oracle audit is a clean, useful diagnostic. It holds leaf scores fixed and changes only how prefixes are aggregated, which cleanly measures beam-pruning loss in SID trees. The empirical observation that training toward a sharpened target improves narrow-beam niche recall at zero extra inference cost is practically relevant.",
+      "killer_control_required": "Run Loss-Only (tau_tok=1, tau_score=tau*) with the output-layer logits multiplied by a fixed 1/tau, or with the output-layer learning rate and initialization scaled to match, across 5 seeds. If it matches SmoothMax, the claimed token-level smooth-max mechanism is void and the gain is pure optimization scale. Also add a baseline that is distilled directly onto the sharpened target pi^(1/tau).",
+      "actionable_upgrade": "Reframe the paper honestly as 'beam-consistent training via a sharpened/max-marginal target', with an analysis showing which optimization-scale effect actually drives the gain. Validate on large catalogs (≥1M items, TIGER/LETTER-scale RQ-VAE) against tuned OTM, beam-aware (Wiseman/Goyal-style), and inference-reallocation baselines. Show a narrow-beam gain that survives the matched effective-learning-rate control."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 4.0,
+      "soundness": 6.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 78,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS",
+        "COST_OR_SCALING_FLAW"
+      ],
+      "prior_art_overlap": "Mohri and Riley's A Weight Pushing Algorithm for Large Vocabulary Speech Recognition (2001) and Zhuo et al.'s Learning Optimal Tree Models under Beam Search (2020) substantially anticipate the aggregation principle and max-descendant optimality. APAO (2026, arXiv:2603.02730) and Where Beam Search Loses Top-Ranked Items (2026, arXiv:2611.01072) further crowd the application, although I found no exact duplicate of the proposed training parameterization.",
+      "fatal_flaws": [
+        "The telescoping theorem is a normalization identity for the model's own temperature-dependent leaf scores. It neither establishes preservation of independently learned rankings nor guarantees finite-temperature beam consistency.",
+        "The mechanism attribution is underidentified. Token temperature can be absorbed into output-logit rescaling, loss-only scaling already nearly eliminates the B10–B50 gap, and fixed temperature 0.5 numerically beats annealing. The purported OTM baseline also penalizes an identically zero maximum.",
+        "The practical advantage is marginal against latency-matched wider beams, while training approximately doubles runtime and increases memory 2.5-fold. Four configurations cover only three distinct datasets, and cluster cardinality does not establish item popularity or long-tail benefit."
+      ],
+      "salvageable_core": "The frozen-leaf audit convincingly demonstrates a genuine failure mode of finite-width retrieval on real semantic-ID tries. The narrow-beam improvements across multiple seeds are promising, although the underlying mechanism is generic tree-search geometry with no demonstrated dependence on recommendation-specific structure.",
+      "killer_control_required": "Run a paired, initialization-equivalent reparameterization control using ordinary trie-masked log-softmax with output logits z/tau and item-loss scores multiplied by tau, matching optimizer dynamics, negatives, schedules, validation budgets and compute. Verify numerical equivalence and compare against independently tuned loss-only scaling while measuring exhaustive leaf quality and exact Top-10 recovery for every trained model.",
+      "actionable_upgrade": "Replace the normalization identity as the central contribution with a finite-beam recovery theorem connecting subtree score dispersion, competing-prefix margins and temperature, then derive and validate an adaptive aggregation rule from it. Demonstrate a substantial latency-matched advantage over optimized beam allocation and faithful beam-aware training baselines on million-item catalogs."
+    }
+  ],
+  "panel_sha256": "185300b01a3f69d3260e5a9cc7268efd28ffd5ad3b651163ddc60d2b5aec1e57",
+  "created_at": "2026-12-21T12:34:46.199532+00:00"
+}

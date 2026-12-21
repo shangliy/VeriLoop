@@ -1,0 +1,33 @@
+{
+  "reviewer": "gemini-cold-start",
+  "overall_score": 6.5,
+  "confidence": 4,
+  "verdict": "Borderline Accept",
+  "dimensions": {
+    "novelty": 7.0,
+    "soundness": 7.5,
+    "empirical_rigor": 6.5,
+    "clarity": 8.0
+  },
+  "summary": "The paper identifies the Sum-vs-Max Paradox in autoregressive generative recommendation and proposes SmoothMax-GR, replacing step-wise log_softmax with an entropy-regularized smooth-max normalizer trained via item-level sampled softmax. A frozen-leaf oracle sweep on Amazon-Pet (K=256, L=4) cleanly demonstrates that prefix aggregation alone accounts for 42.6% Top-10 recovery loss at B=10, and 5-seed experiments show consistent narrow-beam (B=10) and niche-item gains with transparent reporting of wide-beam (B=50), Head, and compact-catalog (ML-1M) trade-offs. However, the modest catalog scale (<=15.2k items), 2x training time / 2.5x VRAM overhead of sampled item paths, and omission of cited inference/backtracking baselines (BAD, ZeroGR) temper the overall impact.",
+  "strengths": [
+    "Crisp, single-method focus: SmoothMax-GR is simple, requires no auxiliary networks or extra decoding steps, and is clearly motivated by Proposition 1 and Theorem 1 (Telescoping Equivalence, showing S_{theta,j}(c_{<=j}; tau) = F_tau(c_{<=j}) identically for all theta and tau > 0).",
+    "Compelling Frozen-Leaf F_tau(p) Oracle Sweep on Amazon-Pet (K=256, L=4): sweeping tau from 1.0 to 0.0 on frozen LML_ItemCE leaf scores boosts B=10 global Top-10 recovery from 57.4% to 88.5% (tau=0.5), 98.7% (tau=0.2), and 100.0% (tau=0.0), lifting R@10 from 3.50% to 4.00% without altering leaf rankings.",
+    "Strong TIGER-scale 5-seed rigor on Amazon-Pet (d=256, 4 layers, K=256, L=4): SmoothMax_Anneal achieves 3.95% +/- 0.10% B10 R@10 with 5/5 paired seed wins over MSL (3.55%), compute-matched 12-epoch MSL (3.02%), PAG_Lookahead (3.46%), LML_ItemCE (3.31%), and OTM_MaxHeap (2.33%), plus +90.5% Niche R@10 and CUDA-synchronized latency Pareto curves.",
+    "Thorough (tau_tok, tau_score) mechanism isolation (Table 2): cleanly rules out naive outer logit scaling (LML_alpha5 collapses to 0.95%), inference-only tau-scaling (collapses on both MSL and LML_ItemCE), and off-diagonal variants.",
+    "Exemplary transparency on trade-offs: explicitly documents that MSL at B=50 (4.06%) outperforms SmoothMax_Anneal (3.96%), Head R@10 drops (3.92% vs. 4.27%), and full-catalog LML_ItemCE_Full outperforms SmoothMax on compact MovieLens-1M (18.35% vs. 18.04%)."
+  ],
+  "weaknesses": [
+    "Modest benchmark scale: the largest dataset (Amazon-Pet) has only 15,203 items and 180k training pairs; standard TIGER benchmarks (e.g., Beauty, Sports, Toys) or larger catalogs (>50k-1M items) are not evaluated.",
+    "Training compute and memory overhead: item-level sampled softmax over 1 + n_neg (64) paths roughly doubles training time (156.2s vs. 80.1s) and increases peak VRAM by 2.5x (1037 MB vs. 417 MB) compared to MSL, without an ablation on n_neg sensitivity or scaling to deeper/wider models.",
+    "Narrow practical margin over wider-beam MSL: MSL at B=20 (43.7 ms/1k users) already matches SmoothMax_Anneal at B=10 (39.7 ms/1k users, 3.96% vs. 3.95% R@10) with lower training cost and a higher B=50 ceiling (4.06% vs. 3.96%).",
+    "Validation-vs-test tau discrepancy and table mismatch: tau*=0.20 is selected on validation, yet in Table 2 SmoothMax (0.50, 0.50) achieves higher B10 R@10 (3.97%) and NDCG@10 (2.07%) than (0.20, 0.20) (3.86% / 2.01%) and SmoothMax_Anneal (3.95% / 2.05%), while SmoothMax_Anneal is absent from Table 2 and (0.50, 0.50) is absent from Table 1.",
+    "Missing empirical comparison to cited beam/backtracking baselines (BAD, ZeroGR) and incomplete std/significance reporting (stds omitted on several columns in Tables 1 and 3; MSL Inf-Only in Table 2 is 1-seed only; no user-level paired significance test)."
+  ],
+  "fatal_flaws": [],
+  "questions": [
+    "Why did SmoothMax (0.50, 0.50) in Table 2 outperform SmoothMax (0.20, 0.20) and SmoothMax_Anneal on test B10 R@10 and NDCG@10, and what were the validation R@10 scores across tau in {0.08, 0.20, 0.35, 0.50}?",
+    "How does SmoothMax-GR scale with n_neg (e.g., n_neg in {15, 31, 63, 127}) in terms of both R@10 and training VRAM/runtime on larger catalogs (>50k items)?",
+    "Can you report 3-seed results for MSL Inf-Only in Table 2 and user-level paired statistical significance tests for Table 1, as well as comparisons against BAD or ZeroGR under matched B=10 latency?"
+  ]
+}

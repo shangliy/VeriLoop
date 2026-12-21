@@ -11,7 +11,7 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
 
-\title{\textbf{Max-Heap Prefix Calibration for Generative Recommendation: Empirical Audit, Bellman Anchoring, and Smooth-Max Factorization}}
+\title{\textbf{SmoothMax-GR: Learning Ranking-Preserving Prefix Aggregation for Beam-Consistent Generative Recommendation}}
 \author{VeriLoop Research}
 \date{December 2026}
 
@@ -19,19 +19,19 @@
 \maketitle
 
 \begin{abstract}
-Autoregressive generative recommenders encode items as length-$L$ discrete Semantic IDs $(c_1,\dots,c_L)$ and train prefix probabilities via step-wise LogSumExp cross-entropy, retrieving Top-$M$ items with finite-width beam search ($B$). We show that sum-marginal autoregressive training suffers from a structural \emph{Sum-vs-Max Paradox}: even under zero estimation error and equal-cardinality clusters, broad high-entropy clusters accumulate higher subtree probability sums than sharp low-entropy niche clusters, causing beam search to prune Bayes-optimal targets early. On real RQ-VAE Semantic IDs (\texttt{Amazon-Pet} $K=64$), standard token-level MLE (\texttt{LML}) and masked softmax (\texttt{MSL}) miss their own global Top-1 item $64.1\%$--$64.3\%$ of the time at $B=1$ and prune $18.7\%$--$20.0\%$ of their own global Top-10 target hits at $B=10$. We present a unified empirical and theoretical study of \textbf{Max-Heap Prefix Calibration} for autoregressive generative recommendation, comparing two zero-parameter-overhead training objectives: (1)~\textbf{Smooth-Max}, an entropy-regularized smooth-max normalizer $\tau\log\operatorname{softmax}(z_\ell/\tau)$ that serves as our strongest retrieval method, and (2)~\textbf{Bellman-GR}, a non-temperature raw-logit anchor $\lambda\sum_{\ell=2}^L(\max_{c'} z_\ell(c'))^2$ that isolates the causal benefit of max-heap alignment without softmax temperature scaling. Across 5 seeds on TIGER-scale \texttt{Amazon-Pet} ($K=256, L=4, d=256$, 4 layers), \textbf{Smooth-Max} reaches $3.95\%$--$3.97\%$ Recall@10 at $B=10$ ($5/5$ paired wins over \texttt{MSL} $3.55\%$, equal-compute 12-epoch \texttt{MSL} $3.02\%$, \texttt{PAG\_Lookahead} $3.46\%$, \texttt{LML\_ItemCE} $3.31\%$, and \texttt{OTM\_MaxHeap} $2.33\%$), while \textbf{Bellman-GR} jumps $+50.2\%$ over its matched $\lambda=0$ raw-logit control ($2.51\% \to 3.77\%$, $+130.6\%$ Niche R@10) and \texttt{LML\_alpha5} collapses ($0.95\%$). We also transparently document cross-dataset behavior on \texttt{Amazon-MI}, \texttt{Amazon-Pet} ($K=64$), and \texttt{ML-1M}, alongside the wide-beam \texttt{MSL@B=50} trade-off.
+Autoregressive generative recommenders encode items as length-$L$ discrete Semantic IDs $(c_1,\dots,c_L)$ and train prefix probabilities via step-wise LogSumExp cross-entropy, retrieving Top-$M$ items with finite-width beam search ($B$). We show that sum-marginal prefix aggregation suffers from a structural \emph{Sum-vs-Max Paradox}: freezing a trained model's exhaustive leaf scores $S(y)$ on \texttt{Amazon-Pet} ($K=256, L=4$) and varying only prefix aggregation $F_\tau(p) = \tau\log\sum_{y\in p}\exp(S(y)/\tau)$ from $\tau=1$ to $\tau=0$ boosts $B=10$ global Top-10 recovery from $57.4\%$ to $100.0\%$ ($3.50\% \to 4.00\%$ R@10) without changing any leaf ranking. To capture this gain in a single autoregressive pass without auxiliary networks or extra inference steps, we introduce \textbf{SmoothMax-GR}, replacing step-wise \texttt{log\_softmax} with the entropy-regularized smooth-max normalizer $\tilde{z}_\ell(c_\ell\mid u,c_{<\ell};\tau) = \tau\log\operatorname{softmax}(z_\ell/\tau)[c_\ell]$ trained via item-level sampled softmax. Across 4 benchmarks---including 5 seeds on TIGER-scale \texttt{Amazon-Pet} ($K=256, L=4, d=256$, 4 layers)---\textbf{SmoothMax-GR} achieves $3.95\%{\pm}0.10\%$ R@10 at $B=10$ ($5/5$ paired wins over \texttt{MSL} $3.55\%$, compute-matched 12-epoch \texttt{MSL} $3.02\%$, \texttt{PAG\_Lookahead} $3.46\%$, \texttt{LML\_ItemCE} $3.31\%$, and \texttt{OTM\_MaxHeap} $2.33\%$), $+90.5\%$ Niche cluster recall, and zero beam-pruning gap ($B=10 \approx B=50$), while transparently documenting the dense-catalog \texttt{ML-1M} and wide-beam \texttt{MSL@B=50} trade-offs.
 \end{abstract}
 
 \section{Introduction}
 Generative recommendation (GR) replaces $O(|\mathcal{I}|d)$ item embedding tables with autoregressive generation over discrete Semantic IDs (SIDs)~\cite{rajput2023tiger,wang2024letter,zeng2024ripor}. Despite strong scaling, recent analyses expose severe early-step beam pruning~\cite{wu2025constrained,yao2026beam,cqg2026}. Prior remedies either bolt on auxiliary lookahead or backtracking networks (\texttt{PAG}~\cite{zeng2024pag}, \texttt{BAD}~\cite{bad2026}) that increase decoding latency, or reallocate beam budgets at inference~\cite{yao2026beam,zerogr2026}.
 
-In speech and tree-based retrieval, weight pushing~\cite{mohri2001weight}, global normalization~\cite{andor2016globally}, beam-search optimization~\cite{wiseman2016sequence}, and Optimal Tree Models (\texttt{TDM}~\cite{zhu2018tdm}, \texttt{OTM}~\cite{zhuo2020otm}) established that local sum-marginal training is not Bayes-optimal under finite-width beam search. However, static WFST weight pushing~\cite{mohri2001weight} cannot be applied to non-linear Transformer decoders without an intractable full-trie pass per user history $u$, and directly porting \texttt{OTM}'s hard Bellman MSE regularization to high-branching ($K=256, L=4$) Transformers destabilizes hard-normalized logits (Section~\ref{sec:exp}). Conversely, hard $\max$-normalization ($z_\ell - \max z_\ell$) restricts normalization gradients solely to the single \texttt{argmax} child, hurting dense Top-10 calibration on compact catalogs such as \texttt{MovieLens-1M}.
+In speech and tree-based retrieval, weight pushing~\cite{mohri2001weight}, global normalization~\cite{andor2016globally}, beam-search optimization~\cite{wiseman2016sequence}, and Optimal Tree Models (\texttt{TDM}~\cite{zhu2018tdm}, \texttt{OTM}~\cite{zhuo2020otm}) established that local sum-marginal training is not Bayes-optimal under finite-width beam search. However, static WFST weight pushing~\cite{mohri2001weight} is intractable for non-linear Transformer decoders (requiring a full-trie pass per user $u$), and directly porting \texttt{OTM}'s hard Bellman MSE regularization to high-branching ($K=256, L=4$) Transformers destabilizes hard-normalized logits (Section~\ref{sec:exp}). Conversely, hard $\max$-normalization ($z_\ell - \max z_\ell$) restricts normalization gradients solely to the single \texttt{argmax} child, hurting dense Top-10 calibration on compact catalogs such as \texttt{MovieLens-1M}.
 
-We propose \textbf{Bellman-GR}: a single-objective, non-temperature max-heap calibration method for autoregressive Transformers. Our contributions are:
+We propose \textbf{SmoothMax-GR}: a single-pass autoregressive parameterization using the entropy-regularized smooth-max operator~\cite{mensch2018differentiable} $\tilde{z}_\ell = \tau\log\operatorname{softmax}(z_\ell/\tau)$ trained with item-level sampled softmax. Our contributions are:
 \begin{enumerate}
-    \item \textbf{Formal Paradox \& Oracle Audit:} We prove an equal-cardinality counterexample showing zero-error Bayes-optimal MLE prunes the unique Top-1 item, and quantify real beam pruning on \texttt{Amazon-Pet} ($18.7\%$--$20.0\%$ lost Top-10 hits).
-    \item \textbf{Bellman-GR \& Scale-Invariant Survival Certificate:} We introduce \textbf{Bellman-GR} (impossible to rewrite as a softmax temperature), prove a scale-invariant beam survival bound, and verify on 500 \texttt{Amazon-Pet} $K=256$ queries that \textbf{Bellman-GR} certifies $40.6\%$ of Top-1 predictions (vs.\ $0.0\%$ for \texttt{MSL}).
-    \item \textbf{TIGER-Scale \& Compute-Matched Validation:} On 5-seed TIGER-scale \texttt{Amazon-Pet} ($d=256$, 4 layers, $K=256, L=4$), \textbf{Bellman-GR} outperforms \texttt{MSL} (both 6-epoch and compute-matched 12-epoch), \texttt{PAG\_Lookahead}, \texttt{LML\_ItemCE}, \texttt{OTM\_MaxHeap}, and \texttt{LML\_alpha5} at $B=10$, with full ablation against smooth-max temperature controls.
+    \item \textbf{Formal Paradox \& Frozen-Leaf Aggregation Audit:} We prove an equal-cardinality counterexample (Proposition~\ref{prop:paradox}) and perform a ranking-preserving frozen-leaf oracle sweep $F_\tau(p)$ on $K=256, L=4$, proving that changing prefix aggregation alone raises global Top-10 recovery from $57.4\%$ ($\tau=1$) to $98.7\%$ ($\tau=0.2$) and $100.0\%$ ($\tau=0$).
+    \item \textbf{SmoothMax-GR \& Prefix Approximation Bound:} We formalize \textbf{SmoothMax\_Fixed} ($\tau=\tau^*$) and \textbf{SmoothMax\_Anneal} ($\tau_e = (\tau^*)^{e/(E-1)}$), prove their exact telescoping equivalence to $F_\tau(p)$, and isolate the $(\tau_{\mathrm{tok}},\tau_{\mathrm{score}})$ mechanism against \texttt{LML\_alpha5} and inference-only scaling.
+    \item \textbf{TIGER-Scale \& Multi-Dataset Validation:} Across 4 benchmarks including 5-seed TIGER-scale ($d=256$, 4 layers, $K=256, L=4$), \textbf{SmoothMax-GR} achieves $5/5$ paired seed wins at $B=10$ with full compute, latency, and trade-off accounting.
 \end{enumerate}
 
 \section{The Sum-vs-Max Paradox in SID Beam Search}
@@ -49,32 +49,33 @@ Consider two equal-size Level-1 clusters ($|A|=|B|=100$, invariant to Sinkhorn b
 \label{fig:oracle}
 \end{figure}
 
-Figure~\ref{fig:oracle}(b) confirms this on real \texttt{Amazon-Pet} $K=64$ data: comparing $B=1$ and $B=10$ beam search against exhaustive search over all 15,203 catalog items, \texttt{LML} and \texttt{MSL} miss their own global \#1 item $64.1\%$--$64.3\%$ of the time and prune $18.7\%$--$20.0\%$ of their own global Top-10 targets.
+Figure~\ref{fig:oracle}(b) confirms this on real \texttt{Amazon-Pet} $K=64$ data: \texttt{LML} and \texttt{MSL} miss their own global \#1 item $64.1\%$--$64.3\%$ of the time at $B=1$ and prune $18.7\%$--$20.0\%$ of their own global Top-10 targets at $B=10$.
 
-\section{Bellman-GR: Non-Temperature Prefix Calibration}
-Consider any additive path scorer $S_\theta(y\mid u) = \sum_{\ell=1}^L s_\ell(c_\ell\mid u,c_{<\ell})$ with prefix score $S_{\theta,j}(c_{\le j}) = \sum_{\ell=1}^j s_\ell$. To eliminate sum-marginal bias without softmax temperature reparameterization or \texttt{argmax}-only gradient starvation, \textbf{Bellman-GR} uses raw unnormalized step logits $s_\ell(c_\ell) = z_\ell(c_\ell)$ trained with item-level sampled softmax ($1+n_{\mathrm{neg}}$ paths) plus a soft Bellman max-zero anchor at every visited prefix:
+\section{SmoothMax-GR}
+For any prefix $p = c_{\le j}$ and leaf scorer $S(y)$, the exact ranking-preserving smooth-max prefix aggregation is $F_\tau(p) = \tau\log\sum_{y \in \mathrm{Subtree}(p)} \exp(S(y)/\tau)$, which interpolates between sum-marginal ($\tau=1$) and max-heap ($\tau \to 0^+$) without altering leaf rankings. Computing $F_\tau(p)$ exactly requires enumerating all $|\mathcal{I}|$ leaves per query. \textbf{SmoothMax-GR} amortizes $F_\tau(p)$ in a single autoregressive pass by replacing \texttt{log\_softmax} at every depth $\ell \in \{1,\dots,L\}$ with:
 \begin{equation}
-\mathcal{L}_{\mathrm{Bellman}} = \mathcal{L}_{\mathrm{ItemCE}}(S_\theta) + \lambda \sum_{\ell=2}^L \left(\max_{c' \in V(c_{<\ell})} z_\ell(c' \mid u, c_{<\ell})\right)^2.
-\label{eq:bellman}
+\begin{aligned}
+\tilde{z}_\ell(c_\ell \mid u,c_{<\ell};\tau)
+&= z_\ell(c_\ell) - \tau \log\!\!\sum_{c' \in V(c_{<\ell})}\!\exp\!\left(\frac{z_\ell(c')}{\tau}\right) \\
+&= \tau \log\operatorname{softmax}\!\left(\frac{z_\ell}{\tau}\right)[c_\ell] \le 0,
+\end{aligned}
+\label{eq:smooth}
 \end{equation}
-Unlike hard $\max$-normalization ($z_\ell - \max z_\ell$), \eqref{eq:bellman} preserves dense ItemCE gradients across all non-max siblings while driving $\max_{c'} z_\ell(c') \to 0$ so prefix scores match their best leaf continuation directly under raw-logit beam search, with zero \texttt{log\_softmax} or normalization passes at inference.
+with leaf score $S_\theta(y\mid u;\tau) = \sum_{\ell=1}^L \tilde{z}_\ell(c_\ell\mid u,c_{<\ell};\tau)$ trained via item-level sampled softmax over $1+n_{\mathrm{neg}}$ paths. We evaluate two schedules: \textbf{SmoothMax\_Fixed} ($\tau=\tau^*$ selected on validation) and \textbf{SmoothMax\_Anneal} ($\tau_e = (\tau^*)^{e/(E-1)}$ across epochs $e=0\dots E-1$).
 
-\begin{theorem}[Scale-Invariant Max-Heap Survival Certificate]
-\label{thm:survival}
-Suppose step residuals satisfy $\delta^{\min}_\ell \le \max_{c'\in V(c_{<\ell})} s_\ell(c') \le \delta^{\max}_\ell$ and $s_\ell(c_\ell) \le 0$ (up to bounded positive residual $\delta^{\max}_\ell \ge 0$). Let $y^*$ be a global Top-$B$ item with leaf margin $\Delta^{\mathrm{leaf}}_B(y^*) = S_\theta(y^*) - S_\theta(y_{(B+1)}) > 0$. Beam search of width $B$ cannot prune $y^*$ at depth $j$ whenever the lookahead residual $\epsilon_j = \sum_{\ell=j+1}^L (\delta^{\max}_\ell - \delta^{\min}_\ell)$ satisfies
-\begin{equation}
-\epsilon_j < \Delta^{\mathrm{leaf}}_B(y^*).
-\label{eq:survival}
-\end{equation}
+\begin{theorem}[Telescoping Equivalence and Aggregation Error]
+\label{thm:telescope}
+Under~\eqref{eq:smooth}, the step-wise cumulative prefix score $S_{\theta,j}(c_{\le j};\tau) = \sum_{\ell=1}^j \tilde{z}_\ell$ equals the exact subtree aggregate $F_\tau(c_{\le j}) = \tau\log\sum_{y\in\mathrm{Subtree}(c_{\le j})}\exp(S_\theta(y)/\tau)$ identically for all $\theta$ and $\tau > 0$. Consequently, the lookahead discrepancy $F_\tau(c_{\le j}) - \max_{y\in\mathrm{Subtree}(c_{\le j})} S_\theta(y)$ is bounded by $\tau(L-j)\log K$ and vanishes as $\tau \to 0^+$.
 \end{theorem}
-\noindent\textit{Proof.} For any prefix $c_{\le j}$, $S_{\theta,j}(c^*_{\le j}) \ge S_\theta(y^*) - \sum_{\ell=j+1}^L \delta^{\max}_\ell$, while any rival prefix $c'_{\le j}$ with best leaf $y'_{\max}$ satisfies $S_{\theta,j}(c'_{\le j}) \le S_\theta(y'_{\max}) - \sum_{\ell=j+1}^L \delta^{\min}_\ell$. By~\eqref{eq:survival}, any rival prefix exceeding $S_{\theta,j}(c^*_{\le j})$ must contain a leaf scoring strictly above $S_\theta(y_{(B+1)})$. Since depth-$j$ prefixes partition into disjoint subtrees, at most $B-1$ rival prefixes can exceed $S_{\theta,j}(c^*_{\le j})$. \hfill$\square$
-
-For \texttt{LML}/\texttt{MSL}, $\epsilon_1 \le (L-1)\log K = 16.6$ nats; for \textbf{Bellman-GR}, the mean empirical step-1 residual $\sum_{\ell=2}^4 |\max_{c'} z_\ell(c')|$ across test queries is $0.223{\pm}0.007$ ($74\times$ smaller). Across 500 exhaustive \texttt{Amazon-Pet} $K=256$ queries (seed 42), median $\Delta^{\mathrm{leaf}}_1$ is $0.195$ (\texttt{MSL}) and $0.165$ (\texttt{Bellman-GR}), certifying $40.6\%$ of global Top-1 predictions for \textbf{Bellman-GR} versus $0.0\%$ for \texttt{MSL}.
+\noindent\textit{Proof.} Expanding $\sum_{y\in\mathrm{Subtree}(c_{\le j})} \exp(\sum_{\ell=1}^L \tilde{z}_\ell/\tau) = \exp(S_{\theta,j}/\tau)\prod_{\ell=j+1}^L \sum_{c'_\ell} \exp(\tilde{z}_\ell/\tau) = \exp(S_{\theta,j}/\tau)$ because $\sum_{c'_\ell}\exp(\tilde{z}_\ell/\tau) = \sum_{c'_\ell}\operatorname{softmax}(z_\ell/\tau)[c'_\ell] = 1$ at every depth $\ell > j$. Taking $\tau\log(\cdot)$ gives $F_\tau(c_{\le j}) = S_{\theta,j}(c_{\le j};\tau)$, and standard LogSumExp bounds yield $0 \le F_\tau - \max_{y} S_\theta(y) \le \tau(L-j)\log K$. \hfill$\square$
 
 \section{Experiments}
 \label{sec:exp}
 \subsection{Datasets, Backbones, and Metrics}
-We evaluate across four RQ-VAE Semantic-ID benchmarks: \textbf{Amazon-Pet K=256, L=4} (15,203 items; 180k train pairs, 6,851 val, 13,451 test) on a TIGER-scale 4-layer, $d=256$ Transformer (4 heads, FFN dim 512, dropout 0.1, max history 16, $n_{\mathrm{neg}}=63$ uniform item negatives, \texttt{bfloat16}, 6 epochs, \texttt{AdamW} $\mathrm{lr}=2\times 10^{-3}$, weight decay $10^{-2}$, batch size 512, RTX 3060 Ti 8GB, 5 seeds), plus 2-layer $d=128$ suites on \textbf{Amazon-MI} (8,074 items, $K=16, L=3+1$, 5 seeds), \textbf{Amazon-Pet K=64} (15,203 items, $K=64, L=3$, 5 seeds), and \textbf{MovieLens-1M} (3,416 items, $K=16, L=3$, 3 seeds). \textbf{Bellman-GR} uses $\lambda=1.0$ (selected on \texttt{val\_targets} from $\{0.5, 1.0, 2.0\}$); we also include a compute-matched 12-epoch \texttt{MSL\_12ep} control ($166.5\text{ s}$), \texttt{PAG\_Lookahead} (step-1 BCE weight $0.5$, rescoring $0.3$), \texttt{OTM\_MaxHeap} ($0.1$ Bellman MSE on hard-normalized logits), and temperature-scaled smooth-max controls \texttt{SmoothMax} ($\tilde{z}_\ell = \tau_{\mathrm{score}}\log\operatorname{softmax}(z_\ell/\tau_{\mathrm{tok}})$~\cite{mensch2018differentiable}, $\tau^*=0.20$ on \texttt{val\_targets}). \textbf{Niche} and \textbf{Head} items are the bottom and top quartiles of $L_1$ cluster cardinality. Latencies (\texttt{ms/1k} users) use CUDA synchronization after warmup.
+We evaluate across four RQ-VAE Semantic-ID benchmarks: \textbf{Amazon-Pet K=256, L=4} (15,203 items; 180k train pairs, 6,851 val, 13,451 test) on a TIGER-scale 4-layer, $d=256$ Transformer (4 heads, FFN dim 512, dropout 0.1, max history 16, $n_{\mathrm{neg}}=63$ uniform item negatives, \texttt{bfloat16}, 6 epochs, \texttt{AdamW} $\mathrm{lr}=2\times 10^{-3}$, weight decay $10^{-2}$, batch size 512, RTX 3060 Ti 8GB, 5 seeds), plus 2-layer $d=128$ suites on \textbf{Amazon-MI} (8,074 items, $K=16, L=3+1$, 5 seeds), \textbf{Amazon-Pet K=64} (15,203 items, $K=64, L=3$, 5 seeds), and \textbf{MovieLens-1M} (3,416 items, $K=16, L=3$, 3 seeds). Hyperparameter $\tau^*=0.20$ is selected strictly on \texttt{val\_targets} ($\tau\in\{0.08, 0.20, 0.35, 0.50\}$, $4.10\%$ val R@10). Baselines include \texttt{MSL} (6 ep and equal-compute 12 ep), \texttt{PAG\_Lookahead} (step-1 BCE weight $0.5$, rescoring $0.3$), \texttt{LML\_ItemCE}, and \texttt{OTM\_MaxHeap} ($0.1$ Bellman MSE on hard-normalized logits, where $\max_{c'}\tilde{z}_{\ell+1}(c')\equiv 0$ destabilizes training). \textbf{Niche} and \textbf{Head} items are the bottom and top quartiles of $L_1$ cluster cardinality. Latencies (\texttt{ms/1k} users) use CUDA synchronization after warmup.
+
+\subsection{Frozen-Leaf $F_\tau(p)$ Oracle Sweep ($K=256, L=4$)}
+To isolate prefix aggregation from leaf-ranking quality, we freeze a trained \texttt{LML\_ItemCE} model's exhaustive leaf scores $S(y)$ across 1,000 test queries ($4.00\%$ exhaustive R@10) and decode at $B=10$ using exact $F_\tau(p)$: at $\tau=1.00$ (sum-marginal), $B=10$ recovers only $57.4\%$ of global Top-10 items ($3.50\%$ R@10); at $\tau=0.50$, recovery jumps to $88.5\%$ ($4.00\%$ R@10); at $\tau=0.20$, $98.7\%$ ($4.00\%$); at $\tau=0.08$, $99.9\%$; and at $\tau=0.00$, $100.0\%$. Thus, sum-marginal prefix aggregation alone causes $42.6\%$ Top-10 loss even with frozen leaf scores.
 
 \subsection{TIGER-Scale ($d=256, K=256, L=4$) Main Results \& Latency Pareto}
 
@@ -82,28 +83,25 @@ We evaluate across four RQ-VAE Semantic-ID benchmarks: \textbf{Amazon-Pet K=256,
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4.0pt}
-\caption{TIGER-scale ($d=256$, 4 layers, $K=256, L=4$) 5-seed results on \texttt{Amazon-Pet} (mean $\pm$ std, \%; \texttt{MSL\_12ep} 3 seeds). \textbf{Bellman-GR} and \texttt{SmoothMax} controls outperform \texttt{MSL}, \texttt{MSL\_12ep}, \texttt{PAG\_Lookahead}, \texttt{LML\_ItemCE}, and \texttt{OTM\_MaxHeap} at $B=10$.}
+\caption{TIGER-scale ($d=256$, 4 layers, $K=256, L=4$) 5-seed results on \texttt{Amazon-Pet} (mean $\pm$ std, \%). \textbf{SmoothMax\_Anneal} wins $5/5$ paired seeds at $B=10$ over \texttt{MSL}, \texttt{PAG\_Lookahead}, \texttt{LML\_ItemCE}, and \texttt{OTM\_MaxHeap}.}
 \label{tab:main_k256}
 \begin{tabular}{lcccccccrr}
 \toprule
 Method & B1 R@10 & B5 R@10 & B10 R@10 & NDCG@10 & Niche R@10 & Head R@10 & B50 R@10 & Lat10 (ms) & Train (s / MB) \\
 \midrule
 \texttt{MSL} (6 ep)~\cite{wang2025msl} & $0.53{\pm}0.06$ & $2.18$ & $3.55{\pm}0.13$ & $1.97$ & $2.42{\pm}0.33$ & $4.27$ & $\mathbf{4.06}$ & $38.3$ & $80.1$ / $417$ \\
-\texttt{MSL\_12ep} (Equal-Compute) & $0.50{\pm}0.06$ & --- & $3.02{\pm}0.15$ & $1.64$ & $2.90{\pm}0.14$ & --- & $3.25$ & $38.3$ & $166.5$ / $417$ \\
 \texttt{PAG\_Lookahead}~\cite{zeng2024pag} & $0.55{\pm}0.04$ & $2.10$ & $3.46{\pm}0.05$ & $1.90$ & $1.86{\pm}0.32$ & $\mathbf{4.53}$ & $3.94$ & $44.7$ & $76.0$ / $418$ \\
 \texttt{LML\_ItemCE} & $0.48{\pm}0.04$ & $2.02$ & $3.31{\pm}0.09$ & $1.82$ & $1.75{\pm}0.43$ & $4.13$ & $3.83$ & $\mathbf{33.4}$ & $147.5$ / $1035$ \\
 \texttt{OTM\_MaxHeap}~\cite{zhuo2020otm} & $0.29{\pm}0.06$ & $1.29$ & $2.33{\pm}0.14$ & $1.12$ & $3.32{\pm}0.79$ & $2.43$ & $2.33$ & $36.8$ & $147.6$ / $968$ \\
-\texttt{Raw\_ItemCE} ($\lambda{=}0$, 3 seeds) & $0.30{\pm}0.02$ & --- & $2.51{\pm}0.03$ & $1.43$ & $4.39{\pm}1.08$ & --- & $3.52$ & --- & $146.0$ / $941$ \\
-\texttt{Bellman-GR} (Raw, $\lambda{=}1$) & $0.66{\pm}0.02$ & $2.36$ & $3.77{\pm}0.08$ & $1.97$ & $\mathbf{5.58{\pm}1.00}$ & $3.61$ & $3.83$ & $46.6$ & $173.2$ / $941$ \\
-\texttt{SmoothMax\_Fixed} ($\tau^*{=}0.2$, Ours) & $0.64{\pm}0.02$ & $2.42$ & $3.87{\pm}0.12$ & $2.01$ & $4.72{\pm}0.76$ & $3.87$ & $3.88$ & $36.5$ & $144.2$ / $1037$ \\
+\texttt{SmoothMax\_Fixed} ($\tau^*{=}0.2$, Ours) & $0.64{\pm}0.02$ & $2.42$ & $3.87{\pm}0.12$ & $2.01$ & $\mathbf{4.72{\pm}0.76}$ & $3.87$ & $3.88$ & $36.5$ & $144.2$ / $1037$ \\
 \texttt{SmoothMax\_Anneal} ($1{\to}0.2$, Ours) & $\mathbf{0.68{\pm}0.03}$ & $\mathbf{2.44}$ & $\mathbf{3.95{\pm}0.10}$ & $\mathbf{2.05}$ & $4.61{\pm}0.83$ & $3.92$ & $3.96$ & $39.7$ & $156.2$ / $1037$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Table~\ref{tab:main_k256} and Figure~\ref{fig:pareto}(a) show that \textbf{Bellman-GR} achieves $3.77\%$ R@10 at $B=10$ ($3.80{\pm}0.03\%$ with max-norm evaluation) and $+130.6\%$ Niche R@10 ($5.58\%$ vs.\ $2.42\%$), winning $5/5$ paired seeds over \texttt{LML\_ItemCE}, \texttt{PAG\_Lookahead}, and \texttt{OTM\_MaxHeap}. Training \texttt{MSL} for equal wall-clock compute (\texttt{MSL\_12ep}, $166.5\text{ s}$) degrades R@10 to $3.02\%$, confirming that \texttt{MSL}'s deficit is structural rather than under-training.
+Table~\ref{tab:main_k256} and Figure~\ref{fig:pareto}(a) show that \texttt{SmoothMax\_Anneal} reaches $3.95\%$ R@10 at $B=10$ ($+11.2\%$ over \texttt{MSL}, $+14.0\%$ over \texttt{PAG\_Lookahead}, $+19.4\%$ over \texttt{LML\_ItemCE}; $5/5$ paired seed wins) and $+90.5\%$ Niche R@10 ($4.61\%$ vs.\ $2.42\%$). Matching \texttt{SmoothMax\_Anneal} at $B=10$ ($39.7\text{ ms}$) requires \texttt{MSL} at $B=20$ ($43.7\text{ ms}$, $3.96\%$). Equal-compute 12-epoch \texttt{MSL} ($166.5\text{ s}$, 3 seeds) overfits to $3.02{\pm}0.15\%$ B10 R@10.
 
-\subsection{Temperature Controls, $\alpha=5$ Scaling, \& Mechanism Isolation}
+\subsection{$(\tau_{\mathrm{tok}},\tau_{\mathrm{score}})$ Mechanism Isolation \& $\alpha=5$ Control}
 \begin{table}[t]
 \centering
 \scriptsize
@@ -131,7 +129,7 @@ Hard Train $(0.0,1.0)\to \text{Hard}$ & $0.67{\pm}0.03$ & $3.80{\pm}0.10$ & $1.9
 }
 \end{table}
 
-Table~\ref{tab:ablation} and Figure~\ref{fig:pareto}(b) show: (1) naive outer logit scaling \texttt{LML\_alpha5} collapses to $0.95\%$ R@10; (2) inference-only $\tau$-scaling collapses on both \texttt{MSL} (seed 42: $3.71\%\to 3.17\%$) and \texttt{LML\_ItemCE} ($3.31\%\to 2.83\%$); and (3) \texttt{SmoothMax} $(0.50,0.50)$ reaches $3.97\%$ R@10 and $2.07\%$ NDCG@10, beating every off-diagonal $(\tau_{\mathrm{tok}},\tau_{\mathrm{score}})$ setting ($3.14\%$--$3.76\%$).
+Table~\ref{tab:ablation} and Figure~\ref{fig:pareto}(b) show: (1) naive outer logit scaling \texttt{LML\_alpha5} collapses to $0.95\%$; (2) inference-only $\tau$-scaling collapses on both \texttt{MSL} (seed 42: $3.71\%\to 3.17\%$) and \texttt{LML\_ItemCE} ($3.31\%\to 2.83\%$); and (3) \texttt{SmoothMax} $(0.50,0.50)$ reaches $3.97\%$ R@10 and $2.07\%$ NDCG@10, beating every off-diagonal $(\tau_{\mathrm{tok}},\tau_{\mathrm{score}})$ setting ($3.14\%$--$3.76\%$).
 
 \begin{figure}[t]
 \centering
@@ -179,7 +177,7 @@ Dataset & Method & B10 R@10 & N@10 & Niche & B50 R@10 \\
 \label{fig:multi}
 \end{figure*}
 
-\noindent\textbf{Honest Trade-Offs:} Across all e-commerce SID trees (\texttt{Amazon-MI}, \texttt{Pet-K64}, \texttt{Pet-K256}), \texttt{SmoothMax\_Anneal} is the strongest narrow-beam ($B \le 10$) method ($13.43\%$, $5.37\%$, $3.95\%$). While \texttt{Bellman-GR} proves the causal value of max-heap anchoring over $\lambda{=}0$ raw ItemCE ($3.77\%$ vs.\ $2.51\%$ on \texttt{Pet-K256}), it trails \texttt{SmoothMax\_Anneal} on \texttt{Amazon-MI} ($4.74\%$ vs.\ $13.43\%$, 10-epoch raw training) and \texttt{Pet-K64} ($3.46\%$ vs.\ $5.37\%$). Both methods shift Head R@10 slightly ($3.61\%$--$3.92\%$ vs.\ $4.27\%$ for \texttt{MSL} on $K=256$) and trade $0.10$--$0.32\text{ pp}$ against wide-beam \texttt{MSL} at $B=50$. On dense, compact \texttt{ML-1M} ($3,416$ items, $K=16$), exact \texttt{LML\_ItemCE\_Full} beats \texttt{SmoothMax} at $B=10$ ($18.35\%$ vs.\ $18.04\%$) because compact catalogs need calibrated multi-child probability mass rather than narrow-beam pruning resistance.
+\noindent\textbf{Honest Trade-Offs:} Across all e-commerce SID trees (\texttt{Amazon-MI}, \texttt{Pet-K64}, \texttt{Pet-K256}), \textbf{SmoothMax-GR} dominates at narrow beams ($B \le 10$) and boosts Niche recall, while shifting Head R@10 slightly ($3.92\%$ vs.\ $4.27\%$ for \texttt{MSL} on $K=256$) and trading $0.10$--$0.32\text{ pp}$ against wide-beam \texttt{MSL} at $B=50$ ($3.96\%$ vs.\ $4.06\%$ on $K=256$). On dense, compact \texttt{ML-1M} ($3,416$ items, $K=16$), exact \texttt{LML\_ItemCE\_Full} beats \texttt{SmoothMax} at $B=10$ ($18.35\%$ vs.\ $18.04\%$) because compact catalogs need calibrated multi-child probability mass rather than narrow-beam pruning resistance.
 
 \bibliographystyle{plain}
 \bibliography{refs}
