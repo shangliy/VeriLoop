@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "Max-Heap Prefix Calibration for Generative Recommendation: Empirical Audit, Bellman Anchoring, and Smooth-Max Factorization",
+  "pitch_sha256": "10b3ef933fd26be124a65113bf176f642afbe0484692b94e61d1cc78adcdeb90",
+  "n_reviewers": 2,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 3.5,
+    "soundness": 4.0,
+    "significance": 4.0,
+    "overall": 3.5,
+    "scoop_risk_pct": 76.5
+  },
+  "min_overall": 3.0,
+  "max_overall": 4.0,
+  "verdict_counts": {
+    "Clear Reject": 1,
+    "Borderline Reject": 1
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "SCOOPED_2025_2026": 2,
+    "MISSING_MATCHED_CONTROL": 2,
+    "REDUNDANT_COMPONENTS": 2
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "SCOOPED_2025_2026",
+    "MISSING_MATCHED_CONTROL",
+    "REDUNDANT_COMPONENTS"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 3.0,
+      "significance": 3.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 75,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS"
+      ],
+      "prior_art_overlap": "Older work already established that sum-marginal training is not optimal under beam search and that max-heap calibration fixes it: Mohri 2001 weight pushing, Andor et al. 2016 on label bias, Wiseman & Rush 2016 beam-search optimization, and above all Zhuo et al. 2020 (OTM, Bayes-optimal max-heap trees under beam search). The proposed 'Bellman-GR' term is OTM's Bellman max-heap regularizer applied to raw logits. 'SmoothMax' is temperature-scaled log-softmax (Mensch & Blondel 2018). For semantic-ID generative recommendation, Wu et al. 2025 (constrained decoding / beam pruning with semantic IDs) and the 2026 beam-allocation work (Yao 2026, CQG 2026, ZeroGR 2026) already describe the beam-pruning problem, so the audit adds little new.",
+      "fatal_flaws": [
+        "The story is incoherent. The title, contributions, and certificate all promote Bellman-GR as 'impossible to rewrite as a temperature', yet the best method is SmoothMax, which is a matched-temperature softmax with tau_tok = tau_score. Bellman-GR also falls apart outside Pet-K256: 4.74% vs 13.43% on Amazon-MI and 3.46% vs 5.37% on Pet-K64. In Table 2, 'Hard Train' (3.80) and both SmoothMax settings (3.86, 3.97) are within about one standard deviation of each other on 3 seeds, so the smooth/temperature component is not shown to be needed.",
+        "The compute and latency controls are confounded. MSL_12ep getting worse (3.55 to 3.02) points to overfitting without early stopping, not a 'structural deficit'. Wide-beam MSL@B=50 (4.06) beats every proposed method, so the real comparison is a latency-matched beam frontier, and no such control is reported (for example MSL at B=15-20 at Bellman-GR's 46.6 ms). Absolute Recall@10 near 3-4% after 6 epochs on an 8GB GPU suggests undertrained baselines rather than TIGER-scale results.",
+        "The theory is weak or unfair. Proposition 1 uses a hand-built cluster of 99 zero-probability items, and the 'equal cardinality' framing hides that the effect comes from mass concentration, which Niche/Head buckets defined by cardinality do not measure. The certificate compares Bellman-GR's empirical residual (0.22) against MSL's worst-case (L-1)log K = 16.6 bound, so '40.6% vs 0.0% certified' is built into the setup, not evidence."
+      ],
+      "salvageable_core": "The exhaustive oracle audit (losing 18-20% of a model's own global Top-10 hits at B=10) is a clean, reusable diagnostic. The matched lambda=0 raw-ItemCE control is a real causal test of max-heap anchoring, at least on Pet-K256.",
+      "killer_control_required": "A latency-matched, properly tuned beam frontier: MSL and LML_ItemCE trained with early stopping on validation and decoded at whatever beam width matches SmoothMax/Bellman-GR's ms/1k users, across all four datasets with at least 5 seeds. Also needed: an OTM-style Bellman regularizer applied to the same raw-ItemCE backbone, to show that Bellman-GR is not just OTM on raw logits.",
+      "actionable_upgrade": "Pick one method, either SmoothMax framed honestly as temperature-matched calibration or Bellman-GR, and show it beats latency-matched wider-beam baselines on standard TIGER benchmarks (Beauty/Sports/Toys) with published-level absolute recall. Replace the worst-case certificate comparison with empirical, like-for-like residuals for every method."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 4.0,
+      "soundness": 5.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 78,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS"
+      ],
+      "prior_art_overlap": "[Learning Tree-based Deep Model for Recommender Systems (2018)](https://arxiv.org/abs/1801.02294) already introduces max-heap retrieval, and [Learning Optimal Tree Models Under Beam Search (2020)](https://arxiv.org/abs/2006.15408) formalizes beam calibration. [BEAR (2026)](https://arxiv.org/abs/2601.22925) already addresses premature pruning through recommendation-specific training, while [Speculative Decoding for Semantic-ID-Based Generative Recommendations (2026)](https://borowiecki.dev/pdf/2611.32855) identifies the prefix-mass mismatch directly. The specific smooth-max factorization and raw-logit penalty retain incremental novelty.",
+      "fatal_flaws": [
+        "The central paradox is established tree-search theory. Real SID experiments establish practical relevance, but neither objective exploits recommendation-specific semantics, and cluster cardinality is an unvalidated proxy for preference entropy or item popularity.",
+        "The causal claim is unsupported. ItemCE changes leaf rankings, the raw-logit control cannot distinguish max alignment from generic regularization, and a longer overfitting MSL run does not establish equal-budget superiority. The strongest 3.97% result uses three seeds despite the abstract's five-seed framing.",
+        "The certificate requires worst-case residual ranges across all prefixes, whereas the reported 74-fold reduction compares a theoretical bound against a mean absolute residual. The 40.6% certification rate needs auditable extrema. Bellman-GR also fails badly on Amazon-MI, making its necessity doubtful."
+      ],
+      "salvageable_core": "SmoothMax shows consistent narrow-beam gains across three distinct datasets with essentially unchanged decoding latency. The exhaustive audit and explicit wide-beam reversals provide a credible starting point for studying the trade-off between search fidelity and statistical ranking quality.",
+      "killer_control_required": "Freeze one trained model's exhaustive leaf scores and reconstruct prefix scores as F_tau(p) = tau log sum_{y descending from p} exp(S(y)/tau), sweeping tau from 1 to 0 and decoding with telescoping edge differences. This preserves every leaf ranking exactly while varying prefix aggregation alone. Measure recovered global Top-10 items and actual Recall@10 at identical beam widths, then quantify how much of that oracle improvement learned SmoothMax captures.",
+      "actionable_upgrade": "Recenter the paper on learning an efficient approximation to ranking-preserving prefix aggregation, with a theory predicting gains from conditional subtree concentration and beam margins. Validate those predictions on substantially larger catalogs against BEAR, faithful OTM, tuned MSL and generic regularization under equal tuning budgets and measured latency, dropping Bellman-GR unless it demonstrates independent value."
+    }
+  ],
+  "panel_sha256": "53faca225951336c4750521ec8560dbfa5286f2ef554d66d44be45c6828918bc",
+  "created_at": "2026-12-21T12:22:52.261971+00:00"
+}

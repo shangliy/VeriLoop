@@ -1,0 +1,35 @@
+{
+  "reviewer": "gemini-cold-start",
+  "overall_score": 5.5,
+  "confidence": 4,
+  "verdict": "Borderline Reject",
+  "dimensions": {
+    "novelty": 7.0,
+    "soundness": 6.0,
+    "empirical_rigor": 6.0,
+    "clarity": 5.0
+  },
+  "summary": "This paper diagnoses early-step beam pruning in autoregressive Semantic-ID generative recommendation via the Sum-vs-Max Paradox and proposes Max-Heap Prefix Calibration using Smooth-Max (strongest empirical method) and Bellman-GR (non-temperature raw-logit anchor proving causal max-heap alignment). While the theoretical insight, oracle pruning audit, and TIGER-scale causal ablations are compelling, the manuscript suffers from an internal framing mismatch between the Abstract and Introduction/Section 3, an unexplained collapse of Bellman-GR on smaller-K datasets, an unexplained inference latency contradiction, and incomplete experimental reporting.",
+  "strengths": [
+    "Clear diagnosis of sum-marginal bias in SID beam search: Proposition 1 provides a clean equal-cardinality counterexample, and the exhaustive oracle audit on Amazon-Pet K=64 quantifies real beam pruning (64.1%-64.3% missed global Top-1 at B=1; 18.7%-20.0% lost global Top-10 at B=10).",
+    "Strong causal isolation of max-heap anchoring: comparing Bellman-GR (3.77% B10 R@10, 5.58% Niche R@10) against its matched lambda=0 raw-logit control Raw_ItemCE (2.51% B10 R@10) demonstrates a +50.2% gain without softmax temperature scaling, while Theorem 1 and the empirical survival certificate (40.6% vs 0.0% for MSL) ground the mechanism.",
+    "Rigorous temperature and compute controls on TIGER-scale Amazon-Pet (d=256, L=4, K=256, 5 seeds): rules out under-training via equal-compute MSL_12ep (3.02%), rules out naive logit scaling via LML_alpha5 (0.95%), and isolates token- vs score-level temperature effects in Table 2.",
+    "Refreshingly transparent reporting of trade-offs, including Head R@10 shifts, wide-beam B=50 deficits against MSL, exact LML_ItemCE_Full winning on compact ML-1M (18.35% vs 18.04%), and Bellman-GR trailing SmoothMax_Anneal on Amazon-MI and Pet-K64."
+  ],
+  "weaknesses": [
+    "Internal framing mismatch: the Abstract and Section 4.4 frame Max-Heap Prefix Calibration as a unified study with Smooth-Max as the strongest method and Bellman-GR as a causal mechanism probe, whereas the Introduction and Section 3 pitch Bellman-GR as the sole primary proposed method and relegate Smooth-Max to temperature controls without formally defining SmoothMax_Fixed or SmoothMax_Anneal in the methodology.",
+    "Unexplained Bellman-GR failure on Amazon-MI (4.74% vs 13.43% for SmoothMax_Anneal) and Pet-K64 (3.46% vs 5.37%): these results are omitted from Table 3 and only noted in passing in the text without variance, diagnostics, or an explanation of why raw-logit Bellman anchoring breaks on smaller branching factors.",
+    "Contradiction in inference latency: Section 3 claims Bellman-GR requires zero log_softmax or normalization passes at inference, yet Table 1 reports Bellman-GR has the slowest Lat10 (46.6 ms) among all methods—slower than LML_ItemCE (33.4 ms), SmoothMax_Fixed (36.5 ms), and MSL (38.3 ms).",
+    "Incomplete experimental consistency and missing details: Table 1 mixes 5-seed and 3-seed runs with missing cells (---) for MSL_12ep and Raw_ItemCE; Table 2 includes a 1-seed MSL Inf-Only row; Table 3 includes a 1-seed LML_ItemCE_Full row; the SmoothMax_Anneal schedule (1 -> 0.2) is unspecified; and why MSL_12ep degrades from 3.55% (6 ep) to 3.02% (12 ep) is unexamined.",
+    "Limited catalog scale and missing inference-time baselines: all benchmarks have 3.4k-15.2k items, and there is no empirical comparison against inference-time beam-reallocation or backtracking baselines cited in the Introduction (e.g., BAD, ZeroGR)."
+  ],
+  "fatal_flaws": [
+    "No outright mathematical or empirical falsification, but the manuscript is currently in an inconsistent transitional state between pitching Bellman-GR as the main method (Intro/Sec 3) and pitching Smooth-Max as the main method with Bellman-GR as causal proof (Abstract/Sec 4.4)."
+  ],
+  "questions": [
+    "Why does Bellman-GR have the highest inference latency (46.6 ms vs 33.4 ms for LML_ItemCE and 38.3 ms for MSL) despite requiring no log_softmax or normalization at inference?",
+    "Why does Bellman-GR drop to 4.74% on Amazon-MI and 3.46% on Pet-K64, and why does MSL_12ep degrade from 3.55% (6 ep) to 3.02% (12 ep)?",
+    "What exact annealing schedule is used for SmoothMax_Anneal (1 -> 0.2), and why does fixed SmoothMax (0.50, 0.50) in Table 2 (3.97%) outperform the validation-selected tau*=0.20 (3.86%)?",
+    "Note that ItemCE-based methods use >2x the training memory (941-1037 MB vs 417 MB) and ~2x the training time (144-173s vs 80.1s) of 6-epoch MSL; how does SmoothMax scale to larger catalogs (100k+ items) and compare to inference-time beam-reallocation methods?"
+  ]
+}
