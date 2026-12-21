@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "Smooth-TropGR: Parameter-Free Autoregressive OTM Calibration",
+  "pitch_sha256": "12455b3ccbe6775c6dcd7d88bb13906bdbde0ac9613d75c3b4d8407b509e553c",
+  "n_reviewers": 3,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna",
+    "gemini-cold-start"
+  ],
+  "mean_scores": {
+    "novelty": 4.5,
+    "soundness": 5.0,
+    "significance": 4.33,
+    "overall": 4.0,
+    "scoop_risk_pct": 70.0
+  },
+  "min_overall": 3.0,
+  "max_overall": 5.0,
+  "verdict_counts": {
+    "Clear Reject": 1,
+    "Borderline Reject": 2
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "MISSING_MATCHED_CONTROL": 3,
+    "TOY_TO_LLM_GAP": 1,
+    "WEAK_BENCHMARK_PLAN": 2,
+    "SCOOPED_2025_2026": 1,
+    "COST_OR_SCALING_FLAW": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "MISSING_MATCHED_CONTROL",
+    "WEAK_BENCHMARK_PLAN"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 4.0,
+      "significance": 3.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 72,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "MISSING_MATCHED_CONTROL",
+        "TOY_TO_LLM_GAP",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "The 'Sum-vs-Max Paradox' is a long-known problem: marginal and max decoding disagree (Viterbi vs. forward), local normalization biases search (CRF, Lafferty et al. 2001; Andor et al. 2016), and beam-search-aware training addresses it (Wiseman & Rush 2016; TDM 2018; OTM, Zhuo et al. 2020; Deep Retrieval, Gao et al. 2020). The τ-LSE step normalizer with item-level softmax is a standard log-sum-exp relaxation of OTM's max-heap target. It is incremental next to 2024-2026 generative-retrieval work on search-aware and rank-aware training (PAG, Zeng et al. 2024; LTRGR, Li et al. 2024).",
+      "fatal_flaws": [
+        "The theorem is true by construction: subtracting the max (or a soft max) at each step makes every prefix score equal its best completion. That guarantees the beam finds the model's own best item, not that the scores are well calibrated. Because B50 equals B10 for Smooth-TropGR while its B50 ceiling is lower than MSL and LML_ItemCE, the method buys beam consistency by giving up ranking quality.",
+        "The effects are tiny and the evidence is weak. The core K=256 claim (3.71±0.13 vs 3.46/3.49, 3 seeds) has overlapping spread with PAG. The model is a toy (d=128, 2 layers). It loses on ML-1M. The headline '+104.6% Niche' rests on a small, noisy subgroup.",
+        "The paper contradicts itself: K=256 recall is 3.71 in the main table but 3.81 in the ablation, PAG latency is 1.67× in the abstract but 1.81× in the text, and B15 vs. B20 latency (1.43× vs. 1.52×) is not linear. τ and its schedule are effectively chosen per dataset, so 'parameter-free' is wrong, and there is no evidence τ was selected on validation data."
+      ],
+      "salvageable_core": "Training with a sampled softmax over items, rather than token-level MLE, combined with a soft-max-heap step normalizer is a cheap and clean change, and the result that scaling τ only at inference fails is a useful negative finding. The exhaustive-search oracle audit of beam pruning on real RQ-VAE SIDs is a reasonable diagnostic.",
+      "killer_control_required": "Compare at equal compute and equal model quality: LML_ItemCE (τ=1) decoded exhaustively or at matched latency vs. Smooth-TropGR at B=10, on a TIGER-scale backbone (≥6 layers, d≥512) with τ tuned on validation data and ≥5 seeds. This shows whether any gain survives beyond MSL simply using a wider beam (MSL@B20 already reaches 3.78).",
+      "actionable_upgrade": "Reframe the paper as a principled beam-calibrated objective: derive the regret bound for the learned scores, not just the parameterization, and benchmark against Wiseman-Rush style beam-search optimization and OTM at real GR scale (TIGER/LETTER-size models on Amazon Beauty/Sports/Toys, plus a large-catalog industrial-scale set). Then show a Pareto improvement over the whole latency curve rather than only at B=10."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 4.0,
+      "soundness": 5.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 78,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "COST_OR_SCALING_FLAW"
+      ],
+      "prior_art_overlap": "Mohri and Riley's [A Weight Pushing Algorithm for Large Vocabulary Speech Recognition](https://www.isca-archive.org/eurospeech_2001/mohri01_eurospeech.pdf) (2001) establishes the tropical zero-cost continuation property, while Zhuo et al.'s [Learning Optimal Tree Models under Beam Search](https://proceedings.mlr.press/v119/zhuo20a.html) (2020) establishes max-heap retrieval optimality. Wu et al.'s [Constrained Auto-Regressive Decoding Constrains Generative Retrieval](https://arxiv.org/abs/2504.09935) (2025) already identifies the marginal-ranking failure, and Yao and Zhu's [Where Beam Search Loses Top-Ranked Items](https://arxiv.org/abs/2611.01072) (2026) already audits exact SID pruning and proposes budget reallocation, leaving the specific trainable smooth parameterization as the main plausible novelty.",
+      "fatal_flaws": [
+        "The proposed score is exactly τ times the log probability of an ordinary autoregressive model with logits z/τ. The pitch never isolates whether improvements arise from item-level loss temperature, optimization dynamics, or the claimed tropical mechanism. The finite-temperature bound guarantees neither zero pruning nor improved relevance.",
+        "The experimental evidence is internally inconsistent. Identically labeled Pet-K256 ItemCE results differ across tables (3.30 versus 3.41), the advertised factorial lacks reverse-temperature cells, and the strongest fixed-temperature result uses hard decoding. Annealing appears unnecessary, while hard training is missing on the principal Amazon benchmarks.",
+        "The deployment claim ignores the training expense of 128 item paths, lacks a latency-matched nonuniform beam baseline, and relies on catalogs of at most 15,203 items. Niche clusters are undefined, B=50 is not exhaustive, and the proposed method loses wide-beam recall across all configurations."
+      ],
+      "salvageable_core": "The hard-normalized trie genuinely exploits the structure of finite-width autoregressive retrieval, and its exact continuation guarantee is mathematically useful subject to tie handling. Learning scores that sacrifice some exhaustive ranking quality for better narrow-beam retrieval is a credible practical contribution.",
+      "killer_control_required": "Run a matched ordinary masked autoregressive ItemCE baseline with independently tunable token-logit and item-loss temperatures, including the algebraically equivalent setting log_softmax(z/τ) with item scores multiplied by τ. Match initialization, negatives, training FLOPs, tuning budget and decoding latency, then decompose exhaustive relevance and beam-induced losses for every checkpoint. The equivalent setting must reproduce Smooth-TropGR exactly.",
+      "actionable_upgrade": "Reframe the contribution around a new finite-temperature beam-consistency theorem that connects subtree score gaps, actual SID branching and top-M survival, then derive an adaptive temperature rule with a measurable advantage over globally tuned temperatures. Validate on million-item catalogs against latency-matched nonuniform beams and beam-aware training, with exhaustive or certified search references, independently defined long-tail cohorts and complete training-cost accounting."
+    },
+    {
+      "reviewer": "gemini-cold-start",
+      "novelty": 6.5,
+      "soundness": 6.0,
+      "significance": 5.0,
+      "overall": 5.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 60,
+      "failure_tags": [
+        "MISSING_MATCHED_CONTROL",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "Evaluated standalone paper PDF/TeX.",
+      "fatal_flaws": [
+        "Unexplained numerical mismatches between Table 1 and Table 2 on identical (K=256, L=4) settings and inconsistent decoding-latency ratios cast doubt on whether controls and ablations were evaluated on identical splits/checkpoints.",
+        "Severe under-specification for a full conference paper: missing definition of the Niche R@10 metric, missing training compute/time comparison against token-level MSL, and missing proofs/implementation details."
+      ],
+      "salvageable_core": "The paper identifies a Sum-vs-Max Paradox in autoregressive Semantic-ID generative recommendation, where token-level sum-marginal MLE causes finite-width beam search to prune high-scoring items, and proposes Smooth-TropGR—a temperature-scaled LogSumExp normalizer trained via item-level sampled softmax—to achieve approximate max-heap telescoping. While the diagnosis is clear and Beam-10 results on e-commerce benchmarks are promising, the submission reads like an incomplete short paper with unexplained numerical discrepancies between tables, missing definitions (e.g., Niche clusters) and training-cost accounting, and consistent performance degradation on dense ML-1M and B=50 ceilings.",
+      "killer_control_required": "Why do SmoothTrop_Anneal and LML_ItemCE in Table 1 differ from Anneal 1->0.20 and ItemCE (tau_tr=1 -> tau_ev=1) in Table 2 on Amazon-Pet K=256, L=4?; What is the exact 1.0x decoding latency in ms/1k users, and why does PAG_Lookahead (28.8 ms) correspond to 1.81x in Section 4.2, 1.67x in the Abstract, and ~1.58x relative to MSL's 26.2-27.7 ms (1.43x-1.52x)?",
+      "actionable_upgrade": "Unexplained internal numerical discrepancies between Table 1 and Table 2 on the exact same Amazon-Pet (K=256, L=4, 3 seeds) benchmark: SmoothTrop_Anneal reports 3.71 B10 R@10 / 5.38 Niche R@10 / 3.71 B50 R@10 in Table 1 vs. 3.76 / 5.70 / 3.78 for Anneal 1->0.20 in Table 2; similarly, LML_ItemCE is 3.30 / 2.69 / 3.75 in Table 1 vs. 3.41 / 3.07 / 3.76 for ItemCE in Table 2.; Inconsistent latency ratios in Section 4.2 vs. Abstract: Section 4.2 states MSL at B=15-20 takes 26.2-27.7 ms (1.43x-1.52x, implying ~18.2 ms for 1.0x), which makes PAG_Lookahead at 28.8 ms ~1.58x slower, contradicting both the 1.81x figure in Section 4.2 and the 1.67x figure in the Abstract.; Overstated 'Parameter-Free' claim and omitted training cost: while zero extra network parameters are added, the method relies on temperature tau (and annealing schedule) plus item-level sampled softmax with n_neg=127. Evaluating 1+127 full length-L paths per training example incurs substantially higher training FLOPs/memory than token-level MSL (1 path), yet training cost is never reported."
+    }
+  ],
+  "panel_sha256": "9672e88214a2b43830edb4831bb1b03ee2e6669089e19ae3ff7ed4570a372c5e",
+  "created_at": "2026-12-21T07:15:07.969314+00:00"
+}
