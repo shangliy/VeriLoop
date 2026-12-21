@@ -18,6 +18,13 @@ Synthesizing 2026 agentic ideation & self-evolution architectures (`InsightPro`,
 
 ~~~sh
 out=$(mktemp -d)
+# Stage 0: Build & seal a Researcher-Grade Domain Knowledge Tree (lineage + transfer vs fundamental split)
+./veriloop ideate workflow knowledge-tree \
+  --spec examples/ideation/knowledge_tree.json \
+  --frontier-packet "$out/frontier_papers.json" \
+  --output "$out/knowledge_tree.json" \
+  --brief "$out/knowledge_tree.md"
+
 # Stage 1: Harvest InsightPro packet + live 2025-2026 arXiv/OpenAlex frontier radar (+ consolidated evolution memory)
 ./veriloop ideate workflow prepare \
   --query "semantic id generative recommendation unlearning shared prefix" \

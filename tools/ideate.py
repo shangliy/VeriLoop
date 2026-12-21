@@ -26,6 +26,7 @@ try:
     import idea_workflow
     import idea_evolve
     import idea_frontier
+    import idea_knowledge
     import idea_panel
     import idea_tournament
 except ImportError:
@@ -44,6 +45,7 @@ except ImportError:
         idea_workflow,
         idea_evolve,
         idea_frontier,
+        idea_knowledge,
         idea_panel,
         idea_tournament,
     )
@@ -880,6 +882,13 @@ def main():
         help="Run the multi-stage Idea Generation Workflow (prepare InsightPro+neighbors bundle, or audit+repair spec)",
     )
     wf_sub = wf_cmd.add_subparsers(dest="wf_action", required=True)
+    wf_kt = wf_sub.add_parser("knowledge-tree", help="Stage 0: Build and SHA-256-seal a domain Knowledge Tree (evolution lineage + transfer vs fundamental split)")
+    wf_kt.add_argument("--spec", type=Path, required=True)
+    wf_kt.add_argument("--frontier-packet", type=Path, default=None)
+    wf_kt.add_argument("--min-generations", type=int, default=3)
+    wf_kt.add_argument("--output", type=Path, required=True)
+    wf_kt.add_argument("--brief", type=Path, default=None)
+
     wf_prep = wf_sub.add_parser("prepare", help="Harvest InsightPro packet + pre-cutoff neighbors into a workspace")
     wf_prep.add_argument("--query", required=True)
     wf_prep.add_argument("--cross-query", default=None)
@@ -931,6 +940,7 @@ def main():
     wf_audit.add_argument("--spec", type=Path, required=True)
     wf_audit.add_argument("--insightpro-packet", type=Path, default=None)
     wf_audit.add_argument("--frontier-packet", type=Path, default=None, help="Verified frontier_papers.json to enforce real >=2025 prior-art grounding")
+    wf_audit.add_argument("--knowledge-tree", type=Path, default=None, help="Verified Stage 0 knowledge_tree.json to enforce lineage & open-problem grounding")
     wf_audit.add_argument("--pitch", type=Path, default=None, help="Optional pitch.md checked for explicit >=2025 frontier citations")
     wf_audit.add_argument("--memory", type=Path, default=None, help="Optional verified evolution_priors.json to block repeated dead ends")
     wf_audit.add_argument("--strict-novelty", action="store_true", help="Require dual-channel prior-art audit, domain_physics_gap, and matched_control_plan")
@@ -1105,6 +1115,24 @@ def main():
         put(a.output, result)
         return result
     if a.action == "workflow":
+        if a.wf_action == "knowledge-tree":
+            tree = idea_knowledge.build_knowledge_tree(
+                a.spec,
+                output_path=a.output,
+                brief_path=a.brief,
+                frontier_packet_path=a.frontier_packet,
+                min_generations=a.min_generations,
+            )
+            return dict(
+                status="draft",
+                domain=tree["domain"],
+                generations=len(tree["generations"]),
+                cross_domain_transfers=len(tree["cross_domain_transfer_limitations"]),
+                fundamental_problems=len(tree["fundamental_problems"]),
+                tree_sha256=tree["tree_sha256"],
+                output=str(a.output),
+                brief=str(a.brief) if a.brief else None,
+            )
         if a.wf_action == "prepare":
             return idea_workflow.prepare_workflow(
                 a.query,
@@ -1186,6 +1214,7 @@ def main():
                 output_path=a.output,
                 insightpro_packet_path=a.insightpro_packet,
                 frontier_packet_path=a.frontier_packet,
+                knowledge_tree_path=a.knowledge_tree,
                 pitch_path=a.pitch,
                 repair_brief_path=a.repair_brief,
                 memory_priors_path=a.memory,

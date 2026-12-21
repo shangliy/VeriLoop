@@ -29,10 +29,11 @@ try:
     import idea_evolve
     import idea_frontier
     import idea_insightpro
+    import idea_knowledge
     import idea_mechanism
     import idea_neighbors
 except ImportError:
-    from tools import idea_evolve, idea_frontier, idea_insightpro, idea_mechanism, idea_neighbors
+    from tools import idea_evolve, idea_frontier, idea_insightpro, idea_knowledge, idea_mechanism, idea_neighbors
 
 
 def _canon_sha256(obj: Any) -> str:
@@ -175,12 +176,13 @@ def audit_workflow(
     output_path: Path,
     insightpro_packet_path: Path | None = None,
     frontier_packet_path: Path | None = None,
+    knowledge_tree_path: Path | None = None,
     pitch_path: Path | None = None,
     repair_brief_path: Path | None = None,
     memory_priors_path: Path | None = None,
     strict_novelty: bool = False,
 ) -> dict[str, Any]:
-    """Stage 2: Run hardened mechanism gate (+ strict-novelty, 2025-2026 frontier grounding & memory guards)."""
+    """Stage 2: Run hardened mechanism gate (+ strict-novelty, Stage 0 knowledge tree, 2025-2026 frontier & memory guards)."""
     raw = spec_path.read_bytes()
     spec = json.loads(raw.decode("utf-8"))
     gate = idea_mechanism.derive(
@@ -191,6 +193,48 @@ def audit_workflow(
         frontier_packet_path=frontier_packet_path,
         pitch_path=pitch_path,
     )
+    if knowledge_tree_path is not None:
+        tree = idea_knowledge.verify_knowledge_tree(knowledge_tree_path)
+        valid_ids = {
+            str(x.get("id"))
+            for pool in (tree.get("cross_domain_transfer_limitations") or [], tree.get("fundamental_problems") or [])
+            for x in pool
+            if isinstance(x, dict) and x.get("id")
+        }
+        kt_prov = spec.get("knowledge_tree_provenance")
+        kt_findings: list[dict[str, str]] = []
+        if not isinstance(kt_prov, dict):
+            kt_findings.append(
+                {
+                    "code": "MISSING_KNOWLEDGE_TREE_PROVENANCE",
+                    "detail": "Auditing with `--knowledge-tree` requires `knowledge_tree_provenance` (`tree_sha256`, `target_problem_id`) in spec.json.",
+                }
+            )
+        else:
+            claimed_sha = str(kt_prov.get("tree_sha256") or "").strip()
+            target_id = str(kt_prov.get("target_problem_id") or "").strip()
+            if claimed_sha and claimed_sha.lower() != tree["tree_sha256"].lower():
+                kt_findings.append(
+                    {
+                        "code": "KNOWLEDGE_TREE_SHA256_MISMATCH",
+                        "detail": f"Claimed tree_sha256 ({claimed_sha[:12]}...) != verified {tree['tree_sha256'][:12]}...",
+                    }
+                )
+            if target_id not in valid_ids:
+                kt_findings.append(
+                    {
+                        "code": "KNOWLEDGE_TREE_TARGET_NOT_FOUND",
+                        "detail": f"target_problem_id={target_id!r} not in verified Stage 0 knowledge tree ({sorted(valid_ids)}).",
+                    }
+                )
+        gate["knowledge_tree_provenance"] = {
+            "tree_sha256": tree["tree_sha256"],
+            "valid_problem_ids": sorted(valid_ids),
+            "verified": not kt_findings,
+        }
+        if kt_findings:
+            gate["findings"] = list(gate.get("findings") or []) + kt_findings
+            gate["status"] = "inspect"
     if memory_priors_path is not None:
         priors = idea_evolve.load_verified_priors(memory_priors_path)
         mem_findings = idea_evolve.check_memory_guards(spec, priors)
