@@ -1,0 +1,32 @@
+{
+  "UniLeaf_NoDrop": {
+    "train_sec": 77.4,
+    "warm_head": {
+      "r10": 0.06381,
+      "ndcg10": 0.03568
+    },
+    "warm_tail": {
+      "r10": 0.02218,
+      "ndcg10": 0.01057
+    },
+    "cold_unsup": {
+      "r10": 0.00152,
+      "ndcg10": 0.00054
+    }
+  },
+  "UniLeaf_Drop05": {
+    "train_sec": 83.1,
+    "warm_head": {
+      "r10": 0.06201,
+      "ndcg10": 0.03365
+    },
+    "warm_tail": {
+      "r10": 0.01832,
+      "ndcg10": 0.01016
+    },
+    "cold_unsup": {
+      "r10": 0.0019,
+      "ndcg10": 0.00062
+    }
+  }
+}

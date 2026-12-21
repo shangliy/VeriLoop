@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "domain": "Fresh & Long-Tail Content in Generative Recommendation",
+  "survey_scope": "Full lineage from TIGER (2023) through LETTER/LIGER (2024), COBRA/DenseRec/MSL (2025), to GenRecEdit/Cold-SID/CQG/AST/MemOPSD (2026).",
+  "frontier_sha256": "8e85476cc3ecccf79713e493681b30ca2352d3b3187e1049bd467fd69d10a978",
+  "generations": [
+    {
+      "era": "Gen 1 (2022-2023): Discrete Semantic IDs for Zero-Shot Content Transfer",
+      "representative_papers": [
+        "DSI / SEAL (2022)",
+        "TIGER (Rajput et al., NeurIPS 2023)"
+      ],
+      "prior_limitation_understood": "Atomic item ID embedding tables scale O(|I|*d) with catalog size and have zero representation for brand-new items.",
+      "core_mechanism": "Quantize item content embeddings via RQ-VAE into discrete Semantic IDs (c_1..c_L) so new items share prefix tokens with warm items.",
+      "new_limitation_introduced": "Purely content-derived SIDs ignore collaborative topology, suffer severe collisions, and LML actively suppresses unoccupied cold trie slots."
+    },
+    {
+      "era": "Gen 2 (2024): Collaborative-Semantic Alignment & Balanced Codebooks",
+      "representative_papers": [
+        "LC-Rec (ICDE 2024)",
+        "LETTER (Wang et al., SIGIR 2024)",
+        "EAGER (KDD 2024)"
+      ],
+      "prior_limitation_understood": "Content-only SIDs misalign with collaborative filtering signals and collapse into skewed head-dominated buckets.",
+      "core_mechanism": "Injects collaborative contrastive alignment and Sinkhorn uniform-cluster regularization into discrete RQ-VAE tokenization.",
+      "new_limitation_introduced": "Collaborative alignment ties codebooks to warm interaction history, hurting fresh items without interactions and causing code churn on re-quantization."
+    },
+    {
+      "era": "Gen 3 (2024-2025): Sparse-Dense Hybrids & Masked Softmax",
+      "representative_papers": [
+        "LIGER (Yang et al., 2024/2025)",
+        "COBRA (Yang et al., 2025)",
+        "DenseRec (arXiv:2508.18442)",
+        "MSL (arXiv:2504.04178)"
+      ],
+      "prior_limitation_understood": "Discrete SIDs lose fine-grained intra-bucket precision on long-tail/cold items, while unconstrained LML penalizes invalid/unobserved tokens.",
+      "core_mechanism": "Retreats to sparse-dense hybrid retrieval/reranking (LIGER, COBRA BeamFusion) or dual-path dense projection (DenseRec) and masked softmax (MSL).",
+      "new_limitation_introduced": "Re-introduces per-item dense vector tables and full-catalog ANN indices (losing GR's zero-item-table efficiency); MSL alone leaves cold leaves at random-chance rank."
+    },
+    {
+      "era": "Gen 4 (2026): Temporal Cold-Start Audits, Model Editing & Continuous Queries",
+      "representative_papers": [
+        "Cold-SID (arXiv:2607.21101)",
+        "GenRecEdit (arXiv:2603.14259)",
+        "Beyond SIDs / CQG (arXiv:2610.12977)",
+        "MemOPSD (arXiv:2612.28748)"
+      ],
+      "prior_limitation_understood": "Closed-world token recombination fails on unsupported temporal SID paths (Cold-SID), and frozen sequence models yield ~0 recall on fresh items without editing.",
+      "core_mechanism": "Applies per-item weight editing (GenRecEdit), abandons discrete SIDs for continuous-query ANN (CQG), or distills memorization vs generalization (MemOPSD).",
+      "new_limitation_introduced": "Per-item editing/ANN scales poorly with streaming fresh arrivals; none resolves syntax-vs-semantics coupling inside a pure discrete GR interface."
+    }
+  ],
+  "cross_domain_transfer_limitations": [
+    {
+      "id": "T1_gzsl_calibrated_stacking",
+      "limitation": "Fresh items on unsupported trie leaves suffer systematic cross-prefix logit/entropy asymmetry against peaked warm siblings.",
+      "source_field_technique": "Generalized Zero-Shot Learning (GZSL) Prior-Calibrated Odds / Calibrated Stacking (Chao et al., ECCV 2016)",
+      "why_transfer_fits": "Explicitly decouples seen-vs-unseen base-rate odds from intra-bucket semantic scoring without distorting partition functions."
+    },
+    {
+      "id": "T2_code_churn_ot",
+      "limitation": "Refreshing codebooks to accommodate new catalog clusters invalidates downstream Transformer token embeddings.",
+      "source_field_technique": "Continual Representation Alignment via Optimal Transport / Procrustes Anchoring",
+      "why_transfer_fits": "Maps updated discrete centroids onto existing token slots with minimal permutation drift."
+    }
+  ],
+  "fundamental_problems": [
+    {
+      "id": "F1_syntax_semantics_coupling",
+      "paradox_title": "Catalog Syntax vs. Open-World Semantic Factorizability Coupling",
+      "abstract_contradiction": "Autoregressive GR couples catalog membership (which discrete SID paths exist at time t) with user preference semantics inside atomic K-way softmax weights W_l, so unobserved slots are either suppressed (LML) or unidentifiable (MSL/GeoMSL) on fresh arrivals.",
+      "why_not_incremental_patch": "Cannot be solved by bolting on an external ANN two-tower index (COBRA/LIGER) or post-hoc per-item weight editing (GenRecEdit) without abandoning discrete GR's core O(LK) parameter-free catalog interface."
+    },
+    {
+      "id": "F2_longtail_beam_starvation",
+      "paradox_title": "Sum-Product Subtree Mass Bias Against Compact Long-Tail Clusters",
+      "abstract_contradiction": "Standard autoregressive LogSumExp training scores prefixes by subtree probability sum, letting broad head-dominated clusters starve sharp low-entropy long-tail clusters in finite-beam decoding.",
+      "why_not_incremental_patch": "Cannot be solved by Sinkhorn codebook balancing (LETTER) because equal-cardinality clusters with heterogeneous user-conditional entropies still exhibit identical subtree-sum inversion."
+    }
+  ],
+  "tree_sha256": "22537bc377359fff7335e3f0539af067d420f906be0bb0a97d13f5c3233a425e",
+  "created_at": "2026-12-21T04:47:43.048198+00:00"
+}
