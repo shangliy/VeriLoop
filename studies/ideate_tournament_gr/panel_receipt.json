@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "TropGR: Tropical Max-Heap Autoregressive Factorization for Zero-Pruning Semantic-ID Beam Search",
+  "pitch_sha256": "e0850d57321bec823c1bc2625c86f8e0a954c92d54388469989610f48cf09d40",
+  "n_reviewers": 3,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna",
+    "gemini-isolated"
+  ],
+  "mean_scores": {
+    "novelty": 3.67,
+    "soundness": 3.33,
+    "significance": 4.0,
+    "overall": 3.33,
+    "scoop_risk_pct": 67.3
+  },
+  "min_overall": 2.0,
+  "max_overall": 5.0,
+  "verdict_counts": {
+    "Clear Reject": 2,
+    "Borderline Reject": 1
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "MISSING_MATCHED_CONTROL": 3,
+    "UNFALSIFIABLE_CLAIM": 2,
+    "WEAK_BENCHMARK_PLAN": 3,
+    "COST_OR_SCALING_FLAW": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "MISSING_MATCHED_CONTROL",
+    "UNFALSIFIABLE_CLAIM",
+    "WEAK_BENCHMARK_PLAN"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 4.0,
+      "significance": 4.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 75,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "MISSING_MATCHED_CONTROL",
+        "UNFALSIFIABLE_CLAIM",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "Earlier work already covers the main idea. Zhuo et al. (ICML 2020, 'Learning Optimal Tree Models under Beam Search') proves that sum-marginal (PLT/TDM-style) tree scoring is not Bayes-optimal under beam search and fixes it with max-heap calibration. Earlier still, TDM (KDD 2018), Deep Retrieval (Gao et al. 2020), Viterbi/max-product vs. forward/sum-product decoding, and A* with a zero, consistent heuristic all point the same way. On the generative-retrieval side, RIPOR (Zeng et al., WWW 2024) and PAG (Zeng et al., SIGIR 2024) already target relevant items being pruned early by beam search. I could not verify the 2026 arXiv IDs the pitch cites.",
+      "fatal_flaws": [
+        "The 'Three Exact Theorems' are mostly true by construction. Subtracting the max at each node makes a prefix score equal to the best leaf score below it, so beam search is exact for that score. The 1.0000 exact-match rate and 0.00% pruning rate are therefore not evidence. The inference-only LML_InfMax baseline also gets 1.0/0%, which shows it. What matters is whether the learned max-heap score ranks items well, and the evidence for that is thin.",
+        "The comparison is confounded. TropGR changes two things at once: it adds max-normalization and it switches from token-level cross-entropy to item-level sampled softmax with 63 negatives, at 1.6x the training compute. There is no LML baseline trained with the same item-level, log-q-corrected sampled softmax over the summed log-softmax path score. So the small gain (+0.0033 R@10) cannot be credited to the 'tropical' change.",
+        "There is no statistical significance. With 1,500 users per seed and recall around 0.05, the standard error per seed is about 0.005–0.006, larger than the headline gaps. The +44% 'niche' result is on a small bottom-25% subgroup defined by cluster size, while the pitch's own counterexample assumes equal-size clusters. The comparison is also lost to MSL at B=50, and the gains are on one small dataset with K=64."
+      ],
+      "salvageable_core": "The core point is correct and simple: if you train item-level scores and parameterize them with max-normalization over the trie, decoding becomes exact at beam width M with no extra parameters. That is a clean way to bring OTM-style beam-search-optimal calibration to autoregressive Semantic-ID recommenders.",
+      "killer_control_required": "Run three models with the same backbone, the same item-level sampled-softmax loss (same n_neg, same log-q correction, same compute), and the same beam widths: (a) the summed log-softmax path score, (b) the max-normalized TropGR score, and (c) an OTM-style beam-aware max-heap-calibrated baseline. Report bootstrap CIs over at least 5 seeds and several datasets. If (b) does not clearly beat (a) and (c), the idea is dead.",
+      "actionable_upgrade": "Present the work as an autoregressive extension of Zhuo et al. 2020 (OTM), not as a new 'tropical' finding, and stop presenting the exact-match and pruning rates as results. The case rests on the loss-matched ablation above, run at K=256 with L=4 on 4–5 datasets with CIs, plus a Recall-vs-latency comparison against RIPOR, PAG and OTM."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 2.0,
+      "soundness": 1.0,
+      "significance": 3.0,
+      "overall": 2.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 99,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "UNFALSIFIABLE_CLAIM",
+        "MISSING_MATCHED_CONTROL",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "The max-over-descendants scoring rule is the classic best-first/max-heap retrieval principle, already central to TDM (Zhu et al., KDD 2018); tropical/max-product normalization is an algebraic restatement of that principle. The pitch's claimed 2025–2026 overlap is not verifiable from the cited dates and identifiers alone, and its own results do not establish a distinct frontier advance over TDM or look-ahead methods such as PAG (SIGIR 2024).",
+      "fatal_flaws": [
+        "Theorem 1 is false: normalizing each local logit vector to have maximum zero does not make every continuation's score zero; non-max child choices have negative scores, so a prefix's partial score is not generally its exact subtree maximum.",
+        "Theorem 2 consequently has no valid proof. Even with exact subtree-max bounds, ordinary beam search of width M can discard a prefix whose bound is below M other prefixes while its eventual leaf is still in the global Top-M; best-first branch-and-bound is needed for an exact guarantee.",
+        "The theorem-level oracle audit is tautological: exhaustive search defines the model's own top items, and the proposed scoring/search construction is asserted to make beam recover them. It does not demonstrate better recommendation quality against matched compute, sampling, training, and inference controls; the reported benchmark lacks uncertainty estimates and independent reproducibility details."
+      ],
+      "salvageable_core": "The pitch identifies a real tension between probability mass over a subtree and the best item inside it, and its inference-only ablation is a useful warning that changing score normalization after training can alter rankings. A learned item-level objective paired with an admissible subtree bound could be worth evaluating, but the proposed exactness claim and reported wins need to be rebuilt around that distinction.",
+      "killer_control_required": "Compare against a correctly implemented exact best-first search using the same trained leaf scores, alongside width-matched beam and TDM, reporting both recommendation metrics and expansions/latency on identical catalogs and users; this tests whether TropGR improves the objective or merely changes search ordering and compute.",
+      "actionable_upgrade": "Replace the local max-normalization argument with a valid admissible bound for the learned leaf score and use best-first branch-and-bound if claiming exact Top-M retrieval. Then run paired multi-seed comparisons against TDM and LML/MSL with matched training negatives, candidate budgets, latency, and confidence intervals, using a public reproducible setup."
+    },
+    {
+      "reviewer": "gemini-isolated",
+      "novelty": 6.0,
+      "soundness": 5.0,
+      "significance": 5.0,
+      "overall": 5.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 28,
+      "failure_tags": [
+        "MISSING_MATCHED_CONTROL",
+        "COST_OR_SCALING_FLAW",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "The core max-heap invariant guaranteeing zero-pruning width-M tree beam search directly mirrors TDM (Zhu et al., KDD 2018), while early-step Token-1 beam pruning and finite-beam reachability ceilings in generative recommendation are already established by PAG (SIGIR 2024), BAD (arXiv:2612.07775), and CQG (arXiv:2610.12977). The specific algebraic trick of telescoping z_l - max(z_l) over valid trie children with item-level sampled softmax is a clean autoregressive parameterization not directly seen in those works, but it re-introduces item-level negative sampling that TIGER-style factorizations were designed to avoid.",
+      "fatal_flaws": [
+        "Missing matched item-level training control: TropGR_Unif is trained with item-level sampled softmax (n_neg=63, 1.6x slower/epoch) while LML and MSL use token-level cross-entropy, confounding the tropical max-normalization with item-level contrastive training.",
+        "Inferior global ranking quality and negligible overall gain: At B=10, NDCG@10 over MSL is 0.0285 vs 0.0284 (+0.0001, within noise, with no stds reported across 3 seeds), and at B=50 MSL (0.0565) outperforms TropGR_Unif's exact global oracle (0.0544) because n_neg=63 uniform negative sampling degrades global score estimation.",
+        "Training scaling flaw on real catalogs: Replacing O(L*K) token-level CE with item-level sampled softmax requires forwarding 1 + n_neg item paths per user-item pair; n_neg=63 already costs 1.6x on a 15K-item K=64 pilot and will degrade or explode in compute on 1M+ item K=256 L=4 catalogs."
+      ],
+      "salvageable_core": "The exact telescoping max-heap parameterization z_tilde_l = z_l - max(z_l) over valid trie children is algebraically sound (Theorems 1-2 hold identically for all theta) and eliminates 100% of beam-pruning error at width B=M with zero extra parameters or decoding FLOPs.",
+      "killer_control_required": "Train standard LML (and/or unnormalized sum-of-logits) with the exact same item-level sampled softmax objective (identical n_neg=63 and compute budget) alongside a lightweight hybrid/A* or PAG/BAD lookahead baseline on LML/MSL, and report mean +/- std across seeds.",
+      "actionable_upgrade": "Add the matched item-level CE control and prefix-shared/in-batch negative amortization, demonstrate that TropGR beats MSL even at matched global oracle (B=50) on full-scale K=256 L=4 benchmarks (Beauty, Sports, Toys, ML-1M) with statistical significance, and benchmark Recall@10 vs. end-to-end training+serving cost against BAD, PAG, and TDM."
+    }
+  ],
+  "panel_sha256": "66b792829e3d083450faf04e261760d4ec3ebf330e17a76fc0c3e0c70d4f78ac",
+  "created_at": "2026-12-21T01:15:39.365508+00:00"
+}

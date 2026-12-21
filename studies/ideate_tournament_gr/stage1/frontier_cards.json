@@ -1,0 +1,594 @@
+{
+  "schema_version": 1,
+  "source_frontier_sha256": "8e85476cc3ecccf79713e493681b30ca2352d3b3187e1049bd467fd69d10a978",
+  "min_year": 2025,
+  "card_count": 30,
+  "cards": [
+    {
+      "id": "frontier-arXiv-2612.28748",
+      "paper_id": "arXiv:2612.28748",
+      "year": 2026,
+      "published": "2026-12-17",
+      "venue": "cs.IR",
+      "title": "Generalize or Remember? Rethinking Generative Recommendation from a Data-Centric Perspective",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Yet generalization alone is insufficient for recommendation: when interaction patterns recur across users, effectively reusing such recurring knowledge is equally important.",
+      "mechanism": "To address this trade-off, we propose MemOPSD, a memory-driven on-policy self-distillation framework.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "Yet generalization alone is insufficient for recommendation: when interaction patterns recur across users, effectively reusing such recurring knowledge is equally important."
+      ],
+      "url": "https://arxiv.org/abs/2612.28748"
+    },
+    {
+      "id": "frontier-arXiv-2612.27657",
+      "paper_id": "arXiv:2612.27657",
+      "year": 2026,
+      "published": "2026-12-16",
+      "venue": "cs.LG",
+      "title": "Phase-MoE: A Co-Design to Bound the Expert Explosion in Block Diffusion Language Models",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Block diffusion language models (BDLMs) generate blocks autoregressively and use bidirectional attention to denoise the tokens within each block in parallel.",
+      "mechanism": "During training, Phase-Constrained MoE restricts the experts available to the router by denoising phase, while keeping routing unrestricted during compute-bound prefill.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "Block diffusion language models (BDLMs) generate blocks autoregressively and use bidirectional attention to denoise the tokens within each block in parallel."
+      ],
+      "url": "https://arxiv.org/abs/2612.27657"
+    },
+    {
+      "id": "frontier-arXiv-2612.21865",
+      "paper_id": "arXiv:2612.21865",
+      "year": 2026,
+      "published": "2026-12-14",
+      "venue": "cs.IR",
+      "title": "Enhancing Transition Pattern Memorization and Generalization in Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Autoregressive generative recommendation (AGR) based on semantic IDs (SIDs) promotes knowledge sharing and generalization via shared tokens but may hinder transition pattern memorization due to weaker item distinctions.",
+      "mechanism": "To this end, we propose TMGRec, comprising TMGRec-B and a collaborative retrieval-augmented generation module CRAG.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "Autoregressive generative recommendation (AGR) based on semantic IDs (SIDs) promotes knowledge sharing and generalization via shared tokens but may hinder transition pattern memorization due to weaker item distinctions."
+      ],
+      "url": "https://arxiv.org/abs/2612.21865"
+    },
+    {
+      "id": "frontier-arXiv-2612.21451",
+      "paper_id": "arXiv:2612.21451",
+      "year": 2026,
+      "published": "2026-12-14",
+      "venue": "cs.IR",
+      "title": "Latent Readouts for LLM-Based Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Language-model recommenders form latent states by feeding back hidden states or generating preliminary recommendations.",
+      "mechanism": "The code is available at https://github.com/LIZESHENG13/ReadRec.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "Language-model recommenders form latent states by feeding back hidden states or generating preliminary recommendations."
+      ],
+      "url": "https://arxiv.org/abs/2612.21451"
+    },
+    {
+      "id": "frontier-arXiv-2612.20909",
+      "paper_id": "arXiv:2612.20909",
+      "year": 2026,
+      "published": "2026-12-13",
+      "venue": "cs.IR",
+      "title": "TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "However, existing quantization methods optimize purely pointwise reconstruction objectives, entirely ignoring the pairwise relational topology between items that is fundamental to recommendation quality.",
+      "mechanism": "We propose TopoSID, a topological pairwise alignment framework for SID construction that explicitly injects inter-item relational structure into the discrete token space.",
+      "hidden_assumptions": [
+        "However, existing quantization methods optimize purely pointwise reconstruction objectives, entirely ignoring the pairwise relational topology between items that is fundamental to recommendation quality."
+      ],
+      "failure_conditions": [
+        "However, existing quantization methods optimize purely pointwise reconstruction objectives, entirely ignoring the pairwise relational topology between items that is fundamental to recommendation quality."
+      ],
+      "url": "https://arxiv.org/abs/2612.20909"
+    },
+    {
+      "id": "frontier-arXiv-2612.17611",
+      "paper_id": "arXiv:2612.17611",
+      "year": 2026,
+      "published": "2026-12-10",
+      "venue": "cs.IR",
+      "title": "Factorizing Sequences for Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "A user who buys a camp stove often buys a pot next, yet a typical generative recommender trained on such purchases can still recommend other stoves.",
+      "mechanism": "On three datasets, PAIR improves NDCG@10 by 5.0% to 15.1% over the strongest baseline, with the largest gains on rare items.",
+      "hidden_assumptions": [
+        "The recommender fails because the semantic ID (SID) it generates for each item is fixed from that item's content before training, so items that could substitute for each other share an SID prefix."
+      ],
+      "failure_conditions": [
+        "A user who buys a camp stove often buys a pot next, yet a typical generative recommender trained on such purchases can still recommend other stoves."
+      ],
+      "url": "https://arxiv.org/abs/2612.17611"
+    },
+    {
+      "id": "frontier-arXiv-2612.08555",
+      "paper_id": "arXiv:2612.08555",
+      "year": 2026,
+      "published": "2026-12-05",
+      "venue": "cs.CL",
+      "title": "Representing Text for Continuous Diffusion Language Models",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Continuous diffusion language models (DLMs) generate text by updating continuous states and recovering discrete tokens from them.",
+      "mechanism": "We conclude with recommendations and research directions",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "Continuous diffusion language models (DLMs) generate text by updating continuous states and recovering discrete tokens from them."
+      ],
+      "url": "https://arxiv.org/abs/2612.08555"
+    },
+    {
+      "id": "frontier-arXiv-2612.07775",
+      "paper_id": "arXiv:2612.07775",
+      "year": 2026,
+      "published": "2026-12-04",
+      "venue": "cs.IR",
+      "title": "BAD: Backtracking Autoregressive Decoding in Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "However, because standard autoregressive decoding is strictly forward-only, once an incorrect token is selected, the generation is irreversibly trapped in an erroneous branch, rendering the target item permanently unreachable.",
+      "mechanism": "To overcome these challenges, we propose \\textbf{BAD} (\\underline{\\textbf{B}}acktracking \\underline{\\textbf{A}}utoregressive \\underline{\\textbf{D}}ecoding), a plug-and-play and inference-efficient decoding framework.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "However, because standard autoregressive decoding is strictly forward-only, once an incorrect token is selected, the generation is irreversibly trapped in an erroneous branch, rendering the target item permanently unreachable."
+      ],
+      "url": "https://arxiv.org/abs/2612.07775"
+    },
+    {
+      "id": "frontier-arXiv-2612.03251",
+      "paper_id": "arXiv:2612.03251",
+      "year": 2026,
+      "published": "2026-12-02",
+      "venue": "cs.IR",
+      "title": "Hierarchical Conditional Transition Memory for Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Our empirical investigation reveals that existing GR models fail to fully exploit such reusable transitions, hindering their representational capacity.",
+      "mechanism": "To address this, we propose Hierarchical Conditional Transition Memory (HCTM), which decouples generation into retrieval-augmented transition lookup and context-dependent preference inference.",
+      "hidden_assumptions": [
+        "Standard dense Transformers entangle both roles within uniform computations, lacking an explicit retrieval pathway for recurrent structural patterns."
+      ],
+      "failure_conditions": [
+        "Our empirical investigation reveals that existing GR models fail to fully exploit such reusable transitions, hindering their representational capacity."
+      ],
+      "url": "https://arxiv.org/abs/2612.03251"
+    },
+    {
+      "id": "frontier-arXiv-2612.01649",
+      "paper_id": "arXiv:2612.01649",
+      "year": 2026,
+      "published": "2026-12-01",
+      "venue": "cs.IR",
+      "title": "Aligning Where It Matters: Critical-Branch Preference Optimization for LLM-based Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "However, we show that standard Direct Preference Optimization (DPO) is mismatched with autoregressive SID generation: suffix tokens introduce both margin-scale and gradient-direction interference, such that improvement of the critical decision cannot be guaranteed.",
+      "mechanism": "To address this issue, we propose Critical-Branch Direct Preference Optimization (CB-DPO), which applies preference supervision directly at t",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "However, we show that standard Direct Preference Optimization (DPO) is mismatched with autoregressive SID generation: suffix tokens introduce both margin-scale and gradient-direction interference, such that improvement of the critical decision cannot be guaran"
+      ],
+      "url": "https://arxiv.org/abs/2612.01649"
+    },
+    {
+      "id": "frontier-arXiv-2611.11549",
+      "paper_id": "arXiv:2611.11549",
+      "year": 2026,
+      "published": "2026-11-08",
+      "venue": "cs.IR",
+      "title": "Not All Branches Are Equal: Adaptive Semantic ID Construction for Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "This highlights a mismatch between conventional fixed-codebook quantization and the hierarchical structure implicitly learned by generative recommenders.",
+      "mechanism": "Motivated by this insight, we propose Adaptive Silhouette Tree (AST), a top-down divisive clustering method that constructs semantic IDs as paths within a tree structure.",
+      "hidden_assumptions": [
+        "Existing approaches derive these identifiers using residual or hierarchical vector quantization, assuming that tokens carry independent semantic meaning across quantization levels.",
+        "This highlights a mismatch between conventional fixed-codebook quantization and the hierarchical structure implicitly learned by generative recommenders."
+      ],
+      "failure_conditions": [
+        "This highlights a mismatch between conventional fixed-codebook quantization and the hierarchical structure implicitly learned by generative recommenders."
+      ],
+      "url": "https://arxiv.org/abs/2611.11549"
+    },
+    {
+      "id": "frontier-arXiv-2611.04715",
+      "paper_id": "arXiv:2611.04715",
+      "year": 2026,
+      "published": "2026-11-03",
+      "venue": "cs.DB",
+      "title": "ZeroGR: Filtering-First Constrained Decoding for Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Generative recommendation is gaining traction in production, retrieving items by generating their identifiers one token at a time.",
+      "mechanism": "We present ZeroGR, a filtering-first constrained decoding system for generative recommendation.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "Generative recommendation is gaining traction in production, retrieving items by generating their identifiers one token at a time."
+      ],
+      "url": "https://arxiv.org/abs/2611.04715"
+    },
+    {
+      "id": "frontier-arXiv-2610.07402",
+      "paper_id": "arXiv:2610.07402",
+      "year": 2026,
+      "published": "2026-10-05",
+      "venue": "cs.IR",
+      "title": "Rethinking Semantic ID Construction for Generative Recommendation: SimHash with Parallel Decoding and Semantic Alignment",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "A critical challenge is constructing semantic IDs that are both semantically expressive and computationally efficient.",
+      "mechanism": "Based on this insight, we propose FLASH, a two-stage framework that revitalizes training-free SimHash tokenization through parallel decoding and explicit semantic alignment.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "A critical challenge is constructing semantic IDs that are both semantically expressive and computationally efficient."
+      ],
+      "url": "https://arxiv.org/abs/2610.07402"
+    },
+    {
+      "id": "frontier-arXiv-2609.24430",
+      "paper_id": "arXiv:2609.24430",
+      "year": 2026,
+      "published": "2026-09-21",
+      "venue": "cs.IR",
+      "title": "What Makes a Good Semantic ID for Generative Recommendation? A Reproducibility Study",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Generative recommendation has emerged as an active research direction, where items are commonly represented by semantic IDs (SIDs): discrete codes generated token by token.",
+      "mechanism": "Through a unified evaluation and additional cross-dataset controlled analyses, we find that the effects of SID design are largely non-monotonic: no single SID design is universally best, and commonly used RQ-VAE- and OPQ-based designs can behave inconsistently across",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "Generative recommendation has emerged as an active research direction, where items are commonly represented by semantic IDs (SIDs): discrete codes generated token by token."
+      ],
+      "url": "https://arxiv.org/abs/2609.24430"
+    },
+    {
+      "id": "frontier-arXiv-2607.25216",
+      "paper_id": "arXiv:2607.25216",
+      "year": 2026,
+      "published": "2026-07-28",
+      "venue": "cs.IR",
+      "title": "TopoGR: Revealing and Preserving Latent Structure of Semantic ID in Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "However, existing methods typically regard SIDs as independent discrete symbols, while often overlooking the topology of the learned semantic ID space.",
+      "mechanism": "To address this issue, we propose TopoGR, a topology-preserving generative recommendation framework based on Bit-decomposable Semantic ID(Binary SID).",
+      "hidden_assumptions": [
+        "However, existing methods typically regard SIDs as independent discrete symbols, while often overlooking the topology of the learned semantic ID space.",
+        "We identify a structural mismatch between tokenization and generation: the tokenizer learns a structured code space with semantic neighborhood relations, whereas the generator consumes semantic ID tokens as independent categorical symbols."
+      ],
+      "failure_conditions": [
+        "However, existing methods typically regard SIDs as independent discrete symbols, while often overlooking the topology of the learned semantic ID space."
+      ],
+      "url": "https://arxiv.org/abs/2607.25216"
+    },
+    {
+      "id": "frontier-arXiv-2607.21101",
+      "paper_id": "arXiv:2607.21101",
+      "year": 2026,
+      "published": "2026-07-23",
+      "venue": "cs.AI",
+      "title": "Can Generative Recommendation Reach Cold Items? A Temporal Perspective on Semantic-ID Generation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "However, closed-world recombination does not necessarily imply temporal open-token cold-start induction, where new items enter the item catalog with unseen atomic tokens or weakly supported SID paths.",
+      "mechanism": "These findings show that SID generation is compositional but not fully open-ended, and suggest future directions in more independent SID spaces, scoring-based interfaces, and dynamic tex",
+      "hidden_assumptions": [
+        "However, closed-world recombination does not necessarily imply temporal open-token cold-start induction, where new items enter the item catalog with unseen atomic tokens or weakly supported SID paths.",
+        "These findings show that SID generation is compositional but not fully open-ended, and suggest future directions in more independent SID spaces, scoring-based interfaces, and dynamic tex"
+      ],
+      "failure_conditions": [
+        "However, closed-world recombination does not necessarily imply temporal open-token cold-start induction, where new items enter the item catalog with unseen atomic tokens or weakly supported SID paths."
+      ],
+      "url": "https://arxiv.org/abs/2607.21101"
+    },
+    {
+      "id": "frontier-arXiv-2607.28659",
+      "paper_id": "arXiv:2607.28659",
+      "year": 2026,
+      "published": "2026-07-21",
+      "venue": "cs.AI",
+      "title": "Empowering Cross-Domain Sequential Recommendation with Hybrid Tokenization and Serial-Parallel Decoding",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "However, existing methods face two critical issues: (1) they ignore collaborative correlations across domains during tokenization, and (2) they adopt inefficient decoding strategies, such as beam search, during generation, which hinders real-time deployment.",
+      "mechanism": "To address these limitations, we propose GenCDSR, an effective and efficient generative framework for CDSR.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "However, existing methods face two critical issues: (1) they ignore collaborative correlations across domains during tokenization, and (2) they adopt inefficient decoding strategies, such as beam search, during generation, which hinders real-time deployment."
+      ],
+      "url": "https://arxiv.org/abs/2607.28659"
+    },
+    {
+      "id": "frontier-arXiv-2607.12425",
+      "paper_id": "arXiv:2607.12425",
+      "year": 2026,
+      "published": "2026-07-14",
+      "venue": "cs.IR",
+      "title": "Where Reasoning Matters: Rethinking Latent Reasoning in Semantic ID-based Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Semantic ID-based generative recommendation predicts an item by generating a short sequence of semantic ID tokens, where each token is produced autoregressively.",
+      "mechanism": "Based on this observation, we propose IBA, an Information-Gain Budget Allocation framework for semantic ID-based generative recommendation.",
+      "hidden_assumptions": [
+        "This raises a practical question: when one item is represented by a sequence of semantic ID tokens, should each token receive the same fixed number of latent refinement steps, or should these steps be allocated more effectively across positions?"
+      ],
+      "failure_conditions": [
+        "Semantic ID-based generative recommendation predicts an item by generating a short sequence of semantic ID tokens, where each token is produced autoregressively."
+      ],
+      "url": "https://arxiv.org/abs/2607.12425"
+    },
+    {
+      "id": "frontier-arXiv-2607.03918",
+      "paper_id": "arXiv:2607.03918",
+      "year": 2026,
+      "published": "2026-07-04",
+      "venue": "cs.IR",
+      "title": "Beyond Item Order: Temporal Gap Tokenization for Generative Recommendation with Semantic IDs",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Existing methods, however, typically construct user histories as sequences of static item identifiers, leaving the elapsed time between consecutive interactions outside the generative input.",
+      "mechanism": "In this paper, we propose ChronoSID, a lightweight temporal augmentation framework for semantic-ID-based generative recommendation.",
+      "hidden_assumptions": [
+        "Existing methods, however, typically construct user histories as sequences of static item identifiers, leaving the elapsed time between consecutive interactions outside the generative input.",
+        "Second, we discretize historical interaction intervals into fixed log-scale gap tokens and interleave them with semantic ID tuples as the encoder input of the sequence-to sequence generator."
+      ],
+      "failure_conditions": [
+        "Existing methods, however, typically construct user histories as sequences of static item identifiers, leaving the elapsed time between consecutive interactions outside the generative input."
+      ],
+      "url": "https://arxiv.org/abs/2607.03918"
+    },
+    {
+      "id": "frontier-arXiv-2606.14260",
+      "paper_id": "arXiv:2606.14260",
+      "year": 2026,
+      "published": "2026-06-12",
+      "venue": "cs.IR",
+      "title": "ChronoID: Infusing Explicit Temporal Signals into Semantic IDs for Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Semantic IDs are crucial in generative recommendation, but with a fundamental limitation: temporal information is not well incorporated into semantic IDs.",
+      "mechanism": "Then, by contributing a new time-explicit generation recommendation benchmark, ChronoID answers the questions: what is the effective way of infusing time, how to design the arch",
+      "hidden_assumptions": [
+        "This design conflates interactions occurring under distinct temporal contexts into identical semantic representations, implicitly assuming that item semantics and user intent are temporally stationary."
+      ],
+      "failure_conditions": [
+        "Semantic IDs are crucial in generative recommendation, but with a fundamental limitation: temporal information is not well incorporated into semantic IDs."
+      ],
+      "url": "https://arxiv.org/abs/2606.14260"
+    },
+    {
+      "id": "frontier-arXiv-2605.06331",
+      "paper_id": "arXiv:2605.06331",
+      "year": 2026,
+      "published": "2026-05-07",
+      "venue": "cs.IR",
+      "title": "Expressiveness Limits of Autoregressive Semantic ID Generation in Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "However, this autoregressive generation process also induces a structured decoding space whose impact on model expressiveness remains underexplored.",
+      "mechanism": "To mitigate this issue, we propose Latte, a simple modification that injects a latent token before each semantic ID, reshaping the decoding space from a single tree into multiple latent-token-conditioned trees.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "However, this autoregressive generation process also induces a structured decoding space whose impact on model expressiveness remains underexplored."
+      ],
+      "url": "https://arxiv.org/abs/2605.06331"
+    },
+    {
+      "id": "frontier-arXiv-2602.23639",
+      "paper_id": "arXiv:2602.23639",
+      "year": 2026,
+      "published": "2026-02-27",
+      "venue": "cs.IR",
+      "title": "Learning to Reflect and Correct: Towards Better Decoding Trajectories for Large-Scale Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "However, existing GR models typically perform single-pass decoding without explicit refinement, causing early deviations to accumulate and ultimately degrade recommendation quality.",
+      "mechanism": "To tackle this problem, we propose GRC, which is, to our knowledge, the first structured reflection-correction framework for GR that extends standard decoding into a Generation-Reflection-Correction (GRC) process.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "However, existing GR models typically perform single-pass decoding without explicit refinement, causing early deviations to accumulate and ultimately degrade recommendation quality."
+      ],
+      "url": "https://arxiv.org/abs/2602.23639"
+    },
+    {
+      "id": "frontier-arXiv-2602.07847",
+      "paper_id": "arXiv:2602.07847",
+      "year": 2026,
+      "published": "2026-02-08",
+      "venue": "cs.IR",
+      "title": "From Token Generation to Item Ranking: Direct Generative Recommendation with Semantic IDs",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "However, recommendation ultimately requires item-level rankings, whereas SID-based methods derive them by decoding token-level outputs.",
+      "mechanism": "Based on this insight, we propose \\textbf{Di}rect \\textbf{G}enerative \\textbf{R}ecommendation (\\model), a framework that directly models item-level preferences while preserving the semantic structure of SID.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "However, recommendation ultimately requires item-level rankings, whereas SID-based methods derive them by decoding token-level outputs."
+      ],
+      "url": "https://arxiv.org/abs/2602.07847"
+    },
+    {
+      "id": "frontier-arXiv-2601.19711",
+      "paper_id": "arXiv:2601.19711",
+      "year": 2026,
+      "published": "2026-01-27",
+      "venue": "cs.IR",
+      "title": "Differentiable Semantic ID for Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "This leads to an objective mismatch: the system optimizes an indexing loss to learn the SID and a recommendation loss for interaction prediction, but because the tokenizer is trained independently, the recommendation loss cannot update it.",
+      "mechanism": "In this paper, we propose DIGER (Differentiable Semantic ID for Generative Recommendation), a first step toward effective differentiable semantic IDs for generative recommendation.",
+      "hidden_assumptions": [
+        "Most existing methods treat SIDs as predefined and train recommenders under static indexing."
+      ],
+      "failure_conditions": [
+        "This leads to an objective mismatch: the system optimizes an indexing loss to learn the SID and a recommendation loss for interaction prediction, but because the tokenizer is trained independently, the recommendation loss cannot update it."
+      ],
+      "url": "https://arxiv.org/abs/2601.19711"
+    },
+    {
+      "id": "frontier-arXiv-2601.18457",
+      "paper_id": "arXiv:2601.18457",
+      "year": 2026,
+      "published": "2026-01-26",
+      "venue": "cs.IR",
+      "title": "Token-level Collaborative Alignment for LLM-based Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "However, existing LLM-based recommender systems struggle to effectively incorporate collaborative filtering (CF) signals, due to a fundamental mismatch between item-level preference modeling in CF and token-level next-token prediction (NTP) optimization in LLMs.",
+      "mechanism": "In this work, we propose Token-level Collaborative Alignment for Recommendation (TCA4Rec), a model-agnostic and plug-and-play framework that establishes an explicit optimization-level interface between CF supervision and LLM generation.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "However, existing LLM-based recommender systems struggle to effectively incorporate collaborative filtering (CF) signals, due to a fundamental mismatch between item-level preference modeling in CF and token-level next-token prediction (NTP) optimization in LLM"
+      ],
+      "url": "https://arxiv.org/abs/2601.18457"
+    },
+    {
+      "id": "frontier-arXiv-2511.22707",
+      "paper_id": "arXiv:2511.22707",
+      "year": 2025,
+      "published": "2025-11-27",
+      "venue": "cs.IR",
+      "title": "CoFiRec: Coarse-to-Fine Tokenization for Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "However, existing generative recommenders overlook this natural refinement process.",
+      "mechanism": "To address this limitation, we propose CoFiRec, a novel generative recommendation framework that explicitly incorporates the Coarse-to-Fine nature of item semantics into the tokenization process.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "However, existing generative recommenders overlook this natural refinement process."
+      ],
+      "url": "https://arxiv.org/abs/2511.22707"
+    },
+    {
+      "id": "frontier-arXiv-2511.06254",
+      "paper_id": "arXiv:2511.06254",
+      "year": 2025,
+      "published": "2025-11-09",
+      "venue": "cs.IR",
+      "title": "LLaDA-Rec: Discrete Diffusion for Parallel Semantic ID Generation in Generative Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Specifically, our approach comprises three key designs: (1) a parallel tokenization scheme that produces semantic IDs for bidirectional modeling, addressing the mismatch between residual quantization and bidirectional architectures; (2) two masking mechanisms at the user-history and next-item levels to captu",
+      "mechanism": "To address these issues, we propose LLaDA-Rec, a discrete diffusion framework that reformulates recommendation as parallel semantic ID generation.",
+      "hidden_assumptions": [
+        "While effective, existing autoregressive models face two intrinsic limitations: (1) unidirectional constraints, where causal attention restricts each token to attend only to its predecessors, hindering global semantic modeling; and (2) error accumulation, wher"
+      ],
+      "failure_conditions": [
+        "Specifically, our approach comprises three key designs: (1) a parallel tokenization scheme that produces semantic IDs for bidirectional modeling, addressing the mismatch between residual quantization and bidirectional architectures; (2) two masking mechanisms "
+      ],
+      "url": "https://arxiv.org/abs/2511.06254"
+    },
+    {
+      "id": "frontier-arXiv-2508.18442",
+      "paper_id": "arXiv:2508.18442",
+      "year": 2025,
+      "published": "2025-08-25",
+      "venue": "cs.IR",
+      "title": "DenseRec: Revisiting Dense Content Embeddings for Sequential Transformer-based Recommendation",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "We revisit this integration challenge and propose DenseRec, a simple yet effective method that introduces a dual-path embedding approach.",
+      "mechanism": "Our analysis suggests improvements primarily arise from better sequence representations in the presence of unseen items, positioning DenseRec as a practical and robust soluti",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "We revisit this integration challenge and propose DenseRec, a simple yet effective method that introduces a dual-path embedding approach."
+      ],
+      "url": "https://arxiv.org/abs/2508.18442"
+    },
+    {
+      "id": "frontier-arXiv-2508.14910",
+      "paper_id": "arXiv:2508.14910",
+      "year": 2025,
+      "published": "2025-08-12",
+      "venue": "cs.IR",
+      "title": "Closing the Performance Gap in Generative Recommenders with Collaborative Tokenization and Efficient Modeling",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Recent work has explored generative recommender systems as an alternative to traditional ID-based models, reframing item recommendation as a sequence generation task over discrete item tokens.",
+      "mechanism": "To address these issues, we introduce COSETTE, a contrastive tokenization method that integrates collaborative information directly into the learned item representations, jointly optimizing for both content reconstruction and recommendation relevance.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "Recent work has explored generative recommender systems as an alternative to traditional ID-based models, reframing item recommendation as a sequence generation task over discrete item tokens."
+      ],
+      "url": "https://arxiv.org/abs/2508.14910"
+    },
+    {
+      "id": "frontier-arXiv-2508.03670",
+      "paper_id": "arXiv:2508.03670",
+      "year": 2025,
+      "published": "2025-08-05",
+      "venue": "cs.IR",
+      "title": "Personalized Recommendation of Dish and Restaurant Collections on iFood",
+      "kind": "frontier_problem_insight",
+      "problem_statement": "Food delivery platforms face the challenge of helping users navigate vast catalogs of restaurants and dishes to find meals they truly enjoy.",
+      "mechanism": "Our approach employs a LightGBM classifier that scores collections based on three feature groups: collection characteristics, user-collection similarity, and contextual information.",
+      "hidden_assumptions": [
+        "Implicitly relies on fixed catalog/training-time distribution alignment."
+      ],
+      "failure_conditions": [
+        "Food delivery platforms face the challenge of helping users navigate vast catalogs of restaurants and dishes to find meals they truly enjoy."
+      ],
+      "url": "https://arxiv.org/abs/2508.03670"
+    }
+  ],
+  "hot_clusters": [
+    {
+      "axis": "parallel",
+      "paper_count": 4,
+      "paper_ids": [
+        "arXiv:2612.27657",
+        "arXiv:2610.07402",
+        "arXiv:2607.28659",
+        "arXiv:2511.06254"
+      ]
+    },
+    {
+      "axis": "autoregressive",
+      "paper_count": 4,
+      "paper_ids": [
+        "arXiv:2612.21865",
+        "arXiv:2612.07775",
+        "arXiv:2612.01649",
+        "arXiv:2605.06331"
+      ]
+    },
+    {
+      "axis": "diffusion",
+      "paper_count": 3,
+      "paper_ids": [
+        "arXiv:2612.27657",
+        "arXiv:2612.08555",
+        "arXiv:2511.06254"
+      ]
+    },
+    {
+      "axis": "temporal",
+      "paper_count": 3,
+      "paper_ids": [
+        "arXiv:2607.21101",
+        "arXiv:2607.03918",
+        "arXiv:2606.14260"
+      ]
+    }
+  ],
+  "cards_sha256": "e45078f116b1dc87ec7182d082a0f773f262c33d0989a23a4ca8298b38ae342b",
+  "created_at": "2026-12-21T00:10:25.203664+00:00"
+}

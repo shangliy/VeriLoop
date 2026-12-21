@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "frontier_cards_sha256": "e45078f116b1dc87ec7182d082a0f773f262c33d0989a23a4ca8298b38ae342b",
+  "total_candidates": 5,
+  "killed_count": 4,
+  "survivor_count": 1,
+  "kill_rate": 0.8,
+  "winner_id": "S5_tropgr",
+  "winner_title": "TropGR: Tropical Max-Heap Autoregressive Factorization for Zero-Pruning Semantic-ID Beam Search",
+  "candidates": [
+    {
+      "id": "S1_sc_msl",
+      "title": "SC-MSL: MSL plus moment-matched two-tower leaf scorer for cold SIDs",
+      "axis": "supervision_loss_rewrite",
+      "new_component_count": 2,
+      "scoop_risk_pct": 70,
+      "redteam_scores": {
+        "novelty": 4.0,
+        "soundness": 4.0,
+        "significance": 5.0,
+        "composite": 2.15
+      },
+      "survived": false,
+      "verdict": "KILL",
+      "kill_reasons": [
+        {
+          "code": "ANTI_FRANKENSTEIN_COMBO",
+          "detail": "Candidate uses 2 coupled components or reassembly phrasing; top-venue seeds must reduce to ONE irreducible mechanism/principle."
+        },
+        {
+          "code": "CROSS_FIELD_SCOOP_KILL",
+          "detail": "Estimated scoop_risk_pct=70% >= threshold 50% (nearest: MSL (arXiv:2504.04178) + Chao et al. (ECCV 2016) GZSL calibrated stacking + COBRA (2025) / LIGER (2024))."
+        },
+        {
+          "code": "TRIVIAL_BASELINE_KILL",
+          "detail": "Candidate is matchable by a 1-line trivial baseline or lacks an explicit structural proof (`why_trivial_baseline_provably_fails` >= 8 words) of why that baseline fails."
+        },
+        {
+          "code": "ALGEBRAIC_DEGENERACY",
+          "detail": "Candidate has an unresolved algebraic/sign/invariance flaw or missing `algebraic_stress_test`."
+        }
+      ],
+      "strongest_trivial_baseline": "Warm-AR + Direct Cold-Catalog Two-Tower Merge",
+      "nearest_classic_and_2025_2026_prior": "MSL (arXiv:2504.04178) + Chao et al. (ECCV 2016) GZSL calibrated stacking + COBRA (2025) / LIGER (2024)"
+    },
+    {
+      "id": "S2_backtracking_beam",
+      "title": "Adaptive Backtracking & Lookahead Pruning for SID Beam Search",
+      "axis": "decoding_index_rewrite",
+      "new_component_count": 1,
+      "scoop_risk_pct": 85,
+      "redteam_scores": {
+        "novelty": 2.5,
+        "soundness": 5.0,
+        "significance": 4.5,
+        "composite": 1.325
+      },
+      "survived": false,
+      "verdict": "KILL",
+      "kill_reasons": [
+        {
+          "code": "CROSS_FIELD_SCOOP_KILL",
+          "detail": "Estimated scoop_risk_pct=85% >= threshold 50% (nearest: BAD (arXiv:2612.07775, Dec 2026) + PAG (SIGIR 2024) + classic A* search)."
+        },
+        {
+          "code": "TRIVIAL_BASELINE_KILL",
+          "detail": "Candidate is matchable by a 1-line trivial baseline or lacks an explicit structural proof (`why_trivial_baseline_provably_fails` >= 8 words) of why that baseline fails."
+        }
+      ],
+      "strongest_trivial_baseline": "Wider Level-1 beam search (B1=50)",
+      "nearest_classic_and_2025_2026_prior": "BAD (arXiv:2612.07775, Dec 2026) + PAG (SIGIR 2024) + classic A* search"
+    },
+    {
+      "id": "S3_adaptive_tree_sid",
+      "title": "Prefix-Conditioned Adaptive Codebook Branching for Semantic IDs",
+      "axis": "representation_transform",
+      "new_component_count": 1,
+      "scoop_risk_pct": 88,
+      "redteam_scores": {
+        "novelty": 2.0,
+        "soundness": 5.5,
+        "significance": 4.5,
+        "composite": 1.21
+      },
+      "survived": false,
+      "verdict": "KILL",
+      "kill_reasons": [
+        {
+          "code": "CROSS_FIELD_SCOOP_KILL",
+          "detail": "Estimated scoop_risk_pct=88% >= threshold 50% (nearest: AST (arXiv:2611.11549, Nov 2026) + TopoSID (arXiv:2612.20909, Dec 2026) + PAIR (arXiv:2612.17611, Dec 2026))."
+        }
+      ],
+      "strongest_trivial_baseline": "Sinkhorn-balanced LETTER (SIGIR 2024)",
+      "nearest_classic_and_2025_2026_prior": "AST (arXiv:2611.11549, Nov 2026) + TopoSID (arXiv:2612.20909, Dec 2026) + PAIR (arXiv:2612.17611, Dec 2026)"
+    },
+    {
+      "id": "S4_mem_gen_distill",
+      "title": "Dual-Route Transition Memory Distillation for Recurring vs Unseen SIDs",
+      "axis": "compute_placement_shift",
+      "new_component_count": 2,
+      "scoop_risk_pct": 92,
+      "redteam_scores": {
+        "novelty": 1.5,
+        "soundness": 4.5,
+        "significance": 5.0,
+        "composite": 0.665
+      },
+      "survived": false,
+      "verdict": "KILL",
+      "kill_reasons": [
+        {
+          "code": "ANTI_FRANKENSTEIN_COMBO",
+          "detail": "Candidate uses 2 coupled components or reassembly phrasing; top-venue seeds must reduce to ONE irreducible mechanism/principle."
+        },
+        {
+          "code": "CROSS_FIELD_SCOOP_KILL",
+          "detail": "Estimated scoop_risk_pct=92% >= threshold 50% (nearest: MemOPSD (arXiv:2612.28748, Dec 2026) + TMGRec (arXiv:2612.21865, Dec 2026) + HCTM (arXiv:2612.03251, Dec 2026))."
+        },
+        {
+          "code": "TRIVIAL_BASELINE_KILL",
+          "detail": "Candidate is matchable by a 1-line trivial baseline or lacks an explicit structural proof (`why_trivial_baseline_provably_fails` >= 8 words) of why that baseline fails."
+        }
+      ],
+      "strongest_trivial_baseline": "Co-occurrence cache fused with standard TIGER logits",
+      "nearest_classic_and_2025_2026_prior": "MemOPSD (arXiv:2612.28748, Dec 2026) + TMGRec (arXiv:2612.21865, Dec 2026) + HCTM (arXiv:2612.03251, Dec 2026)"
+    },
+    {
+      "id": "S5_tropgr",
+      "title": "TropGR: Tropical Max-Heap Autoregressive Factorization for Zero-Pruning Semantic-ID Beam Search",
+      "axis": "supervision_loss_rewrite",
+      "new_component_count": 1,
+      "scoop_risk_pct": 25,
+      "redteam_scores": {
+        "novelty": 7.5,
+        "soundness": 7.0,
+        "significance": 7.5,
+        "composite": 6.575
+      },
+      "survived": true,
+      "verdict": "ADVANCE_TO_REDESIGN",
+      "kill_reasons": [],
+      "strongest_trivial_baseline": "Inference-only z - max(z) on LML/MSL model AND 5x wider beam search (B=50) on LML/MSL",
+      "nearest_classic_and_2025_2026_prior": "Classic TDM (KDD 2018) enforces max-heap via per-node binary discriminators incompatible with autoregressive sequence scoring; PAG (SIGIR 2024) & BAD (arXiv:2612.07775) add extra lookahead/backtracking heads; Beyond SIDs / CQG (arXiv:2610.12977) abandons discrete SIDs. Zero prior work achieves exact max-heap telescoping inside a standard autoregressive Transformer via tropical normalization + item-level training."
+    }
+  ],
+  "redesign_rounds": [
+    {
+      "version": 1,
+      "flaw_targeted": "Initial Sum-vs-Max intuition risked colliding with TDM (KDD 2018) max-heap binary trees and inference-only heuristic logit shifts.",
+      "structural_fix": "Derived the exact Tropical Telescoping Product Identity (z_l - max z_l) + item-level log-q-corrected softmax training, proving exact Top-M beam optimality for ALL theta with ZERO extra parameters/latency and proving inference-only z - max(z) on LML actively corrupts leaf rankings."
+    },
+    {
+      "version": 2,
+      "flaw_targeted": "Checked gradient vanishing when positive c*_l == argmax c_l and negative sampling popularity bias in item-level softmax.",
+      "structural_fix": "Verified negative items y^- != argmax(y) maintain non-zero subgradients at every diverging level, included log-q correction for unbiased Theorem 3 recovery, and designed exact matched GPU verification against LML, MSL, LML+InfMax, and 5x-wider-beam (B=50) + Exact Global Top-10 oracle."
+    }
+  ],
+  "status": "draft",
+  "tournament_sha256": "8b4774b8daedcb1316d6a1b66ff14d9ea81bfd2b821b2fc04dfa2e96e56af940",
+  "created_at": "2026-12-21T00:14:20.923520+00:00"
+}

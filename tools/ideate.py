@@ -27,6 +27,7 @@ try:
     import idea_evolve
     import idea_frontier
     import idea_panel
+    import idea_tournament
 except ImportError:
     from tools import research_question as rq
     from tools import (
@@ -44,6 +45,7 @@ except ImportError:
         idea_evolve,
         idea_frontier,
         idea_panel,
+        idea_tournament,
     )
 
 
@@ -903,6 +905,20 @@ def main():
     wf_frontier.add_argument("--output", type=Path, required=True)
     wf_frontier.add_argument("--brief", type=Path, default=None)
 
+    wf_distill = wf_sub.add_parser("distill", help="Stage 1c: Distill 2025-2026 frontier_papers.json into local InsightPro-style problem/assumption cards")
+    wf_distill.add_argument("--frontier-packet", type=Path, required=True)
+    wf_distill.add_argument("--min-year", type=int, default=2025)
+    wf_distill.add_argument("--output", type=Path, required=True)
+    wf_distill.add_argument("--brief", type=Path, default=None)
+
+    wf_tourn = wf_sub.add_parser("tournament", help="Stage 1.5: Diverge-Kill-Redesign 4-axis adversarial tournament (kills Frankenstein combos & scoops)")
+    wf_tourn.add_argument("--config", type=Path, required=True)
+    wf_tourn.add_argument("--output", type=Path, required=True)
+    wf_tourn.add_argument("--summary", type=Path, default=None)
+    wf_tourn.add_argument("--min-candidates", type=int, default=4)
+    wf_tourn.add_argument("--max-scoop-risk", type=int, default=50)
+    wf_tourn.add_argument("--min-novelty-est", type=float, default=5.5)
+
     wf_scoop = wf_sub.add_parser("scoop", help="Stage 2a: Pre-commit cross-field & 2024-2026 mechanism scoop scanner (arXiv+OpenAlex)")
     wf_scoop.add_argument("--query", required=True, help="Drafted mechanism operator query")
     wf_scoop.add_argument("--cross-field", action="append", default=[], help="Cross-community synonym query (repeatable)")
@@ -1122,6 +1138,30 @@ def main():
                 frontier_sha256=pkt["frontier_sha256"],
                 output=str(a.output),
                 brief=str(a.brief) if a.brief else None,
+            )
+        if a.wf_action == "distill":
+            res = idea_frontier.distill_frontier_cards(
+                a.frontier_packet,
+                output_path=a.output,
+                brief_path=a.brief,
+                min_year=a.min_year,
+            )
+            return dict(
+                status="inspect",
+                card_count=res["card_count"],
+                hot_clusters=len(res["hot_clusters"]),
+                cards_sha256=res["cards_sha256"],
+                output=str(a.output),
+                brief=str(a.brief) if a.brief else None,
+            )
+        if a.wf_action == "tournament":
+            return idea_tournament.run_tournament(
+                a.config,
+                output_path=a.output,
+                summary_path=a.summary,
+                min_candidates=a.min_candidates,
+                max_scoop_risk=a.max_scoop_risk,
+                min_novelty_est=a.min_novelty_est,
             )
         if a.wf_action == "scoop":
             pkt = idea_frontier.scan_mechanism_scoop(

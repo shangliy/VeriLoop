@@ -1,0 +1,23 @@
+{
+  "reviewer": "gemini-isolated",
+  "novelty": 6,
+  "soundness": 5,
+  "significance": 5,
+  "overall": 5,
+  "verdict": "Borderline Reject",
+  "scoop_risk_pct": 28,
+  "failure_tags": [
+    "MISSING_MATCHED_CONTROL",
+    "COST_OR_SCALING_FLAW",
+    "WEAK_BENCHMARK_PLAN"
+  ],
+  "prior_art_overlap": "The core max-heap invariant guaranteeing zero-pruning width-M tree beam search directly mirrors TDM (Zhu et al., KDD 2018), while early-step Token-1 beam pruning and finite-beam reachability ceilings in generative recommendation are already established by PAG (SIGIR 2024), BAD (arXiv:2612.07775), and CQG (arXiv:2610.12977). The specific algebraic trick of telescoping z_l - max(z_l) over valid trie children with item-level sampled softmax is a clean autoregressive parameterization not directly seen in those works, but it re-introduces item-level negative sampling that TIGER-style factorizations were designed to avoid.",
+  "fatal_flaws": [
+    "Missing matched item-level training control: TropGR_Unif is trained with item-level sampled softmax (n_neg=63, 1.6x slower/epoch) while LML and MSL use token-level cross-entropy, confounding the tropical max-normalization with item-level contrastive training.",
+    "Inferior global ranking quality and negligible overall gain: At B=10, NDCG@10 over MSL is 0.0285 vs 0.0284 (+0.0001, within noise, with no stds reported across 3 seeds), and at B=50 MSL (0.0565) outperforms TropGR_Unif's exact global oracle (0.0544) because n_neg=63 uniform negative sampling degrades global score estimation.",
+    "Training scaling flaw on real catalogs: Replacing O(L*K) token-level CE with item-level sampled softmax requires forwarding 1 + n_neg item paths per user-item pair; n_neg=63 already costs 1.6x on a 15K-item K=64 pilot and will degrade or explode in compute on 1M+ item K=256 L=4 catalogs."
+  ],
+  "salvageable_core": "The exact telescoping max-heap parameterization z_tilde_l = z_l - max(z_l) over valid trie children is algebraically sound (Theorems 1-2 hold identically for all theta) and eliminates 100% of beam-pruning error at width B=M with zero extra parameters or decoding FLOPs.",
+  "killer_control_required": "Train standard LML (and/or unnormalized sum-of-logits) with the exact same item-level sampled softmax objective (identical n_neg=63 and compute budget) alongside a lightweight hybrid/A* or PAG/BAD lookahead baseline on LML/MSL, and report mean +/- std across seeds.",
+  "actionable_upgrade": "Add the matched item-level CE control and prefix-shared/in-batch negative amortization, demonstrate that TropGR beats MSL even at matched global oracle (B=50) on full-scale K=256 L=4 benchmarks (Beauty, Sports, Toys, ML-1M) with statistical significance, and benchmark Recall@10 vs. end-to-end training+serving cost against BAD, PAG, and TDM."
+}

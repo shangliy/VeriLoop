@@ -1,0 +1,108 @@
+{
+  "domain": "GR",
+  "frontier_cards_sha256": "e45078f116b1dc87ec7182d082a0f773f262c33d0989a23a4ca8298b38ae342b",
+  "candidates": [
+    {
+      "id": "S1_sc_msl",
+      "title": "SC-MSL: MSL plus moment-matched two-tower leaf scorer for cold SIDs",
+      "axis": "supervision_loss_rewrite",
+      "single_core_principle": "Combine MSL with a two-stage fusion moment-matched dense content scorer on top of unsupported trie leaves.",
+      "new_component_count": 2,
+      "is_reassembly_combo": true,
+      "scoop_risk_pct": 70,
+      "nearest_classic_and_2025_2026_prior": "MSL (arXiv:2504.04178) + Chao et al. (ECCV 2016) GZSL calibrated stacking + COBRA (2025) / LIGER (2024)",
+      "strongest_trivial_baseline": "Warm-AR + Direct Cold-Catalog Two-Tower Merge",
+      "why_trivial_baseline_provably_fails": "Not proven; direct cold merge bypasses the 94.88% prefix beam drop.",
+      "beatable_by_trivial_baseline": true,
+      "algebraic_stress_test": "Overwriting cold leaf logits makes MSL at Level L algebraically unused and inflates bucket partition function by (W+C)/W.",
+      "unresolved_algebraic_flaw": true,
+      "redteam_novelty_est": 4.0,
+      "redteam_soundness_est": 4.0,
+      "redteam_significance_est": 5.0
+    },
+    {
+      "id": "S2_backtracking_beam",
+      "title": "Adaptive Backtracking & Lookahead Pruning for SID Beam Search",
+      "axis": "decoding_index_rewrite",
+      "single_core_principle": "Attach a lightweight backtracking probability head to step back from erroneous Level-1 SID branches during beam search.",
+      "new_component_count": 1,
+      "is_reassembly_combo": false,
+      "scoop_risk_pct": 85,
+      "nearest_classic_and_2025_2026_prior": "BAD (arXiv:2612.07775, Dec 2026) + PAG (SIGIR 2024) + classic A* search",
+      "strongest_trivial_baseline": "Wider Level-1 beam search (B1=50)",
+      "why_trivial_baseline_provably_fails": "Wider Level-1 beam often recovers the same early-pruned paths at comparable latency.",
+      "beatable_by_trivial_baseline": true,
+      "algebraic_stress_test": "Backtracking head cannot guarantee exact global top-M optimality without worst-case full-tree traversal.",
+      "unresolved_algebraic_flaw": false,
+      "redteam_novelty_est": 2.5,
+      "redteam_soundness_est": 5.0,
+      "redteam_significance_est": 4.5
+    },
+    {
+      "id": "S3_adaptive_tree_sid",
+      "title": "Prefix-Conditioned Adaptive Codebook Branching for Semantic IDs",
+      "axis": "representation_transform",
+      "single_core_principle": "Replace fixed-K RQ-VAE with dynamic per-node silhouette branching and pairwise topological alignment.",
+      "new_component_count": 1,
+      "is_reassembly_combo": false,
+      "scoop_risk_pct": 88,
+      "nearest_classic_and_2025_2026_prior": "AST (arXiv:2611.11549, Nov 2026) + TopoSID (arXiv:2612.20909, Dec 2026) + PAIR (arXiv:2612.17611, Dec 2026)",
+      "strongest_trivial_baseline": "Sinkhorn-balanced LETTER (SIGIR 2024)",
+      "why_trivial_baseline_provably_fails": "Directly overlaps November-December 2026 arXiv papers on adaptive branching and topological SIDs.",
+      "beatable_by_trivial_baseline": false,
+      "algebraic_stress_test": "Variable branching still uses LogSumExp autoregressive factorization and therefore still suffers Sum-vs-Max pruning.",
+      "unresolved_algebraic_flaw": false,
+      "redteam_novelty_est": 2.0,
+      "redteam_soundness_est": 5.5,
+      "redteam_significance_est": 4.5
+    },
+    {
+      "id": "S4_mem_gen_distill",
+      "title": "Dual-Route Transition Memory Distillation for Recurring vs Unseen SIDs",
+      "axis": "compute_placement_shift",
+      "single_core_principle": "Route recurring user-item transitions to a memorized teacher while keeping generalization SIDs in the student.",
+      "new_component_count": 2,
+      "is_reassembly_combo": true,
+      "scoop_risk_pct": 92,
+      "nearest_classic_and_2025_2026_prior": "MemOPSD (arXiv:2612.28748, Dec 2026) + TMGRec (arXiv:2612.21865, Dec 2026) + HCTM (arXiv:2612.03251, Dec 2026)",
+      "strongest_trivial_baseline": "Co-occurrence cache fused with standard TIGER logits",
+      "why_trivial_baseline_provably_fails": "Directly scooped by three December 2026 papers solving the exact same trade-off.",
+      "beatable_by_trivial_baseline": true,
+      "algebraic_stress_test": "Two-route gating introduces redundant capacity and routing threshold sensitivity.",
+      "unresolved_algebraic_flaw": false,
+      "redteam_novelty_est": 1.5,
+      "redteam_soundness_est": 4.5,
+      "redteam_significance_est": 5.0
+    },
+    {
+      "id": "S5_tropgr",
+      "title": "TropGR: Tropical Max-Heap Autoregressive Factorization for Zero-Pruning Semantic-ID Beam Search",
+      "axis": "supervision_loss_rewrite",
+      "single_core_principle": "Replace autoregressive LogSumExp normalization with tropical max-normalization z_l - max(z_l) trained end-to-end via item-level log-q-corrected softmax so every prefix score identically equals its subtree maximum and width-M beam search provably recovers the exact global Top-M catalog items with zero pruning error.",
+      "new_component_count": 1,
+      "is_reassembly_combo": false,
+      "scoop_risk_pct": 25,
+      "nearest_classic_and_2025_2026_prior": "Classic TDM (KDD 2018) enforces max-heap via per-node binary discriminators incompatible with autoregressive sequence scoring; PAG (SIGIR 2024) & BAD (arXiv:2612.07775) add extra lookahead/backtracking heads; Beyond SIDs / CQG (arXiv:2610.12977) abandons discrete SIDs. Zero prior work achieves exact max-heap telescoping inside a standard autoregressive Transformer via tropical normalization + item-level training.",
+      "strongest_trivial_baseline": "Inference-only z - max(z) on LML/MSL model AND 5x wider beam search (B=50) on LML/MSL",
+      "why_trivial_baseline_provably_fails": "Inference-only z - max(z) on an LML-trained model is algebraically worse because LML fits log-SUM rather than log-MAX, inverting final leaf rankings on the 2-cluster counterexample; wider beam search (B=50) still prunes sharp low-entropy clusters whenever more than B high-entropy broad clusters have larger subtree sum, and incurs 5x decoding latency.",
+      "beatable_by_trivial_baseline": false,
+      "algebraic_stress_test": "Exact telescoping identity proven for ALL theta: because max_{c' in V} (z_l(c') - max z_l) == 0 identically at every trie node, max_{y in Subtree(c_<=l)} S_theta(y) == S_{theta,l}(c_<=l), guaranteeing 0% pruning error at beam width B = M; non-vanishing subgradient verified for every negative item y^- != argmax y.",
+      "unresolved_algebraic_flaw": false,
+      "redteam_novelty_est": 7.5,
+      "redteam_soundness_est": 7.0,
+      "redteam_significance_est": 7.5
+    }
+  ],
+  "redesign_rounds": [
+    {
+      "version": 1,
+      "flaw_targeted": "Initial Sum-vs-Max intuition risked colliding with TDM (KDD 2018) max-heap binary trees and inference-only heuristic logit shifts.",
+      "structural_fix": "Derived the exact Tropical Telescoping Product Identity (z_l - max z_l) + item-level log-q-corrected softmax training, proving exact Top-M beam optimality for ALL theta with ZERO extra parameters/latency and proving inference-only z - max(z) on LML actively corrupts leaf rankings."
+    },
+    {
+      "version": 2,
+      "flaw_targeted": "Checked gradient vanishing when positive c*_l == argmax c_l and negative sampling popularity bias in item-level softmax.",
+      "structural_fix": "Verified negative items y^- != argmax(y) maintain non-zero subgradients at every diverging level, included log-q correction for unbiased Theorem 3 recovery, and designed exact matched GPU verification against LML, MSL, LML+InfMax, and 5x-wider-beam (B=50) + Exact Global Top-10 oracle."
+    }
+  ]
+}

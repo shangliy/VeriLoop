@@ -1,0 +1,74 @@
+{
+  "title": "TropGR: Tropical Max-Heap Autoregressive Factorization for Zero-Pruning Semantic-ID Beam Search",
+  "task": "Eliminate finite-beam prefix pruning error in autoregressive Semantic-ID (SID) generative recommendation—where standard LogSumExp MLE trains prefixes to predict subtree sums rather than subtree maxima—without adding extra parameters, look-ahead heads, backtracking passes, or abandoning discrete trie decoding.",
+  "deployment_regime": "trainable",
+  "bottleneck_object": "supervision_loss",
+  "baseline_operator": "Standard autoregressive Semantic-ID training with token-level LogSumExp cross-entropy (LML / TIGER / LETTER / ZeroGR arXiv:2611.04715) or trie-masked softmax (MSL arXiv:2504.04178), decoded with finite-width constrained beam search (B=10).",
+  "anti_wrapper_counterexample": {
+    "setup": "Two equal-cardinality Level-1 clusters (|A|=|B|=100, so Sinkhorn balancing LETTER cannot distinguish them): Cluster A has 100 mediocre items each with pi*(y)=0.006 (sum=0.60, max=0.006); Cluster B has 1 sharp target item y* with pi*(y*)=0.40 and 99 zero-prob items (sum=0.40, max=0.40).",
+    "baseline_failure": "Even an exact zero-error Bayes-optimal MLE model assigns P(A)=0.60 > P(B)=0.40, so greedy/finite-beam search prunes the unique Bayes-optimal item y* (67x higher true probability) at Step 1. On real Amazon-Pet K=64 (3 seeds), LML/MSL beam-1 misses its own global #1 item 64.1%-64.3% of the time and beam-10 prunes 18.7%-20.0% of its own global Top-10 target hits.",
+    "wrapper_failure": "Swapping log_softmax for z - max(z) at inference time on an LML-trained model (LML_InfMax) corrupts leaf rankings on the 2-cluster counterexample (A_mediocre=0.0 > B_target=-0.4055) and drops Amazon-Pet B10 Recall@10 from 0.0511 to 0.0439 (-14.1%, Niche -26.3%). Static cluster-size debiasing (-log|c_1|) fails because |A|=|B|=100.",
+    "why_wrapper_fails": "The pruning error is caused by user-conditional subtree entropy H(c_{>l}|u,c_{<=l}) baked into the LogSumExp partition function during training, not static cluster size or decoding heuristic; fixing it requires replacing the step normalization algebra AND aligning the training loss to the item-level telescoping score."
+  },
+  "operator_moves": [
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Replace per-step LogSumExp normalization with Tropical Max-Normalization z_l(c) - max_{c' in V(c_<l)} z_l(c') <= 0 inside the autoregressive decoder, and train the telescoping full-item score S_theta(y|u) = sum_l z_tilde_l(c_l) end-to-end with unbiased item-level sampled softmax.",
+      "replaced_or_removed_step": "Replaces token-level LogSumExp cross-entropy (which fits subtree sums) with tropical max-normalized item-level softmax (which enforces exact max-heap telescoping S_{theta,l}(c_{<=l}) == max_{y in Subtree} S_theta(y) for all theta).",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    },
+    {
+      "axis": "decoding_index_rewrite",
+      "internal_operator": "Attach a backtracking probability head (BAD arXiv:2612.07775) or simultaneous lookahead model (PAG SIGIR 2024) on top of a frozen LogSumExp autoregressive backbone.",
+      "replaced_or_removed_step": "Adds extra backtracking/lookahead passes to repair early prefix pruning without changing the underlying LogSumExp sum-vs-max objective.",
+      "online_cost_delta": "higher",
+      "breaks_counterexample": false
+    },
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Abandon discrete Semantic IDs and replace autoregressive beam search with single-step continuous-query ANN retrieval (Beyond Semantic IDs / CQG arXiv:2610.12977).",
+      "replaced_or_removed_step": "Removes discrete hierarchical tokenization and trie-constrained decoding entirely.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true
+    }
+  ],
+  "selected_axis": "supervision_loss_rewrite",
+  "mechanism": "TropGR replaces per-step LogSumExp normalization with Tropical Max-Normalization z_tilde_l(c|u,c_<l) = z_l(c|u,c_<l) - max_{c' in V(c_<l)} z_l(c'|u,c_<l) <= 0 and trains the telescoping leaf score S_theta(y|u) = sum_{l=1}^L z_tilde_l(c_l) end-to-end via unbiased uniform (or log-q-corrected) item-level cross-entropy, proving that for EVERY parameter vector theta, max_{y in Subtree(c_<=l)} S_theta(y) == S_{theta,l}(c_<=l) identically and constrained beam search of width B = M recovers the exact global Top-M catalog items with 0.00% pruning error and zero extra parameters or inference latency.",
+  "cheapest_rival": "Standard LML (TIGER/LETTER/ZeroGR), trie-masked MSL (arXiv:2504.04178), inference-only tropical normalization (LML_InfMax), and 5x wider beam search (B=50) on LML/MSL.",
+  "distinguishing_prediction": "Across matched Transformer backbones, (1) TropGR achieves identically 1.0000 Beam-1/Exact-Top-1 match, 1.0000 Beam-10/Exact-Top-10 overlap, and 0.0000 pruned target rate (vs 35.7%-35.9% B1 match and 18.7%-20.0% pruned target rate for LML/MSL); (2) TropGR at B=10 matches or beats LML at 5x wider beam B=50 while delivering >40% relative gains on compact/low-entropy niche clusters; (3) inference-only LML_InfMax degrades accuracy below LML, and uncorrected hard-argmax negatives degrade TropGR by violating unbiased log-q recovery.",
+  "first_order_rewrite": "Replaces step-wise LogSumExp normalization with tropical max-normalization z_l - max(z_l) trained via unbiased item-level sampled softmax.",
+  "second_order_bottleneck": "Uniform item-level sampled softmax incurs gradient variance when negative sample count n_neg is small (causing TropGR at n_neg=63 to trail exhaustive-beam MSL B=50 by 0.0544 vs 0.0565 despite beating MSL at B=1,5,10), motivating log-q-corrected larger-n_neg or in-batch negative scaling.",
+  "domain_physics_gap": {
+    "abstract_model_assumption": "Standard autoregressive language modeling maximizes sequence likelihood for sampling a single trajectory, where marginalizing prefixes by subtree sum P(c_1) = sum_{y in c_1} P(y) is Bayes-consistent.",
+    "target_system_physics": "In Semantic-ID generative recommendation, the objective is deterministic finite-beam Top-M item retrieval over a fixed catalog trie where sibling subtrees have sharply heterogeneous user-conditional entropies (broad noisy clusters vs sharp niche clusters).",
+    "why_mechanism_needs_target_physics": "Tropical max-heap telescoping specifically exploits finite-depth closed-leaf catalog tries to make every internal beam prefix equal its exact subtree maximum with zero pruning error, whereas open-ended text generation requires sampling from sum-normalized token distributions."
+  },
+  "prior_art_audit": {
+    "classic_foundations": [
+      "Zhu et al. (KDD 2018, TDM) & Zhu et al. (NeurIPS 2019, JTM): enforce max-heap property via independent per-node binary classifiers with node-level embeddings, incompatible with additive autoregressive Transformer log-scores",
+      "Rajput et al. (NeurIPS 2023, TIGER) & Wang et al. (SIGIR 2024, LETTER): autoregressive RQ-VAE Semantic-ID GR trained with token-level LogSumExp cross-entropy",
+      "Zeng et al. (SIGIR 2024, PAG): adds an auxiliary simultaneous look-ahead model to mitigate myopic beam pruning"
+    ],
+    "frontier_2025_2026": [
+      "arXiv:2612.07775 (2026-12, BAD: Backtracking Autoregressive Decoding): observes >80% early Level-1 errors in SID beam search and bolts on a backtracking head rather than fixing the LogSumExp Sum-vs-Max objective",
+      "arXiv:2610.12977 (2026-10, Beyond Semantic IDs / CQG): diagnoses finite-beam reachability ceilings in discrete SIDs and abandons discrete SIDs for continuous-query ANN",
+      "arXiv:2504.04178 (2025-04, MSL) & arXiv:2611.04715 (2026-11, ZeroGR): mask invalid tokens during training/serving while preserving LogSumExp sum-factorization (still 18.7% B10 pruning rate in our pilot)",
+      "arXiv:2611.11549 (2026-11, AST) & arXiv:2612.20909 (2026-12, TopoSID): redesign SID tree construction/topology while keeping standard LogSumExp autoregressive beam search"
+    ],
+    "explicit_differentiation": "First work to prove and empirically realize exact max-heap telescoping inside a standard autoregressive Semantic-ID Transformer via a single algebraic change—tropical max-normalization z_l - max(z_l) trained end-to-end with unbiased item-level softmax—guaranteeing 0% beam-pruning error at width B=M for every parameter vector theta with zero extra parameters or inference latency."
+  },
+  "matched_control_plan": "Compare exact matched Transformer backbone across LML (B=1,5,10,20,50 + exhaustive oracle), MSL (arXiv:2504.04178, B=1..50 + oracle), LML_InfMax (inference-only tropical normalization), TropGR_Hard (uncorrected argmax negative ablation), and TropGR_Unif (unbiased uniform / log-q-corrected item-level softmax), plus PAG/BAD/TDM and n_neg scaling sweeps across K=64 and K=256.",
+  "algebraic_invariance_check": "Verified exact algebraic identity and non-degeneracy: (1) for every theta and prefix c_{<=l}, max_{c' in V(c_<l)} [z_l(c') - max z_l] == 0 identically, so max_{y in Subtree(c_<=l)} S_theta(y) == S_{theta,l}(c_<=l) with zero remaining subtree penalty; (2) unlike R5 shift-invariance, subtracting max_{c'} z_l(c') changes the relative scale across DIFFERENT parent prefixes in beam search (setting every prefix's best completion to 0 rather than -log Z_l); (3) for every negative item y^- != argmax(y), at least one diverging level has c^-_l != argmax, guaranteeing non-vanishing subgradients; (4) unbiased uniform / log-q-corrected item-level softmax uniquely recovers S_{theta*}(y) = log pi*(y) - log max_{y'} pi*(y').",
+  "insightpro_provenance": {
+    "packet_path": "../ideate_frontier_gr/stage1/insightpro_packet.json",
+    "packet_sha256": "48a3ca00e8ee59b27708a1815a2989b2eb69971afb89992515a4535fad23a975",
+    "problem_ids": ["generative-llm-rec-P0084"],
+    "insight_ids": ["process-verification-search-I0137"]
+  },
+  "frontier_provenance": {
+    "packet_path": "../ideate_frontier_gr/stage1/frontier_papers.json",
+    "frontier_sha256": "8e85476cc3ecccf79713e493681b30ca2352d3b3187e1049bd467fd69d10a978",
+    "cited_paper_ids": ["arXiv:2612.07775", "arXiv:2611.04715", "arXiv:2611.11549"]
+  }
+}

@@ -482,3 +482,127 @@ def write_frontier_packet(packet: dict[str, Any], output_path: Path, brief_path:
     if brief_path is not None:
         brief_path.parent.mkdir(parents=True, exist_ok=True)
         brief_path.write_text(render_frontier_brief(packet), encoding="utf-8")
+
+
+_PROBLEM_CUE_RE = re.compile(
+    r"\b(?:however|yet|struggle|fail|suffer|limitation|bottleneck|challenge|collapse|overlook|ignore|mismatch|bias|blind|unable|cannot|incur|degrade)\b",
+    re.I,
+)
+_MECHANISM_CUE_RE = re.compile(
+    r"\b(?:we propose|we introduce|we present|our method|our approach|our framework|formulate|reformulate|decouple|replace|instead of)\b",
+    re.I,
+)
+_ASSUMPTION_CUE_RE = re.compile(
+    r"\b(?:assum|fixed|static|unidirectional|left-to-right|independent|homogeneous|closed-world|pointwise|fixed-codebook|predefined|stationary|uniform)\b",
+    re.I,
+)
+
+
+def _split_sentences(text: str) -> list[str]:
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", _clean_ws(text)) if len(s.strip()) >= 15]
+
+
+def distill_frontier_cards(
+    frontier_packet_path: Path,
+    *,
+    output_path: Path | None = None,
+    brief_path: Path | None = None,
+    min_year: int = 2025,
+    enriched_cards: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Distill live 2025-2026 arXiv/OpenAlex papers into InsightPro-compatible structured cards.
+
+    Extracts per-paper `problem`, `mechanism`, `hidden_assumptions`, and `failure_conditions`,
+    plus cross-paper assumption tensions, cryptographically bound to `frontier_papers.json` SHA-256.
+    """
+    pkt = verify_frontier_packet(frontier_packet_path)
+    papers = [
+        p for p in (pkt.get("papers") or [])
+        if isinstance(p, dict) and (p.get("year") is None or int(p["year"]) >= int(min_year))
+    ]
+    by_id = {str(p.get("id")): p for p in papers if p.get("id")}
+    enriched_map = {
+        str(c.get("paper_id")): c for c in (enriched_cards or []) if isinstance(c, dict) and c.get("paper_id")
+    }
+
+    cards: list[dict[str, Any]] = []
+    assumption_index: dict[str, list[str]] = {}
+    for p in papers:
+        pid = str(p.get("id") or "")
+        sents = _split_sentences(str(p.get("abstract") or ""))
+        prob_s = next((s for s in sents if _PROBLEM_CUE_RE.search(s)), sents[0] if sents else "")
+        mech_s = next((s for s in sents if _MECHANISM_CUE_RE.search(s)), sents[-1] if sents else "")
+        assump_s = [s for s in sents if _ASSUMPTION_CUE_RE.search(s)][:2]
+
+        enr = enriched_map.get(pid) or {}
+        hidden_assumptions = enr.get("hidden_assumptions") or assump_s or [
+            "Implicitly relies on fixed catalog/training-time distribution alignment."
+        ]
+        failure_conditions = enr.get("failure_conditions") or (
+            [prob_s] if prob_s else ["Boundary outside tested benchmark setting unverified."]
+        )
+        card = {
+            "id": f"frontier-{pid.replace(':', '-')}",
+            "paper_id": pid,
+            "year": p.get("year"),
+            "published": p.get("published"),
+            "venue": p.get("venue"),
+            "title": p.get("title"),
+            "kind": "frontier_problem_insight",
+            "problem_statement": str(enr.get("problem_statement") or prob_s)[:420],
+            "mechanism": str(enr.get("mechanism") or mech_s)[:420],
+            "hidden_assumptions": [str(x)[:260] for x in hidden_assumptions][:3],
+            "failure_conditions": [str(x)[:260] for x in failure_conditions][:3],
+            "url": p.get("url"),
+        }
+        cards.append(card)
+        for kw in re.findall(
+            r"\b(?:autoregressive|parallel|diffusion|trie|codebook|residual|cold-start|collision|beam|prefix|temporal|memorization|generalization|continuous|dense)\b",
+            f"{card['title']} {card['problem_statement']} {card['mechanism']}".lower(),
+        ):
+            assumption_index.setdefault(kw, [])
+            if pid not in assumption_index[kw]:
+                assumption_index[kw].append(pid)
+
+    # Surface dense clusters where >= 3 recent papers attack the same structural assumption
+    hot_clusters = [
+        {"axis": kw, "paper_count": len(pids), "paper_ids": pids[:8]}
+        for kw, pids in sorted(assumption_index.items(), key=lambda kv: len(kv[1]), reverse=True)
+        if len(pids) >= 3
+    ][:10]
+
+    core = {
+        "schema_version": 1,
+        "source_frontier_sha256": pkt["frontier_sha256"],
+        "min_year": int(min_year),
+        "card_count": len(cards),
+        "cards": cards,
+        "hot_clusters": hot_clusters,
+    }
+    result = {
+        **core,
+        "cards_sha256": _canon_sha256(core),
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    if output_path is not None:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if brief_path is not None:
+        lines = [
+            f"# Local 2025-2026 InsightPro-Style Frontier Cards ({len(cards)} papers)",
+            f"- Source Frontier SHA-256: `{pkt['frontier_sha256']}` | Cards SHA-256: `{result['cards_sha256']}`",
+            "",
+            "## Crowded 2025-2026 Axes (High Scoop Risk — Look for Hidden Assumptions & Contradictions)",
+        ]
+        for cl in hot_clusters:
+            lines.append(f"- **{cl['axis']}** ({cl['paper_count']} recent papers): {', '.join(cl['paper_ids'])}")
+        lines.extend(["", "## Structured Problem / Mechanism / Hidden-Assumption Cards"])
+        for idx, c in enumerate(cards[:20], 1):
+            lines.append(f"{idx}. **[{c['paper_id']}] ({c['published']}) {c['title']}**")
+            lines.append(f"   - *Problem*: {c['problem_statement']}")
+            lines.append(f"   - *Mechanism*: {c['mechanism']}")
+            lines.append(f"   - *Hidden Assumption(s)*: {'; '.join(c['hidden_assumptions'])}")
+        brief_path.parent.mkdir(parents=True, exist_ok=True)
+        brief_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return result
+
