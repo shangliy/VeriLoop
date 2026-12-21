@@ -1,0 +1,22 @@
+{
+  "reviewer": "gemini-isolated",
+  "novelty": 5,
+  "soundness": 5,
+  "significance": 6,
+  "overall": 5,
+  "verdict": "Borderline Reject",
+  "scoop_risk_pct": 45,
+  "failure_tags": [
+    "MISSING_MATCHED_CONTROL",
+    "COST_OR_SCALING_FLAW"
+  ],
+  "prior_art_overlap": "Bridges OTM (Zhuo et al., ICML 2020) max-heap beam-search optimality with autoregressive SID generative retrieval (TIGER, LETTER, MSL) and beam-pruning fixes (RIPOR WWW 2024, PAG SIGIR 2024, BAD 2026). Mathematically, z_tilde = z - tau * LogSumExp(z/tau) is identical to temperature-scaled log-softmax tau * log softmax(z/tau), whose tau->0+ limit (Maslov dequantization / tropical max-plus) is classical.",
+  "fatal_flaws": [
+    "Asymptotic (B=50) ranking ceiling regression across all 4 datasets: SmoothTrop_Anneal's B=10 and B=50 R@10 are identical (0.1343, 0.0537, 0.0371, 0.1804) and lose at B=50 to MSL, LML_ItemCE, and/or PAG on every benchmark (e.g., 0.0371 vs PAG 0.0391 on Pet K=256; 0.1804 vs LML_ItemCE_Full 0.1889 on ML-1M), indicating the max-heap constraint degrades intrinsic ranking quality while only eliminating beam-search error at small B.",
+    "Missing critical controls: no ablation isolating end-to-end training-time tau-annealing from post-hoc/inference-time tau-scaling on a trained LML_ItemCE/MSL model, no compute-matched control for the ~2x training overhead of item-level sampled softmax (n_neg=127), and no empirical comparison against RIPOR (WWW 2024) or BAD (arXiv:2612.07775).",
+    "Limited catalog scale and mixed dense-ranking utility: experiments only cover 3.4k-15.2k item catalogs (missing standard TIGER benchmarks Beauty/Sports/Toys), and on K=256 L=4 SmoothTrop_Anneal only ties PAG on B=10 NDCG@10 (0.0193 vs 0.0194) while losing to LML_ItemCE_Full on ML-1M (0.1804 vs 0.1835)."
+  ],
+  "salvageable_core": "Smoothly annealing tau * log softmax(z_l / tau) from tau=1.0 to 0.08 during item-level training is a clean, zero-inference-overhead way to enforce max-heap telescoping without destabilizing high-branching (K=256, L=4) autoregressive Transformers, yielding strong Niche Cluster R@10 gains (+104% on Pet K=256) and 1.67x lower latency than PAG_Lookahead.",
+  "killer_control_required": "Compare SmoothTrop_Anneal against (1) inference-time / 1-epoch post-hoc tau-calibration (tau=0.08) applied to a converged LML_ItemCE (tau=1) or MSL checkpoint, (2) a fixed intermediate tau (e.g., tau=0.25) to test whether B=50 ceiling can be preserved without full collapse to tau=0.08, and (3) compute-matched MSL/LML_ItemCE accounting for the ~2x training overhead.",
+  "actionable_upgrade": "Run the missing post-hoc tau and fixed-tau controls, diagnose and mitigate the B=50 ranking ceiling drop (e.g., stopping annealing at tau~0.25 or mixing tau=1 and tau=0.08 objectives), implement the <1.2x prefix-shared negative sampler, and evaluate on Amazon-Beauty/Sports/Toys (K=256, L=4, 5 seeds) against RIPOR, PAG, and BAD."
+}

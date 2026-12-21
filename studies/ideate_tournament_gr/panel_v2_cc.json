@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "Smooth-TropGR: Parameter-Free Autoregressive OTM Calibration",
+  "pitch_sha256": "0ce45473e5ff5ff9fbe4019ccbc7e2a992a2f15fe8c6fd3cdad995fca073d117",
+  "n_reviewers": 2,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 3.5,
+    "soundness": 4.5,
+    "significance": 4.0,
+    "overall": 3.5,
+    "scoop_risk_pct": 72.5
+  },
+  "min_overall": 3.0,
+  "max_overall": 4.0,
+  "verdict_counts": {
+    "Clear Reject": 1,
+    "Borderline Reject": 1
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "PHYSICS_WASHING": 1,
+    "MISSING_MATCHED_CONTROL": 2,
+    "WEAK_BENCHMARK_PLAN": 1,
+    "REDUNDANT_COMPONENTS": 1,
+    "COST_OR_SCALING_FLAW": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "MISSING_MATCHED_CONTROL"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 3.0,
+      "soundness": 4.0,
+      "significance": 3.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 70,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "PHYSICS_WASHING",
+        "MISSING_MATCHED_CONTROL",
+        "WEAK_BENCHMARK_PLAN"
+      ],
+      "prior_art_overlap": "Moving from sum (forward/LogSumExp) to max (Viterbi/tropical) scoring with a smoothing temperature tau·LSE(z/tau) that is annealed toward max is standard: smoothed-max dynamic programming (Mensch & Blondel, ICML 2018), beam-aware training (Collins & Roark 2004 early-update; Wiseman & Rush 2016 BSO; Goyal et al. 2018 continuous beam relaxation), and OTM (ICML 2020), which already states the max-heap Bellman target. Calling a temperature on the per-prefix normalizer 'tropical factorization' renames that known smoothed max-marginal trick. It does not add a new mechanism, and the 2024-2026 work on beam-aware generative retrieval (RIPOR, PAG, BAD) covers the same search-error problem.",
+      "fatal_flaws": [
+        "The gain appears to come from removing search error, not from a better ranker. At B=50, SmoothTrop R@10 stays at its B=10 value (0.0371 on Pet-256; 0.1804 on ML-1M), while MSL (0.0388) and LML_ItemCE_Full (0.1889) pass it. Its exactly-decoded ranking is worse than the baselines' near-exact rankings, so the method trades model quality for beam-friendliness. The paper should state this plainly instead of presenting it as a Pareto win.",
+        "'Parameter-free' is false. The tau schedule (start value, end value 0.08, cosine or exponential shape) is a set of hyperparameters, and ML-1M reports a separately chosen tau=0.25 for the niche metric. The pitch does not show matched tuning budgets for OTM_MaxHeap, PAG or MSL, and OTM_MaxHeap collapsing to 0.0266 at K=256 looks more like a poorly tuned port than a baseline anyone would accept.",
+        "The evidence is small and thin. Absolute gains are about 0.002 to 0.006 R@10. The setting that matters (K=256, L=4) has only one dataset and 3 seeds, with the std of 0.0013 overlapping PAG. The niche +104% comes from a self-defined bottom-25% cluster bucket on a single dataset. The paired bootstrap CIs are not specified: with 5 seeds they must be resamples over users, which understates variance across seeds. Beauty, Sports and Toys, the standard TIGER/LETTER benchmarks, are missing, and so are RIPOR and BAD."
+      ],
+      "salvageable_core": "The diagnosis is clear and correct: sum-marginal SID training is beam-inconsistent. A single, free normalizer change that makes beam search nearly exact (B=10 is about as good as B=50) at no extra latency, compared with PAG's 1.8x, is a useful engineering result. The loss-matched LML_ItemCE control is the right kind of control.",
+      "killer_control_required": "Score every model with exhaustive full-catalog decoding (or very large B) and report R@10 and NDCG@10. This splits each model's result into model error and search error. If SmoothTrop's exact ranking is not at least as good as MSL's and LML_ItemCE's exact rankings, the contribution reduces to 'beam-consistent at the cost of accuracy'. Then compare it at matched latency against simply widening MSL's beam, for example MSL at B=20 or B=30 versus SmoothTrop at B=10.",
+      "actionable_upgrade": "Recast the paper as a precise accuracy/latency trade-off study. Show that Smooth-TropGR at B=10 beats MSL or LML_ItemCE at a beam width with equal or higher latency, using exhaustive-oracle decomposition. Run it on Beauty, Sports and Toys at K=256, L=4 with LETTER codebooks, 5 seeds, matched hyperparameter search for every baseline, and comparisons to RIPOR and BAD. Add a theorem bounding beam regret as a function of tau, so the contribution is more than a temperature trick."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 4.0,
+      "soundness": 5.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 75,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS",
+        "COST_OR_SCALING_FLAW"
+      ],
+      "prior_art_overlap": "Mohri et al., 'Weighted Finite-State Transducers in Speech Recognition' (2002), established tropical/log-semiring weight pushing, while Zhuo et al., 'Learning Optimal Tree Models under Beam Search' (ICML 2020), established the retrieval calibration principle. Wang et al., 'MSL: Not All Tokens Are What You Need for Tuning LLM as a Recommender' (SIGIR 2025), and Yu et al., 'APAO: Adaptive Prefix-Aware Optimization for Generative Recommendation' (2026), overlap substantially with the training-decoding motivation, although I found no verified exact duplication of the proposed annealed parameterization.",
+      "fatal_flaws": [
+        "The proposed operator is exactly τ·log_softmax(z/τ). Positive-temperature decoding is ordinary temperature-scaled autoregressive beam search, and the outer factor changes item-loss sharpness during training. At τ=0.08, exact max-heap optimality is unproven and generally false.",
+        "The loss-matched baseline fails to isolate annealing from fixed temperature, inference-only temperature scaling, and item-loss temperature. Hard normalization already matches or beats annealing on Amazon-MI and is conspicuously absent from both high-branching experiments. The necessity of the central contribution remains unestablished.",
+        "Amazon-MI specifies 8,074 items but only 16^3=4,096 possible IDs, making unique item retrieval impossible without an undisclosed collision-resolution mechanism. Furthermore, the claimed zero latency overhead contradicts measured latency, training costs approximately double, and wider-beam MSL beats the proposed method on every dataset."
+      ],
+      "salvageable_core": "The mechanism genuinely exploits the constrained SID trie's prefix-survival geometry. The hard-limit factorization provides an elegant structural guarantee for recovering model-ranked leaves, and the narrow-beam improvements suggest a potentially useful accuracy-compute tradeoff.",
+      "killer_control_required": "Run a matched factorial temperature experiment crossing training schedules (fixed 1, fixed 0.08, annealed, hard) with inference temperatures (1, 0.08, hard), independently controlling item-loss temperature, identical negatives, tuning budgets, compute and seeds. Measure exhaustive item ranking, beam-to-exhaustive top-10 agreement and ground-truth recall to separate improved ranking from improved search.",
+      "actionable_upgrade": "Derive a finite-temperature prefix-error bound using actual subtree branching and score margins, then demonstrate that it predicts pruning failures and enables adaptive temperature selection. Resolve SID collisions explicitly and establish a statistically significant advantage over tuned fixed-temperature and inference-only controls on million-item catalogs at matched end-to-end compute."
+    }
+  ],
+  "panel_sha256": "49fde75f096fa6ebda40446a5414f125b74a4efc07b5a1ee598744b3f2c1dc4f",
+  "created_at": "2026-12-21T06:23:05.720999+00:00"
+}
