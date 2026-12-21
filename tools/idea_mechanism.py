@@ -290,6 +290,194 @@ _PHYSICS_WASHING_RE = re.compile(
 )
 
 
+def _norm_title_for_match(text: str) -> str:
+    return re.sub(r"\W+", " ", (text or "").casefold()).strip()
+
+
+def _paper_matches_text(paper: dict, text: str, norm_text: str) -> bool:
+    pid = str(paper.get("id") or "").strip()
+    aid = str(paper.get("arxiv_id") or "").strip()
+    oid = str(paper.get("openalex_id") or "").strip()
+    if aid and aid in text:
+        return True
+    if pid and pid.casefold() in text.casefold():
+        return True
+    if oid and oid in text:
+        return True
+    title = _norm_title_for_match(str(paper.get("title") or ""))
+    # Match full title or distinctive prefix (>= 22 chars) or colon acronym prefix (e.g., "cobra", "liger")
+    if len(title) >= 18 and title in norm_text:
+        return True
+    words = title.split()
+    if len(words) >= 4:
+        prefix = " ".join(words[:4])
+        if len(prefix) >= 20 and prefix in norm_text:
+            return True
+    raw_title = str(paper.get("title") or "")
+    if ":" in raw_title:
+        lead = raw_title.split(":", 1)[0].strip()
+        if 3 <= len(lead) <= 24 and re.search(rf"\b{re.escape(lead)}\b", text):
+            return True
+    return False
+
+
+def _verify_frontier_provenance(
+    spec: dict,
+    findings: list[dict],
+    *,
+    base_dir=None,
+    frontier_packet_path=None,
+    pitch_path=None,
+    min_cited_frontier: int = 2,
+    min_year: int = 2025,
+) -> dict | None:
+    """Cryptographically verify 2025-2026 frontier_papers.json grounding in BOTH spec.json and optional pitch.md."""
+    prov = spec.get("frontier_provenance")
+    if prov is None and frontier_packet_path is None:
+        return None
+
+    pkt_path = None
+    claimed_sha = None
+    claimed_ids: list[str] = []
+    if isinstance(prov, dict):
+        claimed_sha = str(prov.get("frontier_sha256") or "").strip() or None
+        raw_ids = prov.get("cited_paper_ids") or []
+        if isinstance(raw_ids, list):
+            claimed_ids = [str(x).strip() for x in raw_ids if str(x).strip()]
+        if prov.get("packet_path"):
+            p = Path(str(prov["packet_path"]))
+            pkt_path = p if p.is_absolute() else ((base_dir / p) if base_dir else p)
+    elif prov is not None:
+        findings.append(dict(code="INVALID_FRONTIER_PROVENANCE", detail="frontier_provenance must be a JSON object."))
+        return None
+
+    if frontier_packet_path is not None:
+        pkt_path = Path(frontier_packet_path)
+
+    if pkt_path is None or not pkt_path.is_file():
+        findings.append(
+            dict(
+                code="UNVERIFIED_FRONTIER_PACKET",
+                detail=f"Frontier packet JSON not found on disk ({pkt_path}); run `./veriloop ideate workflow frontier` first.",
+            )
+        )
+        return {"packet_verified": False, "packet_path": str(pkt_path) if pkt_path else None}
+
+    try:
+        try:
+            import idea_frontier
+        except ImportError:
+            from tools import idea_frontier
+        pkt = idea_frontier.verify_frontier_packet(pkt_path)
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        findings.append(dict(code="FRONTIER_SHA256_MISMATCH", detail=str(exc)))
+        return {"packet_verified": False, "packet_path": str(pkt_path)}
+
+    real_sha = pkt["frontier_sha256"]
+    if claimed_sha and claimed_sha.lower() != real_sha.lower():
+        findings.append(
+            dict(
+                code="FRONTIER_SHA256_MISMATCH",
+                detail=f"Claimed frontier_sha256 ({claimed_sha[:12]}...) != verified packet digest ({real_sha[:12]}...).",
+            )
+        )
+
+    papers = [p for p in (pkt.get("papers") or []) if isinstance(p, dict)]
+    recent_papers = [p for p in papers if isinstance(p.get("year"), int) and int(p["year"]) >= min_year]
+    by_any_id: dict[str, dict] = {}
+    for p in papers:
+        for k in ("id", "arxiv_id", "openalex_id"):
+            v = str(p.get(k) or "").strip()
+            if v:
+                by_any_id[v.casefold()] = p
+
+    # Verify explicitly claimed IDs exist in packet and meet recency
+    missing_ids = []
+    old_ids = []
+    for cid in claimed_ids:
+        hit = by_any_id.get(cid.casefold())
+        if hit is None:
+            missing_ids.append(cid)
+        elif not isinstance(hit.get("year"), int) or int(hit["year"]) < min_year:
+            old_ids.append(f"{cid} (year={hit.get('year')})")
+    if missing_ids:
+        findings.append(
+            dict(
+                code="FRONTIER_ID_NOT_IN_PACKET",
+                detail=f"Claimed frontier cited_paper_ids not found in verified frontier packet: {missing_ids}",
+            )
+        )
+    if old_ids:
+        findings.append(
+            dict(
+                code="FRONTIER_CITATION_TOO_OLD",
+                detail=f"Claimed frontier papers are older than {min_year}: {old_ids}",
+            )
+        )
+
+    # Check prior_art_audit.frontier_2025_2026 actually cites >= min_cited_frontier verified >=2025 papers
+    paa = spec.get("prior_art_audit") if isinstance(spec.get("prior_art_audit"), dict) else {}
+    frontier_entries = paa.get("frontier_2025_2026") if isinstance(paa.get("frontier_2025_2026"), list) else []
+    spec_frontier_text = "\n".join(str(x) for x in frontier_entries)
+    spec_norm = _norm_title_for_match(spec_frontier_text)
+    matched_in_spec = [
+        p["id"] for p in recent_papers if _paper_matches_text(p, spec_frontier_text, spec_norm)
+    ]
+    if len(matched_in_spec) < min_cited_frontier:
+        findings.append(
+            dict(
+                code="UNVERIFIED_FRONTIER_CITATION",
+                detail=(
+                    f"`prior_art_audit.frontier_2025_2026` must cite at least {min_cited_frontier} real >={min_year} "
+                    f"papers from verified frontier_papers.json (found {len(matched_in_spec)}: {matched_in_spec})."
+                ),
+            )
+        )
+
+    matched_in_pitch = None
+    if pitch_path is not None:
+        pp = Path(pitch_path)
+        if not pp.is_file():
+            findings.append(dict(code="PITCH_MISSING_FRONTIER_GROUNDING", detail=f"Pitch file not found: {pp}"))
+        else:
+            ptxt = pp.read_text(encoding="utf-8")
+            pnorm = _norm_title_for_match(ptxt)
+            matched_in_pitch = [p["id"] for p in recent_papers if _paper_matches_text(p, ptxt, pnorm)]
+            if len(matched_in_pitch) < min_cited_frontier:
+                findings.append(
+                    dict(
+                        code="PITCH_MISSING_FRONTIER_GROUNDING",
+                        detail=(
+                            f"Pitch ({pp.name}) must explicitly name and differentiate against at least {min_cited_frontier} "
+                            f"verified >={min_year} frontier papers (found {len(matched_in_pitch)}: {matched_in_pitch})."
+                        ),
+                    )
+                )
+
+    # Algebraic invariance sanity check (prevents R5 shift-invariance / R4 sign-flip blunders)
+    alg_chk = str(spec.get("algebraic_invariance_check") or "").strip()
+    if len(alg_chk) < 24 or len(alg_chk.split()) < 5:
+        findings.append(
+            dict(
+                code="MISSING_ALGEBRAIC_SANITY_CHECK",
+                detail=(
+                    "Frontier-grounded audit requires `algebraic_invariance_check` (>=5 words) explicitly verifying "
+                    "non-cancellation (e.g., softmax shift-invariance, normalization noise blowup, RL advantage sign)."
+                ),
+            )
+        )
+
+    return {
+        "packet_verified": (not missing_ids) and (not claimed_sha or claimed_sha.lower() == real_sha.lower()),
+        "packet_path": str(pkt_path),
+        "frontier_sha256": real_sha,
+        "packet_recent_count": len(recent_papers),
+        "matched_in_spec": matched_in_spec,
+        "matched_in_pitch": matched_in_pitch,
+        "has_algebraic_invariance_check": len(alg_chk.split()) >= 5,
+    }
+
+
 def _check_strict_novelty(spec: dict, findings: list[dict], *, strict_novelty: bool) -> dict | None:
     """Enforce dual-channel prior-art audit, domain-physics gap, matched-control plan, and anti-physics-washing."""
     combined_claim = " ".join(
@@ -378,7 +566,15 @@ def _check_strict_novelty(spec: dict, findings: list[dict], *, strict_novelty: b
     )
 
 
-def derive(spec, *, base_dir=None, insightpro_packet_path=None, strict_novelty=False):
+def derive(
+    spec,
+    *,
+    base_dir=None,
+    insightpro_packet_path=None,
+    strict_novelty=False,
+    frontier_packet_path=None,
+    pitch_path=None,
+):
     """Validate a 5-stage algorithmic mechanism derivation and run hardened anti-wrapper, regime, and provenance checks."""
     if not isinstance(spec, dict):
         raise ValueError("expected a JSON object")
@@ -564,6 +760,15 @@ def derive(spec, *, base_dir=None, insightpro_packet_path=None, strict_novelty=F
     # 6. Anti-physics-washing + strict dual-channel prior-art & domain-physics gap audit
     nov_clean = _check_strict_novelty(spec, findings, strict_novelty=strict_novelty)
 
+    # 7. Cryptographic 2025-2026 live frontier literature & pitch grounding + algebraic sanity check
+    frontier_clean = _verify_frontier_provenance(
+        spec,
+        findings,
+        base_dir=base_dir,
+        frontier_packet_path=frontier_packet_path,
+        pitch_path=pitch_path,
+    )
+
     status = "draft" if not findings else "inspect"
     out = dict(
         status=status,
@@ -590,4 +795,6 @@ def derive(spec, *, base_dir=None, insightpro_packet_path=None, strict_novelty=F
         out["insightpro_provenance"] = ip_clean
     if nov_clean is not None:
         out["strict_novelty_audit"] = nov_clean
+    if frontier_clean is not None:
+        out["frontier_provenance"] = frontier_clean
     return out

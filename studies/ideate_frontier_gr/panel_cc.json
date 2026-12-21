@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "domain": "GR",
+  "idea_title": "Two Walls of Unsupported-Path Cold-Start in Semantic-ID GR",
+  "pitch_sha256": "96d2e2dfdf6729d0a278e0b091ebafe48e29cfce35387c07c136b59605ee32b2",
+  "n_reviewers": 2,
+  "reviewers": [
+    "claude-opus-5.5",
+    "openai-codex-gpt-6-luna"
+  ],
+  "mean_scores": {
+    "novelty": 3.5,
+    "soundness": 4.0,
+    "significance": 5.0,
+    "overall": 3.5,
+    "scoop_risk_pct": 80.0
+  },
+  "min_overall": 3.0,
+  "max_overall": 4.0,
+  "verdict_counts": {
+    "Borderline Reject": 1,
+    "Clear Reject": 1
+  },
+  "failure_tag_counts": {
+    "SCOOPED_CLASSIC": 2,
+    "SCOOPED_2025_2026": 2,
+    "MISSING_MATCHED_CONTROL": 2,
+    "REDUNDANT_COMPONENTS": 1,
+    "PHYSICS_WASHING": 1
+  },
+  "consensus_failure_tags": [
+    "SCOOPED_CLASSIC",
+    "SCOOPED_2025_2026",
+    "MISSING_MATCHED_CONTROL"
+  ],
+  "panel_decision": "REJECT_BEFORE_CODING",
+  "status": "inspect",
+  "reviews": [
+    {
+      "reviewer": "claude-opus-5.5",
+      "novelty": 4.0,
+      "soundness": 4.0,
+      "significance": 5.0,
+      "overall": 4.0,
+      "verdict": "Borderline Reject",
+      "scoop_risk_pct": 65,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "MISSING_MATCHED_CONTROL",
+        "REDUNDANT_COMPONENTS"
+      ],
+      "prior_art_overlap": "Wall 1 is a known result. A full softmax pushes down classes it never sees, which is the seen-class bias described in generalized zero-shot learning (Chao et al. 2016, calibrated stacking) and the prior-driven logit bias corrected in Menon et al. 2020. Its fix is simply MSL (arXiv:2504.04178). The Wall 2 fix combines a DropoutNet (2017) / CLCRec-style content scorer for cold items with the dense-leaf hybrids LIGER (2024) and COBRA (2025), so the main new piece is 'only on unsupported leaves plus moment matching'. I could not check the post-mid-2026 papers the pitch cites (2607.*–2612.*), so how much they overlap is unknown.",
+      "fatal_flaws": [
+        "The pitch has almost no statistical power for its Wall 2 claims. Cold R@10 of 0.0035, 0.0019 and 0.0017 is roughly 9, 5 and 4 hits out of 2,637, and the GeoMSL vs RandQ comparison uses only 2 seeds. Without bootstrap CIs, the 'random-chance ceiling' and 'codebook carries no geometry' conclusions are within noise.",
+        "Wall 1 is a textbook effect of training with negatives that are absent from the data, and the cure is someone else's method (MSL). That leaves the paper's contribution as a diagnosis on one dataset plus a hybrid scorer close to LIGER/COBRA, which is incremental.",
+        "SC-MSL is never tested against the trivial alternatives. A validation-tuned scalar bias on unsupported edges (GZSL calibrated stacking), a per-prefix leaf quota or wider beam, and a content-only cold retriever fused late with MSL could each explain the gain. Without them, the necessity of both the gating and the moment-matched content head is unproven, and the 'beam entropy' story may simply be miscalibration."
+      ],
+      "salvageable_core": "The pitch has a clean, mechanistic split by level: coarse prefixes survive (P2@10 of 5.12%) while leaf scoring fails, and the matched RandQ codebook control is a good design. Together these give a precise, measurable failure location for cold-start in SID recommenders, and that is publishable diagnostic value if it holds across K=256 and several datasets.",
+      "killer_control_required": "Hold the MSL backbone and beam fixed, then compare SC-MSL against two simpler options, each tuned on the same validation buckets with the same compute: (a) MSL plus a single tuned additive bias on unsupported leaves, and (b) MSL with late fusion of a standalone warm-trained content retriever over cold items only. Report bootstrap CIs on cold and warm metrics. If either matches SC-MSL, the proposed component is redundant.",
+      "actionable_upgrade": "Reframe the work as a generalized zero-shot calibration problem for SID tries, with a theory of seen-vs-unseen leaf bias across beam competition. Then show that SC-MSL beats the strongest of calibrated stacking, late-fusion content retrieval, and COBRA on the cold/warm Pareto frontier at K=256 across at least 3 temporal-split datasets with at least 5 seeds and statistically significant gains."
+    },
+    {
+      "reviewer": "openai-codex-gpt-6-luna",
+      "novelty": 3.0,
+      "soundness": 4.0,
+      "significance": 5.0,
+      "overall": 3.0,
+      "verdict": "Clear Reject",
+      "scoop_risk_pct": 95,
+      "failure_tags": [
+        "SCOOPED_CLASSIC",
+        "SCOOPED_2025_2026",
+        "PHYSICS_WASHING",
+        "MISSING_MATCHED_CONTROL"
+      ],
+      "prior_art_overlap": "The proposed masked objective is already the core of MSL (arXiv:2504.04178), and the pitch itself frames its continuous leaf scorer against COBRA (2025), LIGER (2024), and CQG (arXiv:2610.12977). The claimed cold-start diagnosis and frontier papers are cited but not independently established here; the idea's new combination is narrow calibration and routing around these components, not a new learning principle.",
+      "fatal_flaws": [
+        "The main demonstrated result is that MSL improves cold metrics, which the pitch explicitly attributes to an existing method; the proposed SC-MSL contribution is not yet supported by results.",
+        "The evidence is one dataset at K=64 with only 2,637 cold cases and very low absolute recall; the planned K=256 and cross-domain evaluation is not evidence yet.",
+        "The required comparison to dense reranking and CQG does not specify matched candidate sets, training data, compute, or latency measurement, so the proposed efficiency and Pareto claims are not interpretable."
+      ],
+      "salvageable_core": "Separating unsupported-edge suppression from leaf-ranking failure is a useful diagnostic framing, and the reported near-random codebook controls are relevant evidence against a simple geometric fix. A content-conditioned scorer restricted to reached unsupported leaves is plausible, but the pitch has not shown that it beats a well-matched dense reranker or adds value beyond it.",
+      "killer_control_required": "Compare SC-MSL against a dense content reranker using the identical Level-(L-1) candidate beams, warm-only training data, backbone, tuning budget, and measured end-to-end latency and memory; include shuffled-content and no-calibration ablations.",
+      "actionable_upgrade": "Make the paper's contribution a rigorous matched evaluation of support masking and leaf scoring, and show that SC-MSL beats dense reranking on cold-warm quality at equal serving cost across multiple datasets and K values. Until that result exists, the two-wall explanation is mostly a diagnosis of an already-known masked objective plus a plausible but unvalidated hybrid."
+    }
+  ],
+  "panel_sha256": "50d3d2d42a9f4531d553165a096e6618076d9cbc78672e7be85368a9bf2d688c",
+  "created_at": "2026-12-20T23:59:04.217535+00:00"
+}

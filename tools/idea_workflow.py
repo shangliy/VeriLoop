@@ -27,11 +27,12 @@ from typing import Any
 
 try:
     import idea_evolve
+    import idea_frontier
     import idea_insightpro
     import idea_mechanism
     import idea_neighbors
 except ImportError:
-    from tools import idea_evolve, idea_insightpro, idea_mechanism, idea_neighbors
+    from tools import idea_evolve, idea_frontier, idea_insightpro, idea_mechanism, idea_neighbors
 
 
 def _canon_sha256(obj: Any) -> str:
@@ -81,9 +82,14 @@ def prepare_workflow(
     exclude_ids: list[str] | None = None,
     base_url: str | None = None,
     memory_priors_path: Path | None = None,
+    frontier_query: str | None = None,
+    frontier_extra_queries: list[str] | None = None,
+    frontier_since_year: int = 2025,
+    frontier_limit: int = 25,
+    frontier_fetcher=None,
     fetcher=None,
 ) -> dict[str, Any]:
-    """Stage 1: Harvest asymmetric cross-domain InsightPro packet + optional pre-cutoff neighbors & evolution priors."""
+    """Stage 1: Harvest InsightPro packet + live 2025-2026 arXiv/OpenAlex frontier radar + optional neighbors & evolution priors."""
     workspace.mkdir(parents=True, exist_ok=True)
     pkt = idea_insightpro.harvest(
         query,
@@ -96,6 +102,22 @@ def prepare_workflow(
     pkt_path = workspace / "insightpro_packet.json"
     brief_path = workspace / "insightpro_brief.md"
     idea_insightpro.write_packet(pkt, pkt_path, brief_path)
+
+    frontier_pkt = None
+    frontier_path = None
+    frontier_brief_name = None
+    if frontier_query:
+        frontier_pkt = idea_frontier.harvest_frontier(
+            frontier_query,
+            since_year=frontier_since_year,
+            limit=frontier_limit,
+            extra_queries=frontier_extra_queries,
+            fetcher=frontier_fetcher,
+        )
+        frontier_path = workspace / "frontier_papers.json"
+        fb_path = workspace / "frontier_brief.md"
+        idea_frontier.write_frontier_packet(frontier_pkt, frontier_path, fb_path)
+        frontier_brief_name = fb_path.name
 
     topic_neighbors = None
     topic_path = None
@@ -126,6 +148,10 @@ def prepare_workflow(
         "primary_domain": pkt["primary_domains"][0]["id"],
         "problem_ids": [p["id"] for p in pkt["problems"]],
         "cross_domain_insight_ids": [i["id"] for i in pkt["cross_domain_insights"]],
+        "frontier_papers_path": frontier_path.name if frontier_path else None,
+        "frontier_papers_sha256": frontier_pkt["frontier_sha256"] if frontier_pkt else None,
+        "frontier_brief_path": frontier_brief_name,
+        "frontier_year_counts": frontier_pkt["year_counts"] if frontier_pkt else None,
         "topic_neighbors_path": topic_path.name if topic_path else None,
         "cutoff": cutoff,
         "evolution_priors_sha256": priors_sha,
@@ -148,11 +174,13 @@ def audit_workflow(
     *,
     output_path: Path,
     insightpro_packet_path: Path | None = None,
+    frontier_packet_path: Path | None = None,
+    pitch_path: Path | None = None,
     repair_brief_path: Path | None = None,
     memory_priors_path: Path | None = None,
     strict_novelty: bool = False,
 ) -> dict[str, Any]:
-    """Stage 2: Run hardened 97cef50 mechanism gate (+ optional strict-novelty & memory guards) and emit repair brief."""
+    """Stage 2: Run hardened mechanism gate (+ strict-novelty, 2025-2026 frontier grounding & memory guards)."""
     raw = spec_path.read_bytes()
     spec = json.loads(raw.decode("utf-8"))
     gate = idea_mechanism.derive(
@@ -160,6 +188,8 @@ def audit_workflow(
         base_dir=spec_path.parent,
         insightpro_packet_path=insightpro_packet_path,
         strict_novelty=strict_novelty,
+        frontier_packet_path=frontier_packet_path,
+        pitch_path=pitch_path,
     )
     if memory_priors_path is not None:
         priors = idea_evolve.load_verified_priors(memory_priors_path)

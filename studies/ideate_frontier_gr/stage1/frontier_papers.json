@@ -1,0 +1,798 @@
+{
+  "schema_version": 1,
+  "mode": "stage1_frontier",
+  "query": "\"generative recommendation\" \"semantic ID\"",
+  "extra_queries": [
+    "generative recommendation tokenization decoding",
+    "generative recommendation cold start dynamic catalog"
+  ],
+  "since_year": 2025,
+  "until_year": null,
+  "papers": [
+    {
+      "id": "arXiv:2612.28748",
+      "arxiv_id": "2612.28748",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Generalize or Remember? Rethinking Generative Recommendation from a Data-Centric Perspective",
+      "year": 2026,
+      "published": "2026-12-17",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Yu Wang",
+        "Yonghui Yang",
+        "Le Wu",
+        "Pengyang Shao",
+        "Yunshan Ma",
+        "Richang Hong"
+      ],
+      "abstract": "Modern generative recommendation (GR) is largely built around generalization: semantic IDs (SIDs) allow related items to share discrete tokens and transfer knowledge across items. Yet generalization alone is insufficient for recommendation: when interaction patterns recur across users, effectively reusing such recurring knowledge is equally important. This raises a key question: when should a generative recommender generalize, and when should it remember? We revisit GR from a data-centric perspective by distinguishing interaction instances according to whether their target transitions are supported by recurring cross-user behaviors, yielding memory and generalization subsets. Our analysis shows that memory specialization improves performance on the memory subset at the cost of generalization and overall performance, while gradients from the two subsets frequently conflict. To address this trade-off, we propose MemOPSD, a memory-driven on-policy self-distillation framework. MemOPSD trains a memory-specialized teacher on recurring interactions and selectively transfers its knowledge only to memory samples while retaining the original GR objective on all training instances, strengthen",
+      "url": "https://arxiv.org/abs/2612.28748",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2612.27657",
+      "arxiv_id": "2612.27657",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Phase-MoE: A Co-Design to Bound the Expert Explosion in Block Diffusion Language Models",
+      "year": 2026,
+      "published": "2026-12-16",
+      "venue": "cs.LG",
+      "cited_by_count": null,
+      "authors": [
+        "Van-Hoan Trinh",
+        "Vincent Pauline",
+        "Stefan Bauer"
+      ],
+      "abstract": "Block diffusion language models (BDLMs) generate blocks autoregressively and use bidirectional attention to denoise the tokens within each block in parallel. A standard way to increase model capacity is to use a mixture of experts (MoE). During block decoding, the router selects experts separately for each token. Although each token uses only a few experts, the tokens in a block can collectively activate most of the expert pool. This phenomenon is known as Expert Explosion. Loading the weights of these experts from high-bandwidth memory (HBM) into on-chip SRAM can make decoding memory-bound. Under continuous batching, requests also differ in content and denoising phase, which further limits the reuse of expert weights across requests. We show that, even when each request uses few experts, requests decoded together can activate nearly all the routed experts in a layer. In this work, we coordinate expert routing and request scheduling using a block's denoising phase, defined by its number of masked tokens. During training, Phase-Constrained MoE restricts the experts available to the router by denoising phase, while keeping routing unrestricted during compute-bound prefill. At inferen",
+      "url": "https://arxiv.org/abs/2612.27657",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2612.21865",
+      "arxiv_id": "2612.21865",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Enhancing Transition Pattern Memorization and Generalization in Generative Recommendation",
+      "year": 2026,
+      "published": "2026-12-14",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Yuhao Ke",
+        "Hongsen Chen",
+        "Jingye Li",
+        "Xinbo Chen",
+        "Binquan Wu",
+        "Boyuan Li"
+      ],
+      "abstract": "Autoregressive generative recommendation (AGR) based on semantic IDs (SIDs) promotes knowledge sharing and generalization via shared tokens but may hinder transition pattern memorization due to weaker item distinctions. Meanwhile, most recommendations involve unseen transitions, which models predict far less accurately than seen ones, making generalization crucial to overall performance. To this end, we propose TMGRec, comprising TMGRec-B and a collaborative retrieval-augmented generation module CRAG. In TMGRec-B, we encode user histories with textual soft tokens and condense them into a generalizable global semantic interest driven by query-based aggregation and semantic contrastive learning. Guided by this interest, the decoder models local collaborative transitions using the SIDs of recently interacted items as its conditional prefix to enhance memorization. Furthermore, CRAG organizes each training sample's semantic interest, target item, and model predictions into a retrievable collaborative memory bank. Through local and global retrieval, it expands the candidate space and then adaptively integrates collaborative evidence based on relevance, reliability, and prediction confid",
+      "url": "https://arxiv.org/abs/2612.21865",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2612.21451",
+      "arxiv_id": "2612.21451",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Latent Readouts for LLM-Based Recommendation",
+      "year": 2026,
+      "published": "2026-12-14",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Zesheng Li",
+        "Shan Chen",
+        "Chengchang Pan",
+        "Honggang Qi"
+      ],
+      "abstract": "Language-model recommenders form latent states by feeding back hidden states or generating preliminary recommendations. Can the title decoder form these states as it reads the interaction history? ReadRec appends learned readouts to the history prompt. Causal attention lets each readout gather evidence from the history. Next-title prediction trains the readouts and decoder jointly. We derive how the readouts depend on historical tokens and how title supervision updates their queries. On three product domains, ReadRec improves all four metrics over the corresponding decoder baseline under both decoding settings. It leads IntuRec in 11 of 12 comparisons under B decoding and all 12 under D. Four readouts add 6,144 parameters to a 1.5B decoder. ReadRec reaches 2.65--2.68 times IntuRec's online throughput on an A800 and uses 50.2% fewer parameters in its online recommendation pipeline. The code is available at https://github.com/LIZESHENG13/ReadRec.",
+      "url": "https://arxiv.org/abs/2612.21451",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2612.20909",
+      "arxiv_id": "2612.20909",
+      "openalex_id": null,
+      "doi": null,
+      "title": "TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation",
+      "year": 2026,
+      "published": "2026-12-13",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Sirui Chen",
+        "Yi Xu",
+        "Hao Deng",
+        "Yuan Gao",
+        "Yu Zhang",
+        "Xiaoyi Zeng"
+      ],
+      "abstract": "Generative recommendation (GR) assigns each item a discrete Semantic ID (SID) via vector quantization and autoregressively predicts user preferences. However, existing quantization methods optimize purely pointwise reconstruction objectives, entirely ignoring the pairwise relational topology between items that is fundamental to recommendation quality. We propose TopoSID, a topological pairwise alignment framework for SID construction that explicitly injects inter-item relational structure into the discrete token space. TopoSID constructs an interaction graph and an attribute graph to capture collaborative and attribute-based item relationships, and defines a parameter-free multi-order topological similarity score that captures structural information theoretically equivalent to GCN propagation, yet avoids the optimization conflicts and scalability bottlenecks of jointly training a graph network. This score is then used as pairwise alignment objectives, supervising SID similarities to reflect high-order graph topology. Extensive experiments demonstrate that TopoSID generally improves recommendation quality across multiple tokenizer backbones, and an online A/B test on an advertising ",
+      "url": "https://arxiv.org/abs/2612.20909",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2612.17611",
+      "arxiv_id": "2612.17611",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Factorizing Sequences for Generative Recommendation",
+      "year": 2026,
+      "published": "2026-12-10",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Ahmad Bin Rabiah",
+        "Xiangyi Chen",
+        "Julian McAuley"
+      ],
+      "abstract": "A user who buys a camp stove often buys a pot next, yet a typical generative recommender trained on such purchases can still recommend other stoves. The recommender fails because the semantic ID (SID) it generates for each item is fixed from that item's content before training, so items that could substitute for each other share an SID prefix. To change which items share a prefix, interaction sequences must shape the SID of the generated item, and even then a shared prefix is symmetric and cannot record which item comes next. We therefore introduce PAIR, which factorizes the sequence. Which items are used together shapes the SID, and which item comes next shapes the ranking. The tokenizer of PAIR, PairCode, gives items used together the same first token, learned from consecutive pairs counted in either order. PAIR then re-ranks the decoded candidates with the direction of those pairs. Because the first token pools evidence across the items that share it, older history items can be represented by their first token alone, which further improves accuracy. On three datasets, PAIR improves NDCG@10 by 5.0% to 15.1% over the strongest baseline, with the largest gains on rare items.",
+      "url": "https://arxiv.org/abs/2612.17611",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2612.08555",
+      "arxiv_id": "2612.08555",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Representing Text for Continuous Diffusion Language Models",
+      "year": 2026,
+      "published": "2026-12-05",
+      "venue": "cs.CL",
+      "cited_by_count": null,
+      "authors": [
+        "Shuze Liu",
+        "Lincan Li",
+        "Yushun Dong"
+      ],
+      "abstract": "Continuous diffusion language models (DLMs) generate text by updating continuous states and recovering discrete tokens from them. Representation choice determines the objects being generated and shapes model training, text recovery, generation capabilities, and computational cost. Existing surveys cover representations within broader reviews of diffusion-based language generation, motivating a focused account of these choices and their design implications. We survey token-aligned feature representations, vocabulary-indexed and bitwise representations, and span-level latent representations. For each family, we examine how representations are constructed, incorporated into training, generated, and decoded into text. We synthesize published analyses and experimental evidence to identify recurring characteristics and trade-offs. The reviewed evidence shows that accurate reconstruction alone does not ensure suitability for generation, while computational efficiency depends on both continuous modeling and text recovery. These observations motivate designing representations jointly with the generator, decoder, and task requirements. We conclude with recommendations and research directions",
+      "url": "https://arxiv.org/abs/2612.08555",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2612.07775",
+      "arxiv_id": "2612.07775",
+      "openalex_id": null,
+      "doi": null,
+      "title": "BAD: Backtracking Autoregressive Decoding in Generative Recommendation",
+      "year": 2026,
+      "published": "2026-12-04",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Zhe Li",
+        "Weiqin Yang",
+        "Bohao Wang",
+        "Haibo Xing",
+        "Tongya Zheng",
+        "Zulong Chen"
+      ],
+      "abstract": "Generative recommendation (GR) represents each item as a sequence of discrete tokens and autoregressively generates the target item token by token. However, because standard autoregressive decoding is strictly forward-only, once an incorrect token is selected, the generation is irreversibly trapped in an erroneous branch, rendering the target item permanently unreachable. Notably, our empirical analysis reveals that over 80\\% of samples already go astray at the first token. While equipping decoding with a backtracking mechanism to step back from erroneous tokens is an intuitive remedy, realizing it in GR faces two primary challenges: backtracking probabilities are non-trivial to estimate, and explicit trial-and-error simulation incurs prohibitive latency while being incompatible with existing decoding strategies. To overcome these challenges, we propose \\textbf{BAD} (\\underline{\\textbf{B}}acktracking \\underline{\\textbf{A}}utoregressive \\underline{\\textbf{D}}ecoding), a plug-and-play and inference-efficient decoding framework. First, BAD freezes the pretrained backbone and attaches a lightweight backtracking head with $p$-aware reweighting to accurately estimate backtracking probabi",
+      "url": "https://arxiv.org/abs/2612.07775",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2612.03251",
+      "arxiv_id": "2612.03251",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Hierarchical Conditional Transition Memory for Generative Recommendation",
+      "year": 2026,
+      "published": "2026-12-02",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Mingjia Yin",
+        "Hao Wang",
+        "Xinrui Miao",
+        "Luankang Zhang",
+        "Yawen Li",
+        "Feijiang Li"
+      ],
+      "abstract": "Generative recommendation (GR) with Semantic-ID (SID) represents each item as a short sequence of semantic tokens. These tokens introduce dual-role dependencies: fine-grained token transitions capture reusable structures shared across instances, whereas next-item selection demands dynamic contextual inference over user history. Standard dense Transformers entangle both roles within uniform computations, lacking an explicit retrieval pathway for recurrent structural patterns. Our empirical investigation reveals that existing GR models fail to fully exploit such reusable transitions, hindering their representational capacity. To address this, we propose Hierarchical Conditional Transition Memory (HCTM), which decouples generation into retrieval-augmented transition lookup and context-dependent preference inference. HCTM integrates an encoder-side Item-Internal Token Memory with a decoder-side Prefix-Conditioned Transition Memory, fusing retrieved memories into hidden states via context-conditioned residual gating. Extensive experiments across three benchmark datasets demonstrate that HCTM consistently outperforms competitive baselines. In-depth analyses further confirm that the perfo",
+      "url": "https://arxiv.org/abs/2612.03251",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2612.01649",
+      "arxiv_id": "2612.01649",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Aligning Where It Matters: Critical-Branch Preference Optimization for LLM-based Generative Recommendation",
+      "year": 2026,
+      "published": "2026-12-01",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Ruifeng Ren",
+        "Shaojie Zhu",
+        "Yudong Li",
+        "Jingsen Zhang",
+        "Yong Liu",
+        "Chengxiang Zhuo"
+      ],
+      "abstract": "Generative recommendation increasingly represents items with hierarchical Semantic IDs (SIDs) and formulates next-item prediction as autoregressive token generation. While pretrained large language models (LLMs) have shown strong potential for SID-based recommendation, how they exploit the internal structure of SIDs remains insufficiently understood. In this work, we conduct a fine-grained analysis of hierarchical SIDs in LLM-based generative recommendation. We find that the advantage of pretrained LLMs is highly concentrated at early SID levels, which are both sufficient and necessary for recovering item semantics and are more critical for preserving behavior-relevant information. This observation motivates us to explicitly optimize early SID decisions through preference learning. However, we show that standard Direct Preference Optimization (DPO) is mismatched with autoregressive SID generation: suffix tokens introduce both margin-scale and gradient-direction interference, such that improvement of the critical decision cannot be guaranteed. To address this issue, we propose Critical-Branch Direct Preference Optimization (CB-DPO), which applies preference supervision directly at t",
+      "url": "https://arxiv.org/abs/2612.01649",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2611.11549",
+      "arxiv_id": "2611.11549",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Not All Branches Are Equal: Adaptive Semantic ID Construction for Generative Recommendation",
+      "year": 2026,
+      "published": "2026-11-08",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Guy Hadad",
+        "Haggai Roitman",
+        "Bracha Shapira"
+      ],
+      "abstract": "Generative recommendation models represent items as sequences of discrete tokens known as semantic IDs. Existing approaches derive these identifiers using residual or hierarchical vector quantization, assuming that tokens carry independent semantic meaning across quantization levels. Revisiting this assumption, we argue that semantic IDs should behave as hierarchical paths where each token's meaning is conditioned on its prefix. This highlights a mismatch between conventional fixed-codebook quantization and the hierarchical structure implicitly learned by generative recommenders. Motivated by this insight, we propose Adaptive Silhouette Tree (AST), a top-down divisive clustering method that constructs semantic IDs as paths within a tree structure. Unlike prior methods with fixed branching factors, AST dynamically determines the number of branches at each node by maximizing the silhouette coefficient, enabling finer partitions in dense regions and compact groupings in homogeneous ones. We further introduce constrained variants that enforce minimum probability mass during splitting to improve supervision for long-tail items. Extensive experiments on five Amazon Review datasets of var",
+      "url": "https://arxiv.org/abs/2611.11549",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2611.04715",
+      "arxiv_id": "2611.04715",
+      "openalex_id": null,
+      "doi": null,
+      "title": "ZeroGR: Filtering-First Constrained Decoding for Generative Recommendation",
+      "year": 2026,
+      "published": "2026-11-03",
+      "venue": "cs.DB",
+      "cited_by_count": null,
+      "authors": [
+        "Xiangrui Yang",
+        "Jiawei Yang",
+        "Liang Zeng",
+        "Daqian Ding",
+        "Ziqian Liu",
+        "Bing Tian"
+      ],
+      "abstract": "Generative recommendation is gaining traction in production, retrieving items by generating their identifiers one token at a time. The generated sequences must identify relevant catalog items, so constrained decoding couples relevance scoring with validity filtering. Because most possible sequences are invalid, scoring before filtering wastes computation on candidates that will be discarded. Our evaluation shows that filtering first can avoid this work with negligible impact on recommendation quality. We present ZeroGR, a filtering-first constrained decoding system for generative recommendation. ZeroGR uses a step-sliced filtering index to reduce GPU memory use by tailoring data representations to each decoding step. Its execution engine adopts shared-slot execution to accelerate data exchange across stages and hybrid projection to adapt computation to workload patterns, thereby reducing execution overhead. During index refreshes, ZeroGR applies layout-guided streaming construction to speed up updates and limit serving interference. Extensive evaluation shows that ZeroGR accelerates the filtering and scoring pipeline by up to $9.9\\times$ over representative baselines while reducing",
+      "url": "https://arxiv.org/abs/2611.04715",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2610.07402",
+      "arxiv_id": "2610.07402",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Rethinking Semantic ID Construction for Generative Recommendation: SimHash with Parallel Decoding and Semantic Alignment",
+      "year": 2026,
+      "published": "2026-10-05",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Yuqing Liu",
+        "Huiyuan Chen",
+        "Yibo Wang",
+        "Wooseong Yang",
+        "Philip S. Yu"
+      ],
+      "abstract": "Semantic ID-based generative recommendation represents each item as a sequence of discrete tokens, enabling structured modeling of item semantics. A critical challenge is constructing semantic IDs that are both semantically expressive and computationally efficient. While recent approaches favor complex learned quantization, simple hashing-based methods such as SimHash are widely regarded as fundamentally inferior. In this work, we challenge this consensus by showing that the apparent performance gap does not stem from inherent limitations of hashing, but rather from a structural mismatch with autoregressive decoding, coupled with the inevitable information loss during rigid discretization. Based on this insight, we propose FLASH, a two-stage framework that revitalizes training-free SimHash tokenization through parallel decoding and explicit semantic alignment. Despite its simplicity, FLASH achieves state-of-the-art performance across multiple datasets without requiring any tokenizer training, while exhibiting stronger generalization in cold-start scenarios. Notably, we demonstrate that semantic alignment acts as a universally effective mechanism across diverse paradigms. Our findin",
+      "url": "https://arxiv.org/abs/2610.07402",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2609.24430",
+      "arxiv_id": "2609.24430",
+      "openalex_id": null,
+      "doi": null,
+      "title": "What Makes a Good Semantic ID for Generative Recommendation? A Reproducibility Study",
+      "year": 2026,
+      "published": "2026-09-21",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Yufei Chen",
+        "Junchen Fu",
+        "Jujia Zhao",
+        "Yukun Zhao",
+        "Zhaochun Ren"
+      ],
+      "abstract": "Generative recommendation has emerged as an active research direction, where items are commonly represented by semantic IDs (SIDs): discrete codes generated token by token. Despite strong empirical results, SID designs vary widely in construction strategy, codebook organization, and code length, making their true impact on recommendation performance unclear. We conduct a large-scale reproducibility study to systematically investigate the impact of semantic ID design on generative recommendation under a unified experimental framework. We focus on a fundamental question: What makes a good semantic ID for generative recommendation? To answer this question, we examine four aspects: the relative effectiveness of different semantic ID designs, the connection between codebook utilization and recommendation quality, the effect of semantic code length, and the influence of semantic ID design on local item semantic preservation. Through a unified evaluation and additional cross-dataset controlled analyses, we find that the effects of SID design are largely non-monotonic: no single SID design is universally best, and commonly used RQ-VAE- and OPQ-based designs can behave inconsistently across",
+      "url": "https://arxiv.org/abs/2609.24430",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2607.25216",
+      "arxiv_id": "2607.25216",
+      "openalex_id": null,
+      "doi": null,
+      "title": "TopoGR: Revealing and Preserving Latent Structure of Semantic ID in Generative Recommendation",
+      "year": 2026,
+      "published": "2026-07-28",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Ziyu Zheng",
+        "Zhengshun Du",
+        "Yaming Yang",
+        "Bin Tong",
+        "Guan Wang",
+        "Meng Yan"
+      ],
+      "abstract": "Semantic ID-based generative recommendation tokenizes each item into a sequence of discrete semantic IDs and predicts the next item by generating semantic IDs. However, existing methods typically regard SIDs as independent discrete symbols, while often overlooking the topology of the learned semantic ID space. We identify a structural mismatch between tokenization and generation: the tokenizer learns a structured code space with semantic neighborhood relations, whereas the generator consumes semantic ID tokens as independent categorical symbols. Consequently, item relatedness is reduced to exact semantic ID overlap, making it difficult to identify semantically similar items whose semantic IDs do not overlap. To address this issue, we propose TopoGR, a topology-preserving generative recommendation framework based on Bit-decomposable Semantic ID(Binary SID). Each Binary SID is learned in a bit-decomposable form and can be deterministically converted to a standard integer SID, while exposing an explicit Hamming geometry. TopoGR exploits this topology at three stages: binary SID features preserve Hamming proximity at the input layer; Hamming soft targets inject topology-aware supervisi",
+      "url": "https://arxiv.org/abs/2607.25216",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2607.21101",
+      "arxiv_id": "2607.21101",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Can Generative Recommendation Reach Cold Items? A Temporal Perspective on Semantic-ID Generation",
+      "year": 2026,
+      "published": "2026-07-23",
+      "venue": "cs.AI",
+      "cited_by_count": null,
+      "authors": [
+        "Jie Peng",
+        "Yanping Zheng",
+        "Zhewei Wei",
+        "Bin Tong",
+        "Guan Wang",
+        "Bo Zheng"
+      ],
+      "abstract": "Semantic-ID-based generative recommendation represents items as sequences of shared semantic tokens, enabling token recombination beyond isolated item IDs. However, closed-world recombination does not necessarily imply temporal open-token cold-start induction, where new items enter the item catalog with unseen atomic tokens or weakly supported SID paths. In this work, we revisit SID-based generative recommendation under an absolute-time temporal protocol that separates seen and unseen targets and diagnoses the cold item reachability at the token level. Through seen/unseen-hit analysis, coldness taxonomy, and oracle-prefix probing, we show that current SID-based models can occasionally reach future items supported by observed tokens and prefixes, but struggle with unseen atomic tokens and unsupported SID paths. We further explain this boundary by interpreting SID generation as hierarchical semantic bucketing: early tokens select coarse semantic regions, while later tokens refine item-specific paths. These findings show that SID generation is compositional but not fully open-ended, and suggest future directions in more independent SID spaces, scoring-based interfaces, and dynamic tex",
+      "url": "https://arxiv.org/abs/2607.21101",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2607.28659",
+      "arxiv_id": "2607.28659",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Empowering Cross-Domain Sequential Recommendation with Hybrid Tokenization and Serial-Parallel Decoding",
+      "year": 2026,
+      "published": "2026-07-21",
+      "venue": "cs.AI",
+      "cited_by_count": null,
+      "authors": [
+        "Yuxuan Hu",
+        "Yuhao Wang",
+        "Tianbo Huang",
+        "Chao Zhang",
+        "Ziwei Liu",
+        "Lihua Zhang"
+      ],
+      "abstract": "Cross-domain sequential recommendation (CDSR) aims to model users' dynamic interest transitions and sequential patterns across multiple domains. Recently, generative recommendation (GR) has emerged. It first learns semantic identifiers (SIDs) from item semantics and formulates recommendation as autoregressive generation. However, existing methods face two critical issues: (1) they ignore collaborative correlations across domains during tokenization, and (2) they adopt inefficient decoding strategies, such as beam search, during generation, which hinders real-time deployment. To address these limitations, we propose GenCDSR, an effective and efficient generative framework for CDSR. Specifically, we design a cross-domain hybrid tokenization mechanism with a multi-tower architecture to jointly capture cross-domain commonalities and domain-specific distinctions through hierarchical shared-specific and fine-grained codebooks. Furthermore, we develop a cross-domain serial-parallel decoding strategy that leverages the hierarchical SID structure to partially parallelize generation, significantly reducing inference latency while preserving generation consistency. Experiments on three public",
+      "url": "https://arxiv.org/abs/2607.28659",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2607.12425",
+      "arxiv_id": "2607.12425",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Where Reasoning Matters: Rethinking Latent Reasoning in Semantic ID-based Generative Recommendation",
+      "year": 2026,
+      "published": "2026-07-14",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Shangxin Yang",
+        "Min Gao",
+        "Zongwei Wang",
+        "Junliang Yu"
+      ],
+      "abstract": "Semantic ID-based generative recommendation predicts an item by generating a short sequence of semantic ID tokens, where each token is produced autoregressively. Latent reasoning has recently been introduced to improve this process through additional hidden-state computation before each token decision. This raises a practical question: when one item is represented by a sequence of semantic ID tokens, should each token receive the same fixed number of latent refinement steps, or should these steps be allocated more effectively across positions? We study this question through position-wise information-gain (IG), which measures how much each semantic ID position reduces the uncertainty of the target item. We observe that earlier semantic ID positions usually provide higher information-gain, while later positions contribute less additional information. We further analyze that applying more refinement to high-IG positions tends to bring larger expected benefits. Based on this observation, we propose IBA, an Information-Gain Budget Allocation framework for semantic ID-based generative recommendation. IBA treats latent refinement steps as a limited computational resource and learns how to",
+      "url": "https://arxiv.org/abs/2607.12425",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2607.03918",
+      "arxiv_id": "2607.03918",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Beyond Item Order: Temporal Gap Tokenization for Generative Recommendation with Semantic IDs",
+      "year": 2026,
+      "published": "2026-07-04",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Chengkai Huang",
+        "Tianqi Gao",
+        "Hongtao Huang",
+        "Quan Z. Sheng",
+        "Lina Yao"
+      ],
+      "abstract": "Semantic-ID-based generative recommendation has recently emerged as a scalable paradigm for sequential recommendation, where each item is represented by a compact sequence of discrete codes and next-item prediction is formulated as code generation. Existing methods, however, typically construct user histories as sequences of static item identifiers, leaving the elapsed time between consecutive interactions outside the generative input. This temporal blindness is problematic because inter-interaction gaps provide useful cues about interest continuity and preference drift. In this paper, we propose ChronoSID, a lightweight temporal augmentation framework for semantic-ID-based generative recommendation. ChronoSID injects temporal signals into the standard three-stage semantic-ID pipeline from two complementary perspectives. First, we introduce Time-Aware Field-Aware Masked Auto-Encoding (TA-FAMAE), which regularizes item representation learning with an auxiliary time-gap prediction objective. Second, we discretize historical interaction intervals into fixed log-scale gap tokens and interleave them with semantic ID tuples as the encoder input of the sequence-to sequence generator. This",
+      "url": "https://arxiv.org/abs/2607.03918",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2606.14260",
+      "arxiv_id": "2606.14260",
+      "openalex_id": null,
+      "doi": null,
+      "title": "ChronoID: Infusing Explicit Temporal Signals into Semantic IDs for Generative Recommendation",
+      "year": 2026,
+      "published": "2026-06-12",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Dongdong Nian",
+        "Dongqi Fu",
+        "Chenliang Xu",
+        "Yinglong Xia",
+        "Hong Li",
+        "Hong Yan"
+      ],
+      "abstract": "Semantic IDs are crucial in generative recommendation, but with a fundamental limitation: temporal information is not well incorporated into semantic IDs. Instead, time influences recommendation only implicitly (e.g., through session construction heuristics, preference alignment, or sequence order), while existing semantic ID learning remains entirely time-agnostic. This design conflates interactions occurring under distinct temporal contexts into identical semantic representations, implicitly assuming that item semantics and user intent are temporally stationary. Such an assumption is misaligned with real-world recommendation scenarios, where evolving interaction rhythms play a central role. In this work, we investigate where and how the explicit time should be incorporated into semantic ID for generative recommendation. First, we systematically characterize the design space along three orthogonal dimensions of temporal signals and present a unified framework, ChronoID, for time-aware semantic ID learning. Then, by contributing a new time-explicit generation recommendation benchmark, ChronoID answers the questions: what is the effective way of infusing time, how to design the arch",
+      "url": "https://arxiv.org/abs/2606.14260",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2605.06331",
+      "arxiv_id": "2605.06331",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Expressiveness Limits of Autoregressive Semantic ID Generation in Generative Recommendation",
+      "year": 2026,
+      "published": "2026-05-07",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Yupeng Hou",
+        "Haven Kim",
+        "Clark Mingxuan Ju",
+        "Eduardo Escoto",
+        "Neil Shah",
+        "Julian McAuley"
+      ],
+      "abstract": "Generative recommendation (GR) models generate items by autoregressively producing a sequence of discrete tokens that jointly index the target item. However, this autoregressive generation process also induces a structured decoding space whose impact on model expressiveness remains underexplored. Specifically, token-by-token generation can be viewed as traversing a decoding tree induced by semantic ID tokens, where leaf nodes correspond to candidate items. We observe that the item probabilities produced by GR models are strongly correlated with this tree structure: items that are close in the tree tend to receive similar probabilities for any given user, making it difficult to distinguish among them based on user-specific preferences. We further show theoretically that such structural correlations prevent GR models from representing even simple patterns that can be well captured by conventional collaborative filtering models. To mitigate this issue, we propose Latte, a simple modification that injects a latent token before each semantic ID, reshaping the decoding space from a single tree into multiple latent-token-conditioned trees. This design creates multiple paths with varying t",
+      "url": "https://arxiv.org/abs/2605.06331",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2602.23639",
+      "arxiv_id": "2602.23639",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Learning to Reflect and Correct: Towards Better Decoding Trajectories for Large-Scale Generative Recommendation",
+      "year": 2026,
+      "published": "2026-02-27",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Haibo Xing",
+        "Hao Deng",
+        "Lingyu Mu",
+        "Jinxin Hu",
+        "Yu Zhang",
+        "Xiaoyi Zeng"
+      ],
+      "abstract": "Generative Recommendation (GR) has become a promising paradigm for large-scale recommendation systems. However, existing GR models typically perform single-pass decoding without explicit refinement, causing early deviations to accumulate and ultimately degrade recommendation quality. To tackle this problem, we propose GRC, which is, to our knowledge, the first structured reflection-correction framework for GR that extends standard decoding into a Generation-Reflection-Correction (GRC) process. Concretely, GRC introduces a supervised reflection-correction template that decomposes the decoding process into initial draft generation, multi-granular reflection, and reflection-guided correction, thereby enabling structured reflection and correction in the semantic token space. To further explore the enlarged refinement space introduced by the GRC process, we optimize the entire GRC trajectory with GRPO-based reinforcement learning, under a carefully designed reward function with token-level and trajectory-level signals. For efficient online serving, we propose an Entropy-Guided Reflection Scheduling (EGRS) strategy that dynamically allocates more correction budget to high-uncertainty dec",
+      "url": "https://arxiv.org/abs/2602.23639",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2602.07847",
+      "arxiv_id": "2602.07847",
+      "openalex_id": null,
+      "doi": null,
+      "title": "From Token Generation to Item Ranking: Direct Generative Recommendation with Semantic IDs",
+      "year": 2026,
+      "published": "2026-02-08",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Yuanbo Zhao",
+        "Ruochen Liu",
+        "Senzhang Wang",
+        "Jun Yin",
+        "Yuxin Dong",
+        "Huan Gong"
+      ],
+      "abstract": "Generative recommendation formulates item recommendation as a token-level generation task, where Semantic IDs (SIDs) represents each item as a sequence of discrete tokens. However, recommendation ultimately requires item-level rankings, whereas SID-based methods derive them by decoding token-level outputs. We term these outputs the token interface; together, the interface and decoder form a token-mediated pipeline. We establish a theoretical dichotomy: if the interface is ranking-insufficient, no decoder based solely on it can guarantee exact ranking recovery; if it is ranking-sufficient, exact decoding is output-equivalent to item-level scoring. Thus, for item ranking, token-level generation either loses essential ranking information or provides no additional ranking expressiveness beyond direct item-level scoring. Based on this insight, we propose \\textbf{Di}rect \\textbf{G}enerative \\textbf{R}ecommendation (\\model), a framework that directly models item-level preferences while preserving the semantic structure of SID. Instead of treating SID tokens as generation targets, \\model uses them as item representations and learns user-item matching through a unified item-level scoring fu",
+      "url": "https://arxiv.org/abs/2602.07847",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2601.19711",
+      "arxiv_id": "2601.19711",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Differentiable Semantic ID for Generative Recommendation",
+      "year": 2026,
+      "published": "2026-01-27",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Junchen Fu",
+        "Xuri Ge",
+        "Alexandros Karatzoglou",
+        "Ioannis Arapakis",
+        "Suzan Verberne",
+        "Joemon M. Jose"
+      ],
+      "abstract": "Generative recommendation provides a novel paradigm in which each item is represented by a discrete semantic ID (SID) learned from rich content. Most existing methods treat SIDs as predefined and train recommenders under static indexing. In practice, SIDs are typically optimized only for content reconstruction rather than recommendation accuracy. This leads to an objective mismatch: the system optimizes an indexing loss to learn the SID and a recommendation loss for interaction prediction, but because the tokenizer is trained independently, the recommendation loss cannot update it. A natural approach is to make semantic indexing differentiable so that recommendation gradients can directly influence SID learning, but this often causes codebook collapse, where only a few codes are used. We attribute this issue to early deterministic assignments that limit codebook exploration, resulting in imbalance and unstable optimization. In this paper, we propose DIGER (Differentiable Semantic ID for Generative Recommendation), a first step toward effective differentiable semantic IDs for generative recommendation. DIGER introduces Gumbel noise to explicitly encourage early-stage exploration ove",
+      "url": "https://arxiv.org/abs/2601.19711",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2601.18457",
+      "arxiv_id": "2601.18457",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Token-level Collaborative Alignment for LLM-based Generative Recommendation",
+      "year": 2026,
+      "published": "2026-01-26",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Fake Lin",
+        "Binbin Hu",
+        "Zhi Zheng",
+        "Xi Zhu",
+        "Ziqi Liu",
+        "Zhiqiang Zhang"
+      ],
+      "abstract": "Large Language Models (LLMs) have demonstrated strong potential for generative recommendation by leveraging rich semantic knowledge. However, existing LLM-based recommender systems struggle to effectively incorporate collaborative filtering (CF) signals, due to a fundamental mismatch between item-level preference modeling in CF and token-level next-token prediction (NTP) optimization in LLMs. Prior approaches typically treat CF as contextual hints or representation bias, and resort to multi-stage training to reduce behavioral semantic space discrepancies, leaving CF unable to explicitly regulate LLM generation. In this work, we propose Token-level Collaborative Alignment for Recommendation (TCA4Rec), a model-agnostic and plug-and-play framework that establishes an explicit optimization-level interface between CF supervision and LLM generation. TCA4Rec consists of (i) Collaborative Tokenizer, which projects raw item-level CF logits into token-level distributions aligned with the LLM token space, and (ii) Soft Label Alignment, which integrates these CF-informed distributions with one-hot supervision to optimize a soft NTP objective. This design preserves the generative nature of LLM ",
+      "url": "https://arxiv.org/abs/2601.18457",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2511.22707",
+      "arxiv_id": "2511.22707",
+      "openalex_id": null,
+      "doi": null,
+      "title": "CoFiRec: Coarse-to-Fine Tokenization for Generative Recommendation",
+      "year": 2025,
+      "published": "2025-11-27",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Tianxin Wei",
+        "Xuying Ning",
+        "Xuxing Chen",
+        "Ruizhong Qiu",
+        "Yupeng Hou",
+        "Yan Xie"
+      ],
+      "abstract": "In web environments, user preferences are often refined progressively as users move from browsing broad categories to exploring specific items. However, existing generative recommenders overlook this natural refinement process. Generative recommendation formulates next-item prediction as autoregressive generation over tokenized user histories, where each item is represented as a sequence of discrete tokens. Prior models typically fuse heterogeneous attributes such as ID, category, title, and description into a single embedding before quantization, which flattens the inherent semantic hierarchy of items and fails to capture the gradual evolution of user intent during web interactions. To address this limitation, we propose CoFiRec, a novel generative recommendation framework that explicitly incorporates the Coarse-to-Fine nature of item semantics into the tokenization process. Instead of compressing all attributes into a single latent space, CoFiRec decomposes item information into multiple semantic levels, ranging from high-level categories to detailed descriptions and collaborative filtering signals. Based on this design, we introduce the CoFiRec Tokenizer, which tokenizes each le",
+      "url": "https://arxiv.org/abs/2511.22707",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2511.06254",
+      "arxiv_id": "2511.06254",
+      "openalex_id": null,
+      "doi": null,
+      "title": "LLaDA-Rec: Discrete Diffusion for Parallel Semantic ID Generation in Generative Recommendation",
+      "year": 2025,
+      "published": "2025-11-09",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Teng Shi",
+        "Chenglei Shen",
+        "Weijie Yu",
+        "Shen Nie",
+        "Chongxuan Li",
+        "Xiao Zhang"
+      ],
+      "abstract": "Generative recommendation represents each item as a semantic ID, i.e., a sequence of discrete tokens, and generates the next item through autoregressive decoding. While effective, existing autoregressive models face two intrinsic limitations: (1) unidirectional constraints, where causal attention restricts each token to attend only to its predecessors, hindering global semantic modeling; and (2) error accumulation, where the fixed left-to-right generation order causes prediction errors in early tokens to propagate to the predictions of subsequent token. To address these issues, we propose LLaDA-Rec, a discrete diffusion framework that reformulates recommendation as parallel semantic ID generation. By combining bidirectional attention with the adaptive generation order, the approach models inter-item and intra-item dependencies more effectively and alleviates error accumulation. Specifically, our approach comprises three key designs: (1) a parallel tokenization scheme that produces semantic IDs for bidirectional modeling, addressing the mismatch between residual quantization and bidirectional architectures; (2) two masking mechanisms at the user-history and next-item levels to captu",
+      "url": "https://arxiv.org/abs/2511.06254",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2508.18442",
+      "arxiv_id": "2508.18442",
+      "openalex_id": null,
+      "doi": null,
+      "title": "DenseRec: Revisiting Dense Content Embeddings for Sequential Transformer-based Recommendation",
+      "year": 2025,
+      "published": "2025-08-25",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Jan Malte Lichtenberg",
+        "Antonio De Candia",
+        "Matteo Ruffini"
+      ],
+      "abstract": "Transformer-based sequential recommenders, such as SASRec or BERT4Rec, typically rely solely on learned item ID embeddings, making them vulnerable to the item cold-start problem, particularly in environments with dynamic item catalogs. While dense content embeddings from pre-trained models offer potential solutions, direct integration into transformer-based recommenders has consistently underperformed compared to ID-only approaches. We revisit this integration challenge and propose DenseRec, a simple yet effective method that introduces a dual-path embedding approach. DenseRec learns a linear projection from the dense embedding space into the ID embedding space during training, enabling seamless generalization to previously unseen items without requiring specialized embedding models or complex infrastructure. In experiments on three real-world datasets, we find DenseRec to consistently outperform an ID-only SASRec baseline, even without additional hyperparameter tuning and while using compact embedding models. Our analysis suggests improvements primarily arise from better sequence representations in the presence of unseen items, positioning DenseRec as a practical and robust soluti",
+      "url": "https://arxiv.org/abs/2508.18442",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2508.14910",
+      "arxiv_id": "2508.14910",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Closing the Performance Gap in Generative Recommenders with Collaborative Tokenization and Efficient Modeling",
+      "year": 2025,
+      "published": "2025-08-12",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Simon Lepage",
+        "Jeremie Mary",
+        "David Picard"
+      ],
+      "abstract": "Recent work has explored generative recommender systems as an alternative to traditional ID-based models, reframing item recommendation as a sequence generation task over discrete item tokens. While promising, such methods often underperform in practice compared to well-tuned ID-based baselines like SASRec. In this paper, we identify two key limitations holding back generative approaches: the lack of collaborative signal in item tokenization, and inefficiencies in the commonly used encoder-decoder architecture. To address these issues, we introduce COSETTE, a contrastive tokenization method that integrates collaborative information directly into the learned item representations, jointly optimizing for both content reconstruction and recommendation relevance. Additionally, we propose MARIUS, a lightweight, audio-inspired generative model that decouples timeline modeling from item decoding. MARIUS reduces inference cost while improving recommendation accuracy. Experiments on standard sequential recommendation benchmarks show that our approach narrows, or even eliminates, the performance gap between generative and modern ID-based models, while retaining the benefits of the generative ",
+      "url": "https://arxiv.org/abs/2508.14910",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2508.03670",
+      "arxiv_id": "2508.03670",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Personalized Recommendation of Dish and Restaurant Collections on iFood",
+      "year": 2025,
+      "published": "2025-08-05",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Fernando F. Granado",
+        "Davi A. Bezerra",
+        "Iuri Queiroz",
+        "Nathan Oliveira",
+        "Pedro Fernandes",
+        "Bruno Schock"
+      ],
+      "abstract": "Food delivery platforms face the challenge of helping users navigate vast catalogs of restaurants and dishes to find meals they truly enjoy. This paper presents RED, an automated recommendation system designed for iFood, Latin America's largest on-demand food delivery platform, to personalize the selection of curated food collections displayed to millions of users. Our approach employs a LightGBM classifier that scores collections based on three feature groups: collection characteristics, user-collection similarity, and contextual information. To address the cold-start problem of recommending newly created collections, we develop content-based representations using item embeddings and implement monotonicity constraints to improve generalization. We tackle data scarcity by bootstrapping from category carousel interactions and address visibility bias through unbiased sampling of impressions and purchases in production. The system demonstrates significant real-world impact through extensive A/B testing with 5-10% of iFood's user base. Online results of our A/B tests add up to 97% improvement in Card Conversion Rate and 1.4% increase in overall App Conversion Rate compared to popularit",
+      "url": "https://arxiv.org/abs/2508.03670",
+      "sources": [
+        "arxiv"
+      ]
+    }
+  ],
+  "search_log": [
+    {
+      "source": "arxiv",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22generative+recommendation%22+AND+all%3A%22semantic+ID%22%29+AND+submittedDate%3A%5B202501010000+TO+202712312359%5D&start=0&max_results=10&sortBy=relevance&sortOrder=descending",
+      "status": 200,
+      "count": 10,
+      "error": null,
+      "query": "\"generative recommendation\" \"semantic ID\"",
+      "sort": "relevance"
+    },
+    {
+      "source": "arxiv",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22generative+recommendation%22+AND+all%3A%22semantic+ID%22%29+AND+submittedDate%3A%5B202501010000+TO+202712312359%5D&start=0&max_results=6&sortBy=submittedDate&sortOrder=descending",
+      "status": 200,
+      "count": 6,
+      "error": null,
+      "query": "\"generative recommendation\" \"semantic ID\"",
+      "sort": "submittedDate"
+    },
+    {
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=%22generative+recommendation%22+%22semantic+ID%22&filter=type%3Aarticle%7Cpreprint%7Cbook-chapter%7Cproceedings-article%2Cfrom_publication_date%3A2025-01-01&per-page=6&sort=relevance_score%3Adesc",
+      "status": 0,
+      "count": 0,
+      "error": "HTTP Error 400: Bad Request",
+      "query": "\"generative recommendation\" \"semantic ID\"",
+      "sort": "relevance_score:desc"
+    },
+    {
+      "source": "arxiv",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3Agenerative+AND+all%3Arecommendation+AND+all%3Atokenization+AND+all%3Adecoding%29+AND+submittedDate%3A%5B202501010000+TO+202712312359%5D&start=0&max_results=10&sortBy=relevance&sortOrder=descending",
+      "status": 200,
+      "count": 10,
+      "error": null,
+      "query": "generative recommendation tokenization decoding",
+      "sort": "relevance"
+    },
+    {
+      "source": "arxiv",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3Agenerative+AND+all%3Arecommendation+AND+all%3Atokenization+AND+all%3Adecoding%29+AND+submittedDate%3A%5B202501010000+TO+202712312359%5D&start=0&max_results=6&sortBy=submittedDate&sortOrder=descending",
+      "status": 200,
+      "count": 6,
+      "error": null,
+      "query": "generative recommendation tokenization decoding",
+      "sort": "submittedDate"
+    },
+    {
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=generative+recommendation+tokenization+decoding&filter=type%3Aarticle%7Cpreprint%7Cbook-chapter%7Cproceedings-article%2Cfrom_publication_date%3A2025-01-01&per-page=6&sort=relevance_score%3Adesc",
+      "status": 0,
+      "count": 0,
+      "error": "HTTP Error 400: Bad Request",
+      "query": "generative recommendation tokenization decoding",
+      "sort": "relevance_score:desc"
+    },
+    {
+      "source": "arxiv",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3Agenerative+AND+all%3Arecommendation+AND+all%3Acold+AND+all%3Astart+AND+all%3Adynamic+AND+all%3Acatalog%29+AND+submittedDate%3A%5B202501010000+TO+202712312359%5D&start=0&max_results=10&sortBy=relevance&sortOrder=descending",
+      "status": 200,
+      "count": 3,
+      "error": null,
+      "query": "generative recommendation cold start dynamic catalog",
+      "sort": "relevance"
+    },
+    {
+      "source": "arxiv",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3Agenerative+AND+all%3Arecommendation+AND+all%3Acold+AND+all%3Astart+AND+all%3Adynamic+AND+all%3Acatalog%29+AND+submittedDate%3A%5B202501010000+TO+202712312359%5D&start=0&max_results=6&sortBy=submittedDate&sortOrder=descending",
+      "status": 200,
+      "count": 3,
+      "error": null,
+      "query": "generative recommendation cold start dynamic catalog",
+      "sort": "submittedDate"
+    },
+    {
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=generative+recommendation+cold+start+dynamic+catalog&filter=type%3Aarticle%7Cpreprint%7Cbook-chapter%7Cproceedings-article%2Cfrom_publication_date%3A2025-01-01&per-page=6&sort=relevance_score%3Adesc",
+      "status": 0,
+      "count": 0,
+      "error": "HTTP Error 400: Bad Request",
+      "query": "generative recommendation cold start dynamic catalog",
+      "sort": "relevance_score:desc"
+    }
+  ],
+  "paper_count": 30,
+  "year_counts": {
+    "2025": 5,
+    "2026": 25
+  },
+  "frontier_sha256": "8e85476cc3ecccf79713e493681b30ca2352d3b3187e1049bd467fd69d10a978",
+  "fetched_at": "2026-12-20T23:24:30.263460+00:00"
+}

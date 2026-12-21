@@ -1,0 +1,86 @@
+{
+  "status": "draft",
+  "task": "Diagnose and resolve temporal open-catalog cold-start collapse on unsupported Semantic-ID (SID) paths in autoregressive generative recommendation (GR), where newly arriving items share seen coarse prefixes (c_1, ..., c_{L-1}) with warm training items but occupy previously empty trie slots c_L in U_train(c_{<L}).",
+  "bottleneck_object": "supervision_loss",
+  "baseline_operator": "Standard autoregressive Semantic-ID training with unconstrained K-way cross-entropy (LML) over all codebook tokens at every level l=1..L, paired with inference-only trie-constrained beam search (TIGER, LETTER, ZeroGR arXiv:2611.04715).",
+  "anti_wrapper_counterexample": {
+    "setup": "A 3-level RQ-VAE catalog (K=64, 15,203 items; Amazon-Pet) where 94.04% of Level-3 trie slots under occupied (c1,c2) prefixes are empty during training, and 2,637 test interactions target unseen cold items landing on unsupported Level-3 edges (c1,c2)->c3 in U_train(c1,c2).",
+    "baseline_failure": "Standard LML puts persistent negative gradient on all 94.04% unoccupied slots, driving future cold edges down by -3.36 logits (rank 7.63/9.3, worse than random 5.15) and collapsing Cold R@10 to 0.0000.",
+    "wrapper_failure": "Post-hoc inference-time logit boosting (+delta on unsupported edges) or heuristic 50/50 LML+MSL loss mixing either fails to remove the -2.34 logit suppression (LML+MSL still yields 0.0000 Cold R@10) or injects uncalibrated cold false positives that degrade warm NDCG@10.",
+    "why_wrapper_fails": "Inference-time wrappers cannot recover intra-bucket discriminative signal that was actively suppressed during LML training or destroyed by prefix-entangled discrete residual codes (where even MSL+Atomic and GeoMSL plateau near random-chance rank 4.86-5.04/9.3)."
+  },
+  "explored_axes": 3,
+  "operator_moves": [
+    {
+      "axis": "supervision_loss_rewrite",
+      "internal_operator": "Replace unconstrained LML with training-time trie-masked softmax (MSL, arXiv:2504.04178) on Levels 1..L-1 to eliminate active trie-hole suppression while preserving warm accuracy, combined with support-aware continuous leaf calibration strictly on unsupported Level-L edges.",
+      "replaced_or_removed_step": "Removes spurious negative gradients on unoccupied training trie slots U_train(c_{<l}) and replaces unidentifiable atomic Level-L scoring on unsupported cold edges.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "representation_transform",
+      "internal_operator": "Tie level-l output logits to warm-estimated RQ-VAE residual codebook centroids Q_l (GeoMSL) so decoder gradients propagate through continuous codebook geometry without per-item dense vectors.",
+      "replaced_or_removed_step": "Replaces unstructured K x d atomic classification tables with codebook-anchored projections psi_l(h_l)^T Q_l.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": false,
+      "operator_class": "internal_operator"
+    },
+    {
+      "axis": "decoding_index_rewrite",
+      "internal_operator": "Maintain 1-bit training-support flags inside the existing serving trie (ZeroGR arXiv:2611.04715 / LEGIT arXiv:2611.10357) and apply entropy-calibrated prefix-plus-leaf scoring across warm-peaked and cold-uniform branches.",
+      "replaced_or_removed_step": "Replaces naive uncalibrated log-probability summation across warm-peaked (-1.49 nats) and cold-uniform (-2.47 nats) Level-L distributions in constrained beam search.",
+      "online_cost_delta": "equal",
+      "breaks_counterexample": true,
+      "operator_class": "unspecified"
+    }
+  ],
+  "selected_axis": "supervision_loss_rewrite",
+  "selected_operator_class": "internal_operator",
+  "deployment_regime": "trainable",
+  "mechanism": "Decompose unsupported-SID-path cold-start collapse (arXiv:2607.21101) into two empirically verified walls—Wall 1 (active trie-hole logit suppression under LML) and Wall 2 (discrete residual-code unidentifiability plus cross-prefix beam entropy asymmetry under MSL)—and resolve them jointly by training Levels 1..L with support-masked cross-entropy (eliminating Wall 1 at zero warm cost) coupled with a support-conditioned continuous-content leaf head activated strictly on unsupported trie edges U_train(c_{<L}) and calibrated to the warm-sibling entropy scale inside the existing serving trie.",
+  "cheapest_rival": "MSL (arXiv:2504.04178) alone with standard atomic output heads, RandQ_MSL (matched random Gaussian codebook control), MTP-Only (arXiv:2610.15864), and CQG-Single (arXiv:2610.12977) / COBRA (2025) dense leaf reranking.",
+  "distinguishing_prediction": "Across K=64 and K=256 temporal splits, (1) LML and GeoLML both exhibit negative cold-vs-warm logit gaps (-2.3 to -3.4) and near-zero Cold R@10; (2) MSL alone breaks Wall 1 (lifting Cold L3_R@1 >10x at zero warm loss) but plateaus near random-chance L3 rank (~5.0/9.3) identically to RandQ_MSL; (3) only combining MSL training with support-conditioned continuous leaf calibration breaks Wall 2 (significantly beating random L3 rank and MSL Cold R@10 while matching MSL Warm R@10 and beating CQG/MTP on warm accuracy).",
+  "findings": [],
+  "next_step": "Run `./veriloop ideate workflow panel` for clean cold-start multi-model scoop & soundness review before piloting.",
+  "insightpro_provenance": {
+    "packet_sha256": "48a3ca00e8ee59b27708a1815a2989b2eb69971afb89992515a4535fad23a975",
+    "packet_path": "studies/ideate_frontier_gr/stage1/insightpro_packet.json",
+    "problem_ids": [
+      "generative-llm-rec-P0084",
+      "generative-llm-rec-P0006"
+    ],
+    "insight_ids": [
+      "process-verification-search-I0137"
+    ],
+    "packet_verified": true
+  },
+  "strict_novelty_audit": {
+    "strict_novelty": true,
+    "has_domain_physics_gap": true,
+    "classic_prior_count": 3,
+    "frontier_prior_count": 6,
+    "has_matched_control_plan": true,
+    "has_extrapolation_prediction": false
+  },
+  "frontier_provenance": {
+    "packet_verified": true,
+    "packet_path": "studies/ideate_frontier_gr/stage1/frontier_papers.json",
+    "frontier_sha256": "8e85476cc3ecccf79713e493681b30ca2352d3b3187e1049bd467fd69d10a978",
+    "packet_recent_count": 30,
+    "matched_in_spec": [
+      "arXiv:2611.04715",
+      "arXiv:2607.21101"
+    ],
+    "matched_in_pitch": [
+      "arXiv:2612.28748",
+      "arXiv:2611.04715",
+      "arXiv:2607.21101"
+    ],
+    "has_algebraic_invariance_check": true
+  },
+  "evolution_priors_sha256": "59e2e478254a798eda7fcacc2b6c34f5016dd00dae207cabfe183fb014158147",
+  "spec_sha256": "7a33191eb805075d5b21ca1f7003b04e3462758545d8fe4aecd51c6fc028e0b6",
+  "needs_repair": false
+}

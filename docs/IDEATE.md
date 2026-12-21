@@ -18,17 +18,29 @@ Synthesizing 2026 agentic ideation & self-evolution architectures (`InsightPro`,
 
 ~~~sh
 out=$(mktemp -d)
-# Stage 1: Harvest out-of-domain InsightPro packet + optional pre-cutoff neighbors (+ consolidated evolution memory)
+# Stage 1: Harvest InsightPro packet + live 2025-2026 arXiv/OpenAlex frontier radar (+ consolidated evolution memory)
 ./veriloop ideate workflow prepare \
   --query "semantic id generative recommendation unlearning shared prefix" \
   --cross-query "orthogonal gradient projection negative preference optimization" \
+  --frontier-query '"generative recommendation" "semantic ID"' \
+  --frontier-since-year 2025 \
+  --frontier-limit 25 \
   --memory "$out/evolution_priors.json" \
   --workspace "$out"
 
-# Stage 2: Draft mechanism_spec.json with lean derive_v2, then run hardened gate (--strict-novelty) + memory dead-end guards
+# Stage 2a: Pre-commit cross-field & 2024-2026 mechanism scoop scan (before freezing spec/pitch)
+./veriloop ideate workflow scoop \
+  --query "trie masked softmax semantic id cold start" \
+  --cross-field "generalized zero-shot calibrated stacking" \
+  --output "$out/scoop_scan.json" \
+  --brief "$out/scoop_brief.md"
+
+# Stage 2b: Draft mechanism_spec.json & pitch.md, then run hardened gate (--strict-novelty + frontier & pitch grounding)
 ./veriloop ideate workflow audit \
   --spec "$out/mechanism_spec.json" \
   --insightpro-packet "$out/insightpro_packet.json" \
+  --frontier-packet "$out/frontier_papers.json" \
+  --pitch "$out/pitch.md" \
   --memory "$out/evolution_priors.json" \
   --strict-novelty \
   --output "$out/derived_gate.json" \
@@ -63,12 +75,12 @@ out=$(mktemp -d)
   --brief "$out/evolution_brief.md"
 ~~~
 
-- **Stage 1 (`prepare`)** pins `insightpro_packet.json`, `insightpro_brief.md`, optional `topic_neighbors.json`, and optional `evolution_brief.md` inside `workflow_bundle.json` by SHA-256.
-- **Stage 2 (`audit`)** runs all hardened `idea_mechanism` checks plus deterministic memory guards (`MEMORY_REPEATED_FAILURE_AXIS`, `MEMORY_REPEATED_FAILURE_INSIGHT`), blocking blind repetition of empirically dead-end moves unless a substantive `prior_failure_override` (`>= 5` words) explains the structural change. Passing `--strict-novelty` further enforces `domain_physics_gap`, dual-channel `prior_art_audit` (classic foundations + 2025–2026 frontier + explicit differentiation), `matched_control_plan`, and an anti-physics-washing `UNVERIFIED_LAW_CLAIM` check whenever claims invoke "phase transition", "scaling law", or "universal law" without an `extrapolation_prediction`.
+- **Stage 1 (`prepare` & `frontier`)** pins `insightpro_packet.json`, `insightpro_brief.md`, optional live 2025–2026 arXiv+OpenAlex `frontier_papers.json` / `frontier_brief.md` (`--frontier-query`, powered by `tools/idea_frontier.py`), optional `topic_neighbors.json`, and optional `evolution_brief.md` inside `workflow_bundle.json` by SHA-256.
+- **Stage 2 (`scoop` & `audit`)** runs a pre-commit cross-field & 2024–2026 mechanism scoop scan (`workflow scoop`) plus all hardened `idea_mechanism` checks and deterministic memory guards (`MEMORY_REPEATED_FAILURE_AXIS`, `MEMORY_REPEATED_FAILURE_INSIGHT`). Passing `--strict-novelty` enforces `domain_physics_gap`, dual-channel `prior_art_audit`, `matched_control_plan`, and `UNVERIFIED_LAW_CLAIM`; passing `--frontier-packet` and `--pitch` cryptographically verifies `frontier_papers.json` SHA-256, requires citing `>= 2` real `>= 2025` papers in BOTH `spec.json` and `pitch.md` (`UNVERIFIED_FRONTIER_CITATION`, `PITCH_MISSING_FRONTIER_GROUNDING`), and enforces `algebraic_invariance_check`.
 - **Stage 2.5 (`panel`)** dispatches a stateless, clean cold-start multi-model Area Chair review (`claude -p --tools ""` + `codex exec --skip-git-repo-check`, plus optional `--extra-review` JSON for an isolated third model family) with zero conversation history or round numbers, sealing individual scores, scoop-risk %, and structured `failure_tags` in a SHA-256-verified `panel_receipt.json`.
 - **Stage 3 (`pilot`)** refuses unaudited candidates, optionally runs a `sanity_null` benchmark-leak guard (`invalid_benchmark` / `SANITY_NULL_LEAKED`), evaluates paired multi-seed commands (`>= 3` seeds) against `baseline`, mandatory `cheapest_rival`, optional `matched_control` (`lost_to_matched_control`), and optional `loo_ablations` (flagging redundant components as `REVISE_THEORY` / `redundant_component`), and emits `PROMOTE`, `REVISE_THEORY`, or `KILL` in a SHA-256-sealed `pilot_receipt.json` (exiting `2` when zero candidates survive).
 - **Stage 4 (`evolve-record` & `evolve-consolidate`)** cryptographically verifies every spec/gate/panel/pilot hash (rejecting tampered or duplicate episodes), consolidates empirical axis survival tables, verified anti-patterns, and `recurring_panel_failure_tags` into a bounded `evolution_priors.json` + lean `<= 450`-word `evolution_brief.md` (Robota-RSI anti-bloat consolidation), and activates a `MinRSI`-style stagnation pivot trigger when recent pilots stall.
-- See the [50-paper SIGIR 2026 multi-family dual-order blind evaluation](../studies/sigir26_50/README.md), the [2-generation executable self-evolution validation study](../studies/ideate_evolve_demo/README.md), and the [5-round cold-start cross-domain (`agent` / `recommendation` / `GR`) multi-model evolution benchmark](../studies/ideate_5round_evolve/README.md).
+- See the [50-paper SIGIR 2026 multi-family dual-order blind evaluation](../studies/sigir26_50/README.md), the [2-generation executable self-evolution validation study](../studies/ideate_evolve_demo/README.md), the [5-round cold-start cross-domain (`agent` / `recommendation` / `GR`) multi-model evolution benchmark](../studies/ideate_5round_evolve/README.md), and the [live 2025–2026 frontier-grounded GR validation study](../studies/ideate_frontier_gr/README.md).
 
 ## Upstream cross-domain problem & insight harvesting (InsightPro public API -> `derive_v2`)
 

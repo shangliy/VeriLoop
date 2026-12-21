@@ -25,6 +25,7 @@ try:
     import idea_insightpro
     import idea_workflow
     import idea_evolve
+    import idea_frontier
     import idea_panel
 except ImportError:
     from tools import research_question as rq
@@ -41,6 +42,7 @@ except ImportError:
         idea_insightpro,
         idea_workflow,
         idea_evolve,
+        idea_frontier,
         idea_panel,
     )
 
@@ -887,11 +889,33 @@ def main():
     wf_prep.add_argument("--exclude", nargs="+", default=[])
     wf_prep.add_argument("--base-url", default=None)
     wf_prep.add_argument("--memory", type=Path, default=None, help="Optional verified evolution_priors.json to inject into Stage 1")
+    wf_prep.add_argument("--frontier-query", default=None, help="Live arXiv+OpenAlex frontier query to pull recent 2025-2026 papers before ideation")
+    wf_prep.add_argument("--frontier-extra", action="append", default=[], help="Optional extra frontier sub-query (repeatable)")
+    wf_prep.add_argument("--frontier-since-year", type=int, default=2025)
+    wf_prep.add_argument("--frontier-limit", type=int, default=25)
     wf_prep.add_argument("-w", "--workspace", type=Path, required=True)
 
-    wf_audit = wf_sub.add_parser("audit", help="Run hardened 97cef50 mechanism gate (+ optional strict-novelty & memory guards) and emit repair brief")
+    wf_frontier = wf_sub.add_parser("frontier", help="Stage 1b: Live arXiv+OpenAlex 2025-2026 frontier literature radar")
+    wf_frontier.add_argument("--query", required=True)
+    wf_frontier.add_argument("--extra", action="append", default=[])
+    wf_frontier.add_argument("--since-year", type=int, default=2025)
+    wf_frontier.add_argument("--limit", type=int, default=25)
+    wf_frontier.add_argument("--output", type=Path, required=True)
+    wf_frontier.add_argument("--brief", type=Path, default=None)
+
+    wf_scoop = wf_sub.add_parser("scoop", help="Stage 2a: Pre-commit cross-field & 2024-2026 mechanism scoop scanner (arXiv+OpenAlex)")
+    wf_scoop.add_argument("--query", required=True, help="Drafted mechanism operator query")
+    wf_scoop.add_argument("--cross-field", action="append", default=[], help="Cross-community synonym query (repeatable)")
+    wf_scoop.add_argument("--frontier-since-year", type=int, default=2024)
+    wf_scoop.add_argument("--limit", type=int, default=25)
+    wf_scoop.add_argument("--output", type=Path, required=True)
+    wf_scoop.add_argument("--brief", type=Path, default=None)
+
+    wf_audit = wf_sub.add_parser("audit", help="Run hardened mechanism gate (+ strict-novelty, 2025-2026 frontier grounding & memory guards)")
     wf_audit.add_argument("--spec", type=Path, required=True)
     wf_audit.add_argument("--insightpro-packet", type=Path, default=None)
+    wf_audit.add_argument("--frontier-packet", type=Path, default=None, help="Verified frontier_papers.json to enforce real >=2025 prior-art grounding")
+    wf_audit.add_argument("--pitch", type=Path, default=None, help="Optional pitch.md checked for explicit >=2025 frontier citations")
     wf_audit.add_argument("--memory", type=Path, default=None, help="Optional verified evolution_priors.json to block repeated dead ends")
     wf_audit.add_argument("--strict-novelty", action="store_true", help="Require dual-channel prior-art audit, domain_physics_gap, and matched_control_plan")
     wf_audit.add_argument("--output", type=Path, required=True)
@@ -1078,12 +1102,51 @@ def main():
                 exclude_ids=a.exclude,
                 base_url=a.base_url,
                 memory_priors_path=a.memory,
+                frontier_query=a.frontier_query,
+                frontier_extra_queries=a.frontier_extra,
+                frontier_since_year=a.frontier_since_year,
+                frontier_limit=a.frontier_limit,
+            )
+        if a.wf_action == "frontier":
+            pkt = idea_frontier.harvest_frontier(
+                a.query,
+                since_year=a.since_year,
+                limit=a.limit,
+                extra_queries=a.extra,
+            )
+            idea_frontier.write_frontier_packet(pkt, a.output, a.brief)
+            return dict(
+                status="inspect",
+                paper_count=pkt["paper_count"],
+                year_counts=pkt["year_counts"],
+                frontier_sha256=pkt["frontier_sha256"],
+                output=str(a.output),
+                brief=str(a.brief) if a.brief else None,
+            )
+        if a.wf_action == "scoop":
+            pkt = idea_frontier.scan_mechanism_scoop(
+                a.query,
+                cross_field_queries=a.cross_field,
+                frontier_since_year=a.frontier_since_year,
+                limit=a.limit,
+            )
+            idea_frontier.write_frontier_packet(pkt, a.output, a.brief)
+            return dict(
+                status="inspect",
+                paper_count=pkt["paper_count"],
+                frontier_hits=len(pkt["frontier_papers"]),
+                classic_hits=len(pkt["classic_papers"]),
+                frontier_sha256=pkt["frontier_sha256"],
+                output=str(a.output),
+                brief=str(a.brief) if a.brief else None,
             )
         if a.wf_action == "audit":
             return idea_workflow.audit_workflow(
                 a.spec,
                 output_path=a.output,
                 insightpro_packet_path=a.insightpro_packet,
+                frontier_packet_path=a.frontier_packet,
+                pitch_path=a.pitch,
                 repair_brief_path=a.repair_brief,
                 memory_priors_path=a.memory,
                 strict_novelty=a.strict_novelty,

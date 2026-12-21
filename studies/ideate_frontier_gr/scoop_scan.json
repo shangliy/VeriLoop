@@ -1,0 +1,1128 @@
+{
+  "schema_version": 1,
+  "mode": "stage2_scoop_scan",
+  "query": "generative recommendation cold start",
+  "extra_queries": [
+    "semantic ID constrained decoding",
+    "negative sampling masked softmax recommendation",
+    "positive unlabeled hierarchical classification"
+  ],
+  "since_year": 2024,
+  "until_year": null,
+  "papers": [
+    {
+      "id": "arXiv:2612.28530",
+      "arxiv_id": "2612.28530",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Injecting Flashback-Style Spatio-Temporal Signals into Self-Attention for POI Recommendation",
+      "year": 2026,
+      "published": "2026-12-17",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Yijie Zhang",
+        "Congcong Ma"
+      ],
+      "abstract": "Sequential Point-of-Interest (POI) recommendation requires modeling not only sequential dependencies but also spatial and temporal signals. Attention-based sequential recommenders such as SASRec capture long-range dependencies in parallel, but standard self-attention ignores the time gaps, periodic patterns, and geographic distances that are essential in POI recommendation. Flashback-style spatio-temporal modulation has been shown to be effective in RNN-based models, but directly transferring it to self-attention is non-trivial because the inner-product score can be negative and causal masking is required. We propose STARec, whose core module, SpatioTemporal Attention (STAttention), modulates the standard attention score with a temporal term combining periodicity and temporal decay and a spatial term modeling distance decay. STAttention applies softmax normalization and an additive causal mask, preserving parallel computation while injecting spatio-temporal signals only at the score-computation step. Experiments on Gowalla and Foursquare show that the benefit of spatio-temporal modulation is conditional rather than universal. Attention-based models occupy the top two positions on b",
+      "url": "https://arxiv.org/abs/2612.28530",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2611.32855",
+      "arxiv_id": "2611.32855",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Speculative Decoding for Semantic-ID-Based Generative Recommendations",
+      "year": 2026,
+      "published": "2026-11-24",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Harshal A. Chaudhari"
+      ],
+      "abstract": "Generative recommender systems with Semantic IDs (SIDs) represent each item as a short sequence of $L$ discrete tokens and use a sequence model to predict the next item's tokens from a user's history. Industry-scale deployments typically use these models to retrieve multiple candidates per request with constrained beam search. However, this incurs a fixed cost of $L$ sequential model calls per request, and accuracy degrades as the SID generator becomes less sharp, without a guarantee on how close the output is to the exact top-$K$. Production systems therefore cannot detect degraded retrieval for individual requests. We propose SIDECAR, which uses approximate draft candidates and a tree-attention pass to score the entire draft in a single model call, memory permitting. This pass bounds the probability of every unexplored SID prefix and certifies the exact top-$K$ if the draft contains them. Otherwise, a branch-and-bound fallback expands only the parts of the trie that can still change the output, reaching certification within at most $L$ calls for any draft. Moreover, under a budget of $M$ tokens per call and $Y$ calls, which for $Y = L$ matches the resources of a beam search of wi",
+      "url": "https://arxiv.org/abs/2611.32855",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2611.10357",
+      "arxiv_id": "2611.10357",
+      "openalex_id": null,
+      "doi": null,
+      "title": "LEGIT: Live Eligibility Gating over Identifier Tries for Constrained Decoding of Heterogeneous Pages",
+      "year": 2026,
+      "published": "2026-11-07",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Felix Fang",
+        "Zheng Liu",
+        "Robert Saliba"
+      ],
+      "abstract": "A generative recommender names each candidate with a short token sequence, a Semantic ID, and recommends by generating those tokens. Some generative recommenders, including the Uber Eats search engine we are building, write a whole results page, stores with their menu items, in one decoding pass. Every Semantic ID on such a page must name a real store or item that is eligible for the search, such as a store that delivers to the user's location, and that is not already on the page. Each item must also belong to the store above it. A trie over the catalog keeps identifiers real, but eligibility and repetition change with every request and token, and the grammar-constrained decoder we tried could not enforce these changing rules exactly and quickly. We call this constraint LEGIT, for live eligibility gating over identifier tries. Numbering trie leaves depth first turns each rule into a range lookup over one store trie and one item trie, and every generated page passes an independent catalog check. On one NVIDIA B200 GPU with one or two requests per decode step, a direct implementation that walks the trie on the GPU makes each token about 5 times as slow as unconstrained decoding. Acro",
+      "url": "https://arxiv.org/abs/2611.10357",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2610.33435",
+      "arxiv_id": "2610.33435",
+      "openalex_id": null,
+      "doi": null,
+      "title": "PinGER: Token-Efficient Generative Retrieval with Semantic IDs",
+      "year": 2026,
+      "published": "2026-10-24",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Xinyi Li",
+        "Sujan Reddy Ale",
+        "Yi-Ping Hsu",
+        "Zelun Wang",
+        "Yilin Chen",
+        "Hanyu Li"
+      ],
+      "abstract": "Generative retrieval replaces nearest-neighbor search with token-by-token decoding of an item's semantic ID (SID). But existing SID-based methods primarily use L levels of tokens sequentially to represent each item in the input history. As a result, a fixed context window holds L times fewer items than it would with one embedding per item. We present PinGER, a generative retriever deployed at Pinterest that retains SID outputs while making input histories compact, built on three ideas. (1) An asymmetric attention mask over interleaved SID and dense tokens lets later items attend only to the dense ones, so the model is supervised at every SID position in training yet serves one token per item while computing the same function. (2) Generation is controllable through goal-conditioned outputs, reinforcement learning, and a prefix-diversity penalty, which together steer retrieval toward surface-specific goals and diverse candidates. (3) A serving stack built for efficient wide-beam generation is paired with decoding constrained to valid identifiers and candidate resolution from a host-local index. Deployed in Related Pins, PinGER lifts saves of fresh Pins by 3.60% and overall saves by 0",
+      "url": "https://arxiv.org/abs/2610.33435",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2610.15864",
+      "arxiv_id": "2610.15864",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Personalized LLM Recommendation with Semantic IDs: Autoregressive Beam Search vs. Multi-Token Prediction",
+      "year": 2026,
+      "published": "2026-10-11",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Sejoon Oh",
+        "Fernando Amat Gil",
+        "Evan Smothers",
+        "Dan Iter",
+        "Mark Thornburg",
+        "Dawit Mureja Argaw"
+      ],
+      "abstract": "Large-scale personalization is shifting from embedding-table retrieval to LLM-based recommenders that generate the Semantic ID (SID) of the item to recommend, where each SID is a short sequence of discrete hierarchical content codes. A single instruction-tuned model can then unify retrieval, content understanding, and language, and recommend brand-new titles from their content alone using SID; then, how should the model generate the SID? Traditionally, models rely on a single language modeling head that generates tokens autoregressively, typically using constrained beam search. In contrast, an emerging body of work explores multi-token prediction (MTP), where dedicated heads predict all tokens in parallel, substantially reducing the decoding latency associated with beam search. We report an industry-scale, apples-to-apples comparison of these two generation paradigms: single-head autoregressive decoding vs. MTP. We introduce a new auxiliary ranking loss, defined over the joint SID score, to train the MTP objective. We evaluate the SID training objectives on both quality and training/inference cost, inside a multi-task LLM that jointly does personalized retrieval, content question-a",
+      "url": "https://arxiv.org/abs/2610.15864",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2610.12977",
+      "arxiv_id": "2610.12977",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Beyond Semantic IDs: Finite-Beam Reachability and Continuous-Query Generation in Generative Recommendation",
+      "year": 2026,
+      "published": "2026-10-09",
+      "venue": "cs.AI",
+      "cited_by_count": null,
+      "authors": [
+        "Yu Sun",
+        "Renkai Xiang",
+        "Zuodong Xiang",
+        "Junwei Zhou",
+        "Yike Zhang",
+        "Jianxin Zhang"
+      ],
+      "abstract": "Generative recommendation (GR) of social media platforms commonly retrieves items by autoregressively decoding discrete Semantic IDs (SIDs) with finite-width beam search. This work examines how this output interface constrains whether held-out targets enter finite returned lists, while distinguishing catalog-wide scoreability from empirical top-K support. We introduce two continuous-query paradigms: CQG-Single generates one retrieval query in a single pass, and CQG-AR autoregressively generates continuous residual updates, retaining step-wise decoding while removing the SID item-token vocabulary, code lookup, and discrete beam expansion. These designs thereby eliminate the SID-specific reachability constraint induced by finite-beam decoding and avoid the technical challenge of aligning a discrete SID vocabulary with the pretrained backbone's vector space. Both methods make every encoded item directly scoreable through dense or approximate-nearest-neighbor retrieval. Under a unified protocol with valid-prefix constrained decoding, CQG-Single exceeds the TIGER-style baseline in all seven runs while using 55.3% as many trainable parameters. CQG-AR remains comparable on ML-1M and is nu",
+      "url": "https://arxiv.org/abs/2610.12977",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2608.09685",
+      "arxiv_id": "2608.09685",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Adaptive Semantic Capacity Allocation for Parallel Generative Recommendation",
+      "year": 2026,
+      "published": "2026-08-10",
+      "venue": "cs.AI",
+      "cited_by_count": null,
+      "authors": [
+        "Chenxi Li",
+        "Yuchen Lu",
+        "Xu Yang"
+      ],
+      "abstract": "Autoregressive semantic ID recommenders are constrained by expensive beam-search decoding, which limits the practical length of item identifiers. Parallel generation methods alleviate this bottleneck by predicting all semantic ID tokens simultaneously, enabling longer IDs. However, existing semantic ID methods still rely on manually predefined and homogeneous ID structures, where both the number of semantic slots and the codebook size of each slot are treated as fixed hyperparameters. This ignores the heterogeneous capacity demands of different semantic subspaces and may allocate prediction capacity to slots with limited utility. We show that uniformly expanding semantic slots can provide limited gains, indicating redundant capacity in homogeneous semantic IDs. We propose InforID, a lightweight adaptive semantic target construction framework for parallel generative recommendation. InforID allocates a fixed capacity budget across candidate semantic slots, thereby jointly determining the effective ID length and slot-specific codebook sizes. Experiments demonstrate improved recommendation accuracy under comparable capacity budgets while preserving one-step parallel prediction.",
+      "url": "https://arxiv.org/abs/2608.09685",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2607.26500",
+      "arxiv_id": "2607.26500",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Multi-Decoder OneRec: Controllable Generative Retrieval for Multi-Objective Industrial Recommendation",
+      "year": 2026,
+      "published": "2026-07-29",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "You Wang",
+        "Zhao Liu",
+        "Guoping Tang",
+        "Yiqing Yang",
+        "Shuo Su",
+        "Jing Liu"
+      ],
+      "abstract": "Industrial recommender systems build candidate pools by assigning explicit quotas to objective-specific retrieval routes. This design offers quota control but increasingly fragments modeling, training, and serving as the route set grows. Semantic-ID-based generative retrieval provides a unified alternative, yet a single decoder entangles objective policies and limits candidate complementarity. We propose Multi-Decoder OneRec, a controllable framework that combines shared representations, isolated objective adaptation, and coordinated decoding. All objectives share a user-context module and the General Decoder, while each objective adds an isolated, parameter-efficient LoRA expert. During training, exposure-sample next-token prediction (NTP) updates the shared base, target-filtered NTP updates the event-based experts, and Kullback-Leibler (KL)-regularized policy optimization updates the Watch-time expert; gradient routing isolates these updates, and the General Decoder supplies a stop-gradient reference. At inference, explicit route quotas allocate the fixed budget and Multi-Decoder Constrained Beam Search reduces cross-route overlap. We publicly release Kwai26, a large-scale multi-",
+      "url": "https://arxiv.org/abs/2607.26500",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2607.16633",
+      "arxiv_id": "2607.16633",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Beyond Fixed Depths and Widths: Optimizing Textual Decoding Tries in LLM-based Generative Recommendation",
+      "year": 2026,
+      "published": "2026-07-18",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Jingzhe Liu",
+        "Hanbing Wang",
+        "Jiliang Tang",
+        "Liam Collins",
+        "Tong Zhao",
+        "Neil Shah"
+      ],
+      "abstract": "Generative recommendation (GR) is an increasingly popular paradigm in recommender systems, with a prominent line of work using LLMs as autoregressive backbones to predict the next item's term IDs (e.g., titles or keywords). The success of autoregressive generation hinges on constrained beam search over a decoding trie to ensure that generated outputs correspond to valid items. However, current research predominantly focuses on generating more comprehensive term IDs to describe items, while largely neglecting the structural design of the decoding trie formed by these terms. This can lead to a trie that is poorly suited to beam search, which degrades performance. To address this, we examine the effectiveness of term IDs from the perspective of decoding trie optimization. Through empirical and theoretical analyses, we identify two desirable properties for a highly performant trie: (1) adaptive and variable ID length, enabling items with varying semantic richness to be represented by IDs of appropriate lengths, and (2) constrained branching factors, especially at shallow levels, which drastically improves the success rate of constrained beam search. Motivated by these properties, we in",
+      "url": "https://arxiv.org/abs/2607.16633",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2606.19658",
+      "arxiv_id": "2606.19658",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Denoising Implicit Feedback for Cold-start Recommendation",
+      "year": 2026,
+      "published": "2026-06-17",
+      "venue": "cs.AI",
+      "cited_by_count": null,
+      "authors": [
+        "Gaode Chen",
+        "Shicheng Wang",
+        "Shikun Li",
+        "Rui Huang",
+        "Xinghua Zhang",
+        "Yunze Luo"
+      ],
+      "abstract": "Implicit feedback is widely used in recommender systems due to its accessibility and generality, yet it usually presents noisy samples (e.g., clickbait, position bias). Meanwhile, recommenders inevitably face the item cold-start problem due to the continuous influx of new items. We identify that cold items are more prone to noisy samples due to the aforementioned factors, and researchers often overlook the significance of denoising implicit feedback for cold items. Previous denoising studies usually identify noisy samples based on heuristic patterns, such as higher loss values, and mitigate noise through sample selection or re-weighting. However, these methods have limited adaptability and are ineffective in cold-start scenarios. To achieve denoising implicit feedback for cold-start recommendation, we propose a model-agnostic denoising method called DIF. First, user preferences for content remain stable, which allows us to infer pseudo-labels indicating whether a user is interested in a cold item through content-similar warm items. Furthermore, to improve pseudo-label accuracy, we model the confidence of pseudo-labels based on the content similarity between the cold item and warm i",
+      "url": "https://arxiv.org/abs/2606.19658",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2603.29845",
+      "arxiv_id": "2603.29845",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Cold-Starts in Generative Recommendation: A Reproducibility Study",
+      "year": 2026,
+      "published": "2026-03-31",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Zhen Zhang",
+        "Jujia Zhao",
+        "Xinyu Ma",
+        "Xin Xin",
+        "Maarten de Rijke",
+        "Zhaochun Ren"
+      ],
+      "abstract": "Cold-start recommendation remains a central challenge in dynamic, open-world platforms, requiring models to recommend for newly registered users (user cold-start) and to recommend newly introduced items to existing users (item cold-start) under sparse or missing interaction signals. Recent generative recommenders built on pre-trained language models (PLMs) are often expected to mitigate cold-start by using item semantic information (e.g., titles and descriptions) and test-time conditioning on limited user context. However, cold-start is rarely treated as a primary evaluation setting in existing studies, and reported gains are difficult to interpret because key design choices, such as model scale, identifier design, and training strategy, are frequently changed together. In this work, we present a systematic reproducibility study of generative recommendation under a unified suite of cold-start protocols.",
+      "url": "https://arxiv.org/abs/2603.29845",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2603.14259",
+      "arxiv_id": "2603.14259",
+      "openalex_id": null,
+      "doi": null,
+      "title": "GenRecEdit: Adapting Model Editing for Generative Recommendation with Cold-Start Items",
+      "year": 2026,
+      "published": "2026-03-15",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Chenglei Shen",
+        "Teng Shi",
+        "Weijie Yu",
+        "Xiao Zhang",
+        "Jun Xu"
+      ],
+      "abstract": "Generative recommendation (GR) has shown strong potential for sequential recommendation in an end-to-end generation paradigm. However, existing GR models suffer from severe cold-start collapse: their recommendation accuracy on cold-start items can drop to near zero. Current solutions typically rely on retraining with cold-start interactions, which is hindered by sparse feedback, high computational cost, and delayed updates, limiting practical utility in rapidly evolving recommendation catalogs. Inspired by model editing in NLP, which enables training-free knowledge injection into large language models, we explore how to bring this paradigm to generative recommendation. This, however, faces two key challenges: GR lacks the explicit subject-object binding common in natural language, making targeted edits difficult; and GR does not exhibit stable token co-occurrence patterns, making the injection of multi-token item representations unreliable. To address these challenges, we propose GenRecEdit, a model editing framework tailored for generative recommendation. GenRecEdit explicitly models the relationship between the full sequence context and next-token generation, adopts iterative tok",
+      "url": "https://arxiv.org/abs/2603.14259",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2604.16318",
+      "arxiv_id": "2604.16318",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Diagnosing LLM-based Rerankers in Cold-Start Recommender Systems: Coverage, Exposure and Practical Mitigations",
+      "year": 2026,
+      "published": "2026-02-09",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Ekaterina Lemdiasova",
+        "Nikita Zmanovskii"
+      ],
+      "abstract": "Large language models (LLMs) and cross-encoder rerankers have gained attention for improving recommender systems, particularly in cold-start scenarios where user interaction history is limited. However, practical deployment reveals significant performance gaps between LLM-based approaches and simple baselines. This paper presents a systematic diagnostic study of cross-encoder rerankers in cold-start movie recommendation using the Serendipity-2018 dataset. Through controlled experiments with 500 users across multiple random seeds, we identify three critical failure modes: (1) low retrieval coverage in candidate generation (recall@200 = 0.109 vs. 0.609 for baselines), (2) severe exposure bias with rerankers concentrating recommendations on 3 unique items versus 497 for random baseline, and (3) minimal score discrimination between relevant and irrelevant items (mean difference = 0.098, Cohen's d = 0.13). We demonstrate that popularity-based ranking substantially outperforms LLM reranking (HR@10: 0.268 vs. 0.008, p < 0.001), with the performance gap primarily attributable to retrieval stage limitations rather than reranker capacity. Based on these findings, we provide actionable recomm",
+      "url": "https://arxiv.org/abs/2604.16318",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2601.21193",
+      "arxiv_id": "2601.21193",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Generative Recall, Dense Reranking: Learning Multi-View Semantic IDs for Efficient Text-to-Video Retrieval",
+      "year": 2026,
+      "published": "2026-01-29",
+      "venue": "cs.CV",
+      "cited_by_count": null,
+      "authors": [
+        "Zecheng Zhao",
+        "Zhi Chen",
+        "Zi Huang",
+        "Shazia Sadiq",
+        "Tong Chen"
+      ],
+      "abstract": "Text-to-Video Retrieval (TVR) is essential in video platforms. Dense retrieval with dual-modality encoders leads in accuracy, but its computation and storage scale poorly with corpus size. Thus, real-time large-scale applications adopt two-stage retrieval, where a fast recall model gathers a small candidate pool, which is reranked by an advanced dense retriever. Due to hugely reduced candidates, the reranking model can use any off-the-shelf dense retriever without hurting efficiency, meaning the recall model bounds two-stage TVR performance. Recently, generative retrieval (GR) replaces dense video embeddings with discrete semantic IDs and retrieves by decoding text queries into ID tokens. GR offers near-constant inference and storage complexity, and its semantic IDs capture high-level video features via quantization, making it ideal for quickly eliminating irrelevant candidates during recall. However, as a recall model in two-stage TVR, GR suffers from (i) semantic ambiguity, where each video satisfies diverse queries but is forced into one semantic ID; and (ii) cross-modal misalignment, as semantic IDs are solely derived from visual features without text supervision. We propose Ge",
+      "url": "https://arxiv.org/abs/2601.21193",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2510.19221",
+      "arxiv_id": "2510.19221",
+      "openalex_id": null,
+      "doi": null,
+      "title": "C2T-ID: Converting Semantic Codebooks to Textual Document Identifiers for Generative Search",
+      "year": 2025,
+      "published": "2025-10-22",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Yingchen Zhang",
+        "Ruqing Zhang",
+        "Jiafeng Guo",
+        "Wenjun Peng",
+        "Sen Li",
+        "Fuyu Lv"
+      ],
+      "abstract": "Designing document identifiers (docids) that carry rich semantic information while maintaining tractable search spaces is a important challenge in generative retrieval (GR). Popular codebook methods address this by building a hierarchical semantic tree and constraining generation to its child nodes, yet their numeric identifiers cannot leverage the large language model's pretrained natural language understanding. Conversely, using text as docid provides more semantic expressivity but inflates the decoding space, making the system brittle to early-step errors. To resolve this trade-off, we propose C2T-ID: (i) first construct semantic numerical docid via hierarchical clustering; (ii) then extract high-frequency metadata keywords and iteratively replace each numeric label with its cluster's top-K keywords; and (iii) an optional two-level semantic smoothing step further enhances the fluency of C2T-ID. Experiments on Natural Questions and Taobao's product search demonstrate that C2T-ID significantly outperforms atomic, semantic codebook, and pure-text docid baselines, demonstrating its effectiveness in balancing semantic expressiveness with search space constraints.",
+      "url": "https://arxiv.org/abs/2510.19221",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2510.11402",
+      "arxiv_id": "2510.11402",
+      "openalex_id": null,
+      "doi": null,
+      "title": "On Inherited Popularity Bias in Cold-Start Item Recommendation",
+      "year": 2025,
+      "published": "2025-10-13",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Gregor Meehan",
+        "Johan Pauwels"
+      ],
+      "abstract": "Collaborative filtering (CF) recommender systems struggle with making predictions on unseen, or 'cold', items. Systems designed to address this challenge are often trained with supervision from warm CF models in order to leverage collaborative and content information from the available interaction data. However, since they learn to replicate the behavior of CF methods, cold-start models may therefore also learn to imitate their predictive biases. In this paper, we show that cold-start systems can inherit popularity bias, a common cause of recommender system unfairness arising when CF models overfit to more popular items, thereby maximizing user-oriented accuracy but neglecting rarer items. We demonstrate that cold-start recommenders not only mirror the popularity biases of warm models, but are in fact affected more severely: because they cannot infer popularity from interaction data, they instead attempt to estimate it based solely on content features. This leads to significant over-prediction of certain cold items with similar content to popular warm items, even if their ground truth popularity is very low. Through experiments on three multimedia datasets, we analyze the impact of",
+      "url": "https://arxiv.org/abs/2510.11402",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2508.20401",
+      "arxiv_id": "2508.20401",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Revealing Potential Biases in LLM-Based Recommender Systems in the Cold Start Setting",
+      "year": 2025,
+      "published": "2025-08-28",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Alexandre Andre",
+        "Gauthier Roy",
+        "Eva Dyer",
+        "Kai Wang"
+      ],
+      "abstract": "Large Language Models (LLMs) are increasingly used for recommendation tasks due to their general-purpose capabilities. While LLMs perform well in rich-context settings, their behavior in cold-start scenarios, where only limited signals such as age, gender, or language are available, raises fairness concerns because they may rely on societal biases encoded during pretraining. We introduce a benchmark specifically designed to evaluate fairness in zero-context recommendation. Our modular pipeline supports configurable recommendation domains and sensitive attributes, enabling systematic and flexible audits of any open-source LLM. Through evaluations of state-of-the-art models (Gemma 3 and Llama 3.2), we uncover consistent biases across recommendation domains (music, movies, and colleges) including gendered and cultural stereotypes. We also reveal a non-linear relationship between model size and fairness, highlighting the need for nuanced analysis.",
+      "url": "https://arxiv.org/abs/2508.20401",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2504.04178",
+      "arxiv_id": "2504.04178",
+      "openalex_id": null,
+      "doi": null,
+      "title": "MSL: Not All Tokens Are What You Need for Tuning LLM as a Recommender",
+      "year": 2025,
+      "published": "2025-04-05",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Bohao Wang",
+        "Feng Liu",
+        "Jiawei Chen",
+        "Xingyu Lou",
+        "Changwang Zhang",
+        "Jun Wang"
+      ],
+      "abstract": "Large language models (LLMs), known for their comprehension capabilities and extensive knowledge, have been increasingly applied to recommendation systems (RS). Given the fundamental gap between the mechanism of LLMs and the requirement of RS, researchers have focused on fine-tuning LLMs with recommendation-specific data to enhance their performance. Language Modeling Loss (LML), originally designed for language generation tasks, is commonly adopted. However, we identify two critical limitations of LML: 1) it exhibits significant divergence from the recommendation objective; 2) it erroneously treats all fictitious item descriptions as negative samples, introducing misleading training signals. To address these limitations, we propose a novel Masked Softmax Loss (MSL) tailored for fine-tuning LLMs on recommendation. MSL improves LML by identifying and masking invalid tokens that could lead to fictitious item descriptions during loss computation. This strategy can effectively avoid the interference from erroneous negative signals and ensure well alignment with the recommendation objective supported by theoretical guarantees. During implementation, we identify a potential challenge rel",
+      "url": "https://arxiv.org/abs/2504.04178",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2502.03664",
+      "arxiv_id": "2502.03664",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Contrastive Learning for Cold Start Recommendation with Adaptive Feature Fusion",
+      "year": 2025,
+      "published": "2025-02-05",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Jiacheng Hu",
+        "Tai An",
+        "Zidong Yu",
+        "Junliang Du",
+        "Yuanshuai Luo"
+      ],
+      "abstract": "This paper proposes a cold start recommendation model that integrates contrastive learning, aiming to solve the problem of performance degradation of recommendation systems in cold start scenarios due to the scarcity of user and item interaction data. The model dynamically adjusts the weights of key features through an adaptive feature selection module and effectively integrates user attributes, item meta-information, and contextual features by combining a multimodal feature fusion mechanism, thereby improving recommendation performance. In addition, the model introduces a contrastive learning mechanism to enhance the robustness and generalization ability of feature representation by constructing positive and negative sample pairs. Experiments are conducted on the MovieLens-1M dataset. The results show that the proposed model significantly outperforms mainstream recommendation methods such as Matrix Factorization, LightGBM, DeepFM, and AutoRec in terms of HR, NDCG, MRR, and Recall, especially in cold start scenarios. Ablation experiments further verify the key role of each module in improving model performance, and the learning rate sensitivity analysis shows that a moderate learni",
+      "url": "https://arxiv.org/abs/2502.03664",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2411.09065",
+      "arxiv_id": "2411.09065",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Language-Model Prior Overcomes Cold-Start Items",
+      "year": 2024,
+      "published": "2024-11-13",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Shiyu Wang",
+        "Hao Ding",
+        "Yupeng Gu",
+        "Sergul Aydore",
+        "Kousha Kalantari",
+        "Branislav Kveton"
+      ],
+      "abstract": "The growth of recommender systems (RecSys) is driven by digitization and the need for personalized content in areas such as e-commerce and video streaming. The content in these systems often changes rapidly and therefore they constantly face the ongoing cold-start problem, where new items lack interaction data and are hard to value. Existing solutions for the cold-start problem, such as content-based recommenders and hybrid methods, leverage item metadata to determine item similarities. The main challenge with these methods is their reliance on structured and informative metadata to capture detailed item similarities, which may not always be available. This paper introduces a novel approach for cold-start item recommendation that utilizes the language model (LM) to estimate item similarities, which are further integrated as a Bayesian prior with classic recommender systems. This approach is generic and able to boost the performance of various recommenders. Specifically, our experiments integrate it with both sequential and collaborative filtering-based recommender and evaluate it on two real-world datasets, demonstrating the enhanced performance of the proposed approach.",
+      "url": "https://arxiv.org/abs/2411.09065",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2402.11724",
+      "arxiv_id": "2402.11724",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Large Language Models as Data Augmenters for Cold-Start Item Recommendation",
+      "year": 2024,
+      "published": "2024-02-18",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Jianling Wang",
+        "Haokai Lu",
+        "James Caverlee",
+        "Ed Chi",
+        "Minmin Chen"
+      ],
+      "abstract": "The reasoning and generalization capabilities of LLMs can help us better understand user preferences and item characteristics, offering exciting prospects to enhance recommendation systems. Though effective while user-item interactions are abundant, conventional recommendation systems struggle to recommend cold-start items without historical interactions. To address this, we propose utilizing LLMs as data augmenters to bridge the knowledge gap on cold-start items during training. We employ LLMs to infer user preferences for cold-start items based on textual description of user historical behaviors and new item descriptions. The augmented training signals are then incorporated into learning the downstream recommendation models through an auxiliary pairwise loss. Through experiments on public Amazon datasets, we demonstrate that LLMs can effectively augment the training signals for cold-start items, leading to significant improvements in cold-start item recommendation for various recommendation models.",
+      "url": "https://arxiv.org/abs/2402.11724",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2402.09176",
+      "arxiv_id": "2402.09176",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Large Language Model Simulator for Cold-Start Recommendation",
+      "year": 2024,
+      "published": "2024-02-14",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Feiran Huang",
+        "Yuanchen Bei",
+        "Zhenghang Yang",
+        "Junyi Jiang",
+        "Hao Chen",
+        "Qijie Shen"
+      ],
+      "abstract": "Recommending cold items remains a significant challenge in billion-scale online recommendation systems. While warm items benefit from historical user behaviors, cold items rely solely on content features, limiting their recommendation performance and impacting user experience and revenue. Current models generate synthetic behavioral embeddings from content features but fail to address the core issue: the absence of historical behavior data. To tackle this, we introduce the LLM Simulator framework, which leverages large language models to simulate user interactions for cold items, fundamentally addressing the cold-start problem. However, simply using LLM to traverse all users can introduce significant complexity in billion-scale systems. To manage the computational complexity, we propose a coupled funnel ColdLLM framework for online recommendation. ColdLLM efficiently reduces the number of candidate users from billions to hundreds using a trained coupled filter, allowing the LLM to operate efficiently and effectively on the filtered set. Extensive experiments show that ColdLLM significantly surpasses baselines in cold-start recommendations, including Recall and NDCG metrics. A two-w",
+      "url": "https://arxiv.org/abs/2402.09176",
+      "sources": [
+        "arxiv"
+      ]
+    }
+  ],
+  "search_log": [
+    {
+      "source": "arxiv",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3Agenerative+AND+all%3Arecommendation+AND+all%3Acold+AND+all%3Astart%29+AND+submittedDate%3A%5B202401010000+TO+202712312359%5D&start=0&max_results=10&sortBy=relevance&sortOrder=descending",
+      "status": 200,
+      "count": 10,
+      "error": null,
+      "query": "generative recommendation cold start",
+      "bucket": "frontier"
+    },
+    {
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=generative+recommendation+cold+start&filter=type%3Aarticle%7Cpreprint%7Cbook-chapter%7Cproceedings-article%2Cfrom_publication_date%3A2024-01-01&per-page=8&sort=relevance_score%3Adesc",
+      "status": 0,
+      "count": 0,
+      "error": "HTTP Error 400: Bad Request",
+      "query": "generative recommendation cold start",
+      "bucket": "frontier"
+    },
+    {
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=generative+recommendation+cold+start&filter=type%3Aarticle%7Cpreprint%7Cbook-chapter%7Cproceedings-article%2Cto_publication_date%3A2023-12-31&per-page=8&sort=relevance_score%3Adesc",
+      "status": 0,
+      "count": 0,
+      "error": "HTTP Error 400: Bad Request",
+      "query": "generative recommendation cold start",
+      "bucket": "classic"
+    },
+    {
+      "source": "arxiv",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3Asemantic+AND+all%3AID+AND+all%3Aconstrained+AND+all%3Adecoding%29+AND+submittedDate%3A%5B202401010000+TO+202712312359%5D&start=0&max_results=10&sortBy=relevance&sortOrder=descending",
+      "status": 200,
+      "count": 10,
+      "error": null,
+      "query": "semantic ID constrained decoding",
+      "bucket": "frontier"
+    },
+    {
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=semantic+ID+constrained+decoding&filter=type%3Aarticle%7Cpreprint%7Cbook-chapter%7Cproceedings-article%2Cfrom_publication_date%3A2024-01-01&per-page=8&sort=relevance_score%3Adesc",
+      "status": 0,
+      "count": 0,
+      "error": "HTTP Error 400: Bad Request",
+      "query": "semantic ID constrained decoding",
+      "bucket": "frontier"
+    },
+    {
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=semantic+ID+constrained+decoding&filter=type%3Aarticle%7Cpreprint%7Cbook-chapter%7Cproceedings-article%2Cto_publication_date%3A2023-12-31&per-page=8&sort=relevance_score%3Adesc",
+      "status": 0,
+      "count": 0,
+      "error": "HTTP Error 400: Bad Request",
+      "query": "semantic ID constrained decoding",
+      "bucket": "classic"
+    },
+    {
+      "source": "arxiv",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3Anegative+AND+all%3Asampling+AND+all%3Amasked+AND+all%3Asoftmax+AND+all%3Arecommendation%29+AND+submittedDate%3A%5B202401010000+TO+202712312359%5D&start=0&max_results=10&sortBy=relevance&sortOrder=descending",
+      "status": 200,
+      "count": 2,
+      "error": null,
+      "query": "negative sampling masked softmax recommendation",
+      "bucket": "frontier"
+    },
+    {
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=negative+sampling+masked+softmax+recommendation&filter=type%3Aarticle%7Cpreprint%7Cbook-chapter%7Cproceedings-article%2Cfrom_publication_date%3A2024-01-01&per-page=8&sort=relevance_score%3Adesc",
+      "status": 0,
+      "count": 0,
+      "error": "HTTP Error 400: Bad Request",
+      "query": "negative sampling masked softmax recommendation",
+      "bucket": "frontier"
+    },
+    {
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=negative+sampling+masked+softmax+recommendation&filter=type%3Aarticle%7Cpreprint%7Cbook-chapter%7Cproceedings-article%2Cto_publication_date%3A2023-12-31&per-page=8&sort=relevance_score%3Adesc",
+      "status": 0,
+      "count": 0,
+      "error": "HTTP Error 400: Bad Request",
+      "query": "negative sampling masked softmax recommendation",
+      "bucket": "classic"
+    },
+    {
+      "source": "arxiv",
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3Apositive+AND+all%3Aunlabeled+AND+all%3Ahierarchical+AND+all%3Aclassification%29+AND+submittedDate%3A%5B202401010000+TO+202712312359%5D&start=0&max_results=10&sortBy=relevance&sortOrder=descending",
+      "status": 200,
+      "count": 0,
+      "error": null,
+      "query": "positive unlabeled hierarchical classification",
+      "bucket": "frontier"
+    },
+    {
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=positive+unlabeled+hierarchical+classification&filter=type%3Aarticle%7Cpreprint%7Cbook-chapter%7Cproceedings-article%2Cfrom_publication_date%3A2024-01-01&per-page=8&sort=relevance_score%3Adesc",
+      "status": 0,
+      "count": 0,
+      "error": "HTTP Error 400: Bad Request",
+      "query": "positive unlabeled hierarchical classification",
+      "bucket": "frontier"
+    },
+    {
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=positive+unlabeled+hierarchical+classification&filter=type%3Aarticle%7Cpreprint%7Cbook-chapter%7Cproceedings-article%2Cto_publication_date%3A2023-12-31&per-page=8&sort=relevance_score%3Adesc",
+      "status": 0,
+      "count": 0,
+      "error": "HTTP Error 400: Bad Request",
+      "query": "positive unlabeled hierarchical classification",
+      "bucket": "classic"
+    }
+  ],
+  "frontier_papers": [
+    {
+      "id": "arXiv:2612.28530",
+      "arxiv_id": "2612.28530",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Injecting Flashback-Style Spatio-Temporal Signals into Self-Attention for POI Recommendation",
+      "year": 2026,
+      "published": "2026-12-17",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Yijie Zhang",
+        "Congcong Ma"
+      ],
+      "abstract": "Sequential Point-of-Interest (POI) recommendation requires modeling not only sequential dependencies but also spatial and temporal signals. Attention-based sequential recommenders such as SASRec capture long-range dependencies in parallel, but standard self-attention ignores the time gaps, periodic patterns, and geographic distances that are essential in POI recommendation. Flashback-style spatio-temporal modulation has been shown to be effective in RNN-based models, but directly transferring it to self-attention is non-trivial because the inner-product score can be negative and causal masking is required. We propose STARec, whose core module, SpatioTemporal Attention (STAttention), modulates the standard attention score with a temporal term combining periodicity and temporal decay and a spatial term modeling distance decay. STAttention applies softmax normalization and an additive causal mask, preserving parallel computation while injecting spatio-temporal signals only at the score-computation step. Experiments on Gowalla and Foursquare show that the benefit of spatio-temporal modulation is conditional rather than universal. Attention-based models occupy the top two positions on b",
+      "url": "https://arxiv.org/abs/2612.28530",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2611.32855",
+      "arxiv_id": "2611.32855",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Speculative Decoding for Semantic-ID-Based Generative Recommendations",
+      "year": 2026,
+      "published": "2026-11-24",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Harshal A. Chaudhari"
+      ],
+      "abstract": "Generative recommender systems with Semantic IDs (SIDs) represent each item as a short sequence of $L$ discrete tokens and use a sequence model to predict the next item's tokens from a user's history. Industry-scale deployments typically use these models to retrieve multiple candidates per request with constrained beam search. However, this incurs a fixed cost of $L$ sequential model calls per request, and accuracy degrades as the SID generator becomes less sharp, without a guarantee on how close the output is to the exact top-$K$. Production systems therefore cannot detect degraded retrieval for individual requests. We propose SIDECAR, which uses approximate draft candidates and a tree-attention pass to score the entire draft in a single model call, memory permitting. This pass bounds the probability of every unexplored SID prefix and certifies the exact top-$K$ if the draft contains them. Otherwise, a branch-and-bound fallback expands only the parts of the trie that can still change the output, reaching certification within at most $L$ calls for any draft. Moreover, under a budget of $M$ tokens per call and $Y$ calls, which for $Y = L$ matches the resources of a beam search of wi",
+      "url": "https://arxiv.org/abs/2611.32855",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2611.10357",
+      "arxiv_id": "2611.10357",
+      "openalex_id": null,
+      "doi": null,
+      "title": "LEGIT: Live Eligibility Gating over Identifier Tries for Constrained Decoding of Heterogeneous Pages",
+      "year": 2026,
+      "published": "2026-11-07",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Felix Fang",
+        "Zheng Liu",
+        "Robert Saliba"
+      ],
+      "abstract": "A generative recommender names each candidate with a short token sequence, a Semantic ID, and recommends by generating those tokens. Some generative recommenders, including the Uber Eats search engine we are building, write a whole results page, stores with their menu items, in one decoding pass. Every Semantic ID on such a page must name a real store or item that is eligible for the search, such as a store that delivers to the user's location, and that is not already on the page. Each item must also belong to the store above it. A trie over the catalog keeps identifiers real, but eligibility and repetition change with every request and token, and the grammar-constrained decoder we tried could not enforce these changing rules exactly and quickly. We call this constraint LEGIT, for live eligibility gating over identifier tries. Numbering trie leaves depth first turns each rule into a range lookup over one store trie and one item trie, and every generated page passes an independent catalog check. On one NVIDIA B200 GPU with one or two requests per decode step, a direct implementation that walks the trie on the GPU makes each token about 5 times as slow as unconstrained decoding. Acro",
+      "url": "https://arxiv.org/abs/2611.10357",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2610.33435",
+      "arxiv_id": "2610.33435",
+      "openalex_id": null,
+      "doi": null,
+      "title": "PinGER: Token-Efficient Generative Retrieval with Semantic IDs",
+      "year": 2026,
+      "published": "2026-10-24",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Xinyi Li",
+        "Sujan Reddy Ale",
+        "Yi-Ping Hsu",
+        "Zelun Wang",
+        "Yilin Chen",
+        "Hanyu Li"
+      ],
+      "abstract": "Generative retrieval replaces nearest-neighbor search with token-by-token decoding of an item's semantic ID (SID). But existing SID-based methods primarily use L levels of tokens sequentially to represent each item in the input history. As a result, a fixed context window holds L times fewer items than it would with one embedding per item. We present PinGER, a generative retriever deployed at Pinterest that retains SID outputs while making input histories compact, built on three ideas. (1) An asymmetric attention mask over interleaved SID and dense tokens lets later items attend only to the dense ones, so the model is supervised at every SID position in training yet serves one token per item while computing the same function. (2) Generation is controllable through goal-conditioned outputs, reinforcement learning, and a prefix-diversity penalty, which together steer retrieval toward surface-specific goals and diverse candidates. (3) A serving stack built for efficient wide-beam generation is paired with decoding constrained to valid identifiers and candidate resolution from a host-local index. Deployed in Related Pins, PinGER lifts saves of fresh Pins by 3.60% and overall saves by 0",
+      "url": "https://arxiv.org/abs/2610.33435",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2610.15864",
+      "arxiv_id": "2610.15864",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Personalized LLM Recommendation with Semantic IDs: Autoregressive Beam Search vs. Multi-Token Prediction",
+      "year": 2026,
+      "published": "2026-10-11",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Sejoon Oh",
+        "Fernando Amat Gil",
+        "Evan Smothers",
+        "Dan Iter",
+        "Mark Thornburg",
+        "Dawit Mureja Argaw"
+      ],
+      "abstract": "Large-scale personalization is shifting from embedding-table retrieval to LLM-based recommenders that generate the Semantic ID (SID) of the item to recommend, where each SID is a short sequence of discrete hierarchical content codes. A single instruction-tuned model can then unify retrieval, content understanding, and language, and recommend brand-new titles from their content alone using SID; then, how should the model generate the SID? Traditionally, models rely on a single language modeling head that generates tokens autoregressively, typically using constrained beam search. In contrast, an emerging body of work explores multi-token prediction (MTP), where dedicated heads predict all tokens in parallel, substantially reducing the decoding latency associated with beam search. We report an industry-scale, apples-to-apples comparison of these two generation paradigms: single-head autoregressive decoding vs. MTP. We introduce a new auxiliary ranking loss, defined over the joint SID score, to train the MTP objective. We evaluate the SID training objectives on both quality and training/inference cost, inside a multi-task LLM that jointly does personalized retrieval, content question-a",
+      "url": "https://arxiv.org/abs/2610.15864",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2610.12977",
+      "arxiv_id": "2610.12977",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Beyond Semantic IDs: Finite-Beam Reachability and Continuous-Query Generation in Generative Recommendation",
+      "year": 2026,
+      "published": "2026-10-09",
+      "venue": "cs.AI",
+      "cited_by_count": null,
+      "authors": [
+        "Yu Sun",
+        "Renkai Xiang",
+        "Zuodong Xiang",
+        "Junwei Zhou",
+        "Yike Zhang",
+        "Jianxin Zhang"
+      ],
+      "abstract": "Generative recommendation (GR) of social media platforms commonly retrieves items by autoregressively decoding discrete Semantic IDs (SIDs) with finite-width beam search. This work examines how this output interface constrains whether held-out targets enter finite returned lists, while distinguishing catalog-wide scoreability from empirical top-K support. We introduce two continuous-query paradigms: CQG-Single generates one retrieval query in a single pass, and CQG-AR autoregressively generates continuous residual updates, retaining step-wise decoding while removing the SID item-token vocabulary, code lookup, and discrete beam expansion. These designs thereby eliminate the SID-specific reachability constraint induced by finite-beam decoding and avoid the technical challenge of aligning a discrete SID vocabulary with the pretrained backbone's vector space. Both methods make every encoded item directly scoreable through dense or approximate-nearest-neighbor retrieval. Under a unified protocol with valid-prefix constrained decoding, CQG-Single exceeds the TIGER-style baseline in all seven runs while using 55.3% as many trainable parameters. CQG-AR remains comparable on ML-1M and is nu",
+      "url": "https://arxiv.org/abs/2610.12977",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2608.09685",
+      "arxiv_id": "2608.09685",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Adaptive Semantic Capacity Allocation for Parallel Generative Recommendation",
+      "year": 2026,
+      "published": "2026-08-10",
+      "venue": "cs.AI",
+      "cited_by_count": null,
+      "authors": [
+        "Chenxi Li",
+        "Yuchen Lu",
+        "Xu Yang"
+      ],
+      "abstract": "Autoregressive semantic ID recommenders are constrained by expensive beam-search decoding, which limits the practical length of item identifiers. Parallel generation methods alleviate this bottleneck by predicting all semantic ID tokens simultaneously, enabling longer IDs. However, existing semantic ID methods still rely on manually predefined and homogeneous ID structures, where both the number of semantic slots and the codebook size of each slot are treated as fixed hyperparameters. This ignores the heterogeneous capacity demands of different semantic subspaces and may allocate prediction capacity to slots with limited utility. We show that uniformly expanding semantic slots can provide limited gains, indicating redundant capacity in homogeneous semantic IDs. We propose InforID, a lightweight adaptive semantic target construction framework for parallel generative recommendation. InforID allocates a fixed capacity budget across candidate semantic slots, thereby jointly determining the effective ID length and slot-specific codebook sizes. Experiments demonstrate improved recommendation accuracy under comparable capacity budgets while preserving one-step parallel prediction.",
+      "url": "https://arxiv.org/abs/2608.09685",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2607.26500",
+      "arxiv_id": "2607.26500",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Multi-Decoder OneRec: Controllable Generative Retrieval for Multi-Objective Industrial Recommendation",
+      "year": 2026,
+      "published": "2026-07-29",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "You Wang",
+        "Zhao Liu",
+        "Guoping Tang",
+        "Yiqing Yang",
+        "Shuo Su",
+        "Jing Liu"
+      ],
+      "abstract": "Industrial recommender systems build candidate pools by assigning explicit quotas to objective-specific retrieval routes. This design offers quota control but increasingly fragments modeling, training, and serving as the route set grows. Semantic-ID-based generative retrieval provides a unified alternative, yet a single decoder entangles objective policies and limits candidate complementarity. We propose Multi-Decoder OneRec, a controllable framework that combines shared representations, isolated objective adaptation, and coordinated decoding. All objectives share a user-context module and the General Decoder, while each objective adds an isolated, parameter-efficient LoRA expert. During training, exposure-sample next-token prediction (NTP) updates the shared base, target-filtered NTP updates the event-based experts, and Kullback-Leibler (KL)-regularized policy optimization updates the Watch-time expert; gradient routing isolates these updates, and the General Decoder supplies a stop-gradient reference. At inference, explicit route quotas allocate the fixed budget and Multi-Decoder Constrained Beam Search reduces cross-route overlap. We publicly release Kwai26, a large-scale multi-",
+      "url": "https://arxiv.org/abs/2607.26500",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2607.16633",
+      "arxiv_id": "2607.16633",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Beyond Fixed Depths and Widths: Optimizing Textual Decoding Tries in LLM-based Generative Recommendation",
+      "year": 2026,
+      "published": "2026-07-18",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Jingzhe Liu",
+        "Hanbing Wang",
+        "Jiliang Tang",
+        "Liam Collins",
+        "Tong Zhao",
+        "Neil Shah"
+      ],
+      "abstract": "Generative recommendation (GR) is an increasingly popular paradigm in recommender systems, with a prominent line of work using LLMs as autoregressive backbones to predict the next item's term IDs (e.g., titles or keywords). The success of autoregressive generation hinges on constrained beam search over a decoding trie to ensure that generated outputs correspond to valid items. However, current research predominantly focuses on generating more comprehensive term IDs to describe items, while largely neglecting the structural design of the decoding trie formed by these terms. This can lead to a trie that is poorly suited to beam search, which degrades performance. To address this, we examine the effectiveness of term IDs from the perspective of decoding trie optimization. Through empirical and theoretical analyses, we identify two desirable properties for a highly performant trie: (1) adaptive and variable ID length, enabling items with varying semantic richness to be represented by IDs of appropriate lengths, and (2) constrained branching factors, especially at shallow levels, which drastically improves the success rate of constrained beam search. Motivated by these properties, we in",
+      "url": "https://arxiv.org/abs/2607.16633",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2606.19658",
+      "arxiv_id": "2606.19658",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Denoising Implicit Feedback for Cold-start Recommendation",
+      "year": 2026,
+      "published": "2026-06-17",
+      "venue": "cs.AI",
+      "cited_by_count": null,
+      "authors": [
+        "Gaode Chen",
+        "Shicheng Wang",
+        "Shikun Li",
+        "Rui Huang",
+        "Xinghua Zhang",
+        "Yunze Luo"
+      ],
+      "abstract": "Implicit feedback is widely used in recommender systems due to its accessibility and generality, yet it usually presents noisy samples (e.g., clickbait, position bias). Meanwhile, recommenders inevitably face the item cold-start problem due to the continuous influx of new items. We identify that cold items are more prone to noisy samples due to the aforementioned factors, and researchers often overlook the significance of denoising implicit feedback for cold items. Previous denoising studies usually identify noisy samples based on heuristic patterns, such as higher loss values, and mitigate noise through sample selection or re-weighting. However, these methods have limited adaptability and are ineffective in cold-start scenarios. To achieve denoising implicit feedback for cold-start recommendation, we propose a model-agnostic denoising method called DIF. First, user preferences for content remain stable, which allows us to infer pseudo-labels indicating whether a user is interested in a cold item through content-similar warm items. Furthermore, to improve pseudo-label accuracy, we model the confidence of pseudo-labels based on the content similarity between the cold item and warm i",
+      "url": "https://arxiv.org/abs/2606.19658",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2603.29845",
+      "arxiv_id": "2603.29845",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Cold-Starts in Generative Recommendation: A Reproducibility Study",
+      "year": 2026,
+      "published": "2026-03-31",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Zhen Zhang",
+        "Jujia Zhao",
+        "Xinyu Ma",
+        "Xin Xin",
+        "Maarten de Rijke",
+        "Zhaochun Ren"
+      ],
+      "abstract": "Cold-start recommendation remains a central challenge in dynamic, open-world platforms, requiring models to recommend for newly registered users (user cold-start) and to recommend newly introduced items to existing users (item cold-start) under sparse or missing interaction signals. Recent generative recommenders built on pre-trained language models (PLMs) are often expected to mitigate cold-start by using item semantic information (e.g., titles and descriptions) and test-time conditioning on limited user context. However, cold-start is rarely treated as a primary evaluation setting in existing studies, and reported gains are difficult to interpret because key design choices, such as model scale, identifier design, and training strategy, are frequently changed together. In this work, we present a systematic reproducibility study of generative recommendation under a unified suite of cold-start protocols.",
+      "url": "https://arxiv.org/abs/2603.29845",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2603.14259",
+      "arxiv_id": "2603.14259",
+      "openalex_id": null,
+      "doi": null,
+      "title": "GenRecEdit: Adapting Model Editing for Generative Recommendation with Cold-Start Items",
+      "year": 2026,
+      "published": "2026-03-15",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Chenglei Shen",
+        "Teng Shi",
+        "Weijie Yu",
+        "Xiao Zhang",
+        "Jun Xu"
+      ],
+      "abstract": "Generative recommendation (GR) has shown strong potential for sequential recommendation in an end-to-end generation paradigm. However, existing GR models suffer from severe cold-start collapse: their recommendation accuracy on cold-start items can drop to near zero. Current solutions typically rely on retraining with cold-start interactions, which is hindered by sparse feedback, high computational cost, and delayed updates, limiting practical utility in rapidly evolving recommendation catalogs. Inspired by model editing in NLP, which enables training-free knowledge injection into large language models, we explore how to bring this paradigm to generative recommendation. This, however, faces two key challenges: GR lacks the explicit subject-object binding common in natural language, making targeted edits difficult; and GR does not exhibit stable token co-occurrence patterns, making the injection of multi-token item representations unreliable. To address these challenges, we propose GenRecEdit, a model editing framework tailored for generative recommendation. GenRecEdit explicitly models the relationship between the full sequence context and next-token generation, adopts iterative tok",
+      "url": "https://arxiv.org/abs/2603.14259",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2604.16318",
+      "arxiv_id": "2604.16318",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Diagnosing LLM-based Rerankers in Cold-Start Recommender Systems: Coverage, Exposure and Practical Mitigations",
+      "year": 2026,
+      "published": "2026-02-09",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Ekaterina Lemdiasova",
+        "Nikita Zmanovskii"
+      ],
+      "abstract": "Large language models (LLMs) and cross-encoder rerankers have gained attention for improving recommender systems, particularly in cold-start scenarios where user interaction history is limited. However, practical deployment reveals significant performance gaps between LLM-based approaches and simple baselines. This paper presents a systematic diagnostic study of cross-encoder rerankers in cold-start movie recommendation using the Serendipity-2018 dataset. Through controlled experiments with 500 users across multiple random seeds, we identify three critical failure modes: (1) low retrieval coverage in candidate generation (recall@200 = 0.109 vs. 0.609 for baselines), (2) severe exposure bias with rerankers concentrating recommendations on 3 unique items versus 497 for random baseline, and (3) minimal score discrimination between relevant and irrelevant items (mean difference = 0.098, Cohen's d = 0.13). We demonstrate that popularity-based ranking substantially outperforms LLM reranking (HR@10: 0.268 vs. 0.008, p < 0.001), with the performance gap primarily attributable to retrieval stage limitations rather than reranker capacity. Based on these findings, we provide actionable recomm",
+      "url": "https://arxiv.org/abs/2604.16318",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2601.21193",
+      "arxiv_id": "2601.21193",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Generative Recall, Dense Reranking: Learning Multi-View Semantic IDs for Efficient Text-to-Video Retrieval",
+      "year": 2026,
+      "published": "2026-01-29",
+      "venue": "cs.CV",
+      "cited_by_count": null,
+      "authors": [
+        "Zecheng Zhao",
+        "Zhi Chen",
+        "Zi Huang",
+        "Shazia Sadiq",
+        "Tong Chen"
+      ],
+      "abstract": "Text-to-Video Retrieval (TVR) is essential in video platforms. Dense retrieval with dual-modality encoders leads in accuracy, but its computation and storage scale poorly with corpus size. Thus, real-time large-scale applications adopt two-stage retrieval, where a fast recall model gathers a small candidate pool, which is reranked by an advanced dense retriever. Due to hugely reduced candidates, the reranking model can use any off-the-shelf dense retriever without hurting efficiency, meaning the recall model bounds two-stage TVR performance. Recently, generative retrieval (GR) replaces dense video embeddings with discrete semantic IDs and retrieves by decoding text queries into ID tokens. GR offers near-constant inference and storage complexity, and its semantic IDs capture high-level video features via quantization, making it ideal for quickly eliminating irrelevant candidates during recall. However, as a recall model in two-stage TVR, GR suffers from (i) semantic ambiguity, where each video satisfies diverse queries but is forced into one semantic ID; and (ii) cross-modal misalignment, as semantic IDs are solely derived from visual features without text supervision. We propose Ge",
+      "url": "https://arxiv.org/abs/2601.21193",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2510.19221",
+      "arxiv_id": "2510.19221",
+      "openalex_id": null,
+      "doi": null,
+      "title": "C2T-ID: Converting Semantic Codebooks to Textual Document Identifiers for Generative Search",
+      "year": 2025,
+      "published": "2025-10-22",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Yingchen Zhang",
+        "Ruqing Zhang",
+        "Jiafeng Guo",
+        "Wenjun Peng",
+        "Sen Li",
+        "Fuyu Lv"
+      ],
+      "abstract": "Designing document identifiers (docids) that carry rich semantic information while maintaining tractable search spaces is a important challenge in generative retrieval (GR). Popular codebook methods address this by building a hierarchical semantic tree and constraining generation to its child nodes, yet their numeric identifiers cannot leverage the large language model's pretrained natural language understanding. Conversely, using text as docid provides more semantic expressivity but inflates the decoding space, making the system brittle to early-step errors. To resolve this trade-off, we propose C2T-ID: (i) first construct semantic numerical docid via hierarchical clustering; (ii) then extract high-frequency metadata keywords and iteratively replace each numeric label with its cluster's top-K keywords; and (iii) an optional two-level semantic smoothing step further enhances the fluency of C2T-ID. Experiments on Natural Questions and Taobao's product search demonstrate that C2T-ID significantly outperforms atomic, semantic codebook, and pure-text docid baselines, demonstrating its effectiveness in balancing semantic expressiveness with search space constraints.",
+      "url": "https://arxiv.org/abs/2510.19221",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2510.11402",
+      "arxiv_id": "2510.11402",
+      "openalex_id": null,
+      "doi": null,
+      "title": "On Inherited Popularity Bias in Cold-Start Item Recommendation",
+      "year": 2025,
+      "published": "2025-10-13",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Gregor Meehan",
+        "Johan Pauwels"
+      ],
+      "abstract": "Collaborative filtering (CF) recommender systems struggle with making predictions on unseen, or 'cold', items. Systems designed to address this challenge are often trained with supervision from warm CF models in order to leverage collaborative and content information from the available interaction data. However, since they learn to replicate the behavior of CF methods, cold-start models may therefore also learn to imitate their predictive biases. In this paper, we show that cold-start systems can inherit popularity bias, a common cause of recommender system unfairness arising when CF models overfit to more popular items, thereby maximizing user-oriented accuracy but neglecting rarer items. We demonstrate that cold-start recommenders not only mirror the popularity biases of warm models, but are in fact affected more severely: because they cannot infer popularity from interaction data, they instead attempt to estimate it based solely on content features. This leads to significant over-prediction of certain cold items with similar content to popular warm items, even if their ground truth popularity is very low. Through experiments on three multimedia datasets, we analyze the impact of",
+      "url": "https://arxiv.org/abs/2510.11402",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2508.20401",
+      "arxiv_id": "2508.20401",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Revealing Potential Biases in LLM-Based Recommender Systems in the Cold Start Setting",
+      "year": 2025,
+      "published": "2025-08-28",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Alexandre Andre",
+        "Gauthier Roy",
+        "Eva Dyer",
+        "Kai Wang"
+      ],
+      "abstract": "Large Language Models (LLMs) are increasingly used for recommendation tasks due to their general-purpose capabilities. While LLMs perform well in rich-context settings, their behavior in cold-start scenarios, where only limited signals such as age, gender, or language are available, raises fairness concerns because they may rely on societal biases encoded during pretraining. We introduce a benchmark specifically designed to evaluate fairness in zero-context recommendation. Our modular pipeline supports configurable recommendation domains and sensitive attributes, enabling systematic and flexible audits of any open-source LLM. Through evaluations of state-of-the-art models (Gemma 3 and Llama 3.2), we uncover consistent biases across recommendation domains (music, movies, and colleges) including gendered and cultural stereotypes. We also reveal a non-linear relationship between model size and fairness, highlighting the need for nuanced analysis.",
+      "url": "https://arxiv.org/abs/2508.20401",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2504.04178",
+      "arxiv_id": "2504.04178",
+      "openalex_id": null,
+      "doi": null,
+      "title": "MSL: Not All Tokens Are What You Need for Tuning LLM as a Recommender",
+      "year": 2025,
+      "published": "2025-04-05",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Bohao Wang",
+        "Feng Liu",
+        "Jiawei Chen",
+        "Xingyu Lou",
+        "Changwang Zhang",
+        "Jun Wang"
+      ],
+      "abstract": "Large language models (LLMs), known for their comprehension capabilities and extensive knowledge, have been increasingly applied to recommendation systems (RS). Given the fundamental gap between the mechanism of LLMs and the requirement of RS, researchers have focused on fine-tuning LLMs with recommendation-specific data to enhance their performance. Language Modeling Loss (LML), originally designed for language generation tasks, is commonly adopted. However, we identify two critical limitations of LML: 1) it exhibits significant divergence from the recommendation objective; 2) it erroneously treats all fictitious item descriptions as negative samples, introducing misleading training signals. To address these limitations, we propose a novel Masked Softmax Loss (MSL) tailored for fine-tuning LLMs on recommendation. MSL improves LML by identifying and masking invalid tokens that could lead to fictitious item descriptions during loss computation. This strategy can effectively avoid the interference from erroneous negative signals and ensure well alignment with the recommendation objective supported by theoretical guarantees. During implementation, we identify a potential challenge rel",
+      "url": "https://arxiv.org/abs/2504.04178",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2502.03664",
+      "arxiv_id": "2502.03664",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Contrastive Learning for Cold Start Recommendation with Adaptive Feature Fusion",
+      "year": 2025,
+      "published": "2025-02-05",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Jiacheng Hu",
+        "Tai An",
+        "Zidong Yu",
+        "Junliang Du",
+        "Yuanshuai Luo"
+      ],
+      "abstract": "This paper proposes a cold start recommendation model that integrates contrastive learning, aiming to solve the problem of performance degradation of recommendation systems in cold start scenarios due to the scarcity of user and item interaction data. The model dynamically adjusts the weights of key features through an adaptive feature selection module and effectively integrates user attributes, item meta-information, and contextual features by combining a multimodal feature fusion mechanism, thereby improving recommendation performance. In addition, the model introduces a contrastive learning mechanism to enhance the robustness and generalization ability of feature representation by constructing positive and negative sample pairs. Experiments are conducted on the MovieLens-1M dataset. The results show that the proposed model significantly outperforms mainstream recommendation methods such as Matrix Factorization, LightGBM, DeepFM, and AutoRec in terms of HR, NDCG, MRR, and Recall, especially in cold start scenarios. Ablation experiments further verify the key role of each module in improving model performance, and the learning rate sensitivity analysis shows that a moderate learni",
+      "url": "https://arxiv.org/abs/2502.03664",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2411.09065",
+      "arxiv_id": "2411.09065",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Language-Model Prior Overcomes Cold-Start Items",
+      "year": 2024,
+      "published": "2024-11-13",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Shiyu Wang",
+        "Hao Ding",
+        "Yupeng Gu",
+        "Sergul Aydore",
+        "Kousha Kalantari",
+        "Branislav Kveton"
+      ],
+      "abstract": "The growth of recommender systems (RecSys) is driven by digitization and the need for personalized content in areas such as e-commerce and video streaming. The content in these systems often changes rapidly and therefore they constantly face the ongoing cold-start problem, where new items lack interaction data and are hard to value. Existing solutions for the cold-start problem, such as content-based recommenders and hybrid methods, leverage item metadata to determine item similarities. The main challenge with these methods is their reliance on structured and informative metadata to capture detailed item similarities, which may not always be available. This paper introduces a novel approach for cold-start item recommendation that utilizes the language model (LM) to estimate item similarities, which are further integrated as a Bayesian prior with classic recommender systems. This approach is generic and able to boost the performance of various recommenders. Specifically, our experiments integrate it with both sequential and collaborative filtering-based recommender and evaluate it on two real-world datasets, demonstrating the enhanced performance of the proposed approach.",
+      "url": "https://arxiv.org/abs/2411.09065",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2402.11724",
+      "arxiv_id": "2402.11724",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Large Language Models as Data Augmenters for Cold-Start Item Recommendation",
+      "year": 2024,
+      "published": "2024-02-18",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Jianling Wang",
+        "Haokai Lu",
+        "James Caverlee",
+        "Ed Chi",
+        "Minmin Chen"
+      ],
+      "abstract": "The reasoning and generalization capabilities of LLMs can help us better understand user preferences and item characteristics, offering exciting prospects to enhance recommendation systems. Though effective while user-item interactions are abundant, conventional recommendation systems struggle to recommend cold-start items without historical interactions. To address this, we propose utilizing LLMs as data augmenters to bridge the knowledge gap on cold-start items during training. We employ LLMs to infer user preferences for cold-start items based on textual description of user historical behaviors and new item descriptions. The augmented training signals are then incorporated into learning the downstream recommendation models through an auxiliary pairwise loss. Through experiments on public Amazon datasets, we demonstrate that LLMs can effectively augment the training signals for cold-start items, leading to significant improvements in cold-start item recommendation for various recommendation models.",
+      "url": "https://arxiv.org/abs/2402.11724",
+      "sources": [
+        "arxiv"
+      ]
+    },
+    {
+      "id": "arXiv:2402.09176",
+      "arxiv_id": "2402.09176",
+      "openalex_id": null,
+      "doi": null,
+      "title": "Large Language Model Simulator for Cold-Start Recommendation",
+      "year": 2024,
+      "published": "2024-02-14",
+      "venue": "cs.IR",
+      "cited_by_count": null,
+      "authors": [
+        "Feiran Huang",
+        "Yuanchen Bei",
+        "Zhenghang Yang",
+        "Junyi Jiang",
+        "Hao Chen",
+        "Qijie Shen"
+      ],
+      "abstract": "Recommending cold items remains a significant challenge in billion-scale online recommendation systems. While warm items benefit from historical user behaviors, cold items rely solely on content features, limiting their recommendation performance and impacting user experience and revenue. Current models generate synthetic behavioral embeddings from content features but fail to address the core issue: the absence of historical behavior data. To tackle this, we introduce the LLM Simulator framework, which leverages large language models to simulate user interactions for cold items, fundamentally addressing the cold-start problem. However, simply using LLM to traverse all users can introduce significant complexity in billion-scale systems. To manage the computational complexity, we propose a coupled funnel ColdLLM framework for online recommendation. ColdLLM efficiently reduces the number of candidate users from billions to hundreds using a trained coupled filter, allowing the LLM to operate efficiently and effectively on the filtered set. Extensive experiments show that ColdLLM significantly surpasses baselines in cold-start recommendations, including Recall and NDCG metrics. A two-w",
+      "url": "https://arxiv.org/abs/2402.09176",
+      "sources": [
+        "arxiv"
+      ]
+    }
+  ],
+  "classic_papers": [],
+  "paper_count": 22,
+  "frontier_sha256": "91f1edf834e28bcc04c34c57b01a53ebecfe8b3b8c59ccabcd4d13bb606fd067",
+  "fetched_at": "2026-12-20T23:26:10.455093+00:00"
+}

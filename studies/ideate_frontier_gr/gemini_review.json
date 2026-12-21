@@ -1,0 +1,25 @@
+{
+  "reviewer": "gemini-isolated",
+  "novelty": 4,
+  "soundness": 4,
+  "significance": 5,
+  "overall": 4,
+  "verdict": "Borderline Reject",
+  "scoop_risk_pct": 65,
+  "failure_tags": [
+    "SCOOPED_CLASSIC",
+    "SCOOPED_2025_2026",
+    "MISSING_MATCHED_CONTROL",
+    "REDUNDANT_COMPONENTS",
+    "WEAK_BENCHMARK_PLAN"
+  ],
+  "prior_art_overlap": "Wall 1's fix is verbatim MSL (Wang et al., SIGIR 2025, arXiv:2504.04178), which already diagnosed LML negative gradients on invalid tokens; unsupported-path cold-start was already formalized in arXiv:2607.21101 (Jul 2026). The proposed SC-MSL method directly reassembles classic GZSL seen/unseen gating to a semantic embedding head (Socher et al., NeurIPS 2013) plus calibrated stacking (Chao et al., ECCV 2016) with sparse-prefix/dense-leaf hybrid retrieval already explored by LIGER (arXiv:2411.18814, 2024) and COBRA (2025).",
+  "fatal_flaws": [
+    "Algebraic redundancy and prefix-bottleneck contradiction: SC-MSL overwrites z_L^AR with s_cont(h_0(u), e(y)) on all unsupported Level-L edges, making MSL's Wall-1 de-suppression at Level L algebraically unused on cold leaves (yet SC-LML is omitted from controls). Simultaneously, SC-MSL already trains a standalone two-tower retriever s_cont(h_0(u), e(y)) and stores e(y) for all cold items, yet restricts it to surviving Level-(L-1) beams that already drop 94.88% of cold items (P2@10 = 5.12%), omitting the trivial baseline of scoring the cold catalog directly with s_cont and merging with warm beams.",
+    "Moment-matching breaks at standard K=256 and distorts cross-prefix beam scores: at K=256 (65,536 Level-2 prefixes for 3.7k-15k items on ML-1M/Amazon-Pet/MI), most prefixes have |V_train(c_{<L})| = 0 (unsupported non-leaf prefixes, which SC-MSL ignores) or |V_train| = 1 (singletons where bucket-local warm std is zero/undefined and MSL receives identically zero Level-L gradient). Appending C moment-matched cold leaves before bucket-local softmax also inflates the bucket partition function by ~(W+C)/W, penalizing cold-heavy prefixes in global beam search while hard-coding an uncalibrated C/(W+C) cold prior.",
+    "Zero empirical validation of SC-MSL and narrow pilot artifacts: the proposed fix is completely untested, while pilot evidence relies on a single non-standard K=64 dataset (Amazon-Pet; Cold R@10 = 0.0035, ~9/2,637 hits), omits the true uniform-random E[1/N] baseline for L3_R@1, and leaves unexplained why GeoMSL beats RandQ_MSL by +30% relative on L3_R@1 (0.1648 vs. 0.1265) while halving end-to-end Cold R@10."
+  ],
+  "salvageable_core": "The controlled mechanistic decomposition of unsupported-path cold-start into (1) LML's active trie-hole suppression—unexpectedly eliminated by MSL at zero warm cost—and (2) residual-code unidentifiability (falsifying GeoMSL against a matched RandQ_MSL control) plus the ~1.0 nat cross-prefix beam entropy asymmetry.",
+  "killer_control_required": "Two mandatory matched controls: (1) SC-LML (the exact same support-gated continuous leaf scorer on top of standard LML instead of MSL) to test whether MSL is redundant once cold leaf logits are replaced; and (2) Warm-AR + Direct Cold-Catalog Two-Tower Merge (scoring all cold items directly with the identical s_cont(h_0(u), e(y)) and fusing with warm top-K via a single validation-tuned calibrated-stacking bias gamma, plus a soft LIGER-style dense reranker over all leaves) to test whether restricting cold retrieval to discrete Level-(L-1) trie beams helps or strictly hurts.",
+  "actionable_upgrade": "Pivot to a rigorous mechanistic diagnosis plus a probabilistically sound multi-level fix: (1) verify the Two-Wall decomposition across K=256, LETTER/RQ-VAE, and unsupported non-leaf prefixes (ell < L) while reporting exact E[1/N] random baselines and SC-LML; (2) replace brittle bucket-local moment-matching with a partition-consistent prior-calibrated odds model (separating the warm-vs-cold base rate from bucket mass so warm partition functions are not distorted by ~(W+C)/W and |V_train| <= 1 buckets degrade smoothly); and (3) either extend continuous routing to unsupported intermediate prefixes or prove a strict Pareto accuracy/latency win over Warm-MSL + Direct Cold-Catalog Two-Tower Merge at realistic catalog scales (100k-1M items)."
+}

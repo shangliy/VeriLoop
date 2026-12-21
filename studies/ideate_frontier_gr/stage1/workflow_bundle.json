@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "query": "generative recommendation semantic id",
+  "cross_query": "calibrated inference exposure bias decoding",
+  "insightpro_packet_path": "insightpro_packet.json",
+  "insightpro_packet_sha256": "48a3ca00e8ee59b27708a1815a2989b2eb69971afb89992515a4535fad23a975",
+  "primary_domain": "generative-llm-rec",
+  "problem_ids": [
+    "generative-llm-rec-P0032",
+    "generative-llm-rec-P0084",
+    "generative-llm-rec-P0006",
+    "generative-llm-rec-P0095",
+    "generative-llm-rec-P0096",
+    "generative-llm-rec-P0014",
+    "generative-llm-rec-P0063",
+    "generative-llm-rec-P0118"
+  ],
+  "cross_domain_insight_ids": [
+    "low-resource-nmt-I0284",
+    "spatiotemporal-forecasting-I0047",
+    "vae-latent-space-I0187",
+    "rolling-shutter-geometry-I0026",
+    "process-verification-search-I0137",
+    "epidemic-forecasting-I0028",
+    "multi-stakeholder-fairness-I0109",
+    "click-feedback-ltr-I0080",
+    "hdr-imaging-I0032",
+    "click-feedback-ltr-I0001",
+    "algorithm-auditing-I0078",
+    "decoding-objectives-I0035"
+  ],
+  "frontier_papers_path": "frontier_papers.json",
+  "frontier_papers_sha256": "8e85476cc3ecccf79713e493681b30ca2352d3b3187e1049bd467fd69d10a978",
+  "frontier_brief_path": "frontier_brief.md",
+  "frontier_year_counts": {
+    "2025": 5,
+    "2026": 25
+  },
+  "topic_neighbors_path": null,
+  "cutoff": null,
+  "evolution_priors_sha256": "59e2e478254a798eda7fcacc2b6c34f5016dd00dae207cabfe183fb014158147",
+  "evolution_brief_path": "evolution_brief.md",
+  "stagnation_detected": false,
+  "bundle_sha256": "4a1bb615b3d8e03de810eabceef54ec5b2ec1fe1eff23ac83232d0ca71d50911",
+  "created_at": "2026-12-20T23:24:30.264080+00:00"
+}

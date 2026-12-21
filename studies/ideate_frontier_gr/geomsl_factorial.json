@@ -1,0 +1,246 @@
+{
+  "summary": {
+    "GeoLML": {
+      "warm": {
+        "recall10": 0.05251,
+        "ndcg10": 0.02904,
+        "l3_cond_rec1": 0.48791,
+        "l3_cond_rec3": 0.78804,
+        "mean_l3_rank": 2.546,
+        "mean_l3_logit_vs_warm": 1.3918
+      },
+      "cold_unsupported": {
+        "recall10": 0.0,
+        "ndcg10": 0.0,
+        "l3_cond_rec1": 0.03299,
+        "l3_cond_rec3": 0.2501,
+        "mean_l3_rank": 7.041,
+        "mean_l3_logit_vs_warm": -2.3933
+      }
+    },
+    "GeoMSL": {
+      "warm": {
+        "recall10": 0.05381,
+        "ndcg10": 0.02937,
+        "l3_cond_rec1": 0.46757,
+        "l3_cond_rec3": 0.76566,
+        "mean_l3_rank": 2.7175,
+        "mean_l3_logit_vs_warm": 0.95185
+      },
+      "cold_unsupported": {
+        "recall10": 0.0017,
+        "ndcg10": 0.00052,
+        "l3_cond_rec1": 0.16477,
+        "l3_cond_rec3": 0.49356,
+        "mean_l3_rank": 4.8585,
+        "mean_l3_logit_vs_warm": 0.085
+      }
+    },
+    "RandQ_MSL": {
+      "warm": {
+        "recall10": 0.05524,
+        "ndcg10": 0.02991,
+        "l3_cond_rec1": 0.4845,
+        "l3_cond_rec3": 0.77619,
+        "mean_l3_rank": 2.665,
+        "mean_l3_logit_vs_warm": 0.9457
+      },
+      "cold_unsupported": {
+        "recall10": 0.00189,
+        "ndcg10": 0.00063,
+        "l3_cond_rec1": 0.12647,
+        "l3_cond_rec3": 0.4725,
+        "mean_l3_rank": 4.9095,
+        "mean_l3_logit_vs_warm": 0.03555
+      }
+    },
+    "GeoMSL_HybridAtom": {
+      "warm": {
+        "recall10": 0.05557,
+        "ndcg10": 0.03066,
+        "l3_cond_rec1": 0.48374,
+        "l3_cond_rec3": 0.7725,
+        "mean_l3_rank": 2.701,
+        "mean_l3_logit_vs_warm": 0.93085
+      },
+      "cold_unsupported": {
+        "recall10": 0.0,
+        "ndcg10": 0.0,
+        "l3_cond_rec1": 0.11414,
+        "l3_cond_rec3": 0.47686,
+        "mean_l3_rank": 4.751,
+        "mean_l3_logit_vs_warm": 0.0547
+      }
+    }
+  },
+  "runs": [
+    {
+      "arm": "GeoLML",
+      "seed": 42,
+      "train_sec": 51.18,
+      "warm": {
+        "recall10": 0.0527,
+        "ndcg10": 0.02894,
+        "l3_cond_rec1": 0.48341,
+        "l3_cond_rec3": 0.78651,
+        "mean_l3_rank": 2.547,
+        "mean_l3_logit_vs_warm": 1.3759
+      },
+      "cold_unsupported": {
+        "recall10": 0.0,
+        "ndcg10": 0.0,
+        "l3_cond_rec1": 0.03716,
+        "l3_cond_rec3": 0.24991,
+        "mean_l3_rank": 7.002,
+        "mean_l3_logit_vs_warm": -2.3084
+      }
+    },
+    {
+      "arm": "GeoLML",
+      "seed": 43,
+      "train_sec": 51.17,
+      "warm": {
+        "recall10": 0.05232,
+        "ndcg10": 0.02914,
+        "l3_cond_rec1": 0.4924,
+        "l3_cond_rec3": 0.78957,
+        "mean_l3_rank": 2.545,
+        "mean_l3_logit_vs_warm": 1.4077
+      },
+      "cold_unsupported": {
+        "recall10": 0.0,
+        "ndcg10": 0.0,
+        "l3_cond_rec1": 0.02882,
+        "l3_cond_rec3": 0.25028,
+        "mean_l3_rank": 7.08,
+        "mean_l3_logit_vs_warm": -2.4782
+      }
+    },
+    {
+      "arm": "GeoMSL",
+      "seed": 42,
+      "train_sec": 52.34,
+      "warm": {
+        "recall10": 0.05433,
+        "ndcg10": 0.02966,
+        "l3_cond_rec1": 0.46418,
+        "l3_cond_rec3": 0.767,
+        "mean_l3_rank": 2.712,
+        "mean_l3_logit_vs_warm": 0.9721
+      },
+      "cold_unsupported": {
+        "recall10": 0.00076,
+        "ndcg10": 0.00024,
+        "l3_cond_rec1": 0.15548,
+        "l3_cond_rec3": 0.49564,
+        "mean_l3_rank": 4.858,
+        "mean_l3_logit_vs_warm": 0.0642
+      }
+    },
+    {
+      "arm": "GeoMSL",
+      "seed": 43,
+      "train_sec": 51.74,
+      "warm": {
+        "recall10": 0.05328,
+        "ndcg10": 0.02909,
+        "l3_cond_rec1": 0.47097,
+        "l3_cond_rec3": 0.76432,
+        "mean_l3_rank": 2.723,
+        "mean_l3_logit_vs_warm": 0.9316
+      },
+      "cold_unsupported": {
+        "recall10": 0.00265,
+        "ndcg10": 0.00081,
+        "l3_cond_rec1": 0.17406,
+        "l3_cond_rec3": 0.49147,
+        "mean_l3_rank": 4.859,
+        "mean_l3_logit_vs_warm": 0.1058
+      }
+    },
+    {
+      "arm": "RandQ_MSL",
+      "seed": 42,
+      "train_sec": 51.49,
+      "warm": {
+        "recall10": 0.05519,
+        "ndcg10": 0.02986,
+        "l3_cond_rec1": 0.47967,
+        "l3_cond_rec3": 0.77523,
+        "mean_l3_rank": 2.666,
+        "mean_l3_logit_vs_warm": 0.9307
+      },
+      "cold_unsupported": {
+        "recall10": 0.00038,
+        "ndcg10": 0.00011,
+        "l3_cond_rec1": 0.12628,
+        "l3_cond_rec3": 0.4835,
+        "mean_l3_rank": 5.031,
+        "mean_l3_logit_vs_warm": 0.0295
+      }
+    },
+    {
+      "arm": "RandQ_MSL",
+      "seed": 43,
+      "train_sec": 51.67,
+      "warm": {
+        "recall10": 0.05528,
+        "ndcg10": 0.02996,
+        "l3_cond_rec1": 0.48934,
+        "l3_cond_rec3": 0.77714,
+        "mean_l3_rank": 2.664,
+        "mean_l3_logit_vs_warm": 0.9607
+      },
+      "cold_unsupported": {
+        "recall10": 0.00341,
+        "ndcg10": 0.00115,
+        "l3_cond_rec1": 0.12666,
+        "l3_cond_rec3": 0.46151,
+        "mean_l3_rank": 4.788,
+        "mean_l3_logit_vs_warm": 0.0416
+      }
+    },
+    {
+      "arm": "GeoMSL_HybridAtom",
+      "seed": 42,
+      "train_sec": 52.88,
+      "warm": {
+        "recall10": 0.05576,
+        "ndcg10": 0.03096,
+        "l3_cond_rec1": 0.48627,
+        "l3_cond_rec3": 0.77245,
+        "mean_l3_rank": 2.693,
+        "mean_l3_logit_vs_warm": 0.9473
+      },
+      "cold_unsupported": {
+        "recall10": 0.0,
+        "ndcg10": 0.0,
+        "l3_cond_rec1": 0.11528,
+        "l3_cond_rec3": 0.45999,
+        "mean_l3_rank": 4.857,
+        "mean_l3_logit_vs_warm": 0.037
+      }
+    },
+    {
+      "arm": "GeoMSL_HybridAtom",
+      "seed": 43,
+      "train_sec": 51.99,
+      "warm": {
+        "recall10": 0.05538,
+        "ndcg10": 0.03036,
+        "l3_cond_rec1": 0.48121,
+        "l3_cond_rec3": 0.77255,
+        "mean_l3_rank": 2.709,
+        "mean_l3_logit_vs_warm": 0.9144
+      },
+      "cold_unsupported": {
+        "recall10": 0.0,
+        "ndcg10": 0.0,
+        "l3_cond_rec1": 0.11301,
+        "l3_cond_rec3": 0.49374,
+        "mean_l3_rank": 4.645,
+        "mean_l3_logit_vs_warm": 0.0724
+      }
+    }
+  ]
+}
