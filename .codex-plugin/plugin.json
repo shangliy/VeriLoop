@@ -1,6 +1,6 @@
 {
   "name": "veriloop",
-  "description": "VeriLoop autonomous research workflow and deterministic verification plugin for Codex CLI: Codex-native skill mirror with fresh path-isolated cross-model reviewing and hard evidence gates.",
+  "description": "VeriLoop autonomous research workflow and deterministic verification plugin for Codex CLI: 12 research skills with fresh path-isolated cross-model reviewing and hard evidence gates.",
   "author": {
     "name": "Shanglin Yang and Zhan Shi",
     "url": "https://github.com/shangliy"
@@ -18,7 +18,7 @@
     "workflow",
     "codex"
   ],
-  "skills": "./skills/skills-codex/",
+  "skills": "./skills/",
   "interface": {
     "displayName": "VeriLoop",
     "shortDescription": "End-to-end verifiable autonomous research with deterministic hard gates",

@@ -41,9 +41,6 @@ install_to_target() {
     done
   else
     for d in "$REPO_ROOT/skills"/*/; do
-      local base
-      base="$(basename "$d")"
-      [[ "$base" == "skills-codex"* || "$base" == "shared-references" ]] && continue
       if [[ -f "$d/SKILL.md" ]]; then
         install_skill_dir "${d%/}" "$dest_root"
         count=$((count + 1))

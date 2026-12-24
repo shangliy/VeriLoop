@@ -1224,7 +1224,7 @@
         <div class="engine-card blue-top">
           <span class="engine-cmd">./veriloop research --level 1|2</span>
           <h3>Crash-Resumable Orchestrator</h3>
-          <p>Drives a 7-stage research loop with checkpointed <code>state.json</code> recovery, pre-registered falsifiable claim ledgers (<code>G1–G7</code>), and 90+ modular research lifecycle skills.</p>
+          <p>Drives a 7-stage research loop with checkpointed <code>state.json</code> recovery, pre-registered falsifiable claim ledgers (<code>G1–G7</code>), and 12 modular skills.</p>
         </div>
         <div class="engine-card green-top">
           <span class="engine-cmd">./veriloop bind</span>
@@ -1558,7 +1558,7 @@
           <button type="button" role="tab" id="tab-demo" aria-selected="true" aria-controls="panel-demo" onclick="selectTab('panel-demo', this)">Zero-Cost Demo &amp; Tests</button>
           <button type="button" role="tab" id="tab-v5" aria-selected="false" aria-controls="panel-v5" onclick="selectTab('panel-v5', this)">Level-1/2 &amp; Studio</button>
           <button type="button" role="tab" id="tab-compare" aria-selected="false" aria-controls="panel-compare" onclick="selectTab('panel-compare', this)">Audit External Agents</button>
-          <button type="button" role="tab" id="tab-docker" aria-selected="false" aria-controls="panel-docker" onclick="selectTab('panel-docker', this)">Docker GPU &amp; 90+ Skills</button>
+          <button type="button" role="tab" id="tab-docker" aria-selected="false" aria-controls="panel-docker" onclick="selectTab('panel-docker', this)">Docker GPU &amp; 12 Skills</button>
         </div>
 
         <div id="panel-demo" class="tabpanel" role="tabpanel" aria-labelledby="tab-demo">
@@ -1614,7 +1614,7 @@ cd VeriLoop
 docker build -t veriloop-gpu:latest -f docker/Dockerfile.gpu .
 ./veriloop sandbox -w ./my_study --mode docker --gpus device=0 --network-none --cmd "python3 code/train.py"
 
-# Install core quartet or all 90+ lifecycle skills locally
+# Install the five core skills, or all 12
 ./veriloop install --core-only
 ./veriloop install --all
 
@@ -1654,7 +1654,7 @@ npx skills add shangliy/VeriLoop --list                   # Vercel Skills CLI
           <p class="sec-kicker" style="color:var(--muted);">09 · Attribution &amp; BibTeX</p>
           <h2 style="font-family:var(--font-hand);font-size:24px;margin:0 0 10px;">Cite VeriLoop</h2>
           <p style="margin: 0 0 12px; font-size: 14px; color: var(--ink-2);">
-            The verification method, gate engine, evaluation and paper are original to VeriLoop (MIT). The repository also bundles general workflow skills from the MIT-licensed ARIS project (<code>arXiv:2605.03042</code>) and the CC BY 4.0 Best-Paper-Writing-Skill.
+            The verification method, gate engine, evaluation and paper are original to VeriLoop (MIT). The repository also integrates the CC BY 4.0 Best-Paper-Writing-Skill. Earlier versions bundled workflow skills from the MIT-licensed ARIS project (<code>arXiv:2605.03042</code>), which is now a separate install.
           </p>
           <div class="code-box">
             <button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button>

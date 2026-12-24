@@ -29,9 +29,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_COMPASS_SKILLS: tuple[str, ...] = (
     "research-loop",
     "theory-exp-loop",
-    "experiment-audit",
     "verifiable-gate",
-    "ablation-planner",
+    "milestone-dual-audit",
     "deep-research-16",
 )
 

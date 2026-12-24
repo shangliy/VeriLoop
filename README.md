@@ -4,7 +4,7 @@
   <img src="docs/assets/veriloop_logo.png" alt="VeriLoop Logo" width="820" />
   <h1 align="center">VeriLoop: Full-Stack Autonomous Research Engine &amp; Deterministic Verification Kernel</h1>
   <p align="center">
-    <strong>6 Zero-Dependency Engines · Level-1 &amp; Level-2 Research OS · 90+ Skills · 115 Real RTX 3060 Ti Runs · Drop-In Forensic PDF Auditor</strong>
+    <strong>6 Zero-Dependency Engines · Level-1 &amp; Level-2 Research OS · 12 Skills · 115 Real RTX 3060 Ti Runs · Drop-In Forensic PDF Auditor</strong>
   </p>
 </div>
 
@@ -43,7 +43,7 @@ Studio is read-only by default. Log in as `studio` with the session password pri
 > # Or 10s local demo ($0 API):  git clone https://github.com/shangliy/VeriLoop && cd VeriLoop && ./veriloop demo
 > ```
 
-**VeriLoop** is an end-to-end, zero-dependency **autonomous scientific research platform & fail-closed verification kernel (`G1–G10`)** engineered to run real experiments AND verify every number, script, figure, citation, and claim down to the byte before release. Built on pure Python 3.10+ stdlib (`0` external runtime dependencies, `111+6` CI tests passing), it protects any LLM backend (**Claude Code, Codex CLI, Gemini CLI, Cursor, Antigravity, OpenCode**):
+**VeriLoop** is an end-to-end, zero-dependency **autonomous scientific research platform & fail-closed verification kernel (`G1–G10`)** engineered to run real experiments AND verify every number, script, figure, citation, and claim down to the byte before release. Built on pure Python 3.10+ stdlib (`0` external runtime dependencies, `490` CI tests passing), it protects any LLM backend (**Claude Code, Codex CLI, Gemini CLI, Cursor, Antigravity, OpenCode**):
 
 | What goes wrong without VeriLoop | What VeriLoop enforces (`exit code 2` on drift) |
 |---|---|
@@ -52,12 +52,12 @@ Studio is read-only by default. Log in as `studio` with the session password pri
 | Multi-round LLM polish degrades quality or injects defensive self-undermining / AI clichés | **G10 + Monotonic Rollback** reverts any regressive pass (`40% → 0%` regression) and flags AI clichés & defensive self-undermining prose |
 | Agent silently edits frozen `out/*.log` or obeys prompt injections inside scraped papers | **Runtime `PreToolUse` Anti-Tamper Hook** + **`./veriloop evidence scan-injection`** protect locked evidence & isolate untrusted data |
 
-- **Full-Stack Autonomous Research OS (`ingest` → `sandbox` → `research` → `bind` → `gate` → `studio`):** Launch from an idea + baseline repo (**Level 1**) or directly from arXiv reference papers via static LaTeX↔AST alignment (**Level 2**), backed by `90+` composable research lifecycle skills and crash-resumable `state.json` orchestration.
+- **Full-Stack Autonomous Research OS (`ingest` → `sandbox` → `research` → `bind` → `gate` → `studio`):** Launch from an idea + baseline repo (**Level 1**) or directly from arXiv reference papers via static LaTeX↔AST alignment (**Level 2**), backed by 12 composable skills and crash-resumable `state.json` orchestration.
 - **Proven Across 3 Domains on Local Hardware (`115` RTX 3060 Ti Runs):** Real end-to-end studies compiled into standalone ICML PDFs across **CV (42 runs)**, **GNN (60 runs, diagnosing & fixing 8-layer GCNII collapse `+54 pp`)**, and **RecSys (13 runs, diagnosing & fixing SimGCL collapse)** — all **`416/416 (100.0%)`** expanded PDF decimals traced.
 - **Zero-Cost Deterministic Core + Byte-Stable Log-to-LaTeX Binding:** Directly parses TensorBoard `.tfevents`, W&B, CSV, and JSONL logs into `\newcommand` macros, Booktabs tables, and Okabe-Ito vector PDFs; enforces AST hygiene (`0.0%` FPR), SHA-256 claim hashes (`G1–G7`), and live arXiv/Crossref/S2 citation checks with exit-code-`2` hard blocking.
 - **Drop-In Forensic Auditor for Any AI Agent (`./veriloop compare-bench`) & Live Web Cockpits:** Audit third-party research agents at `$0` cost (uncovering `25` unlogged/log-exceeding table metrics across 7 official `HKUDS/AI-Researcher` PDFs) and inspect every claim interactively in **VeriLoop Studio** and the split-pane **Audit Workbench**.
 
-> **Repository vs. Companion Paper Scope:** This repository delivers the complete **v5 full-stack engineering platform** (orchestrator, Docker GPU sandbox, Studio cockpit, 90+ skills, and drop-in external auditor). Our companion paper ([arXiv:2611.38363](https://arxiv.org/abs/2611.38363) · [ICML 8-Page PDF](paper/main_icml2027.pdf)) isolates and evaluates the **four core scientific contributions**: *(1)* decoupling stochastic exploration from a stdlib deterministic verification core + path-isolated cross-model auditing, *(2)* a `16`-workspace (`245`-trial) SHA-256 frozen benchmark quantifying yield-vs-recall trade-offs, *(3)* honest out-of-sample FPR calibration on `21` strictly unseen `SciIntegrity-Bench` scenarios (`0.0%` AST FPR, `1.04%` number-level FPR), and *(4)* zero-override external forensic auditing + self-audited manuscript release.
+> **Repository vs. Companion Paper Scope:** This repository delivers the complete **v5 full-stack engineering platform** (orchestrator, Docker GPU sandbox, Studio cockpit, 12 skills, and drop-in external auditor). Our companion paper ([arXiv:2611.38363](https://arxiv.org/abs/2611.38363) · [ICML 8-Page PDF](paper/main_icml2027.pdf)) isolates and evaluates the **four core scientific contributions**: *(1)* decoupling stochastic exploration from a stdlib deterministic verification core + path-isolated cross-model auditing, *(2)* a `16`-workspace (`245`-trial) SHA-256 frozen benchmark quantifying yield-vs-recall trade-offs, *(3)* honest out-of-sample FPR calibration on `21` strictly unseen `SciIntegrity-Bench` scenarios (`0.0%` AST FPR, `1.04%` number-level FPR), and *(4)* zero-override external forensic auditing + self-audited manuscript release.
 
 ---
 
@@ -175,7 +175,7 @@ G1–G7 Verified Workspace ──▶ ./veriloop export-manifest ──▶ verifi
 
 - **Human-in-the-Loop Artifact-Idempotent Checkpoints:** Run unattended (`--mode full-auto`), pause after outline & claims (`--mode gate-outline`), or pause after G8–G10 section clearance before final compilation (`--mode gate-draft`). Edit any `sections_v1/*.tex` on disk and run `--resume` — unchanged verified sections reuse their SHA-256 checkpoint with `0` extra rounds while human-edited sections automatically re-run G8–G10.
 - **Cross-Discipline Templates & Standards:** Supports `sigir_sigconf`, `acl`, `neurips`, `icml`, `ssci_journal`, `cssci_zh`, and `article`, plus `ml_venue`, `nature`, `science`, `cell`, `plos`, and `ssci_aer` figure profiles.
-- **Reusable Agent Skill & Tiered Bilingual Skill Router:** Ships [`skills/venue-polish/SKILL.md`](skills/venue-polish/SKILL.md) plus `./veriloop find-skill` (`catalog/skills.json`), routing English/Chinese research queries across VeriLoop's 90+ skills and optional mounted external collections (**AERS**, **K-Dense**) without bloating agent context windows.
+- **Reusable Agent Skill & Tiered Bilingual Skill Router:** Ships [`skills/venue-polish/SKILL.md`](skills/venue-polish/SKILL.md) plus `./veriloop find-skill` (`catalog/skills.json`), routing English/Chinese research queries across VeriLoop's 12 skills and optional mounted external collections (**AERS**, **K-Dense**) without bloating agent context windows.
 - **Two-Stage FigureForge & Visual QA Sheet:** `./veriloop figure-forge` distills a venue visual Style Card across 8 canonical Figure 1 modes (`framework` / `pipeline` / `architecture` / `conceptual` / `teaser` / `taxonomy` / `results` / `comparison`) → generates editable WCAG-checked vector SVGs, while `./veriloop audit-figures` enforces stdlib PNG `border_ink` edge-clipping detection, aspect-ratio checks, Type-3 font/C2PA/anonymity hygiene, and renders a zero-build `figure_qa_sheet.html` contact sheet.
 
 ### Cross-Ecosystem Interoperability (Verification Kernel for Any Research Skill Stack)
@@ -187,7 +187,7 @@ G1–G7 Verified Workspace ──▶ ./veriloop export-manifest ──▶ verifi
 | **[Top-Conf Paper Figure Gallery / FigureForge](https://github.com/qwdwqfwq/topconf-paper-figure-gallery)** | 3,452 curated top-venue Figure 1 exemplars & 8 visual modes | Two-stage `./veriloop figure-forge` (visual Style Card → editable SVG), stdlib `border_ink` edge-clipping & aspect-ratio checks, and zero-build `figure_qa_sheet.html` contact sheets |
 | **[Research, Let's Go! (`research-lets-go`)](https://github.com/Xinhui-Luo/research-lets-go)** | Precision 4-source literature search, L0 baseline de-escalation & attribution discipline | Stdlib `./veriloop lit-search` (`locate` title/acronym lock, `--blocks`/`--exclude`/`--cutoff`, `baseline-hunt` Type-A/B/C L0 specs, `audit-attribution` L1–L3 / Abstract-Only / User-Notes guardrail) |
 | **[Google Research `PaperOrchestra`](https://github.com/google-research/paper-orchestra)** | Multi-agent paper writing, visual formatting refinement, ReferenceF1 & SxS autoraters | Monotonic non-degradation rollback (`refinement_worklog.json`) in `./veriloop write`, TeX/PDF float-placement & 2×2 visual grid pack in `./veriloop audit-pdf`, `./veriloop eval-paper` (`citation-f1` + position-debiased blind `sxs-prepare`/`sxs-unblind`), and PaperBanana intent-retrieval + multi-round SVG visual critic in `./veriloop figure-forge` |
-| **[ARIS (`Auto-claude-code-research-in-sleep`)](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)** | Autonomous overnight research skills & cross-model MCP review bridges | Synced upstream `mcp-servers/cursor-exec`, MCP `notifications/cancelled` queue-race fixes, exact `PID.name` screen isolation, API-key redaction in `openalex_fetch.py`, and read-timeout retries |
+| **[ARIS (`Auto-claude-code-research-in-sleep`)](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)** | Autonomous overnight research skills & cross-model MCP review bridges | Bundled in releases up to v5.x; now a separate, optional install |
 | **[Research Loop Skills (`research-loop-skills`)](https://github.com/wrencanfly/research-loop-skills)** | Lightweight 7-skill evidence-synthesis method, `run.json` claim semantics & indirect prompt-injection discipline | Stdlib `./veriloop evidence` (`init`/`check`/`scan-injection`) enforcing `supported`/`contested`/`refuted`/`unresolved` claim rules, mandatory `limits`, path-escape guards, source-dependence warnings & prompt-injection isolation |
 
 ```bash
@@ -242,7 +242,7 @@ Launch the zero-dependency local Web cockpit with `./veriloop studio -w examples
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **HKUDS/AI-Researcher** (NeurIPS Spotlight) | Autonomous Level-1/2 research + Docker + GUI | ✅ | ⚠️ (LLM read) | ❌ (agent self-debug only) | ❌ (LLM writes numbers) | ⚠️ (no gate) | ❌ | ⚠️ (run GUI, no log-link) | ⚠️ (Scientist-Bench) |
 | **AI-Scientist / v2** (Sakana) | Autonomous research agent | ⚠️ (tree search) | ❌ | ❌ (LLM self-review) | ⚠️ (custom scripts) | ⚠️ (non-blocking) | ❌ | ❌ | ❌ |
-| **ARIS** (source of the general workflow skills) | Cross-model research workflow | ⚠️ (87 skills) | ❌ | ❌ (advisory review) | ❌ | ❌ | ❌ | ❌ | ❌ (1 run) |
+| **ARIS** (separate project) | Cross-model research workflow | ⚠️ (87 skills) | ❌ | ❌ (advisory review) | ❌ | ❌ | ❌ | ❌ | ❌ (1 run) |
 | **EviBound** | Execution existence gate | ⚠️ (Colab) | ❌ | ⚠️ (file existence / `rc=0`) | ❌ (MLflow schema) | ❌ | ❌ | ❌ | ⚠️ (8 self-authored) |
 | **FabScore / FLAWS / PaperAudit** | Post-hoc audit benchmarks | ❌ | ❌ | ⚠️ (FabScore re-exec) | ❌ | ⚠️ (partial) | ❌ | ❌ | ✅ (post-hoc corpora) |
 | **PaperQA2 / OpenScholar / STORM** | Literature RAG & synthesis | ❌ | ❌ | ❌ | ❌ | ✅ (full-text RAG) | ❌ | ⚠️ (cite links) | ✅ (lit QA benchmarks) |
@@ -372,7 +372,7 @@ Full studies require a [question review](docs/RESEARCH_QUESTION.md) before regis
   --budget-limit 5.00 \
   --out-json audits/veriloop_gate.json
 
-# Install VeriLoop core quartet or full 90+ lifecycle skills locally
+# Install the five core VeriLoop skills, or all 12
 ./veriloop install --core-only
 ./veriloop install --all
 
@@ -402,7 +402,7 @@ npx skills add shangliy/VeriLoop --list                         # Vercel Skills 
 | `./veriloop eval-paper <citation-f1\|sxs-prepare\|sxs-unblind>` | PaperOrchestra-inspired automated paper evaluation: canonical `ReferenceF1` citation precision/recall/F1 + position-debiased blind Side-by-Side (SxS) A/B PDF/manuscript judging |
 | `./veriloop evidence <init\|check\|scan-injection>` | Non-experimental evidence-synthesis ledger (`supported`/`contested`/`refuted`/`unresolved`, mandatory `limits`, duplicate-key/NaN/path-escape guards) & indirect prompt-injection scanner |
 | `./veriloop checklist --tex <file> --pack <pack> [--strict]` | Pluggable non-scoring **domain reporting-guideline coverage audit** (`ml_venue`, `empirical_aer`, `consort`, `consort_ai`, `strobe`, `prisma`; optional `--strict` hard block) |
-| `./veriloop find-skill "<EN/ZH query>" [-k 5] [--extra-skills-dir <dir>]` | Tiered bilingual **Skill Router** over `catalog/skills.json` (VeriLoop 90+ skills + optional mounted **AERS / K-Dense** skill trees without context bloat) |
+| `./veriloop find-skill "<EN/ZH query>" [-k 5] [--extra-skills-dir <dir>]` | Tiered bilingual **Skill Router** over `catalog/skills.json` (VeriLoop 12 skills + optional mounted **AERS / K-Dense** skill trees without context bloat) |
 | `./veriloop ingest -w <ws> [--arxiv ID...] [--repo URL\|DIR]` | Download **arXiv LaTeX sources** & statically index baseline repos via Python AST → `wiki/INGEST_MAP.md` (**Formula ↔ Code `file:line` alignment + unmatched watchlist**) |
 | `./veriloop sandbox -w <ws> [--mode local\|docker] --cmd "..."` | Run experiments locally (zero-dep) or inside an isolated **Docker GPU container** (`docker/Dockerfile.gpu`, `:ro` data mount, NaN/OOM watchdog, SHA-256 ledger) |
 | `./veriloop studio -w <ws> [--port 8765] [--enable-exec] [--export-html out.html]` | Launch **VeriLoop Studio** zero-dep local Web cockpit (Level-1/2 Launcher + Live SSE Monitor & Gates + embedded Split-Pane Audit Workbench) |
@@ -430,19 +430,19 @@ npx skills add shangliy/VeriLoop --list                         # Vercel Skills 
 | `veriloop_write/` | Automated top-venue writing & **G8–G10** hard-gate self-healing package (`stages/s8_*`, `s9_*`, `gates/g8_fact_lock.py`, `g9_citation_verify.py`, `g10_prose_and_tex.py`, `figure_audit.py`, `reporting_checklist.py`, `run_pipeline.py`, `export_manifest.py`) |
 | `tools/` | `paper_ingest.py`, `sandbox_runner.py`, `research_orchestrator.py`, `studio_server.py`, `verifiable_gate.py`, `paper_bind.py`, `review_ui.py`, `pdf_audit.py`, `install_veriloop.sh` |
 | `docker/Dockerfile.gpu` | Optional PyTorch 2.x CUDA container image for `--sandbox docker` isolation |
-| `docs/` | GitHub Pages homepage ([docs/index.html](docs/index.html)), interactive live demos (`docs/demo/`), architecture assets (`docs/assets/`), and upstream ARIS documentation (`docs/ARIS_UPSTREAM_README.md`) |
-| `skills/` (90+ skills) | Core VeriLoop suite (`research-loop`, `verifiable-gate`, `milestone-dual-audit`, `bestpaper-writing`, `venue-polish`) + full research lifecycle skills incorporating MIT-licensed upstream ARIS workflows |
+| `docs/` | GitHub Pages homepage ([docs/index.html](docs/index.html)), interactive live demos (`docs/demo/`), architecture assets (`docs/assets/`) |
+| `skills/` (12 skills) | `research-loop`, `verifiable-gate`, `milestone-dual-audit`, `theory-exp-loop`, `verifiable-ideation`, `deep-research-16`, `paper-doctor`, `paper-jury`, `p-accept-loop`, `paper-writing-fusion`, `venue-polish`, and the CC BY 4.0 `bestpaper-writing` |
 | `eval/` | Controlled benchmark harness (`run_benchmark.py`, `conditions.py`, `blind_judge.py`, `aggregate_tables.py`) & frozen v2/unseen artifacts |
 | `examples/` | `gpu-overnight-research/` (42-run RTX 3060 Ti study), `gpu-dl-benchmark/` (12-run showcase), `veriloop-walkthrough/`, `mini-ml/`, `live-showcase/` |
 | `paper/` | Self-audited companion paper: [main.pdf](paper/main.pdf) (arXiv), [main_icml2027.pdf](paper/main_icml2027.pdf) (ICML 2027 8-page), `sec/*.tex`, `figures/*.pdf` |
-| `tests/` | `1,248` passing unit & integration tests (`tests/verifiable/` + full skill/catalog CI suite) |
+| `tests/` | `490` passing unit & integration tests (`tests/verifiable/`) |
 
 ---
 
 <span id="attribution-and-citation"></span>
 ## 🌟 Attribution & Citation
 
-**VeriLoop**'s verification method, gate engine, `research-loop` skill, evaluation harness and paper are original to this project and released under the **MIT License**. The repository also bundles general research-workflow skills and helper tools from the MIT-licensed **ARIS** project ([wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), `arXiv:2605.03042`): 87 of the 98 skills come from ARIS, some with local changes. It also integrates the CC BY 4.0 **Best-Paper-Writing-Skill** ([shangliy/Best-Paper-Writing-Skill](https://github.com/shangliy/Best-Paper-Writing-Skill), forked from [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill)) — see [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE) for full attribution. If you use VeriLoop in academic work, please cite both papers:
+**VeriLoop**'s verification method, gate engine, `research-loop` skill, evaluation harness and paper are original to this project and released under the **MIT License**. Earlier versions also bundled workflow skills from the MIT-licensed **ARIS** project ([wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), `arXiv:2605.03042`). They are no longer included; install ARIS separately if you want them. The repository integrates the CC BY 4.0 **Best-Paper-Writing-Skill** ([shangliy/Best-Paper-Writing-Skill](https://github.com/shangliy/Best-Paper-Writing-Skill), forked from [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill)) — see [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE) for full attribution. If you use VeriLoop in academic work, please cite the first entry below; if you also use ARIS, cite the second:
 
 ```bibtex
 @article{yang2026veriloop,

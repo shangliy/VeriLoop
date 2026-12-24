@@ -1,6 +1,6 @@
 ---
 name: verifiable-gate
-description: "Hard dual-layer evidence gate upgrading ARIS advisory audits into deterministic, blocking verification. Runs signed numerical provenance (trace_numbers.py), 6 Python AST integrity checks (audit_code.py), G1-G7 claim ledger checks (claims.py), citation checks, and path-isolated cross-family auditing (run_audit.py) before allowing delivery. Use after experiments or before paper submission when user says \"硬门控审计\", \"verifiable gate\", \"hard audit\", or as a mandatory blocker inside /research-pipeline."
+description: "Hard dual-layer evidence gate: deterministic checks that block delivery, then an independent model audit. Runs signed numerical provenance (trace_numbers.py), 6 Python AST integrity checks (audit_code.py), G1-G7 claim ledger checks (claims.py), citation checks, and path-isolated cross-family auditing (run_audit.py) before allowing delivery. Use after experiments or before paper submission when user says \"硬门控审计\", \"verifiable gate\", \"hard audit\", or as a mandatory blocker inside /research-pipeline."
 argument-hint: "[workspace-path]"
 allowed-tools: Bash(*), Read, Grep, Glob
 ---
@@ -63,4 +63,4 @@ For milestone-level peer review of frozen code, tables, and paper drafts before 
 ## Hard Blocking Rule
 
 - **Exit code `0`**: `APPROVE_SUPPORTED` or `APPROVE_HONEST_REFUSAL` — delivery allowed.
-- **Exit code `2`**: **HARD BLOCK**. Do NOT deliver the report or advance `/research-pipeline` to `/paper-writing`. Return *only* the mechanical error list and `audits/verifiable-gate-review.md` to the executor for a targeted repair turn, then re-run `./veriloop gate`.
+- **Exit code `2`**: **HARD BLOCK**. Do NOT deliver the report or advance from experiments to paper writing. Return *only* the mechanical error list and `audits/verifiable-gate-review.md` to the executor for a targeted repair turn, then re-run `./veriloop gate`.

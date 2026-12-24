@@ -1,8 +1,7 @@
 """Unit tests for ecosystem upgrades integrated from:
-  1. ARIS upstream fixes + cursor-exec MCP bridge
-  2. research-lets-go (v1.6.0): lit-search locate / --blocks / --exclude / baseline-hunt / attribution & abstract-only guardrail
-  3. google-research/paper-orchestra: monotonic refinement rollback, PDF/TeX layout audit + visual grid pack, ReferenceF1 & blind SxS evaluation
-  4. PaperBanana / PlottingAgent: FigureForge intent+domain exemplar retrieval & multi-round SVG visual critic
+  1. research-lets-go (v1.6.0): lit-search locate / --blocks / --exclude / baseline-hunt / attribution & abstract-only guardrail
+  2. google-research/paper-orchestra: monotonic refinement rollback, PDF/TeX layout audit + visual grid pack, ReferenceF1 & blind SxS evaluation
+  3. PaperBanana / PlottingAgent: FigureForge intent+domain exemplar retrieval & multi-round SVG visual critic
 """
 from __future__ import annotations
 
@@ -61,46 +60,6 @@ def _sample_manifest() -> dict:
         "figures": [],
         "tables": [],
     }
-
-
-class TestARISUpstreamSync(unittest.TestCase):
-    def test_cursor_exec_mcp_present_and_openalex_redacts_key(self):
-        cursor_server = REPO_ROOT / "mcp-servers/cursor-exec/server.py"
-        self.assertTrue(cursor_server.is_file())
-
-        # Test OpenAlexClient.redact() in zero-dependency environment by stubbing requests if absent
-        import types
-
-        had_requests = "requests" in sys.modules
-        if not had_requests:
-            stub = types.ModuleType("requests")
-            class _StubSession:
-                def __init__(self):
-                    self.headers = {}
-            stub.Session = _StubSession
-            stub.exceptions = types.SimpleNamespace(HTTPError=Exception, RequestException=Exception)
-            sys.modules["requests"] = stub
-        try:
-            sys.modules.pop("tools.openalex_fetch", None)
-            from tools.openalex_fetch import OpenAlexClient
-
-            client = OpenAlexClient(api_key="SECRET_KEY_999")
-            msg = "HTTPError for https://api.openalex.org/works?api_key=SECRET_KEY_999&q=test"
-            redacted = client.redact(msg)
-            self.assertNotIn("SECRET_KEY_999", redacted)
-            self.assertIn("***", redacted)
-        finally:
-            sys.modules.pop("tools.openalex_fetch", None)
-            if not had_requests:
-                sys.modules.pop("requests", None)
-
-        # Verify queue_manager exports exact screen_sessions + ScreenError
-        qm_path = REPO_ROOT / "skills/experiment-queue/scripts/queue_manager.py"
-        spec = importlib.util.spec_from_file_location("aris_qm", qm_path)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        self.assertTrue(hasattr(mod, "screen_sessions"))
-        self.assertTrue(hasattr(mod, "ScreenError"))
 
 
 class TestLitSearchAndAttribution(unittest.TestCase):

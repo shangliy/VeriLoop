@@ -1,12 +1,14 @@
 ---
 name: paper-writing-fusion
-description: Unified academic paper writing router fusing VeriLoop's existing writing skills (/paper-writing, /bestpaper-writing, /venue-polish, /paper-claim-audit, /rebuttal) with distilled top-ecosystem patterns (Peng Sida Reverse Outlining, PaperSpine Rationale Matrix, Nature precision prose, Personal Voice Calibration, Evidence-Locked separation, and Anti-Defensive framing) under deterministic hard gates. Use when user asks to write, restructure, reverse-outline, calibrate voice, de-AI-ify, or polish an academic manuscript (ML/CV/NLP/Systems/Nature/SSCI, EN & ZH).
+description: Unified academic paper writing router connecting writing skills (/paper-writing, /bestpaper-writing, /venue-polish, /paper-claim-audit, /rebuttal) with distilled top-ecosystem patterns (Peng Sida Reverse Outlining, PaperSpine Rationale Matrix, Nature precision prose, Personal Voice Calibration, Evidence-Locked separation, and Anti-Defensive framing) under deterministic hard gates. Use when user asks to write, restructure, reverse-outline, calibrate voice, de-AI-ify, or polish an academic manuscript (ML/CV/NLP/Systems/Nature/SSCI, EN & ZH).
 argument-hint: "[manuscript-or-narrative-path] [--venue ICML|NeurIPS|ICLR|CVPR|Nature|SSCI] [--voice-ref prior1.tex]"
 ---
 
 # Paper Writing Fusion: Unified Verifiable Academic Writing Pipeline
 
-Unifies VeriLoop's local writing stack (`/paper-writing`, `/bestpaper-writing`, `/venue-polish`, `/paper-claim-audit`, `/writing-systems-papers`, `/rebuttal`) with the highest-signal patterns from leading open-source research writing suites (`Research-Paper-Writing-Skills`, `PaperSpine`, `nature-skills`, `academic-research-skills`, `academic-writing-skills`, `anti-defensive-writing-Skill`)—enforced by **deterministic zero-dependency VeriLoop gates**.
+Connects common writing commands (`/paper-writing`, `/bestpaper-writing`, `/venue-polish`, `/paper-claim-audit`, `/writing-systems-papers`, `/rebuttal`) with the highest-signal patterns from leading open-source research writing suites (`Research-Paper-Writing-Skills`, `PaperSpine`, `nature-skills`, `academic-research-skills`, `academic-writing-skills`, `anti-defensive-writing-Skill`)—enforced by **deterministic zero-dependency VeriLoop gates**.
+
+> `/paper-writing`, `/paper-claim-audit`, `/writing-systems-papers`, `/research-lit`, `/paper-figure`, `/rebuttal` and the other lifecycle commands named here belong to [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), a separate project. Install it if you want them; the VeriLoop checks run without it.
 
 ## Quick Routing Matrix
 

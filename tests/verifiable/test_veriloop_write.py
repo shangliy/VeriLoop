@@ -1044,7 +1044,7 @@ class TestFigureAuditAndReportingChecklist(unittest.TestCase):
             self.assertEqual(p_fs.returncode, 0, msg=p_fs.stdout + p_fs.stderr)
             payload = json.loads(p_fs.stdout)
             self.assertGreater(payload["count"], 0)
-            self.assertTrue(any("citation" in r["name"] for r in payload["results"]))
+            self.assertTrue(any(r["name"] == "verifiable-gate" for r in payload["results"]))
 
 
 if __name__ == "__main__":
