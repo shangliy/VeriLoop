@@ -5,7 +5,7 @@
 ## 1. VeriLoop Original Components (This Work)
 - **Repository:** https://github.com/shangliy/VeriLoop
 - **Paper:** *"VeriLoop: Deterministic Evidence Gates and Path-Isolated Cross-Model Auditing for Autonomous Research"* (`paper/main.pdf`, `paper/main_icml2027.pdf`).
-- **License:** MIT License.
+- **License:** MIT License (`Copyright (c) 2026 The VeriLoop authors`).
 - **Components:**
   - `veriloop` — unified zero-dependency CLI (`gate`, `claims`, `board`, `demo`, `live`, `install`, `test`, `lint-paper`, `audit-paper`, `milestone-audit`)
   - `tools/verifiable_gate.py` & `tools/install_veriloop.sh` — dual-layer hard-blocking gate engine and installer
@@ -19,7 +19,7 @@
 - **Upstream Repository:** https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep
 - **Paper:** Ruofeng Yang, Yongcan Li, and Shuai Li, *"ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration"*, arXiv:2605.03042 (2026).
 - **License:** MIT License (`Copyright (c) 2026 wanshuiyin`), preserved verbatim in [LICENSE](LICENSE).
-- **Included Upstream Components:** Base lifecycle `skills/` library (idea discovery, literature search, Research Wiki, experiment orchestration, paper writing, rebuttal, patent/grant workflows), `mcp-servers/`, `templates/`, `agents/`, `commands/`, upstream helper scripts in `tools/` (excluding `verifiable_gate.py` and `install_veriloop.sh`), `docs/ARIS_UPSTREAM_README*.md`, and upstream `tests/`.
+- **Included Upstream Components:** 87 of the 98 skills (79 of those `SKILL.md` files match current ARIS exactly; the others differ). Base lifecycle `skills/` library (idea discovery, literature search, Research Wiki, experiment orchestration, paper writing, rebuttal, patent/grant workflows), `mcp-servers/`, `templates/`, `agents/`, `commands/`, upstream helper scripts in `tools/` (excluding `verifiable_gate.py` and `install_veriloop.sh`), `docs/ARIS_UPSTREAM_README*.md`, and upstream `tests/`.
 
 ## 3. Best-Paper-Writing-Skill (`skills/bestpaper-writing/`)
 - **Integrated Repository:** https://github.com/shangliy/Best-Paper-Writing-Skill (forked from https://github.com/gulucaptain/Best-Paper-Writing-Skill)
