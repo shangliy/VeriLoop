@@ -9,7 +9,7 @@ This document records the canonical visual style adopted for the **VeriLoop** Pr
 Always preserve a clear boundary between **Repository Engineering** and **Academic Paper Contributions**:
 
 - **Repository (`README.md`, `README_CN.md`, Hero & Platform sections of `docs/index.html`):**
-  - Emphasize **full-stack capability and scale** ("大而强"): 6 zero-dependency stdlib engines (`ingest`, `sandbox`, `research`, `bind`, `gate`/`audit-pdf`, `studio`/`compare-bench`), 90+ skills, 115 real RTX 3060 Ti runs across CV/GNN/RecSys, cross-platform CI, and drop-in forensic auditing for external agents.
+  - Emphasize **full-stack capability and scale** ("大而强"): 6 zero-dependency stdlib engines (`ingest`, `sandbox`, `research`, `bind`, `gate`/`audit-pdf`, `studio`/`compare-bench`), 12 skills, 115 real RTX 3060 Ti runs across CV/GNN/RecSys, cross-platform CI, and drop-in forensic auditing for external agents.
 - **Companion Paper (`paper/main_icml2027.pdf`, `paper/main.pdf`, and Section 06 of `docs/index.html`):**
   - Emphasize **sharp, falsifiable scientific contributions**: dual-layer deterministic + path-isolated governance, 16-workspace (`245`-trial) SHA-256 frozen benchmark, 21-scenario blind out-of-sample FPR calibration, and external forensic + self-audited manuscript release.
 

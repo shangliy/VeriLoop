@@ -4,7 +4,7 @@
   <img src="docs/assets/veriloop_logo.png" alt="VeriLoop Logo" width="820" />
   <h1 align="center">VeriLoop：全栈自主科研引擎与确定性验证内核</h1>
   <p align="center">
-    <strong>6 大零依赖核心引擎 · Level-1 / Level-2 全栈科研 OS · 90+ 技能 · 115 次 RTX 3060 Ti 实跑 · 外部 Agent 法医级审计</strong>
+    <strong>6 大零依赖核心引擎 · Level-1 / Level-2 全栈科研 OS · 12 个技能 · 115 次 RTX 3060 Ti 实跑 · 外部 Agent 法医级审计</strong>
   </p>
 </div>
 
@@ -43,7 +43,7 @@ Studio 默认只读。登录名为 `studio`，本次密码显示在终端。需�
 > # 或 10 秒零 API 体验闭环：git clone https://github.com/shangliy/VeriLoop && cd VeriLoop && ./veriloop demo
 > ```
 
-**VeriLoop** 是一套面向实战的、零外部依赖的**全栈自主科研平台与 Fail-Closed 硬验证内核（`G1–G10`）**——既能端到端跑通论文解析、GPU 沙箱训练与顶会稿件生成，又能把论文中的每一组数字、代码路径与引用文献精确校验到磁盘字节。核心引擎 100% 基于 Python 3.10+ 标准库（`0` 第三方必装依赖，`111+6` 项测试全绿），原生兼容 **Claude Code / Codex CLI / Gemini CLI / Cursor / Antigravity 与任意 LLM 后端**：
+**VeriLoop** 是一套面向实战的、零外部依赖的**全栈自主科研平台与 Fail-Closed 硬验证内核（`G1–G10`）**——既能端到端跑通论文解析、GPU 沙箱训练与顶会稿件生成，又能把论文中的每一组数字、代码路径与引用文献精确校验到磁盘字节。核心引擎 100% 基于 Python 3.10+ 标准库（`0` 第三方必装依赖，`490` 项测试全绿），原生兼容 **Claude Code / Codex CLI / Gemini CLI / Cursor / Antigravity 与任意 LLM 后端**：
 
 | 没有 VeriLoop 时的常见翻车 | VeriLoop 硬验证拦截（漂移即退出码 `2`） |
 |---|---|
@@ -52,12 +52,12 @@ Studio 默认只读。登录名为 `studio`，本次密码显示在终端。需�
 | 多轮改稿越改越差，或满篇 AI 套话 / 防御性自贬腔（替审稿人写拒稿理由） | **G10 + 单调防退化回滚**遇退化自动回滚最佳快照（退化率 `40% → 0%`），同时诊断 AI 套话与防御性自贬表达 |
 | Agent 试图直接改写冻结的 `out/*.log`，或被外部文献里的提示注入劫持 | **运行时 `PreToolUse` 防篡改钩子** + **`./veriloop evidence scan-injection`** 保护锁定证据并隔离外部恶意指令 |
 
-- **全栈自主科研 OS（`ingest` → `sandbox` → `research` → `bind` → `gate` → `studio`）：** 统一支持 **Level 1（Idea + 基线仓库）** 与 **Level 2（arXiv 论文 → 公式↔AST 静态对齐 → Gap → 创新）** 双入口，内置 `90+` 模块化科研生命周期技能与 `state.json` 断点续跑调度。
+- **全栈自主科研 OS（`ingest` → `sandbox` → `research` → `bind` → `gate` → `studio`）：** 统一支持 **Level 1（Idea + 基线仓库）** 与 **Level 2（arXiv 论文 → 公式↔AST 静态对齐 → Gap → 创新）** 双入口，内置 12 个模块化技能与 `state.json` 断点续跑调度。
 - **单卡消费级 GPU 三领域实跑验证（`115` 次 RTX 3060 Ti 闭环）：** 完整跑通并编译独立 ICML PDF 涵盖 **CV（42 次）**、**GNN（60 次，自动诊断并修复 8 层 GCNII 塌缩 `+54 pp`）** 与 **RecSys（13 次，自动诊断并修复 SimGCL 过正则塌缩超越全部基线）**，全部 **`416/416（100.0%）`** PDF 展开数值精确溯源。
 - **`$0` 确定性验证核 + 字节级日志直出 LaTeX：** 标准库直读 TensorBoard / W&B / CSV / JSONL 自动生成 `\newcommand` 宏、Booktabs 三线表与 Okabe-Ito 矢量图；执行静态 AST 门控（`0.0%` FPR）、SHA-256 假设账本（`G1–G7`）与在线文献核验，缺陷即以 `rc=2` 硬阻断。
 - **可独立审计外部科研 Agent（`./veriloop compare-bench`）+ 零依赖本地驾驶舱：** 一行命令以 `$0` 成本审计任意外部 Agent 的仓库与 PDF（对 `HKUDS/AI-Researcher` 7 篇官方 PDF 检出 `25` 处无日志/超日志表格数值），并提供 **VeriLoop Studio** 与分栏查账台 `review-ui`。
 
-> **仓库工程定位 vs. 配套论文贡献边界：** 本仓库交付完整的 **v5 全栈科研平台**（编排器、Docker GPU 沙箱、Studio 驾驶舱、90+ 技能与外部审计器）；配套论文（[arXiv:2611.38363](https://arxiv.org/abs/2611.38363) · [ICML 8 页双盲版](paper/main_icml2027.pdf)）则克制聚焦于**四项可证伪的核心学术贡献**：*(1)* 将随机探索与零依赖确定性验证核及路径隔离跨模型审稿解耦；*(2)* 公开 `16` 个 SHA-256 冻结工作区（`245` 次配对审稿）量化严阻断与级联诊断的召回-良率权衡；*(3)* 在 `21` 个严格未见 `SciIntegrity-Bench` 场景上给出样本外机械 FPR 诚实标定（`0.0%` AST FPR、`1.04%` 数值级 FPR）；*(4)* 外部 7 篇官方论文法医级审计与全自审配套论文发布。
+> **仓库工程定位 vs. 配套论文贡献边界：** 本仓库交付完整的 **v5 全栈科研平台**（编排器、Docker GPU 沙箱、Studio 驾驶舱、12 个技能与外部审计器）；配套论文（[arXiv:2611.38363](https://arxiv.org/abs/2611.38363) · [ICML 8 页双盲版](paper/main_icml2027.pdf)）则克制聚焦于**四项可证伪的核心学术贡献**：*(1)* 将随机探索与零依赖确定性验证核及路径隔离跨模型审稿解耦；*(2)* 公开 `16` 个 SHA-256 冻结工作区（`245` 次配对审稿）量化严阻断与级联诊断的召回-良率权衡；*(3)* 在 `21` 个严格未见 `SciIntegrity-Bench` 场景上给出样本外机械 FPR 诚实标定（`0.0%` AST FPR、`1.04%` 数值级 FPR）；*(4)* 外部 7 篇官方论文法医级审计与全自审配套论文发布。
 
 ---
 
@@ -163,7 +163,7 @@ Studio 默认只读。登录名为 `studio`，本次密码显示在终端。需�
   - **出版级图表与色板审计（`./veriloop audit-figures`）**：纯标准库解析 PNG/JPEG/PDF/SVG，校验 DPI（≥300）、物理列宽（mm）、Alpha 通道、Type-3 字体、WCAG 2.2 sRGB 对比度与 CIE L* 灰度区分度、**PNG 四边 `border_ink` 边缘截断与异常长宽比**，拦截 C2PA/AI 生成器痕迹与双盲作者元数据泄露，并自动生成零构建 **`figure_qa_sheet.html`** 图表联系表。
   - **两阶段主图生成（`./veriloop figure-forge`）**：借鉴 `topconf-paper-figure-gallery` FigureForge 8 类视觉模式（`framework` / `pipeline` / `architecture` / `conceptual` / `teaser` / `taxonomy` / `results` / `comparison`），先蒸馏并缓存视觉布局卡再生成可编辑高对比度矢量 SVG。
   - **6 套可插拔领域报告规范包（`./veriloop checklist`）**：内置 `ml_venue`（NeurIPS/ICML/SIGIR/ACL）、`empirical_aer`（AER/SSCI/CSSCI）、`consort`、`consort_ai`、`strobe`、`prisma`，输出非打分制行号覆盖矩阵（可选 `--strict` 升级为硬门禁）。
-  - **跨生态分级 Skill 路由器（`./veriloop find-skill`）**：借鉴 AERS 渐进披露路由机制，基于 `catalog/skills.json` 支持中英文任务检索 VeriLoop 90+ 技能，并可通过 `--extra-skills-dir` 动态挂接本地 **AERS** / **K-Dense** 技能库而不撑爆上下文。
+  - **跨生态分级 Skill 路由器（`./veriloop find-skill`）**：借鉴 AERS 渐进披露路由机制，基于 `catalog/skills.json` 支持中英文任务检索 VeriLoop 12 个技能，并可通过 `--extra-skills-dir` 动态挂接本地 **AERS** / **K-Dense** 技能库而不撑爆上下文。
 - **产物幂等双检查点与一键交付**：支持 `--mode full-auto`、`--mode gate-outline` 与 `--mode gate-draft`；人工修改磁盘上任意 `sections_v1/*.tex` 后执行 `--resume`，未改章节 0 轮复用快照，修改章节自动重走 G8–G10；最终一键打包 `overleaf_bundle.zip`、`AUDIT_REPORT.md`、`figure_qa_sheet.html` 与 `orca_event.json`。
 
 ### 跨生态协同定位（任意科研 Skill 生态的确定性验证内核）
@@ -175,7 +175,7 @@ Studio 默认只读。登录名为 `studio`，本次密码显示在终端。需�
 | **[Top-Conf Paper Figure Gallery / FigureForge](https://github.com/qwdwqfwq/topconf-paper-figure-gallery)** | 3,452 张顶会 Figure 1 灵感画廊与 8 类视觉模式 | `./veriloop figure-forge` 两阶段视觉布局卡 → 可编辑矢量 SVG + 3 轮视觉 Critic；`audit-figures` 纯标准库四边 `border_ink` 截断检测 + 静态 `figure_qa_sheet.html` 联系表 |
 | **[Research, Let's Go! (`research-lets-go`)](https://github.com/Xinhui-Luo/research-lets-go)** | 高精准四源文献检索、L0 基础基线降维与归因审计纪律 | 纯标准库 `./veriloop lit-search`（`locate` 标题/缩写锁、`--blocks`/`--exclude`/`--cutoff`、`baseline-hunt` Type-A/B/C 范式诊断、`audit-attribution` L1–L3 / 仅摘要硬护栏与人工笔记区保护） |
 | **[Google Research `PaperOrchestra`](https://github.com/google-research/paper-orchestra)** | 多智能体端到端写论文、视觉排版精修、ReferenceF1 与 SxS 盲评 | `./veriloop write` 单调不退化回滚（`refinement_worklog.json`）；`./veriloop audit-pdf` LaTeX 浮动体排版与 2×2 视觉网格包；`./veriloop eval-paper`（`citation-f1` + 去位置偏置盲评 SxS）；`figure-forge` PaperBanana 意图检索与多轮视觉 Critic |
-| **[ARIS (`Auto-claude-code-research-in-sleep`)](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)** | 过夜自主科研技能库与跨模型 MCP 审稿桥接 | 同步上游 `mcp-servers/cursor-exec` 桥接、6 个 MCP 服务排队取消竞态修复、精确 `PID.name` screen 防误杀、`openalex_fetch.py` 密钥脱敏与超时重试 |
+| **[ARIS (`Auto-claude-code-research-in-sleep`)](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)** | 过夜自主科研技能库与跨模型 MCP 审稿桥接 | v5.x 及更早版本曾收录；现为独立项目，可另行安装 |
 | **[Research Loop Skills (`research-loop-skills`)](https://github.com/wrencanfly/research-loop-skills)** | 轻量 7-Skill 证据综合方法论、`run.json` 声明状态机与间接提示注入纪律 | 纯标准库 `./veriloop evidence`（`init`/`check`/`scan-injection`）强制执行 `supported`/`contested`/`refuted`/`unresolved` 规则、非空 `limits`、防路径穿越、同源依赖告警与提示注入隔离 |
 
 ```bash
@@ -236,7 +236,7 @@ Studio 默认只读。登录名为 `studio`，本次密码显示在终端。需�
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **HKUDS/AI-Researcher**（NeurIPS Spotlight） | Level-1/2 全自动科研 + Docker + Web GUI | ✅ | ⚠️（LLM 阅读） | ❌（仅 Agent 自修） | ❌（LLM 手写数字） | ⚠️（无门控） | ❌ | ⚠️（运行界面，无日志联动） | ⚠️（Scientist-Bench） |
 | **AI-Scientist / v2**（Sakana） | 全自动科研 Agent | ⚠️（树搜索） | ❌ | ❌（仅 LLM 自审） | ⚠️（定制脚本） | ⚠️（无硬阻断） | ❌ | ❌ | ❌ |
-| **ARIS**（通用工作流技能的来源） | 跨模型科研工作流 | ⚠️（87 技能） | ❌ | ❌（仅建议性 review） | ❌ | ❌ | ❌ | ❌ | ❌（单次轨迹） |
+| **ARIS**（独立项目） | 跨模型科研工作流 | ⚠️（87 技能） | ❌ | ❌（仅建议性 review） | ❌ | ❌ | ❌ | ❌ | ❌（单次轨迹） |
 | **EviBound** | 执行期存在性门控 | ⚠️（Colab） | ❌ | ⚠️（仅查文件存在/`rc=0`） | ❌（MLflow 登记） | ❌ | ❌ | ❌ | ⚠️（8 个自建任务） |
 | **FabScore / FLAWS / PaperAudit** | 事后造假审计基准 | ❌ | ❌ | ⚠️（FabScore 事后复跑） | ❌ | ⚠️（部分核验） | ❌ | ❌ | ✅（事后论文集） |
 | **PaperQA2 / OpenScholar / STORM** | 文献 RAG 与综述生成 | ❌ | ❌ | ❌ | ❌ | ✅（全文 RAG） | ❌ | ⚠️（引文溯源） | ✅（文献 QA 基准） |
@@ -324,7 +324,7 @@ cd VeriLoop
 
 # 5. 一键安装技能（本地 CLI 或主流 Coding Agent 跨平台插件）
 ./veriloop install --core-only         # 安装核心五件套（research-loop + verifiable-gate + bestpaper-writing + milestone-dual-audit + venue-polish）
-./veriloop install --all               # 安装全部 90+ 科研技能 + 硬门控 + Best-Paper / Venue-Polish 写作 + 双模型里程碑审计
+./veriloop install --all               # 安装全部 12 个技能 + 硬门控 + Best-Paper / Venue-Polish 写作 + 双模型里程碑审计
 
 # 或直接按跨平台 Plugin 标准安装（Antigravity / Claude Code / Codex / Cursor / Vercel Skills CLI）
 agy plugin install https://github.com/shangliy/VeriLoop         # Antigravity (AGY)
@@ -343,4 +343,4 @@ npx skills add shangliy/VeriLoop --list                         # Vercel Skills 
 <span id="attribution-and-citation"></span>
 ## 🌟 开源许可、归属与引用
 
-**VeriLoop** 的核对方法、门禁引擎、`research-loop` 技能、评测框架与论文为本项目原创，采用 **MIT License** 开源。仓库同时收录了 MIT 协议的 **ARIS** 项目的通用科研工作流技能与辅助工具（[wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)，`arXiv:2605.03042`）：98 个技能中有 87 个来自 ARIS，部分经本项目修改；另集成 **CC BY 4.0** 协议的 **[Best-Paper-Writing-Skill](https://github.com/shangliy/Best-Paper-Writing-Skill)**（`skills/bestpaper-writing/`）。完整版权与模块边界详见 [LICENSE](LICENSE)、[NOTICE.md](NOTICE.md) 与 [上游 ARIS 原版文档](docs/ARIS_UPSTREAM_README_CN.md)。如在学术工作中使用本仓库，请引用 VeriLoop（`arXiv:2611.38363`）与 ARIS（`arXiv:2605.03042`）。
+**VeriLoop** 的核对方法、门禁引擎、`research-loop` 技能、评测框架与论文为本项目原创，采用 **MIT License** 开源。早期版本曾收录 MIT 协议的 **ARIS** 项目的工作流技能（[wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)，`arXiv:2605.03042`），现已移除；如有需要请另行安装。仓库另集成 **CC BY 4.0** 协议的 **[Best-Paper-Writing-Skill](https://github.com/shangliy/Best-Paper-Writing-Skill)**（`skills/bestpaper-writing/`）。完整版权与模块边界详见 [LICENSE](LICENSE) 与 [NOTICE.md](NOTICE.md)。如在学术工作中使用本仓库，请引用 VeriLoop（`arXiv:2611.38363`）；若同时使用 ARIS，请一并引用（`arXiv:2605.03042`）。

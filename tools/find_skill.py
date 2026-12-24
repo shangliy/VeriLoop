@@ -38,12 +38,12 @@ BILINGUAL_SYNONYMS: list[tuple[re.Pattern[str], list[str]]] = [
     (re.compile(r"(?:降\s*aigc|去\s*ai|ai\s*腔|aigc|humanize|de-?ai)", re.I), ["venue-polish", "polish", "de-ai", "style", "bestpaper"]),
     (re.compile(r"(?:顶刊|顶会|润色|论文润色|ssci|cssci)", re.I), ["venue-polish", "bestpaper-writing", "paper-writing", "polish"]),
     (re.compile(r"(?:主图|架构图|流程图|画图|配图|插图|figure\s*1|teaser|diagram)", re.I), ["figure-spec", "paper-figure", "paper-illustration", "mermaid-diagram", "visualization"]),
-    (re.compile(r"(?:引用|引文|文献核验|假引用|bibtex|citation)", re.I), ["citation-audit", "citation-crosscheck", "arxiv", "openalex", "semantic-scholar"]),
-    (re.compile(r"(?:审稿|评审|反驳|rebuttal|peer\s*review)", re.I), ["rebuttal", "research-review", "auto-review-loop", "milestone-dual-audit", "kill-argument"]),
+    (re.compile(r"(?:引用|引文|文献核验|假引用|bibtex|citation)", re.I), ["verifiable-gate", "citation", "bibtex", "references"]),
+    (re.compile(r"(?:审稿|评审|反驳|rebuttal|peer\s*review)", re.I), ["paper-jury", "paper-doctor", "milestone-dual-audit", "rebuttal"]),
     (re.compile(r"(?:因果|计量|双重差分|工具变量|断点回归|did|rdd|scm|dml|statspai)", re.I), ["causal", "econometrics", "did", "iv", "rdd", "robustness"]),
     (re.compile(r"(?:证明|定理|lean|proof)", re.I), ["proof-writer", "proof-checker", "proof-orchestrator", "lean-formalize"]),
-    (re.compile(r"(?:实验|跑实验|gpu|消融|ablation)", re.I), ["run-experiment", "experiment-plan", "ablation-planner", "research-loop", "verifiable-gate"]),
-    (re.compile(r"(?:查新|选题|idea|创新点)", re.I), ["idea-discovery", "idea-creator", "novelty-check", "research-lit"]),
+    (re.compile(r"(?:实验|跑实验|gpu|消融|ablation)", re.I), ["research-loop", "theory-exp-loop", "verifiable-gate", "experiment"]),
+    (re.compile(r"(?:查新|选题|idea|创新点)", re.I), ["verifiable-ideation", "ideation", "deep-research-16"]),
     (re.compile(r"(?:专利|patent)", re.I), ["patent-pipeline", "prior-art-search", "claims-drafting"]),
 ]
 
@@ -104,7 +104,7 @@ def discover_skills(
     # 1. Native VeriLoop skills
     if skills_root.is_dir():
         for entry in sorted(skills_root.iterdir()):
-            if not entry.is_dir() or entry.name.startswith("skills-codex") or entry.name == "shared-references":
+            if not entry.is_dir():
                 continue
             sm = entry / "SKILL.md"
             if not sm.is_file():

@@ -1,6 +1,6 @@
 # Third-Party Attribution & Notice
 
-**VeriLoop** is an end-to-end verifiable autonomous research pipeline combining original MIT-licensed verification infrastructure with MIT-licensed upstream **ARIS** workflow skills and CC BY 4.0 **Best-Paper-Writing-Skill**.
+**VeriLoop** is an end-to-end verifiable autonomous research pipeline combining original MIT-licensed verification infrastructure with the CC BY 4.0 **Best-Paper-Writing-Skill**.
 
 ## 1. VeriLoop Original Components (This Work)
 - **Repository:** https://github.com/shangliy/VeriLoop
@@ -15,11 +15,36 @@
   - `eval/` — controlled multi-system & ablation benchmark harness for `SciIntegrity-Bench` and `AIScientistPitfalls`
   - `examples/` (`veriloop-walkthrough/`, `mini-ml/`, `live-showcase/`), `paper/`, `docs/literature-audit.md`, `pilots/`, and `tests/verifiable/`
 
-## 2. Upstream ARIS (`Auto-claude-code-research-in-sleep`)
-- **Upstream Repository:** https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep
-- **Paper:** Ruofeng Yang, Yongcan Li, and Shuai Li, *"ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration"*, arXiv:2605.03042 (2026).
-- **License:** MIT License (`Copyright (c) 2026 wanshuiyin`), preserved verbatim in [LICENSE](LICENSE).
-- **Included Upstream Components:** 87 of the 98 skills (79 of those `SKILL.md` files match current ARIS exactly; the others differ). Base lifecycle `skills/` library (idea discovery, literature search, Research Wiki, experiment orchestration, paper writing, rebuttal, patent/grant workflows), `mcp-servers/`, `templates/`, `agents/`, `commands/`, upstream helper scripts in `tools/` (excluding `verifiable_gate.py` and `install_veriloop.sh`), `docs/ARIS_UPSTREAM_README*.md`, and upstream `tests/`.
+## 2. ARIS (`Auto-claude-code-research-in-sleep`), bundled in earlier versions
+- **Repository:** https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep
+- **Paper:** *"ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration"*, arXiv:2605.03042 (2026).
+- **Status:** versions of this repository up to and including v5.x bundled ARIS workflow skills, MCP servers, templates, helper scripts and tests. They have been removed from the current tree and remain in the Git history under their original license.
+- **Still present:** `studies/decision-audit/idea-stage/IDEA_REPORT.html` was rendered with the ARIS `render-html` template.
+- **License for that material:**
+
+```text
+MIT License
+
+Copyright (c) 2026 wanshuiyin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## 3. Best-Paper-Writing-Skill (`skills/bestpaper-writing/`)
 - **Integrated Repository:** https://github.com/shangliy/Best-Paper-Writing-Skill (forked from https://github.com/gulucaptain/Best-Paper-Writing-Skill)
